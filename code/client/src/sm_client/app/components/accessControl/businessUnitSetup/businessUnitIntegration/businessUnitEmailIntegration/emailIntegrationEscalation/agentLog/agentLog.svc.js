@@ -1,4 +1,4 @@
-// LINT_TAG 5BE643DBDC5B98CDB4525996C1806D89EFF861F200519D4C2C485CEC39766887
+// LINT_TAG 6164F8BD24E2E84776B37EAE4423863B3803060DDB6C650D28540A05C1E7E314
 'use strict';
 
 class agentLogService {
@@ -37,6 +37,14 @@ class agentLogService {
 
     triggerRunOnce(params) {
         return this.dataService.runOnceAgentBackgroundProcessHostToStg(params).then(result => result.data);
+    }
+
+    getAgentInfo(params) {
+        return this.dataService.getAgentInfo(params).then(result => result.data);
+    }
+
+    changeAgentStatus(params) {
+        return this.dataService.changeAgentStatus(params).then(result => result.data);
     }
 
     static factory (dataService) {

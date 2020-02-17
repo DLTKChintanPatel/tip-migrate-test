@@ -1,12 +1,7 @@
-// LINT_TAG B278338BAAE5783918497282B9FC54813724447A548FBA16DF19C9B52C0EADC9
+// LINT_TAG 5964B0262569232B93BB8F8F18C2B0833E098EDC13A4EE2E2DA9FA765428CB90
 'use strict';
 import $log from 'hlog';
 import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegration.controller';
-
-const AGENT_STATUS_OPTIONS = {
-    "ACTIVE":  'Active',
-    "STOPPED": 'Stopped'
-};
 
 class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationController {
     constructor(name, dataService, businessUnitEmailIntegrationDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -16,6 +11,7 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
         this.domain = businessUnitEmailIntegrationDomain;
         this.vari = this.dataService.returnLanguage();
         this.TEscalationOptions = {};
+        this.agentInfoListEscalation = {};
         this.Scope = $scope;
 
         if (this.domain.accessType != "E") {
@@ -28,7 +24,30 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
             this.getAgentDetailForEscalation();
         });
 
+        $scope.$on('tip:logout', (event) => {
+            $log.info("emailIntegrationEscalationController tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout", event);
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         this.getAgentDetailForEscalation();
+    }
+
+    setAgentInfos() {
+        this.queryData = angular.copy(this.domain.agentData);
+        this.agentInfoListEscalation = angular.copy(this.domain.agentData);
+        this.TEscalationOptions = angular.copy(this.domain.agentData.agentOptions['TEscalationOptions.Data']);
+        this.OriginalTEscalationOptions = angular.copy(this.domain.agentData.agentOptions['TEscalationOptions.Data']);
+        this.TEscalationOptions.SendCC = this.booleanToTF(this.TEscalationOptions.SendCC);
+        this.setScheduleTime();
     }
 
     getAgentDetailForEscalation() {
@@ -42,53 +61,126 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else if (data.data.agentInfoList && data.data.agentInfoList.length > 0) {
-                // this.agentInfoListEscalation = angular.copy(data.data.agentInfoList[0]);
-                // this.queryData = angular.copy(data.data.agentInfoList[0]);
-                // this.TEscalationOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TEscalationOptions.Data']);
-                // this.OriginalTEscalationOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TEscalationOptions.Data']);
-                // this.TEscalationOptions.SendCC = this.booleanToTF(this.TEscalationOptions.SendCC);
-                // this.setScheduleTime();
                 this.domain.agentData = angular.copy(data.data.agentInfoList[0]);
                 this.Scope.$broadcast('INITIALIZE_ESCALATION_CRON');
             } else {
-                // this.agentInfoListEscalation = {};
-                // this.TEscalationOptions = {};
                 this.domain.agentData = {};
                 this.Scope.$broadcast('INITIALIZE_ESCALATION_CRON');
             }
         });
     }
 
-    changeStatus() {
-        const agent = this.domain.agentData;
-
-        let params = {
-            "agentStatusPk":    agent.agentStatusPk,
-            "scheduleInterval": this.convertScheduleTimeToString(),
-            "scheduleType":     this.TEscalationOptions.ScheduleType,
-            "businessUnit":     this.userData.businessUnit,
-            "mrpType":          agent.mrpType,
-            "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
-        };
-
-        this.dataService.changeAgentStatus(params)
-            .then(result => result.data)
-            .then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    this.domain.agentData.agentStatus = agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED;
-                    this.getAgentDetailForEscalation();
-                }
-            });
+    convertScheduleTimeToString() {
+        if (this.TEscalationOptions.ScheduleType == 'Daily' && this.ScheduleTime) {
+            return this.convertTimeToString();
+        } else if (this.TEscalationOptions.ScheduleType == 'Weekly') {
+            return '' + this.daysList.indexOf(this.ScheduleDay) + ((this.ScheduleTime) ? (':' + this.convertTimeToString()) : '');
+        } else if (this.TEscalationOptions.ScheduleType == 'Monthly') {
+            return '' + this.ScheduleDate + ((this.ScheduleTime) ? (':' + this.convertTimeToString()) : '');
+        } else if (this.TEscalationOptions.ScheduleType != 'Daily' ) {
+            return '' + this.ScheduleIntervalNumber;
+        } else {
+            return '';
+        }
     }
 
-    refreshDataFields() {
-        this.getAgentDetailForEscalation();
+    convertTimeToString() {
+        const hours = (this.ScheduleTime.getHours() % 12) ? this.ScheduleTime.getHours() % 12 : 12;
+        const minutes = this.ScheduleTime.getMinutes();
+        const seconds = this.ScheduleTime.getSeconds();
+        const suffix = (this.ScheduleTime.getHours() > 11) ? 'PM' : 'AM';
+        return '' +
+            (hours < 10 ? '0' : '') +
+            hours +
+            ':' +
+            (minutes < 10 ? '0' : '') +
+            minutes +
+            ':' +
+            (seconds < 10 ? '0' : '') +
+            seconds +
+            '' +
+            suffix;
+    }
+
+    setScheduleTime() {
+        if (this.OriginalTEscalationOptions.ScheduleInterval != '') {
+            let timeList = this.OriginalTEscalationOptions.ScheduleInterval.split(':');
+            if (this.OriginalTEscalationOptions.ScheduleType == 'Daily') {
+                this.convertStringToTime(timeList.slice(0));
+            } else if (this.OriginalTEscalationOptions.ScheduleType == 'Weekly') {
+                let i = 0;
+                this.ScheduleDay = this.daysList[Number.parseInt(timeList[i]) ? Number.parseInt(timeList[i]) : 0];
+                i++;
+                this.convertStringToTime(timeList.slice(1));
+            } else if (this.OriginalTEscalationOptions.ScheduleType == 'Monthly') {
+                let i = 0;
+                this.ScheduleDate = Number.parseInt(timeList[i++]);
+                this.convertStringToTime(timeList.slice(1));
+            } else if (this.OriginalTEscalationOptions.ScheduleType != 'Daily') {
+                this.ScheduleDay = '';
+                this.ScheduleTime = null;
+                this.ScheduleDate = 1;
+                this.ScheduleIntervalNumber = this.OriginalTEscalationOptions.ScheduleInterval ? Number.parseInt(this.OriginalTEscalationOptions.ScheduleInterval) : null;
+            } else {
+                this.ScheduleDay = '';
+                this.ScheduleTime = null;
+                this.ScheduleDate = 1;
+            }
+        }
+        this.queryData.dateRevisedDate = new Date(this.queryData.dateRevised);
+    }
+
+    convertStringToTime(timeList, i = 0) {
+        if (!timeList.length) return;
+        let hh;
+        let mm = 0;
+        let ss = 0;
+        if (timeList.length > i) {
+            hh = Number.parseInt(timeList[i]);
+        }
+        i++;
+        if (timeList.length > i) {
+            mm = Number.parseInt(timeList[i]);
+        }
+        i++;
+        if (timeList.length > i) {
+            ss = Number.parseInt(timeList[i]);
+            if (timeList[i].includes('PM')) {
+                hh = hh == 12 ? 12 : (hh + 12);
+            } else {
+                hh = hh == 12 ? 0 : hh;
+            }
+        }
+        i++;
+        this.ScheduleTime = new Date();
+        this.ScheduleTime.setHours(hh, mm, ss, 0);
     }
 
     showWarningMessage(message) {
         return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.recordEdited) {
+                    if (this.name != 'emailIntegrationEscalationController') {
+                        this.showWarningMessage('SAVE_DATA_WARNING');
+                    }
+                    event.preventDefault();
+                }
+                doLogout = false;
+
+                break;
+            default:
+                super.cleanup();
+                break;
+        }
+        return doLogout;
     }
 }
 

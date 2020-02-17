@@ -1,4 +1,4 @@
-// LINT_TAG D96876F3EB01DF288D9087D8920FCA26D063E31271C5A54C52DD7048086D9E6F
+// LINT_TAG 8A70199169E5D3DEBF6E2E92AB637A232CA49908563D106DBA9BBF43629245CC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../../grid/grid.controller';
@@ -8,6 +8,10 @@ import lodash from 'lodash';
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'ESCALATION';
+const AGENT_STATUS_OPTIONS = {
+    "ACTIVE":  'Active',
+    "STOPPED": 'Stopped'
+};
 
 class agentLogController extends EmailIntegrationEscalationController {
     constructor(dataService,  businessUnitSetupDomain, emailEscalationAgentLogService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -74,15 +78,10 @@ class agentLogController extends EmailIntegrationEscalationController {
             }
         });
         this.gridAgentLogConfig = this.getGridConfigs(this);
-        this.setAgentInfos();
         $scope.$on('INITIALIZE_ESCALATION_CRON', () => {
             this.setAgentInfos();
             this.refreshLogs();
         });
-    }
-
-    setAgentInfos() {
-        this.queryData = angular.copy(this.domain.agentData);
     }
 
     getGridConfigs(self) {
@@ -126,7 +125,7 @@ class agentLogController extends EmailIntegrationEscalationController {
                 .then(data => {
                     this.showWarningMessage(data.message);
                     if (data.messageType == 'INFO') {
-                        this.agentInfoListEscalation.agentStatus = 'RunOnce';
+                        this.domain.agentData.agentStatus = 'RunOnce';
                     }
                 });
         }
@@ -142,21 +141,43 @@ class agentLogController extends EmailIntegrationEscalationController {
         }
     }
 
-    // refreshDataFields() {
-    //     let params = {
-    //         "agentStatusPk": this.domain.agentData.agentStatusPk,
-    //         "businessUnit":  this.userData.businessUnit
-    //     };
-    //     this.dataService.getAgentInfo(params)
-    //         .then(result => result.data)
-    //         .then(data => {
-    //             if (data.message) {
-    //                 this.showWarningMessage(data.message);
-    //             } else if (data.agentInfoList && data.agentInfoList.length) {
-    //                 lodash.merge(this.domain.agentData, data.agentInfoList[0]);
-    //             }
-    //         });
-    // }
+    refreshDataFields() {
+        let params = {
+            "agentStatusPk": this.domain.agentData.agentStatusPk,
+            "businessUnit":  this.userData.businessUnit
+        };
+        this.emailEscalationAgentLogService.getAgentInfo(params)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (data.agentInfoList && data.agentInfoList.length) {
+                    lodash.merge(this.domain.agentData, data.agentInfoList[0]);
+                }
+            });
+    }
+
+    changeStatus() {
+        const agent = this.domain.agentData;
+
+        let params = {
+            "agentStatusPk":    agent.agentStatusPk,
+            "scheduleInterval": this.convertScheduleTimeToString(),
+            "scheduleType":     this.TEscalationOptions.ScheduleType,
+            "businessUnit":     this.userData.businessUnit,
+            "mrpType":          agent.mrpType,
+            "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
+        };
+
+        this.emailEscalationAgentLogService.changeAgentStatus(params)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.domain.agentData.agentStatus = agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED;
+                    this.getAgentDetailForEscalation();
+                }
+            });
+    }
 }
 
 export default agentLogController;

@@ -136,16 +136,6 @@
                     <input class="form-control" ng-disabled="true" ng-model="vm.agentInfoListEscalation.nextStartTime" />
                 </div>
             </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-12" style="text-align:right; padding-top:8px">
-                    <button class="btn btn-default"
-                        ng-click="vm.changeStatus()"
-                        ng-attr-title="{{vm.agentInfoListEscalation.agentStatus == 'Stopped' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}"
-                        ng-disabled="vm.screenIsViewOnly || vm.agentInfoListEscalation.agentStatus == 'RunOnce'">
-                        {{vm.agentInfoListEscalation.agentStatus == 'Stopped' || vm.agentInfoListEscalation.agentStatus == 'RunOnce' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}
-                    </button>
-                </div>
-            </div>
         </div>
     </div>
 </div>

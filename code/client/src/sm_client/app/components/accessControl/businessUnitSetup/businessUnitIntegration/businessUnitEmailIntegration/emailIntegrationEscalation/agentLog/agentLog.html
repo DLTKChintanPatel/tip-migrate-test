@@ -19,11 +19,11 @@
       </tipgrid>
     </div>
   </div>
-  <div class="row">
+  <div class="row pull-right">
     <div class="col-md-12 text-left">
       <button class="btn btn-default"
               ng-click="vm.changeStatus()"
-              ng-attr-title="{{vm.domain.agentData.agentStatus == 'Stopped' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}"
+              ng-attr-title="{{vm.domain.agentData.agentStatus == 'Stopped' || vm.domain.agentData.agentStatus == 'RunOnce' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}"
               ng-disabled="vm.screenIsViewOnly || vm.domain.agentData.agentStatus == 'RunOnce'"
       >{{vm.domain.agentData.agentStatus == 'Stopped' || vm.domain.agentData.agentStatus == 'RunOnce' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}</button>
       <button class="btn btn-default"
