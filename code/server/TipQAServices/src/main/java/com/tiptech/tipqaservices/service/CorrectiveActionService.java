@@ -1,4 +1,4 @@
-// LINT_TAG FBC63A58B01E8DB3B8462F15526B9CCB7152C30E3E16DD4A20877296E529D073
+// LINT_TAG 77E5219DA5B223E72EE262727F2C4F11083570550529A5FB3119A27D9B399755
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1971,6 +1971,7 @@ public class CorrectiveActionService extends BaseDAO {
                     return response;
                 }
                 CalineCaCo calineCaCoByA = correctiveActionDAO.getCalineCaCoByLetterA(req.getCasn(), req.getBusinessUnit(), "A");
+                correctObj.setProcessDateAppr(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 if (calineCaCoByA.getActionDueDate() != null) {
                     correctObj.setCaFlwActionDue(calineCaCoByA.getActionDueDate());

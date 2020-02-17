@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="792" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.6528925619834722"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="379"/>
+	<property name="ireport.y" value="226"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
@@ -89,24 +88,24 @@
 		<groupHeader>
 			<band height="64">
 				<rectangle>
-					<reportElement x="-10" y="5" width="180" height="20" backcolor="#CCCCCC" uuid="350c05c4-71b4-4466-8f0a-e00b7ad13fc2"/>
+					<reportElement x="-20" y="5" width="180" height="20" backcolor="#CCCCCC" uuid="350c05c4-71b4-4466-8f0a-e00b7ad13fc2"/>
 				</rectangle>
 				<textField isBlankWhenNull="false">
-					<reportElement x="-10" y="10" width="68" height="15" uuid="187a0726-0cc0-4323-b983-5420fbfa02a2"/>
+					<reportElement x="-20" y="10" width="68" height="15" uuid="187a0726-0cc0-4323-b983-5420fbfa02a2"/>
 					<textElement textAlignment="Center">
 						<font isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="80" y="10" width="90" height="15" uuid="0c00a1b0-f23f-4f07-813a-6d4913bc9117"/>
+					<reportElement positionType="Float" x="57" y="10" width="90" height="15" uuid="0c00a1b0-f23f-4f07-813a-6d4913bc9117"/>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{caStatus}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement positionType="Float" x="554" y="40" width="117" height="20" uuid="8c6dcbed-9107-4335-8f00-675b36fbde27"/>
+					<reportElement positionType="Float" x="520" y="30" width="108" height="20" uuid="8c6dcbed-9107-4335-8f00-675b36fbde27"/>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -116,7 +115,7 @@
 					<textFieldExpression><![CDATA[$P{groupBy}.equals( "caPn" ) ? "Supplier" : "Part Number"]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy">
-					<reportElement positionType="Float" x="90" y="30" width="100" height="29" uuid="624bf091-e823-4c4b-8994-173331913448"/>
+					<reportElement positionType="Float" x="80" y="30" width="100" height="29" uuid="624bf091-e823-4c4b-8994-173331913448"/>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -126,7 +125,7 @@
 					<textFieldExpression><![CDATA["Quantity Nonconforming"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement positionType="Float" x="-10" y="39" width="90" height="20" uuid="45296151-26aa-4e5b-9892-964a5a3f984a"/>
+					<reportElement positionType="Float" x="-20" y="39" width="90" height="20" uuid="45296151-26aa-4e5b-9892-964a5a3f984a"/>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -136,7 +135,7 @@
 					<textFieldExpression><![CDATA["CA Number"]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy">
-					<reportElement positionType="Float" x="200" y="30" width="234" height="29" uuid="95960a85-2466-4721-b0e1-090d1fdd94f9"/>
+					<reportElement positionType="Float" x="190" y="30" width="211" height="29" uuid="95960a85-2466-4721-b0e1-090d1fdd94f9"/>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -146,7 +145,7 @@
 					<textFieldExpression><![CDATA["Corrective Action Summary"]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy">
-					<reportElement positionType="Float" x="444" y="30" width="100" height="29" uuid="15870536-7cd6-4c48-bc74-8d8d4b6a6ac1"/>
+					<reportElement positionType="Float" x="416" y="30" width="89" height="29" uuid="15870536-7cd6-4c48-bc74-8d8d4b6a6ac1"/>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -156,7 +155,7 @@
 					<textFieldExpression><![CDATA["Date Revised"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement positionType="Float" x="681" y="40" width="130" height="20" uuid="417a2e0f-6eba-45e9-a37f-3a5db5d05fe8">
+					<reportElement positionType="Float" x="644" y="30" width="122" height="20" uuid="417a2e0f-6eba-45e9-a37f-3a5db5d05fe8">
 						<printWhenExpression><![CDATA[new Boolean($P{groupBy}.equals( "caPn" ))]]></printWhenExpression>
 					</reportElement>
 					<box>
@@ -223,42 +222,42 @@
 	<detail>
 		<band height="30" splitType="Stretch">
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="554" y="11" width="117" height="15" uuid="be62a960-b52b-47e5-9110-74221bf952e6"/>
+				<reportElement positionType="Float" x="520" y="10" width="108" height="15" uuid="be62a960-b52b-47e5-9110-74221bf952e6"/>
 				<textElement textAlignment="Center">
 					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{groupBy}.equals( "caPn" ) ? $F{caSupplier}  : $F{caPn}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="-10" y="10" width="90" height="15" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b"/>
+				<reportElement positionType="Float" x="-20" y="10" width="90" height="15" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b"/>
 				<textElement textAlignment="Center">
 					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{canumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="200" y="10" width="234" height="15" uuid="7a3c23c3-4313-4eb4-82c2-e2e069c120c8"/>
+				<reportElement positionType="Float" x="190" y="10" width="211" height="15" uuid="7a3c23c3-4313-4eb4-82c2-e2e069c120c8"/>
 				<textElement textAlignment="Center">
 					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{caSummary}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="90" y="10" width="100" height="15" uuid="86f9dffd-0690-429a-bdd6-3bea058e2537"/>
+				<reportElement positionType="Float" x="80" y="10" width="100" height="15" uuid="86f9dffd-0690-429a-bdd6-3bea058e2537"/>
 				<textElement textAlignment="Center">
 					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{caQtyNc}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="444" y="10" width="100" height="15" uuid="e130de54-c1db-4169-abbd-c5bb45c1fef9"/>
+				<reportElement positionType="Float" x="416" y="11" width="89" height="15" uuid="e130de54-c1db-4169-abbd-c5bb45c1fef9"/>
 				<textElement textAlignment="Center">
 					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="681" y="11" width="130" height="15" uuid="3d49abba-5ff4-4f09-a035-af1255a47197">
+				<reportElement positionType="Float" x="644" y="11" width="122" height="15" uuid="3d49abba-5ff4-4f09-a035-af1255a47197">
 					<printWhenExpression><![CDATA[new Boolean($P{groupBy}.equals( "caPn" ))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -271,12 +270,12 @@
 	<pageFooter>
 		<band height="34" splitType="Stretch">
 			<textField>
-				<reportElement x="670" y="9" width="80" height="20" uuid="9afec9d9-fd86-42b2-b9eb-6916dc13d1fb"/>
+				<reportElement x="628" y="10" width="80" height="20" uuid="9afec9d9-fd86-42b2-b9eb-6916dc13d1fb"/>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="750" y="9" width="40" height="20" uuid="fb774156-cb86-47d3-8cb6-2aeabae907d5"/>
+				<reportElement x="726" y="8" width="40" height="20" uuid="fb774156-cb86-47d3-8cb6-2aeabae907d5"/>
 				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy h:mm a">

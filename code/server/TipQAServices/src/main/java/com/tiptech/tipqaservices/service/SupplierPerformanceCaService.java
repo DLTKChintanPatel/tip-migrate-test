@@ -1,4 +1,4 @@
-// LINT_TAG 4D67EC2ADE6EB75CD57D0D51E96555B244FEA55DF029795B4AE7524CE6E3E959
+// LINT_TAG E4B2EC1FFDD5DBF0D7E7F771C53D9F0AE290B926CCE3D27F87724DB3EEF1623F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,15 +142,15 @@ public class SupplierPerformanceCaService {
         }
         List<SupplierCaTransaction> resultListLateResponse = new ArrayList<>();
         if ((!isNull(srSetup.getCaLateFlwPnts()) && srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0)) {
-            resultListLateResponse = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.LATE_RESPONSE);
+            resultListLateResponse = resultListCaCreated;
         }
         List<SupplierCaTransaction> resultListLateAction = new ArrayList<>();
         if((!isNull(srSetup.getCaLatePoints()) && srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
-            resultListLateAction = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION); 
+            resultListLateAction = resultListCaCreated;
         }
         List<SupplierCaTransaction> resultListLateActionInTask = new ArrayList<>();
         if("T".equals(srSetup.getIncludeLateTasks())) {
-            resultListLateActionInTask = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION_IN_TASK);
+            resultListLateActionInTask = resultListCaCreated;
         }
         
         if (!resultListCaCreated.isEmpty() || !resultListLateResponse.isEmpty() || !resultListLateAction.isEmpty() || !resultListLateActionInTask.isEmpty()) {
