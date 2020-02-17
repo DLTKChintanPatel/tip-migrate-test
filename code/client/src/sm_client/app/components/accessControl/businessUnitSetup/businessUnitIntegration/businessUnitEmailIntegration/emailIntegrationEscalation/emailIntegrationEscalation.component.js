@@ -1,7 +1,7 @@
-// LINT_TAG C9786C404954E369C14DF65C18455CA0891D8D50E443923BD9A16B256289EA31
+// LINT_TAG 8C8CA0DA17F1315FA437932A298F8F020BAEF2CCAE48A54A3491022EAF4D9E4E
 'use strict';
 import template from './emailIntegrationEscalation.html!text';
-import controller from './emailIntegrationEscalation.controller';
+import controller from './emailIntegrationEscalationState.controller';
 
 let emailIntegrationEscalationComponent = function () {
     return {
