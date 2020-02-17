@@ -1,4 +1,4 @@
-// LINT_TAG BD010C1A5A6A6F1B2FE8429E7A8AF594FD46482FFB9666B57F32AFD40FE38B16
+// LINT_TAG 7281B29516614E4931A6A76C8095E8281E8129DE66DBA5590D1620581024CF7F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -150,7 +150,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         String agentName = "Escalation";
 
         try {
-            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+//            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
             logger.debug("processAgentEscalationForNc");
             processAgentEscalationForNc(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForNcTaskPlanning");
@@ -173,7 +173,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             response = false;
         } finally {
             agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
+//            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Escalation");
         }
         logger.debug("processAgentEscalation return");
         return response;
@@ -334,7 +334,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 try {
                                     agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for NonconformRecord  : " + record.getNcsn() +" .",
+                                            "Started to send email for NonconformRecord  : " + record.getNcsn() +".",
                                             logs);
                                     emailResponse = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, true, true);
                                     if(emailResponse != null && emailResponse.isSentSuccess()){
@@ -372,7 +372,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             try {
                                 agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for NonconformRecord  : " + record.getNcsn() +" .",
+                                            "Started to send email for NonconformRecord  : " + record.getNcsn() +".",
                                             logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, false, false); 
                                 if(emailResponse != null && emailResponse.isSentSuccess()){
@@ -451,7 +451,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                               try {
                                agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for AmRecord : " + record.getAmsn() +" .",
+                                            "Started to send email for AmRecord : " + record.getAmsn() +".",
                                             logs);
                                 emailResponseAssigned = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false);
                                 if(emailResponseAssigned != null && emailResponseAssigned.isSentSuccess()){
@@ -486,7 +486,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                               try {
                                agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for AmRecord  " + record.getAmsn() +" .",
+                                            "Started to send email for AmRecord  " + record.getAmsn() +".",
                                             logs);
                                 emailResponseAudited = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false);
                                 
@@ -559,7 +559,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     try {
                                         agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for EscRecord : " + recordEsc.getEscsn() +" .",
+                                            "Started to send email for AmRecord : " + recordEsc.getAmsn() +".",
                                             logs);
                                         emailResponseEscalation = notificationTemplateService.writeEmailRecordForAm(recordEsc, templateDescription, null, true, true);
                                         if(emailResponseEscalation != null && emailResponseEscalation.isSentSuccess()){
@@ -600,7 +600,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     try {
                                         agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for AmRecord : " + record.getAmsn() +" .",
+                                            "Started to send email for AmRecord : " + record.getAmsn() +".",
                                             logs);
                                         emailResponseWarnUser = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false); 
                                         if(emailResponseWarnUser != null && emailResponseWarnUser.isSentSuccess()){
@@ -668,7 +668,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                         String templateDescription = ncTypeHist.getNotiTempltWarnUser();
                         agentLog.addAgentLogDetails(agentInfo, logId,
                                 EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Started to send email for NonconformRecord : " + nonconformRecord.getNcsn() +" .",
+                                "Started to send email for NonconformRecord : " + nonconformRecord.getNcsn() +".",
                                 logs);
                         emailResponse = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, true, false, record.getAssignTo());
                         if(emailResponse != null && emailResponse.isSentSuccess()){
@@ -700,7 +700,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     String templateDescription = ncTypeHist.getNotiTempltEscalation();
                     agentLog.addAgentLogDetails(agentInfo, logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Started to send email for NonconformRecord : " + nonconformRecord.getNcsn() +" .",
+                            "Started to send email for NonconformRecord : " + nonconformRecord.getNcsn() +".",
                             logs);
                     emailResponse = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, false, true, record.getAssignTo());
                     if(emailResponse != null && emailResponse.isSentSuccess()){
@@ -766,7 +766,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     try {
                                         agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for CaRecord : " + record.getCasn() +" .",
+                                            "Started to send email for CaRecord : " + record.getCasn() +".",
                                             logs);
                                         emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, null, true, true);
                                         if(emailResponse != null && emailResponse.isSentSuccess()){
@@ -809,7 +809,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     try {
                                         agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for CaRecord :" + record.getCasn() +" .",
+                                            "Started to send email for CaRecord :" + record.getCasn() +".",
                                             logs);
                                         emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, null, false, false); 
                                         if(emailResponse != null && emailResponse.isSentSuccess()){
@@ -905,7 +905,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 try {
                                     agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for ChRecord : " + chIdentRecord.getChsn() +" .",
+                                            "Started to send email for ChRecord : " + chIdentRecord.getChsn() +".",
                                             logs);
                                     emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, true);
                                     if(emailResponse != null && emailResponse.isSentSuccess()){
@@ -938,7 +938,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             try {
                                 agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for ChRecord : " + record.getChsn() +" .",
+                                            "Started to send email for ChRecord : " + record.getChsn() +".",
                                             logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, false, false); 
                                 if(emailResponse != null && emailResponse.isSentSuccess()){
@@ -1012,7 +1012,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 try {
                                     agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for DmRecord : " + record.getDmsn() +" .",
+                                            "Started to send email for DmRecord : " + record.getDmsn() +".",
                                             logs);
                                     emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, null, true, true);
                                     if(emailResponse != null && emailResponse.isSentSuccess()){
@@ -1045,7 +1045,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             try {
                                 agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for NonconformRecord : " + record.getDmsn() +" .",
+                                            "Started to send email for NonconformRecord : " + record.getDmsn() +".",
                                             logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, null, false, false);
                                 if(emailResponse != null && emailResponse.isSentSuccess()){
