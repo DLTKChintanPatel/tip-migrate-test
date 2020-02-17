@@ -1,4 +1,4 @@
-// LINT_TAG 5E0D234F1EF175411F7B0F240A2E94FDD2878E312B0A28D821FC3065871B7006
+// LINT_TAG 5A5346D0572EB0536095F0B8EC0D4DF570668168184D0BCD0A251AC756C04FD
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -97,13 +97,13 @@ class caEscalationListController extends caEscalationController {
             $log.info('onSelectionChanged', e);
             self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.selectedRowsData[0]);
             self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(e.selectedRowsData[0])];
-            let scrollToRow = self.domain.selectedEscalationIndex ;
+            /*let scrollToRow = self.domain.selectedEscalationIndex ;
             let gridInstance = getGridInstance(this.gridListContainer);
             var pageSize = gridInstance.pageSize();
             var pageIndex = Math.floor(scrollToRow / pageSize) + ((scrollToRow % pageSize) ? 0 : -1);
             if (pageIndex !== gridInstance.pageIndex()) {
                 gridInstance.pageIndex(pageIndex);
-            }
+            }*/
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);

@@ -296,10 +296,12 @@ class NcIdentificationController extends NonconformanceController {
                         this.loadNcIdentificationData();
                         this.getWorkOrder();
                         this.getAssociatedWo();
+                        this.serialMasterList = this.ncData.serialMaster;
                     }
                 });
         } else {
             this.ncData = this.domain.getNcData();
+            this.serialMasterList = this.ncData.serialMaster;
             this.ncsn = this.ncData.ncsn;
             this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
             this.setHoldRelData();
