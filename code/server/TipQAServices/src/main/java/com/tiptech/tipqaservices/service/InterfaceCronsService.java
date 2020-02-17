@@ -1,4 +1,4 @@
-// LINT_TAG 87C65FD2DCA8A6DF58DE4BBEB248AF4B74086676A63B436103F0CC32D088C992
+// LINT_TAG 1A6F1E6304BED0A6675500ECC59686FF95AC90490F8B9D740E9BC81381C17D19
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -253,29 +253,29 @@ public class InterfaceCronsService extends InterfaceERPService {
         return response;
     }
     
-    private int getEscNotifyByCaStatus(CaTypeHistDTO caTypeHist, String caStatus){
-        int response = 0;
-        switch(caStatus){
-            case "NEW":
-                response = caTypeHist.getEscNotifyNew()  != null ? caTypeHist.getEscNotifyNew() : 0;
-                break;
-            case "WCA":
-                response = caTypeHist.getEscNotifyWca() != null ? caTypeHist.getEscNotifyWca() : 0;
-                break;
-            case "WA":
-                response = caTypeHist.getEscNotifyWa() != null ? caTypeHist.getEscNotifyWa() : 0;
-                break;
-            case "WFL":
-                response = caTypeHist.getEscNotifyWfl() != null ? caTypeHist.getEscNotifyWfl() : 0;
-                break;
-            case "WCL":
-                response = caTypeHist.getEscNotifyWcl() != null ? caTypeHist.getEscNotifyWcl() : 0;
-                break;
-            default:
-                break;
-        }
-        return response;
-    }
+//    private int getEscNotifyByCaStatus(CaTypeHistDTO caTypeHist, String caStatus){
+//        int response = 0;
+//        switch(caStatus){
+//            case "NEW":
+//                response = caTypeHist.getEscNotifyNew()  != null ? caTypeHist.getEscNotifyNew() : 0;
+//                break;
+//            case "WCA":
+//                response = caTypeHist.getEscNotifyWca() != null ? caTypeHist.getEscNotifyWca() : 0;
+//                break;
+//            case "WA":
+//                response = caTypeHist.getEscNotifyWa() != null ? caTypeHist.getEscNotifyWa() : 0;
+//                break;
+//            case "WFL":
+//                response = caTypeHist.getEscNotifyWfl() != null ? caTypeHist.getEscNotifyWfl() : 0;
+//                break;
+//            case "WCL":
+//                response = caTypeHist.getEscNotifyWcl() != null ? caTypeHist.getEscNotifyWcl() : 0;
+//                break;
+//            default:
+//                break;
+//        }
+//        return response;
+//    }
     
     private int getEscNotifyBydDmStatus(DmTypeHist dmTypeHist, String dmStatus){
         int response = 0;
@@ -579,65 +579,65 @@ public class InterfaceCronsService extends InterfaceERPService {
                   for(ProcessAgentEscalationCaDTO record : correctiveList){
                     Correct correctRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
                     CaTypeHistDTO caTypeHist = caTypeDAO.getCaTypeHistDTO(correctRecord.getCaType(), correctRecord.getTypeRev(), buList);
-                    if(caTypeHist == null){
-                       caTypeHist = new CaTypeHistDTO(); 
+                    if (caTypeHist == null) {
+                        caTypeHist = new CaTypeHistDTO();
                     }
                     EmailResponseDTO emailResponse = null;
-                    Date compareDateWarnUser = dateUtils.addDay(currentDate, getEscNotifyByCaStatus(caTypeHist, caStatus));
-                    if (record.getActionDate() != null && record.getActionDate().compareTo(compareDateWarnUser) == -1) {
-                        Date dateEscalationDue = dateUtils.addDay(currentDate, getEscOverdueByCaStatus(caTypeHist, caStatus));
-                            if (correctRecord.getNextEscDate() != null && correctRecord.getNextEscDate().compareTo(dateEscalationDue) == -1) {
-                                if (!StringHelper.isNullorEmpty(correctRecord.getLastEscLoginid())) { // 39589: If the LAST_ESC_LOGINID is populated with a login ID, then the "ESCALATE" email template shall be used
-                                    String templateDescription = caTypeHist.getNotiTempltEscalation();
-                                    try {
-                                        emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, null, true, true);
-                                        if(emailResponse != null && emailResponse.isSentSuccess()){
-                                            if(emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
-                                                clearEscFieldsForCA(correctRecord); // 39589: if there is no AC_IDS_BUM.SUPERVISOR then the email and date next escalation will stop
-                                            } else {
-                                                AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), correctRecord.getBusinessUnit());
-                                                if(StringHelper.isNullorEmpty(acIdsBum.getSupervisor())){
-                                                    clearEscFieldsForCA(correctRecord);
-                                                } else {
-                                                    correctRecord.setNextEscDate(dateEscalationDue);
-                                                    correctRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
-                                                }
-                                            }
-                                            correctRecord.setRevision(correctRecord.getRevision() + 1);
-                                            correctRecord.setDateModified(new Date());
-                                            correctRecord.setWhoModified("system");
-                                            correctiveActionDAO.updateCaRecord(correctRecord);
+//                    Date compareDateWarnUser = dateUtils.addDay(currentDate, getEscNotifyByCaStatus(caTypeHist, caStatus));
+//                    if (record.getActionDate() != null && record.getActionDate().compareTo(compareDateWarnUser) == -1) { // nextEscDue will be set when CA updated/created; no need to check
+                    Date dateEscalationDue = dateUtils.addDay(currentDate, getEscOverdueByCaStatus(caTypeHist, caStatus));
+                    if (correctRecord.getNextEscDate() != null && correctRecord.getNextEscDate().compareTo(currentDate) < 1) { 
+                        // 39589: If the record being evaluated NEXT_ESC_DATE <= he current escalation cron runtime, then the record is a candidate for an email to be sent
+                        if (!StringHelper.isNullorEmpty(correctRecord.getLastEscLoginid())) { // 39589: If the LAST_ESC_LOGINID is populated with a login ID, then the "ESCALATE" email template shall be used
+                            String templateDescription = caTypeHist.getNotiTempltEscalation();
+                            try {
+                                emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, null, true, true);
+                                if (emailResponse != null && emailResponse.isSentSuccess()) {
+                                    if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
+                                        clearEscFieldsForCA(correctRecord); // 39589: if there is no AC_IDS_BUM.SUPERVISOR then the email and date next escalation will stop
+                                    } else {
+                                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), correctRecord.getBusinessUnit());
+                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                            clearEscFieldsForCA(correctRecord);
+                                        } else {
+                                            correctRecord.setNextEscDate(dateEscalationDue);
+                                            correctRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
                                         }
-                                    } catch (Exception ex) {
-                                        java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                                     }
-                                } else { // 39589: If the LAST_ESC_LOGINID is <NULL> (blank) then the "WARN" email template shall be used
-                                    String templateDescription = caTypeHist.getNotiTempltWarnUser();
-                                    try {
-                                        emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, null, false, false); 
-                                        if(emailResponse != null && emailResponse.isSentSuccess()){
-                                            if(emailResponse.getLastSuccessfulSentId() != null) {
-                                                AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), correctRecord.getBusinessUnit()); 
-                                                if(StringHelper.isNullorEmpty(acIdsBum.getSupervisor())){
-                                                    clearEscFieldsForCA(correctRecord);
-                                                } else {
-                                                    correctRecord.setNextEscDate(dateEscalationDue);
-                                                    correctRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
-                                                }
-                                                
-                                            } else {
-                                                clearEscFieldsForCA(correctRecord);
-                                            }
-                                            correctRecord.setRevision(correctRecord.getRevision() + 1);
-                                            correctRecord.setDateModified(new Date());
-                                            correctRecord.setWhoModified("system");
-                                            correctiveActionDAO.updateCaRecord(correctRecord);
-                                        }
-                                    } catch (Exception ex) {
-                                        java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
-                                    }
+                                    correctRecord.setRevision(correctRecord.getRevision() + 1);
+                                    correctRecord.setDateModified(new Date());
+                                    correctRecord.setWhoModified("system");
+                                    correctiveActionDAO.updateCaRecord(correctRecord);
                                 }
+                            } catch (Exception ex) {
+                                java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                             }
+                        } else { // 39589: If the LAST_ESC_LOGINID is <NULL> (blank) then the "WARN" email template shall be used
+                            String templateDescription = caTypeHist.getNotiTempltWarnUser();
+                            try {
+                                emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, null, true, false);
+                                if (emailResponse != null && emailResponse.isSentSuccess()) {
+                                    if (emailResponse.getLastSuccessfulSentId() != null) {
+                                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), correctRecord.getBusinessUnit());
+                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                            clearEscFieldsForCA(correctRecord);
+                                        } else {
+                                            correctRecord.setNextEscDate(dateEscalationDue);
+                                            correctRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                        }
+
+                                    } else {
+                                        clearEscFieldsForCA(correctRecord);
+                                    }
+                                    correctRecord.setRevision(correctRecord.getRevision() + 1);
+                                    correctRecord.setDateModified(new Date());
+                                    correctRecord.setWhoModified("system");
+                                    correctiveActionDAO.updateCaRecord(correctRecord);
+                                }
+                            } catch (Exception ex) {
+                                java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                            }
+                        }
                     }
                 }
             }
