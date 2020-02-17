@@ -297,7 +297,7 @@ class RISkipLotController extends ReceivingInspectionController {
         params.lotResultText = this.resultText ? this.resultText.trim() : "";
         params.attachmentGrp = this.attachmentGrp;
         params.printLabels = this.misc.labelPrint;
-        // Added Server side validation 
+        // Added Server side validation to be consiatant with validation on other places in RI
         // if (this.domain.riSetup.reqInspectorAttach == "T" && (!this.attachmentGrp || this.attachmentGrp == 0)) {
         //     this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT;
         //     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
