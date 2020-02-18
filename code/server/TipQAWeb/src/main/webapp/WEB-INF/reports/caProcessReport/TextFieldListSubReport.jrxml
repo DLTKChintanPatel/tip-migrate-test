@@ -10,7 +10,7 @@
 	<field name="_THIS" class="java.lang.String"/>
 	<detail>
 		<band height="15" splitType="Stretch">
-			<textField isStretchWithOverflow="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="0" width="595" height="15" isPrintWhenDetailOverflows="true" uuid="d75ec94d-02d7-435d-bdef-0e17684fd66c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
