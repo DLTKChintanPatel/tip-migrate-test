@@ -1,4 +1,4 @@
-// LINT_TAG 2B3D8BC4B7A9F49C4450A6AAC4D7EEA5787FFC4E7C9E91556EA7654EB77C8F10
+// LINT_TAG 33B0B87AEB5AEDCF3F3D3445D2FCD970B2FCCA0F5435321C66BE2BC58053B13F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3551,12 +3551,14 @@ public class CommonCodeMaintService {
         if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
+        
+        List<String> securityGroups = userInfo.getSecurityGroups();
 
         String active = "A";
         if(StringUtils.isNotEmpty(req.getrStatus())) {
             active = req.getrStatus();
         }
-        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType());
+        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups);
 
         List<GtMasterResponseDTO> reslist = new ArrayList<>();
 
