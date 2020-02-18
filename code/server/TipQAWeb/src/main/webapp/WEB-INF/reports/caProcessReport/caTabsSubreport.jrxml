@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caCreatePredispSubreport4" pageWidth="555" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caCreatePredispSubreport4" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
 	<parameter name="descriptionLabel1" class="java.lang.String"/>
 	<parameter name="descriptionLabel2" class="java.lang.String"/>
 	<parameter name="descriptionLabel3" class="java.lang.String"/>
@@ -59,7 +61,7 @@
 				<textFieldExpression><![CDATA["Letter " + $F{letter}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="0" y="35" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="d534ef36-c22d-4c9f-89e4-94010f474710">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="34" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="d534ef36-c22d-4c9f-89e4-94010f474710">
 					<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -124,7 +126,7 @@
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attachmentNames4})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["TextFieldListSubReport.jasper"]]></subreportExpression>
 			</subreport>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="0" y="95" width="555" height="15" backcolor="#CCCCCC" uuid="683a70d7-9f63-42e1-a244-f9acb742e020">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($P{sectionHeading2} != null && $F{letterContents2}.isEmpty() == false)]]></printWhenExpression>
@@ -178,7 +180,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{descriptionLabel2}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="0" y="195" width="555" height="15" backcolor="#CCCCCC" uuid="6b862830-e39a-4aa8-be17-d62cb48c07f2">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($P{sectionHeading3} != null)]]></printWhenExpression>
@@ -232,7 +234,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{descriptionLabel3}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="0" y="295" width="555" height="15" backcolor="#CCCCCC" uuid="eb3d2137-614d-4ab7-943f-da77e1fdc3f3">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($P{sectionHeading4} != null)]]></printWhenExpression>

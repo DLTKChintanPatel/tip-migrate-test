@@ -1,10 +1,9 @@
-// LINT_TAG DDF23B3B6F513960FC2B5C894492EFDB4A88B07D840791AE06D69751ECE0C3D7
+// LINT_TAG 51F6BDBB7859A024C036A55ADCBCFC8C0862DBFC36A3F6FE806E66679F379127
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
-import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetailAudit;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeaderAudit;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanHist;
@@ -95,6 +94,7 @@ public class AuditTrailService {
         caHistTables.put(CorrectHist.class, "casn");
         addMemoAttach(CorrectHist.class.getSimpleName(), "FOLLOW_UP_COMMENTS", "followupMtsn", "attachGrpFlw");
         addMemoAttach(CorrectHist.class.getSimpleName(), "EFFECTIVENESS_COMMENTS", "effectMtsn", "effectAttachmentGrp");
+        addMemoAttach(CorrectHist.class.getSimpleName(), "APPROVAL_COMMENTS", "approvalMtsn", "attachGrpAppr");
         caHistTables.put(CalineDHist.class, "casn");
         addMemoAttach(CalineDHist.class.getSimpleName(), "DISCREPANCY_DESCRIPTION", "discrepMtsn", "attachmentGrp");
         addMemoAttach(CalineDHist.class.getSimpleName(), "ERA_COMMENTS", "eraMtsn", "eraAttachmentGrp");
@@ -104,7 +104,7 @@ public class AuditTrailService {
         addMemoAttach(CalineCaCoHist.class.getSimpleName(), "ROOT_CAUSE_ANALYSIS", "causeMtsn", "attachGrpCause");
         addMemoAttach(CalineCaCoHist.class.getSimpleName(), "CORRECTIVE_ACTION_DESCRIPTION", "correctMtsn", "attachGrpCa");
         addMemoAttach(CalineCaCoHist.class.getSimpleName(), "PREVENTIVE_ACTION_DESCRIPTION", "preventMtsn", "attachGrpPa");
-        caHistTables.put(CaAppr.class, "casn");
+//        caHistTables.put(CaAppr.class, "casn");
 //        caHistTables.put(CaFollowupHist.class, "casn");
         caHistTables.put(CaTaskPlanHist.class, "casn");
         addMemoAttach(CaTaskPlanHist.class.getSimpleName(), "CA_PA_DESCRIPTION", "taskPlanMtsn", "attachGrpTaskPlan");

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="752" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -57,52 +57,52 @@
 	<detail>
 		<band height="24" splitType="Stretch">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="2" y="0" width="178" height="20" uuid="ca58ca8b-02da-4fd6-85a9-586b1750a294"/>
+				<reportElement x="0" y="0" width="167" height="20" uuid="ca58ca8b-02da-4fd6-85a9-586b1750a294"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{assetNum}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yyyy" isBlankWhenNull="true">
-				<reportElement x="185" y="0" width="63" height="20" uuid="8f1c699b-f042-46ee-8bd6-3f91ceb8a8e4"/>
+				<reportElement x="167" y="0" width="63" height="20" uuid="8f1c699b-f042-46ee-8bd6-3f91ceb8a8e4"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{dateLastMaintained}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
-				<reportElement x="253" y="0" width="62" height="20" uuid="ab4f4b76-f415-4a18-a2a0-70da70b0bd11"/>
+				<reportElement x="230" y="0" width="62" height="20" uuid="ab4f4b76-f415-4a18-a2a0-70da70b0bd11"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{dateStarted}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
-				<reportElement x="319" y="0" width="62" height="20" uuid="04577bd7-1037-4d04-9232-a10127709687"/>
+				<reportElement x="292" y="0" width="62" height="20" uuid="04577bd7-1037-4d04-9232-a10127709687"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{dateCompleted}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
-				<reportElement x="384" y="0" width="79" height="20" uuid="ca0902c6-b969-4835-b34f-28371cbd1241"/>
+				<reportElement x="354" y="0" width="79" height="20" uuid="ca0902c6-b969-4835-b34f-28371cbd1241"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{dateNextMaintenanceDue}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="468" y="0" width="58" height="20" uuid="9dbf15a9-8b3f-48dc-b1cd-b65d75b4cb18"/>
+				<reportElement x="433" y="0" width="58" height="20" uuid="9dbf15a9-8b3f-48dc-b1cd-b65d75b4cb18"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{startEmployee}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="534" y="0" width="57" height="20" uuid="055b4702-f444-41b4-88da-9868d2c7a668"/>
+				<reportElement x="494" y="0" width="57" height="20" uuid="055b4702-f444-41b4-88da-9868d2c7a668"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{finishEmployee}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="593" y="0" width="90" height="20" uuid="7eb60193-14e4-41db-8fc0-866578703138"/>
+				<reportElement x="551" y="0" width="90" height="20" uuid="7eb60193-14e4-41db-8fc0-866578703138"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{pmType}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="688" y="0" width="44" height="20" uuid="aa20959d-6289-4c25-ab0b-47d598e0d792"/>
+				<reportElement x="641" y="0" width="44" height="20" uuid="aa20959d-6289-4c25-ab0b-47d598e0d792"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="735" y="0" width="69" height="20" uuid="25aa7bd0-b869-4c8b-acac-8a452ca71f61"/>
+				<reportElement x="685" y="0" width="69" height="20" uuid="25aa7bd0-b869-4c8b-acac-8a452ca71f61"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{ncNumber}]]></textFieldExpression>
 			</textField>
