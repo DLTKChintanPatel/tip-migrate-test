@@ -50,8 +50,8 @@
 	<background>
 		<band splitType="Stretch"/>
 	</background>
-	<title>
-		<band height="50">
+	<pageHeader>
+		<band height="25">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="207" y="0" width="342" height="20" backcolor="#A1A1A1" uuid="69f0974d-874a-4a7a-b930-1c099f38c31a"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
@@ -60,11 +60,11 @@
 				<textFieldExpression><![CDATA["Corrective Action Process Listing Report"]]></textFieldExpression>
 			</textField>
 		</band>
-	</title>
+	</pageHeader>
 	<detail>
 		<band height="254" splitType="Stretch">
 			<componentElement>
-				<reportElement x="0" y="-2" width="752" height="256" uuid="7786bb05-503a-4b6a-991a-a7bcf3abad07">
+				<reportElement x="0" y="0" width="752" height="254" uuid="7786bb05-503a-4b6a-991a-a7bcf3abad07">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
