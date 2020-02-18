@@ -1,4 +1,4 @@
-// LINT_TAG 9B2FD54F4573D3394C051E74CC8DFCE598DB1C3DD7D80260A9D3F2642D0AE051
+// LINT_TAG 8E25EB600D2479A977DFA464B1BBE9860CCC6A0E05F9CC9C7122EBB6A8E21701
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4976,6 +4976,15 @@ public class NonconformanceDAO extends BaseDAO {
             newRelationForNc.setCaData(newCaDataListForNc);
             relationList.add(newRelationForNc);
         }
+
+        if(relationList.size() <= 0){
+            CaDataByNcNumber newEmptyRelationForNc = new CaDataByNcNumber();
+            List<CAdataForNcToCaReport> newEmptyCaDataListForNc = new ArrayList<>();
+            newEmptyRelationForNc.setNcNumber("");
+            newEmptyRelationForNc.setCaData(newEmptyCaDataListForNc);
+            relationList.add(newEmptyRelationForNc);
+        }
+
         NcToCaRelDataSourceDTO ncToCaRelationDataCollection = new NcToCaRelDataSourceDTO();
         ncToCaRelationDataCollection.setNcToCaRelationList(relationList);
         ncToCaRelationDataCollection.setQuery(sb.append("ORDER BY ncn.NCSN ASC").toString());
