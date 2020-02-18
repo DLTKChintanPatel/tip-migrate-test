@@ -1,5 +1,5 @@
 
-// LINT_TAG 1B50CFB80EABCB77BA977D22BF70E23E2BA0F13F7D5935522D30BC764A7DAB5C
+// LINT_TAG 73CB10339AB2E263C364DA370D2FD38AE6A7F6A9C6AB2A89BF14771CCEF460FD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.EmailNotificationSuccessOrErrorMessageDTO;
@@ -417,7 +418,11 @@ public class NotificationTemplateService {
     }
     
     private void approvalGroupLogins(org.hibernate.Session session, String apprGroup, String bu, Set<String> primaryLogins, Set<String> ccLogins, Map<String,String> emailByLogin, Map<String,String> nameByLogin, int level, boolean forceCC ) {
-        List<ApprovalGroupToLoginDTO> approvalGroupLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(session, apprGroup, "NC", bu, true, false);
+        approvalGroupLogins(session, apprGroup, bu, primaryLogins, ccLogins, emailByLogin, nameByLogin, level, forceCC, MODULE_NAME.NC);
+    }
+    
+    private void approvalGroupLogins(org.hibernate.Session session, String apprGroup, String bu, Set<String> primaryLogins, Set<String> ccLogins, Map<String,String> emailByLogin, Map<String,String> nameByLogin, int level, boolean forceCC, MODULE_NAME moduleName) {
+        List<ApprovalGroupToLoginDTO> approvalGroupLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(session, apprGroup, moduleName.toString(), bu, true, false);
         String login = "";
         if (Objects.nonNull(approvalGroupLogins)) { 
             for (ApprovalGroupToLoginDTO dto : approvalGroupLogins) {
@@ -425,7 +430,7 @@ public class NotificationTemplateService {
                 String fullName = "";
                 
                 if (TipUtils.isApprovalGroup(login) && level < 15) {
-                    approvalGroupLogins(session, login, bu, primaryLogins, ccLogins, emailByLogin, nameByLogin, level + 1, forceCC);
+                    approvalGroupLogins(session, login, bu, primaryLogins, ccLogins, emailByLogin, nameByLogin, level + 1, forceCC, moduleName);
                 } else if (!TipUtils.isApprovalGroup(login)) {
                     emailByLogin.put(login, dto.getEmail());
                     fullName = StringHelper.getConcatenatedString(dto.getFirstName(), dto.getLastName());
@@ -819,7 +824,7 @@ public class NotificationTemplateService {
             }
             String rtype = "U";
             if (TipUtils.isApprovalGroup(toId)) {
-                approvalGroupLogins(session, toId, dmRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false);
+                approvalGroupLogins(session, toId, dmRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false, MODULE_NAME.DM);
                 rtype = "G";
             } else {
                 primaryLogins.add(toId);
@@ -916,7 +921,7 @@ public class NotificationTemplateService {
             }
             String rtype = "U";
             if (TipUtils.isApprovalGroup(toId)) {
-                approvalGroupLogins(session, toId, caRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false);
+                approvalGroupLogins(session, toId, caRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false, MODULE_NAME.CA);
                 rtype = "G";
             } else {
                 primaryLogins.add(toId);
@@ -935,7 +940,7 @@ public class NotificationTemplateService {
             if (!toId.equals(caRecord.getCaWhoResp()) && !escalation) {
                 toId = caRecord.getCaWhoResp();
                 if (TipUtils.isApprovalGroup(toId)) {
-                    approvalGroupLogins(session, toId, caRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false);
+                    approvalGroupLogins(session, toId, caRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false, MODULE_NAME.CA);
                     rtype = "G";
                 } else {
                     primaryLogins.add(toId);
@@ -953,7 +958,7 @@ public class NotificationTemplateService {
             
             if (StringUtils.isNotEmpty(ccLoginId)) {
                 if (TipUtils.isApprovalGroup(ccLoginId)) {
-                    approvalGroupLogins(session, ccLoginId, caRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, true);
+                    approvalGroupLogins(session, ccLoginId, caRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, true, MODULE_NAME.CA);
                 } else {
                     ccLogins.add(ccLoginId);
                     AcIds acIds = businessUnitDAO.getAcIds(session, ccLoginId);
@@ -1465,7 +1470,7 @@ public class NotificationTemplateService {
                 }
                 String rtype = "U";
                 if (TipUtils.isApprovalGroup(toId)) {
-                    approvalGroupLogins(session, toId, chRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false);
+                    approvalGroupLogins(session, toId, chRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false, MODULE_NAME.CH);
                     rtype = "G";
                 } else {
                     primaryLogins.add(toId);
