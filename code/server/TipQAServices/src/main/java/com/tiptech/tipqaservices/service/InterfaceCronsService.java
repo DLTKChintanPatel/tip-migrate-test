@@ -1,4 +1,4 @@
-// LINT_TAG C55224FDDE9DCF3196BA4ADBE403CD1DF11DF3535D1F0855C1C443C7A636D653
+// LINT_TAG DDFA3907874518C00D4801337F52F0575075F326344187ADD7339AC0E6ED740E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -277,27 +277,6 @@ public class InterfaceCronsService extends InterfaceERPService {
 //        }
 //        return response;
 //    }
-    
-    private int getEscNotifyBydDmStatus(DmTypeHist dmTypeHist, String dmStatus){
-        int response = 0;
-        switch(dmStatus){
-            case "WE":
-                response = dmTypeHist.getEscNotifyWe()  != null ? dmTypeHist.getEscNotifyWe() : 0;
-                break;
-            case "WA":
-                response = dmTypeHist.getEscNotifyWa() != null ? dmTypeHist.getEscNotifyWa() : 0;
-                break;
-            case "WR":
-                response = dmTypeHist.getEscNotifyWr() != null ? dmTypeHist.getEscNotifyWr() : 0;
-                break;
-            case "REL":
-                response = dmTypeHist.getEscNotifyRel() != null ? dmTypeHist.getEscNotifyRel() : 0;
-                break;
-            default:
-                break;
-        }
-        return response;
-    }
 
     private void processAgentEscalationForNc(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
         List<String> ncStatusList = new ArrayList<>();
@@ -1017,6 +996,11 @@ public class InterfaceCronsService extends InterfaceERPService {
         chIdentRecord.setLastEscLoginid(null);
     }
     
+   public void clearEscFieldsForDm(DmDocument dmDocumentRecord) {
+        dmDocumentRecord.setNextEscDate(null);
+        dmDocumentRecord.setLastEscLoginid(null);
+    }
+   
     public void processAgentEscalationForDm(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
         List<String> dmStatusList = new ArrayList<>();
         dmStatusList.add("WE");
@@ -1044,25 +1028,35 @@ public class InterfaceCronsService extends InterfaceERPService {
                         dmTypeHist.setDmTypeExtHist(new DmTypeExtHist());
                     }
                     EmailResponseDTO emailResponse = null;
-                    Date compareDateWarnUser = dateUtils.addDay(currentDate, getEscNotifyBydDmStatus(dmTypeHist, dmStatus));
-                    if (record.getActionDate() != null && record.getActionDate().compareTo(compareDateWarnUser) == -1) {
-                        DmDocument dmEscalationRecord = dmDocumentDAO.getDmDocument(dmDocumentRecord.getBusinessUnit(), dmDocumentRecord.getDmsn(), dmDocumentRecord.getDmDocumentPk(), dmDocumentRecord.getDmTypeCode(), null, null);
-                        Date dateEscalationDue = dateUtils.addDay(currentDate, getEscOverdueByDmStatus(dmTypeHist, dmStatus));
-                        if(dmEscalationRecord != null){
-                            if (dmEscalationRecord.getNextEscDate() != null && dmEscalationRecord.getNextEscDate().compareTo(dateEscalationDue) == -1) {
-                                String templateDescription = dmTypeHist.getDmTypeExtHist().getNotiTempltEscalation();
-                                try {
-                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                    // Date compareDateWarnUser = dateUtils.addDay(currentDate, getEscNotifyBydDmStatus(dmTypeHist, dmStatus));
+                    Date dateEscalationDue = dateUtils.addDay(currentDate, getEscOverdueByDmStatus(dmTypeHist, dmStatus));
+                    if (dmDocumentRecord.getNextEscDate() != null && dmDocumentRecord.getNextEscDate().compareTo(currentDate) < 1) {
+                        if(!StringHelper.isNullorEmpty(dmDocumentRecord.getLastEscLoginid())) {
+                            String templateDescription = dmTypeHist.getDmTypeExtHist().getNotiTempltEscalation();
+                            try {
+                                agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                             "Started to send email for DmRecord : " + record.getDmsn() +".",
                                             logs);
-                                    emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, null, true, true);
-                                    if(emailResponse != null && emailResponse.isSentSuccess()){
-                                        dmDocumentRecord.setNextEscDate(dateEscalationDue);
-                                        dmDocumentRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
-                                        dmDocumentRecord.setRevision(dmDocumentRecord.getRevision() + 1);
-                                        dmDocumentDAO.saveOrUpdateDmDocumentRecord(dmDocumentRecord);
-                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, null, true, true);
+
+                                if(emailResponse != null && emailResponse.isSentSuccess()){
+                                    if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
+                                        clearEscFieldsForDm(dmDocumentRecord);
+                                    } else {
+                                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), dmDocumentRecord.getBusinessUnit());
+                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())){
+                                            clearEscFieldsForDm(dmDocumentRecord);
+                                        } else {
+                                            dmDocumentRecord.setNextEscDate(dateEscalationDue);
+                                            dmDocumentRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                        }
+                                    }
+                                    dmDocumentRecord.setRevision(dmDocumentRecord.getRevision() + 1);
+                                    dmDocumentRecord.setDateModified(currentDate);
+                                    dmDocumentRecord.setWhoModified("system");
+                                    dmDocumentDAO.saveOrUpdateDmDocumentRecord(dmDocumentRecord);
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
                                                 EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                                 "Email was sent successfully.",
                                                 logs);
@@ -1072,15 +1066,14 @@ public class InterfaceCronsService extends InterfaceERPService {
                                             "Email was not sent.",
                                             logs);
                                     }
-                                } catch (Exception ex) {
+                            } catch (Exception ex) {
                                     String stackTrace =  AgentUtil.getStackTraceMessage(ex);
                                     agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                             "InterfaceCronsService.processAgentEscalationForDm Exception evaluating Email Writing: "
                                             + ex.getMessage(),
                                             logs, stackTrace);
-                                    java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
-                                }
+                                java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                             }
                         } else{
                             String templateDescription = dmTypeHist.getDmTypeExtHist().getNotiTempltWarnUser();
@@ -1089,10 +1082,22 @@ public class InterfaceCronsService extends InterfaceERPService {
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                             "Started to send email for NonconformRecord : " + record.getDmsn() +".",
                                             logs);
-                                emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, null, false, false);
+                                emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, null, true, false);
                                 if(emailResponse != null && emailResponse.isSentSuccess()){
-                                    dmDocumentRecord.setNextEscDate(dateEscalationDue);
+                                    if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
+                                        clearEscFieldsForDm(dmDocumentRecord);
+                                    } else {
+                                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), dmDocumentRecord.getBusinessUnit());
+                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())){
+                                            clearEscFieldsForDm(dmDocumentRecord);
+                                        } else {
+                                            dmDocumentRecord.setNextEscDate(dateEscalationDue);
+                                            dmDocumentRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                        }
+                                    }
                                     dmDocumentRecord.setRevision(dmDocumentRecord.getRevision() + 1);
+                                    dmDocumentRecord.setDateModified(currentDate);
+                                    dmDocumentRecord.setWhoModified("system");
                                     dmDocumentDAO.saveOrUpdateDmDocumentRecord(dmDocumentRecord);
                                     agentLog.addAgentLogDetails(agentInfo, logId,
                                                 EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
