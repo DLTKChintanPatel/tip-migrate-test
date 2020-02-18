@@ -1,4 +1,4 @@
-// LINT_TAG 50403DBEA691FDB0B014F37270083F6D60BDB047B04A80027BA952239762D6FC
+// LINT_TAG 3B6497AC72DEBC535E1246EFA6BE714D973030FEF690431E9F6076EEEE643D7F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -325,7 +325,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         }
                                     }
                                     nonconformRecord.setRevision(nonconformRecord.getRevision() + 1);
-                                    nonconformRecord.setDateModified(new Date());
+                                    nonconformRecord.setDateModified(currentDate);
                                     nonconformRecord.setWhoModified("system");
                                     nonconformanceDAO.updateNonconformance(nonconformRecord);
 
@@ -370,7 +370,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         clearEscFieldsForNC(nonconformRecord);
                                     }
                                     nonconformRecord.setRevision(nonconformRecord.getRevision() + 1);
-                                    nonconformRecord.setDateModified(new Date());
+                                    nonconformRecord.setDateModified(currentDate);
                                     nonconformRecord.setWhoModified("system");
                                     nonconformanceDAO.updateNonconformance(nonconformRecord);
                                     agentLog.addAgentLogDetails(agentInfo, logId,
@@ -804,7 +804,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         }
                                     }
                                     correctRecord.setRevision(correctRecord.getRevision() + 1);
-                                    correctRecord.setDateModified(new Date());
+                                    correctRecord.setDateModified(currentDate);
                                     correctRecord.setWhoModified("system");
                                     correctiveActionDAO.updateCaRecord(correctRecord);
                                             agentLog.addAgentLogDetails(agentInfo, logId,
@@ -848,7 +848,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         clearEscFieldsForCA(correctRecord);
                                     }
                                     correctRecord.setRevision(correctRecord.getRevision() + 1);
-                                    correctRecord.setDateModified(new Date());
+                                    correctRecord.setDateModified(currentDate);
                                     correctRecord.setWhoModified("system");
                                     correctiveActionDAO.updateCaRecord(correctRecord);
                                         agentLog.addAgentLogDetails(agentInfo, logId,
