@@ -2,12 +2,12 @@
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
-import {openRITraceabilityModal} from '../RITraceability/RITraceability.controller';
+import { openRITraceabilityModal } from '../RITraceability/RITraceability.controller';
 
 var risl;
 class RISkipLotController extends ReceivingInspectionController {
     constructor(RISkipLotService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
-        super("RISkipLot", RISkipLotService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout, messageDialogBoxService)
+        super("RISkipLot", RISkipLotService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -15,17 +15,17 @@ class RISkipLotController extends ReceivingInspectionController {
         this.RISkipLotService = RISkipLotService;
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
-        
+
         this.inspectorsRemarksSettings = {
-            "isViewOnly": this.fieldReadOnly,
-            "moduleType": "RI",
+            "isViewOnly":          this.fieldReadOnly,
+            "moduleType":          "RI",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
         };
 
         this.misc = {};
@@ -33,7 +33,7 @@ class RISkipLotController extends ReceivingInspectionController {
 
         let self = this;
         risl = this;
-        
+
         this.scope.$on('RECEIVING_INSPECTION_SKIPLOT_LAYOUT', () => {
             this.getDefaultUIConfig();
             this.assignUILayoutDataSources(this.criticalView);
@@ -52,8 +52,8 @@ class RISkipLotController extends ReceivingInspectionController {
         this.sortableOptionsCriticalView = {
             "connectWith": '#RISkipLotParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -64,7 +64,7 @@ class RISkipLotController extends ReceivingInspectionController {
                             self.updateRIIdenntification(self);
                         }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
                 }
             }
@@ -77,12 +77,12 @@ class RISkipLotController extends ReceivingInspectionController {
     }
 
     getLocalDates() {
-        if(this.domain.skipMaster && this.domain.skipMaster.lastSkipDate) {
+        if (this.domain.skipMaster && this.domain.skipMaster.lastSkipDate) {
             this.misc.lastSkipDate = new Date(this.domain.skipMaster.lastSkipDate);
         } else {
             this.misc.lastSkipDate = null;
         }
-        if(this.domain.skipMaster && this.domain.skipMaster.lastInspection) {
+        if (this.domain.skipMaster && this.domain.skipMaster.lastInspection) {
             this.misc.lastInspection = new Date(this.domain.skipMaster.lastInspection);
         } else {
             this.misc.lastInspection = null;
@@ -93,7 +93,7 @@ class RISkipLotController extends ReceivingInspectionController {
         this.remarkWarned = false;
         this.printWarned = false;
         this.getLocalDates();
-        
+
         if (this.objectIsEmpty(this.domain.modifiedRiIdentRec) && !this.objectIsEmpty(this.domain.currentSelectedRI)) {
             let params = {};
             params.risn = this.domain.currentSelectedRI.risn;
@@ -121,167 +121,167 @@ class RISkipLotController extends ReceivingInspectionController {
     getDefaultUIConfig() {
         this.criticalView = [
             {
-                "id": "partNumber",
-                "elementType": "input",
-                "displayLabelID": "PART_NUMBER",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "partNumber",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "partNumber",
+                "elementType":             "input",
+                "displayLabelID":          "PART_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "bindValue":               "partNumber",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "partRevision",
-                "elementType": "input",
-                "displayLabelID": "PART_REVISION",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "partRevision",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "partRevision",
+                "elementType":             "input",
+                "displayLabelID":          "PART_REVISION",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "bindValue":               "partRevision",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "supplier",
-                "elementType": "input",
-                "displayLabelID": "SUPPLIER",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "maxlength": 255,
-                "bindValue": "supplier",
-                "ngChangeEventName": "",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "supplier",
+                "elementType":             "input",
+                "displayLabelID":          "SUPPLIER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":               255,
+                "bindValue":               "supplier",
+                "ngChangeEventName":       "",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "isDrilldown": true,
+                "isDrilldown":             true,
                 "drilldownClickEventName": "supplierDrillDownOpen"
             },
             {
-                "id": "siteCode",
-                "elementType": "input",
-                "displayLabelID": "SITE_CODE",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "siteCode",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "siteCode",
+                "elementType":             "input",
+                "displayLabelID":          "SITE_CODE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "bindValue":               "siteCode",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "manufacturer",
-                "elementType": "searchableinput",
-                "displayLabelID": "MANUFACTURER",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "manufacturer",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "manufacturer",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "MANUFACTURER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "bindValue":               "manufacturer",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "skipFrequency",
-                "elementType": "number",
-                "displayLabelID": "SKIP",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.skipMaster",
-                "bindValue": "skipFrequency",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "skipFrequency",
+                "elementType":             "number",
+                "displayLabelID":          "SKIP",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.skipMaster",
+                "bindValue":               "skipFrequency",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "lotsSkipped",
-                "elementType": "number",
-                "displayLabelID": "SKIP",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.skipMaster",
-                "bindValue": "lotsSkipped",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "lotsSkipped",
+                "elementType":             "number",
+                "displayLabelID":          "SKIP",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.skipMaster",
+                "bindValue":               "lotsSkipped",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "lastSkipDate",
-                "elementType": "datetime",
-                "displayLabelID": "DATE_LAST_SKIP",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "misc",
-                "bindValue": "lastSkipDate",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "lastSkipDate",
+                "elementType":             "datetime",
+                "displayLabelID":          "DATE_LAST_SKIP",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "misc",
+                "bindValue":               "lastSkipDate",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "lastInspection",
-                "elementType": "datetime",
-                "displayLabelID": "DATE_LAST_INSPECT",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "misc",
-                "bindValue": "lastInspection",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "lastInspection",
+                "elementType":             "datetime",
+                "displayLabelID":          "DATE_LAST_INSPECT",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "misc",
+                "bindValue":               "lastInspection",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "printLabels",
-                "elementType": "uicheckbox",
-                "displayLabelID": "PRINT_LABELS",
-                "isVisible": this.domain.riSetup.labelSn > 0 && this.userData.businessUnitObj.printCsvLblFile == "T",
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "misc",
-                "bindValue": "labelPrint",
-                "ngChangeEventName": "",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "printLabels",
+                "elementType":             "uicheckbox",
+                "displayLabelID":          "PRINT_LABELS",
+                "isVisible":               this.domain.riSetup.labelSn > 0 && this.userData.businessUnitObj.printCsvLblFile == "T",
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "misc",
+                "bindValue":               "labelPrint",
+                "ngChangeEventName":       "",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
         ];
@@ -297,29 +297,30 @@ class RISkipLotController extends ReceivingInspectionController {
         params.lotResultText = this.resultText ? this.resultText.trim() : "";
         params.attachmentGrp = this.attachmentGrp;
         params.printLabels = this.misc.labelPrint;
-        if(this.domain.riSetup.reqInspectorAttach == "T" && (!this.attachmentGrp || this.attachmentGrp == 0)) {
-            this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT;
-            this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        } else if(this.domain.riSetup.reqInspectorRemarks == "P" && !params.lotResultText) {
-            this.warningMessage = this.vari[0].INSPECT_REMARKS_HARD;
-            this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        } else if(this.domain.riSetup.reqInspectorRemarks == "M" && !params.lotResultText && !remarkWarned) {
-            this.warningMessage = this.vari[0].INSPECT_REMARKS_SOFT;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
-                if(clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.remarkWarned = true;
-                    this.clickSkip();
-                }
-            });
-            return;
-        }
-        if(this.misc.labelPrint) {
-            if(this.domain.riSetup.prmptBfLblPrint == "T" && !printWarned) {
+        // Added Server side validation to be consiatant with validation on other places in RI
+        // if (this.domain.riSetup.reqInspectorAttach == "T" && (!this.attachmentGrp || this.attachmentGrp == 0)) {
+        //     this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT;
+        //     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        //     return;
+        // } else if (this.domain.riSetup.reqInspectorRemarks == "P" && !params.lotResultText) {
+        //     this.warningMessage = this.vari[0].INSPECT_REMARKS_HARD;
+        //     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        //     return;
+        // } else if (this.domain.riSetup.reqInspectorRemarks == "M" && !params.lotResultText && !this.remarkWarned) {
+        //     this.warningMessage = this.vari[0].INSPECT_REMARKS_SOFT;
+        //     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
+        //         if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+        //             this.remarkWarned = true;
+        //             this.clickSkip();
+        //         }
+        //     });
+        //     return;
+        // }
+        if (this.misc.labelPrint) {
+            if (this.domain.riSetup.prmptBfLblPrint == "T" && !this.printWarned) {
                 this.warningMessage = this.vari[0].INSPECT_REMARKS_SOFT;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
-                    if(clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.printWarned = true;
                     } else {
                         this.misc.labelPrint = false;
@@ -330,8 +331,8 @@ class RISkipLotController extends ReceivingInspectionController {
                 return;
             }
         }
-        
-        this.parentscope.doSkipLot(params);
+
+        this.parentscope.doSkipLot(params, false);
     }
 
     openRITraceabilityModal() {
@@ -356,7 +357,6 @@ class RISkipLotController extends ReceivingInspectionController {
     canAddOrRemoveTraceability() {
         return (this.isSerialized() || this.isTraceControlled()) && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length;
     }
-
 }
 
 export function openRISkipLotModal() {
