@@ -1,4 +1,4 @@
-// LINT_TAG 89526878937780DD849FC7FC406BC4D30292D044A3FC26B8EB301D87DEE046D4
+// LINT_TAG 89CDB4C8F835A20A80E14DA9D0CC1F777C3966FDF7D92FCDC4A608C327E00ECF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -320,7 +320,7 @@ public class NonconformanceReportService {
         Session session = sessionFactory.getCurrentSession();
         
         if ("listOfAllNc".equals(request.getReportOption())) {
-            response = fillJasperReportForAllNc(session, request.getNcsnList(), request.getBusinessUnit());
+            response = fillJasperReportForAllNc(session, request.getNcsnList(), request.getBusinessUnit(), request.isShowSqlQueryOnReport());
         } else {
             String webAppContextPath = context.getRealPath("");
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
@@ -416,7 +416,7 @@ public class NonconformanceReportService {
         return response;
     }
     
-    public ReportResponseDTO fillJasperReportForAllNc(Session session, List<Long> ncsnList, String businessUnit) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    public ReportResponseDTO fillJasperReportForAllNc(Session session, List<Long> ncsnList, String businessUnit, boolean showSqlQuery) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, businessUnit);
         /* Fetching All NC Records */
         List<Nonconform> ncRecords = nonconformanceDAO.getNonconformance(session, ncsnList, businessUnitList);
@@ -427,6 +427,11 @@ public class NonconformanceReportService {
         /* Map to hold Jasper report Parameters */
         Map<String, Object> parameters = new HashMap<String, Object>();
         parameters.put("ItemDataSource", itemsJRBean);
+        String sqlString = "";
+        if(showSqlQuery) {
+            sqlString = nonconformanceDAO.getAllNcListQuery();
+        }
+        parameters.put("sqlString", sqlString);
 
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");

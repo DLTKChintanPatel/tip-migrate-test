@@ -1,4 +1,4 @@
-// LINT_TAG 8BC042130E2ABD2B46BB751C58BC102932492B1D41D1A4A23385D6BADC591F52
+// LINT_TAG 9B2FD54F4573D3394C051E74CC8DFCE598DB1C3DD7D80260A9D3F2642D0AE051
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5446,5 +5446,14 @@ public class NonconformanceDAO extends BaseDAO {
             response.add(dto);
         }
         return  response;
+    }
+
+    public String getAllNcListQuery() {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT NONCONFORM.* FROM NONCONFORM ");
+        sql.append("WHERE (NONCONFORM.BUSINESS_UNIT = :BU) ");
+        sql.append("AND (NONCONFORM.NCSN IN :ncSnList) ");
+        sql.append("ORDER BY NONCONFORM.NCSN");
+        return sql.toString();
     }
 }

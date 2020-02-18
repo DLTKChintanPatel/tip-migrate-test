@@ -52,7 +52,7 @@
 	<background>
 		<band splitType="Stretch"/>
 	</background>
-	<title>
+	<pageHeader>
 		<band height="44" splitType="Stretch">
 			<line>
 				<reportElement x="19" y="31" width="522" height="1" uuid="0343ccf4-029d-4675-8a77-113655637302"/>
@@ -63,7 +63,7 @@
 				<text><![CDATA[CA TO AM Relation]]></text>
 			</staticText>
 		</band>
-	</title>
+	</pageHeader>
 	<detail>
 		<band height="21" splitType="Stretch">
 			<textField isBlankWhenNull="true">
