@@ -1,4 +1,4 @@
-// LINT_TAG 433D6A43DA4681A79C52F7C04E2DF35C99B85BD7D575B8CF990B7B93A36BA294
+// LINT_TAG 7DBC7F563894E00D57E2EA5E261E309667C25AF7E3164569EB76D3B9B9D2BFE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4009,8 +4009,8 @@ public class CorrectiveActionDAO extends BaseDAO {
 	if(!isNullorEmpty(req.getCaSupplier())) {
             query.setParameter("caSupplier", req.getCaSupplier());
         }
-	if(!isNullorEmpty(req.getCaPo())) {
-            query.setParameter("getCaPo", req.getCaPo());
+	if(!isNullorEmpty(req.getCaSupplierPn())) {
+            query.setParameter("caSupPn", req.getCaSupplierPn());
         }
 	if(!isNullorEmpty(req.getCaPn())) {
             query.setParameter("caPn", req.getCaPn());
@@ -4142,7 +4142,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append(" AND  (CORRECT.WORK_CENTER = :workCenter) ");
         }
 	if(!isNullorEmpty(req.getCaProject())) {
-            sql.append(" AND  ((CORRECT.CA_PROJECT = :caProject) ");
+            sql.append(" AND  (CORRECT.CA_PROJECT = :caProject) ");
         }
         sql.append(" AND  (CORRECT.BUSINESS_UNIT = :businessUnit) ");
         sql.append(" AND  (CORRECT.CA_TYPE in(:caTypes)) ");
