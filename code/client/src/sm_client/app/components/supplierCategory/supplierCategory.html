@@ -337,7 +337,7 @@
                             </div>
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].QUAL_USES_DATE_REC}}" class="wrap-lablel" style="width:517px">{{vm.vari[0].QUAL_USES_DATE_REC}}</label>
-                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.qualUsesDateRec" ng-change="vm.updateField()" ng-disabled="">
+                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.qualUsesDateRec" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                             </div>
                             <div class="row">
                                 <div class="col-sm-6 col-md-6">
