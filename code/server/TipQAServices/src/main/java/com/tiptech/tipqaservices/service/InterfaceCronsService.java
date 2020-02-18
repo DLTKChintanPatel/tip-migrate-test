@@ -1,4 +1,4 @@
-// LINT_TAG 59370EE2D2ADE71A5D760ED4BA03FA3401CD940D811C4CF6B6B5D56A963C79A9
+// LINT_TAG C55224FDDE9DCF3196BA4ADBE403CD1DF11DF3535D1F0855C1C443C7A636D653
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -895,72 +895,92 @@ public class InterfaceCronsService extends InterfaceERPService {
             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
             "Started Agent EscalationForCh.",
             logs);
+        
+        List<String> buList = new ArrayList();
+        buList.add(agentInfo.getBusinessUnit());
+        
         for(String chStatus : chStatusList){
             List<ProcessAgentEscalationChDTO> chIdentList = complaintHandlingDAO.getChIdentificationRecordsOfMaximumActionDate(chStatus, agentInfo.getBusinessUnit());
             Date currentDate = dateUtils.getCurrentDBDate();
-
-            if(chIdentList != null && chIdentList.size() > 0){
-                  for(ProcessAgentEscalationChDTO record : chIdentList){
-                    ChIdentification chIdentRecord = complaintHandlingDAO.getChRecord(record.getChsn(),record.getBusinessUnit());
-                    List<String> buList = new ArrayList();
-                    buList.add(record.getBusinessUnit());
+            if (chIdentList != null && chIdentList.size() > 0) {
+                for (ProcessAgentEscalationChDTO record : chIdentList) {
+                    ChIdentification chIdentRecord = complaintHandlingDAO.getChRecord(record.getChsn(), record.getBusinessUnit());
                     ChType chType = chTypeDAO.getChType(chIdentRecord.getChType(), chIdentRecord.getChTypeRev() != null ? chIdentRecord.getChTypeRev() : 0, buList);
-                    if(chType == null) {
+                    if (chType == null) {
                         chType = new ChType();
                     }
-                    if(chType.getChTypeExt() == null) {
+                    if (chType.getChTypeExt() == null) {
                         chType.setChTypeExt(new ChTypeExt());
                     }
                     EmailResponseDTO emailResponse = null;
-                    Date compareDateWarnUser = dateUtils.addDay(currentDate, getEscNotifyByChStatus(chType,chStatus));
-                    if (record.getActionDate() != null && record.getActionDate().compareTo(compareDateWarnUser) == -1) {
-                        ChIdentification chEscalationRecord = complaintHandlingDAO.getChEscalationRecord(record.getChNumber(), record.getChStatus(), record.getBusinessUnit());
-                        Date dateEscalationDue = dateUtils.addDay(currentDate, getEscOverdueByChStatus(chType, chStatus));
-                        if(chEscalationRecord != null){
-                            if (chEscalationRecord.getNextEscDate() != null && chEscalationRecord.getNextEscDate().compareTo(dateEscalationDue) == -1) {
-                                String templateDescription = chType.getChTypeExt().getNotiTempltEscalation();
-                                try {
-                                    agentLog.addAgentLogDetails(agentInfo, logId,
-                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for ChRecord : " + chIdentRecord.getChsn() +".",
-                                            logs);
-                                    emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, true);
-                                    if(emailResponse != null && emailResponse.isSentSuccess()){
-                                        chIdentRecord.setNextEscDate(dateEscalationDue);
-                                        chIdentRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
-                                        chIdentRecord.setRevision(chIdentRecord.getRevision() + 1);
-                                        complaintHandlingDAO.updateChRecord(chIdentRecord);
-                                        agentLog.addAgentLogDetails(agentInfo, logId,
-                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Email was sent successfully.",
-                                            logs);
-                                    } else if(emailResponse != null && !emailResponse.isSentSuccess()) {
-                                        agentLog.addAgentLogDetails(agentInfo, logId,
-                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Email was not sent.",
-                                            logs);
+                    Date dateEscalationDue = dateUtils.addDay(currentDate, getEscOverdueByChStatus(chType, chStatus));
+                    if (chIdentRecord.getNextEscDate() != null && chIdentRecord.getNextEscDate().compareTo(currentDate) < 1) {
+                        if (!StringHelper.isNullorEmpty(chIdentRecord.getLastEscLoginid())) {
+                            String templateDescription = chType.getChTypeExt().getNotiTempltEscalation();
+                            try {
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                        "Started to send email for ChRecord : " + chIdentRecord.getChsn() +".",
+                                        logs);
+                                emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, true);
+                                if (emailResponse != null && emailResponse.isSentSuccess()) {
+                                    if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
+                                        clearEscFieldsForCH(chIdentRecord);
+                                    } else {
+                                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), chIdentRecord.getBusinessUnit());
+                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                            clearEscFieldsForCH(chIdentRecord);
+                                        } else {
+                                            chIdentRecord.setNextEscDate(dateEscalationDue);
+                                            chIdentRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                        }
                                     }
-                                } catch (Exception ex) {
+                                    chIdentRecord.setRevision(chIdentRecord.getRevision() + 1);
+                                    chIdentRecord.setDateModified(currentDate);
+                                    chIdentRecord.setWhoModified("system");
+                                    complaintHandlingDAO.updateChRecord(chIdentRecord);
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                                "Email was sent successfully.",
+                                                logs);
+                                } else if(emailResponse != null && !emailResponse.isSentSuccess()) {
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                        "Email was not sent.",
+                                        logs);
+                                }
+                            } catch (Exception ex) {
                                     String stackTrace =  AgentUtil.getStackTraceMessage(ex);
                                         agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                             "InterfaceCronsService.processAgentEscalationForCh Exception evaluating Email Writing: "
                                             + ex.getMessage(),
                                             logs, stackTrace);
-                                    java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
-                                }
+                                java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                             }
-                        } else{
+                        } else {
                             String templateDescription = chType.getChTypeExt().getNotiTempltWarnUser();
                             try {
                                 agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                             "Started to send email for ChRecord : " + record.getChsn() +".",
                                             logs);
-                                emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, false, false); 
-                                if(emailResponse != null && emailResponse.isSentSuccess()){
-                                    chIdentRecord.setNextEscDate(dateEscalationDue);
+                                emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, false);
+                                if (emailResponse != null && emailResponse.isSentSuccess()) {
+                                    if (emailResponse.getLastSuccessfulSentId() != null) {
+                                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), chIdentRecord.getBusinessUnit());
+                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                            clearEscFieldsForCH(chIdentRecord);
+                                        } else {
+                                            chIdentRecord.setNextEscDate(dateEscalationDue);
+                                            chIdentRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                        }
+                                    } else {
+                                        clearEscFieldsForCH(chIdentRecord);
+                                    }
                                     chIdentRecord.setRevision(chIdentRecord.getRevision() + 1);
+                                    chIdentRecord.setDateModified(currentDate);
+                                    chIdentRecord.setWhoModified("system");
                                     complaintHandlingDAO.updateChRecord(chIdentRecord);
                                     agentLog.addAgentLogDetails(agentInfo, logId,
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -974,11 +994,11 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 }
                             } catch (Exception ex) {
                                 String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-                                        agentLog.addAgentLogDetails(agentInfo, logId,
-                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                            "InterfaceCronsService.processAgentEscalationForCh Exception evaluating Email Writing: "
-                                            + ex.getMessage(),
-                                            logs, stackTrace);
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    "InterfaceCronsService.processAgentEscalationForCh Exception evaluating Email Writing: "
+                                    + ex.getMessage(),
+                                    logs, stackTrace);
                                 java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                             }
                         }
@@ -990,6 +1010,11 @@ public class InterfaceCronsService extends InterfaceERPService {
             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
             "Completed Agent EscalationForCh.",
             logs);
+    }
+    
+    private void clearEscFieldsForCH(ChIdentification chIdentRecord) {
+        chIdentRecord.setNextEscDate(null);
+        chIdentRecord.setLastEscLoginid(null);
     }
     
     public void processAgentEscalationForDm(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
@@ -1126,32 +1151,32 @@ public class InterfaceCronsService extends InterfaceERPService {
         return response;
     }
     
-    private int getEscNotifyByChStatus(ChType chType, String chStatus){
-        int response = 0;
-        switch (chStatus) {
-            case "NEW":
-                response = chType.getEscNotifyNew() != null ? chType.getEscNotifyNew() : 0;
-                break;
-            case "WE":
-                response = chType.getEscNotifyWe()!= null ? chType.getEscNotifyWe() : 0;
-                break;
-            case "WCA":
-                response = chType.getEscNotifyWca()!= null ? chType.getEscNotifyWca() : 0;
-                break;
-            case "WC":
-                response = chType.getEscNotifyWc()!= null ? chType.getEscNotifyWc() : 0;
-                break;
-            case "WA":
-                response = chType.getEscNotifyWa()!= null ? chType.getEscNotifyWa() : 0;
-                break;
-            case "WCL":
-                response = chType.getEscNotifyWcl()!= null ? chType.getEscNotifyWcl() : 0;
-                break;
-            default:
-                break;
-        }
-        return response;
-    }
+//    private int getEscNotifyByChStatus(ChType chType, String chStatus){
+//        int response = 0;
+//        switch (chStatus) {
+//            case "NEW":
+//                response = chType.getEscNotifyNew() != null ? chType.getEscNotifyNew() : 0;
+//                break;
+//            case "WE":
+//                response = chType.getEscNotifyWe()!= null ? chType.getEscNotifyWe() : 0;
+//                break;
+//            case "WCA":
+//                response = chType.getEscNotifyWca()!= null ? chType.getEscNotifyWca() : 0;
+//                break;
+//            case "WC":
+//                response = chType.getEscNotifyWc()!= null ? chType.getEscNotifyWc() : 0;
+//                break;
+//            case "WA":
+//                response = chType.getEscNotifyWa()!= null ? chType.getEscNotifyWa() : 0;
+//                break;
+//            case "WCL":
+//                response = chType.getEscNotifyWcl()!= null ? chType.getEscNotifyWcl() : 0;
+//                break;
+//            default:
+//                break;
+//        }
+//        return response;
+//    }
     
     @Override
     Boolean processAgentSrMonthlyResult(AgentInfoDTO agentInfo, long logId) throws Exception {
