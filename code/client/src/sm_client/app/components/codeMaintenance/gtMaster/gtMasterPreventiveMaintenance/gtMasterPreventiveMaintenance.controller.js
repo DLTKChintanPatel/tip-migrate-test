@@ -1,4 +1,4 @@
-// LINT_TAG 8ADEBED94A05A96BB5857C19988C36DA8095DF43903E7D3FF1C5052B472F7B84
+// LINT_TAG 2029B39046B963AB4311BECCB9DA5D4975E4FFC13336525532CF35ABE498C1A9
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -683,15 +683,15 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         let dataGrid = getGridInstance(this.preventiveMaintenanceGridContainer);
         this.currentRecordIndex = dataGrid.getRowIndexByKey(this.currentSelectedRecord);
         if (this.preventiveMaintenanceNewRecord == true) {
-            dataGrid.deleteRow(this.currentRowIndex);
+            dataGrid.deleteRow(this.currentRecordIndex);
             if (this.preventiveMaintenanceListGridData.length > 0) {
                 if (this.currentRecordIndex == 0) {
                     this.currentSelectedRecord = dataGrid.getKeyByRowIndex(0);
                 } else {
                     this.currentRecordIndex--;
-                    this.selectRowsByIndexes([ this.currentRecordIndex ]);
+                    dataGrid.selectRowsByIndexes([ this.currentRecordIndex ]);
                 }
-                this.currentSelectedRecord = dataGrid.getKeyByRewIndex(this.currentRecordIndex);
+                this.currentSelectedRecord = dataGrid.getKeyByRowIndex(this.currentRecordIndex);
                 dataGrid.selectRows(this.currentSelectedRecord, false);
             }
         } else {
