@@ -9691,3 +9691,4 @@ RECEIVER_INSPECTION_CAN_NOT_BE_CLOSED_DUE_TO_FOLLOWING_REASONS = Receiver Inspec
 INPROCESS_INSPECTION_CAN_NOT_BE_CLOSED_DUE_TO_FOLLOWING_REASONS = In Process Inspection can not be closed due to following reason(s):
 UNABLE_TO_GENERATE_A_NONCONFORMANCE_WITHOUT_A_FAILED_CRITERIA = Unable to generate a Nonconformance without a failed criteria.
 GTYPE = Tool Type
+PLEASE_ENTER_A_REASON_FOR_PARTIAL_FAI_BEFORE_CONTINUING = Please enter a reason for Partial FAI before continuing.
