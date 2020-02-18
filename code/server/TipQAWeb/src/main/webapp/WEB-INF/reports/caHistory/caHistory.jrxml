@@ -2,8 +2,8 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="792" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.6528925619834722"/>
-	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="226"/>
+	<property name="ireport.x" value="407"/>
+	<property name="ireport.y" value="0"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
@@ -105,7 +105,7 @@
 					<textFieldExpression><![CDATA[$F{caStatus}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement positionType="Float" x="520" y="30" width="108" height="20" uuid="8c6dcbed-9107-4335-8f00-675b36fbde27"/>
+					<reportElement positionType="Float" x="520" y="30" width="108" height="29" uuid="8c6dcbed-9107-4335-8f00-675b36fbde27"/>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -155,7 +155,7 @@
 					<textFieldExpression><![CDATA["Date Revised"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement positionType="Float" x="644" y="30" width="122" height="20" uuid="417a2e0f-6eba-45e9-a37f-3a5db5d05fe8">
+					<reportElement positionType="Float" x="644" y="30" width="122" height="29" uuid="417a2e0f-6eba-45e9-a37f-3a5db5d05fe8">
 						<printWhenExpression><![CDATA[new Boolean($P{groupBy}.equals( "caPn" ))]]></printWhenExpression>
 					</reportElement>
 					<box>
@@ -275,7 +275,7 @@
 				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="726" y="8" width="40" height="20" uuid="fb774156-cb86-47d3-8cb6-2aeabae907d5"/>
+				<reportElement x="711" y="10" width="40" height="20" uuid="fb774156-cb86-47d3-8cb6-2aeabae907d5"/>
 				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy h:mm a">
