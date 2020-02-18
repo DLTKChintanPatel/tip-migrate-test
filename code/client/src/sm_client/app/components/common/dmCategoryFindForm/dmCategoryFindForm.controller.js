@@ -128,7 +128,6 @@ class DMCategoryFindFormController {
 }
 
 export function openDMCategoryFindForm(pageScope, type) {
-    angular.element('#fndDMCategoryQuery').trigger('click');
     parentScope = pageScope;
     dmcff.type = type;
     angular.element( '#fndDMCategoryQuery' ).trigger( 'click' );
