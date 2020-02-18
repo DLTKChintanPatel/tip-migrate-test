@@ -1,4 +1,4 @@
-// LINT_TAG 8ADEBED94A05A96BB5857C19988C36DA8095DF43903E7D3FF1C5052B472F7B84
+// LINT_TAG 5B32DC79F495117DBC147C20E20C3412D73F53B30612B219B22EBA3AF10072BC
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -16,6 +16,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         this.$state = $state;
         this.$compile = $compile;
         this.fromState = $stateParams.fromState;
+        this.timeout = $timeout;
         this.gtMasterPreventiveMaintenanceService = gtMasterPreventiveMaintenanceService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = gtmasterdomain;
@@ -65,7 +66,8 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 } else {
                     this.domain.gtMasterPreventMaintenanceData = data.gtPreventMaintenanceList;
                     this.currentRecordIndex = null;
-                    this.currentSelectedRecord = null;
+                    this.currentSelectedRecord = {};
+                    this.currentSelectedRecordCopy = {};
                     this.preventiveMaintenanceListGridData = this.domain.gtMasterPreventMaintenanceData;
                     this.preventiveMaintenanceDataEdited = false;
                     getGridInstance(this.preventiveMaintenanceGridContainer).refresh();
@@ -96,6 +98,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     e.component.selectRowsByIndexes(0);
                     self.currentRecordIndex = 0;
                     self.currentSelectedRecord = e.component.getKeyByRowIndex(0);
+                    self.currentSelectedRecordCopy = angular.copy(self.currentSelectedRecord);
                 } else {
                     dataGrid.selectRows(self.currentSelectedRecord, false);
                     e.component.selectRowsByIndexes(self.preventiveMaintenanceListGridData.indexOf(self.currentSelectedRecord));
@@ -111,6 +114,9 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 e.cancel = true;
             } else {
                 self.currentSelectedRecord = e.data;
+                if (!self.preventiveMaintenanceDataEdited) {
+                    self.currentSelectedRecordCopy = angular.copy(self.currentSelectedRecord);
+                }
                 let dataGrid = getGridInstance(self.preventiveMaintenanceGridContainer);
                 dataGrid.selectRows(self.currentSelectedRecord, false);
                 self.oldRecord.gtMasterPk = e.data.gtMasterPk;
@@ -121,12 +127,16 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             $log.info('onSelectionChanged', e);
             self.currentRecordIndex = e.component.getRowIndexByKey(e.selectedRowsData[0]);
             self.currentSelectedRecord = e.selectedRowKeys[0];
+            if (!self.preventiveMaintenanceDataEdited) {
+                self.currentSelectedRecordCopy = angular.copy(self.currentSelectedRecord);
+            }
         };
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (self.preventiveMaintenanceDataEdited == false) {
+            if (!self.preventiveMaintenanceDataEdited) {
                 self.currentSelectedRecord = e.data;
+                self.currentSelectedRecordCopy = angular.copy(self.currentSelectedRecord);
                 this.currentRecordIndex = e.component.getRowIndexByKey(e.key);
             }
             let dataGrid = getGridInstance(self.preventiveMaintenanceGridContainer);
@@ -230,11 +240,11 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 }
             }
 
-            if (self.preventiveMaintenanceDataEdited == true) {
-                self.currentSelectedRecordCopy = angular.copy(e.data);
-            } else {
-                e.cancel = true;
-            }
+            // if (self.preventiveMaintenanceDataEdited == true) {
+            //     self.currentSelectedRecordCopy = angular.copy(e.data);
+            // } else {
+            //     e.cancel = true;
+            // }
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -673,6 +683,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         this.preventiveMaintenanceListGridData.push(params);
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = params;
+        this.currentSelectedRecordCopy = angular.copy(params);
         this.updateGridRow();
         this.timeout(() => {
             this.currentRecordIndex = getGridInstance(this.preventiveMaintenanceGridContainer).getRowIndexByKey(params);
@@ -682,22 +693,20 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     rowCancelChanges() {
         let dataGrid = getGridInstance(this.preventiveMaintenanceGridContainer);
         this.currentRecordIndex = dataGrid.getRowIndexByKey(this.currentSelectedRecord);
+        let index = this.preventiveMaintenanceListGridData.indexOf(this.currentSelectedRecord);
         if (this.preventiveMaintenanceNewRecord == true) {
-            dataGrid.deleteRow(this.currentRowIndex);
+            this.preventiveMaintenanceListGridData.splice(index, 1);
             if (this.preventiveMaintenanceListGridData.length > 0) {
-                if (this.currentRecordIndex == 0) {
-                    this.currentSelectedRecord = dataGrid.getKeyByRowIndex(0);
-                } else {
+                if (this.currentRecordIndex > 0) {
                     this.currentRecordIndex--;
-                    this.selectRowsByIndexes([ this.currentRecordIndex ]);
                 }
-                this.currentSelectedRecord = dataGrid.getKeyByRewIndex(this.currentRecordIndex);
+                this.currentSelectedRecord = dataGrid.getKeyByRowIndex(this.currentRecordIndex);
+                this.currentSelectedRecordCopy = angular.copy(this.currentSelectedRecord);
                 dataGrid.selectRows(this.currentSelectedRecord, false);
             }
         } else {
-            let index = this.preventiveMaintenanceListGridData.indexOf(this.currentSelectedRecord);
-            this.currentSelectedRecord = this.currentSelectedRecordCopy;
-            this.preventiveMaintenanceListGridData[index] = this.currentSelectedRecordCopy;
+            this.currentSelectedRecord = angular.copy(this.currentSelectedRecordCopy);
+            this.preventiveMaintenanceListGridData[index] = this.currentSelectedRecord;
         }
         this.preventiveMaintenanceDataEdited = false;
         this.preventiveMaintenanceNewRecord = false;
@@ -730,6 +739,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 this.preventiveMaintenanceDataEdited = false;
                 this.preventiveMaintenanceNewRecord = false;
                 this.currentSelectedRecord = this.preventiveMaintenanceListGridData[0] ? this.preventiveMaintenanceListGridData[0] : {};
+                this.currentSelectedRecordCopy = anguolar.copy(this.currentSelectedRecord);
                 getGridInstance(this.preventiveMaintenanceGridContainer).refresh();
             }
         });
@@ -808,6 +818,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     this.preventiveMaintenanceDataEdited = false;
                     this.preventiveMaintenanceNewRecord = false;
                     this.currentSelectedRecord = this.preventiveMaintenanceListGridData[0] ? this.preventiveMaintenanceListGridData[0] : {};
+                    this.currentSelectedRecordCopy = angular.copy(this.currentSelectedRecord);
                     getGridInstance(this.preventiveMaintenanceGridContainer).refresh();
                 }
             });

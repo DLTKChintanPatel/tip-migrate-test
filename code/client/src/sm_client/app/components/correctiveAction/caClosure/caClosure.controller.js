@@ -547,9 +547,11 @@ class CaClosureController extends CorrectiveActionController {
         this.closureAttachSettings.isViewOnly = true;
         setTimeout(() =>{
             $('#closureComment').attr('contenteditable', false);
-            this.customDataDivArray.map(e =>{
-                $("#" + e).attr('contenteditable', false);
-            });
+            if (this.customDataDivArray) {
+                this.customDataDivArray.map(e =>{
+                    $("#" + e).attr('contenteditable', false);
+                });
+            }
         });
         let combinedArrayOfAllSection = [ this.adminDrawerView, this.generalView, this.teamRecognitionView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );

@@ -706,9 +706,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         $('#causeDescription').attr('contenteditable', false);
         $('#correctiveActionDescription').attr('contenteditable', false);
         setTimeout(()=>{
-            this.customDataDivArray.map(e =>{
-                $("#" + e).attr('contenteditable', false);
-            });
+            if (this.customDataDivArray) {
+                this.customDataDivArray.map(e =>{
+                    $("#" + e).attr('contenteditable', false);
+                });
+            }
         });
         let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );

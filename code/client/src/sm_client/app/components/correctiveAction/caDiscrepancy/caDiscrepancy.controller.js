@@ -595,7 +595,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "RISK_ASSESSMENT_COMMENTS",
                 "isVisible":               true,
-                "isReadOnly":              this.caPwadmin.allowEditRiskAssessment !== 'T',
+                "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "riskAssessmentText",
                 "attachmentSettingsName":  "riskAssessmentAttachSettings",
@@ -630,7 +630,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "elementType":             "codeWithDescription",
                 "displayLabelID":          "RISK_ASSESSMENT_LEVEL",
                 "isVisible":               true,
-                "isReadOnly":              this.caPwadmin.allowEditRiskAssessment !== 'T',
+                "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
                 "dropdownselection":       "riskAssessmentList",
                 "codePropertyName":        "id",
@@ -663,7 +663,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "displayLabelID":          "RISK_ASSESSMENT_COMPLETED",
                 "isRequired":              true,
                 "isVisible":               true,
-                "isReadOnly":              this.caPwadmin.allowEditRiskAssessment !== 'T',
+                "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "riskCompleted",
                 "ngChangeEventName":       "setResetRiskAssessment",
@@ -1413,9 +1413,11 @@ class caDiscrepancyController extends CorrectiveActionController {
             $('#eraText').attr('contenteditable', false);
             $('#containmentText').attr('contenteditable', false);
             $('#riskAssessmentText').attr('contenteditable', false);
-            this.customDataDivArray.map(e =>{
-                $("#" + e).attr('contenteditable', false);
-            });
+            if (this.customDataDivArray) {
+                this.customDataDivArray.map(e =>{
+                    $("#" + e).attr('contenteditable', false);
+                });
+            }
         });
         let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );

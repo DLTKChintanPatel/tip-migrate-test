@@ -1353,9 +1353,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             $('#causeDescription').attr('contenteditable', false);
             $('#correctiveActionDescription').attr('contenteditable', false);
             $('#preventiveActionDescription').attr('contenteditable', false);
-            this.customDataDivArray.map(e =>{
-                $("#" + e).attr('contenteditable', false);
-            });
+            if (this.customDataDivArray) {
+                this.customDataDivArray.map(e =>{
+                    $("#" + e).attr('contenteditable', false);
+                });
+            }
         });
         let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );

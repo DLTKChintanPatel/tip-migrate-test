@@ -924,9 +924,11 @@ class NcIdentificationController extends NonconformanceController {
         this.setIsStatusViewOnly(true, canEditThisStatus);
         // $('#ncSummary').attr('contenteditable', false);
         setTimeout(()=>{
-            this.customDataDivArray.map(e =>{
-                $("#" + e).attr('contenteditable', false);
-            });
+            if (this.customDataDivArray) {
+                this.customDataDivArray.map(e =>{
+                    $("#" + e).attr('contenteditable', false);
+                });
+            }
         });
         let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
