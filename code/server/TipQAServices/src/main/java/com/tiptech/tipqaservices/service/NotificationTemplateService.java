@@ -1,5 +1,5 @@
 
-// LINT_TAG 4DFED6BFFD79F33DA9F5A4E758396EC4A1A798EC829FB960FD0CFC94E04DB5CE
+// LINT_TAG 1B50CFB80EABCB77BA977D22BF70E23E2BA0F13F7D5935522D30BC764A7DAB5C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -491,16 +491,20 @@ public class NotificationTemplateService {
         return result;
     }
     
-    
     @Transactional
     public boolean writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments, boolean escalation, String toId, String ccLoginId) throws Exception {
+        return writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, ccLoginId, null);
+    }
+    
+    @Transactional
+    public boolean writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments, boolean escalation, String toId, String ccLoginId, String ncTaskPlanAssignTo) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             
-            res = writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId);
+            res = writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId, ncTaskPlanAssignTo);
             
             tx.commit();
         }  catch (Exception e) {
@@ -510,6 +514,10 @@ public class NotificationTemplateService {
     }
     
     public boolean writeEmailRecordForNc(org.hibernate.Session session, Nonconform ncRecord, String templateDescription, String comments, boolean escalation, String toId, String ccLoginId) throws Exception {
+        return writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId, null);
+    }
+    
+    public boolean writeEmailRecordForNc(org.hibernate.Session session, Nonconform ncRecord, String templateDescription, String comments, boolean escalation, String toId, String ccLoginId, String ncTaskPlanAssignTo) throws Exception {
         boolean result = false;
         if (ncRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -558,13 +566,14 @@ public class NotificationTemplateService {
                     String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
                     nameByLogin.put(toId, fullName);
                     if (escalation) {
-                        updateCCForEscalation(session, ccLogins, ncRecord.getNcWhoResp(), toId, ncRecord.getBusinessUnit(), emailByLogin, nameByLogin);
-                    }
+                        updateCCForEscalation(session, ccLogins, ncTaskPlanAssignTo == null ? ncRecord.getNcWhoResp() : ncTaskPlanAssignTo, 
+                                toId, ncRecord.getBusinessUnit(), emailByLogin, nameByLogin);
+                    } 
                 }
             }
             
             if (!toId.equals(ncRecord.getNcWhoResp()) && !escalation) {
-                toId = toId = ncRecord.getNcWhoResp();
+                toId = ncRecord.getNcWhoResp();
                 if (TipUtils.isApprovalGroup(toId)) {
                     approvalGroupLogins(session, toId, ncRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false);
                 } else {
@@ -632,7 +641,7 @@ public class NotificationTemplateService {
                 
                 Date today = dateUtils.getCurrentDBDate();
                 
-                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, ncRecord.getNcWhoResp(), rtype, primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
+                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, ncTaskPlanAssignTo == null ? ncRecord.getNcWhoResp() : ncTaskPlanAssignTo, rtype, primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
                 
                 sendEmailAndInsertLogEmail(session, emailMsg,
                         today,
@@ -1305,31 +1314,32 @@ public class NotificationTemplateService {
         return text;
     }
     
-    public EmailResponseDTO writeEmailRecordForNcTaskPlanning(Nonconform ncRecord, String templateDescription, String comments, boolean escalation, boolean sendToSupervisor, String ncTaskPlanAssignTo) throws Exception {
+    public EmailResponseDTO writeEmailRecordForNcTaskPlanning(Nonconform ncRecord, String templateDescription, String comments, boolean escalation, boolean sendToSupervisor, 
+            String lastEscalationId, String ncTaskPlanAssignTo) throws Exception {
         Boolean response = false;
         EmailResponseDTO emailResponse = new EmailResponseDTO();
         emailResponse.setSentSuccess(false);
         AcIds acIds = null;
+        String toId = "";
         if (sendToSupervisor) {
-            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(ncTaskPlanAssignTo, ncRecord.getBusinessUnit());
-            if(acIdsBums != null){
-                acIds = businessUnitDAO.getAcIds(acIdsBums.getSupervisor());
-            } else {
-                acIds = businessUnitDAO.getAcIds(ncTaskPlanAssignTo);
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(lastEscalationId, ncRecord.getBusinessUnit());
+            if (acIdsBums != null){
+                toId = acIdsBums.getSupervisor();
             }
         } else {
-            acIds = businessUnitDAO.getAcIds(ncTaskPlanAssignTo);
+            toId = ncTaskPlanAssignTo;
         }
-        String toId = ncTaskPlanAssignTo;
-        if (acIds != null) {
-            toId = acIds.getLoginid();
+        if (!StringHelper.isNullorEmpty(toId)) {
+            response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation,  toId, "", ncTaskPlanAssignTo);
+        } else {
+            emailResponse.setSupervisorNotFound(true);
+            emailResponse.setSentSuccess(true);
         }
-        response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, "", toId);
-        if(response) {
+        acIds = businessUnitDAO.getAcIds(toId);
+        if (response) {
             emailResponse.setLastSuccessfulSentId(acIds);
             emailResponse.setSentSuccess(response);
         }
-        
         return emailResponse;
     }
     
