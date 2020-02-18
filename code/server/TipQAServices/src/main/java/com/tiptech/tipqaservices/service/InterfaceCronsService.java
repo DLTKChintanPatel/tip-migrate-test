@@ -1,4 +1,4 @@
-// LINT_TAG 3B6497AC72DEBC535E1246EFA6BE714D973030FEF690431E9F6076EEEE643D7F
+// LINT_TAG A01D195A5387C4B34F1845487FE95E8E92EA5DF71D56DFAE4373E3B2AB623C1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -720,7 +720,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 } else {
                                     clearEscFieldsforNCTaskPlan(record);
                                 }
-                                record.setRevision(nonconformRecord.getRevision() + 1);
+                                record.setRevision(record.getRevision() + 1);
                                 record.setDateModified(currentDate);
                                 record.setWhoModified("system");
                                 nonconformanceTaskDAO.saveNcTaskPlan(record);
