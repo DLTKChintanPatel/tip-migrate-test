@@ -1,30 +1,18 @@
-// LINT_TAG 65927B88C7C3B2CC6564F56E0B8BAC16D0448F5DA2DEB5D8B65BD2B46C11F042
+// LINT_TAG 5964B0262569232B93BB8F8F18C2B0833E098EDC13A4EE2E2DA9FA765428CB90
 'use strict';
 import $log from 'hlog';
-import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegration.controller';
 
-const AGENT_STATUS_OPTIONS = {
-    "ACTIVE":  'Active',
-    "STOPPED": 'Stopped'
-};
-
 class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationController {
-    constructor(dataService, businessUnitSetupDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('emailIntegrationEscalation', dataService, businessUnitSetupDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(name, dataService, businessUnitEmailIntegrationDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, businessUnitEmailIntegrationDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.emailIntegrationEscalationService = emailIntegrationEscalationService;
+        this.domain = businessUnitEmailIntegrationDomain;
         this.vari = this.dataService.returnLanguage();
-
-        this.agentServer = null;
-        this.agentServerList = [];
-        this.agentInfoListEscalation = {};
         this.TEscalationOptions = {};
-        this.agentServerList = [ "Oracle", "Deltek" ];
-        this.scheduledTypes = [ "", "Minutes", "Hours", "Daily", "Weekly", "Monthly" ];
-        this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
-        this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
-        this.loggingLevel = [ "Errors", "Warnings", "Detailed", "Debugging" ];
+        this.agentInfoListEscalation = {};
+        this.Scope = $scope;
 
         if (this.domain.accessType != "E") {
             this.screenIsViewOnly = true;
@@ -36,13 +24,52 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
             this.getAgentDetailForEscalation();
         });
 
+        $scope.$on('tip:logout', (event) => {
+            $log.info("emailIntegrationEscalationController tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout", event);
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         this.getAgentDetailForEscalation();
-        this.getAgentServerList();
     }
 
-    valueChanged() {
-        this.recordEdited = true;
+    setAgentInfos() {
+        this.queryData = angular.copy(this.domain.agentData);
+        this.agentInfoListEscalation = angular.copy(this.domain.agentData);
+        this.TEscalationOptions = angular.copy(this.domain.agentData.agentOptions['TEscalationOptions.Data']);
+        this.OriginalTEscalationOptions = angular.copy(this.domain.agentData.agentOptions['TEscalationOptions.Data']);
+        this.TEscalationOptions.SendCC = this.booleanToTF(this.TEscalationOptions.SendCC);
+        this.setScheduleTime();
     }
+
+    getAgentDetailForEscalation() {
+        let params = {
+            "businessUnit":  this.domain.currentBuRecord.businessUnit,
+            "agentType":     "ESCALATION",
+            "interfaceType": "CRONS"
+        };
+
+        this.dataService.getAgentDetail(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else if (data.data.agentInfoList && data.data.agentInfoList.length > 0) {
+                this.domain.agentData = angular.copy(data.data.agentInfoList[0]);
+                this.Scope.$broadcast('INITIALIZE_ESCALATION_CRON');
+            } else {
+                this.domain.agentData = {};
+                this.Scope.$broadcast('INITIALIZE_ESCALATION_CRON');
+            }
+        });
+    }
+
     convertScheduleTimeToString() {
         if (this.TEscalationOptions.ScheduleType == 'Daily' && this.ScheduleTime) {
             return this.convertTimeToString();
@@ -55,6 +82,24 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
         } else {
             return '';
         }
+    }
+
+    convertTimeToString() {
+        const hours = (this.ScheduleTime.getHours() % 12) ? this.ScheduleTime.getHours() % 12 : 12;
+        const minutes = this.ScheduleTime.getMinutes();
+        const seconds = this.ScheduleTime.getSeconds();
+        const suffix = (this.ScheduleTime.getHours() > 11) ? 'PM' : 'AM';
+        return '' +
+            (hours < 10 ? '0' : '') +
+            hours +
+            ':' +
+            (minutes < 10 ? '0' : '') +
+            minutes +
+            ':' +
+            (seconds < 10 ? '0' : '') +
+            seconds +
+            '' +
+            suffix;
     }
 
     setScheduleTime() {
@@ -111,176 +156,31 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
         this.ScheduleTime.setHours(hh, mm, ss, 0);
     }
 
-    convertTimeToString() {
-        const hours = (this.ScheduleTime.getHours() % 12) ? this.ScheduleTime.getHours() % 12 : 12;
-        const minutes = this.ScheduleTime.getMinutes();
-        const seconds = this.ScheduleTime.getSeconds();
-        const suffix = (this.ScheduleTime.getHours() > 11) ? 'PM' : 'AM';
-        return '' +
-            (hours < 10 ? '0' : '') +
-            hours +
-            ':' +
-            (minutes < 10 ? '0' : '') +
-            minutes +
-            ':' +
-            (seconds < 10 ? '0' : '') +
-            seconds +
-            '' +
-            suffix;
-    }
-
-    saveScheduleData() {
-        let agentOptionsJson = {};
-        this.TEscalationOptions.SendCC = this.TFtoBoolean(this.TEscalationOptions.SendCC);
-        agentOptionsJson["TEscalationOptions.Data"] = angular.copy(this.TEscalationOptions);
-        agentOptionsJson["TEscalationOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
-        let agentOptionsString = JSON.stringify(agentOptionsJson);
-        let params = {
-            "agentStatusPk":  this.queryData.agentStatusPk,
-            "businessUnit":   this.domain.currentBuRecord.businessUnit,
-            "agentOptions":   agentOptionsString,
-            "updateSchedule": true,
-            "updateOptions":  false,
-            "agentServer":    this.agentInfoListEscalation.agentServer
-        };
-        this.dataService.saveAgentsInfo(params)
-            .then(result => result.data)
-            .then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    this.recordEdited = false;
-                    this.agentInfoListEscalation = angular.copy(data.agentInfo);
-                    this.queryData = angular.copy(data.agentInfo);
-                    this.OriginalTEscalationOptions = angular.copy(data.agentInfo.agentOptions['TEscalationOptions.Data']);
-                    this.setScheduleTime();
-                    this.TEscalationOptions = angular.copy(this.OriginalTEscalationOptions);
-                    this.TEscalationOptions.SendCC = this.booleanToTF(this.TEscalationOptions.SendCC);
-                }
-            });
-    }
-
-    cancelSaving() {
-        this.recordEdited = false;
-        this.TEscalationOptions = angular.copy(this.OriginalTEscalationOptions);
-        this.agentInfoListEscalation = angular.copy(this.queryData);
-        this.TEscalationOptions.SendCC = this.booleanToTF(this.TEscalationOptions.SendCC);
-        this.setScheduleTime();
-    }
-
-    getAgentServerList() {
-        this.dataService.getAgentServers().then(data => {
-            if (data.data.agentServers) {
-                this.agentServerList = data.data.agentServers;
-            } else {
-                this.agentServerList = [];
-            }
-        });
-    }
-
-    getAgentDetailForEscalation() {
-        let params = {
-            "businessUnit":  this.domain.currentBuRecord.businessUnit,
-            "agentType":     "ESCALATION",
-            "interfaceType": "CRONS"
-        };
-
-        this.dataService.getAgentDetail(params).then(data => {
-            let p = 1;
-            if (data.data.agentInfoList && data.data.agentInfoList.length > 0) {
-                this.agentInfoListEscalation = angular.copy(data.data.agentInfoList[0]);
-                this.queryData = angular.copy(data.data.agentInfoList[0]);
-                this.TEscalationOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TEscalationOptions.Data']);
-                this.OriginalTEscalationOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TEscalationOptions.Data']);
-                this.TEscalationOptions.SendCC = this.booleanToTF(this.TEscalationOptions.SendCC);
-                this.setScheduleTime();
-            } else {
-                this.agentInfoListEscalation = {};
-                this.TEscalationOptions = {};
-            }
-        });
-    }
-
-    lookupAssignedTo() {
-        openLoginIdFindForm(this, false);
-        angular.element('#loginIdQuery').modal('show');
-    }
-
-    hourMinuteTimeValidation() {
-        if (this.TEscalationOptions.ScheduleType == 'Minutes') {
-            if (this.ScheduleIntervalNumber <= 0) {
-                this.ScheduleIntervalNumber = 1;
-            } else if (this.ScheduleIntervalNumber > 2147483647) {
-                this.ScheduleIntervalNumber = 2147483647;
-            }
-        } else if (this.TEscalationOptions.ScheduleType == 'Hours') {
-            if (this.ScheduleIntervalNumber <= 0) {
-                this.ScheduleIntervalNumber = 1;
-            } else if (this.ScheduleIntervalNumber > 2147483647) {
-                this.ScheduleIntervalNumber = 2147483647;
-            }
-        }
-        this.valueChanged();
-    }
-
-    loginIdFindFormGridClickOK(rows) {
-        angular.element('#loginIdQuery').modal('hide');
-        this.adminLoginId = rows[0].loginId;
-        this.TEscalationOptions.AdminLoginId = rows[0].loginId;
-        this.valueChanged();
-    }
-
-    triggerRunOnce() {
-        if (this.queryData && this.queryData.agentType) {
-            let params = {
-                "mrpType":       this.queryData.mrpType, //CRONS
-                "agentType":     this.queryData.agentType, //ESCALATION
-                "businessUnit":  this.queryData.businessUnit,
-                "interfaceType": this.queryData.interfaceType
-            };
-            this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
-                .then(result => result.data)
-                .then(data => {
-                    this.showWarningMessage(data.message);
-                    if (data.messageType == 'ERROR' && data.message) {
-                        // this.showWarningMessage(data2.message);
-                    } else if (data.messageType == 'INFO') {
-                        this.agentInfoListEscalation.agentStatus = 'RunOnce';
-                    }
-                });
-        }
-    }
-
-    changeStatus() {
-        const agent = this.agentInfoListEscalation;
-
-        let params = {
-            "agentStatusPk":    agent.agentStatusPk,
-            "scheduleInterval": this.convertScheduleTimeToString(),
-            "scheduleType":     this.TEscalationOptions.ScheduleType,
-            "businessUnit":     this.userData.businessUnit,
-            "mrpType":          agent.mrpType,
-            "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
-        };
-
-        this.dataService.changeAgentStatus(params)
-            .then(result => result.data)
-            .then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    this.agentInfoListEscalation.agentStatus = agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED;
-                    this.getAgentDetailForEscalation();
-                }
-            });
-    }
-
-    refreshDataFields() {
-        this.getAgentDetailForEscalation();
-    }
-
     showWarningMessage(message) {
         return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.recordEdited) {
+                    if (this.name != 'emailIntegrationEscalationController') {
+                        this.showWarningMessage('SAVE_DATA_WARNING');
+                    }
+                    event.preventDefault();
+                }
+                doLogout = false;
+
+                break;
+            default:
+                super.cleanup();
+                break;
+        }
+        return doLogout;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 98B8BEE8DE7F4D18041D8E8498654477D4253ED8D2639C6E2123701E2840EAD5
+// LINT_TAG FDE5DD1B207519320F798B293108AD05DA44A31F611B56513AEF16B1F3A16088
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,18 +7,23 @@ import 'angular-sanitize';
 import 'angular-ui-sortable';
 import emailIntegrationEscalationComponent from './emailIntegrationEscalation.component';
 import emailIntegrationEscalationService from './emailIntegrationEscalation.svc';
+import agentLog from './agentLog/agentLog';
+import schedule from './schedule/schedule';
 
 let emailIntegrationEscalation = angular.module('emailIntegrationEscalation', [
     'ui.router',
-    'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable', 'loginidfindform', 'skilllevelfindform'
+    'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable', 'loginidfindform', 'skilllevelfindform',
+    agentLog.name,
+    schedule.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
+        $urlRouterProvider.when('/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitemailintegration/emailintegrationescalation', '/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitemailintegration/emailintegrationescalation/agentlog');
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.accesscontrol.businessunitsetup.businessunitintegration.businessunitemailintegration.emailintegrationescalation', {
                 "url":      '/emailintegrationescalation',
-                "abstract": false,
+                // "abstract": false,
                 "template": '<emailintegrationescalation></emailintegrationescalation>'
             });
     })

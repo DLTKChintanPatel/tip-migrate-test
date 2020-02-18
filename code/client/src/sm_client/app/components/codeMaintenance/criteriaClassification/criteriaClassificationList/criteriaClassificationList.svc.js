@@ -25,17 +25,6 @@ class CriteriaClassificationListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED,
-                "dataType":  'date'
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
             },

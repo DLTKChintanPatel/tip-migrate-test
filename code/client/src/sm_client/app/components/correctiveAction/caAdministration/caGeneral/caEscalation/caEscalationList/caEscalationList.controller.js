@@ -1,4 +1,4 @@
-// LINT_TAG 5E0D234F1EF175411F7B0F240A2E94FDD2878E312B0A28D821FC3065871B7006
+// LINT_TAG B8D942365C0094A112E3EEE5284BF058707B42B6DD97A8A3ACF3214329395BEE
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -100,7 +100,7 @@ class caEscalationListController extends caEscalationController {
             let scrollToRow = self.domain.selectedEscalationIndex ;
             let gridInstance = getGridInstance(this.gridListContainer);
             var pageSize = gridInstance.pageSize();
-            var pageIndex = Math.floor(scrollToRow / pageSize) + ((scrollToRow % pageSize) ? 0 : -1);
+            var pageIndex = Math.floor(scrollToRow / pageSize);
             if (pageIndex !== gridInstance.pageIndex()) {
                 gridInstance.pageIndex(pageIndex);
             }
