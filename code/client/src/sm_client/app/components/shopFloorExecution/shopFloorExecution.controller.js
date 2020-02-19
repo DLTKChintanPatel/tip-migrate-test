@@ -6522,7 +6522,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
         ];
         travelerReportGridConfig['height'] = 400;
-        travelerReportGridConfig['width'] = 600;
+        //travelerReportGridConfig['width'] = 600;
         travelerReportGridConfig['bindingOptions'] = {
             "dataSource": 'vm.results',
         };
