@@ -1,4 +1,4 @@
-// LINT_TAG 89B061728FDEC9570FDEE16556DF2FB5DD13A0FF9A953E4CDD630173AD576500
+// LINT_TAG A6938EE407CEEBEA13D0FEC1182A673C2611D19236DC0844A4EE6F75D4406D57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -841,7 +841,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
 
                         if (project != null) {
-                            contract = stgWorkOrderDAO.getContractFromGontract(project, agentInfo.getBusinessUnit());
+                            List<String> busList = new ArrayList();
+                            busList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
+                            contract = stgWorkOrderDAO.getContractFromGontract(project, busList);
                         } else {
                             contract = null;
                         }
@@ -2726,7 +2728,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String vNumber = (String) queryResult[2];
                         String siteCode = (String) queryResult[3];
 
-                        StgVendorSites vendorSites = stgVendorDAO.getVendorSite(vNumber, siteCode, vendorSiteId.toString());
+                        StgVendorSites vendorSites = stgVendorDAO.getVendorSite(vNumber, siteCode, vendorSiteId.toString(), agentInfo.getBusinessUnit());
                         if(isNull(vendorSites)) {
                             continue;
                         }
@@ -4378,10 +4380,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     String transactionType = (String) queryResult[11-salesOrderIndex];
                     if("RECEIVE".equals(transactionType)) {
                         BigDecimal lineShipToLocationId = (BigDecimal) queryResult[15-salesOrderIndex];
-                        StgLocationCodes stgLocationCodes = stgLocationCodesDAO.getLocationById(lineShipToLocationId.longValue());
+                        StgLocationCodes stgLocationCodes = stgLocationCodesDAO.getLocationById(lineShipToLocationId.longValue(), agentInfo.getBusinessUnit());
                         if(isNull(stgLocationCodes)) {
                             BigDecimal headerShipToLocationId = (BigDecimal) queryResult[14-salesOrderIndex];
-                            stgLocationCodes = stgLocationCodesDAO.getLocationById(headerShipToLocationId.longValue());
+                            stgLocationCodes = stgLocationCodesDAO.getLocationById(headerShipToLocationId.longValue(), agentInfo.getBusinessUnit());
                             if(!isNull(stgLocationCodes)) {
                                 location = stgLocationCodes.getLocationCode();
                             }
@@ -4977,7 +4979,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "Subinventory: %s",String.valueOf(queryResult[3]), String.valueOf(queryResult[24]),String.valueOf(queryResult[19]),
                                 String.valueOf(queryResult[20]), String.valueOf(queryResult[2]), String.valueOf(queryResult[8]));
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage , logs);
-                        StgLotTransactions lotTransactions = stgLotTransactionsDAO.getLotTransactions(queryResult);
+                        StgLotTransactions lotTransactions = stgLotTransactionsDAO.getLotTransactions(queryResult, agentInfo.getBusinessUnit());
                         Boolean newRecord = false;
                         int index = 0;
                         hostRecordDate = (Date) queryResult[index++];

@@ -1,5 +1,5 @@
-// LINT_TAG C2ABEE2A5C4EC9DCA91E7A14EB3473F8F4CC02CACA45DD2E0B93A8C69E444EFE
-// LINT_TAG 83151BBD4697815CB6264BF0C3730177B16B83292864383516FC53E84E7216CA
+// LINT_TAG CE9C08BB94C032345B7C3C9FD7D351EA4A531C753A4225B53E5AA98E911A83F2
+// LINT_TAG D5C7544472837BE253CADCBDA73DDD4BF8A739025F677D7F7ED4B29EAF3E7706
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMRepositoryDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
@@ -33,7 +34,12 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.DmReleased;
 import com.tiptech.tipqadatamodel.domain.DmAging;
+import com.tiptech.tipqadatamodel.domain.DmSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
@@ -45,9 +51,7 @@ import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmNotificationsHist;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
-import com.tiptech.tipqadatamodel.domain.DmReleased;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
-import com.tiptech.tipqadatamodel.domain.DmSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeExt;
@@ -60,14 +64,22 @@ import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
+
+import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
+import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
+import com.tiptech.tipqadatamodel.dto.DmItemDTO;
+import com.tiptech.tipqadatamodel.dto.DmSubscriptionDTO;
+import com.tiptech.tipqadatamodel.dto.DmPageHeaderDTO;
+import com.tiptech.tipqadatamodel.dto.DmApprovalForReportHeaderDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmReportHeaderPrintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
@@ -78,44 +90,33 @@ import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmApprovalForReportHeaderDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmRecordGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmValidateFilesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateMultipleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentHistoryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DmItemDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmPageHeaderDTO;
-import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmRecordGetResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DmReportHeaderPrintRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmSubscriptionDTO;
-import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmValidateFilesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -139,38 +140,41 @@ import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.ReassignDmRequestDTO;
-import com.tiptech.tipqaservices.dto.ReassignDmResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
-import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
-import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.dto.ReassignDmRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignDmResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.Set;
-import java.util.HashMap;
+import java.util.SortedSet;
+import java.util.TreeSet;
 import javax.servlet.ServletContext;
-//import net.sf.jasperreports.engine.JREmptyDataSource;
-import net.sf.jasperreports.engine.JRException; 
+import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+//import net.sf.jasperreports.engine.JREmptyDataSource;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -1814,23 +1818,8 @@ public class DMDocumentService {
         }
          
         return response;
-     }
-        
-    private void sortDmApprs(List<DmAppr> apprs) {
-        Comparator<DmAppr> comparator = new Comparator<DmAppr>() {
-            @Override
-            public int compare(DmAppr appr1, DmAppr appr2) {
-                int comparison = nullComparison(appr1.getAsmntOrder(), appr2.getAsmntOrder());
-                if (comparison != 0) {
-                    return comparison;
-                } else {
-                    return nullComparison(appr1.getPresp(), appr2.getPresp());
-                }
-            }
-        };
-        Collections.sort(apprs, comparator);
     }
-    
+     
     private int nullComparison(Comparable o1, Comparable o2) {
         if (isNull(o1)) {
             if (isNull(o2)) {
@@ -1849,26 +1838,38 @@ public class DMDocumentService {
      
     public List<DmAppr> getDmWaApprovalList(String typeCode, long dmsn, String docRev, String businessUnit, String deptNumber){
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        Set<DmAppr> dmApprGroup = new LinkedHashSet<>(); 
+        
+        Comparator<Pair<DmAppr, Integer>> comparator = new Comparator<Pair<DmAppr, Integer>>() {
+            @Override
+            public int compare(Pair<DmAppr, Integer> appr1, Pair<DmAppr, Integer> appr2) {
+                int comparison = nullComparison(appr1.getLeft().getAsmntOrder(), appr2.getLeft().getAsmntOrder());
+                if (comparison == 0) {
+                    comparison = nullComparison(appr1.getRight(), appr2.getRight());
+                    if (comparison == 0) {
+                        comparison = nullComparison(appr1.getLeft().getPresp(), appr2.getLeft().getPresp());
+                    }
+                }
+//                System.out.format("appr1 asmntOrder: %d type: %d presp: %s appr2 asmntOrder: %d type: %d presp: %s comparison: %d\n",
+//                        appr1.getLeft().getAsmntOrder(), appr1.getRight(), appr1.getLeft().getPresp(),
+//                        appr2.getLeft().getAsmntOrder(), appr2.getRight(), appr2.getLeft().getPresp(), comparison);
+                return comparison;
+            }
+        };
+        
+        SortedSet<Pair<DmAppr, Integer>> apprs = new TreeSet<>(comparator); 
         
         //get list from type
         List<DmTypeToAprovals> appToType = dmApprDAO.getDmApprToType(businessUnits, typeCode);
-        List<DmAppr> apprs = new ArrayList<>();
         for(DmTypeToAprovals typeTemp : appToType){
             if(typeTemp.getApprovals().equals("T")){
                 DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
-                apprs.add(tempAppr);
+                apprs.add(new ImmutablePair<DmAppr, Integer>(tempAppr, 1));
             }
-        }
-        sortDmApprs(apprs);
-        for (DmAppr appr : apprs) {
-            dmApprGroup.add(appr);
         }
         
         //get list from category 
         List<DmTypeToCatRel> typeToCat = dmDocumentDAO.getDmDocumentCatList(typeCode, businessUnits);
         List<String> catTypes = new ArrayList<>();
-        apprs = new ArrayList<>();
         for(DmTypeToCatRel typeTemp : typeToCat){
             catTypes.add(typeTemp.getDmCategory());
         }
@@ -1877,39 +1878,32 @@ public class DMDocumentService {
             for(DmCatToAprovals typeTemp : catToApprovals){
                 if(typeTemp.getApprovals().equals("T")){
                     DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
-                    apprs.add(tempAppr);
+                    apprs.add(new ImmutablePair<DmAppr, Integer>(tempAppr, 2));
                 }
             }
         }
-        sortDmApprs(apprs);
-        for (DmAppr appr : apprs) {
-            dmApprGroup.add(appr);
-        }
-        
+
         //get list from departmentNumber
-        apprs = new ArrayList<>();
         if(!isNullorEmpty(deptNumber)){
             List<GDepartmentToAprovals> typeToDep = dmDocumentDAO.getDmDocumentDepartToAppList(deptNumber, businessUnits);
             for(GDepartmentToAprovals typeTemp : typeToDep){
                 if(typeTemp.getApprovals().equals("T")){
                     DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
-                    apprs.add(tempAppr);
+                    apprs.add(new ImmutablePair<DmAppr, Integer>(tempAppr, 3));
                 }
             }
         }
-        sortDmApprs(apprs);
-        for (DmAppr appr : apprs) {
-            dmApprGroup.add(appr);
-        }
         
         //default to current user if no dmTypeToApprovals
-        if(dmApprGroup.size() < 1){
+        if(apprs.size() < 1){
             DmAppr tempAppr = new DmAppr( dmsn, userInfo.getLoginId(), docRev, null, businessUnit);
-            dmApprGroup.add(tempAppr);
+            apprs.add(new ImmutablePair<DmAppr, Integer>(tempAppr, 1));
         }
         List<DmAppr> response = new ArrayList<>();
-        response.addAll(dmApprGroup);
-        Collections.reverse(response);
+        for (Pair<DmAppr, Integer> appr : apprs) {
+//            System.out.format("asmntOrder: %d type: %d presp: %s\n", appr.getLeft().getAsmntOrder(), appr.getRight(), appr.getLeft().getPresp());
+            response.add(0, appr.getLeft());
+        }
         return response;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG D149A39E9C4C44021D8AA7589CD8B08854092412D087405DE5C6EF4DF102492C
+// LINT_TAG B2CD8E7BC07F41C7E042D86F977391848842D0085CD9D5F8C3E283F1EB9D75B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -319,7 +319,7 @@ public class StgWoPickListDAO {
         }
     }
 
-    public BigDecimal getTotalQty(String serialNum, String workOrder, String component, String rStatus) {
+    public BigDecimal getTotalQty(String serialNum, String workOrder, String component, String rStatus, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
         if(serialNum == null || serialNum.isEmpty()) {
@@ -328,7 +328,7 @@ public class StgWoPickListDAO {
             sql.append("SELECT QTY_ISSUED ");
         }
         sql.append(" FROM G_WORK_ORDERS_PICK_LIST  ");
-        sql.append(" WHERE WORK_ORDER = :workOrder AND COMPONENT = :component and  R_STATUS = :rStatus ");
+        sql.append(" WHERE WORK_ORDER = :workOrder AND COMPONENT = :component and  R_STATUS = :rStatus and BUSINESS_UNIT = :BU ");
         if(serialNum == null || serialNum.isEmpty()) {
             sql.append(" GROUP BY WORK_ORDER, COMPONENT, R_STATUS ");
         }
@@ -336,6 +336,7 @@ public class StgWoPickListDAO {
         query.setParameter("workOrder", workOrder);
         query.setParameter("component", component);
         query.setParameter("rStatus", rStatus);
+        query.setParameter("BU", businessUnit);
         List<BigDecimal> resultSet =  query.list();
         if(resultSet == null || resultSet.isEmpty()) {
             return null;

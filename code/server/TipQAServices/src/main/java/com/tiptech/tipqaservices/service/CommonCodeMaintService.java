@@ -1,4 +1,4 @@
-// LINT_TAG 2B3D8BC4B7A9F49C4450A6AAC4D7EEA5787FFC4E7C9E91556EA7654EB77C8F10
+// LINT_TAG 8B3F008BB99908A497A5AC7A68CDEB89B1D833E5D6D5BA476AA5F43E2C3A8E8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1777,10 +1777,8 @@ public class CommonCodeMaintService {
             request.getWorkShiftRecord().setDateRevised(dateUtils.getCurrentDBDate());
             request.getWorkShiftRecord().setRevisedBy(userInfo.getLoginId());
             TmWorkShift workShiftRecord = accessControlDAO.saveOrUpdateWorkShiftRecord(request.getWorkShiftRecord(), request.isIsNew());
-            if(request.isIsNew()) {
-                workShiftRecord.setTmWorkShiftPk(workShiftRecord.getTmWorkShiftPk() + 1);
-            }
-            response.setWorkShiftRecord(workShiftRecord);
+            TmWorkShift savedOrUpdatedWorkShiftRecord = accessControlDAO.getTmWorkShift(workShiftRecord.getWorkShift(), businessUnits);
+            response.setWorkShiftRecord(savedOrUpdatedWorkShiftRecord);
         }
         return response;
     }
@@ -3551,12 +3549,14 @@ public class CommonCodeMaintService {
         if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
+        
+        List<String> securityGroups = userInfo.getSecurityGroups();
 
         String active = "A";
         if(StringUtils.isNotEmpty(req.getrStatus())) {
             active = req.getrStatus();
         }
-        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType());
+        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups);
 
         List<GtMasterResponseDTO> reslist = new ArrayList<>();
 

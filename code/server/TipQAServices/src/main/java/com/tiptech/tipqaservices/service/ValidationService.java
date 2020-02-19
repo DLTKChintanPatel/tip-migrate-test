@@ -1,4 +1,4 @@
-// LINT_TAG BDD077C7446DE39B9FC48F742735F2CB3792E448BEC7492A1A42A1901A969E0A
+// LINT_TAG 3073FD96E29AD8933CEE908525442D531EF5A91A153DA440632036A6CC4ECAD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -682,9 +682,9 @@ public class ValidationService {
 
             List<GContract> projects;
             if(session == null) {
-                projects = contractDAO.getProjectCodesPerModule(businessUnits, req);
+                projects = contractDAO.getProjectCodesPerModule(businessUnits, req, null, null);
             } else {
-                projects = contractDAO.getProjectCodesPerModule(session, businessUnits, req);
+                projects = contractDAO.getProjectCodesPerModule(session, businessUnits, req, null, null);
             }
             resultPair.isSuccessful = (!projects.isEmpty());
 

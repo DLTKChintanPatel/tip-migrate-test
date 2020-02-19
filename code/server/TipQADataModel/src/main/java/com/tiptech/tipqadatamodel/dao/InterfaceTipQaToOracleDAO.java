@@ -1,4 +1,4 @@
-// LINT_TAG 9AA03223D42C04325C36E5B2DB0325B0AE2614A60FA95A50351CA87967818D50
+// LINT_TAG D912C9AF69CBFD6BD2FDDB8CB3C302034BDCF8C59CD8B5EB76AEE60406A67B45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1046,11 +1046,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactory.getCurrentSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT * FROM G_HOST_TRANS ");
-            sql.append(" WHERE (MODULE_CODE = :moduleCode AND TRANSTAT = :transtat) ");
+            sql.append(" WHERE (MODULE_CODE = :moduleCode AND TRANSTAT = :transtat AND BUSINESS_UNIT = :businessUnit)");
             sql.append(" ORDER BY TRANS_ID ");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             sqlQuery.setParameter("moduleCode", moduleCode);
             sqlQuery.setParameter("transtat", transStat);
+            sqlQuery.setParameter("businessUnit", agentInfo.getBusinessUnit());
             sqlQuery.addEntity(GHostTrans.class);
             gHostTrans = (List<GHostTrans>) sqlQuery.list();
         } catch (Exception e) {
@@ -2214,6 +2215,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT * FROM G_HOST_TRANS WHERE TRANS_ID > ");
             addSqlValue(sql, transId, false);
+            sql.append(" AND BUSINESS_UNIT = ");
+            addSqlValue(sql, agentInfo.getBusinessUnit(), false);
             sql.append(" ORDER BY TRANS_ID ");
 
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());

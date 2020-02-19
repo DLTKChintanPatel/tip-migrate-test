@@ -1,4 +1,4 @@
-// LINT_TAG 81131BBDC8342F803A3C320CE0444590628A92BA5D769CC7D36D8AA0C795320C
+// LINT_TAG DD2FC35AE33765E3EFFC5986C9F22656551F27580B33E3B87A348FB3EA910B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -124,7 +124,7 @@ public class QueryService {
         if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
-        List<QueryOperationDTO> top = queryDAO.getQueryOperations(opNeeded, buList);
+        List<QueryOperationDTO> top = queryDAO.getQueryOperations(opNeeded, buList, userInfo.getSecurityGroups());
         response.setOperations(top);
 
         return response;

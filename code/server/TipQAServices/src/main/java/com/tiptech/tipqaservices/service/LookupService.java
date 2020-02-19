@@ -1,4 +1,4 @@
-// LINT_TAG FCE4F4066A9F74B2A4EB4A618FB3E2EED502D645A53BF9B5DB205E3705A9346E
+// LINT_TAG 6D388282EDA77894725E352B4674E8ED8C4F9292A89ACA2E6AADEFC855C29ED8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,6 +61,7 @@ import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
@@ -656,8 +657,9 @@ public class LookupService {
 
     public FindFormProjectListResponseDTO getProjectCodesPerModule(FindFormProjectListRequestDTO req) {
         FindFormProjectListResponseDTO response = new FindFormProjectListResponseDTO();
+        AcIdsBum aRecord = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), userInfo.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GContract> projectList = contractDAO.getProjectCodesPerModule(businessUnits, req);
+        List<GContract> projectList = contractDAO.getProjectCodesPerModule(businessUnits, req, userInfo.getLoginId(), aRecord.getProjectAccess());
         response.setProjectList(projectList);
         return response;
     }
