@@ -1,4 +1,4 @@
-// LINT_TAG CBDAC90ADB1D51DAD2FB9538C75571E79F885957D7EFA1B4DE1C50E9AD3916D6
+// LINT_TAG 98AB59B5DEFD5D818349D2C82F15A6A56F78EF82464104DE24AE257B783E917D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3887,47 +3887,47 @@ class AppController extends ComponentController {
                                 //     "parentName": "app.accesscontrol.clonedata",
                                 //     "accessType": this.userData && this.userData.menuAccessMap.ACfrmCloneData326 ? this.userData.menuAccessMap.ACfrmCloneData326.accessType : "N"
                                 // },
-                                {
-                                    "name":       lang.LOGGED_IN_USERS,
-                                    "url":        "app.accesscontrol.loggedinusers.loggedinuserslist",
-                                    "isVisible":  this.userCanViewPage('ACfrmLoggedInUser326'),
-                                    "parentName": "app.accesscontrol.loggedinusers",
-                                    "accessType": this.userData && this.userData.menuAccessMap.ACfrmLoggedInUser326 ? this.userData.menuAccessMap.ACfrmLoggedInUser326.accessType : "N"
-                                },
-                                {
-                                    "name":       lang.MASS_DOCUMENT_REASSIGNMENT,
-                                    "url":        "app.massdocreassignment.massdocreassignmentquery",
-                                    "isVisible":  this.userCanViewPage('ACfrmMassDocReassign326'),
-                                    "parentName": "app.massdocreassignment",
-                                    "accessType": this.userData && this.userData.menuAccessMap.ACfrmMassDocReassign326 ? this.userData.menuAccessMap.ACfrmMassDocReassign326.accessType : "N"
-                                },
-                                {
-                                    "name":       lang.MOTD,
-                                    "url":        "app.motd.motdquery",
-                                    "isVisible":  this.userCanViewPage('ACfrmGMotd326'),
-                                    "parentName": "app.motd",
-                                    "accessType": this.userData && this.userData.menuAccessMap.ACfrmGMotd326 ? this.userData.menuAccessMap.ACfrmGMotd326.accessType : "N"
-                                },
-                                {
-                                    "name":       lang.RECORD_LOCK,
-                                    "url":        "app.codemaintenance.recordlock.recordlockquery",
-                                    "isVisible":  this.userCanViewPage('ACfrmGLockFile326'),
-                                    "parentName": "app.codemaintenance.recordlock",
-                                    "accessType": this.userData && this.userData.menuAccessMap.ACfrmGLockFile326 ? this.userData.menuAccessMap.ACfrmGLockFile326.accessType : "N"
-                                }, {
-                                    "name":       lang.SECURITY_GROUP,
-                                    "url":        "app.accesscontrol.acsecuritygroup.acsecuritygroupquery",
-                                    "isVisible":  this.userCanViewPage('ACfrmSecGroupMaint326'),
-                                    "parentName": "app.accesscontrol.acsecuritygroup",
-                                    "accessType": this.userData && this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
-                                },
-                                {
-                                    "name":       lang.TRANSACTION_LOG,
-                                    "url":        "app.accesscontrol.transactionlog.transactionlogquery",
-                                    "isVisible":  this.userCanViewPage('ACfrmTransactionLog326'),
-                                    "parentName": "app.accesscontrol.transactionlog",
-                                    "accessType": this.userData && this.userData.menuAccessMap.ACfrmTransactionLog326 ? this.userData.menuAccessMap.ACfrmTransactionLog326.accessType : "N"
-                                }
+                                    {
+                                        "name":       lang.LOGGED_IN_USERS,
+                                        "url":        "app.accesscontrol.loggedinusers.loggedinuserslist",
+                                        "isVisible":  this.userCanViewPage('ACfrmLoggedInUser326'),
+                                        "parentName": "app.accesscontrol.loggedinusers",
+                                        "accessType": this.userData && this.userData.menuAccessMap.ACfrmLoggedInUser326 ? this.userData.menuAccessMap.ACfrmLoggedInUser326.accessType : "N"
+                                    },
+                                    {
+                                        "name":       lang.MASS_DOCUMENT_REASSIGNMENT,
+                                        "url":        "app.massdocreassignment.massdocreassignmentquery",
+                                        "isVisible":  this.userCanViewPage('ACfrmMassDocReassign326'),
+                                        "parentName": "app.massdocreassignment",
+                                        "accessType": this.userData && this.userData.menuAccessMap.ACfrmMassDocReassign326 ? this.userData.menuAccessMap.ACfrmMassDocReassign326.accessType : "N"
+                                    },
+                                    {
+                                        "name":       lang.MOTD,
+                                        "url":        "app.motd.motdquery",
+                                        "isVisible":  this.userCanViewPage('ACfrmGMotd326'),
+                                        "parentName": "app.motd",
+                                        "accessType": this.userData && this.userData.menuAccessMap.ACfrmGMotd326 ? this.userData.menuAccessMap.ACfrmGMotd326.accessType : "N"
+                                    },
+                                    {
+                                        "name":       lang.RECORD_LOCK,
+                                        "url":        "app.codemaintenance.recordlock.recordlockquery",
+                                        "isVisible":  this.userCanViewPage('ACfrmGLockFile326'),
+                                        "parentName": "app.codemaintenance.recordlock",
+                                        "accessType": this.userData && this.userData.menuAccessMap.ACfrmGLockFile326 ? this.userData.menuAccessMap.ACfrmGLockFile326.accessType : "N"
+                                    }, {
+                                        "name":       lang.SECURITY_GROUP,
+                                        "url":        "app.accesscontrol.acsecuritygroup.acsecuritygroupquery",
+                                        "isVisible":  this.userCanViewPage('ACfrmSecGroupMaint326'),
+                                        "parentName": "app.accesscontrol.acsecuritygroup",
+                                        "accessType": this.userData && this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
+                                    },
+                                    {
+                                        "name":       lang.TRANSACTION_LOG,
+                                        "url":        "app.accesscontrol.transactionlog.transactionlogquery",
+                                        "isVisible":  this.userCanViewPage('ACfrmTransactionLog326'),
+                                        "parentName": "app.accesscontrol.transactionlog",
+                                        "accessType": this.userData && this.userData.menuAccessMap.ACfrmTransactionLog326 ? this.userData.menuAccessMap.ACfrmTransactionLog326.accessType : "N"
+                                    }
 
                                 ]
                             }
