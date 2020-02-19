@@ -1,4 +1,4 @@
-// LINT_TAG F77511F5E9EF36984492F93EE90F48B9C65767C0ECBEDF53756B00F2C5DF3A5E
+// LINT_TAG 578D1676701D3630EA7A569AF8A5D32DBA697483B7E2C2E0AD35ABC35A4F8453
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,8 @@ class DefectLocationToDefectRelationController extends ComponentController {
 
         if ( this.userData.menuAccessMap.MDfrmDefectLocToDefect953.accessType == "V" || !this.userData.menuAccessMap.MDfrmDefectLocToDefect953.accessType ) {
             this.domain.screenIsViewOnly = true;
+        } else {
+            this.domain.screenIsViewOnly = false;
         }
     }
 
@@ -37,7 +39,7 @@ class DefectLocationToDefectRelationController extends ComponentController {
                     } else {
                         this.domain.defectLocationDefectData = [];
                     }
-                    
+
                     if (onClick) {
                         this.navigateToDefectCodeRelTab();
                     } else {
@@ -54,7 +56,7 @@ class DefectLocationToDefectRelationController extends ComponentController {
     navigateToDefectCodeRelTab() {
         this.$state.go('app.defectlocationtodefectrelation.defectlocationtodefectrelationdefectcode');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.defectLocationList && this.domain.defectLocationList.length > 1 && this.domain.selecteDefectLocationIndex > 0) {

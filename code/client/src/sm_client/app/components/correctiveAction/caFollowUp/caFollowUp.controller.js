@@ -860,9 +860,11 @@ class CaFollowUpController extends CorrectiveActionController {
         setTimeout(() =>{
             $('#followupText').attr('contenteditable', false);
             $('#effectivenessText').attr('contenteditable', false);
-            this.customDataDivArray.map(e =>{
-                $("#" + e).attr('contenteditable', false);
-            });
+            if (this.customDataDivArray) {
+                this.customDataDivArray.map(e =>{
+                    $("#" + e).attr('contenteditable', false);
+                });
+            }
         });
         let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );

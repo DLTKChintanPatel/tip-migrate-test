@@ -1,4 +1,4 @@
-// LINT_TAG C73994F5203DA8689E08262BB50D04D27A4B1A140AE570538B0791F86F067268
+// LINT_TAG C69B61B1E2571B4C2EF8DB4A02844582F0EE09AEFE324767ADB441DBE645774E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3541,6 +3541,9 @@ class NonconformanceController extends ComponentController {
                     this.loadPurchasingDetailGrid();
                 }
             });
+        } else {
+            this.warningMessage = this.vari[0].REQUIRED_FIELD_MISSING_FOR_GETTING_PURCHASING_DETAILS;
+            angular.element('#warningMessNc').modal('show');
         }
     }
 

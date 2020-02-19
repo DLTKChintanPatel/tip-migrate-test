@@ -1,4 +1,4 @@
-// LINT_TAG BC46726F542DCC82B02F9115E6650FA6D7ABAD1D12B93097C390BCE588DD715C
+// LINT_TAG 9D714FCC71D51BD3B1658518EEEAD8990513CC6E5A3BF3F10CD9139476A01BA8
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -269,7 +269,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridDefectCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -286,7 +286,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridDefectCodeFindForm(${options.rowIndex})">`;

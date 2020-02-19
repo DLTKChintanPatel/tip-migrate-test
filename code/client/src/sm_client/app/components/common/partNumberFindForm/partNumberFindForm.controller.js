@@ -1,4 +1,4 @@
-// LINT_TAG 4658A311E53D093E13B775EF2E7C0B842EF784CB597CB74A7042FF1F7F62E4F
+// LINT_TAG 1526E1B2E8457AEBDDAFAA8EA2EA4068BCCC0BF0723A9199501E388632756F55
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,6 +28,35 @@ class PartNumberFindFormController {
                 self.partNumberListGridConfig = self.getPartNumberListGridConfig();
             } );
         }
+
+        $scope.checkBoxToggled = function (e) {
+            $log.info(e);
+            if (e.value == undefined) {
+                /**
+                 * Return - in this case, else we get into a loop
+                 *  and go out of stack.
+                 */
+                return;
+            }
+            if (e.previousValue) {
+                /** Handles the case when the previous value is true */
+                $("#" + e.element.context.id).dxCheckBox({
+                    "value": false
+                });
+            } else {
+                if (e.previousValue === false) {
+                    /** Handles the case when the previous value is defined and is false */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": undefined
+                    });
+                } else {
+                    /** Handles the case when the previous value is undefined */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": true
+                    });
+                }
+            }
+        };
     }
 
     initialize() {

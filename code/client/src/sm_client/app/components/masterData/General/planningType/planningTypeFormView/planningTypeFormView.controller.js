@@ -1,4 +1,4 @@
-// LINT_TAG 25B47CA13965DDA4B2E0A44CD5EDCEAD32B88B0B6FEE594FBDD2D8EB0F28387A
+// LINT_TAG 5A0324A75CA09FD64C47E55B59EF11A75524C76AA85A2903DE9866CEFF18F9F2
 'use strict';
 import $log from 'hlog';
 import PlanningTypeController from '../planningType.controller';
@@ -93,6 +93,7 @@ class PlanningTypeFormViewController extends PlanningTypeController {
             } else if (data.gplanningType) {
                 data.gplanningType.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(data.gplanningType.dateModified);
                 this.domain.currentSelectedRecord = data.gplanningType;
+                this.updateDefaultPlanningTypeFlag(data.gplanningType);
                 let index = this.domain.originalGridData.findIndex(item => item.gPlanningTypePk == this.domain.currentSelectedRecord.gPlanningTypePk);
                 if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;

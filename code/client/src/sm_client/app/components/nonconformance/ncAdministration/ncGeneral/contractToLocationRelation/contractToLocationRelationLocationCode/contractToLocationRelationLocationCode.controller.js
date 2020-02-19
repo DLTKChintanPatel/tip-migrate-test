@@ -1,4 +1,4 @@
-// LINT_TAG BDFCCCAA2DB48B7E3FB942D685C3A6ABB26F9E16EE6266BC69FF03F4E93130BC
+// LINT_TAG 31C45DC61945CD3EB017EFDEC360058233889BFEBD42A4092EE9114B84F03056
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -249,7 +249,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridLocationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -266,7 +266,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridLocationFindForm(${options.rowIndex})">`;

@@ -1,4 +1,4 @@
-// LINT_TAG B3357F43F6793B4D47B6C059CD4B5FCE5ED6543ED83CDDE5428F8B394648B2EA
+// LINT_TAG FFA50AD7F42F32D4B88342AE6C8C5B207E91CFAD674CFA52B2B107A06C169C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,8 @@ class DefectToFactoryRelationController extends ComponentController {
 
         if ( this.userData.menuAccessMap.MDfrmDefectToFactory953.accessType == "V" || !this.userData.menuAccessMap.MDfrmDefectToFactory953.accessType ) {
             this.domain.screenIsViewOnly = true;
+        } else {
+            this.domain.screenIsViewOnly = false;
         }
     }
 
@@ -33,11 +35,11 @@ class DefectToFactoryRelationController extends ComponentController {
                     angular.element('#generalDefectFactoryWarningModal').modal('show');
                 } else {
                     if (data.data.defectFactoryData) {
-                        this.domain.defectFactoryData = data.data.defectFactoryData;                               
+                        this.domain.defectFactoryData = data.data.defectFactoryData;
                     } else {
                         this.domain.defectFactoryData = [];
                     }
-                    
+
                     if (onClick) {
                         this.navigateToFactoryCodeRelTab();
                     } else {
@@ -54,7 +56,7 @@ class DefectToFactoryRelationController extends ComponentController {
     navigateToFactoryCodeRelTab() {
         this.$state.go('app.defecttofactoryrelation.defecttofactoryrelationfactorycode');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.defectList && this.domain.defectList.length > 1 && this.domain.selectedDefectIndex > 0) {

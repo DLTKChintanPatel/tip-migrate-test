@@ -1,4 +1,4 @@
-// LINT_TAG 760403B31EE70C6B36ED42BDFFD9D737E2271921041939BFF1AD8697122E6A7D
+// LINT_TAG 822A983DF5FBE25A4A5259589596CE18B54391143005DBEDA1FA81A5C616705C
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -261,7 +261,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridProgramFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -278,7 +278,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridProgramFindForm(${options.rowIndex})">`;

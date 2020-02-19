@@ -1,4 +1,4 @@
-// LINT_TAG C2C454D62D3A3BF67277A430299F1D7E32FEA3CDE39482895A743239470B9A2C
+// LINT_TAG 642293EFACBFA7D7FD8C4E113F1E7DA1E0782A109FBC4A5C42CFBC3B6B2F6B8C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -219,6 +219,10 @@ class QueryBuilderController extends ComponentController {
         this.valsrc["criteria-1"] = "";
         this.buildFindElements();
         this.selectQueryId = "";
+        if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.gtTypeStockroom) {
+            this.qbContext.addCol.gtTypeStockroom.gtType = '';
+            this.qbContext.addCol.gtTypeStockroom.stockroom = '';
+        }
         this.getSetup();
     }
 
@@ -709,6 +713,8 @@ class QueryBuilderController extends ComponentController {
                 params.rStatus = this.isStatusActive;
             } else if (params.queryType == "SM") {
                 params.rStatus = this.isStatusActive;
+            } else if ( this.qbContext.addCol && this.qbContext.addCol.active && this.qbContext.addCol.active.display ) {
+                params.rStatus = this.qbContext.addCol.active.val ? 'A' : 'I';
             }
             params.conditions = JSON.stringify(crit);
             this.loadData(params, 'QB');
@@ -731,6 +737,13 @@ class QueryBuilderController extends ComponentController {
             }
             if ( this.qbContext.addCol.radio && this.qbContext.addCol.radio.model ) {
                 params.radioChoice = this.qbContext.addCol.radio.model;
+            }
+            if ( this.qbContext.addCol.gtTypeStockroom && this.qbContext.addCol.gtTypeStockroom.display ) {
+                params.toolType = this.qbContext.addCol.gtTypeStockroom.gtType ? this.qbContext.addCol.gtTypeStockroom.gtType : null;
+                params.stockRoom = this.qbContext.addCol.gtTypeStockroom.stockroom ? this.qbContext.addCol.gtTypeStockroom.stockroom : null;
+            }
+            if ( this.qbContext.addCol.active && this.qbContext.addCol.active.display ) {
+                params.rStatus = this.qbContext.addCol.active.val ? 'A' : 'I';
             }
         }
         this.loadData(params, qsource);
@@ -1793,7 +1806,7 @@ class QueryBuilderController extends ComponentController {
         angular.element( '#caCategoryQuery' ).modal( 'hide' );
         qbc.landCancel();
     }
-    
+
     caCodeFindForm(elementId, multi) {
         qbc.findElementId = elementId;
         qbc.findElementMulti = multi;

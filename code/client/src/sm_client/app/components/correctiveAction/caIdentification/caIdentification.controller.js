@@ -1742,9 +1742,11 @@ class CaIdentificationController extends CorrectiveActionController {
         this.setIsStatusViewOnly(true);
         setTimeout(() =>{
             // $('#caSummary').attr('contenteditable', false);
-            this.customDataDivArray.map(e =>{
-                $("#" + e).attr('contenteditable', false);
-            });
+            if (this.customDataDivArray) {
+                this.customDataDivArray.map(e =>{
+                    $("#" + e).attr('contenteditable', false);
+                });
+            }
         });
         let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);

@@ -1413,9 +1413,11 @@ class caDiscrepancyController extends CorrectiveActionController {
             $('#eraText').attr('contenteditable', false);
             $('#containmentText').attr('contenteditable', false);
             $('#riskAssessmentText').attr('contenteditable', false);
-            this.customDataDivArray.map(e =>{
-                $("#" + e).attr('contenteditable', false);
-            });
+            if (this.customDataDivArray) {
+                this.customDataDivArray.map(e =>{
+                    $("#" + e).attr('contenteditable', false);
+                });
+            }
         });
         let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
