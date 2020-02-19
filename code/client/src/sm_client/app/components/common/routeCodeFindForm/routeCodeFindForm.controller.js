@@ -1,4 +1,4 @@
-// LINT_TAG 82B9ABA6A8CE65956C46A89853970F033030AB453ADAB566268EB6A60A5131DD
+// LINT_TAG 580BA5791ABA51CCE8198F7597CCB1C3B5F4D856E826F17596259F90D6CB6694
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -269,7 +269,8 @@ class RouteCodeFindFormController {
                 "routingSequenceId": this.routeCodeRowData.routingSequenceId,
                 "planNumber":        this.routeCodeRowData.planNumber,
                 "planRevision":      this.routeCodeRowData.planRevision,
-                "businessUnit":      this.userData.businessUnit
+                "businessUnit":      this.userData.businessUnit,
+                "mrpRouteRev":       this.routeCodeRowData.mrpRouteRev
             };
             this.dataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {
