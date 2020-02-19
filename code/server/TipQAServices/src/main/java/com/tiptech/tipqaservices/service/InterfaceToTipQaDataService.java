@@ -1,4 +1,4 @@
-// LINT_TAG 9900FF3B9563F3832725EE04A822520839C432D73F0F9DE472FDDE699AE86FFB
+// LINT_TAG ADE01B760DEF09D1B7216118475A3D3ABF426A417D4EFE9D0AB8E1BA67BB22CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5400,11 +5400,10 @@ public class InterfaceToTipQaDataService {
             for (StgPersonnel stgPersonnel : stgPersonnelList) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Personnel record: " + stgPersonnel.getPersonnelId(), logs);
-                Boolean allEmpty = StringHelper.isNullorEmpty(stgPersonnel.getPersonnelId()) && StringHelper.isNullorEmpty(stgPersonnel.getLoginid()) && StringHelper.isNullorEmpty(stgPersonnel.getLoginidAlias());
                 AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs, stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias());
-                if(allEmpty) {
+                if(acIds == null) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                        "Personnel Id, Login Id and Loginid Alias are empty for this Personnel Agent Record", logs);
+                        "Unable to find a matching login record for the given Personnel Id: "+ stgPersonnel.getPersonnelId()+ ", Loginid: " + stgPersonnel.getLoginid() + " and Login alias: " + stgPersonnel.getLoginidAlias() , logs);
                 }
                 String loginId = stgPersonnel.getLoginid();
                 if(StringHelper.isNullorEmpty(loginId) && acIds != null) {
