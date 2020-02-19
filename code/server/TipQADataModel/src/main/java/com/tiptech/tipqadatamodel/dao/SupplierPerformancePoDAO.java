@@ -1,4 +1,4 @@
-// LINT_TAG 57977F67DDC098376EBA03F7611810F882A58C91A37FFDC5ED9813632B43F952
+// LINT_TAG C796FC1C4FE345EC17823C6645FF379705991E24E8C402D407058DC555B3014F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -259,7 +259,7 @@ public class SupplierPerformancePoDAO {
         sql.append("  FROM RI_PO_LINE_ITEM P, RI_PO_LINE_SHIPMENT H ");
         sql.append(" WHERE (P.SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR ");
         sql.append("   WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
-        sql.append("   AND (G_VENDOR.BUSINESS_UNIT IN (:BU_MBU_LIST)))) ");
+        sql.append("   AND (G_VENDOR.BUSINESS_UNIT in (:BU_MBU_LIST) or G_VENDOR.BUSINESS_UNIT IN (:CHILD_BU_LIST)))) ");
         /* To support Multiple Master BU, we MUST limit results to either the current
             LBU when ran from there, or if in the MBU we must find records in itself 
             or all child BUs. */

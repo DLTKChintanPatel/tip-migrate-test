@@ -1,4 +1,4 @@
-// LINT_TAG 7EC9603AFD89E1CFFD1BBA369153CC7651DB1096E16878E98F4FD32AABB73DCE
+// LINT_TAG 2D1BFD006D7CC3D7B13543D08F2E0F7B62DA418B0027D28FC2B71AC83AAF0D2A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4523,7 +4523,20 @@ public class NonconformanceService {
                     this.updateGWorkOrderOperationsSteps(aNonconformance);
                     aNonconformance.setNcStatus("CLS");
                     aNonconformance.setNextEscDate(null);
-                    aNonconformance.setNcDateCls(dateUtils.getCurrentDBDate());
+                    Date dbDate = dateUtils.getCurrentDBDate();
+                    aNonconformance.setNcDateCls(dbDate);
+                    if(isNull(aNonconformance.getNcDateCca())){
+                        aNonconformance.setNcDateCca(dbDate);
+                    }
+                    if(isNull(aNonconformance.getNcDatePre())){
+                        aNonconformance.setNcDatePre(dbDate);
+                    }
+                    if(isNull(aNonconformance.getNcDateDis())){
+                        aNonconformance.setNcDateDis(dbDate);
+                    }
+                    if(isNull(aNonconformance.getNcDateAppr())){
+                        aNonconformance.setNcDateAppr(dbDate);
+                    }
                     //Create out bound record on close
                     doMrbUploadClose(aNonconformance);
                 } else if (!clsOpen && ncTypeHistObj.getPventClsWOpnCa().equals("T")){
