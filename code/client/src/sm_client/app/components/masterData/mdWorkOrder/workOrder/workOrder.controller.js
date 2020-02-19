@@ -1,4 +1,4 @@
-// LINT_TAG 268A6BAAC1D2AD476398522D7A2AE60995EECFDF5C50906C24D98361C9518138
+// LINT_TAG 7B1C9245C24AE5C6DEF95B3193158A37BCA355753EECC21EFA3493D4CAB478B6
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -180,6 +180,10 @@ class WorkOrderController extends MasterDataController {
     saveRecord() {
         if ((!this.workOrderData.orderQty && this.workOrderData.orderQty !== 0) || this.workOrderData.orderQty == 0) {
             this.warningMessage = this.vari[0].ENTER_ORDER_QTY;
+            angular.element('#warningMessWorkOrder').modal('show');
+            this.isOrderQtyBlank = true;
+        } else if (this.workOrderData.orderQty < 0) {
+            this.warningMessage = this.vari[0].ENTER_POSITIVE_ORDER_QTY;
             angular.element('#warningMessWorkOrder').modal('show');
             this.isOrderQtyBlank = true;
         } else if (!this.skipPartValidation && this.pnChanged && !this.isPnMessageFromSave) {
