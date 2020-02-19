@@ -5,16 +5,16 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst() || vm.domain.disabledNavigationBar || vm.domain.screenIsViewOnly" ng-click="vm.firstRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst() || vm.domain.disabledNavigationBar" ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev() || vm.domain.disabledNavigationBar || vm.domain.screenIsViewOnly" ng-click="vm.prevRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev() || vm.domain.disabledNavigationBar" ng-click="vm.prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext() || vm.domain.disabledNavigationBar || vm.domain.screenIsViewOnly" ng-click="vm.nextRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext() || vm.domain.disabledNavigationBar" ng-click="vm.nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast() || vm.domain.disabledNavigationBar || vm.domain.screenIsViewOnly" ng-click="vm.lastRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast() || vm.domain.disabledNavigationBar" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.escalationDataEdited == false || vm.domain.screenIsViewOnly"
