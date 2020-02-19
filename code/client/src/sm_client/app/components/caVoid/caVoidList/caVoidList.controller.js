@@ -58,9 +58,7 @@ class caVoidListController extends caVoidController {
                     self.domain.currentVoidRecord = self.domain.voidGridData[0];
                 } else {
                     $log.info("currentVoidIndex:", self.domain.currentVoidIndex)
-                    this.scrollToListRow(e.component, this.domain.currentVoidIndex);
                     e.component.selectRows([self.domain.currentVoidRecord]);
-                    //e.component.selectRowsByIndexes([self.domain.currentVoidIndex]);
                 }
             }
         };
