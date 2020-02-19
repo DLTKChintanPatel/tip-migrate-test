@@ -1,4 +1,4 @@
-// LINT_TAG AAE382B7F7D8E65428D755DBCC8759DB60FB6923C70BED780ADAA4B65079631
+// LINT_TAG 590C0C07B0E0F98E2B5B749489FB01C5DB46CAB332CDC4E890A2A8BA5CD3D7E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
+import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -186,13 +187,13 @@ public class ContractDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<GContract> getProjectCodesPerModule(List<String> businessUnitList, FindFormProjectListRequestDTO req){
+    public List<GContract> getProjectCodesPerModule(List<String> businessUnitList, FindFormProjectListRequestDTO req, String loginId, String projectAccess){
         Session session = sessionFactory.getCurrentSession();
         
-        return getProjectCodesPerModule(session, businessUnitList, req);
+        return getProjectCodesPerModule(session, businessUnitList, req, loginId, projectAccess);
     }
     
-    public List<GContract> getProjectCodesPerModule(Session session, List<String> businessUnitList, FindFormProjectListRequestDTO req){
+    public List<GContract> getProjectCodesPerModule(Session session, List<String> businessUnitList, FindFormProjectListRequestDTO req, String loginId, String projectAccess){
         
         Criteria cr = session.createCriteria(GContract.class);
         
@@ -258,7 +259,21 @@ public class ContractDAO extends BaseDAO {
             }
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("project")));
             cr.add(Subqueries.propertyIn("project", detachedCr));            
-        }        
+        }
+
+        if (!isNullorEmpty(loginId) && !isNullorEmpty(projectAccess)) {
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(GProjectIdRel.class);
+            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+            detachedCr.add(Restrictions.eq("loginid", loginId));
+            
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("project")));
+            if ("D".equals(projectAccess)) {
+                cr.add(Subqueries.propertyNotIn("project", detachedCr));
+            } else if ("A".equals(projectAccess)) {
+                cr.add(Subqueries.propertyIn("project", detachedCr));  
+            }          
+        } 
+        
         List<GContract> contractCodes = cr.list();
         
         return contractCodes;
