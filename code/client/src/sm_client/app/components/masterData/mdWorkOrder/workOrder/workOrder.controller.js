@@ -1,4 +1,4 @@
-// LINT_TAG 7B1C9245C24AE5C6DEF95B3193158A37BCA355753EECC21EFA3493D4CAB478B6
+// LINT_TAG 34DCF6FCB13065881ECC4FF13EED377BCD98CB819FEC8FA55547F15CDAD214BF
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -557,6 +557,8 @@ class WorkOrderController extends MasterDataController {
         this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
         this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
         this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
+        this.workOrderData.planNumber = routeCodeRowData.planNumber;
+        this.workOrderData.planRevision = routeCodeRowData.planRevision;
         this.workOrderData.woRoutingTemplate = "";
         this.workOrderData.woRoutingTemplateRev = "";
         this.skipSpecificRouting = false;
