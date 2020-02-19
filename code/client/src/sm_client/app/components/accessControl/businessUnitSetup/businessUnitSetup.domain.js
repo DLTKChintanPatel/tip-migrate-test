@@ -1,4 +1,4 @@
-// LINT_TAG 71413E2E35B54716A2786A9A68704393754EF14825BAD8EF93F2945BEAAF732
+// LINT_TAG E01EECBAAD6EE09DB5108A81BD6F0C05E9EA017DA0DFCAF6D2FD0C2A1F7E1466
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -22,12 +22,14 @@ class BusinessUnitSetupDomain {
         this.editedBuObj = {};
         this.accessType = "";
         this.currentRecordIndex = 0;
+        this.currentGridPointer = 0;
         this.newRec = false;
         this.buTypeList = [
             "CHILD",
             "MASTER",
             "STANDALONE",
         ];
+        this.navigateList = [];
     }
 
     setCurrentRecord(record) {
@@ -38,6 +40,10 @@ class BusinessUnitSetupDomain {
         this.saveDataDisable = true;
         this.newRec = false;
         this.createNewDisable = false;
+    }
+
+    setCurrentIndex(idx) {
+        this.currentRecordIndex = idx;
     }
 
     createNewRecord (record) {
@@ -243,6 +249,58 @@ class BusinessUnitSetupDomain {
         this.createNewDisable = false;
         this.newRec = false;
         this.deleteDisable = false;
+    }
+
+    isARootBU(data) {
+        let rootBuList = this.navigateList.filter(bu => bu.businessUnit === data.businessUnit);
+        return rootBuList.length > 0;
+    }
+
+    updateNavigateListRecord(data) {
+        for (let i = 0; i < this.navigateList.length; i++) {
+            if (this.navigateList[i].businessUnit === data.businessUnit) {
+                this.navigateList[i] = data;
+                this.currentGridPointer = i;
+                return;
+            }
+        }
+    }
+
+    createNavigateList(self, businessUnitList) {
+        let rootNodeList = businessUnitList.filter(bu => !bu.parentId);
+        rootNodeList.forEach(root => {
+            this.navigateList = this.navigateList.concat(this.getAllChildRecord(root));
+        });
+    }
+
+    getParentRecord(data) {
+        let rootBuList = this.navigateList.filter(bu => bu.businessUnit === data.parentBu);
+        return rootBuList.length > 0 ? rootBuList[0] : null;
+    }
+
+    existsInList(data, dataList) {
+        let listItem = dataList.filter(bu => bu.businessUnit === data.parentId);
+        return listItem.length > 0;
+    }
+
+    getAllChildRecord(data) {
+        let childList = [];
+        let notProcessedYet = [];
+        let nextChild = data;
+        notProcessedYet.push(nextChild);
+        while (notProcessedYet.length > 0) {
+            let currentParent = notProcessedYet.splice(0, 1)[0];
+            let next = this.businessUnitList.filter(bu => bu.parentId === currentParent.businessUnit);
+            if (next.length > 0) {
+                next.forEach(child => {
+                    if (!this.existsInList(child, childList)) {
+                        notProcessedYet.push(child);
+                    }
+                });
+            }
+            childList.push(currentParent);
+        }
+        return childList;
     }
 
     dumpToLog() {

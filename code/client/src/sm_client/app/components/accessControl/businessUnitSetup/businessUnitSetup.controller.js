@@ -1,4 +1,4 @@
-// LINT_TAG 3B482E0BAA227E0FB5BC6D3629AA4A7DE9AC973EAF05B963A75DD5E65CAD8735
+// LINT_TAG CFDE01769686D9697CC71B3DF385604F1A5C24C4820FA8231EEB72C7D4D1BE42
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -87,9 +87,10 @@ class BusinessUnitSetupController extends ComponentController {
         //     this.showWarningForSaveOrCancel();
         //     return;
         // }
-        if (this.domain.businessUnitList && this.domain.businessUnitList.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.businessUnitList[this.domain.currentRecordIndex]);
+        if (this.domain.navigateList && this.domain.navigateList.length > 1 && this.domain.currentGridPointer > 0) {
+            this.domain.currentGridPointer--;
+            this.domain.setCurrentIndex(this.domain.currentGridPointer);
+            this.setRecord(this.domain.navigateList[this.domain.currentGridPointer]);
         }
     }
 
@@ -98,9 +99,10 @@ class BusinessUnitSetupController extends ComponentController {
         //     this.showWarningForSaveOrCancel();
         //     return;
         // }
-        if (this.domain.businessUnitList && this.domain.businessUnitList.length > 1 && this.domain.currentRecordIndex < this.domain.businessUnitList.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.businessUnitList[this.domain.currentRecordIndex]);
+        if (this.domain.navigateList && this.domain.navigateList.length > 1 && this.domain.currentGridPointer < this.domain.navigateList.length - 1) {
+            this.domain.currentGridPointer++;
+            this.domain.setCurrentIndex(this.domain.currentGridPointer);
+            this.setRecord(this.domain.navigateList[this.domain.currentGridPointer]);
         }
     }
 
@@ -109,9 +111,10 @@ class BusinessUnitSetupController extends ComponentController {
         //     this.showWarningForSaveOrCancel();
         //     return;
         // }
-        if (this.domain.businessUnitList && this.domain.businessUnitList.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.businessUnitList[this.domain.currentRecordIndex]);
+        if (this.domain.navigateList && this.domain.navigateList.length > 1) {
+            this.domain.currentGridPointer = 0;
+            this.domain.setCurrentIndex(this.domain.currentGridPointer);
+            this.setRecord(this.domain.navigateList[this.domain.currentGridPointer]);
         }
     }
 
@@ -120,9 +123,10 @@ class BusinessUnitSetupController extends ComponentController {
         //     this.showWarningForSaveOrCancel();
         //     return;
         // }
-        if (this.domain.businessUnitList && this.domain.businessUnitList.length > 1) {
-            this.domain.currentRecordIndex = this.domain.businessUnitList.length - 1;
-            this.setRecord(this.domain.businessUnitList[this.domain.currentRecordIndex]);
+        if (this.domain.navigateList && this.domain.navigateList.length > 1) {
+            this.domain.currentGridPointer = this.domain.navigateList.length - 1;
+            this.domain.setCurrentIndex(this.domain.currentGridPointer);
+            this.setRecord(this.domain.navigateList[this.domain.currentGridPointer]);
         }
     }
 
@@ -136,11 +140,11 @@ class BusinessUnitSetupController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.businessUnitList && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.businessUnitList && this.domain.saveDataDisable && this.domain.currentGridPointer > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.businessUnitList && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.businessUnitList.length - 1 ) ) ? true : false;
+        return ( this.domain.businessUnitList && this.domain.saveDataDisable && this.domain.currentGridPointer < ( this.domain.navigateList.length - 1 ) ) ? true : false;
     }
 
     dataModified() {
@@ -170,15 +174,20 @@ class BusinessUnitSetupController extends ComponentController {
             "isUpdating":      false,
             "isDeleting":      true
         };
+
         this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{
             if (data.data.message) {
                 this.this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // this.domain.businessUnitList = [];
                 this.domain.businessUnitList.splice(this.domain.currentRecordIndex, 1);
-                if (this.domain.businessUnitList && this.domain.businessUnitList.length > 0) {
-                    this.domain.currentBuRecord = this.domain.businessUnitList[0];
+                if (this.domain.isARootBU(this.domain.currentBuRecord)) {
+                    this.domain.navigateList.splice(this.domain.currentGridPointer, 1);
+                }
+                if (this.domain.navigateList && this.domain.navigateList.length > 0) {
+                    this.domain.currentBuRecord = this.domain.navigateList[0];
                     this.domain.currentRecordIndex = 0;
+                    this.domain.currentGridPointer = 0;
                 } else {
                     this.domain.currentBuRecord = {};
                 }
@@ -195,7 +204,6 @@ class BusinessUnitSetupController extends ComponentController {
         }
 
         let buObjReq = angular.copy(this.domain.currentBuRecord);
-
         if (!buObjReq.gbusinessUnitPk) {
             buObjReq.gbusinessUnitPk = 0;
         }
@@ -233,9 +241,16 @@ class BusinessUnitSetupController extends ComponentController {
                     this.domain.originalNcType = angular.copy(this.domain.currentBuRecord);
                     if ( !params.isCreating ) {
                         this.domain.businessUnitList[this.domain.currentRecordIndex] = data.data.businessUnitObj;
+                        if (this.domain.isARootBU(data.data.businessUnitObj)) {
+                            this.domain.updateNavigateListRecord(data.data.businessUnitObj);
+                        }
                     } else {
                         this.domain.businessUnitList.push( data.data.businessUnitObj );
                         this.domain.currentRecordIndex = this.domain.businessUnitList.length - 1;
+                        if (this.domain.isARootBU(data.data.businessUnitObj)) {
+                            this.domain.navigateList.push( data.data.businessUnitObj);
+                            this.domain.currentGridPointer = this.domain.navigateList.length - 1;
+                        }
                     }
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
