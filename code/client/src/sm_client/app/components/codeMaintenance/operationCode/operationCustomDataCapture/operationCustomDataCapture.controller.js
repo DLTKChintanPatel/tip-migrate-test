@@ -1,4 +1,4 @@
-// LINT_TAG 11B40B0749A245D5B332BF64065387C44837C976170EF6EB6E24CD40E4A468A8
+// LINT_TAG ABB515EE2B5A5C18C0610CF7D2ED1968E8F64988F5244D07A3980126A411C495
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -540,6 +540,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 let element = timeLapseEvent.attributes[i];
                 let segment = data.find(x => x.guiElementsPk === element.elementsPk);
                 if ( segment ) {
+                    segment = angular.copy(segment);
                     if ( element.warnMinutes )
                         segment.warnMinutes = element.warnMinutes;
                     if ( element.warnPriorToFailure )
@@ -553,7 +554,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     segment.subStepOrder = null;
                     segment.operationCodeEvaluated = null;
                     segment.operationCodeCollectionPk = i > 0 ? this.operationRecord.goperationPk : null;
-                    segment.attributes = JSON.parse(segment.attributes);
+                    segment.attributes = typeof segment.attributes == 'string' ? JSON.parse(segment.attributes) : segment.attributes;
                     dataSegments.push(segment);
                 }
             }
