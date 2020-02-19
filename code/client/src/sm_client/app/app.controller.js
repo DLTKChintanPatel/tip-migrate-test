@@ -3879,13 +3879,14 @@ class AppController extends ComponentController {
                         "menuName": lang.GENERAL,
                         "ul":       [
                             {
-                                "li": [ {
-                                    "name":       lang.CLONE_DATA,
-                                    "url":        "app.accesscontrol.clonedata.exportdata",
-                                    "isVisible":  this.userCanViewPage('ACfrmCloneData326'),
-                                    "parentName": "app.accesscontrol.clonedata",
-                                    "accessType": this.userData && this.userData.menuAccessMap.ACfrmCloneData326 ? this.userData.menuAccessMap.ACfrmCloneData326.accessType : "N"
-                                },
+                                "li": [
+                                //     {
+                                //     "name":       lang.CLONE_DATA,
+                                //     "url":        "app.accesscontrol.clonedata.exportdata",
+                                //     "isVisible":  this.userCanViewPage('ACfrmCloneData326'),
+                                //     "parentName": "app.accesscontrol.clonedata",
+                                //     "accessType": this.userData && this.userData.menuAccessMap.ACfrmCloneData326 ? this.userData.menuAccessMap.ACfrmCloneData326.accessType : "N"
+                                // },
                                 {
                                     "name":       lang.LOGGED_IN_USERS,
                                     "url":        "app.accesscontrol.loggedinusers.loggedinuserslist",
