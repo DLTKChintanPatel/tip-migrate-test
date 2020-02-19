@@ -51,22 +51,32 @@
                         </div>
                     </div>
                     <div class="col-xs-4" ng-if="vm.qbContext.addCol.gtTypeStockroom.display || vm.qbContext.addCol.active.display">
-                        <div class="col-xs-5" ng-if="vm.qbContext.addCol.gtTypeStockroom.display">
-                            <div class="row">
-                                <label for="gtTypeSelect">{{vm.lang[vm.qbContext.addCol.gtTypeStockroom.gtTypeLabel]}}</label>
-                                <select id="gtTypeSelect" class="form-control" style="width: 80px;" ng-model="vm.qbContext.addCol.gtTypeStockroom.gtType" ng-options="x for x in vm.qbContext.addCol.gtTypeStockroom.gtTypeList"/>
+                        <div class="row">
+                            <div class="col-xs-5" ng-if="vm.qbContext.addCol.gtTypeStockroom.display">
+                                <div class="row">
+                                    <div class="col-xs-7">
+                                        <label for="gtTypeSelect" class="pull-right">{{vm.lang[vm.qbContext.addCol.gtTypeStockroom.gtTypeLabel]}}</label>
+                                    </div>
+                                    <div class="col-xs-5">
+                                        <select id="gtTypeSelect" class="form-control" style="width: 80px; display: inline-block !important;" ng-model="vm.qbContext.addCol.gtTypeStockroom.gtType" ng-options="x for x in vm.qbContext.addCol.gtTypeStockroom.gtTypeList"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-7">
+                                        <label for="stockroomSelect" class="pull-right">{{vm.lang[vm.qbContext.addCol.gtTypeStockroom.stockroomLabel]}}</label>
+                                    </div>
+                                    <div class="col-xs-5">
+                                        <select id="stockroomSelect" class="form-control" style="width: 80px; display: inline-block !important;" ng-model="vm.qbContext.addCol.gtTypeStockroom.stockroom" ng-options="x for x in vm.qbContext.addCol.gtTypeStockroom.stockroomList"/>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="row">
-                                <label for="stockroomSelect">{{vm.lang[vm.qbContext.addCol.gtTypeStockroom.stockroomLabel]}}</label>
-                                <select id="stockroomSelect" class="form-control" style="width: 80px;" ng-model="vm.qbContext.addCol.gtTypeStockroom.stockroom" ng-options="x for x in vm.qbContext.addCol.gtTypeStockroom.stockroomList"/>
+                            <div class="col-xs-4">
+                                <button id="queryBuilderQuickFind" class="btn btn-md" type="button" ng-click="vm.quickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.FIND}}</button>
+                                <button class="btn btn-md" type="button" ng-click="vm.clearQuickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.CLEAR}}</button>
                             </div>
-                        </div>
-                        <div class="col-xs-5">
-                            <button id="queryBuilderQuickFind" class="btn btn-md" type="button" ng-click="vm.quickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.FIND}}</button>
-                            <button class="btn btn-md" type="button" ng-click="vm.clearQuickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.CLEAR}}</button>
-                        </div>
-                        <div class="col-xs-2" ng-if="vm.qbContext.addCol.active.display">
-                            <div dx-check-box='{value: true}' ng-model="vm.qbContext.addCol.active.val"></div><label> {{vm.lang[vm.qbContext.addCol.active.display]}}</label>
+                            <div class="col-xs-3" ng-if="vm.qbContext.addCol.active.display">
+                                <div dx-check-box='{value: true}' ng-model="vm.qbContext.addCol.active.val"></div><label> {{vm.lang[vm.qbContext.addCol.active.display]}}</label>
+                            </div>
                         </div>
                     </div>
                     <div class="col-xs-2" ng-if="!vm.qbContext.addCol.gtTypeStockroom.display && !vm.qbContext.addCol.active.display">
