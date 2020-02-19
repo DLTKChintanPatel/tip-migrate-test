@@ -1,4 +1,4 @@
-// LINT_TAG 89CDB4C8F835A20A80E14DA9D0CC1F777C3966FDF7D92FCDC4A608C327E00ECF
+// LINT_TAG 267854A03657F350908B5E845F522A716D47BE3C031237D8FF0F31E99D54D7BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -403,10 +403,12 @@ public class NonconformanceReportService {
                     if (zipFile.exists()) {
                         FileUtils.forceDelete(zipFile);
                     }
-                } else {
-//                    FileInputStream allSent = new FileInputStream(allSentFilePath);
-//                    response.setAttachment(allSent.readAllBytes);
+                } else if(request.isUseEmail()){
                     response.setFilename("AllSent.pdf");            
+                } else {
+//                    response = responsePdf;
+                  // TODO: no selection found.
+                    response.setFilename("No selection found.pdf");
                 }
             } else {
                 //TODO
