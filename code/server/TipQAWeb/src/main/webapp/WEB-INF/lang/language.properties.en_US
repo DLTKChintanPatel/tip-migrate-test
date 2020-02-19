@@ -9692,3 +9692,4 @@ INPROCESS_INSPECTION_CAN_NOT_BE_CLOSED_DUE_TO_FOLLOWING_REASONS = In Process Ins
 UNABLE_TO_GENERATE_A_NONCONFORMANCE_WITHOUT_A_FAILED_CRITERIA = Unable to generate a Nonconformance without a failed criteria.
 GTYPE = Tool Type
 PLEASE_ENTER_A_REASON_FOR_PARTIAL_FAI_BEFORE_CONTINUING = Please enter a reason for Partial FAI before continuing.
+REQUIRED_FIELD_MISSING_FOR_GETTING_PURCHASING_DETAILS = The fields Receiver Number, PO Number, PO Line Number and Release Number should be populated to fetch the Purchasing Detail Information
