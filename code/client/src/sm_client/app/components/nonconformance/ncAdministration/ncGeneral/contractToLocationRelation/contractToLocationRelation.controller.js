@@ -1,4 +1,4 @@
-// LINT_TAG 5AC535FF7558413016692541D5B0544C44478A229C723363E9C7D9A797F5955E
+// LINT_TAG 923AA635DC7759CE8021309DE5C8307A75F89A03D513472B0A07A7FBFE9180F1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,8 @@ class ContractToLocationRelationController extends ComponentController {
 
         if ( this.userData.menuAccessMap.MDfrmContractToLocation953.accessType == "V" || !this.userData.menuAccessMap.MDfrmContractToLocation953.accessType ) {
             this.domain.screenIsViewOnly = true;
+        } else {
+            this.domain.screenIsViewOnly = false;
         }
     }
 
@@ -37,7 +39,7 @@ class ContractToLocationRelationController extends ComponentController {
                     } else {
                         this.domain.contractLocationData = [];
                     }
-                    
+
                     if (onClick) {
                         this.navigateToLocationCodeRelTab();
                     } else {
@@ -54,7 +56,7 @@ class ContractToLocationRelationController extends ComponentController {
     navigateToLocationCodeRelTab() {
         this.$state.go('app.contracttolocationrelation.contracttolocationrelationlocationcode');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.contractList && this.domain.contractList.length > 1 && this.domain.selectedContractIndex > 0) {

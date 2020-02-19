@@ -1,4 +1,4 @@
-// LINT_TAG 383B9BC34791CBEDDB5E030F394B7C619B4DD003AC0E416EA6F3F53511DFAB5A
+// LINT_TAG 20167494C151A05B20B7F67D1B02739DDB3BA35855198A4251347BB94A35B95A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,8 @@ class FactoryToDefectRelationController extends ComponentController {
 
         if ( this.userData.menuAccessMap.MDfrmFactoryToDefect953.accessType == "V" || !this.userData.menuAccessMap.MDfrmFactoryToDefect953.accessType ) {
             this.domain.screenIsViewOnly = true;
+        } else {
+            this.domain.screenIsViewOnly = false;
         }
     }
 
@@ -53,7 +55,7 @@ class FactoryToDefectRelationController extends ComponentController {
     navigateToDefectCodeRelTab() {
         this.$state.go('app.factorytodefectrelation.factorytodefectrelationdefectcode');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.factoryCodeList && this.domain.factoryCodeList.length > 1 && this.domain.selectedFactoryIndex > 0) {
@@ -70,7 +72,7 @@ class FactoryToDefectRelationController extends ComponentController {
             this.getFactoryData(this.domain.selectedFactory);
         }
     }
-    
+
     firstRecord() {
         if (this.domain.factoryCodeList && this.domain.factoryCodeList.length > 1) {
             this.domain.selectedFactoryIndex = 0;
