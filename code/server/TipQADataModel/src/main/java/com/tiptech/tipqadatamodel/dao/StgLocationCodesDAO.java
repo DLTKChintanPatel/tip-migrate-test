@@ -1,4 +1,4 @@
-// LINT_TAG B1D963845C2BF08B4DD558C350927C320F7F7135488DB0E9BC1D2561EAAB887
+// LINT_TAG D606953A3729173BBADB6BBE9983FDD85CDD955F59ADCE0D643AC5FEED23888B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
@@ -82,7 +82,7 @@ public class StgLocationCodesDAO {
         return  response;
     }
 
-    public StgLocationCodes getLocationById(long locationId) throws Exception {
+    public StgLocationCodes getLocationById(long locationId, String businessUnit) throws Exception {
         Transaction tx = null;
         Session session = null;
         StgLocationCodes stgLocationCode = null;
@@ -92,6 +92,7 @@ public class StgLocationCodesDAO {
             tx.setTimeout(1000);
             Criteria cr = session.createCriteria(StgLocationCodes.class);
             cr.add(Restrictions.eq("locationId",locationId));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
             //cr.add(Restrictions.eq("rStatus","A"));
             cr.addOrder(Order.desc("hostLastImportDate"));
             List<StgLocationCodes> locationCodes = cr.list();

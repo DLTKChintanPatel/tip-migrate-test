@@ -1,4 +1,4 @@
-// LINT_TAG 74C664DAD2CBE89A239949675E21232DBCD3257B464F0A02AE1BF00FBBC4D40F
+// LINT_TAG ACB36FE50F7C4C1A68967DC07A3F3188B69B0E4DF20CC40F8A8B019BFEF8AEA0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -199,6 +199,7 @@ public class BusinessUnitDAO extends BaseDAO {
 
         return response;
     }
+    
     
     @Transactional
     public List<String> getAllowedChildren(String loginId, String parentBU, List<String> groupList) {
@@ -564,6 +565,17 @@ public class BusinessUnitDAO extends BaseDAO {
         cr.add(Restrictions.eq("securityGroup", securityGroup));
         AcSecurityGroup acSecurityGroup = (AcSecurityGroup) cr.uniqueResult();
         return acSecurityGroup;
+    }
+    
+    @Transactional
+    public List<String> getBusinessUnitList(String businessUnit){
+        GBusinessUnit gBusinessUnit = getGBusinessUnit(businessUnit);
+        List<String> buList = new ArrayList();
+        buList.add(businessUnit);
+        if(!isNullorEmpty(gBusinessUnit.getParentBu())) {
+                buList.add(gBusinessUnit.getParentBu());
+        }
+        return buList;
     }
     
 }

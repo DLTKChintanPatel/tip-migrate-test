@@ -1,4 +1,4 @@
-// LINT_TAG DB8722B99BF2C7FF653E3A154E4B7C0AC04B17E76FC977D7AB2A9D778B69E5FA
+// LINT_TAG 1D113A619A15A00C7EF7AAEE462200F643FBE4AFB89FF43654A24AF19A169DE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -266,11 +266,11 @@ public class StgWorkOrderDAO extends BaseDAO{
         }
     }
     
-    public Boolean checkIfExistsWarehouse(String businessUnit) {
+    public Boolean checkIfExistsWarehouse(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GWarehouse.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("reqBaanAutomation", "F"));
         cr.add(Restrictions.eq("autoCompleteReceiver", "F"));
         cr.add(Restrictions.eq("costpointLeftpadRisn", "F"));
@@ -362,10 +362,10 @@ public class StgWorkOrderDAO extends BaseDAO{
         stgWorkOrder.setHostOrganization(stgWorkOrder.validate("HOST_ORGANIZATION", stgWorkOrder.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 
-    public String getContractFromGontract(String project, String businessUnit) {
+    public String getContractFromGontract(String project, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GContract.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("project", project));
         GContract contract = (GContract) cr.uniqueResult();
         if(contract != null) {

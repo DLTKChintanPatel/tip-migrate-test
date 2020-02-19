@@ -1,4 +1,4 @@
-// LINT_TAG D56CBB526D97D9E1E173C63D805C7CC7887D1ED140C84FE3C664E02A1018C49F
+// LINT_TAG 3ED55EABC7A2357F5CFA94A2F7530519616953C2F9F2D16E3F504228EABA8876
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,7 +48,34 @@ public class StgOperationDAO {
         List<StgOperation> response = (List<StgOperation>) cr.list();
         return response;
     }
-    
+    public GOperation getGOperationWithMBU(String operationCode, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+//        DetachedCriteria maxRev = DetachedCriteria.forClass(GOperation.class)
+//                .setProjection(Projections.max("routeRev"));
+        
+        Criteria cr = session.createCriteria(GOperation.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        // plan details do not exist in bg process yet
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
+//        cr.add(Property.forName("routeRev").eq(maxRev));
+//        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
+//        cr.add(Restrictions.eq("routeNumber", routeNumber)); 
+        GOperation operation = (GOperation) cr.uniqueResult();
+        
+        if (Objects.isNull(operation)) {
+            operation = new GOperation();
+            operation.setOperationCode(operationCode);
+//            operation.setRoutingSequenceId(routingSequenceId);
+//            routing.setRouteNumber(routeNumber);
+//            operation.setRouteRev(1);  // new route
+            operation.setBusinessUnit(businessUnitList.get(0));
+            operation.setRStatus("A");
+        }
+        return operation;
+    }
     public GOperation getGOperation(String operationCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GOperation.class)

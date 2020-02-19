@@ -1,4 +1,4 @@
-// LINT_TAG 98E1A1CCDE740AAD72F44059F6D7202F4F0AD9235DC1786BE265FB8610B433A0
+// LINT_TAG 7F0BBF3B66DA641F781E41481116B9C046464F332EEF4040B3DA072D0C670C2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1921,7 +1921,10 @@ public class InterfaceToTipQaDataService {
                     workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
                     workOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
-                    Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(businessUnit);
+                    List<String> busList = new ArrayList();
+                    busList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
+            
+                    Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(busList);
                     if (!warehouseExists) {                                               
                         String warehouse = stgWorkOrder.getWarehouse();
                         if(!StringUtils.isBlank(warehouse)) {
@@ -2529,7 +2532,7 @@ public class InterfaceToTipQaDataService {
 
 
         for(GWorkOrdersPickList pickList : gWoPickListsResult) {
-            BigDecimal totalQtyIssued = stgWoPickListDAO.getTotalQty(pickList.getSerialNumber(), pickList.getWorkOrder(), pickList.getComponent(), pickList.getRStatus());
+            BigDecimal totalQtyIssued = stgWoPickListDAO.getTotalQty(pickList.getSerialNumber(), pickList.getWorkOrder(), pickList.getComponent(), pickList.getRStatus(), pickList.getBusinessUnit());
             BigDecimal qtyPerLine = stgWoPickListDAO.getQtyPerLine(pickList.getWorkOrder(), businessUnit, pickList.getSerialNumber());
             List<Object[]> filteredList = new ArrayList<>();
             if( Objects.equals(totalQtyIssued, pickList.getQtyRequired())) {
@@ -4220,7 +4223,8 @@ public class InterfaceToTipQaDataService {
                                     stgRouting.getDeptCode() != null && stgRouting.getDeptCode().equals(op.getDeptCode()) ) ) {
                                 continue;
                             }
-                            GOperation gOperation = stgOperationDAO.getGOperation(op.getOperationCode(), businessUnit);
+                            
+                            GOperation gOperation = stgOperationDAO.getGOperationWithMBU(op.getOperationCode(), businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
 
                             if (gOperation != null && gOperation.getGOperationPk() > 0L ) {
                                 op.setLaunchExternalType(gOperation.getLaunchExternalType());
