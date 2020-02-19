@@ -1,4 +1,4 @@
-// LINT_TAG 98AF0EEF450C1BD899F017691C0E9741306F6DC850427D75437CEFEE0F820C9C
+// LINT_TAG AD17CEDB899626A17F69BEE8293F003D470526CBF5E2DC439B1B589503FF4CC
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -42,10 +42,10 @@ class caVoidListController extends caVoidController {
         gridConfig.height = 500;
         //gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            'dataSource': 'vm.results',
+            'dataSource':            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
-            'editing.allowAdding': false,
+            'editing.allowAdding':   false,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -53,18 +53,18 @@ class caVoidListController extends caVoidController {
             superOnContentReady(e);
             if (self.domain.voidGridData.length > 0) {
                 if (self.domain.currentVoidIndex < 0) {
-                    e.component.selectRowsByIndexes([0]);
+                    e.component.selectRowsByIndexes([ 0 ]);
                     self.domain.currentVoidIndex = 0;
                     self.domain.currentVoidRecord = self.domain.voidGridData[0];
                 } else {
-                    $log.info("currentVoidIndex:", self.domain.currentVoidIndex)
-                    e.component.selectRows([self.domain.currentVoidRecord]);
+                    $log.info("currentVoidIndex:", self.domain.currentVoidIndex);
+                    e.component.selectRows([ self.domain.currentVoidRecord ]);
                 }
             }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if(gridDoubleClick(e)) {
+            if (gridDoubleClick(e)) {
                 self.navToFormViewTab(e);
             } else {
                 self.domain.currentVoidIndex = self.domain.voidGridData.indexOf(e.data);
@@ -78,8 +78,8 @@ class caVoidListController extends caVoidController {
         $log.info("changeSelectedRow: ", this.domain.currentVoidIndex);
         let dataGrid = getGridInstance(this.caVoidGridContainer);
         this.scrollToListRow(dataGrid, this.domain.currentVoidIndex);
-        dataGrid.selectRows([this.domain.currentVoidRecord]);
-        dataGrid.repaintRows([this.domain.currentVoidIndex]);
+        dataGrid.selectRows([ this.domain.currentVoidRecord ]);
+        dataGrid.repaintRows([ this.domain.currentVoidIndex ]);
     }
 
     scrollToListRow(dataGrid, rowIndex) {
