@@ -1,4 +1,4 @@
-// LINT_TAG C20733835FF067AB16D5908A2E7F02331FEDC0EFCBB7089BF18F81E63BACFA96
+// LINT_TAG FB3CE6AC11CE77ABF7C8B11A46E5E754E5F37BAA706FE42A77B28C6C2DD7EBE9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,7 +97,7 @@ public class SupplierPerformanceRIQualityDAO {
         
         sql.append(" AND (R.SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR ");
         sql.append("  WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
-        sql.append("   AND (G_VENDOR.BUSINESS_UNIT IN (:BU_MBU_LIST)))) ");
+        sql.append("   AND (G_VENDOR.BUSINESS_UNIT in (:BU_MBU_LIST) or G_VENDOR.BUSINESS_UNIT IN (:CHILD_BU_LIST)))) ");
 
         //Replaced Purchase Types w/ Exclude Part Buyers
         if (!StringHelper.isNullorEmpty(srSetup.getExcludeReceiversWithBuyer())) {
