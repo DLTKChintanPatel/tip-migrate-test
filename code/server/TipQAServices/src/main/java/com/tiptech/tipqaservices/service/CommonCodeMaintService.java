@@ -1,4 +1,4 @@
-// LINT_TAG 33B0B87AEB5AEDCF3F3D3445D2FCD970B2FCCA0F5435321C66BE2BC58053B13F
+// LINT_TAG 8B3F008BB99908A497A5AC7A68CDEB89B1D833E5D6D5BA476AA5F43E2C3A8E8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1777,10 +1777,8 @@ public class CommonCodeMaintService {
             request.getWorkShiftRecord().setDateRevised(dateUtils.getCurrentDBDate());
             request.getWorkShiftRecord().setRevisedBy(userInfo.getLoginId());
             TmWorkShift workShiftRecord = accessControlDAO.saveOrUpdateWorkShiftRecord(request.getWorkShiftRecord(), request.isIsNew());
-            if(request.isIsNew()) {
-                workShiftRecord.setTmWorkShiftPk(workShiftRecord.getTmWorkShiftPk() + 1);
-            }
-            response.setWorkShiftRecord(workShiftRecord);
+            TmWorkShift savedOrUpdatedWorkShiftRecord = accessControlDAO.getTmWorkShift(workShiftRecord.getWorkShift(), businessUnits);
+            response.setWorkShiftRecord(savedOrUpdatedWorkShiftRecord);
         }
         return response;
     }
