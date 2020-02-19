@@ -1,4 +1,4 @@
-// LINT_TAG 87B9666552D3D141E3955316D08621D21856656F875974EFB58193B624296947
+// LINT_TAG 1D67697D7BDB353D8D108B4EC6DF9970E06A0346A9995FDE9B303E612AE191CD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
@@ -81,7 +81,7 @@ public class StgLotTransactionsDAO {
         return (List<StgLotTransactions>) cr.list();
     }
 
-    public StgLotTransactions getLotTransactions(Object[] queryResult) {
+    public StgLotTransactions getLotTransactions(Object[] queryResult, String BusinessUnit) {
         String lotNumber = (String) queryResult[19];
         String warehouse = (String) queryResult[2];
         String partNumber = (String) queryResult[3];
@@ -102,6 +102,7 @@ public class StgLotTransactionsDAO {
         cr.add(Restrictions.eq("bin",bin));
         cr.add(Restrictions.eq("projectId",projectId));
         cr.add(Restrictions.eq("taskId",taskId));
+        cr.add(Restrictions.eq("businessUnit",BusinessUnit));
         return (StgLotTransactions) cr.uniqueResult();
 
     }

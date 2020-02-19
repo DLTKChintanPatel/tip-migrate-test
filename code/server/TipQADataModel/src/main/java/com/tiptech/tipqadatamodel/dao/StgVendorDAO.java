@@ -1,4 +1,4 @@
-// LINT_TAG EFAAC78BC071084CB4FAA52FBC94F29BACD03C127C68BD2C5C312AD246CCCD8C
+// LINT_TAG DBBD61F5BC53C30E163F0F96595E5EEC6E701BCF7978016C5FD2EEE8645836FE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -198,13 +198,16 @@ public class StgVendorDAO {
         return vendorSites;
     }
 
-    public StgVendorSites getVendorSite(String vNumber, String siteCode, String vendorSiteId) {
+     public StgVendorSites getVendorSite(String vNumber, String siteCode, String vendorSiteId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgVendorSites.class);
         cr.add(Restrictions.eq("vNumber", vNumber));
         cr.add(Restrictions.eq("siteCode",siteCode));
         cr.add(Restrictions.eq("hostSiteId",vendorSiteId));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.addOrder(Order.desc("vendorSitesId"));
+       
+
         List<StgVendorSites> result = (List<StgVendorSites>)cr.list();
         if(result.size()== 0){
             return null;

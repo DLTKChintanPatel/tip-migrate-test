@@ -1,4 +1,4 @@
-// LINT_TAG 1A13755C942DEBE0AC23A03EB9CB28AD92B1942114AF78D0DE1FDC9B78F70285
+// LINT_TAG FFEFFA2DA1A3A8371EE8082E2511428C02142C9B1070F3689105CE1BDE62287C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -299,7 +299,7 @@ public class QueryDAO extends BaseDAO {
         return response;
     }
     
-    public List<QueryOperationDTO> getQueryOperations ( Set<String> needed, List<String> buList ) throws Exception {
+    public List<QueryOperationDTO> getQueryOperations ( Set<String> needed, List<String> buList, List<String> securityGroups ) throws Exception {
         List<QueryOperationDTO> response = new ArrayList<>();
         // Iterate types needed
         for (String name : needed) {
@@ -337,6 +337,9 @@ public class QueryDAO extends BaseDAO {
                 }
                 if ( sql.contains( ":buList" ) ) {
                     query.setParameter( "buList", buList );
+                }
+                if ( sql.contains( ":securityGroups" ) ) {
+                    query.setParameter( "securityGroups", securityGroups );
                 }
                 List<String> queryResponse = query.list();
                 choices = new ArrayList<>();
