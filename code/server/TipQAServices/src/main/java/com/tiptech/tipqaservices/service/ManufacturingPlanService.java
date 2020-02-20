@@ -1,4 +1,4 @@
-// LINT_TAG 186939F60A8F7B5FB4706B64E6155231F00E86D46FF2F19ACEDCFBDDB37BB643
+// LINT_TAG CA055C2EEB693ECA42E48E9CE991A609ECF425496EAAD50004CF684D4CF94280
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -803,6 +803,7 @@ public class ManufacturingPlanService {
             newstep.setRouteCode(routeCode.getRouteCode());
             newstep.setRouteNumber(routeCode.getRouteNumber());
             newstep.setRouteRev(newRouteRev);
+            newstep.setRoutingSequenceId(routeCode.getRoutingSequenceId());
             newstep.setPlanNumber(routeCode.getPlanNumber());
             newstep.setPlanRevision(routeCode.getPlanRevision());
             newstep.setOperationCode(newop.getOperationCode());
