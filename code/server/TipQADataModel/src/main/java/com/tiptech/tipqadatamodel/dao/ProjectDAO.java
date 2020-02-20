@@ -148,7 +148,7 @@ public class ProjectDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GProject.class);
         cr.add(Restrictions.eq("project", aProject));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("rStatus", "A"));
         GProject GProject = (GProject) cr.uniqueResult();
         return GProject;
     }

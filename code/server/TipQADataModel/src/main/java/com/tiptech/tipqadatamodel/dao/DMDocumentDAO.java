@@ -1395,7 +1395,7 @@ public class DMDocumentDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(priortyRating)) {
             cr.add(Restrictions.eq("priorityRating", priortyRating));
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("rStatus", "A"));
         return cr.list();
     }
     
