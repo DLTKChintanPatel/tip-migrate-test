@@ -3636,6 +3636,36 @@ class NonconformanceController extends ComponentController {
             },
             {
                 "alignment": 'center',
+                "dataField": 'qtyOpen',
+                "caption":   lang.QUANTITY_OPEN,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyAccepted',
+                "caption":   lang.QUANTITY_ACCEPTED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyRejected',
+                "caption":   lang.QUANTITY_REJECTED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyScrap',
+                "caption":   lang.QUANTITY_SCRAPPED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyMrb',
+                "caption":   lang.QUANTITY_MRB,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyDestroyed',
+                "caption":   lang.QUANTITY_DESTROYED,
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'hostMrpType',
                 "caption":   lang.HOST_MRP_TYPE,
             },
