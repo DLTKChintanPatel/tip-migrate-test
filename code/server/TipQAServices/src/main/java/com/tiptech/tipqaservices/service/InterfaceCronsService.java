@@ -751,8 +751,8 @@ public class InterfaceCronsService extends InterfaceERPService {
         }
         EmailResponseDTO emailResponse = null;
         Date dateEscalationDue = dateUtils.addDay(currentDate, getEscOverdueByGtStatus(gtType, notificationType));
-        if (escDate != null && escDate.compareTo(currentDate) < 1) { //TODO getEscTransDate
-            if (!StringHelper.isNullorEmpty(escLoginid)) { //TODO getEscTransLoginid
+        if (escDate != null && escDate.compareTo(currentDate) < 1) {
+            if (!StringHelper.isNullorEmpty(escLoginid)) {
                 String templateDescription = gtType.getGtTypeExt().getNotiTempltEscalation();
                 try {
                     agentLog.addAgentLogDetails(agentInfo, logId,
@@ -799,6 +799,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                         }
                         record.setDateModified(currentDate);
                         record.setWhoModified("system");
+                        record.setToolNumRev(record.getToolNumRev()+1);
                         gtMasterDAO.saveOrUpdateGtMaster(record, false);
 
                         agentLog.addAgentLogDetails(agentInfo, logId,
@@ -840,7 +841,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             ccLoginIdList.add(aRecord.getAlternateGtLocationContact());
                         }
                     }
-                    emailResponse = notificationTemplateService.writeEmailRecordForGt(record, pmRecord, escLoginid, templateDescription, null, true, true, ccLoginIdList);
+                    emailResponse = notificationTemplateService.writeEmailRecordForGt(record, pmRecord, escLoginid, templateDescription, null, true, false, ccLoginIdList);
                     if (emailResponse != null && emailResponse.isSentSuccess()) {
                         if (emailResponse.getLastSuccessfulSentId() != null) {
                             AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), record.getBusinessUnit());
@@ -861,6 +862,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                         }
                         record.setDateModified(currentDate);
                         record.setWhoModified("system");
+                        record.setToolNumRev(record.getToolNumRev()+1);
                         gtMasterDAO.saveOrUpdateGtMaster(record, false);
 
                         agentLog.addAgentLogDetails(agentInfo, logId,
