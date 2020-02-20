@@ -2158,7 +2158,7 @@ public class NotificationTemplateService {
                 }
             }
             
-            //Make for loop here
+           
             for (String ccLoginId : ccLoginIdList) {
                 if (StringUtils.isNotEmpty(ccLoginId)) {
                     ccLogins.add(ccLoginId);
