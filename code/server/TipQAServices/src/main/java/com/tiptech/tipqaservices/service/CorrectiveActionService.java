@@ -1,4 +1,4 @@
-// LINT_TAG 77E5219DA5B223E72EE262727F2C4F11083570550529A5FB3119A27D9B399755
+// LINT_TAG 8416C226B77294377C4AF1ED68DEA23834C241E9800CDFC5CAFA4B161870BAB6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2430,6 +2430,11 @@ public class CorrectiveActionService extends BaseDAO {
         caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         BeanUtils.copyProperties(req.getCaRecord(), caRecord);
         caRecord.setApprovalMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getApprovalDescription(), 0L));
+        caRecord.setRevision(caRecord.getRevision()+1);
+        caRecord.setIsApprovalTextRevised("T");
+        if(caRecord.getAttachGrpAppr() != req.getCaRecord().getAttachGrpAppr()) {
+            caRecord.setIsApprovalAttachmentRevised("T");
+        }
         correctiveActionDAO.updateCaRecord(caRecord);
         response.setCaRecord(caRecord);
         return response;
