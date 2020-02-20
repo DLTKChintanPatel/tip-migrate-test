@@ -3702,6 +3702,13 @@ class AppController extends ComponentController {
                         "url":        "app.gttype.gttypelist",
                         "parentName": "app.gttype",
                         "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtType475 ? this.userData.gtData.gtAccessMap.GTfrmGtType475.accessType : "N"
+                    },
+                    {
+                        "isVisible":  this.userCanViewPage('GTfrmNotificationTemplate475') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                        "name":       lang.NOTIFICATION_TEMPLATE,
+                        "url":        "app.gtnotificationtemplate",
+                        "parentName": "app.gtnotificationtemplate",
+                        "accessType": this.userData && this.userData.menuAccessMap.GTfrmNotificationTemplate475 ? this.userData.menuAccessMap.GTfrmNotificationTemplate475.accessType : "N"
                     }
                 ]
             });

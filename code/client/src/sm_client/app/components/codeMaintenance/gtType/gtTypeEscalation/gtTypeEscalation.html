@@ -49,6 +49,22 @@
                                     <!-- </div>
                                 </div> -->
                             </div>
+                            <div class="row margin-btn-rows">
+                                <!-- <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows"> -->
+                                        <div class="col-sm-12">
+                                            <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <input type="text" maxlength="100" class="form-control" ng-model="vm.domain.gtType.gtTypeExt.notiTempltWarnUser"
+                                                ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"/>
+                                            <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
+                                                ng-hide="vm.domain.isScreenReadOnly"
+                                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        </div>
+                                    <!-- </div>
+                                </div> -->
+                            </div>
                         </fieldset>
                     </div>
                     <div class="col-md-6 col-xs-12 col-sm-6">
@@ -97,6 +113,22 @@
                                     <!-- </div>
                                 </div> -->
                             </div>
+                            <div class="row margin-btn-rows">
+                                <!-- <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows"> -->
+                                        <div class="col-sm-12">
+                                            <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <input type="text" class="form-control" maxlength="100" ng-model="vm.domain.gtType.gtTypeExt.notiTempltEscalation"
+                                            ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'" />
+                                            <span ng-click="vm.openNotificationTemplateFindForm('notiTempltEscalation')"
+                                                ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        </div>
+                                    <!-- </div>
+                                </div> -->
+                            </div>                            
                         </fieldset>
                     </div>
                 </div>
@@ -233,3 +265,5 @@
             </div>
         </div>
     </div>
+
+    <tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>
