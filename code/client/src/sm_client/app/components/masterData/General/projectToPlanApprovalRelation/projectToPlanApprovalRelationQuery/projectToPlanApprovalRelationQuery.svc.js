@@ -14,6 +14,6 @@ class ProjectToPlanApprovalRelationQueryService {
     }
 }
 
-ProjectToPlanApprovalRelationQueryService.factory.$inject = ['dataService'];
+ProjectToPlanApprovalRelationQueryService.factory.$inject = [ 'dataService' ];
 
 export default ProjectToPlanApprovalRelationQueryService;
