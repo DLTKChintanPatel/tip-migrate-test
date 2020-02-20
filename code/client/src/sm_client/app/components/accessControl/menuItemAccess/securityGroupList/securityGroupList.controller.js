@@ -1,4 +1,4 @@
-// LINT_TAG 587C5B7494EFBA47072290D71A3118F1FD071B541CFE01F61E7A09E5CB302195
+// LINT_TAG A6398A593486C2EAF0419E38F5B0FA1589ED21133A60FC338837BF63B6A2E296
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -152,9 +152,10 @@ class SecurityGroupListController extends MenuItemAccessController {
             }
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.rowScroll(e);
+            superOnRowScroll(e);
         };
 
         gridConfig.onRowClick = (e) => {
@@ -236,12 +237,6 @@ class SecurityGroupListController extends MenuItemAccessController {
                 }
             }
         });
-    }
-
-    rowScroll(e) {
-        var scrollable = e.component.getView('rowsView')._scrollable;
-        var selectedRowElements = e.component.element().find('tr.dx-selection');
-        scrollable.scrollToElement(selectedRowElements);
     }
 }
 
