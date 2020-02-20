@@ -1509,6 +1509,27 @@ public class GtMasterDAO extends BaseDAO {
         return response;
      }
      
+     public List<GtMaster> getGtMasterByStatus(List<String> gtStatusList, String agentBusinessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtMaster.class);
+        cr.add(Restrictions.in("gtStatusCode", gtStatusList));
+        cr.add(Restrictions.eq("businessUnit", agentBusinessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        List<GtMaster> gtMaster = cr.list();
+        return gtMaster;
+     }
+     
+     public List<GtMaster> getGtMasterByToolNumList(List<String> toolNumbers, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtMaster.class);
+        cr.add(Restrictions.in("toolNum", toolNumbers));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        List<GtMaster> gtMaster = cr.list();
+        return gtMaster;
+     }
+    
      public long getPassQuantity(String toolNum, String agentOptionsBusinessUnit){
         StringBuilder sql = new StringBuilder(256);
         sql.append( " SELECT COUNT(*) AS CNT  ");

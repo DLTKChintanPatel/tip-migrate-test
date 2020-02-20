@@ -668,4 +668,10 @@ public final class EnumTypes {
             return value;
         }
     }
+    
+    public static enum GT_NOTIFICATION_TYPE {
+        CALIBRATION,
+        TRANSACTION,
+        PREVENTIVE_MAINTENANCE,
+    };
 }

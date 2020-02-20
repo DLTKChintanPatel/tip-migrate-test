@@ -1,4 +1,4 @@
-// LINT_TAG 9710E091A080C75D5D122A9EB3D109CBCDA75909AF7B458D5F1692ADCD4310E9
+// LINT_TAG C0F6502DF277F3BFD104A51E1ED325C1D4E1836755A435399CE8DC0D8D28A365
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -584,12 +584,14 @@ public class AssetManagementService {
         if (!isNull(gtType)) {
             Integer escNotifyCalibObj = gtType.getEscNotifyCalib();
             escNotifyCalib = (int)((escNotifyCalibObj != null) ? escNotifyCalibObj : 0);
+            
+            if(escNotifyCalib == 0 && "T".equals(gtType.getSendWarnDirectToEscid())) {
+                Integer escOverdueCalibObj = gtType.getEscOverdueCalib();
+                escNotifyCalib = (int)((escOverdueCalibObj != null) ? escOverdueCalibObj : 0);
+            }
         }
         if (!isNull(gtMaster.getCalDueDate())) {
-            escCalDate = nextDateInRange.getNextDateInRange(gtMaster.getCalDueDate(), escNotifyCalib, businessUnit);
-            if (gtMaster.getCalDueDate().compareTo(escCalDate) == 0) {
-                escCalDate = dateUtils.addDay(escCalDate, escNotifyCalib);
-            }
+            escCalDate = nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), escNotifyCalib, businessUnit);
         }
 
         return escCalDate;
@@ -602,13 +604,35 @@ public class AssetManagementService {
         if (!isNull(gtType)) {
             Integer escNotifyTranObj = gtType.getEscNotifyTran();
             escNotifyTran = (int)((escNotifyTranObj != null)? escNotifyTranObj : 0);
+            
+            if(escNotifyTran == 0 && "T".equals(gtType.getSendWarnDirectToEscid())) {
+                Integer escOverdueTranObj = gtType.getEscOverdueTran();
+                escNotifyTran = (int)((escOverdueTranObj != null) ? escOverdueTranObj : 0);
+            }
         }
-        escNotifyTransDate = nextDateInRange.getNextDateInRange(gtMaster.getDueDate(), escNotifyTran, businessUnit);
-        if (gtMaster.getDueDate().compareTo(escNotifyTransDate) == 0) {
-            escNotifyTransDate = dateUtils.addDay(escNotifyTransDate, escNotifyTran);
+        if (!isNull(gtMaster.getDueDate())) {
+            escNotifyTransDate = nextDateInRange.calculateNextDate(gtMaster.getDueDate(), escNotifyTran, businessUnit);
         }
-
         return escNotifyTransDate;
+    }
+    
+    public Date getEscPmDate(String businessUnit, GtPreventMaintenance gtPm, GtType gtType) {
+        int escNotifyPm = 0;
+        Date escPmDate = null;
+
+        if (!isNull(gtType)) {
+            Integer escNotifyPmObj = gtType.getEscNotifyPm();
+            escNotifyPm = (int)((escNotifyPmObj != null) ? escNotifyPmObj : 0);
+            
+            if(escNotifyPm == 0 && "T".equals(gtType.getSendWarnDirectToEscid())) {
+                Integer escOverduePmObj = gtType.getEscOverduePm();
+                escNotifyPm = (int)((escOverduePmObj != null) ? escOverduePmObj : 0);
+            }
+        }
+        if (!isNull(gtPm.getPmDueDate())) {
+            escPmDate = nextDateInRange.calculateNextDate(gtPm.getPmDueDate(), escNotifyPm, businessUnit);
+        }
+        return escPmDate;
     }
 
     public Date calculateToolDueDate(String businessUnit, GtMaster gtMaster, GtType gtType) throws SQLException {
