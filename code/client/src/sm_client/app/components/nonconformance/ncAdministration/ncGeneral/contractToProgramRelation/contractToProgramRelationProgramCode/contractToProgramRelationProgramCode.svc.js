@@ -7,13 +7,15 @@ class contractToProgramRelationProgramCodeService {
         this.dataService = dataService;
     }
 
-    getListGridColumns ( lang, userData) {
+    getListGridColumns ( lang, userData, self) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'programCode',
-                "caption":      lang.PROGRAM_CODE,
+                "alignment":     'center',
+                "dataField":     'programCode',
+                "caption":       lang.PROGRAM_CODE,
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
+                "cssClass":      ( self.domain && self.domain.screenIsViewOnly ) ? 'readonly' : '',
+                "allowEditing":  ( self.domain && self.domain.screenIsViewOnly ) ? 'readonly' : ''
             },
             {
                 "alignment":    'center',
@@ -59,6 +61,5 @@ class contractToProgramRelationProgramCodeService {
     }
 }
 
-
-contractToProgramRelationProgramCodeService.factory.$inject = ['dataService'];
+contractToProgramRelationProgramCodeService.factory.$inject = [ 'dataService' ];
 export default contractToProgramRelationProgramCodeService;
