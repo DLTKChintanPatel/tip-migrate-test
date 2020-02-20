@@ -762,13 +762,13 @@ public class InterfaceCronsService extends InterfaceERPService {
                     if ("T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
                         GtLocation aRecord = gtLocationDao.getStockRoomLocation(record.getLocation(), record.getGtype(), record.getStockRoom(), "A", buList);
                         if (aRecord != null) {
-                            if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact())) {
+                            if (!StringHelper.isNullorEmpty(aRecord.getPrimaryGtLocationContact()) && "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact())) {
                                 ccLoginIdList.add(aRecord.getPrimaryGtLocationContact());
                             }
-                            if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact())) {
+                            if (!StringHelper.isNullorEmpty(aRecord.getSecondaryGtLocationContact()) && "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact())) {
                                 ccLoginIdList.add(aRecord.getSecondaryGtLocationContact());
                             }
-                            if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
+                            if (!StringHelper.isNullorEmpty(aRecord.getAlternateGtLocationContact()) && "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
                                 ccLoginIdList.add(aRecord.getAlternateGtLocationContact());
                             }
                         }
@@ -837,13 +837,13 @@ public class InterfaceCronsService extends InterfaceERPService {
                     if( "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
                         GtLocation aRecord = gtLocationDao.getStockRoomLocation(record.getLocation(), record.getGtype(), record.getStockRoom(), "A", buList);
                         if(aRecord != null) {
-                            if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact())) {
+                            if (!StringHelper.isNullorEmpty(aRecord.getPrimaryGtLocationContact()) && "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact())) {
                                 ccLoginIdList.add(aRecord.getPrimaryGtLocationContact());
                             }
-                            if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact())) {
+                            if (!StringHelper.isNullorEmpty(aRecord.getSecondaryGtLocationContact()) && "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact())) {
                                 ccLoginIdList.add(aRecord.getSecondaryGtLocationContact());
                             }
-                            if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
+                            if (!StringHelper.isNullorEmpty(aRecord.getAlternateGtLocationContact()) && "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
                                 ccLoginIdList.add(aRecord.getAlternateGtLocationContact());
                             }
                         }
