@@ -1,4 +1,4 @@
-// LINT_TAG D1EEF91E343881F1D8055A09C8A68561C4BC398A8DC095C9F7BF697BF647DEB3
+// LINT_TAG 14C1F3781F110B43E44D9EAD50B15184B6705133498411B5DCB4E2925F1529A2
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -228,7 +228,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("factoryCode", "allowEditing", false);
             } else {

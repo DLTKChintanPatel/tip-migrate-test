@@ -1,4 +1,4 @@
-// LINT_TAG 3224E5509E754EB675C8BE02E4005F12378720587E16A4A78B3F38B30E9492B1
+// LINT_TAG 3009036E23F97843F2F951C295683A963833EA7F5C1FE1EF141D86D4CB3B7798
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -228,7 +228,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("operationCode", "allowEditing", false);
             } else {
