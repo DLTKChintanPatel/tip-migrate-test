@@ -1,4 +1,4 @@
-// LINT_TAG C01543AF16A050C3E27AECDF8D65D084DD87D82F6215AC26D8D8DFB4FC2D6E37
+// LINT_TAG 3F7732150CD4FEEC08D59D98B9AADE2BD87BD695B6C20FBF9D34BB3DAB98E147
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -127,7 +127,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         let dataGrid = getGridInstance(this.menuItemAccessListGridContainer);
         this.currentSelectedMenuItemAccessRecord = record;
         this.changeSelectedRow();
-        this.scrollToSelectedListRow(dataGrid, this.currentRecordIndex);
+        //this.scrollToSelectedListRow(dataGrid, this.currentRecordIndex);
     }
 
     prevRecord() {
@@ -257,7 +257,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             } else {
                 if (data.menuItemAccessList) {
                     //TODO Archive maintenance and  Purge maintenance
-                    //39580 Removed Archive maintenance and Purge maintenance and Archive/Purge submenu from list 
+                    //39580 Removed Archive maintenance and Purge maintenance and Archive/Purge submenu from list
                     let tempMenuItemAccessList = [ 860, 861, 939 ];
                     let filterMenuItemAccessList = data.menuItemAccessList.filter(element => !tempMenuItemAccessList.includes(element.menuId));
                     this.menuItemAccessGridData = this.buildHierarchyList(filterMenuItemAccessList);
@@ -299,9 +299,11 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         gridConfig.groupPanel = {
             "visible": false
         };
-        //gridConfig.scrolling = {
-        //   "mode": 'infinite'
-        //};
+
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
@@ -326,9 +328,10 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 }
             }
         };
-
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
         };
 
         gridConfig.onRowClick = (e) => {

@@ -1,4 +1,4 @@
-// LINT_TAG 59205BA066F4FB688CB58E0C687C47F6265900C07A29143FF119459EF4605810
+// LINT_TAG BBB2E9EE85EFC62BC079613A8AF72FF42DB32C5133C557A3F83F91EA0296C48
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -248,6 +248,11 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             "enabled":  false,
             "pageSize": 10
         };
+
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -266,8 +271,10 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 self.loadExpoLicenseData();
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
             self.currentAuditExportLicenseRecordIndex = self.auditExportLicenseGridData.indexOf(e.selectedRowsData[0]);
             self.currentSelecteAuditExportLicenseRecord = self.auditExportLicenseGridData[self.auditExportLicenseGridData.indexOf(e.selectedRowsData[0])];
         };
@@ -710,7 +717,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     updateGridRow() {
         let dataGrid = getGridInstance(this.auditExportLicenseGridContainer);
         dataGrid.selectRows(this.currentSelecteAuditExportLicenseRecord, false);
-        this.scrollToSelectedListRow(dataGrid, this.auditExportLicenseGridData.indexOf(this.currentSelecteAuditExportLicenseRecord));
+        //this.scrollToSelectedListRow(dataGrid, this.auditExportLicenseGridData.indexOf(this.currentSelecteAuditExportLicenseRecord));
     }
 
     updateDatesInRequestObject() {
