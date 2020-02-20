@@ -797,11 +797,16 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 }
                             }
                         }
-                        record.setDateModified(currentDate);
-                        record.setWhoModified("system");
-                        record.setToolNumRev(record.getToolNumRev()+1);
-                        gtMasterDAO.saveOrUpdateGtMaster(record, false);
-
+                        
+                        if(EnumTypes.GT_NOTIFICATION_TYPE.CALIBRATION.equals(notificationType) || EnumTypes.GT_NOTIFICATION_TYPE.TRANSACTION.equals(notificationType)) {
+                            record.setDateModified(currentDate);
+                            record.setWhoModified("system");
+                            record.setToolNumRev(record.getToolNumRev()+1);
+                            gtMasterDAO.saveOrUpdateGtMaster(record, false);
+                        } else {
+                            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(pmRecord, true);
+                        }
+                        
                         agentLog.addAgentLogDetails(agentInfo, logId,
                                 EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Email sent successfully.",
@@ -855,16 +860,25 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 if (EnumTypes.GT_NOTIFICATION_TYPE.TRANSACTION.equals(notificationType)) {
                                     record.setEscTransDate(dateEscalationDue);
                                     record.setEscTransLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
-                                }                   
+                                }    
+                                if (EnumTypes.GT_NOTIFICATION_TYPE.PREVENTIVE_MAINTENANCE.equals(notificationType)) {
+                                    pmRecord.setEscPmDate(dateEscalationDue);
+                                    pmRecord.setEscPmLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                }
                             }
                         } else {
                             clearEscFieldsForGT(record, notificationType, pmRecord);
                         }
-                        record.setDateModified(currentDate);
-                        record.setWhoModified("system");
-                        record.setToolNumRev(record.getToolNumRev()+1);
-                        gtMasterDAO.saveOrUpdateGtMaster(record, false);
-
+                        
+                        if(EnumTypes.GT_NOTIFICATION_TYPE.CALIBRATION.equals(notificationType) || EnumTypes.GT_NOTIFICATION_TYPE.TRANSACTION.equals(notificationType)) {
+                            record.setDateModified(currentDate);
+                            record.setWhoModified("system");
+                            record.setToolNumRev(record.getToolNumRev()+1);
+                            gtMasterDAO.saveOrUpdateGtMaster(record, false);
+                        } else {
+                            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(pmRecord, true);
+                        }
+                        
                         agentLog.addAgentLogDetails(agentInfo, logId,
                                 EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Email sent Successfully.",
