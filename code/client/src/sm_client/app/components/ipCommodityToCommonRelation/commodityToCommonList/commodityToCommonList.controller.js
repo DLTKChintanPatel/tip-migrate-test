@@ -1,4 +1,4 @@
-// LINT_TAG A3BBF57791B19B99E984CA6ED990C99BB4489FA8D4214B427070E654ED07FF41
+// LINT_TAG 7032D1B609E7D16B629326622A9596F805F5CAD2C7331FC0E5448948EC38B3
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -16,7 +16,7 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
         this.commodityListGridContainer = this.enums.IP_COMMODITY_LIST_GRID_CONTAINER;
         this.commodityListGenericName = this.enums.IP_COMMODITY_LIST_GENERIC_NAME;
         this.gridCanEdit = false;
-        this.commodityListGridData = [];
+        this.commodityListGridData =[];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
         this.vari = this.dataService.returnLanguage();
@@ -40,25 +40,27 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self1.dataService.returnLanguage();
         });
-        $scope.$on('COMMODITY_RECORD_CHANGED', function(event, arg) {
+        $scope.$on('COMMODITY_RECORD_CHANGED', function(event,arg){
             self1.changeSelectedRow();
-        });
+         });
+
     }
 
-    loadData() {
-        this.commodityListGridData = this.domain.commodityCodeGridData ? this.domain.commodityCodeGridData : [];
+    loadData(){
+        this.commodityListGridData = this.domain.commodityCodeGridData? this.domain.commodityCodeGridData: [];
         this.commodityListGridConfig = this.listGetGridConfig(this);
-        let self_ = this;
+        let self_ = this
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.commodityListGridData,
             "paginate": false
         } );
-        if (this.domain.newQueryExecuted) {
+        if(this.domain.newQueryExecuted){
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.domain.newQueryExecuted = false;
+            this.domain.newQueryExecuted = false
             this.domain.currentRecordIndex = 0;
         }
+        
     }
 
     listGetGridConfig(self) {
@@ -67,19 +69,19 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['scrolling'] = {
-            "mode": 'standard'
-        };
-        gridConfig['height'] = 500;
+            mode: 'virtual'
+        }
+        gridConfig['height'] = 500
         gridConfig['bindingOptions'] = {
-            "dataSource": 'vm.results',
-        };
+            dataSource: 'vm.results',
+        }
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {
+        gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e);
+            superOnContentReady(e); 
             let dataGrid = getGridInstance(self.commodityListGridContainer);
 
-            if (this.domain.commodityCodeGridData && this.domain.commodityCodeGridData.length > 0 && this.firstLoad) {
+            if(this.domain.commodityCodeGridData && this.domain.commodityCodeGridData.length > 0 && this.firstLoad){
                 this.firstLoad = false;
                 let filter =  dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
@@ -87,7 +89,7 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
 
                 let lastSelectedRow = self.domain.currentSelectedCommodityRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null ||  angular.equals(lastSelectedRow, {})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null ||  angular.equals(lastSelectedRow,{})) ) {
                     e.component.selectRowsByIndexes(0);
                     // self.operationToCommonRowData = e.component.getSelectedRowsData(0)[0];
                     // if(self.operationToCommonRowData){
@@ -97,30 +99,30 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
                     self.commodityRowData = e.component.getSelectedRowsData( 0 )[0];
                     self.domain.currentSelectedCommodityRecord = self.commodityRowData ;
                     this.domain.currentCommodityRecordIndex = this.domain.currentCommodityCodeGridResults.indexOf( self.commodityRowData );
-                } else if ( lastSelectedRow ) {
+                } else if ( lastSelectedRow ){
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+                self.mapSource.filter(filter ? filter: null);
+                self.mapSource.sort(sortOptions ? sortOptions:null);
 
                 self.domain.currentCommodityCodeGridResults = self.mapSource.store()._array;
 
                 let self_ = this;
-                if (filter || sortOptions) {
+                if (filter || sortOptions){
                     self_.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self_.domain.currentCommodityCodeGridResults = items;
-                            if (!self_.domain.firstLoad) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord(( self.domain.currentCommodityCodeGridResults[self_.domain.currentRecordIndex]), self.parentScope);
-                                self_.changeSelectedRow();
-                            }
+                    .done(function (items) {
+                        $log.info('My filtered datasource', items);
+                        self_.domain.currentCommodityCodeGridResults = items;
+                        if(!self_.domain.firstLoad){
+                            self_.domain.currentRecordIndex = 0;
+                            self_.setRecord(( self.domain.currentCommodityCodeGridResults[self_.domain.currentRecordIndex]), self.parentScope);
+                            self_.changeSelectedRow();
+                        }
                         // else{
                         //     self_.domain.firstLoad = false;
                         // }
-                        });
+                    });
                 }
 
                 if ( self.repaintGrid ) { // grid isn't always loading showing all data
@@ -128,13 +130,11 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
                     dataGrid.repaint();
                 }
             }
-        };
-
-        let superOnRowScroll = gridConfig.onRowScroll;
+        }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-            superOnRowScroll(e);
-        };
+
+        }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
@@ -142,23 +142,23 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
             } else {
                 this.domain.currentCommodityRecordIndex = this.domain.currentCommodityCodeGridResults.indexOf( e.data );
                 this.domain.currentSelectedCommodityRecord = this.domain.currentCommodityCodeGridResults[this.domain.currentCommodityRecordIndex];
-                this.changeSelectedRow();
+                this.changeSelectedRow()
             }
-        };
+        }
         return gridConfig;
     }
 
-    changeSelectedRow() {
+    changeSelectedRow(){
         let dataGrid = getGridInstance(this.commodityListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedCommodityRecord, false);
-        //this.scrollToSelectedListRow( dataGrid, this.domain.currentCommodityRecordIndex );
+        this.scrollToSelectedListRow( dataGrid, this.domain.currentCommodityRecordIndex );
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
     scrollToSelectedListRow ( dataGrid, rowIndex ) {
         if ( rowIndex >= 0 ) {
             let pgSize = dataGrid.pageSize();
-            if (pgSize) {
+            if(pgSize){
                 let pageIndex = Math.floor( rowIndex / pgSize );
                 if ( pageIndex !== dataGrid.pageIndex() ) {
                     dataGrid.pageIndex( pageIndex );
@@ -166,6 +166,7 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
             }
         }
     }
+
 }
 
 export default CommodityToCommonListController;

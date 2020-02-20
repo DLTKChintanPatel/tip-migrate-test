@@ -1,4 +1,4 @@
-// LINT_TAG 9CBCCF7B8B6674C4B8CD2C156096D57BB65D5D75EA12100E6FA7657ADA79CA22
+// LINT_TAG FDC79D028E5D986642E871D1C4C7057FE586342FA0165979AF649885C323CC70
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -102,7 +102,7 @@ class dmActionHistoryController extends dmProcessController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "standard"
+            "mode": "virtual"
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -132,13 +132,6 @@ class dmActionHistoryController extends dmProcessController {
                 }
             }
         };
-
-        let superOnRowScroll = gridConfig.onRowScroll;
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            superOnRowScroll(e);
-        };
-
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             self.selectedListRow = e.data;
@@ -155,7 +148,7 @@ class dmActionHistoryController extends dmProcessController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.dmActionHistoryGridContainer);
         dataGrid.selectRows(this.selectedListRow, false);
-        //this.scrollToSelectedListRow(dataGrid, this.currentDmHistRecordIndex);
+        this.scrollToSelectedListRow(dataGrid, this.currentDmHistRecordIndex);
     }
 
     scrollToSelectedListRow(dataGrid, rowIndex) {
