@@ -1,4 +1,4 @@
-// LINT_TAG 3573843AB728D9C8733430A50FB1EC9A89B73444FD39A56BA0802D9B02E896FA
+// LINT_TAG D3C70D57098B2A03AB4952BF7EF17CB7E7AC1AAE5B2ECD44D01D410204D33080
 'use strict';
 import $log from 'hlog';
 import ncVoidController from '../ncVoid.controller';
@@ -36,15 +36,15 @@ class ncVoidListController extends ncVoidController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "standard"
         };
         gridConfig.height = 500;
         //gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            'dataSource': 'vm.results',
+            'dataSource':            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
-            'editing.allowAdding': false,
+            'editing.allowAdding':   false,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -52,7 +52,7 @@ class ncVoidListController extends ncVoidController {
             superOnContentReady(e);
             if (self.domain.voidGridData.length > 0) {
                 if (self.domain.currentVoidIndex < 0) {
-                    e.component.selectRowsByIndexes([0]);
+                    e.component.selectRowsByIndexes([ 0 ]);
                     self.domain.currentVoidIndex = 0;
                     self.domain.currentVoidRecord = self.domain.voidGridData[0];
                 } else {
@@ -66,22 +66,29 @@ class ncVoidListController extends ncVoidController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if(gridDoubleClick(e)) {
+            if (gridDoubleClick(e)) {
                 self.navToFormViewTab(e);
             } else {
                 self.domain.currentVoidIndex = self.domain.voidGridData.indexOf(e.data);
                 self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
+        };
+
         return gridConfig;
     }
 
     changeSelectedRow() {
         $log.info("changeSelectedRow: ", this.domain.currentVoidIndex);
         let dataGrid = getGridInstance(this.ncVoidGridContainer);
-        this.scrollToListRow(dataGrid, this.domain.currentVoidIndex);
-        dataGrid.selectRows([this.domain.currentVoidRecord]);
-        dataGrid.repaintRows([this.domain.currentVoidIndex]);
+        // this.scrollToListRow(dataGrid, this.domain.currentVoidIndex);
+        dataGrid.selectRows([ this.domain.currentVoidRecord ]);
+        dataGrid.repaintRows([ this.domain.currentVoidIndex ]);
     }
 
     scrollToListRow(dataGrid, rowIndex) {

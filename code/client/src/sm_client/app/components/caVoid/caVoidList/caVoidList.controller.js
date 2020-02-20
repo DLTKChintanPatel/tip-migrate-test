@@ -1,4 +1,4 @@
-// LINT_TAG AD17CEDB899626A17F69BEE8293F003D470526CBF5E2DC439B1B589503FF4CC
+// LINT_TAG 4734262554E06E6D15BFF73D529CEB5738CF67D568B9A8FEB3A53FA6F67167BF
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -37,7 +37,7 @@ class caVoidListController extends caVoidController {
             "pageSize": 8
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "standard"
         };
         gridConfig.height = 500;
         //gridConfig.pageSize = 10;
@@ -71,6 +71,12 @@ class caVoidListController extends caVoidController {
                 self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
+        };
+
         return gridConfig;
     }
 

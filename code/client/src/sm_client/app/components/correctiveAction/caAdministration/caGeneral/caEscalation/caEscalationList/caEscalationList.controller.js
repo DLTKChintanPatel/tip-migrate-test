@@ -1,4 +1,4 @@
-// LINT_TAG B8D942365C0094A112E3EEE5284BF058707B42B6DD97A8A3ACF3214329395BEE
+// LINT_TAG 13FAF02C175C4835193A705EAA481A94CA3FB7850F9E98DAB4C05B1E019934AF
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -73,7 +73,9 @@ class caEscalationListController extends caEscalationController {
         gridConfig.bindingOptions = {
             'dataSource': 'vm.results',
         };
-
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.paging = {
             "enabled":  false,
@@ -93,17 +95,12 @@ class caEscalationListController extends caEscalationController {
                 self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(self.domain.selectedEscalation)];
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
             self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.selectedRowsData[0]);
             self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(e.selectedRowsData[0])];
-            let scrollToRow = self.domain.selectedEscalationIndex ;
-            let gridInstance = getGridInstance(this.gridListContainer);
-            var pageSize = gridInstance.pageSize();
-            var pageIndex = Math.floor(scrollToRow / pageSize);
-            if (pageIndex !== gridInstance.pageIndex()) {
-                gridInstance.pageIndex(pageIndex);
-            }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
