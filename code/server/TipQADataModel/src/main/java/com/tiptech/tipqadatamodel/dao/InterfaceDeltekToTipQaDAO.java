@@ -643,7 +643,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
             StringBuilder contractSql = new StringBuilder(1024);
-            contractSql.append("select CONTRACT from G_CONTRACT ");
+            contractSql.append("select CONTRACT from G_PROJECT ");
             contractSql.append("where PROJECT = :project and (BUSINESS_UNIT in (:businessUnit)) ");
 
             if (!isNull(sessionFactoryDeltek)) {

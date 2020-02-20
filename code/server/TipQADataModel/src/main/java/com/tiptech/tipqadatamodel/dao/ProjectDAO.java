@@ -166,16 +166,16 @@ public class ProjectDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<GProject> getContractList(GetContractRequestDTO GProject, List<String> businessUnits) {
+    public List<GProject> getContractList(GetContractRequestDTO request, List<String> businessUnits) {
         List<GProject> response = new ArrayList<>();
-        if(GProject != null){
+        if(request != null){
             StringBuilder sql = new StringBuilder(512);
             sql.append("SELECT *\n" +
-                        "  FROM G_CONTRACT\n" +
+                        "  FROM G_PROJECT\n" +
                         " WHERE  \n");
-                        if(!isNullorEmpty(GProject.getProject())){
+                        if(!isNullorEmpty(request.getProject())){
                             
-                            if(GProject.getProject().contains("%") || GProject.getProject().contains("_")) {
+                            if(request.getProject().contains("%") || request.getProject().contains("_")) {
                                  sql.append( " (PROJECT like :project) AND \n" );
                             } else {
                                 sql.append( " (PROJECT = :project) AND \n" );
@@ -183,22 +183,22 @@ public class ProjectDAO extends BaseDAO {
                         }
 
                         sql.append( " 1 = 1 \n" );
-                        sql.append(projectAccess.createProjectSQL("PROJECT", GProject.getLoginId(), GProject.getBusinessUnit(), true) );
-                        if(!isNullorEmpty(GProject.getContract())){
-                            if(GProject.getContract().contains("%") || GProject.getContract().contains("_")) {
+                        sql.append(projectAccess.createProjectSQL("PROJECT", request.getLoginId(), request.getBusinessUnit(), true) );
+                        if(!isNullorEmpty(request.getContract())){
+                            if(request.getContract().contains("%") || request.getContract().contains("_")) {
                                 sql.append(" AND (CONTRACT LIKE :contract)\n" );
                             } else {
                                 sql.append(" AND (CONTRACT = :contract)\n" );
                             }
                         }
-                        if(!isNullorEmpty(GProject.getPriorityRating())){
+                        if(!isNullorEmpty(request.getPriorityRating())){
                             sql.append(" AND (PRIORITY_RATING = :priorityRating)\n" );
                         }
-                        if(!isNullorEmpty(GProject.getAppliesToFracas())){
+                        if(!isNullorEmpty(request.getAppliesToFracas())){
                             sql.append(" AND (APPLIES_TO_FRACAS = :appliesToFracas)\n" );
                         }
-                        if(!isNullorEmpty(GProject.getProjectDesc())){
-                            if(GProject.getProjectDesc().contains("%") || GProject.getProjectDesc().contains("_")) {
+                        if(!isNullorEmpty(request.getProjectDesc())){
+                            if(request.getProjectDesc().contains("%") || request.getProjectDesc().contains("_")) {
                                 sql.append(" AND (PROJECT_DESC LIKE :projectDesc)\n" );
                             } else {
                                 sql.append(" AND (PROJECT_DESC = :projectDesc)\n" );
@@ -208,7 +208,7 @@ public class ProjectDAO extends BaseDAO {
                             sql.append(" AND (BUSINESS_UNIT IN :businessUnits)\n" );
                         }
 
-                        if(!isNullorEmpty(GProject.getRStatus())){
+                        if(!isNullorEmpty(request.getRStatus())){
                              sql.append(" AND (R_STATUS = :RStatus)");
                         }
                         else {
@@ -222,26 +222,26 @@ public class ProjectDAO extends BaseDAO {
             query.addEntity(GProject.class);
             //query.setParameter("loginid", GProject.getLoginId());
             
-            if(!isNullorEmpty(GProject.getProject())){
-                query.setParameter("project", GProject.getProject());
+            if(!isNullorEmpty(request.getProject())){
+                query.setParameter("project", request.getProject());
             }
-            if(!isNullorEmpty(GProject.getContract())){
-                query.setParameter("contract", GProject.getContract());
+            if(!isNullorEmpty(request.getContract())){
+                query.setParameter("contract", request.getContract());
             }
-            if(!isNullorEmpty(GProject.getPriorityRating())){
-                query.setParameter("priorityRating", GProject.getPriorityRating());
+            if(!isNullorEmpty(request.getPriorityRating())){
+                query.setParameter("priorityRating", request.getPriorityRating());
             }
-            if(!isNullorEmpty(GProject.getAppliesToFracas())){
-                query.setParameter("appliesToFracas", GProject.getAppliesToFracas());
+            if(!isNullorEmpty(request.getAppliesToFracas())){
+                query.setParameter("appliesToFracas", request.getAppliesToFracas());
             }
-            if(!isNullorEmpty(GProject.getProjectDesc())){
-                query.setParameter("projectDesc", GProject.getProjectDesc());
+            if(!isNullorEmpty(request.getProjectDesc())){
+                query.setParameter("projectDesc", request.getProjectDesc());
             }
             if(!isNull(businessUnits) && !businessUnits.isEmpty()){
                 query.setParameterList("businessUnits", businessUnits);
             }
-            if(!isNullorEmpty(GProject.getRStatus())){
-                query.setParameter("RStatus", GProject.getRStatus());
+            if(!isNullorEmpty(request.getRStatus())){
+                query.setParameter("RStatus", request.getRStatus());
             }
             
             response = query.list();
@@ -262,7 +262,7 @@ public class ProjectDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GProject.class);
         
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("rStatus", "A"));
         
         if(!isNullorEmpty(req.getProject())){
             if(req.getProject().contains("%") || req.getProject().contains("_")){
@@ -363,7 +363,7 @@ public class ProjectDAO extends BaseDAO {
         if(isNullorEmpty(rStatus)){
             rStatus = "A";
         }
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
         
         List<GProject> response = queryList(GProject.class, conditions);
         return response;

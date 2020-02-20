@@ -67,7 +67,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         List<NcGeneralContractDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT CONTRACT, BUSINESS_UNIT \n");
-        sql.append(" FROM G_CONTRACT \n");
+        sql.append(" FROM G_PROJECT \n");
         if (!StringHelper.isNullorEmpty(contract)) {
             if (contract.contains("%") || contract.contains(" ")) {
                 sql.append(" WHERE CONTRACT LIKE :contract \n");
@@ -849,7 +849,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         List<NcGeneralProjectDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT PROJECT, CONTRACT, PRIORITY_RATING, PROJECT_DESC,  BUSINESS_UNIT \n");
-        sql.append(" FROM G_CONTRACT WHERE 1=1 \n");
+        sql.append(" FROM G_PROJECT WHERE 1=1 \n");
         if (!StringHelper.isNullorEmpty(project)) {
             if (project.contains("%") || project.contains(" ")) {
                 sql.append(" AND PROJECT LIKE :project \n");
