@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceCronsDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
@@ -45,6 +46,14 @@ import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationCaDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationDmDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationNcDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
+import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
+import com.tiptech.tipqadatamodel.domain.GtLocation;
+import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
+import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -59,7 +68,9 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.logging.Level;
 
 
@@ -118,6 +129,18 @@ public class InterfaceCronsService extends InterfaceERPService {
     private AuditDAO auditDAO;
     
     @Autowired
+    private GtMasterDAO gtMasterDAO;
+
+    @Autowired
+    private GtTypeDOA gtTypeDAO;
+    
+    @Autowired
+    private GtLocationDAO gtLocationDao;
+    
+    @Autowired
+    private GtPreventMaintenanceDAO gtPreventMaintenanceDAO;
+    
+    @Autowired
     private BusinessUnitDAO businessUnitDAO;
     
     @Override
@@ -164,7 +187,8 @@ public class InterfaceCronsService extends InterfaceERPService {
             logger.debug("processAgentEscalationForAm");
             processAgentEscalationForAm(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForGt");
-//            processAgentEscalationForGt(agentInfo);
+            processAgentEscalationForGt(agentInfo, logId, logs);
+            
             logger.debug("processAgentEscalation Complete");
         
         } catch (Exception e) {
@@ -247,6 +271,24 @@ public class InterfaceCronsService extends InterfaceERPService {
                 break;
             case "REL":
                 response = dmTypeHist.getEscOverdueRel() != null ? dmTypeHist.getEscOverdueRel() : 0;
+                break;
+            default:
+                break;
+        }
+        return response;
+    }
+    
+    private int getEscOverdueByGtStatus(GtType gtType, EnumTypes.GT_NOTIFICATION_TYPE gtNotificationType){
+        int response = 0;
+        switch (gtNotificationType) {
+            case CALIBRATION:
+                response = gtType.getEscOverdueCalib()!= null ? gtType.getEscOverdueCalib(): 0;
+                break;
+            case TRANSACTION:
+                response = gtType.getEscOverdueTran() != null ? gtType.getEscOverdueTran() : 0;
+                break;
+            case PREVENTIVE_MAINTENANCE:
+                response = gtType.getEscOverduePm() != null ? gtType.getEscOverduePm() : 0;
                 break;
             default:
                 break;
@@ -628,6 +670,220 @@ public class InterfaceCronsService extends InterfaceERPService {
             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
             "Completed Agent EscalationForAm.",
             logs);
+    }
+     
+    private void processAgentEscalationForGt(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        List<String> gtStatusList = new ArrayList<>();
+        gtStatusList.add("OE");
+        gtStatusList.add("OS");
+        gtStatusList.add("OC");
+        List<String> gtStatusListForTrans = new ArrayList<>();
+        gtStatusListForTrans.add("OE");
+        gtStatusListForTrans.add("OS");
+        List<String> buList = new ArrayList<>();
+        buList.add(agentInfo.getBusinessUnit());
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Started Agent EscalationForGt.",
+                logs);
+        List<GtMaster> selectedGtCalibrationList = gtMasterDAO.getGtMasterByStatus(gtStatusList, agentInfo.getBusinessUnit());
+        List<GtMaster> selectedGtTransactionList = gtMasterDAO.getGtMasterByStatus(gtStatusListForTrans, agentInfo.getBusinessUnit());
+        List<GtPreventMaintenance> selectedGtPmList = gtPreventMaintenanceDAO.getGtPreventMaintenanceByToolStatus(agentInfo.getBusinessUnit(),gtStatusList);
+        Date currentDate = dateUtils.getCurrentDBDate();
+        if (selectedGtCalibrationList != null && selectedGtCalibrationList.size() > 0) {
+            for (GtMaster record : selectedGtCalibrationList) {
+                this.processEmailNotificationByType(record, record.getEscCalibDate(), record.getEscCalibLoginid(), agentInfo, logId, logs, EnumTypes.GT_NOTIFICATION_TYPE.CALIBRATION, buList, currentDate, null);
+            }
+        }
+        
+        if (selectedGtTransactionList != null && selectedGtTransactionList.size() > 0) {
+            for (GtMaster record : selectedGtTransactionList) {
+                this.processEmailNotificationByType(record, record.getEscTransDate(), record.getEscTransLoginid(), agentInfo, logId, logs, EnumTypes.GT_NOTIFICATION_TYPE.TRANSACTION, buList, currentDate, null);
+            }
+        }
+        if (selectedGtPmList != null && selectedGtPmList.size() > 0) {
+            Map<String, GtMaster> gtMasterByToolNum = new HashMap<>();
+            List<String> gtToolNumByPmRecord = new ArrayList<>();
+            
+            for (GtPreventMaintenance pmRecord : selectedGtPmList) {
+                gtToolNumByPmRecord.add(pmRecord.getToolNum());
+            }
+            
+            List<GtMaster> gtGtMasterByPmRecord= gtMasterDAO.getGtMasterByToolNumList(gtToolNumByPmRecord, agentInfo.getBusinessUnit());
+            for (GtMaster gtMaster : gtGtMasterByPmRecord) {
+                 gtMasterByToolNum.put(gtMaster.getToolNum(),gtMaster);
+            }
+ 
+            for (GtPreventMaintenance pmRecord : selectedGtPmList) {
+                GtMaster gtMaster = gtMasterByToolNum.get(pmRecord.getToolNum());
+                
+                if(gtMaster != null) {
+                    this.processEmailNotificationByType(gtMaster, pmRecord.getEscPmDate(), pmRecord.getEscPmLoginid(), agentInfo, logId, logs, EnumTypes.GT_NOTIFICATION_TYPE.PREVENTIVE_MAINTENANCE, buList, currentDate, pmRecord);
+                }
+            }
+        }
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Completed Agent EscalationForGt.",
+                logs);
+    }
+    
+    private void clearEscFieldsForGT(GtMaster record, EnumTypes.GT_NOTIFICATION_TYPE notificationType,GtPreventMaintenance pmRecord) {
+        if(EnumTypes.GT_NOTIFICATION_TYPE.CALIBRATION.equals(notificationType)) {
+            record.setEscCalibDate(null);
+            record.setEscCalibLoginid(null);
+        }
+        if(EnumTypes.GT_NOTIFICATION_TYPE.TRANSACTION.equals(notificationType)) {
+            record.setEscTransDate(null);
+            record.setEscTransLoginid(null);
+        }
+        if (EnumTypes.GT_NOTIFICATION_TYPE.PREVENTIVE_MAINTENANCE.equals(notificationType)) {
+            pmRecord.setEscPmDate(null);
+            pmRecord.setEscPmLoginid(null);
+        } 
+    }
+    
+    private void processEmailNotificationByType(GtMaster record, Date escDate, String escLoginid, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, EnumTypes.GT_NOTIFICATION_TYPE notificationType,List<String> buList, Date currentDate, GtPreventMaintenance pmRecord) {
+        List<String> ccLoginIdList = new ArrayList<>();
+        GtType gtType = gtTypeDAO.getGtType(record.getGtype(), record.getBusinessUnit(), buList);
+        if (gtType == null) {
+            gtType = new GtType();
+        }
+        EmailResponseDTO emailResponse = null;
+        Date dateEscalationDue = dateUtils.addDay(currentDate, getEscOverdueByGtStatus(gtType, notificationType));
+        if (escDate != null && escDate.compareTo(currentDate) < 1) { //TODO getEscTransDate
+            if (!StringHelper.isNullorEmpty(escLoginid)) { //TODO getEscTransLoginid
+                String templateDescription = gtType.getGtTypeExt().getNotiTempltEscalation();
+                try {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Started to send email for GT  : " + record.getToolNum()+ ".",
+                            logs);
+                    if ("T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
+                        GtLocation aRecord = gtLocationDao.getStockRoomLocation(record.getLocation(), record.getGtype(), record.getStockRoom(), "A", buList);
+                        if (aRecord != null) {
+                            if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact())) {
+                                ccLoginIdList.add(aRecord.getPrimaryGtLocationContact());
+                            }
+                            if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact())) {
+                                ccLoginIdList.add(aRecord.getSecondaryGtLocationContact());
+                            }
+                            if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
+                                ccLoginIdList.add(aRecord.getAlternateGtLocationContact());
+                            }
+                        }
+                    }
+
+                    emailResponse = notificationTemplateService.writeEmailRecordForGt(record, pmRecord, escLoginid, templateDescription, null, true, true, ccLoginIdList);
+                    if (emailResponse != null && emailResponse.isSentSuccess()) {
+                        if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
+                            clearEscFieldsForGT(record, notificationType,pmRecord);
+                        } else {
+                            AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), record.getBusinessUnit());
+                            if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                clearEscFieldsForGT(record, notificationType,pmRecord);
+                            } else {
+                                if (EnumTypes.GT_NOTIFICATION_TYPE.CALIBRATION.equals(notificationType)) {
+                                    record.setEscCalibDate(dateEscalationDue);
+                                    record.setEscCalibLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                }
+                                if (EnumTypes.GT_NOTIFICATION_TYPE.TRANSACTION.equals(notificationType)) {
+                                    record.setEscTransDate(dateEscalationDue);
+                                    record.setEscTransLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                }
+                                if (EnumTypes.GT_NOTIFICATION_TYPE.PREVENTIVE_MAINTENANCE.equals(notificationType)) {
+                                    pmRecord.setEscPmDate(dateEscalationDue);
+                                    pmRecord.setEscPmLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                }
+                            }
+                        }
+                        record.setDateModified(currentDate);
+                        record.setWhoModified("system");
+                        gtMasterDAO.saveOrUpdateGtMaster(record, false);
+
+                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Email sent successfully.",
+                                logs);
+                    } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
+                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Email was not sent.",
+                                logs);
+
+                    }
+                } catch (Exception ex) {
+                    String stackTrace = AgentUtil.getStackTraceMessage(ex);
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceCronsService.processAgentEscalationForGt Exception evaluating Email Writing: "
+                            + ex.getMessage(),
+                            logs, stackTrace);
+                    java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            } else {
+                String templateDescription = gtType.getGtTypeExt().getNotiTempltWarnUser();
+                try {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Started to send email for NonconformRecord  : " + record.getToolNum()+ ".",
+                            logs);
+                    if( "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
+                        GtLocation aRecord = gtLocationDao.getStockRoomLocation(record.getLocation(), record.getGtype(), record.getStockRoom(), "A", buList);
+                        if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact())) {
+                            ccLoginIdList.add(aRecord.getPrimaryGtLocationContact());
+                        }
+                        if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact())) {
+                            ccLoginIdList.add(aRecord.getSecondaryGtLocationContact());
+                        }
+                        if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
+                            ccLoginIdList.add(aRecord.getAlternateGtLocationContact());
+                        }
+                    }
+                    emailResponse = notificationTemplateService.writeEmailRecordForGt(record, pmRecord, escLoginid, templateDescription, null, true, true, ccLoginIdList);
+                    if (emailResponse != null && emailResponse.isSentSuccess()) {
+                        if (emailResponse.getLastSuccessfulSentId() != null) {
+                            AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), record.getBusinessUnit());
+                            if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                clearEscFieldsForGT(record, notificationType, pmRecord);
+                            } else {
+                                if (EnumTypes.GT_NOTIFICATION_TYPE.CALIBRATION.equals(notificationType)) {
+                                    record.setEscCalibDate(dateEscalationDue);
+                                    record.setEscCalibLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                }
+                                if (EnumTypes.GT_NOTIFICATION_TYPE.TRANSACTION.equals(notificationType)) {
+                                    record.setEscTransDate(dateEscalationDue);
+                                    record.setEscTransLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                }                   
+                            }
+                        } else {
+                            clearEscFieldsForGT(record, notificationType, pmRecord);
+                        }
+                        record.setDateModified(currentDate);
+                        record.setWhoModified("system");
+                        gtMasterDAO.saveOrUpdateGtMaster(record, false);
+
+                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Email sent Successfully.",
+                                logs);
+                    } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
+                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Email was not sent.",
+                                logs);
+                    }
+                } catch (Exception ex) {
+                    String stackTrace = AgentUtil.getStackTraceMessage(ex);
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceCronsService.processAgentEscalationForGt Exception evaluating Email Writing: "
+                            + ex.getMessage(),
+                            logs, stackTrace);
+                    java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+        }
     }
     
     private void processAgentEscalationForNcTaskPlanning (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
