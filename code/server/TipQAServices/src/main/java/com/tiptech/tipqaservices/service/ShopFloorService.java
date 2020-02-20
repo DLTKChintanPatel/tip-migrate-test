@@ -1,4 +1,4 @@
-// LINT_TAG 1503B57149BF903E171FD68A377FC4E51549116E31D7E545E3F11ED8370AE9FF
+// LINT_TAG 7EFDCF4A7972339CF8222DA843F94B4A4B249EA02F6AAE725F1C108CCCF1A14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
@@ -292,6 +293,9 @@ public class ShopFloorService {
 
     @Autowired
     private SecurityDAO securityDAO;
+    
+    @Autowired
+    private UserDAO userDAO;
 
     @Autowired
     private SerialNumberRangeService serialNumberRangeService;
@@ -2441,7 +2445,7 @@ public class ShopFloorService {
         String masterBusinessUnit = gBusinessUnit.getParentBu();
         boolean outboundActivated = (gBusinessUnit.getActivateOutboundMfg().equals("T") && !StringHelper.isNullorEmpty(request.getWorkOrder()));
         if (outboundActivated) {
-            shopFloorDAO.mrbUpload(request, masterBusinessUnit, serialNums);
+            shopFloorDAO.mrbUpload(request, masterBusinessUnit, serialNums, userInfo.getLoginId(), userDAO.getPersonnelId(userInfo.getLoginId()));
         }
     }
 
