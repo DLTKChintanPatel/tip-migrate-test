@@ -1,4 +1,4 @@
-// LINT_TAG 217AD5733D71F0EABDDA026E13227CC190E844198578435BDB79E2E5E7119445
+// LINT_TAG A613B974DFF47159EEA507D9DE6DD9F3486CF942595B2CD4CA4941D33BC7ED5F
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riCommonCriteria.controller';
@@ -92,7 +92,7 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "standard"
+            "mode": "virtual"
         };
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
@@ -161,10 +161,8 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
                 }
             }
         };
-        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            superOnRowScroll(e);
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
@@ -195,7 +193,7 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.riCommonCriteriaListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false );
-        // this.scrollToSelectedListRow( dataGrid, this.domain.currentCritRecordIndex );
+        this.scrollToSelectedListRow( dataGrid, this.domain.currentCritRecordIndex );
         // this.updateHeaderInfo(this.domain.selectedListRow);
         // this.domain.requiredToolsListNeedsLoading = true;
     }
