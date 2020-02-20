@@ -1,11 +1,11 @@
 // LINT_TAG 9EC5DBDDD2B80FF56F2C65D0458836DF4AB6A4DA72083483205F81A1D0D1FD96
 'use strict';
 import $log from 'hlog';
-import ProjectController from '../project.controller'
+import ProjectController from '../project.controller';
 
 class ProjectFormViewController extends ProjectController {
     constructor(projectFormViewService, dataService, $state, projectDomain, $stateParams, $q, $scope, $location, $timeout, projectService) {
-        super("projectFormView", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout)
+        super("projectFormView", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,16 +16,16 @@ class ProjectFormViewController extends ProjectController {
         this.timeout = $timeout;
 
         let newProjectRecord = {
-            businessUnit: this.userData.businessUnit,
-            appliesToFracas: false,
-            useProjMrbAppr: false,
-            contractType: '',
+            "businessUnit":    this.userData.businessUnit,
+            "appliesToFracas": false,
+            "useProjMrbAppr":  false,
+            "contractType":    '',
         };
 
         if (this.domain.newRecord) {
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
-            this.changeRecordTo(newProjectRecord)
+            this.changeRecordTo(newProjectRecord);
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
@@ -89,14 +89,14 @@ class ProjectFormViewController extends ProjectController {
             return;
         }
         let params = {
-            contract: {
+            "contract": {
                 ...this.record,
-                appliesToFracas: this.record.appliesToFracas == true ? 'T' : 'F',
-                useProjMrbAppr: this.record.useProjMrbAppr == true ? 'T' : 'F',
-                RStatus: this.domain.newRecord ? 'A' : this.record.RStatus
+                "appliesToFracas": this.record.appliesToFracas == true ? 'T' : 'F',
+                "useProjMrbAppr":  this.record.useProjMrbAppr == true ? 'T' : 'F',
+                "RStatus":         this.domain.newRecord ? 'A' : this.record.RStatus
             },
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
+            "isNew":        this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
         };
 
         this.projectService.saveOrUpdateRecord(params).then(data => {
@@ -129,7 +129,7 @@ class ProjectFormViewController extends ProjectController {
                     this.clearDomainFlags();
                 }, 0);
             }
-        })
+        });
     }
 
     warningModalClickOK() {
