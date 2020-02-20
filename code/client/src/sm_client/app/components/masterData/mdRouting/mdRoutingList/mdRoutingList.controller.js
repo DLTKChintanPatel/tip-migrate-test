@@ -1,4 +1,4 @@
-// LINT_TAG A35863EFA79EA737689C45C914B7D7B6CB64D7DE6424251CF431B2096366FF54
+// LINT_TAG 3C2E587D67E147F832BC86C95A59691667418FC88104B984274FFF925DA3BF0
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -61,9 +61,6 @@ class mdRoutingListController extends mdRoutingController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.scrolling = {
-            "mode": "standard"
-        };
         const defaultContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -76,11 +73,8 @@ class mdRoutingListController extends mdRoutingController {
                 self.getRouteCodeData(self.domain.selectedRouting, false);
             }
         };
-
-        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            superOnRowScroll(e);
             self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.selectedRowsData[0]);
             self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];
             self.domain.isRouteReadOnly = self.domain.selectedRouting.planNumber > 0;
