@@ -175,7 +175,7 @@ class SecurityGroupListController extends MenuItemAccessController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.securityGroupListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedSecurityGroupRecord, false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+        //this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
     }
 
     scrollToSelectedListRow(dataGrid, rowIndex) {
