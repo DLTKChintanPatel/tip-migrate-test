@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GtTypeExtHist" optimistic-lock="version" table="GT_TYPE_EXT_HIST">
+        <comment></comment>
+        <id name="gtTypeHistPk" type="long">
+            <column name="GT_TYPE_HIST_PK" precision="10" scale="0"/>
+            <generator class="foreign">
+                <param name="property">gtTypeHist</param>
+            </generator>
+        </id>
+        <one-to-one name="gtTypeHist" constrained="true"/>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="gtype" type="string">
+              <column length="4" name="GTYPE" not-null="true"/>
+        </property>
+        <property name="typeRev" type="long">
+            <column name="TYPE_REV" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="notiTempltWarnUser" type="string">
+            <column name="NOTI_TEMPLT_WARN_USER" length="100"/>
+        </property>
+        <property name="notiTempltEscalation" type="string">
+            <column name="NOTI_TEMPLT_ESCALATION" length="100"/>
+        </property>
+
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_TYPE_EXT_HIST_PK" ON "GT_TYPE_EXT_HIST" ("GT_TYPE_HIST_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+</hibernate-mapping>
