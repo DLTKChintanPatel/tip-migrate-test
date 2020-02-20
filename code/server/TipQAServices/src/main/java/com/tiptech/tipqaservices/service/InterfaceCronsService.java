@@ -836,14 +836,16 @@ public class InterfaceCronsService extends InterfaceERPService {
                             logs);
                     if( "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
                         GtLocation aRecord = gtLocationDao.getStockRoomLocation(record.getLocation(), record.getGtype(), record.getStockRoom(), "A", buList);
-                        if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact())) {
-                            ccLoginIdList.add(aRecord.getPrimaryGtLocationContact());
-                        }
-                        if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact())) {
-                            ccLoginIdList.add(aRecord.getSecondaryGtLocationContact());
-                        }
-                        if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
-                            ccLoginIdList.add(aRecord.getAlternateGtLocationContact());
+                        if(aRecord != null) {
+                            if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact())) {
+                                ccLoginIdList.add(aRecord.getPrimaryGtLocationContact());
+                            }
+                            if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact())) {
+                                ccLoginIdList.add(aRecord.getSecondaryGtLocationContact());
+                            }
+                            if (!StringHelper.isNullorEmpty(record.getLocationCode()) && "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
+                                ccLoginIdList.add(aRecord.getAlternateGtLocationContact());
+                            }
                         }
                     }
                     emailResponse = notificationTemplateService.writeEmailRecordForGt(record, pmRecord, escLoginid, templateDescription, null, true, false, ccLoginIdList);
