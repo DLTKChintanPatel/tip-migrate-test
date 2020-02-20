@@ -27,10 +27,10 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 		execute immediate
-		'insert into q_op_group (NAME, QUERY) values (''gtype'', ''select distinct gtype as "VAL" from ac_gt_access where business_unit in (:buList) and security_group in (:securityGroups)'')';
+		'insert into q_op_group (NAME, QUERY) values (''gtype'', ''select distinct gtype as "VAL" from ac_gt_access where business_unit = :businessUnit and security_group in (:securityGroups)'')';
 		
 		execute immediate
-		'insert into q_op_group (NAME, QUERY) values (''stockRoom'', ''select distinct stock_room as "VAL" from ac_gt_access where business_unit in (:buList) and security_group in (:securityGroups)'')';
+		'insert into q_op_group (NAME, QUERY) values (''stockRoom'', ''select distinct stock_room as "VAL" from ac_gt_access where business_unit = :businessUnit and security_group in (:securityGroups)'')';
 		
 		execute immediate
 		'insert into q_operation (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) values (308, ''WHICH_IS_NOT_BLANK'', ''gtype'', ''col is not null'', ''text'', ''F'')';
