@@ -6,21 +6,21 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.GProject;
 
 /**
  *
  * @author rs
  */
 public class ProjectUpdateRequestDTO extends BaseRequestDTO{
-    private GContract contract;
+    private GProject contract;
     private boolean isNew;
 
-    public GContract getContract() {
+    public GProject getContract() {
         return contract;
     }
 
-    public void setContract(GContract contract) {
+    public void setContract(GProject contract) {
         this.contract = contract;
     }
 

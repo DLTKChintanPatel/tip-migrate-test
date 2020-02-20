@@ -7,7 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
@@ -28,12 +28,12 @@ import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
@@ -198,7 +198,7 @@ public class SourceInspectionService {
     private SnProcService snProcService;
 
     @Autowired
-    private ContractDAO contractDAO;
+    private ProjectDAO projectDAO;
 
     @Autowired
     private ToolUsageService toolUsageService;
@@ -1802,7 +1802,7 @@ public class SourceInspectionService {
                 List<String> businessUnits = new ArrayList<>();
                 businessUnits.add(saveInspectionRowRequestDTO.getBusinessUnit());
                 businessUnits.add(saveInspectionRowRequestDTO.getMasterBusinessUnit());
-                GContract contract = contractDAO.getContractByProject(siRecord.getWdsProject(), businessUnits);
+                GProject contract = projectDAO.getContractByProject(siRecord.getWdsProject(), businessUnits);
                 if (!isNull(contract)) {
                     req.setContract(contract.getContract());
                 }

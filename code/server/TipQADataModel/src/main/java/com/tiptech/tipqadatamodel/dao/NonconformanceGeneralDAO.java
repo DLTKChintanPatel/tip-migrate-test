@@ -2,7 +2,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -16,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.NcProLog;
@@ -802,12 +802,12 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return programProjectData;
     }
 
-    public GContract getProjectCodeData(String project, String businessUnit) {
+    public GProject getProjectCodeData(String project, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GContract.class);
+        Criteria cr = session.createCriteria(GProject.class);
         cr.add(Restrictions.eq("project", project));
         cr.add(Restrictions.in("businessUnit", businessUnit));
-        GContract projectData = (GContract) cr.uniqueResult();
+        GProject projectData = (GProject) cr.uniqueResult();
         return projectData;
     }
 

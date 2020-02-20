@@ -13,7 +13,7 @@ import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
 import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
 import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
-import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerTypeDAO;
@@ -137,7 +137,6 @@ import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GCommCodeToClauseRel;
 import com.tiptech.tipqadatamodel.domain.GCommCodeToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
@@ -162,6 +161,7 @@ import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 import com.tiptech.tipqadatamodel.domain.GPlanningApprovalType;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
 import com.tiptech.tipqadatamodel.domain.GSampleLettersExt;
@@ -648,7 +648,7 @@ public class CommonCodeMaintService {
     private ChSourceDAO chSourceDAO;
 
     @Autowired
-    private ContractDAO contractDAO;
+    private ProjectDAO projectDAO;
 
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
@@ -4862,14 +4862,14 @@ public class CommonCodeMaintService {
     public ProjectUpdateResponseDTO updateSaveProject(ProjectUpdateRequestDTO request) throws Exception {
         ProjectUpdateResponseDTO response = new ProjectUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GContract contract = contractDAO.getProject(request.getContract().getProject(), businessUnits);
+        GProject contract = projectDAO.getProject(request.getContract().getProject(), businessUnits);
         if(contract != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_PROJECT");
         } else {
-            request.getContract().setDateRevised(dateUtils.getCurrentDBDate());
-            request.getContract().setRevisedBy(userInfo.getLoginId());
-            contractDAO.saveOrUpdate(request.getContract());
-            response.setContract(contractDAO.getProject(request.getContract().getProject(), businessUnits));
+            request.getContract().setDateModified(dateUtils.getCurrentDBDate());
+            request.getContract().setWhoModified(userInfo.getLoginId());
+            projectDAO.saveOrUpdate(request.getContract());
+            response.setContract(projectDAO.getProject(request.getContract().getProject(), businessUnits));
         }
 
         return response;

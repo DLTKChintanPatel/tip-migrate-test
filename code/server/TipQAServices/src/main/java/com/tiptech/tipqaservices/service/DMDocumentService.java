@@ -60,7 +60,6 @@ import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
@@ -76,6 +75,7 @@ import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmReportHeaderPrintRequestDTO;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -1200,19 +1200,19 @@ public class DMDocumentService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         String validMessage = new String();
         if (!isNullorEmpty(req.getProject())) {
-            List<GContract> gContracts = dmDocumentDAO.getContract(businessUnits, null, req.getProject(), null);
+            List<GProject> gContracts = dmDocumentDAO.getContract(businessUnits, null, req.getProject(), null);
             if (gContracts.isEmpty()) {
                 validMessage = "PROJECT_IS_NOT_VALID";
             }
         }
         if (!isNullorEmpty(req.getContract())) {
-            List<GContract> gContracts = dmDocumentDAO.getContract(businessUnits, req.getContract(), null, null);
+            List<GProject> gContracts = dmDocumentDAO.getContract(businessUnits, req.getContract(), null, null);
             if (gContracts.isEmpty()) {
                 validMessage = "CONTRACT_IS_NOT_VALID";
             }
         }
         if (!isNullorEmpty(req.getPriorityRating())) {
-            List<GContract> gContracts = dmDocumentDAO.getContract(businessUnits, null, null, req.getPriorityRating());
+            List<GProject> gContracts = dmDocumentDAO.getContract(businessUnits, null, null, req.getPriorityRating());
             if (gContracts.isEmpty()) {
                 validMessage = "PRIORTY_RATING_IS_NOT_VALID";
             }

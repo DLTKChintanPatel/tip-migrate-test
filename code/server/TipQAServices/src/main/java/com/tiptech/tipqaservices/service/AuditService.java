@@ -11,7 +11,7 @@ import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
-import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
@@ -55,7 +55,6 @@ import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
@@ -63,6 +62,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
@@ -248,7 +248,7 @@ public class AuditService {
     private CaTypeDAO caTypeDAO;
         
     @Autowired
-    private ContractDAO contractDAO;
+    private ProjectDAO projectDAO;
     
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
@@ -528,7 +528,7 @@ public class AuditService {
         //validate project  
         ValidateFieldsResponseDTO response = new ValidateFieldsResponseDTO();
         if(("V").equals(amType.getProjectValidate()) && isValid){
-            GContract project = contractDAO.getContractByProject(amRecord.getProject(), businessUnits);
+            GProject project = projectDAO.getContractByProject(amRecord.getProject(), businessUnits);
             if(project == null){
                 isValid = false;
                 response.setMessage("INVALID_PROJECT");

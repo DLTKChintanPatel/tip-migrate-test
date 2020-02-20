@@ -5,7 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import java.util.List;
 
 /**
@@ -14,13 +14,13 @@ import java.util.List;
  */
 public class FindFormProjectListResponseDTO extends BaseDTO{
     
-    private List<GContract> projectList;
+    private List<GProject> projectList;
 
-    public List<GContract> getProjectList() {
+    public List<GProject> getProjectList() {
         return projectList;
     }
 
-    public void setProjectList(List<GContract> projectList) {
+    public void setProjectList(List<GProject> projectList) {
         this.projectList = projectList;
     }
 

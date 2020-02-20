@@ -23,7 +23,7 @@ import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -1382,9 +1382,9 @@ public class DMDocumentDAO extends BaseDAO {
         return result;
     }
      
-    public List<GContract> getContract(List<String> businessUnits, String aContract, String project, String priortyRating) {
+    public List<GProject> getContract(List<String> businessUnits, String aContract, String project, String priortyRating) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GContract.class);
+        Criteria cr = session.createCriteria(GProject.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         if (!StringHelper.isNullorEmpty(aContract)) {
             cr.add(Restrictions.eq("contract", aContract));

@@ -3,7 +3,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -16,11 +16,11 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
@@ -117,7 +117,7 @@ public class NonconformanceClosureService {
     private ToolUsageService toolUsageService;
 
     @Autowired
-    private ContractDAO contractDAO;
+    private ProjectDAO projectDAO;
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
@@ -601,7 +601,7 @@ public class NonconformanceClosureService {
             req.setProject(ipInspection.getProject());
             req.setStepOrder(ipInspection.getStepOrder());
             req.setStepOrderSub(ipInspection.getStepOrderSub());
-            GContract contract = contractDAO.getContractByProject(ipInspection.getProject(), businessUnits);
+            GProject contract = projectDAO.getContractByProject(ipInspection.getProject(), businessUnits);
             if(!isNull(contract)) {
                 req.setContract(contract.getContract());
             }
