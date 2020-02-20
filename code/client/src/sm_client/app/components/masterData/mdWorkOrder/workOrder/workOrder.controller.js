@@ -1,4 +1,4 @@
-// LINT_TAG 34DCF6FCB13065881ECC4FF13EED377BCD98CB819FEC8FA55547F15CDAD214BF
+// LINT_TAG D57E6C2BD83B283059006A46602214B71BE457C5FC82DDFD7D82007EDC802FC7
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -152,6 +152,9 @@ class WorkOrderController extends MasterDataController {
                 }
                 if (data.typeList) {
                     let tempList = [];
+                    if (data.typeList.length && !this.workOrderData.workOrderType) {
+                        this.workOrderData.workOrderType = data.typeList[0].workOrderType;
+                    }
                     data.typeList.forEach( function(item) {
                         let obj = {};
                         obj.id = item.workOrderType;
@@ -167,9 +170,6 @@ class WorkOrderController extends MasterDataController {
     populateFields () {
         if (!this.workOrderData.workOrderStatus) {
             this.workOrderData.workOrderStatus = 'REL';
-        }
-        if (!this.workOrderData.workOrderType) {
-            this.workOrderData.workOrderType = 'P';
         }
     }
 
