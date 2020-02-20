@@ -1,4 +1,4 @@
-// LINT_TAG 7448B3DAD8D4CEF4859888E4240616A440020865BF311802563204CBA5F5FE85
+// LINT_TAG B2EBF293FFB7D2152BDD46D8D4FAA1CB730159639A862A00BBD4E45C69AAA49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1936,10 +1936,17 @@ public class GageAndToolService {
                 }
             }
         }
-
+        
         gtMaster.setEscCalibDate(assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
         gtMaster.setEscCalibLoginid(null);
-        gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
+        
+        if(trasnactionType != ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER) {
+            //We don't need to send notification/escalation since there is no Date of Expected Return for Customer Check out transaction
+            gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
+        } else {
+            gtMaster.setEscTransDate(null);
+        }
+        
         if(gtPreventMaintenance != null && !gtPreventMaintenance.isEmpty()) {
             for(GtPreventMaintenance gtPmRecord : gtPreventMaintenance) {
                 gtPmRecord.setEscPmDate(assetManagementService.getEscPmDate(gtPmRecord.getBusinessUnit(), gtPmRecord, gtType));
