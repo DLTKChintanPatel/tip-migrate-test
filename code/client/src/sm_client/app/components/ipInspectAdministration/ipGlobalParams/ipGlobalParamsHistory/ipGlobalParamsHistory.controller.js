@@ -1,4 +1,4 @@
-// LINT_TAG 81EEF1F90EF138E3116A68B279C4DE6C8C621A7AA5B0A907E9968E4B1611D4D3
+// LINT_TAG 1CFCBF6960FC363F8B046668C74A379C6E1809FEDAA58C3AD30D82312D9DC0D4
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -120,7 +120,7 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "standard"
         };
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
@@ -216,13 +216,20 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
             //Add pivot grid button
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
+        };
+
         return gridConfig;
     }
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.ipGlobalParamsHistoryGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentIpGlobalParamsRecordIndex );
+        // this.scrollToSelectedListRow( dataGrid, this.domain.currentIpGlobalParamsRecordIndex );
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
