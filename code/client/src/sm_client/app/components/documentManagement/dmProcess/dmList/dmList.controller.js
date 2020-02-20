@@ -1,4 +1,4 @@
-// LINT_TAG FB0D46F2BFDDEF34F3619698741A44FF4ADF0705111D524ADC6D1B15F1A80719
+// LINT_TAG 33316B1610FBB1F83E0DAB6072E85F98088372C109BB7A72537449DB8CE3620
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -105,8 +105,11 @@ class dmListController extends dmProcessController {
         gridConfig.paging = {
             "enabled": false
         };
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'standard';
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
@@ -191,10 +194,14 @@ class dmListController extends dmProcessController {
             e.component.endUpdate();
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             // self.domain.clear();
+            superOnRowScroll(e);
         };
+
         gridConfig.onRowClick = (e) => {
             $log.info(`onRowClick start: ${new Date().getTime() - this.domain.startMs}`);
             // standard gridDoubleClick doesn't work, as we need both single & double click.
