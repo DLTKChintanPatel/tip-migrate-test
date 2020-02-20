@@ -58,7 +58,7 @@ class ProjectFormViewController extends ProjectController {
         return this.domain.screenReadOnly ||
             (this.domain.newRecord == false &&
                 (this.objectIsEmpty(this.domain.currentSelectedRecord) ||
-                    this.domain.currentSelectedRecord.RStatus != 'A' ||
+                    this.domain.currentSelectedRecord.rStatus != 'A' ||
                     this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
                 )
             );
@@ -93,7 +93,7 @@ class ProjectFormViewController extends ProjectController {
                 ...this.record,
                 "appliesToFracas": this.record.appliesToFracas == true ? 'T' : 'F',
                 "useProjMrbAppr":  this.record.useProjMrbAppr == true ? 'T' : 'F',
-                "RStatus":         this.domain.newRecord ? 'A' : this.record.RStatus
+                "rStatus":         this.domain.newRecord ? 'A' : this.record.rStatus
             },
             "isNew":        this.domain.newRecord,
             "businessUnit": this.userData.businessUnit,
