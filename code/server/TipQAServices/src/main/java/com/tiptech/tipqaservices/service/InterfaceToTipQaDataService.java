@@ -5419,7 +5419,7 @@ public class InterfaceToTipQaDataService {
                     TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(), stgPersonnel.getPersonnelId());
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
 
-                    String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
+                    String[] defaultAuditPropToSkip = {"commentsTextString"};
                     applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord,
                             new HashMap<>(), defaultAuditPropToSkip);
                      tmPersonnel.setRStatus("A");
