@@ -777,10 +777,10 @@ public class CorrectiveActionService extends BaseDAO {
             riskAssessmentLevel.add(riskAsses);
         }
         List<String> subtierSuppliers = new ArrayList<>();
-        List<CalineD> calineD = calineDDAO.getCalineDForCa(request.getBusinessUnit(), request.getCasn());
-        List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(request.getBusinessUnit(), request.getCasn());
+        List<CalineD> calineD = (request.getCasn() != 0) ? calineDDAO.getCalineDForCa(request.getBusinessUnit(), request.getCasn()) : new ArrayList<>();
+        List<CalineCaCo> calineCaCo = (request.getCasn() != 0) ? calineCaCoDAO.getCalineCaCoForCa(request.getBusinessUnit(), request.getCasn()) : new ArrayList<>();
 //        List<CaTaskPlan> caTaskPlan = caTaskPlanDAO.getCaTaskPlanForCa(request.getBusinessUnit(), request.getCasn());
-        List<CalineCls> CaClosure = calineClsDAO.getCaClosureForCa(request.getBusinessUnit(), request.getCasn());
+        List<CalineCls> CaClosure = (request.getCasn() != 0) ? calineClsDAO.getCaClosureForCa(request.getBusinessUnit(), request.getCasn()) : new ArrayList<>();
         //Set Pwadmin object for CA in response
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
         response.setCaPwadmin(caPwAdmin);
