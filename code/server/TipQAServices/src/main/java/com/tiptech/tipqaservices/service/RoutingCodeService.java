@@ -1,4 +1,4 @@
-// LINT_TAG D40BF5AB84CA1D26D8FA06A483CA0EE68A0C3C86A5F5BEB284D037483D07184A
+// LINT_TAG F5999102AC4E0738AF00D8009CF6FAC08FD2D04A745426996F6F960FA656FF4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -370,6 +370,14 @@ public class RoutingCodeService {
        if(!isNull(routeCodeObj)){
            gOperationSteps.addAll(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), routeCodeObj.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, routeCodeObj.getRouteNumber(),
                    routeCodeObj.getPlanNumber(), routeCodeObj.getPlanRevision(), routeCodeObj.getMrpRouteRev(), routeCodeObj.getAlternate()));
+           for(GRouteOperationSteps opstep : gOperationSteps){
+               if(!StringHelper.isNullorEmpty(opstep.getOperationCode())){
+                   GOperation op = operationDAO.getOperationByRev(opstep.getOperationCode(), businessUnitList, opstep.getPlanNumber(), opstep.getPlanRevision(), opstep.getOpcodeRevision());
+                   if(!isNull(op)){
+                       opstep.setOperationDesc(op.getOperationDesc());
+                   }
+               }
+           }
            response.setgRouteCode(routeCodeObj);
        }
        response.setOperationSteps(gOperationSteps);
