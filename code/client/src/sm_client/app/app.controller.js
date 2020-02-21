@@ -2683,7 +2683,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.DMfrmDMRptSetup651 ? this.userData.menuAccessMap.DMfrmDMRptSetup651.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('DMfrmNotificationTemplate651') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                        "isVisible":  this.userCanViewPage('DMfrmNotificationTemplate651'),
                                         "name":       lang.NOTIFICATION_TEMPLATE,
                                         "url":        "app.dmnotificationtemplate",
                                         "parentName": "app.dmnotificationtemplate",
