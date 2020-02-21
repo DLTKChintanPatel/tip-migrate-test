@@ -5492,6 +5492,7 @@ public class InterfaceToTipQaDataService {
                             "I".equals(stgPersonnel.getrStatus())) {
                         acIds.setRStatus("I");
                     }
+                    acIds.setAttachmentGrpSignature(0);
                     savePersonnelOrAcids = acIdsDAO.saveOrUpdateAcIds(acIds, newRecord, agentInfo, logId, logs);
                     insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartBuyer(), EnumTypes.ASSOCIATION_TYPE.BUYER, logId, agentInfo, logs);
                     insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(), EnumTypes.ASSOCIATION_TYPE.PLANNER, logId, agentInfo, logs);
