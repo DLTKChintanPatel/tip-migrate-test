@@ -5528,7 +5528,7 @@ public class InterfaceToTipQaDataService {
 							stgPersonnelBum.getrStatus().equals("I")) {
                          acIdsBum.setAllowBuAccess("F");
                     }
-                    
+                    acIdsBum.setWebAdministrator("F");
                     acIdsBum.setRevision(acIdsBum.getRevision() + 1);
                     savePersonnelOrAcidsBum = acIdsBumDAO.saveOrUpdateAcIdsBum(acIdsBum, newRecord, agentInfo, logId, logs);
 
