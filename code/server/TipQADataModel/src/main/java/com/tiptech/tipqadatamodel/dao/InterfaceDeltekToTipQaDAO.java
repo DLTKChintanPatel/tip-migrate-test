@@ -2527,7 +2527,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Clause Code record: " + stgClauseCode.getClauseCode(),logs);
                         stgClauseCode.setClauseDesc((String) queryResults[6]);
-                        stgClauseCode.setClauseText(((String) queryResults[7]).toCharArray());
+                        stgClauseCode.setClauseText((String) queryResults[7]);
                         stgClauseCode.setTransType("A");
                         stgClauseCode.setrStatus("A");
                         stgClauseCode.setBusinessUnit(agentInfo.getBusinessUnit());
