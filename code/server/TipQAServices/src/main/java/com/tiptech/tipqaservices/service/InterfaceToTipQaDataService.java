@@ -4005,18 +4005,18 @@ public class InterfaceToTipQaDataService {
                             riPoLineItem.setRStatus("I");
                         }
 
-                        Clob purchaseText = stgPoLineItem.getPurchaseText();
-                        Clob purchaseHeaderText = stgPoLineItem.getPurchaseHeaderText();
+                        String purchaseText = stgPoLineItem.getPurchaseText();
+                        String purchaseHeaderText = stgPoLineItem.getPurchaseHeaderText();
 
                         ZNextId zNextIdForPurchaseHeader = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
                         long mtsn = zNextIdForPurchaseHeader.getNextId();
-                        mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseHeaderText) ? null : purchaseHeaderText.toString(), businessUnit, mtsn);
+                        mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseHeaderText) ? null : purchaseHeaderText, businessUnit, mtsn);
                         riPoLineItem.setPurchHeaderNotesMtsn(mtsn);
                         stgPoLineItem.setPurchHeaderNotesMtsn(mtsn);
 
                         ZNextId zNextIdForPurchaseNotes = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
                         mtsn = zNextIdForPurchaseNotes.getNextId();
-                        mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseText) ? null : purchaseText.toString(), businessUnit, mtsn);
+                        mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseText) ? null : purchaseText, businessUnit, mtsn);
                         riPoLineItem.setPurchNotesMtsn(mtsn);
 
 

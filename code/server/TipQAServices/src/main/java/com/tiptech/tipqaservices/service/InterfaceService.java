@@ -91,6 +91,7 @@ import java.util.Objects;
 
 import com.tiptech.tipqaservices.util.AgentUtil;
 import java.lang.reflect.Field;
+import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Arrays;
 import org.apache.commons.lang3.StringUtils;
@@ -1482,6 +1483,10 @@ public class InterfaceService {
             if ("errorMsgClob".equals(field.getName())) {
                 continue;
             }
+            if(field != null && field.getName() != null && field.getName().endsWith("Clob")) {
+                continue;
+            }
+            
             AgnetMaintenanceGridDynamicColumnDTO column = new AgnetMaintenanceGridDynamicColumnDTO();
             //todo remove
             logger.debug("add(\"" + field.getName() + "\");");
@@ -1680,7 +1685,7 @@ public class InterfaceService {
                     gridResults.setStgPersonnelBumData(stgPersonnelBumData);
                     break;
                 case "POLine":
-                    List<StgPoLineItem> stgPoLineItemData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPoLineItem.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    List<StgPoLineItem> stgPoLineItemData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPoLineItem.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setStgPoLineItemData(stgPoLineItemData);
                     List<StgPoLineItemClause> stgPoLineItemClauseData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPoLineItemClause.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     gridResults.setStgPoLineItemClauseData(stgPoLineItemClauseData);
