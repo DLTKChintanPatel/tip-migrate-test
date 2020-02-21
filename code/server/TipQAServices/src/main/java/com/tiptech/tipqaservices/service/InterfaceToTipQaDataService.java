@@ -5422,8 +5422,9 @@ public class InterfaceToTipQaDataService {
                     String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
                     applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord,
                             new HashMap<>(), defaultAuditPropToSkip);
-
-                    if ("D".equals(stgPersonnel.getTransType())) {
+                     tmPersonnel.setRStatus("A");
+                    if ("D".equals(stgPersonnel.getTransType()) || 
+                            "I".equals(stgPersonnel.getrStatus())) {
                         tmPersonnel.setRStatus("I");
                     }
                     // Overwrite settings will not affect this field
@@ -5455,6 +5456,10 @@ public class InterfaceToTipQaDataService {
                         tmPersonnelBum.setDateModified(new Date());
                         tmPersonnelBum.setPisn(tmPersonnel.getPisn());
                         tmPersonnelBum.setAllowBuAccess(stgPersonnelBum.getTmAllowBuAccess());
+                        if ("D".equals(stgPersonnelBum.getTransType()) || 
+								stgPersonnelBum.getrStatus().equals("I")) {
+                            tmPersonnelBum.setAllowBuAccess("F");
+                        }
                         tmPersonnelBum.setRevision(bumNewRecord ? 1 : tmPersonnelBum.getRevision() + 1);
 
                         savePersonnelOrAcidsBum = tmPersonnelBumDAO.saveOrUpdateTmPersonnelBum(tmPersonnelBum, bumNewRecord, logId, agentInfo, logs);
@@ -5462,7 +5467,7 @@ public class InterfaceToTipQaDataService {
                         /*Inserting into TmPersonnelBumAudit*/
                         TmPersonnelBumAudit tmPersonnelBumAudit = new TmPersonnelBumAudit();
                         copyProperties(tmPersonnelBum, tmPersonnelBumAudit, getNullPropertyNames(tmPersonnelBum));
-                        tmPersonnelBumAudit.setAllowBuAccess("T");
+                        tmPersonnelBumAudit.setAllowBuAccess(tmPersonnelBum.getAllowBuAccess());
                         Boolean tmPersonnelBumAuditNewRecord = !(tmPersonnelBumAudit.getTmPersonnelBumAuditPk() > 0L);
                         tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit, tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
 
@@ -5490,8 +5495,9 @@ public class InterfaceToTipQaDataService {
                     acIds.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     acIds.setDateModified(dateUtils.getCurrentDBDate());
                     acIds.setRevision(acIds.getRevision() + 1);
-                    acIds.setRStatus(stgPersonnel.getrStatus());
-                    if ("D".equals(stgPersonnel.getTransType())) {
+                    acIds.setRStatus("A");
+                    if ("D".equals(stgPersonnel.getTransType()) || 
+                            "I".equals(stgPersonnel.getrStatus())) {
                         acIds.setRStatus("I");
                     }
                     savePersonnelOrAcids = acIdsDAO.saveOrUpdateAcIds(acIds, newRecord, agentInfo, logId, logs);
@@ -5526,7 +5532,8 @@ public class InterfaceToTipQaDataService {
 
                     copyProperties(stgPersonnelBum, acIdsBum, defaultAcIdsBumProperties);
                     acIdsBum.setAllowBuAccess(stgPersonnelBum.getAcAllowBuAccess());
-                    if ("D".equals(stgPersonnel.getTransType()) || stgPersonnel.getrStatus().equals("I")) {
+                    if ("D".equals(stgPersonnelBum.getTransType()) || 
+							stgPersonnelBum.getrStatus().equals("I")) {
                          acIdsBum.setAllowBuAccess("F");
                     }
                     
@@ -5544,7 +5551,8 @@ public class InterfaceToTipQaDataService {
                     stgPersonnelBum.setrStatus(savePersonnelOrAcidsBum ? "C" : "E");
                     stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum);
                 }
-                if (stgPersonnel.getrStatus().equals("I")) {
+                if ("D".equals(stgPersonnel.getTransType()) || 
+                        "I".equals(stgPersonnel.getrStatus())) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Removing Approval group to Login Relation for : " + stgPersonnel.getLoginid(), logs);
                     List<String> businessUnitList = new ArrayList<>();
@@ -5569,247 +5577,7 @@ public class InterfaceToTipQaDataService {
         }
         return response;
     }
-    /*public Boolean processAgentPersonnel(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
-        Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
-
-        try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Personnel");
-            List<StgPersonnel> stgPersonnelList = stgPersonnelDAO.getStgPersonnelList(businessUnit);
-            for (StgPersonnel stgPersonnel : stgPersonnelList) {
-
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Personnel record: " + stgPersonnel.getPersonnelId(), logs);
-                if (!("A".equals(stgPersonnel.getTmAcRecord()))) {
-                    //Should be T or B - Update TM Personnel
-
-                    //TM Personnel UPDATE Begins				
-                    TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(), stgPersonnel.getPersonnelId());
-                    boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
-
-                    String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
-                    applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord,
-                            new HashMap<>(), defaultAuditPropToSkip);
-
-                    if ("D".equals(stgPersonnel.getTransType())) {
-                        tmPersonnel.setRStatus("I");
-                    } else {
-                        tmPersonnel.setRStatus(stgPersonnel.getrStatus());
-                    }
-                    // Overwrite settings will not affect this field
-                    tmPersonnel.setFirstInitial(stgPersonnel.getMiddleInitial());
-
-                     Boolean saveResult = insertToTmPersonnel(tmPersonnel, stgPersonnel, agentInfo, logId, newRecord, logs);
-
-                    TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
-                    applyOverwriteSettings(logId, agentInfo, tmPersonnel, tmPersonnelAudit,
-                            true, new HashMap<>(), defaultAuditPropToSkip);
-                    tmPersonnelAuditDAO.saveOrUpdatePersonnel(tmPersonnelAudit, true, agentInfo, logId, logs);
-
-                    //TM Personnel UPDATE Ends
-                    //TM Personnel BUm Update BEGINS
-                    StgPersonnelBum stgPersonnelBum = tmPersonnelBumDAO.getStgPersonnelBumByPersonnelId(agentInfo, stgPersonnel.getPersonnelId(), businessUnit, logId, logs);
-
-                    if (stgPersonnelBum == null) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Personnel record: " + stgPersonnel.getPersonnelId() + " No PersonnelBum Record found", logs);
-                    } else {
-                        TmPersonnelBum tmPersonnelBum = tmPersonnelBumDAO.getTmPersonnelBumByPersonnelId(agentInfo, tmPersonnel.getPisn(), businessUnit, logId, logs);
-                        Boolean bumNewRecord = !(tmPersonnelBum.getTmPersonnelBumPk() > 0);
-
-                        copyProperties(stgPersonnelBum, tmPersonnelBum);
-
-                        tmPersonnelBum.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        tmPersonnelBum.setDateModified(new Date());
-                        tmPersonnelBum.setPisn(tmPersonnel.getPisn());
-                        tmPersonnelBum.setAllowBuAccess(stgPersonnelBum.getTmAllowBuAccess());
-                        tmPersonnelBum.setRevision(bumNewRecord ? 1 : tmPersonnelBum.getRevision() + 1);
-
-                        Boolean savedTmPersonnelBum = tmPersonnelBumDAO.saveOrUpdateTmPersonnelBum(tmPersonnelBum, bumNewRecord, logId, agentInfo, logs);
-
-                        /*Inserting into TmPersonnelBumAudit
-                        TmPersonnelBumAudit tmPersonnelBumAudit = new TmPersonnelBumAudit();
-                        copyProperties(tmPersonnelBum, tmPersonnelBumAudit, getNullPropertyNames(tmPersonnelBum));
-                        tmPersonnelBumAudit.setAllowBuAccess("T");
-                        Boolean tmPersonnelBumAuditNewRecord = !(tmPersonnelBumAudit.getTmPersonnelBumAuditPk() > 0L);
-                        tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit, tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
-
-                    }
-                    //BUM ENDS
-                }
-
-                if (!("T".equals(stgPersonnel.getTmAcRecord()))) {
-                    //Should be A or B - Update ACIDS
-
-                    //ACIDS UPDATE BEGINS
-                    //ACIDS UPDATE ENDS
-                    //ACIDS BUM UPDATE BEGINS
-                    //ACIDS BUM UPDATE ENDS
-                }
-            }
-            response = true;
-
-        } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentPersonnel Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
-        } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Personnel");
-        }
-        return response;
-    }*/
-
-    public Boolean processAgentPersonnel1(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
-        Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
-
-        try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Personnel");
-            List<StgPersonnel> stgPersonnelList = stgPersonnelDAO.getStgPersonnelList(businessUnit);
-            for (StgPersonnel stgPersonnel : stgPersonnelList) {
-                
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Personnel record: " + stgPersonnel.getPersonnelId(), logs);
-                AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs, stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias());
-                if(acIds == null) {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                        "Unable to find a matching login record for the given Personnel Id: "+ stgPersonnel.getPersonnelId()+ ", Loginid: " + stgPersonnel.getLoginid() + " and Login alias: " + stgPersonnel.getLoginidAlias() , logs);
-                }
-                String loginId = stgPersonnel.getLoginid();
-                if(StringHelper.isNullorEmpty(loginId) && acIds != null) {
-                    loginId = acIds.getLoginid();
-                }
-                TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(loginId, stgPersonnel.getPersonnelId());
-                Boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
-
-                if ("A".equals(tmPersonnel.getRStatus())) {
-                    
-                    String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
-                    applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord,
-                        new HashMap<>(), defaultAuditPropToSkip);
-                    
-                    if ("D".equals(stgPersonnel.getTransType()) && !newRecord) {
-                        tmPersonnel.setRStatus("I");
-                    }
-                    
-                    // Overwrite settings will not affect this field
-                    tmPersonnel.setFirstInitial(stgPersonnel.getMiddleInitial());
-
-                    if(!StringHelper.isNullorEmpty(stgPersonnel.getLoginid())){
-                        tmPersonnel.setLoginid(stgPersonnel.getLoginid());
-                    } else if (acIds != null) {
-                        tmPersonnel.setLoginid(acIds.getLoginid());
-                    }
-
-                    /*Inserting into TmPersonnel*/
-                    Boolean saveResult = insertToTmPersonnel(tmPersonnel, stgPersonnel, agentInfo, logId, newRecord, logs);
-
-                    /*Inserting into TmPersonnelAudit*/
-                    TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
-                    applyOverwriteSettings(logId, agentInfo,tmPersonnel, tmPersonnelAudit,
-                            true, new HashMap<>(), defaultAuditPropToSkip);
-                    tmPersonnelAuditDAO.saveOrUpdatePersonnel(tmPersonnelAudit, true, agentInfo, logId, logs);
-
-                    /*Update AcIds*/
-                    if (acIds != null) {
-                        String[] properties = {"revision", "dateModified", "whoModified", "loginid", "RStatus"};
-                        String[] defaultAcIdsProperties = Stream.concat(Arrays.stream(getNullPropertyNames(tmPersonnel)), Arrays.stream(properties)).toArray(String[]::new);
-                        
-                        copyProperties(stgPersonnel, acIds, defaultAcIdsProperties);
-                        acIds.setFirstInitial(tmPersonnel.getFirstInitial());
-                        acIds.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        acIds.setDateModified(dateUtils.getCurrentDBDate());
-                        acIds.setRevision(acIds.getRevision() + 1);
-                        acIdsDAO.saveOrUpdateAcIds(acIds, false, agentInfo, logId, logs);
-                        // TO-DO: implement same logic for AC_IDS insert
-                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartBuyer(), EnumTypes.ASSOCIATION_TYPE.BUYER, logId, agentInfo, logs);
-                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(), EnumTypes.ASSOCIATION_TYPE.PLANNER, logId, agentInfo, logs);
-                        
-                        /*Inserting into AcIdsAudit*/
-                        AcIdsAudit acIdsAudit = new AcIdsAudit();
-                        copyProperties(acIds, acIdsAudit, getNullPropertyNames(acIds));
-                        acIdsAuditDAO.saveOrUpdateAcIdsAudit(acIdsAudit, true, agentInfo, logId, logs);
-                    }
-
-                    StgPersonnelBum stgPersonnelBum = tmPersonnelBumDAO.getStgPersonnelBumByPersonnelId(agentInfo, stgPersonnel.getPersonnelId(), businessUnit, logId, logs);
-
-                    if (stgPersonnelBum == null) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Personnel record: " + stgPersonnel.getPersonnelId() + " No PersonnelBum Record found", logs);
-                    } else {
-                        TmPersonnelBum tmPersonnelBum = tmPersonnelBumDAO.getTmPersonnelBumByPersonnelId(agentInfo,tmPersonnel.getPisn(), businessUnit, logId, logs);
-                        Boolean bumNewRecord = !(tmPersonnelBum.getTmPersonnelBumPk() > 0);
-
-
-                        copyProperties(stgPersonnelBum, tmPersonnelBum);
-
-                        tmPersonnelBum.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        tmPersonnelBum.setDateModified(new Date());
-                        tmPersonnelBum.setPisn(tmPersonnel.getPisn());
-                        tmPersonnelBum.setAllowBuAccess(stgPersonnelBum.getTmAllowBuAccess());
-                        tmPersonnelBum.setRevision(bumNewRecord ? 1 : tmPersonnelBum.getRevision() + 1);
-
-                        Boolean savedTmPersonnelBum = tmPersonnelBumDAO.saveOrUpdateTmPersonnelBum(tmPersonnelBum, bumNewRecord, logId, agentInfo, logs);
-
-                        /*Inserting into TmPersonnelBumAudit*/
-                        TmPersonnelBumAudit tmPersonnelBumAudit = new TmPersonnelBumAudit();
-                        copyProperties(tmPersonnelBum, tmPersonnelBumAudit, getNullPropertyNames(tmPersonnelBum));
-                        tmPersonnelBumAudit.setAllowBuAccess("T");
-                        Boolean tmPersonnelBumAuditNewRecord = !(tmPersonnelBumAudit.getTmPersonnelBumAuditPk() > 0L);
-                        tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit, tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
-
-                        /*Inserting into AcIdsBum*/
-                        if (acIds != null) {
-                            AcIdsBum acIdsBum = acIdsBumDAO.getAcIdsBumByLoginId(tmPersonnel.getLoginid(), businessUnit, agentInfo, logId, logs);
-                            if (acIdsBum != null) {
-                                String[] properties = {"revision"};
-                                String[] defaultAcIdsBumProperties = Stream.concat(Arrays.stream(getNullPropertyNames(tmPersonnelBum)), Arrays.stream(properties)).toArray(String[]::new);
-
-                                copyProperties(tmPersonnelBum, acIdsBum, defaultAcIdsBumProperties);
-                                if (stgPersonnel.getrStatus().equals("I")) {
-                                    acIdsBum.setAllowBuAccess("F");
-                                }
-                                acIdsBum.setRevision(acIdsBum.getRevision() + 1);
-                                acIdsBumDAO.saveOrUpdateAcIdsBum(acIdsBum, false, agentInfo, logId, logs);
-
-                                /*Inserting into AcIdsBumAudit*/
-                                AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
-                                copyProperties(acIdsBum, acIdsBumAudit, getNullPropertyNames(acIdsBum));
-                                acIdsBumAuditDAO.saveOrUpdateAcIdsBum(acIdsBumAudit, true, agentInfo, logId, logs);
-                            }
-                        }
-
-                        stgPersonnelBum.setrStatus(savedTmPersonnelBum ? "C" : "E");
-                        stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum);
-                    }
-
-                    if (stgPersonnel.getrStatus().equals("I")) {
-                        List<String> businessUnitList = new ArrayList<>();
-                        businessUnitList.add(businessUnit);
-                        gApprGroupsToLoginRelDAO.deleteGApprGroupsToLoginRelByLoginId(stgPersonnel.getLoginid(), businessUnitList, agentInfo, logId, logs);
-                    }
-
-                    /*Updating rstatus of stgPersonnel*/
-                    stgPersonnel.setrStatus(saveResult ? "C" : "E");
-                    stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, false, logId, agentInfo, logs);
-                }
-            }
-            response = true;
-
-        } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentPersonnel Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
-        } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Personnel");
-        }
-        return  response;
-    }
-   
+    
     public Boolean insertToTmPersonnel(TmPersonnel tmPersonnel, StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, Long logId, Boolean newRecord, List<AgentLogDTO> logs) throws Exception {
         Boolean saveResult = true;
         String errorMessage = null;
