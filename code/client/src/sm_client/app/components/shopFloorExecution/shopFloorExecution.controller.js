@@ -1,4 +1,4 @@
-// LINT_TAG FDD1448EE5F956A953A20E1C5F8694B95A7B09CEA9C4945789997D61EE32AEC7
+// LINT_TAG 654D0683EB1A819DA9882C0BF94DB13ED53EF7872B6368802D564F22B3C259A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -519,7 +519,7 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element('#notWitnessedSnPrev').modal('show');
                 } else {
                     if (this.domain.selectedWorkOrderData.workOrderStatus == 'REL') {
-                        this.domain.selectedWorkOrderData.workOrderStatus = 'CLS';
+                        this.domain.selectedWorkOrderData.workOrderStatus = 'WIP';
                     }
                 }
             });
