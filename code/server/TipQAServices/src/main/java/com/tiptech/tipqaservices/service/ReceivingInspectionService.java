@@ -4627,13 +4627,15 @@ public class ReceivingInspectionService {
             if(resList == null) {
                 resList = riResultDAO.getRiResultList(session, req.getBusinessUnit(), req.getRisn());
             }
-            for(RiResult riResult : resList) {
-                if(!isNull(riResult.getFailQty()) && BigDecimal.ZERO.compareTo(riResult.getFailQty()) < 0
-                        && (riResult.getChildNcsn() == null || riResult.getChildNcsn() == 0)) {
-                    resultPair = new ResultAndMessage();
-                    resultPair.setIsSuccessful(false);
-                    resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT");
-                    addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
+            if (resList != null) {
+                for(RiResult riResult : resList) {
+                    if(!isNull(riResult.getFailQty()) && BigDecimal.ZERO.compareTo(riResult.getFailQty()) < 0
+                            && (riResult.getChildNcsn() == null || riResult.getChildNcsn() == 0)) {
+                        resultPair = new ResultAndMessage();
+                        resultPair.setIsSuccessful(false);
+                        resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT");
+                        addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
+                    }
                 }
             }
         }
@@ -4646,28 +4648,30 @@ public class ReceivingInspectionService {
             if(resList == null) {
                 resList = riResultDAO.getRiResultList(session, req.getBusinessUnit(), req.getRisn());
             }
-            for(RiResult riResult : resList) {
-                String opStat = riResult.getOperationStatus();
-                if(StringUtils.isEmpty(opStat)) {
-                    resultPair = new ResultAndMessage();
-                    resultPair.setIsSuccessful(false);
-                    resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
-                    addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
-                    continue;
-                }
-                GOperationStatus gOpStat = opStatMap.get(riResult.getOperationStatus());
-                if(!isNull(gOpStat)) {
-                    if(!"T".equals(gOpStat.getRiComplete())) {
+            if (resList != null) {
+                for(RiResult riResult : resList) {
+                    String opStat = riResult.getOperationStatus();
+                    if(StringUtils.isEmpty(opStat)) {
+                        resultPair = new ResultAndMessage();
+                        resultPair.setIsSuccessful(false);
+                        resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
+                        addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
+                        continue;
+                    }
+                    GOperationStatus gOpStat = opStatMap.get(riResult.getOperationStatus());
+                    if(!isNull(gOpStat)) {
+                        if(!"T".equals(gOpStat.getRiComplete())) {
+                            resultPair = new ResultAndMessage();
+                            resultPair.setIsSuccessful(false);
+                            resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
+                            addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
+                        }
+                    } else {
                         resultPair = new ResultAndMessage();
                         resultPair.setIsSuccessful(false);
                         resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
                         addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
                     }
-                } else {
-                    resultPair = new ResultAndMessage();
-                    resultPair.setIsSuccessful(false);
-                    resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
-                    addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
                 }
             }
         }
