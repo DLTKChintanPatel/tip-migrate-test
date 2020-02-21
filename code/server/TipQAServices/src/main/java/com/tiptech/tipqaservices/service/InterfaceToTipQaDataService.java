@@ -1,4 +1,4 @@
-// LINT_TAG ADE01B760DEF09D1B7216118475A3D3ABF426A417D4EFE9D0AB8E1BA67BB22CE
+// LINT_TAG 7015A0EB8377A620D4CCD55DC88D52E9D0DD41BFBE9C687AF6CC4C6A8B97B05B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2376,14 +2376,21 @@ public class InterfaceToTipQaDataService {
                         emailTemplate = hostToQaOptions.emailTemplateWoRoute;
                     }
                     // use default email if no template 
-                    if(StringHelper.isNullorEmpty(emailTemplate) && !StringHelper.isNullorEmpty(itemMaster.getPartPlanner())){
+                    if(!StringHelper.isNullorEmpty(emailTemplate) && !StringHelper.isNullorEmpty(itemMaster.getPartPlanner())){
                         AcIdAssociation acAssociation = accessControlDAO.getLoginAssociation(itemMaster.getPartPlanner(), "PLANNER");
                         if(!Objects.isNull(acAssociation)){
                             AcIds acIds = accessControlDAO.getLoginId(acAssociation.getLoginid());
                             if(!Objects.isNull(acIds)){
-                                notificationTemplateService.writeEmailRecordForIntWoRoute(gWorkOrders, itemMaster, emailTemplate, agentInfo, acIds);
-                                String logMessage = "Work order(" + gWorkOrders.getWorkOrder() + ") with no routing. Email submitted to planner(" + acIds.getLoginid() + ")";
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, logMessage, logs);
+                                try {
+                                    notificationTemplateService.writeEmailRecordForIntWoRoute(gWorkOrders, itemMaster, emailTemplate, agentInfo, acIds);
+                                    String logMessage = "Work order(" + gWorkOrders.getWorkOrder() + ") with no routing. Email submitted to planner(" + acIds.getLoginid() + ")";
+                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, logMessage, logs);
+                                } catch (Exception e) {
+                                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
+                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceToTipQaDAO Exception: " + e.getMessage() + " Email Template exception", logs, stackTrace);
+                                    logger.error(e);
+                                }
                             }
                         }
                     } else {
