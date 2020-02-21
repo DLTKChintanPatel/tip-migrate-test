@@ -143,6 +143,13 @@
                         {{vm.vari[0].WORK_INSTRUCTIONS}}
                     </a> 
                 </li>
+                <li id="workOrderApproval" role="presentation" ui-sref-active="active" style="max-width:18em" ng-hide="vm.domain.workInstructions.disallowApprove">
+                    <a id="sfe_workinstruction_workorderapproval" ng-attr-title="{{vm.vari[0].WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workorderapproval"
+                       aria-controls="tab_disposition"
+                       role="tab">
+                        {{vm.vari[0].WORK_ORDER_APPROVAL}}
+                    </a>
+                </li>
             </ul>
         </div>
     </div>
