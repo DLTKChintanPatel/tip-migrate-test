@@ -3909,16 +3909,8 @@ public class InterfaceToTipQaDataService {
 
                         ZNextId zNextIdForMemoText = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
                         long mtsn = zNextIdForMemoText.getNextId();
-                        Clob clauseTextClob = stgClauseCode.getClauseText();
-                        String clauseText = "";
-                        if (clauseTextClob != null) {
-                            InputStream in = clauseTextClob.getAsciiStream();
-                            StringWriter w = new StringWriter();
-                            IOUtils.copy(in, w);
-                            clauseText = w.toString();
-                        }
-
-                        mtsn = memosDAO.updateMemoUsingTransaction("G", clauseText, businessUnit, mtsn);//ToDO: Needs Testing. 
+                        
+                        mtsn = memosDAO.updateMemoUsingTransaction("G", stgClauseCode.getClauseText(), businessUnit, mtsn);//ToDO: Needs Testing. 
                         gClauseCode.setClauseMtsn(mtsn);
 
                         Blob attachment = stgClauseCode.getFileAttachment();
