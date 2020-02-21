@@ -1,4 +1,4 @@
-// LINT_TAG 2E46642F8774230A5979BD8C875D3DCFAFAFC22AD08108A0FFE6618A5A6AB43B
+// LINT_TAG CFEC916AC490C33453689053E33F31427720D0D0802B7CADD3C0C99325BFC8E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,8 @@ class ProgramToProjectRelationController extends ComponentController {
 
         if ( this.userData.menuAccessMap.MDfrmProgramToProject953.accessType == "V" || !this.userData.menuAccessMap.MDfrmProgramToProject953.accessType ) {
             this.domain.screenIsViewOnly = true;
+        } else {
+            this.domain.screenIsViewOnly = false;
         }
     }
 
@@ -37,7 +39,7 @@ class ProgramToProjectRelationController extends ComponentController {
                     } else {
                         this.domain.programProjectData = [];
                     }
-                    
+
                     if (onClick) {
                         this.navigateToProjectCodeRelTab();
                     } else {
@@ -54,7 +56,7 @@ class ProgramToProjectRelationController extends ComponentController {
     navigateToProjectCodeRelTab() {
         this.$state.go('app.programtoprojectrelation.programtoprojectrelationprojectcode');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.programList && this.domain.programList.length > 1 && this.domain.selectedProgramIndex > 0) {

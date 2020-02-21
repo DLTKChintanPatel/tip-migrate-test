@@ -1,4 +1,4 @@
-// LINT_TAG C3A3D037B069F4E4C9F82D1F55D1B1843246C5D605E520D625196E8385C44FE2
+// LINT_TAG 7D88E6AE086B6C6AA15B5D39FA2C8501D2B11676A06A78F0515B715B3F626F9B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,8 @@ class ProjectToNcrApprovalRelationController extends ComponentController {
 
         if ( this.userData.menuAccessMap.NCfrmNcProLog199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcProLog199.accessType ) {
             this.domain.screenIsViewOnly = true;
+        } else {
+            this.domain.screenIsViewOnly = false;
         }
     }
 

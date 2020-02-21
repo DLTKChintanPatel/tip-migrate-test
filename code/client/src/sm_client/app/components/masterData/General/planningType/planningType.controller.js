@@ -1,4 +1,4 @@
-// LINT_TAG 3BFE365D8AF7D0B55EFEFE7D6FC4A36887B588B80988A715EB0CFC0F9E29E29E
+// LINT_TAG AA91A30D3137A06B777AD92280675444D99EDCDDA4963E7540FC9B9469898FBA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -195,6 +195,22 @@ class PlanningTypeController extends ComponentController {
                     }
                 }
             });
+    }
+
+    updateDefaultPlanningTypeFlag(planningTypeRecord) {
+        if (!planningTypeRecord || planningTypeRecord.isDefault === "F") {
+            return;
+        }
+        let defaultOriginalPlanningTypeRecordIndex = this.domain.originalGridDataResults.findIndex( record => record.isDefault === "T"
+            && record.gPlanningTypePk !== planningTypeRecord.gPlanningTypePk);
+        if (defaultOriginalPlanningTypeRecordIndex >= 0) {
+            this.domain.originalGridDataResults[defaultOriginalPlanningTypeRecordIndex].isDefault = "F";
+        }
+        let defaultPlanningTypeRecordIndex = this.domain.originalGridData.findIndex( record => record.isDefault === "T"
+            && record.gPlanningTypePk !== planningTypeRecord.gPlanningTypePk);
+        if (defaultPlanningTypeRecordIndex >= 0) {
+            this.domain.originalGridData[defaultPlanningTypeRecordIndex].isDefault = "F";
+        }
     }
 
     cancelChanges() {

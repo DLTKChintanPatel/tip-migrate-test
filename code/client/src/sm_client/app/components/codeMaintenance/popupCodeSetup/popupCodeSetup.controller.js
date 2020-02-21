@@ -1,4 +1,4 @@
-// LINT_TAG E2EC8177795C31C859343273E5F35663D2FF02335B0ED5520D4AEC0986C2D243
+// LINT_TAG B8757E007367BD568E5676E6482A5E6B698DCE3B83A82498E5E1A053A80F3DB
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -224,10 +224,19 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         let parentPk = 0;
         let message = this.vari[0].CA_6M_ADD_CODE_PROMPT;
         if (this.currentSelectedPopupName.allowNestedCodes == "T" && this.popupCodeSetupGridData.length > 0) {
-            message = message.replace('%1%', this.selectedPopupCode[0].codeDesc);
+            let codeDesc = null;
+            let popUpRecordPk = null;
+            if (Array.isArray(this.selectedPopupCode) && this.selectedPopupCode.length > 0 )  {
+                codeDesc = this.selectedPopupCode[0].codeDesc;
+                popUpRecordPk = this.selectedPopupCode[0].gdllCodesPk;
+            } else {
+                codeDesc = this.selectedPopupCode.codeDesc;
+                popUpRecordPk = this.selectedPopupCode.gdllCodesPk;
+            }
+            message = message.replace('%1%', codeDesc);
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    parentPk = this.selectedPopupCode[0].gdllCodesPk;
+                    parentPk = popUpRecordPk;
                 }
                 this.addPopupCodeRecord(parentPk);
             });

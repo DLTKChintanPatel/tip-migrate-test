@@ -1,4 +1,4 @@
-// LINT_TAG D58476F71EF61EBC2DFE89E5AFAF57C5EAA71F3189B64F670A653C38EDA453AE
+// LINT_TAG 153A50D1F130E8BAB63419CF1758ABEC4AC426009849D1A948B3A0B6A055565B
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
@@ -87,6 +87,14 @@ class gtTypeListController extends gtTypeController {
             "mode": 'row'
         };
 
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
+        };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             //superOnContentReady(e);
@@ -179,18 +187,6 @@ class gtTypeListController extends gtTypeController {
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
         this.getDispositionCodes();
         this.isGTTypeModuleViewOnly();
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
-    }
-
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow(dataGrid, rowIndex) {
-        if (rowIndex >= 0) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            if (pageIndex !== dataGrid.pageIndex()) {
-                dataGrid.pageIndex(pageIndex);
-            }
-        }
     }
 
     getDispositionCodes() {

@@ -1,4 +1,4 @@
-// LINT_TAG 68BA62753E404D0746A18EE1322EC3DE5F81AFF5ECB2017688E9B808D96A6E2A
+// LINT_TAG 6831EA4476D3321F6C07FE3612B1C46BD5B5AD9B75EC544908C0643CD7E7705E
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -232,7 +232,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("project", "allowEditing", false);
             } else {
@@ -272,7 +272,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridProjectFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -289,7 +289,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridProjectFindForm(${options.rowIndex})">`;

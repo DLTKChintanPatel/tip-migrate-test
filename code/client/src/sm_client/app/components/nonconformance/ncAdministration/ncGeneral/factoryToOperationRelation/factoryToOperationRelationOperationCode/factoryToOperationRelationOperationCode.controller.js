@@ -1,4 +1,4 @@
-// LINT_TAG 540AA55237BE448B88578450B8D69D7A63CB741A835ED6B1EA955B2AB8C15E5E
+// LINT_TAG 3009036E23F97843F2F951C295683A963833EA7F5C1FE1EF141D86D4CB3B7798
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -228,7 +228,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("operationCode", "allowEditing", false);
             } else {
@@ -268,7 +268,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -285,7 +285,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridOperationFindForm(${options.rowIndex})">`;

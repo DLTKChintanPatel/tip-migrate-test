@@ -475,6 +475,10 @@ class gtTypeDomain {
             "workSupervisorValidate":     "O",
             "isNew":                      true,
             "dfltNumDysCkO":              0,
+            "gtTypeExt":                       {
+                'notiTempltWarnUser':      'Default CA Notification Template',
+                'notiTempltEscalation':    'Default CA Escalation Template',
+            }
         };
         //this.originalGTType = {};
     }

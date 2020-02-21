@@ -1,4 +1,4 @@
-// LINT_TAG DC8D5EE3110C4EC2922E5A40931524B2ABFBC0E9B10F59C300892340F50F2259
+// LINT_TAG B81BD45438BAB98DB595FBAEB8077598AB21D10BF64FE153F3DE94258613A68A
 'use strict';
 import RepairOrderController from '../repairOrder.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -150,6 +150,10 @@ class RepairOrderFormViewController extends RepairOrderController {
             this.record.customerNumber = rows[0].customer;
             this.domain.recordIsEdited();
         }
+    }
+
+    isCheckRepairOrderCloseDisabled() {
+        return this.domain.viewOnly || !this.domain.currentSelectedRecord  || (this.domain.currentSelectedRecord && this.domain.recordEdited == true);
     }
 }
 

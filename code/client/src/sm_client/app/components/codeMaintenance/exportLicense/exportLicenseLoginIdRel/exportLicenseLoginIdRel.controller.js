@@ -1,4 +1,4 @@
-// LINT_TAG BDF70522A27C745323DE90CF8E5C82B96C744CEA520F79DDB390735D4BF86924
+// LINT_TAG 65DBA82E688833C0101939A35E0A90BC6CA3F91450365F22BA2FB3516B696755
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -449,8 +449,9 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
     updateDomainRelationRecords() {
         if (this.domain.exportLicenseRelations) {
             for (let i = 0;i < this.loginIdRelationList.length;i++) {
-                if (this.loginIdRelationList[i].acExportLicenseDetailPk == 0) {
+                if (this.loginIdRelationList[i].acExportLicenseDetailPk == 0 && !this.loginIdRelationList[i].alreadyAddedLoginId) {
                     this.domain.exportLicenseRelations.push(this.loginIdRelationList[i]);
+                    this.loginIdRelationList[i].alreadyAddedLoginId = true;
                 } else if (this.loginIdRelationList[i].acExportLicenseDetailPk > 0) {
                     this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.loginIdRelationList[i].acExportLicenseDetailPk)] = this.loginIdRelationList[i];
                 }

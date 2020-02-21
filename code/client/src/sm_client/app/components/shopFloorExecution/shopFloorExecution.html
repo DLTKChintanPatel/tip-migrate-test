@@ -1486,65 +1486,66 @@
                 </div>
             </div>
             <div class="modal-body">
-                <div class="col-md-4">
-                    <div class="row">
-                        <div class="col-md-12 col-sm-12">
-                            <div class="equal-margin has-feedback">
-                                <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
-                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.serialNumber" ng-readonly="true"/>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.serialNumber" ng-readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].PART_NUMBER}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.partNumber" ng-readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].PART_REVISION}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.partRevision" ng-readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].WORK_ORDER}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.workOrder" ng-readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].WORK_CENTER}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.workCenter" ng-readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].PROJECT}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.project" ng-readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].ROUTING_TEMPLATE_USED}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.woRoutingTemplate" ng-readonly="true"/>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-12 col-sm-12">
-                            <div class="equal-margin has-feedback">
-                                <label>{{vm.vari[0].PART_NUMBER}}</label>
-                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.partNumber" ng-readonly="true"/>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12 col-sm-12">
-                            <div class="equal-margin has-feedback">
-                                <label>{{vm.vari[0].PART_REVISION}}</label>
-                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.partRevision" ng-readonly="true"/>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12 col-sm-12">
-                            <div class="equal-margin has-feedback">
-                                <label>{{vm.vari[0].WORK_ORDER}}</label>
-                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.workOrder" ng-readonly="true"/>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12 col-sm-12">
-                            <div class="equal-margin has-feedback">
-                                <label>{{vm.vari[0].WORK_CENTER}}</label>
-                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.workCenter" ng-readonly="true"/>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12 col-sm-12">
-                            <div class="equal-margin has-feedback">
-                                <label>{{vm.vari[0].PROJECT}}</label>
-                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.project" ng-readonly="true"/>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12 col-sm-12">
-                            <div class="equal-margin has-feedback">
-                                <label>{{vm.vari[0].ROUTING_TEMPLATE_USED}}</label>
-                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.woRoutingTemplate" ng-readonly="true"/>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-8">
+                    <div class="col-sm-8">
                         <label>{{vm.vari[0].SELECT_STEPS_TO_INCLUDE_IN_TRAVELER_REPORT}}</label>
                         <div class="col-sm-12">
                                 <tipgrid 
@@ -1560,7 +1561,8 @@
                                 pagescope="vm">
                             </tipgrid> 
                         </div>
-                </div>  
+                    </div>  
+                </div>
             </div>    
         </div>
     </div>

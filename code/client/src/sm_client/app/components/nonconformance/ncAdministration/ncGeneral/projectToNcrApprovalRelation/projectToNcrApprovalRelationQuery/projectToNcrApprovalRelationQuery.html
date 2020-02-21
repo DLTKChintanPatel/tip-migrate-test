@@ -6,15 +6,15 @@
                     <div class="row">
                         <div class="col-md-12 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                            <input type="text" class="form-control uppercase" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.queryData.project" name="none" autocomplete="off"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.project" name="none" autocomplete="off"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
-                            <input type="text" class="form-control uppercase" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.queryData.contract" name="none" autocomplete="off">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.contract" name="none" autocomplete="off">
                         </div>
 						<div class="col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIORITY_RATING}}">{{vm.vari[0].PRIORITY_RATING}}</label>
-                            <input type="text" class="form-control" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.queryData.priorityRating" name="none" autocomplete="off">
+                            <input type="text" class="form-control" ng-model="vm.queryData.priorityRating" name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -22,8 +22,8 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.clearProject()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.queryProject()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearProject()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.queryProject()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

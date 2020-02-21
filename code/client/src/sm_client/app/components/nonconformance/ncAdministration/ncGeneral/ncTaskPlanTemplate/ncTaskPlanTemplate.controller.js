@@ -1,4 +1,4 @@
-// LINT_TAG A4D9195254E8CBE7C72B9927E1C1B338E1609660BD5F1408AF3951F747CE9831
+// LINT_TAG 90E15C51F19A5C3C4D9CF41C6CEA907E47183397B72B0C02CE7874E8450F9795
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,8 @@ class NcTaskPlanTemplateController extends ComponentController {
 
         if ( this.userData.menuAccessMap.NCfrmNcTaskPlanTemplates199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcTaskPlanTemplates199.accessType ) {
             this.domain.screenIsViewOnly = true;
+        } else {
+            this.domain.screenIsViewOnly = false;
         }
     }
 

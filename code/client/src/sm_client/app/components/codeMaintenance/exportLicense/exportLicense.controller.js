@@ -1,4 +1,4 @@
-// LINT_TAG 2B65EFC72862290B16DC9B82EDC21764D3F06A93C5DFEA198D2FD9D5E43C2C62
+// LINT_TAG B9C9476757C9D4F6487046D619EABCC927B79560F8E3EEA57E6512985F9197EC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -158,7 +158,8 @@ class ExportLicenseController extends ComponentController {
         }
 
         var duplicateParts = this.getDuplicateParts();
-        isValid = duplicateParts.length == 0;
+        let duplicateCountry = this.getDuplicateCountryCodes();
+        isValid = (duplicateParts.length == 0 && duplicateCountry.length == 0);
         return isValid;
     }
 
@@ -320,6 +321,18 @@ class ExportLicenseController extends ComponentController {
             return lowerDuplicates;
         }
 
+        return [];
+    }
+
+    getDuplicateCountryCodes() {
+        let countryCodes = this.domain.exportLicenseRelations.filter(this.getCountryRecordsFromDomain).map(x => x.countryCode);
+        let countryCodeDuplicates = this.getDuplicateRecords(countryCodes);
+        if (countryCodeDuplicates.length > 0) {
+            this.warningMessage = this.vari[0].DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST;
+            this.warningMessage = this.warningMessage.replace("%1%", countryCodeDuplicates.join());
+            angular.element('#elWarningModal').modal('show');
+            return countryCodeDuplicates;
+        }
         return [];
     }
 

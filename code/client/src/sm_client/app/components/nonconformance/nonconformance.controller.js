@@ -1,4 +1,4 @@
-// LINT_TAG C73994F5203DA8689E08262BB50D04D27A4B1A140AE570538B0791F86F067268
+// LINT_TAG C69B61B1E2571B4C2EF8DB4A02844582F0EE09AEFE324767ADB441DBE645774E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -491,7 +491,9 @@ class NonconformanceController extends ComponentController {
         };
         if (this.processReport.reportOption == "selectedCurNc") {
             params.ncsnList = [];
-            params.ncsnList.push(this.domain.ncData.ncsn);
+            if (this.domain.selectedListRow && this.domain.selectedListRow.ncsn) {
+                params.ncsnList.push(this.domain.selectedListRow.ncsn);
+            }
         } else if (this.processReport.reportOption == "selectedNc") {
             let selectedRows = this.domain.allSelectedListRows;
             params.ncsnList = selectedRows.map(item => item.ncsn);
@@ -3541,6 +3543,9 @@ class NonconformanceController extends ComponentController {
                     this.loadPurchasingDetailGrid();
                 }
             });
+        } else {
+            this.warningMessage = this.vari[0].REQUIRED_FIELD_MISSING_FOR_GETTING_PURCHASING_DETAILS;
+            angular.element('#warningMessNc').modal('show');
         }
     }
 
@@ -3628,6 +3633,36 @@ class NonconformanceController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'qtyCancelled',
                 "caption":   lang.QUANTITY_CANCELED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyOpen',
+                "caption":   lang.QUANTITY_OPEN,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyAccepted',
+                "caption":   lang.QUANTITY_ACCEPTED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyRejected',
+                "caption":   lang.QUANTITY_REJECTED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyScrap',
+                "caption":   lang.QUANTITY_SCRAPPED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyMrb',
+                "caption":   lang.QUANTITY_MRB,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyDestroyed',
+                "caption":   lang.QUANTITY_DESTROYED,
             },
             {
                 "alignment": 'center',

@@ -150,7 +150,7 @@
         </div>
         <div class="col-md-2">
             <div class="row">
-                <button class="btn btn-primary" title="{{ vm.vari[0].CHECK_REPAIR_ORDER_CLOSE }} " ng-disabled="vm.domain.currentSelectedRecord && vm.domain.recordEdited == true" ng-click="vm.checkClose()"> {{ vm.vari[0].CHECK_REPAIR_ORDER_CLOSE }} </i></button>
+                <button class="btn btn-primary" title="{{ vm.vari[0].CHECK_REPAIR_ORDER_CLOSE }} " ng-disabled="vm.isCheckRepairOrderCloseDisabled()" ng-click="vm.checkClose()"> {{ vm.vari[0].CHECK_REPAIR_ORDER_CLOSE }} </i></button>
             </div>
         </div>
     </div>

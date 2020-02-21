@@ -1,4 +1,4 @@
-// LINT_TAG A7E8B4EDAF63813FA7459DDA2303865AA37F82D11BE85170764D71C5C103A646
+// LINT_TAG D9D415E83288EFD186414045BA11F00D7C2889C33F891C6ABB181418C69979C2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,8 @@ class FactoryToOperationRelationController extends ComponentController {
 
         if ( this.userData.menuAccessMap.MDfrmFactoryToOperation953.accessType == "V" || !this.userData.menuAccessMap.MDfrmFactoryToOperation953.accessType ) {
             this.domain.screenIsViewOnly = true;
+        } else {
+            this.domain.screenIsViewOnly = false;
         }
     }
 
@@ -53,7 +55,7 @@ class FactoryToOperationRelationController extends ComponentController {
     navigateToOperationCodeRelTab() {
         this.$state.go('app.factorytooperationrelation.factorytooperationrelationoperationcode');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.factoryList && this.domain.factoryList.length > 1 && this.domain.selectedFactoryIndex > 0) {
@@ -70,7 +72,7 @@ class FactoryToOperationRelationController extends ComponentController {
             this.getFactoryData(this.domain.selectedFactory);
         }
     }
-    
+
     firstRecord() {
         if (this.domain.factoryList && this.domain.factoryList.length > 1) {
             this.domain.selectedFactoryIndex = 0;
@@ -78,7 +80,7 @@ class FactoryToOperationRelationController extends ComponentController {
             this.getFactoryData(this.domain.selectedFactory);
         }
     }
-    
+
     lastRecord() {
         if (this.domain.factoryList && this.domain.factoryList.length > 1) {
             this.domain.selectedFactoryIndex = this.domain.factoryList.length - 1;
