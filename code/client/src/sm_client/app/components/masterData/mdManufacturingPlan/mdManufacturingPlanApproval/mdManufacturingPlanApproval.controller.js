@@ -1,4 +1,4 @@
-// LINT_TAG DF841A2E2D85D0C15DE9B26DCBB7CFCB1ED2B1A3F0A08B9B7036715ACB6F007C
+// LINT_TAG 6CB28D92A824AB66C48DFCBDA557B944A0ED80F33FD70491ECA0B869F030A1A2
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -206,13 +206,33 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             $log.info('onSelectionChanged', e);
             this.selectedRowDataList = e.selectedRowsData;
 
-            this.selectedRowDataList.forEach(row => {
-                if (!this.isAllApproved && row.planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
+            // this.selectedRowDataList.forEach(row => {
+            //     if (!this.isAllApproved && row.planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
+            //         this.isAllNotPlanItemSelected = true;
+            //         return;
+            //     } else {
+            //         this.isAllNotPlanItemSelected = false;
+            //     }
+            // });
+
+            for (var i = 0; i < this.selectedRowDataList.length; i++) {
+                if (!this.isAllApproved && this.selectedRowDataList[i].planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
                     this.isAllNotPlanItemSelected = true;
                 } else {
-                    this.isAllNotPlanItemSelected = false;
+                    let selectedFilter = this.selectedRowDataList.filter(function(rec) {
+                        return rec.planApprovalStatus == null;
+                    });
+                    let remainigFilter = this.gaApprovalsGridData.filter(function(rec) {
+                        return rec.planApprovalStatus == null;
+                    });
+                    if (selectedFilter.length != remainigFilter.length) {
+                        this.isAllNotPlanItemSelected = false;
+                        return;
+                    } else {
+                        this.isAllNotPlanItemSelected = true;
+                    }
                 }
-            });
+            }
 
             // let deselectRows = [];
             // this.selectedRowDataList.forEach(row => {
