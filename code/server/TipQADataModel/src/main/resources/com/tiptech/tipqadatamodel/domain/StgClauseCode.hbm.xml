@@ -19,7 +19,7 @@
     <property name="clauseDesc" type="string">
       <column name="CLAUSE_DESC" length="100"/>
     </property>
-    <property name="clauseText" type="clob">
+    <property name="clauseTextClob" type="clob">
       <column name="CLAUSE_TEXT"/>
     </property>
     <property name="rStatus" type="string">

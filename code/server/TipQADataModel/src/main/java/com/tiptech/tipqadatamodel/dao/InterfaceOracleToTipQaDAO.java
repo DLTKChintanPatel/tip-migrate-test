@@ -3220,19 +3220,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         return attachmentCategoryCapitalized;
     }
-    Clob getClauseText(Object shortText,Object longText) throws Exception{
-        Clob clauseTextClob = null;
-        try{
+
+    String getClauseTextStr(Object shortText,Object longText) throws Exception{
             String clauseTextStr =  shortText == null ? "" : shortText.toString();
             clauseTextStr += (longText == null ? "" : longText.toString());
-            StringBuilder clauseText =  new StringBuilder(clauseTextStr);
-            clauseTextClob = (clauseText != null ? new javax.sql.rowset.serial.SerialClob(clauseText.toString().toCharArray()) : null) ;
-        } catch(Exception e){
-            logger.error("InterfaceOracleToTipQaDAO.getAttachmentCategory Exception[3124] ", e);
-            throw e;
-        }
-        return clauseTextClob;
+            return clauseTextStr;
     }
+    
     public Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId)
             throws Exception {
 
@@ -3332,7 +3326,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgClauseCode.setFileAttachment((Blob) queryResult[9]);
                         stgClauseCode.setTransType("A");
                         stgClauseCode.setrStatus("A");
-                        stgClauseCode.setClauseText(getClauseText(queryResult[6], queryResult[7]));
+                        stgClauseCode.setClauseText(getClauseTextStr(queryResult[6], queryResult[7]));
                         stgClauseCode.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgClauseCode.setHostLastImportDate(dateUtils.getDateTime());
                         hostRecordDate = (Date) queryResult[0];
