@@ -1707,7 +1707,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                 if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                                     this.unlockCa(this.domain.getCaRecord().casn);
                                 }
-                                if (coRecordParams.isCaCreating || this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM) {
+                                if (coRecordParams.isCaCreating || this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM || this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy") {
                                     this.domain.isCAFromAM = false;
                                     if (this.stateParams.isCreateFromOtherMod) {
                                         this.handleCreatedCaRecordFromNC(this.caRecord);
@@ -2398,7 +2398,6 @@ class CaIdentificationController extends CorrectiveActionController {
                         if (this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy" && this.caRecord.caStatus && (this.caRecord.caStatus == "NA" || this.caRecord.caStatus == "NEW")) {
                             if (this.validateRequiredFields()) {
                                 this.saveData();
-                                break;
                             }
                             //keeps from having duplicate warning messages.
                             event.preventDefault();
