@@ -1,4 +1,4 @@
-// LINT_TAG 7EFDCF4A7972339CF8222DA843F94B4A4B249EA02F6AAE725F1C108CCCF1A14
+// LINT_TAG 485B1AE49684C455A79D3F78944B3EA658C110B1C1DF523E0E3408BBE1690ECD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2366,7 +2366,7 @@ public class ShopFloorService {
                 }
             }
         }
-        if(success && "N".equals(request.getCurrentWoOperationStep().getLaunchExternalType()) && ((request.isSerializedWorkOrder() && !request.getSerialNumbers().isEmpty()) || !request.isSerializedWorkOrder())) {
+        if(success && "N".equals(request.getCurrentWoOperationStep().getFromHost()) && "N".equals(request.getCurrentWoOperationStep().getLaunchExternalType()) && ((request.isSerializedWorkOrder() && !request.getSerialNumbers().isEmpty()) || !request.isSerializedWorkOrder())) {
             //Do this only for manufacturing operation
             this.doMrbUploadCreate(request.getWorkOrderOperationStep(), request.getSerialNumbers());
         }
