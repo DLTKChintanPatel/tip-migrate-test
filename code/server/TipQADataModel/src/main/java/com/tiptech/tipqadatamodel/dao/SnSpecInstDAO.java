@@ -1,4 +1,4 @@
-// LINT_TAG 86532ECC2E035C235F81C0318D25879C0487E8A8B842634C06D465BDE978B901
+// LINT_TAG 52FA9284126EFDC8F45524930F46B646554F9C8B0A52091FED01F65D5FC0FC6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -88,7 +88,7 @@ public class SnSpecInstDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "snSpecInstructionsPk", pk));
         return querySingle(session, SnSpecInstructionsExt.class, conditions);
     }
-    
+        
     public SnSpecInstructions getSpecificInstructionDetails(long specInstSn, String businessUnit, Session session) {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
