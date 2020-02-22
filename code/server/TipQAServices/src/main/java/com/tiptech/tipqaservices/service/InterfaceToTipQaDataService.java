@@ -3309,8 +3309,8 @@ public class InterfaceToTipQaDataService {
         Boolean response = false;
         GBusinessUnit gBusinessUnit =  businessUnitDAO.getGBusinessUnit(businessUnit);
         String ASBSC = gBusinessUnit.getActivateSupplierBySiteCode();
+        List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
             if (gBusinessUnit == null || StringHelper.isNullorEmpty(gBusinessUnit.getSrCategoryDefault())) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Unable to start vendor agent due to incorrect setup. The business unit does have a default SR Category.", logs);
@@ -3505,6 +3505,9 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentVendor Exception: " + e.getMessage(), stackTrace);
             logger.error(e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            logs.clear();
         }
 
         return response;
