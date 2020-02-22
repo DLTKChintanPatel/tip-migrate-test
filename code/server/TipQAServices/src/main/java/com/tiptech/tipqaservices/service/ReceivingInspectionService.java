@@ -4991,7 +4991,7 @@ public class ReceivingInspectionService {
         response.setClauseList(clauseList);
 
         RiPoLineItem lineItem = null;
-        if(riRecord.getPoNumber() != null && riRecord.getLineNumber() != null && riRecord.getReleaseNum() != null) {
+        if(riRecord.getPoNumber() != null && riRecord.getLineNumber() != null) {
             lineItem = riPoLineItemDAO.getLineItem(session, riRecord.getReleaseNum(), riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getLineNumber());
         }
         if(lineItem != null) {
