@@ -3310,11 +3310,11 @@ public class InterfaceToTipQaDataService {
         GBusinessUnit gBusinessUnit =  businessUnitDAO.getGBusinessUnit(businessUnit);
         String ASBSC = gBusinessUnit.getActivateSupplierBySiteCode();
         try {
+            List<AgentLogDTO> logs = new ArrayList<>();
             if (gBusinessUnit == null || StringHelper.isNullorEmpty(gBusinessUnit.getSrCategoryDefault())) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Unable to start vendor agent due to incorrect setup. The business unit does have a default SR Category.", logs);
             } else {
-                List<AgentLogDTO> logs = new ArrayList<>();
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
                 try {
                     List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
