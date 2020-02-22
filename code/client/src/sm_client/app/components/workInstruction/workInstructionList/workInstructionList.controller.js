@@ -1,4 +1,4 @@
-// LINT_TAG 6AA03E3FE41127A4ED1E4412F506028723B2169B6134A0ABF89D794F7CEA3BA6
+// LINT_TAG 419A4297D834E0F44348A2ABFF13770CC87BC94DE763F200B8B13646BCBC1129
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -100,6 +100,7 @@ class WorkInstructionListController extends WorkInstructionController {
                 //     this.clickOk();
                 // }
                 this.setHeader();
+                this.domain.workInstructions.disallowApprove = !this.allowApprovalTab();
                 if (this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.routeCode) {
                     this.findPartNumbers(this.domain.workInstructions.selectedRouting.routeCode);
                 }
@@ -151,6 +152,7 @@ class WorkInstructionListController extends WorkInstructionController {
                 self.getWoStepRelation(self.domain.workInstructions.selectedWo);
                 self.getWorkOrderSpecificInstructionList(self.domain.workInstructions.selectedWo);
                 self.setHeader();
+                this.domain.workInstructions.disallowApprove = !this.allowApprovalTab();
             }
         };
         gridConfig.onRowClick = ( e ) => {

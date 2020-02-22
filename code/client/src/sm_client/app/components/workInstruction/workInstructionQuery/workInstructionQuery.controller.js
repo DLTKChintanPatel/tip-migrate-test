@@ -1,4 +1,4 @@
-// LINT_TAG 98EB5AA7F1DC94DBA950E780CF4A854BECE7BBCCF954EDDA51FF65DF47EA28CD
+// LINT_TAG 92F6BEC48D7B76247668E3C292D3540903F291DEA563C66C69D37FFB1E381CF9
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -46,6 +46,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
         }
         this.loadDropDownInfo();
 
+        this.domain.workInstructions.disallowApprove = true;
+
         let self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -75,6 +77,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.domain.workInstructions = {};
         this.domain.workInstructions.header = {};
         this.domain.workInstructions.queryType = type;
+        this.domain.workInstructions.disallowApprove = true;
     }
 
     queryRouting() {
@@ -111,10 +114,14 @@ class WorkInstructionQueryController extends WorkInstructionController {
             .then(data => {
                 $log.info('routingList: ', data);
                 if (data.data.message) {
+                    this.domain.workInstructions.disallowApprove = true;
                     this.warningMessage = data.data.message;
                     angular.element('#generalWorkInstructionQueryWarningModal').modal('show');
                 } else {
                     this.domain.workInstructions.routingList = data.data.routeList;
+                    if (!this.domain.workInstructions.routingList || (this.domain.workInstructions.routingList && this.domain.workInstructions.routingList.length == 0)) {
+                        this.domain.workInstructions.disallowApprove = true;
+                    }
                     this.navigateToListTab();
                 }
             });
@@ -238,10 +245,14 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.dataService.getWOQueryResult( params ).then( data => {
             $log.info( "getWOQueryResult: ", data );
             if ( data.data.message ) {
+                this.domain.workInstructions.disallowApprove = true;
                 this.warningMessage = this.getVariMessage( data.data.message );
                 angular.element( '#generalWorkInstructionQueryWarningModal' ).modal( 'show' );
             } else {
                 this.domain.workInstructions.workOrderList = data.data.workOrderQueryResult;
+                if (!this.domain.workInstructions.workOrderList || (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length == 0)) {
+                    this.domain.workInstructions.disallowApprove = true;
+                }
                 this.navigateToListTab();
             }
         } );

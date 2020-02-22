@@ -1,4 +1,4 @@
-// LINT_TAG B0A633E6363316A249FCF7E6863E1656C8D4DA90FA86E8D8A2746C412C3917BD
+// LINT_TAG 386394163A2D9C42F33C60DC1B910891CC77145706B722488AA7576DEF14C203
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController, { gridDoubleClick } from '../../grid/grid.controller';
@@ -119,13 +119,13 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
                 "dataField": 'operationCode',
                 "caption":   lang.OPERATION_CODE
             },
-            // {
-            //     alignment: 'center',
-            //     dataField: '',
-            //     caption: lang.DESCRIPTION,
-            //     allowEditing: false,
-            //     cssClass:     'readonly',
-            //  },
+            {
+                "alignment":    'center',
+                "dataField":    'operationDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
             {
                 "alignment": 'center',
                 "dataField": 'launchExternalType',
