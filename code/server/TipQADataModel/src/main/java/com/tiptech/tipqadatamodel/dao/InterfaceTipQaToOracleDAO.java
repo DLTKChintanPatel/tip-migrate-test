@@ -1,4 +1,4 @@
-// LINT_TAG D8272017755EBC7D84AA46394E21E536B31498FAA92CCB4A64236E49CAD9DAF1
+// LINT_TAG 11C48299739AED42DBF9DF776B1B7EED6BCA87F060457678F9992D7B61B7875C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2708,6 +2708,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sqlQuery.executeUpdate();
             tx.commit();
             response = 0L; //Success
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Operation Added To interface: Interface Transaction ID " + record.getTransId()
+                    + " for Work Order " + record.getQaOrderNumber()+ " Step Order " + record.getStepOrder(), logs);
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.insertIntoWipMoveTransInterface Exception[2694] ", e);
             if(tx != null) {
@@ -2758,12 +2761,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                 if (notNull(interfaceTransId)) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Processed SFE Operation Completion Record: Interface Transaction ID " + interfaceTransId
-                    + " for Work Order " + record.getHostOrderNumber() + " Step Order " + record.getStepOrder(), logs);
+                            "Processed SFE Operation Completion Record: Interface Transaction ID " + record.getTransId()
+                    + " for Work Order " + record.getQaOrderNumber()+ " Step Order " + record.getStepOrder(), logs);
                 } else {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "SFE Operation Completion Record Failed: Interface Transaction ID " + interfaceTransId
-                    + " for Work Order " + record.getHostOrderNumber() + " Step Order " + record.getStepOrder(), logs);
+                            "SFE Operation Completion Record Failed: Interface Transaction ID " + record.getTransId()
+                    + " for Work Order " + record.getQaOrderNumber() + " Step Order " + record.getStepOrder(), logs);
                 }
             }
 
