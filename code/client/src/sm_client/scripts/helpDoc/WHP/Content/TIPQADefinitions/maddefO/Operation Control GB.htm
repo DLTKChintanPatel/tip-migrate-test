@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="" MadCap:InPreviewMode="false" MadCap:PreloadImages="false" MadCap:RuntimeFileType="Topic" MadCap:TargetType="WebHelpPlus" lang="en-us" xml:lang="en-us" MadCap:PathToHelpSystem="../../../" MadCap:HelpSystemFileName="Default.xml" MadCap:SearchType="Stem">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="MadCapSearchable" content="true" /><title>a. If unchecked (F)alse: Locally created in TIPQA.</title>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <script src="../../SkinSupport/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapAll.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapTopicAll.js" type="text/javascript">
+        </script>
+    </head>
+    <body>
+        <p style="font-weight: bold;color: #000000;"><a name="kanchor1191"></a>Operation Control group box</p>
+        <p style="font-weight: bold;color: #000000;">&#160;</p>
+        <p style="font-weight: bold;color: #000000;">From Host</p>
+        <p style="font-weight: bold;color: #000000;">A (T)rue/(F)alse parameter (Default = (F)alse).</p>
+        <p style="font-weight: bold;color: #000000;">This parameter denotes if the Operation is “From Host” or created locally within TIPQA.</p>
+        <h5>a. If <b>unchecked</b> (F)alse: Locally created in TIPQA.</h5>
+        <h5>b. If <b>checked</b> (T)rue: Operation sent from host and Operation control flags to denote Insp, Mfg, and OSP are read-only (set from host).</h5>
+        <h5>&#160;</h5>
+        <p style="font-weight: bold;color: #000000;">Manufacturing</p>
+        <p style="color: #000000;font-weight: normal;">(T)rue/(F)alse parameter [Default = If Launch External Type = ‘N’ then (T)rue else (F)alse]. If “From Host” = (T)rue then field is read-only else editable.</p>
+        <h5>a. If <b>unchecked</b> (F)alse: The operation is not considered to be a manufacturing (SFC in Costpoint) operation.</h5>
+        <h5>b. If <b>checked</b> (T)rue: Operation will be considered a Manufacturing operation. This value will be used in SFE transactions to assist with manufacturing outbound records.</h5>
+        <h5>&#160;</h5>
+        <p style="font-weight: bold;color: #000000;">Inspection</p>
+        <p style="color: #000000;font-weight: normal;">Add a (T)rue/(F)alse parameter [Default = If Launch External Type = ‘I’ or ‘S’ then (T)rue else (F)alse]. If “From Host” = (T)rue then field is read-only else editable.</p>
+        <h5>a. If <b>unchecked</b> (F)alse: The operation is not considered to be an Inspection (QC in Costpoint) operation.</h5>
+        <h5>b. If <b>checked</b> (T)rue: Operation will be considered an Inspection operation. This value will be used in SFE transactions to assist with Inspection outbound records.</h5>
+        <h5>&#160;</h5>
+        <p style="font-weight: bold;color: #000000;">OSP <span style="font-weight: normal;">- Outside Processing</span></p>
+        <p style="color: #000000;font-weight: normal;">(T)rue/(F)alse parameter (Default = (F)alse). If <b>“From Host”</b> = (T)rue then field is read-only else editable.</p>
+        <h5>a. If <b>unchecked</b> (F)alse: This operation is not considered to be an OSP operation</h5>
+        <h5>b. If <b>checked</b> (T)rue: This operation will be tagged as an OSP (Sub-Contract in Costpoint) operation. This parameter will not drive any outbound records/transactions at this time.</h5>
+        <h5>&#160;</h5>
+        <p style="font-weight: bold;color: #000080;">(7.6.0.28529)</p>
+        <script type="text/javascript" src="../../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>
