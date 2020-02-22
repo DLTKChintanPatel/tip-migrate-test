@@ -221,7 +221,6 @@ import java.lang.reflect.Method;
 import java.math.BigDecimal;
 
 import java.sql.Blob;
-import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.Collections;
@@ -232,14 +231,11 @@ import java.util.stream.Stream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
-import java.io.InputStream;
-import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.Map;
 import java.util.StringJoiner;
-import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 
 
@@ -3314,193 +3310,196 @@ public class InterfaceToTipQaDataService {
         GBusinessUnit gBusinessUnit =  businessUnitDAO.getGBusinessUnit(businessUnit);
         String ASBSC = gBusinessUnit.getActivateSupplierBySiteCode();
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
-            try {
-                List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
-                for (StgVendor stgVendor : stgVendors) {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Vendor record: " + stgVendor.getvNumber(), logs);
-                    GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getvNumber());
-                    Boolean newRecord = !(gVendor.getGVendorPk() > 0L);
-                    if ("A".equals(gVendor.getRStatus())) {
+            if (gBusinessUnit == null || StringHelper.isNullorEmpty(gBusinessUnit.getSrCategoryDefault())) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Unable to start vendor agent due to incorrect setup. The business unit does have a default SR Category.", logs);
+            } else {
+                List<AgentLogDTO> logs = new ArrayList<>();
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
+                try {
+                    List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
+                    for (StgVendor stgVendor : stgVendors) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Vendor record: " + stgVendor.getvNumber(), logs);
+                        GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getvNumber());
+                        Boolean newRecord = !(gVendor.getGVendorPk() > 0L);
+                        if ("A".equals(gVendor.getRStatus())) {
 
-                        if ("D".equals(stgVendor.getTransType()) && !newRecord) {
-                            gVendor.setRStatus("I");
-                        }
-                        if (newRecord || "T".equals(gBusinessUnit.getModSupStatChng())) {
-                            gVendor.setVStatus("U");
-                        }
-
-                        String[] propertiesToSkip = null;
-
-                        if (newRecord) {
-                            gVendor.setAttachmentGrp(0);
-                            gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
-                            gVendor.setAppliesToFracas("F");
-                            gVendor.setFromHost("F");
-                            gVendor.setToolMfgOnly("F");
-                            gVendor.setSupplierStatus("U");
-                            gVendor.setSubtierType("P");
-
-                        } else {
-                            String[] defaultProperties = {"subtierType", "supplierStatus"};
-                            propertiesToSkip = defaultProperties;
-
-                        }
-
-                        gVendor.setHostLastImportDate(stgVendor.getHostLastImportDate());
-                        gVendor.setHostMrpType(stgVendor.getHostMrpType());
-                        gVendor.setHostOrganization(stgVendor.getHostOrganization());
-
-
-                        applyOverwriteSettings(logId, agentInfo, stgVendor, gVendor, newRecord,
-                                new HashMap<>(), propertiesToSkip);
-
-                        Boolean saveResult = false;
-                        String errorMessage = null;
-                        if(StringHelper.isNullorEmpty(gVendor.getSrCategory())){
-                            gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
-                        }
-                        try {
-                            saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor);
-                        } catch (Exception ex) {
-                            errorMessage = ex.getMessage();
-                            logger.error(ex);
-                        }
-
-                        if (saveResult && newRecord && "F".equals(ASBSC)) {
-
-                            GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgVendor.getvNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), false);
-                            if (gVendorSites.getGVendorSitesPk() == 0) {
-                                gVendorSites = getDefaultVendorSite(EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
-                                gVendorSites.setBusinessUnit(businessUnit);
-                                gVendorSites.setVNumber(stgVendor.getvNumber());
-                                gVendorSitesDAO.saveOrUpdateGVendorSites(gVendorSites);
+                            if ("D".equals(stgVendor.getTransType()) && !newRecord) {
+                                gVendor.setRStatus("I");
                             }
-                            updateChildVendorsSites(businessUnit, gVendor.getVNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), gVendor.getSrCategory());
-                        }
-                        stgVendor.setrStatus(saveResult ? "C" : "E");
-                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgVendor);
-                        stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
-                    }
-                }
-            }catch (Exception e) {
-                String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentVendor Exception: " + e.getMessage(), stackTrace);
-                 logger.error(e);
-            }
-            finally {
-                agentLog.pushAgentLog(logs, true);
-            }
-            logs.clear();
-            try {
-                List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
-                for (StgVendorSites stgSites : stgVendorSites) {
-                    String errorMessage = null;
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "VendorSites record: " + stgSites.getvNumber(), logs);
-
-                    GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(), stgSites.getSiteCode(), false);
-                    GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgSites.getvNumber());
-
-                    String supStatus = gVendor.getVStatus();
-                    String origStatus = gVendor.getVStatus();
-
-                    Boolean newRecord = !(vendorSites.getGVendorSitesPk() > 0L);
-                    
-                    if(StringHelper.isNullorEmpty(gVendor.getSrCategory())) {
-                        gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
-                    }
-                    
-                    if (newRecord && "T".equals(ASBSC)) {
-                        updateChildVendorsSites(businessUnit, vendorSites.getVNumber(), stgSites.getSiteCode(), gVendor.getSrCategory());
-                    }
-
-                    if ("T".equals(ASBSC) && (newRecord || checkVendorSiteFieldChange(vendorSites, stgSites))) {
-                        supStatus = "U";
-                    }
-
-                    if (!Objects.equals(supStatus, origStatus)) {
-                        if ("F".equals(ASBSC)) {
-                            // unreachable block
-                            gVendor.setVStatus("U");
-                            gVendorDAO.saveOrUpdateGVendor(gVendor);
-                        }
-                        String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
-                        updateSrStateChange(stgSites, newRecord, siteCode);
-                        updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
-                    }
-
-                    if ("A".equals(vendorSites.getRStatus())) {
-                        if ("D".equals(stgSites.getTransType()) && !newRecord) {
-                            vendorSites.setRStatus("I");
-                        }
-                        if (newRecord) {
-                            vendorSites.setUseForReports("T");
-                        } else {
-                            vendorSites.setUseForReports("F");
-                        }
-                        String[] nullPropertyNames = getNullPropertyNames(stgSites);
-                        String[] propertiesToSkip = null;
-                        if (newRecord) {
-                            vendorSites.setIacDCageCode("F");
-                            vendorSites.setIacLbAnsiTi220("F");
-                            vendorSites.setIacLdDoDaac("F");
-                            vendorSites.setIacLhEhibcc("F");
-                            vendorSites.setIacUnDuns("F");
-                            vendorSites.setIacEanUcc0("F");
-                            vendorSites.setIacEanUcc1("F");
-                            vendorSites.setIacEanUcc2("F");
-                            vendorSites.setIacEanUcc3("F");
-                            vendorSites.setIacEanUcc4("F");
-                            vendorSites.setIacEanUcc5("F");
-                            vendorSites.setIacEanUcc6("F");
-                            vendorSites.setIacEanUcc7("F");
-                            vendorSites.setIacEanUcc8("F");
-                            vendorSites.setIacEanUcc9("F");
-                            vendorSites.setCodeUsedForUid("C");
-                            vendorSites.setBypassFaiEngineering("F");
-                            vendorSites.setBypassFaiManufacturing("F");
-                            vendorSites.setBypassFaiRepair("F");
-                        } else {
-                            String[] defaultProperties = {"setSubtierType"};
-                            propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
-                                    .toArray(String[]::new);
-                        }
-
-                        copyProperties(stgSites, vendorSites, propertiesToSkip);
-                        Boolean saveResult = false;
-                        try {
-                            saveResult = gVendorSitesDAO.saveOrUpdateGVendorSites(vendorSites);
-                        } catch (Exception ex) {
-                            errorMessage = ex.getMessage();
-                            logger.error(ex);
-                        }
-
-                        stgSites.setrStatus(saveResult ? "C" : "E");
-                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSites);
-                        stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
-
-                        List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(stgSites.getvNumber(), stgSites.getBusinessUnit());
-                        for (GVendor gVendorByParentNumber : gVendorsByParentNumbers) {
-                            if (!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
-                                String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
-                                updateSrStateChange(stgSites, newRecord, siteCode);
-                                updateHostVendorStatus(gVendorByParentNumber, siteCode, gBusinessUnit.getParentBu());
+                            if (newRecord || "T".equals(gBusinessUnit.getModSupStatChng())) {
+                                gVendor.setVStatus("U");
                             }
+
+                            String[] propertiesToSkip = null;
+
+                            if (newRecord) {
+                                gVendor.setAttachmentGrp(0);
+                                gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
+                                gVendor.setAppliesToFracas("F");
+                                gVendor.setFromHost("F");
+                                gVendor.setToolMfgOnly("F");
+                                gVendor.setSupplierStatus("U");
+                                gVendor.setSubtierType("P");
+
+                            } else {
+                                String[] defaultProperties = {"subtierType", "supplierStatus"};
+                                propertiesToSkip = defaultProperties;
+
+                            }
+
+                            gVendor.setHostLastImportDate(stgVendor.getHostLastImportDate());
+                            gVendor.setHostMrpType(stgVendor.getHostMrpType());
+                            gVendor.setHostOrganization(stgVendor.getHostOrganization());
+
+                            applyOverwriteSettings(logId, agentInfo, stgVendor, gVendor, newRecord,
+                                    new HashMap<>(), propertiesToSkip);
+
+                            Boolean saveResult = false;
+                            String errorMessage = null;
+                            if (StringHelper.isNullorEmpty(gVendor.getSrCategory())) {
+                                gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
+                            }
+                            try {
+                                saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor);
+                            } catch (Exception ex) {
+                                errorMessage = ex.getMessage();
+                                logger.error(ex);
+                            }
+
+                            if (saveResult && newRecord && "F".equals(ASBSC)) {
+
+                                GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgVendor.getvNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), false);
+                                if (gVendorSites.getGVendorSitesPk() == 0) {
+                                    gVendorSites = getDefaultVendorSite(EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
+                                    gVendorSites.setBusinessUnit(businessUnit);
+                                    gVendorSites.setVNumber(stgVendor.getvNumber());
+                                    gVendorSitesDAO.saveOrUpdateGVendorSites(gVendorSites);
+                                }
+                                updateChildVendorsSites(businessUnit, gVendor.getVNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), gVendor.getSrCategory());
+                            }
+                            stgVendor.setrStatus(saveResult ? "C" : "E");
+                            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgVendor);
+                            stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
                         }
                     }
+                } catch (Exception e) {
+                    String stackTrace = AgentUtil.getStackTraceMessage(e);
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceToTipQaDAO.processAgentVendor Exception: " + e.getMessage(), stackTrace);
+                    logger.error(e);
+                } finally {
+                    agentLog.pushAgentLog(logs, true);
                 }
-            } catch (Exception ex) {
-                logger.error("InterfaceToTipQaDAO.processAgentVendor Exception: [3348]", ex);
-            } finally {
-                agentLog.pushAgentLog(logs, true);
                 logs.clear();
+                try {
+                    List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
+                    for (StgVendorSites stgSites : stgVendorSites) {
+                        String errorMessage = null;
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "VendorSites record: " + stgSites.getvNumber(), logs);
+
+                        GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(), stgSites.getSiteCode(), false);
+                        GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgSites.getvNumber());
+
+                        String supStatus = gVendor.getVStatus();
+                        String origStatus = gVendor.getVStatus();
+
+                        Boolean newRecord = !(vendorSites.getGVendorSitesPk() > 0L);
+
+                        if (StringHelper.isNullorEmpty(gVendor.getSrCategory())) {
+                            gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
+                        }
+
+                        if (newRecord && "T".equals(ASBSC)) {
+                            updateChildVendorsSites(businessUnit, vendorSites.getVNumber(), stgSites.getSiteCode(), gVendor.getSrCategory());
+                        }
+
+                        if ("T".equals(ASBSC) && (newRecord || checkVendorSiteFieldChange(vendorSites, stgSites))) {
+                            supStatus = "U";
+                        }
+
+                        if (!Objects.equals(supStatus, origStatus)) {
+                            if ("F".equals(ASBSC)) {
+                                // unreachable block
+                                gVendor.setVStatus("U");
+                                gVendorDAO.saveOrUpdateGVendor(gVendor);
+                            }
+                            String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
+                            updateSrStateChange(stgSites, newRecord, siteCode);
+                            updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
+                        }
+
+                        if ("A".equals(vendorSites.getRStatus())) {
+                            if ("D".equals(stgSites.getTransType()) && !newRecord) {
+                                vendorSites.setRStatus("I");
+                            }
+                            if (newRecord) {
+                                vendorSites.setUseForReports("T");
+                            } else {
+                                vendorSites.setUseForReports("F");
+                            }
+                            String[] nullPropertyNames = getNullPropertyNames(stgSites);
+                            String[] propertiesToSkip = null;
+                            if (newRecord) {
+                                vendorSites.setIacDCageCode("F");
+                                vendorSites.setIacLbAnsiTi220("F");
+                                vendorSites.setIacLdDoDaac("F");
+                                vendorSites.setIacLhEhibcc("F");
+                                vendorSites.setIacUnDuns("F");
+                                vendorSites.setIacEanUcc0("F");
+                                vendorSites.setIacEanUcc1("F");
+                                vendorSites.setIacEanUcc2("F");
+                                vendorSites.setIacEanUcc3("F");
+                                vendorSites.setIacEanUcc4("F");
+                                vendorSites.setIacEanUcc5("F");
+                                vendorSites.setIacEanUcc6("F");
+                                vendorSites.setIacEanUcc7("F");
+                                vendorSites.setIacEanUcc8("F");
+                                vendorSites.setIacEanUcc9("F");
+                                vendorSites.setCodeUsedForUid("C");
+                                vendorSites.setBypassFaiEngineering("F");
+                                vendorSites.setBypassFaiManufacturing("F");
+                                vendorSites.setBypassFaiRepair("F");
+                            } else {
+                                String[] defaultProperties = {"setSubtierType"};
+                                propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                                        .toArray(String[]::new);
+                            }
+
+                            copyProperties(stgSites, vendorSites, propertiesToSkip);
+                            Boolean saveResult = false;
+                            try {
+                                saveResult = gVendorSitesDAO.saveOrUpdateGVendorSites(vendorSites);
+                            } catch (Exception ex) {
+                                errorMessage = ex.getMessage();
+                                logger.error(ex);
+                            }
+
+                            stgSites.setrStatus(saveResult ? "C" : "E");
+                            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSites);
+                            stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
+
+                            List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(stgSites.getvNumber(), stgSites.getBusinessUnit());
+                            for (GVendor gVendorByParentNumber : gVendorsByParentNumbers) {
+                                if (!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
+                                    String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
+                                    updateSrStateChange(stgSites, newRecord, siteCode);
+                                    updateHostVendorStatus(gVendorByParentNumber, siteCode, gBusinessUnit.getParentBu());
+                                }
+                            }
+                        }
+                    }
+                } catch (Exception ex) {
+                    logger.error("InterfaceToTipQaDAO.processAgentVendor Exception: [3348]", ex);
+                } finally {
+                    agentLog.pushAgentLog(logs, true);
+                    logs.clear();
+                }
+                response = true;
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
             }
-            response = true;
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -5468,75 +5467,80 @@ public class InterfaceToTipQaDataService {
 
                 if (!("T".equals(stgPersonnel.getTmAcRecord()))) {
                     //Should be A or B - Update ACIDS
-
-                    //ACIDS UPDATE BEGINS
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Updating Login Record : " + stgPersonnel.getLoginid(), logs);
-                    AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs, stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias());
-                    Boolean newRecord = Boolean.FALSE;
-                    if (acIds == null) {
-                        acIds = new AcIds();
-                        acIds.setRStatus("A");
-                        newRecord = Boolean.TRUE;
-                    }
-                    String[] defaultAuditPropToSkip = {"revision", "dateModified", "whoModified", "RStatus"};
-                    applyOverwriteSettings(logId, agentInfo, stgPersonnel, acIds, newRecord,
-                            new HashMap<>(), defaultAuditPropToSkip);
-                    acIds.setFirstInitial(stgPersonnel.getMiddleInitial());
-                    acIds.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                    acIds.setDateModified(dateUtils.getCurrentDBDate());
-                    acIds.setRevision(acIds.getRevision() + 1);
-                    acIds.setRStatus("A");
-                    if ("D".equals(stgPersonnel.getTransType()) || 
-                            "I".equals(stgPersonnel.getrStatus())) {
-                        acIds.setRStatus("I");
-                    }
-                    acIds.setAttachmentGrpSignature(0);
-                    savePersonnelOrAcids = acIdsDAO.saveOrUpdateAcIds(acIds, newRecord, agentInfo, logId, logs);
-                    insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartBuyer(), EnumTypes.ASSOCIATION_TYPE.BUYER, logId, agentInfo, logs);
-                    insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(), EnumTypes.ASSOCIATION_TYPE.PLANNER, logId, agentInfo, logs);
-
-                    /*Inserting into AcIdsAudit*/
-                    AcIdsAudit acIdsAudit = new AcIdsAudit();
-                    copyProperties(acIds, acIdsAudit, getNullPropertyNames(acIds));
-                    acIdsAuditDAO.saveOrUpdateAcIdsAudit(acIdsAudit, true, agentInfo, logId, logs);
-
-                    //ACIDS UPDATE ENDS
-                    stgPersonnelBum = tmPersonnelBumDAO.getStgPersonnelBumByPersonnelId(agentInfo, stgPersonnel.getPersonnelId(), businessUnit, logId, logs);
-
-                    if (stgPersonnelBum == null) {
+                    GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
+                    if (businessUnitObject == null || StringHelper.isNullorEmpty(businessUnitObject.getSecurityGroupDefault()))  {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Personnel record: " + stgPersonnel.getPersonnelId() + " No Login BU Record found", logs);
+                                "Unable to add the login record for : " + stgPersonnel.getLoginid() + " due to incorrect setup. The business unit does have a default security group", logs);
                     } else {
-                    //ACIDS BUM UPDATE BEGINS
-                    
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Updating Login BU Record : " + stgPersonnel.getLoginid(), logs);
-                    AcIdsBum acIdsBum = acIdsBumDAO.getAcIdsBumByLoginId(stgPersonnel.getLoginid(), businessUnit, agentInfo, logId, logs);
-                    newRecord = Boolean.FALSE;
-                    if (acIdsBum == null) {
-                        acIdsBum = new AcIdsBum();
-                        acIdsBum.setAllowBuAccess("T");
-                        newRecord = Boolean.TRUE;
-                    }
-                    String[] properties = {"revision"};
-                    String[] defaultAcIdsBumProperties = Stream.concat(Arrays.stream(getNullPropertyNames(stgPersonnelBum)), Arrays.stream(properties)).toArray(String[]::new);
+                        //ACIDS UPDATE BEGINS
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Updating Login Record : " + stgPersonnel.getLoginid(), logs);
+                        AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs, stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias());
+                        Boolean newRecord = Boolean.FALSE;
+                        if (acIds == null) {
+                            acIds = new AcIds();
+                            acIds.setRStatus("A");
+                            newRecord = Boolean.TRUE;
+                        }
+                        String[] defaultAuditPropToSkip = {"revision", "dateModified", "whoModified", "RStatus"};
+                        applyOverwriteSettings(logId, agentInfo, stgPersonnel, acIds, newRecord,
+                                new HashMap<>(), defaultAuditPropToSkip);
+                        acIds.setFirstInitial(stgPersonnel.getMiddleInitial());
+                        acIds.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        acIds.setDateModified(dateUtils.getCurrentDBDate());
+                        acIds.setRevision(acIds.getRevision() + 1);
+                        acIds.setRStatus("A");
+                        if ("D".equals(stgPersonnel.getTransType())
+                                || "I".equals(stgPersonnel.getrStatus())) {
+                            acIds.setRStatus("I");
+                        }
+                        acIds.setAttachmentGrpSignature(0);
+                        savePersonnelOrAcids = acIdsDAO.saveOrUpdateAcIds(acIds, newRecord, agentInfo, logId, logs);
+                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartBuyer(), EnumTypes.ASSOCIATION_TYPE.BUYER, logId, agentInfo, logs);
+                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(), EnumTypes.ASSOCIATION_TYPE.PLANNER, logId, agentInfo, logs);
 
-                    copyProperties(stgPersonnelBum, acIdsBum, defaultAcIdsBumProperties);
-                    acIdsBum.setAllowBuAccess(stgPersonnelBum.getAcAllowBuAccess());
-                    if ("D".equals(stgPersonnelBum.getTransType()) || 
-							stgPersonnelBum.getrStatus().equals("I")) {
-                         acIdsBum.setAllowBuAccess("F");
-                    }
-                    acIdsBum.setWebAdministrator("F");
-                    acIdsBum.setRevision(acIdsBum.getRevision() + 1);
-                    savePersonnelOrAcidsBum = acIdsBumDAO.saveOrUpdateAcIdsBum(acIdsBum, newRecord, agentInfo, logId, logs);
+                        /*Inserting into AcIdsAudit*/
+                        AcIdsAudit acIdsAudit = new AcIdsAudit();
+                        copyProperties(acIds, acIdsAudit, getNullPropertyNames(acIds));
+                        acIdsAuditDAO.saveOrUpdateAcIdsAudit(acIdsAudit, true, agentInfo, logId, logs);
 
-                    /*Inserting into AcIdsBumAudit*/
-                    AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
-                    copyProperties(acIdsBum, acIdsBumAudit, getNullPropertyNames(acIdsBum));
-                    acIdsBumAuditDAO.saveOrUpdateAcIdsBum(acIdsBumAudit, true, agentInfo, logId, logs);
-                    //ACIDS BUM UPDATE ENDS
+                        //ACIDS UPDATE ENDS
+                        stgPersonnelBum = tmPersonnelBumDAO.getStgPersonnelBumByPersonnelId(agentInfo, stgPersonnel.getPersonnelId(), businessUnit, logId, logs);
+
+                        if (stgPersonnelBum == null) {
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                    "Personnel record: " + stgPersonnel.getPersonnelId() + " No Login BU Record found", logs);
+                        } else {
+                            //ACIDS BUM UPDATE BEGINS
+
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                    "Updating Login BU Record : " + stgPersonnel.getLoginid(), logs);
+                            AcIdsBum acIdsBum = acIdsBumDAO.getAcIdsBumByLoginId(stgPersonnel.getLoginid(), businessUnit, agentInfo, logId, logs);
+                            newRecord = Boolean.FALSE;
+                            if (acIdsBum == null) {
+                                acIdsBum = new AcIdsBum();
+                                acIdsBum.setAllowBuAccess("T");
+                                newRecord = Boolean.TRUE;
+                            }
+                            String[] properties = {"revision"};
+                            String[] defaultAcIdsBumProperties = Stream.concat(Arrays.stream(getNullPropertyNames(stgPersonnelBum)), Arrays.stream(properties)).toArray(String[]::new);
+
+                            copyProperties(stgPersonnelBum, acIdsBum, defaultAcIdsBumProperties);
+                            acIdsBum.setAllowBuAccess(stgPersonnelBum.getAcAllowBuAccess());
+                            if ("D".equals(stgPersonnelBum.getTransType())
+                                    || stgPersonnelBum.getrStatus().equals("I")) {
+                                acIdsBum.setAllowBuAccess("F");
+                            }
+                            acIdsBum.setWebAdministrator("F");
+                            acIdsBum.setRevision(acIdsBum.getRevision() + 1);
+                            savePersonnelOrAcidsBum = acIdsBumDAO.saveOrUpdateAcIdsBum(acIdsBum, newRecord, agentInfo, logId, logs);
+
+                            /*Inserting into AcIdsBumAudit*/
+                            AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
+                            copyProperties(acIdsBum, acIdsBumAudit, getNullPropertyNames(acIdsBum));
+                            acIdsBumAuditDAO.saveOrUpdateAcIdsBum(acIdsBumAudit, true, agentInfo, logId, logs);
+                            //ACIDS BUM UPDATE ENDS
+                        }
                     }
                 }
                 if (stgPersonnelBum != null) {
