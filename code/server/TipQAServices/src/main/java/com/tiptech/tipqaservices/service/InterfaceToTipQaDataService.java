@@ -4000,15 +4000,15 @@ public class InterfaceToTipQaDataService {
                         String purchaseText = stgPoLineItem.getPurchaseText();
                         String purchaseHeaderText = stgPoLineItem.getPurchaseHeaderText();
 
-                        ZNextId zNextIdForPurchaseHeader = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
+                        ZNextId zNextIdForPurchaseHeader = itemDAO.getNext("RI_MEMO_TEXT", businessUnit, "MTSN");
                         long mtsn = zNextIdForPurchaseHeader.getNextId();
-                        mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseHeaderText) ? null : purchaseHeaderText, businessUnit, mtsn);
+                        mtsn = memosDAO.updateMemo("RI", Objects.isNull(purchaseHeaderText) ? null : purchaseHeaderText, businessUnit, mtsn);
                         riPoLineItem.setPurchHeaderNotesMtsn(mtsn);
                         stgPoLineItem.setPurchHeaderNotesMtsn(mtsn);
 
-                        ZNextId zNextIdForPurchaseNotes = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
+                        ZNextId zNextIdForPurchaseNotes = itemDAO.getNext("RI_MEMO_TEXT", businessUnit, "MTSN");
                         mtsn = zNextIdForPurchaseNotes.getNextId();
-                        mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseText) ? null : purchaseText, businessUnit, mtsn);
+                        mtsn = memosDAO.updateMemo("RI", Objects.isNull(purchaseText) ? null : purchaseText, businessUnit, mtsn);
                         riPoLineItem.setPurchNotesMtsn(mtsn);
 
 
@@ -4609,7 +4609,7 @@ public class InterfaceToTipQaDataService {
                         processTransactionTypeCorrect(agentInfo, stgReceiver, businessUnit, logId, logs);
                     } else if ("TRANSFER".equals(stgReceiver.getTransactionType())) {
                         processTransactionTypeTransfer(agentInfo, stgReceiver, businessUnit, logId, logs);
-                    } else if ("RECEIVE".equals(stgReceiver.getTransactionType())) {
+                    } else {// "RECEIVE" is default
                         Boolean response = processTransactionTypeReceive(stgReceiver, businessUnit, agentInfo, logId, logs);
                         if (response) {
                             updateTraceableTransactions(businessUnit, agentInfo, logId, stgReceiver, logs);
@@ -4618,7 +4618,6 @@ public class InterfaceToTipQaDataService {
                                 processSubAgentReceiverDates(businessUnit, agentInfo, logId, stgReceiver, logs);
                             }
                         }
-
                     }
                 }catch(Exception e){
                     saveResult = false;
