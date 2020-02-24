@@ -54,6 +54,11 @@ class ItemMasterIntegration extends ItemMasterController {
             self.loadDataOnScreen();
         } );
 
+        $scope.$on( 'LOAD_ITEM_MASTER_HOLD_DATA', function ( event, arg ) {
+            self.isDataModified = false;
+            self.loadDataOnScreen();
+        } );
+
         this.itemmasterdomain.createNewDisable = false;
         this.itemmasterdomain.deleteDisable = false;
 

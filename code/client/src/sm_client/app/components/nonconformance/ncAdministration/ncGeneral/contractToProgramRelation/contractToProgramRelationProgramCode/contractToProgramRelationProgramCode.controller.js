@@ -180,7 +180,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
     getListGridConfigs() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = self.contractToProgramRelationProgramCodeService.getListGridColumns(this.vari[0], this.userData);
+        gridConfig.columns = self.contractToProgramRelationProgramCodeService.getListGridColumns(this.vari[0], this.userData, self);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

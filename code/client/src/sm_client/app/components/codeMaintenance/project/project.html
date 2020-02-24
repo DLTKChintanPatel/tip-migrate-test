@@ -11,17 +11,17 @@
                 <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" ng-disabled="!vm.canAdd()" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'"
+                <button class="btn" title="New" ng-disabled="!vm.canAdd()" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'"
                     ng-click="vm.createNewProject()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'"
+                <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'"
                     ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
-                <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancel()" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'"
+                <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancel()" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'"
                     ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancel()" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'"
+                <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancel()" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'"
                     ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
 
-                <button class="btn btn-primary" title="Reactivate" ng-disabled="!vm.canReactivate()" ng-hide="!vm.domain.currentSelectedRecord.RStatus || vm.domain.currentSelectedRecord.RStatus != 'I'"
+                <button class="btn btn-primary" title="Reactivate" ng-disabled="!vm.canReactivate()" ng-hide="!vm.domain.currentSelectedRecord.rStatus || vm.domain.currentSelectedRecord.rStatus != 'I'"
                     ng-click="vm.reactivateSelectedRecord()"> {{ vm.vari[0].REACTIVATE }} </i></button>
             </div>
         </div>

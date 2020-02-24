@@ -121,7 +121,7 @@ class ProjectController extends ComponentController {
                 ...this.domain.currentSelectedRecord,
                 "appliesToFracas": this.domain.currentSelectedRecord.appliesToFracas == true ? 'T' : 'F',
                 "useProjMrbAppr":  this.domain.currentSelectedRecord.useProjMrbAppr == true ? 'T' : 'F',
-                "RStatus":         reactivate ? 'A' : 'I',
+                "rStatus":         reactivate ? 'A' : 'I',
             },
             "isNew":        false,
             "businessUnit": this.userData.businessUnit,
