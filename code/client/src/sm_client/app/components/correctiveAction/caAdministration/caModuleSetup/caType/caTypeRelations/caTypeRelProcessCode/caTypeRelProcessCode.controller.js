@@ -1,4 +1,4 @@
-// LINT_TAG FDB63EB7178586AFD2385161E53B14FF2919F441EF93748336C37AB07B05FE2E
+// LINT_TAG AFC9312F9E130BEE756B0C4E9A45F1A3B0821B4CBA86274BE11A35380957F5F6
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -29,6 +29,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelProcessCode";
+        this.gridGenericName = this.enums.CA_TYPE_REL_PROC_CODE_GENERIC_NAME;
         if (this.userData.menuAccessMap.CAtsProcessCodeRelations182 && this.userData.menuAccessMap.CAtsProcessCodeRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
@@ -78,8 +79,10 @@ class CaTypeRelProcessCodeController extends CaTypeController {
             "dataSource": 'vm.results'
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !self.selectedRelationIndex) {
@@ -195,6 +198,11 @@ class CaTypeRelProcessCodeController extends CaTypeController {
             //         self.domain.relationDataEdited = true;
             //     };
             // }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridContainer, self.gridGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         };
 
         return gridConfig;

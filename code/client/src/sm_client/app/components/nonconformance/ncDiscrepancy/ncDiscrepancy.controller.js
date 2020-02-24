@@ -2472,6 +2472,13 @@ class ncDiscrepancyController extends NonconformanceController {
         this.investigationAttachSettings.isViewOnly = true;
         $('#ncDesc').attr('contenteditable', false);
         $('#ncInvestigation').attr('contenteditable', false);
+        setTimeout(()=>{
+            if (this.customDataDivArray) {
+                this.customDataDivArray.map(e =>{
+                    $("#" + e).attr('contenteditable', false);
+                });
+            }
+        });
         let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
         this.isQtyReadOnly = true;

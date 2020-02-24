@@ -22,6 +22,16 @@ class CaProcessReportTypeBodyAndClosingController extends CaProcessReportTypeCon
             this.loadCaProcessReportTypePageFooter();
             this.loadCaProcessReportTypeClose();
         });
+
+        this.closeTextEdit = () => {
+            self.domain.currentSelectedRecord.closeTextUpdated = true;
+            this.dataModified()
+        }; 
+    
+        this.pageFooterTextEdit = () => {
+            self.domain.currentSelectedRecord.pageFooterTextUpdated = true;
+            this.dataModified()
+        };
     }
 
     loadCaProcessReportTypeClose() {
@@ -112,8 +122,7 @@ class CaProcessReportTypeBodyAndClosingController extends CaProcessReportTypeCon
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    self.domain.currentSelectedRecord.closeTextUpdated = true;
-                    self.dataModified();
+                    self.closeTextEdit();
                 }
             });
         };
@@ -136,8 +145,7 @@ class CaProcessReportTypeBodyAndClosingController extends CaProcessReportTypeCon
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    self.domain.currentSelectedRecord.pageFooterTextUpdated = true;
-                    self.dataModified();
+                    self.pageFooterTextEdit();
                 }
             });
         };
@@ -154,8 +162,9 @@ class CaProcessReportTypeBodyAndClosingController extends CaProcessReportTypeCon
         this.closeTextElement = {
             "id":            "pageHeader",
             "isReadOnly":    this.domain.isScreenReadOnly,
-            "dataSource":     this.domain.currentSelectedRecord,
+            "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'closeText',
+            "ngChangeEvent": this.closeTextEdit,
         };
 
         this.zoomElement = this.closeTextElement;
@@ -169,6 +178,7 @@ class CaProcessReportTypeBodyAndClosingController extends CaProcessReportTypeCon
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'pageFooterText',
+            "ngChangeEvent": this.pageFooterTextEdit,
         };
 
         this.zoomElement = this.pageFooterElement;

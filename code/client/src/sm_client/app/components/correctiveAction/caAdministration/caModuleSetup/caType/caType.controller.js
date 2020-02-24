@@ -316,13 +316,13 @@ class CaTypeController extends ComponentController {
             "fillPcNewValue":                  false,
             "flwAssignmnt":                    null,
             "flwAssignmntCc":                  null,
-            "forceCaDateIdentified":           false,
-            "forceCaSummary":                  false,
-            "forceCostOfQuality":              false,
-            "forceDateActionDue":              false,
-            "forceInspectQty":                 false,
-            "forceLotQty":                     false,
-            "forceNcQty":                      false,
+            "forceCaDateIdentified":           "F",
+            "forceCaSummary":                  "F",
+            "forceCostOfQuality":              "F",
+            "forceDateActionDue":              "F",
+            "forceInspectQty":                 "F",
+            "forceLotQty":                     "F",
+            "forceNcQty":                      "F",
             "forceProcessDis":                 null,
             "forceReassignCommentValue":       false,
             "forceReverseCommentValue":        false,
@@ -494,7 +494,7 @@ class CaTypeController extends ComponentController {
             this.domain.caTypeGridData = this.domain.savedCaTypeGridData;
             this.domain.caTypeGridResults = this.domain.savedCaTypeGridResults;
             this.domain.caTypeFilterValue = this.domain.savedCaTypeFilterValue;
-            this.domain.isScreenReadOnly = this.savedIsScreenReadOnly;
+            this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
             this.Scope.$broadcast('CA_SHOW_HISTORY_CHANGED');
         }
     }

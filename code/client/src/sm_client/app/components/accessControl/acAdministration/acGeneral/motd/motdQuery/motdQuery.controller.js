@@ -37,7 +37,8 @@ class MotdQueryController extends MotdController {
             "appliesToDmv":    undefined,
             "appliesToSpr":    undefined,
             "appliesToSfe":    undefined,
-            "dmvUnrestricted": undefined
+            "dmvUnrestricted": undefined,
+            "toggledCheck":    true
         };
     }
 
@@ -128,6 +129,26 @@ class MotdQueryController extends MotdController {
         this.domain.queryData.appliesToTm = true;
         this.domain.queryData.appliesToSfe = true;
         //this.domain.queryData.appliesToSpr = true;
+        this.domain.queryData.toggledCheck = false;
+    }
+
+    uncheckAll() {
+        this.domain.queryData.appliesToAc = false;
+        this.domain.queryData.appliesToAm = false;
+        this.domain.queryData.appliesToCa = false;
+        this.domain.queryData.appliesToCh = false;
+        this.domain.queryData.appliesToDm = false;
+        this.domain.queryData.appliesToGt = false;
+        this.domain.queryData.appliesToIp = false;
+        this.domain.queryData.appliesToNc = false;
+        this.domain.queryData.appliesToRi = false;
+        this.domain.queryData.appliesToSn = false;
+        this.domain.queryData.appliesToSpc = false;
+        this.domain.queryData.appliesToSr = false;
+        this.domain.queryData.appliesToTm = false;
+        this.domain.queryData.appliesToSfe = false;
+        //this.domain.queryData.appliesToSpr = false;
+        this.domain.queryData.toggledCheck = true;
     }
 
     dateChanged(dateField) {

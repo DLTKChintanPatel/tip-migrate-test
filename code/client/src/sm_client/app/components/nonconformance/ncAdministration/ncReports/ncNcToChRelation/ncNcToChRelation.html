@@ -14,13 +14,13 @@
         <div class="row">
             <div class="col-md-8 has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.ncNumber" name="none" autocomplete="off" capitalize="true">
+                <input type="text" maxlength="10" class="form-control" ng-model="vm.record.ncNumber" name="none" autocomplete="off" capitalize="true">
             </div>
         </div>
         <div class="row">
             <div class="col-md-8 has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.locationCode" name="none" autocomplete="off" capitalize="true"><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" maxlength="130" class="form-control" ng-model="vm.record.locationCode" name="none" autocomplete="off" capitalize="true"><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>

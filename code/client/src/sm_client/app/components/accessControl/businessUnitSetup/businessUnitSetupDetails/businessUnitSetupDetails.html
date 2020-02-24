@@ -8,7 +8,7 @@
                         <label style="float:right">{{vm.vari[0].BUSINESS_NAME}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessName" ng-change="vm.dataModified()"/>
+                        <input type="input" maxlength="80" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessName" ng-change="vm.dataModified()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -16,7 +16,7 @@
                         <label style="float:right">{{vm.vari[0].ADDRESS_LINE_1}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessAdd1" ng-change="vm.dataModified()"/>
+                        <input type="input" maxlength="35" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessAdd1" ng-change="vm.dataModified()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -24,7 +24,7 @@
                         <label style="float:right">{{vm.vari[0].ADDRESS_LINE_2}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessAdd2" ng-change="vm.dataModified()"/>
+                        <input type="input" maxlength="35" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessAdd2" ng-change="vm.dataModified()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -32,7 +32,7 @@
                         <label style="float:right">{{vm.vari[0].ADDRESS_LINE_3}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessAdd3" ng-change="vm.dataModified()"/>
+                        <input type="input" maxlength="35" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessAdd3" ng-change="vm.dataModified()"/>
                     </div>
                 </div>
             </fieldset>

@@ -198,6 +198,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
 
     openPartNumberFindForm() {
         this.domain.findFormLoaded.tippartnumberfindform = true;
+        this.mutiplePartFF = false;
         this.timeout(() => {
             angular.element('#partNumberQuery').modal('show');
             openPartNumberFindForm(this, true);
@@ -207,15 +208,16 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
     partNumberFindFormGridClickOK(res) {
         angular.element('#partNumberQuery').modal('hide');
         this.domain.relationDataEdited = true;
-        if (res.length == 1) {
+        if (!this.mutiplePartFF) {
             this.gridData[this.selectedRelationIndex].partNumber = res[0].partNumber;
-            this.gridData[this.selectedRelationIndex].description = res[0].partDesc;
+            this.gridData[this.selectedRelationIndex].partDesc = res[0].partDesc;
             this.gridData[this.selectedRelationIndex].designAuthority = res[0].designAuthority;
             this.gridData[this.selectedRelationIndex].partGroup = res[0].partGroup;
+            this.gridData[this.selectedRelationIndex].commRefNum = res[0].commRefNum;
             this.gridData[this.selectedRelationIndex].partCriticalityCode = res[0].partCriticalityCode;
-            this.gridData[this.selectedRelationIndex].buyer = res[0].partBuyer;
-            this.gridData[this.selectedRelationIndex].planner = res[0].partPlanner;
-            this.gridData[this.selectedRelationIndex].planner = this.domain.dmData.dmRecord.dmsn;
+            this.gridData[this.selectedRelationIndex].partBuyer = res[0].partBuyer;
+            this.gridData[this.selectedRelationIndex].partPlanner = res[0].partPlanner;
+            this.gridData[this.selectedRelationIndex].dmsn = this.domain.dmData.dmRecord.dmsn;
             this.gridData[this.selectedRelationIndex].businessUnit = this.userData.businessUnit;
             this.gridData[this.selectedRelationIndex].modified = true;
             this.gridData[this.selectedRelationIndex].whoModified = this.userData.loginId;
@@ -224,12 +226,13 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             for (var i = 0;i < res.length;i++) {
                 let rec = {
                     "partNumber":          res[i].partNumber,
-                    "description":         res[i].partDesc,
+                    "partDesc":         res[i].partDesc,
+                    "commRefNum":        res[i].commRefNum,
                     "designAuthority":     res[i].designAuthority,
                     "partGroup":           res[i].partGroup,
                     "partCriticalityCode": res[i].partCriticalityCode,
-                    "buyer":               res[i].partBuyer,
-                    "planner":             res[i].partPlanner,
+                    "partBuyer":               res[i].partBuyer,
+                    "partPlanner":             res[i].partPlanner,
                     "dmsn":                this.domain.dmData.dmRecord.dmsn,
                     "businessUnit":        this.userData.businessUnit,
                     "whoModified":         this.userData.loginId,
@@ -248,10 +251,15 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
 
     insertMultipleRelation() {
         this.domain.findFormLoaded.tippartnumberfindform = true;
+        this.mutiplePartFF = true;
         this.timeout(() => {
             angular.element('#partNumberQuery').modal('show');
             openPartNumberFindForm(this, false);
         }, 0);
+    }
+
+    partNumberFindFormClickCancel() {
+        this.mutiplePartFF = false;
     }
 
     addRelation() {
@@ -262,13 +270,13 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             "siteCode":            null,
             "whoModified":         null,
             "dateModified":        null,
-            "description":         null,
+            "partDesc":         null,
             "designAuthority":     null,
             "partCriticalityCode": null,
             "partGroup":           null,
-            "buyer":               null,
-            "planner":             null,
-            "comodityCode":        null,
+            "partBuyer":               null,
+            "partPlanner":             null,
+            "commRefNum":        null,
             "gdmItemMasterRelPk":  null,
             "businessUnit":        this.userData.businessUnit,
             "modified":            true,
@@ -387,7 +395,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'description',
+                "dataField":    'partDesc',
                 "dataType":     'string',
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
@@ -419,7 +427,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'comodityCode',
+                "dataField":    'commRefNum',
                 "dataType":     'string',
                 "caption":      lang.COMMODITY_CODE,
                 "allowEditing": false,
@@ -427,7 +435,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'buyer',
+                "dataField":    'partBuyer',
                 "dataType":     'string',
                 "caption":      lang.BUYER,
                 "allowEditing": false,
@@ -435,7 +443,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'planner',
+                "dataField":    'partPlanner',
                 "dataType":     'string',
                 "caption":      lang.PLANNER,
                 "allowEditing": false,

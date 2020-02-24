@@ -1,4 +1,4 @@
-// LINT_TAG BC46726F542DCC82B02F9115E6650FA6D7ABAD1D12B93097C390BCE588DD715C
+// LINT_TAG D7DA84D575FADECC6865816807C30E57814BF8BBDD9FCE7954DCF7898C4A14B8
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -229,7 +229,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("defectCode", "allowEditing", false);
             } else {
@@ -269,7 +269,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridDefectCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -286,7 +286,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridDefectCodeFindForm(${options.rowIndex})">`;

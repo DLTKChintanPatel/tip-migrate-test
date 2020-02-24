@@ -58,15 +58,15 @@
     </div>
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-md btn-primary" ng-click="vm.createCa()" ng-disabled="!vm.domain.isCreateCAEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].CREATE_CA}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PRINT_LABEL}}" ng-disabled="!vm.allowPrintLabel()" ng-click="vm.downloadReport('Label')">{{vm.vari[0].PRINT_LABEL}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
+            <button class="btn btn-md btn-primary" ng-click="vm.createCa()" ng-disabled="!vm.domain.isCreateCAEnabled() || vm.ncStatus == 'VD'" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].CREATE_CA}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PRINT_LABEL}}" ng-disabled="!vm.allowPrintLabel() || vm.ncStatus == 'VD'" ng-click="vm.downloadReport('Label')">{{vm.vari[0].PRINT_LABEL}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled() " ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.splitNcPrompt()" ng-disabled="!vm.isSplitEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].SPLIT_NC}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PURCH_DETAIL}}" ng-click="vm.getPurchasingDetailInfo()" ng-disabled="!vm.isPurchasingDetailEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PURCH_DETAIL}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PURCH_DETAIL}}" ng-click="vm.getPurchasingDetailInfo() || vm.ncStatus == 'VD'" ng-disabled="!vm.isPurchasingDetailEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PURCH_DETAIL}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription() || !vm.domain.userHasEditAccess" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription() || !vm.domain.userHasEditAccess || vm.ncStatus == 'VD'" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].MODIFY_KEY_DATA}}" ng-disabled="!vm.allowModifyKeyData()" ng-click="vm.showModifyKeyData()">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.workFlowActive()" ng-click="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.workFlowActive()" ng-click="vm.openWorkflowModal() || vm.ncStatus == 'VD'">{{vm.vari[0].WORKFLOW}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onDoneClick()" ng-disabled="vm.domain.isNcUpdating" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
         </div>
@@ -494,14 +494,14 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row">
+                            <!-- <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                                         <input type="checkbox" ng-model="vm.processReport.showSqlQueryOnReport" ng-disabled="vm.showSqlDisable"/>
                                     </div>
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
@@ -794,7 +794,7 @@
 
 <!-- purchasingDetailModal Modal -->
 <div class="modal" id="purchasingDetailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog modal-lg" role="document" style="width: 80%;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].RECEIPTS}}</h5>

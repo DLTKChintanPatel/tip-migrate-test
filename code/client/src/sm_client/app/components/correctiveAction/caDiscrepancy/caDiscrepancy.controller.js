@@ -1,4 +1,4 @@
-// LINT_TAG 52903AFE65B3E6766F9FEE1037A992A715FF8BD648C197E2DBE875428F8AF32E
+// LINT_TAG 1650BC418495004AE8A0EA142B2A6DD4AEB0B630C1271B56E225B70630453FC7
 
 'use strict';
 import $log from 'hlog';
@@ -182,7 +182,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig) {
+        if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig || this.isViewOnlyUIConfig()) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -193,10 +193,11 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     initAttachmentBars () {
+        let isViewOnly = this.isViewOnlyUIConfig();
         this.discrepancyAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
-            "canInsertAttachment": true,
+            "canInsertAttachment": !isViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -205,9 +206,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             "viewingDoc":          false
         };
         this.eraAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
-            "canInsertAttachment": true,
+            "canInsertAttachment": !isViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -216,9 +217,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             "viewingDoc":          false
         };
         this.containmentAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
-            "canInsertAttachment": true,
+            "canInsertAttachment": !isViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -227,9 +228,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             "viewingDoc":          false
         };
         this.riskAssessmentAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
-            "canInsertAttachment": true,
+            "canInsertAttachment": !isViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -249,9 +250,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             "viewingDoc":          false
         };
         this.closureAttachmentSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
-            "canInsertAttachment": true,
+            "canInsertAttachment": !isViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -285,9 +286,6 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     defaultUiFields () {
-        this.adminDrawerView = [
-
-        ];
         this.adminDrawerView = [];
         this.generalView = [
             {
@@ -433,6 +431,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveDiscrepancyAttachments",
                 "ngChangeEventName":       "updateDiscrepancyText",
                 "zoomMemoEventName":       "openZoomMemoForm",
+                "disableResize":           this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -454,6 +453,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveEraAttachments",
                 "ngChangeEventName":       "updateEraText",
                 "zoomMemoEventName":       "openZoomMemoForm",
+                "disableResize":           this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -480,6 +480,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "displayLabelID":          "ERA_IMPLEMENTED",
                 "isVisible":               true,
                 "isReadOnly":              false,
+                "isRequired":              true,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "eraImplemented",
                 "ngChangeEventName":       "setResetEra",
@@ -519,6 +520,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveContainmentAttachments",
                 "ngChangeEventName":       "updateContainmentText",
                 "zoomMemoEventName":       "openZoomMemoForm",
+                "disableResize":           this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -575,6 +577,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "displayLabelID":          "CONTAINMENT_IMPLEMENTED",
                 "isVisible":               true,
                 "isReadOnly":              false,
+                "isRequired":              true,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "containImplemented",
                 "ngChangeEventName":       "setResetContainment",
@@ -599,6 +602,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveRiskAssessmentAttachments",
                 "ngChangeEventName":       "updateRiskAssessmentText",
                 "zoomMemoEventName":       "openZoomMemoForm",
+                "disableResize":           this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -657,6 +661,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "id":                      "riskCompleted",
                 "elementType":             "checkbox",
                 "displayLabelID":          "RISK_ASSESSMENT_COMPLETED",
+                "isRequired":              true,
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
@@ -669,6 +674,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
         ];
+        if (this.isViewOnlyUIConfig()) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.generalView);
+            this.disableValidationIcons(this.responseActionView);
+            this.disableValidationIcons(this.containmentActionView);
+            this.disableValidationIcons(this.riskAssessmentView);
+        }
     }
 
     drilldownRevisedBy () {
@@ -799,14 +811,14 @@ class caDiscrepancyController extends CorrectiveActionController {
             }
             if ( caType.useRiskAssessment === 'T' ) {
                 this.setElementState( "riskAssessmentLevel", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "T" );
-                this.setElementState( "riskCompleted", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F" );
+                this.setElementState( "riskCompleted", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "T" );
             }
             setTimeout(() =>{
                 $('#descriptionText').attr('contenteditable', !this.lookUpUIElementById["descriptionText"].isReadOnly);
                 $('#containmentText').attr('contenteditable', !this.lookUpUIElementById["containmentText"].isReadOnly);
             });
         }
-        this.setElementState( "eraText", "F", "O", "F" );  
+        this.setElementState( "eraText", "F", "O", "F" );
         this.setElementState( "riskAssessmentText", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F" );
         setTimeout(() =>{
             $('#eraText').attr('contenteditable', !this.lookUpUIElementById["eraText"].isReadOnly);
@@ -878,7 +890,10 @@ class caDiscrepancyController extends CorrectiveActionController {
                         "casn":         this.caRecord.casn,
                         "businessUnit": this.userData.businessUnit,
                         "loginId":      this.userData.loginId,
-                        "correct":      angular.copy(this.caRecord),
+                        "correct":      {
+                            ...angular.copy(this.caRecord),
+                            "nextEscDate": this.dateToFrmtDate(this.caRecord.nextEscDate)
+                        },
                     };
 
                     params.riskInitiated = this.caLineItem.riskInitiated ? true : false;
@@ -1398,6 +1413,11 @@ class caDiscrepancyController extends CorrectiveActionController {
             $('#eraText').attr('contenteditable', false);
             $('#containmentText').attr('contenteditable', false);
             $('#riskAssessmentText').attr('contenteditable', false);
+            if (this.customDataDivArray) {
+                this.customDataDivArray.map(e =>{
+                    $("#" + e).attr('contenteditable', false);
+                });
+            }
         });
         let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
@@ -1717,8 +1737,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked));
-                    let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
-                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T');
+                    let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
+                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
                     this.setIsStatusViewOnly(!this.canEditThisStatus);
                     this.canEditWithoutReverse = canEditWithoutReverse;
@@ -2224,7 +2244,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             }
         }
     }
-    
+
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();

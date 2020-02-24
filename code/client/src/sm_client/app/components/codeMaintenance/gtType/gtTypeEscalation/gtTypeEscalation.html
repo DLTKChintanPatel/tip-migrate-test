@@ -14,7 +14,7 @@
                                             <label>{{vm.vari[0].CALIBRATION}}</label>
                                         </div>
                                         <div class="col-md-5 col-sm-5">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
+                                            <input type="number" class="form-control" max="999" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
                                             ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateApp == 'F'"
                                                 ng-model="vm.domain.gtType.escNotifyCalib" ng-change="vm.dataModified()" />
                                         </div>
@@ -28,7 +28,7 @@
                                             <label>{{vm.vari[0].TRANSACTION}}</label>
                                         </div>
                                         <div class="col-md-5 col-sm-5">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
+                                            <input type="number" class="form-control" max="999" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
                                             ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateNca == 'F'"
                                                 ng-model="vm.domain.gtType.escNotifyTran" ng-change="vm.dataModified()" />
                                         </div>
@@ -42,9 +42,25 @@
                                             <label>{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
                                         </div>
                                         <div class="col-md-5 col-sm-5">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
+                                            <input type="number" class="form-control" max="999" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
                                             ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"
                                                 ng-model="vm.domain.gtType.escNotifyPm" ng-change="vm.dataModified()" />
+                                        </div>
+                                    <!-- </div>
+                                </div> -->
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <!-- <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows"> -->
+                                        <div class="col-sm-12">
+                                            <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <input type="text" maxlength="100" class="form-control" ng-model="vm.domain.gtType.gtTypeExt.notiTempltWarnUser"
+                                                ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"/>
+                                            <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
+                                                ng-hide="vm.domain.isScreenReadOnly"
+                                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
                                     <!-- </div>
                                 </div> -->
@@ -62,7 +78,7 @@
                                             <label>{{vm.vari[0].CALIBRATION}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
+                                            <input type="number" class="form-control" max="999" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
                                             ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateApp == 'F'"
                                                 ng-model="vm.domain.gtType.escOverdueCalib" ng-change="vm.dataModified()" />
                                         </div>
@@ -76,7 +92,7 @@
                                             <label>{{vm.vari[0].TRANSACTION}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
+                                            <input type="number" class="form-control" max="999" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
                                             ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateNca == 'F'"
                                                 ng-model="vm.domain.gtType.escOverdueTran" ng-change="vm.dataModified()" />
                                         </div>
@@ -90,13 +106,29 @@
                                             <label>{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
+                                            <input type="number" class="form-control" max="999" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
                                             ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"
                                                 ng-model="vm.domain.gtType.escOverduePm" ng-change="vm.dataModified()" />
                                         </div>
                                     <!-- </div>
                                 </div> -->
                             </div>
+                            <div class="row margin-btn-rows">
+                                <!-- <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows"> -->
+                                        <div class="col-sm-12">
+                                            <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <input type="text" class="form-control" maxlength="100" ng-model="vm.domain.gtType.gtTypeExt.notiTempltEscalation"
+                                            ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'" />
+                                            <span ng-click="vm.openNotificationTemplateFindForm('notiTempltEscalation')"
+                                                ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        </div>
+                                    <!-- </div>
+                                </div> -->
+                            </div>                            
                         </fieldset>
                     </div>
                 </div>
@@ -233,3 +265,5 @@
             </div>
         </div>
     </div>
+
+    <tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>

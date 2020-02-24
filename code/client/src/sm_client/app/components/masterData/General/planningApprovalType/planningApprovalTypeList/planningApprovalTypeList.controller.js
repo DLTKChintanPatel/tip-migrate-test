@@ -18,6 +18,8 @@ class PlanningApprovalTypeListController extends PlanningApprovalTypeController 
         this.planningApprovalTypeListService = planningApprovalTypeListService;
         this.parentScope = $scope.$parent;
         this.domain = planningApprovalTypeDomain;
+        this.planningApprovalTypeGridContainer =  this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER,
+        this.planningApprovalTypeGridGenericName = this.enums.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME,
 
         this.gridParameters = {
             "containerName":    this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER,
@@ -31,10 +33,10 @@ class PlanningApprovalTypeListController extends PlanningApprovalTypeController 
 
         this.gridParameters.gridConfig = this.getListGridConfig(this);
 
-        $timeout(() => {
-            this.gridParameters.selectedgridlayoutconfig = this.selectedGridLayoutConfig[
-                this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER];
-        }, 0);
+        // $timeout(() => {
+        //     this.gridParameters.selectedgridlayoutconfig = this.selectedGridLayoutConfig[
+        //         this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER];
+        // }, 0);
 
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();

@@ -28,19 +28,19 @@
             <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowCreate() || vm.domain.screenIsViewOnly == true" ng-click="vm.createWorkOrder()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowCreate() || vm.domain.screenIsViewOnly == true" ng-hide="!vm.domain.active" ng-click="vm.createWorkOrder()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.allowDelete() || vm.domain.screenIsViewOnly == true" ng-click="vm.deleteWorkOrder()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.allowDelete() || vm.domain.screenIsViewOnly == true" ng-hide="!vm.domain.active" ng-click="vm.deleteWorkOrder()">
                 <i class="glyphicon glyphicon-minus noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!(vm.domain.recordEdited == true) || vm.domain.screenIsViewOnly == true" ng-click="vm.saveWorkOrder()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!(vm.domain.recordEdited == true) || vm.domain.screenIsViewOnly == true" ng-hide="!vm.domain.active" ng-click="vm.saveWorkOrder()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!(vm.domain.recordEdited == true) || vm.domain.screenIsViewOnly == true" ng-click="vm.cancelWorkOrder()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!(vm.domain.recordEdited == true) || vm.domain.screenIsViewOnly == true" ng-hide="!vm.domain.active" ng-click="vm.cancelWorkOrder()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
-            <button class="btn btn-md btn-primary" ng-disabled="vm.domain.active" ng-click="!vm.domain.screenIsViewOnly && vm.reactiveWorkOrder()">{{vm.vari[0].REACTIVATE}}
+            <button class="btn btn-md btn-primary" ng-disabled="vm.domain.active || !vm.domain.getCurrentGridResults() || vm.domain.getCurrentGridResults().length == 0" ng-hide="vm.domain.active" ng-click="!vm.domain.screenIsViewOnly && vm.reactiveWorkOrder()">{{vm.vari[0].REACTIVATE}}
             </button>
         </div>
     </div>

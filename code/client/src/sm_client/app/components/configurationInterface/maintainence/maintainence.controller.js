@@ -1,4 +1,4 @@
-// LINT_TAG F6428B8FF6E3C79D8A1199646395449CC7C2AFA7826359D2EA34DD415E6D0466
+// LINT_TAG 503CAE0561B9CBB0F9E471E5864A159CE5BFE1E84017378BDBAF11FCF79D1CF0
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -104,6 +104,7 @@ class maintainenceController extends configurationInterface {
             let message = data.data.message;
             if (message) {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.distributeAgentGridData({});
             } else {
                 if (data.data.gridData) {
                     let agentGridData = data.data.gridData;
@@ -256,6 +257,31 @@ class maintainenceController extends configurationInterface {
             "mode":          'cell',
             "allowUpdating": !this.screenIsViewOnly,
         };
+        if ( agent != this.agentGrids[0].grid ) {
+            gridConfig.columnChooser = {
+                "visible": false,
+                "enabled": false
+            };
+        }
+
+        let self = this;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            if ( agent === this.agentGrids[0].grid ) {
+                let columnChooserView = e.component.getView( "columnChooserView" );
+                if ( !columnChooserView._popupContainer ) {
+                    columnChooserView._initializePopupContainer();
+                    columnChooserView.render();
+                    columnChooserView._popupContainer.on( "shown", function ( f ) {
+                        console.info( 'colum chooser open event' );
+                        self.initDragging( e.component, self );
+                    } );
+                } else {
+                    self.initDragging( e.component, self );
+                }
+            }
+        };
+
         gridConfig.onRowUpdated = () => {
             this.domain.recordEdited = true;
         };
@@ -805,6 +831,71 @@ class maintainenceController extends configurationInterface {
             }
         }
         return null;
+    }
+
+    initDragging ( gridInstance, self ) {
+        $( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ).draggable( {
+            "cursor": "move",
+            "helper": 'clone',
+            "scroll": true,
+            "start":  function ( event, ui ) {
+                var $originalRow = $( this ),
+                    $clonedRow = ui.helper;
+                var $originalRowCells = $originalRow.children(),
+                    $clonedRowCells = $clonedRow.children();
+                for ( var i = 0; i < $originalRowCells.length; i++ ) {
+                    $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
+                }
+                $clonedRow
+                    .width( $originalRow.width() )
+                    .addClass( 'drag-helper' );
+            }
+        } );
+
+        $( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ).droppable( {
+            "hoverClass": 'column-chooser-drop-hover',
+            "drop":       function ( event, ui ) {
+                gridInstance.beginUpdate();
+                let columnChooserView = gridInstance.getView( "columnChooserView" );
+                let visibleColumns = columnChooserView._columnsController._columns;
+                let draggingRowKey = self.getColumnIndex( visibleColumns, ui.draggable.data( "itemId" ) );
+                let targetRowKey = self.getColumnIndex( visibleColumns, $( event.target ).data( "itemId" ) );
+
+                let draggingIndex = null;
+                let targetIndex = null;
+                let dragginColumn = gridInstance.columnOption( ui.draggable.data( "itemId" ) );
+                let targetColumn = gridInstance.columnOption( $( event.target ).data( "itemId" ) );
+
+                draggingIndex = draggingRowKey;
+                targetIndex = targetRowKey;
+                var draggingDirection = ( targetColumn.visibleIndex < dragginColumn.visibleIndex ) ? 1 : -1;
+                var moveTo = angular.copy( visibleColumns[targetColumn.visibleIndex] );
+                for ( var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++ ) {
+                    if ( ( visibleColumns[dataIndex].visibleIndex > Math.min( targetColumn.visibleIndex, dragginColumn.visibleIndex ) ) && ( visibleColumns[dataIndex].visibleIndex < Math.max( targetColumn.visibleIndex, dragginColumn.visibleIndex ) ) ) {
+                        let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
+                        visibleColumns[dataIndex].visibleIndex = updatedIndex;
+                    }
+                }
+                visibleColumns[targetIndex].visibleIndex = visibleColumns[targetIndex].visibleIndex + draggingDirection;
+                visibleColumns[draggingIndex].visibleIndex = moveTo.visibleIndex;
+                let allOptions = gridInstance.option();
+                allOptions.customizeColumns( visibleColumns, true );
+                columnChooserView._updateList( true );
+                gridInstance.option("columns", visibleColumns);
+
+                gridInstance.endUpdate();
+
+                gridInstance.refresh();
+            }
+        } );
+    }
+
+    getColumnIndex ( columns, dataIndex ) {
+        for ( let i = 0; i < columns.length; i++ ) {
+            if ( columns[i].index == dataIndex ) {
+                return i;
+            }
+        }
     }
 }
 

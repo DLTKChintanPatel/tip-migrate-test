@@ -1,4 +1,4 @@
-// LINT_TAG 17107BF85FFE48E382DD42F407C3DDD8A12B06862A577C6F75449B5F7A5740A
+// LINT_TAG BBB2E9EE85EFC62BC079613A8AF72FF42DB32C5133C557A3F83F91EA0296C48
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -24,6 +24,11 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.auditCountryCodeRelationListGridContainer = "auditCountryCodeRelationListGridContainer";
         this.auditUpperPartNumRelListGridContainer = "auditUpperPartNumRelListGridContainer";
         this.auditLowerPartNumRelListGridContainer = "auditLowerPartNumRelListGridContainer";
+        this.auditExportLicenseGridGenericeName = this.enums.AUDIT_EXPORT_LICENSE_GRID_GENERIC_NAME;
+        this.auditLoginIdRelationGridGridGenericeName = this.enums.AUDIT_LOGIN_ID_REL_GRID_GENERIC_NAME;
+        this.auditCountryCodeRelationGridGenericeName = this.enums.AUDIT_COUNTRY_CODE_REL_GRID_GENERIC_NAME;
+        this.auditUpperLevelPartNumberGridGridGenericeName = this.enums.AUDIT_UPPER_LEVEL_PART_GRID_GENERIC_NAME;
+        this.auditLowerLevelPartNumberGridGenericName = this.enums.AUDIT_LOWER_LEVEL_PART_GRID_GENERIC_NAME;
         let self = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -198,6 +203,9 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     }
 
     auditTrail() {
+        if (!this.auditSubTabGridContainer) {
+            this.auditSubTabGridContainer = this.auditExportLicenseGridContainer;
+        }
         this.auditExportLicenseGridData = [];
         this.auditExportLicenseGridConfig = this.getAuditExportLicenseGridConfig();
         this.auditLoginIdRelationListGridData = [];
@@ -240,10 +248,15 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             "enabled":  false,
             "pageSize": 10
         };
+
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            superOnContentReady(e);
+            self.initDragging();
             var keys = e.component.getSelectedRowKeys();
             if (self.auditExportLicenseGridData.length > 0) {
                 if (keys.length == 0 && self.currentSelecteAuditExportLicenseRecord == null) {
@@ -258,8 +271,10 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 self.loadExpoLicenseData();
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
             self.currentAuditExportLicenseRecordIndex = self.auditExportLicenseGridData.indexOf(e.selectedRowsData[0]);
             self.currentSelecteAuditExportLicenseRecord = self.auditExportLicenseGridData[self.auditExportLicenseGridData.indexOf(e.selectedRowsData[0])];
         };
@@ -270,6 +285,12 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 self.loadExpoLicenseData();
             }
         };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.auditExportLicenseGridContainer, self.auditExportLicenseGridGenericeName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.auditExportLicenseGridContainer, self.auditExportLicenseGridGenericeName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        };
+
         return gridConfig;
     }
 
@@ -381,11 +402,21 @@ class ExportLicenseFormViewController extends ExportLicenseController {
 
     //Audit Trail Login Id Relation
     getAuditLoginIdRelationListGridConfigs() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getAuditLoginIdRelationListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
+        gridConfig.onContentReady = (e) => {
+            self.initDragging();
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.auditLoginIdRelationListGridContainer, self.auditLoginIdRelationGridGridGenericeName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.auditLoginIdRelationListGridContainer, self.auditLoginIdRelationGridGridGenericeName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        };
+
         return gridConfig;
     }
 
@@ -439,11 +470,20 @@ class ExportLicenseFormViewController extends ExportLicenseController {
 
     //Audit Trail Upper Part Num Rel
     getAuditUpperPartNumRelListGridConfigs() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getAuditUpperPartNumRelListColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
+        gridConfig.onContentReady = (e) => {
+            self.initDragging();
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.auditUpperPartNumRelListGridContainer, self.auditUpperLevelPartNumberGridGridGenericeName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.auditUpperPartNumRelListGridContainer, self.auditUpperLevelPartNumberGridGridGenericeName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        };
         return gridConfig;
     }
 
@@ -503,6 +543,16 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
+        gridConfig.columnChooser = {
+            "visible": false,
+            "enabled": false
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.auditLowerPartNumRelListGridContainer, self.auditLowerLevelPartNumberGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.auditLowerPartNumRelListGridContainer, self.auditLowerLevelPartNumberGridGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        };
+
         return gridConfig;
     }
 
@@ -550,11 +600,21 @@ class ExportLicenseFormViewController extends ExportLicenseController {
 
     //Audit Trail Country Code Relation
     getAuditCountryCodeRelationListGridConfigs() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getCountryCodeExportRelListColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
+        gridConfig.onContentReady = (e) => {
+            self.initDragging();
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.auditCountryCodeRelationListGridContainer, self.auditCountryCodeRelationGridGenericeName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.auditCountryCodeRelationListGridContainer, self.auditCountryCodeRelationGridGenericeName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        };
+
         return gridConfig;
     }
 
@@ -657,7 +717,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     updateGridRow() {
         let dataGrid = getGridInstance(this.auditExportLicenseGridContainer);
         dataGrid.selectRows(this.currentSelecteAuditExportLicenseRecord, false);
-        this.scrollToSelectedListRow(dataGrid, this.auditExportLicenseGridData.indexOf(this.currentSelecteAuditExportLicenseRecord));
+        //this.scrollToSelectedListRow(dataGrid, this.auditExportLicenseGridData.indexOf(this.currentSelecteAuditExportLicenseRecord));
     }
 
     updateDatesInRequestObject() {
@@ -734,6 +794,103 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 break;
         }
         return doLogout;
+    }
+
+    initDragging () {
+        let self = this;
+        $( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ).draggable( {
+            "cursor": "move",
+            "helper": 'clone',
+            "scroll": true,
+            "start":  function ( event, ui ) {
+                var $originalRow = $( this ),
+                    $clonedRow = ui.helper;
+                var $originalRowCells = $originalRow.children(),
+                    $clonedRowCells = $clonedRow.children();
+                for ( var i = 0; i < $originalRowCells.length; i++ ) {
+                    $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
+                }
+                $clonedRow
+                    .width( $originalRow.width() )
+                    .addClass( 'drag-helper' );
+            }
+        } );
+
+        $( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ).droppable( {
+            "hoverClass": 'column-chooser-drop-hover',
+            "drop":       function ( event, ui ) {
+                let gridInstance = getGridInstance(self.auditSubTabGridContainer);
+                let start = new Date().getTime();
+                gridInstance.beginUpdate();
+                let columnChooserView = gridInstance.getView( "columnChooserView" );
+                let visibleColumns = columnChooserView._columnsController._columns;
+                let draggingRowKey = self.getColumnIndex( visibleColumns, ui.draggable.data( "itemId" ) );
+                let targetRowKey = self.getColumnIndex( visibleColumns, $( event.target ).data( "itemId" ) );
+
+                let draggingIndex = null;
+                let targetIndex = null;
+                let dragginColumn = gridInstance.columnOption( ui.draggable.data( "itemId" ) );
+                let targetColumn = gridInstance.columnOption( $( event.target ).data( "itemId" ) );
+
+                draggingIndex = draggingRowKey;
+                targetIndex = targetRowKey;
+                var draggingDirection = ( targetColumn.visibleIndex < dragginColumn.visibleIndex ) ? 1 : -1;
+                var moveTo = angular.copy( visibleColumns[targetColumn.visibleIndex] );
+                for ( var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++ ) {
+                    if ( ( visibleColumns[dataIndex].visibleIndex > Math.min( targetColumn.visibleIndex, dragginColumn.visibleIndex ) ) && ( visibleColumns[dataIndex].visibleIndex < Math.max( targetColumn.visibleIndex, dragginColumn.visibleIndex ) ) ) {
+                        let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
+                        visibleColumns[dataIndex].visibleIndex = updatedIndex;
+                        // gridInstance.columnOption(visibleColumns[dataIndex].dataField, "visibleIndex", updatedIndex);
+                    }
+                }
+                visibleColumns[targetIndex].visibleIndex = visibleColumns[targetIndex].visibleIndex + draggingDirection;
+                visibleColumns[draggingIndex].visibleIndex = moveTo.visibleIndex;
+                // gridInstance.columnOption(visibleColumns[targetIndex].dataField, "visibleIndex",  visibleColumns[targetIndex].visibleIndex + draggingDirection);
+                // gridInstance.columnOption(visibleColumns[draggingIndex].dataField, "visibleIndex",  moveTo.visibleIndex);
+                let allOptions = gridInstance.option();
+                allOptions.customizeColumns( visibleColumns, true );
+                columnChooserView._updateList( true );
+                gridInstance.option("columns", visibleColumns);
+                let end = new Date().getTime();
+                let time = end - start;
+                console.log("D&D Time9: -" + time);
+                gridInstance.endUpdate();
+                end = new Date().getTime();
+                time = end - start;
+                console.log("D&D Time10: -" + time);
+                gridInstance.refresh();
+                end = new Date().getTime();
+                time = end - start;
+                console.log("D&D Time11: -" + time);
+
+                // gridInstance.repaint();
+            }
+        } );
+    }
+
+    getColumnIndex ( columns, dataIndex ) {
+        for ( let i = 0; i < columns.length; i++ ) {
+            if ( columns[i].index == dataIndex ) {
+                return i;
+            }
+        }
+    }
+
+    auditSubTabChanged(subTab) {
+        switch (subTab) {
+            case "exportLicense":
+                this.auditSubTabGridContainer = this.auditExportLicenseGridContainer;
+                break;
+            case "partNumRel":
+                this.auditSubTabGridContainer = this.auditUpperPartNumRelListGridContainer;
+                break;
+            case "loginIdRel":
+                this.auditSubTabGridContainer = this.auditLoginIdRelationListGridContainer;
+                break;
+            case "countryCodeRel":
+                this.auditSubTabGridContainer = this.auditCountryCodeRelationListGridContainer;
+                break;
+        }
     }
 }
 

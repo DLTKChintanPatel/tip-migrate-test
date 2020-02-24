@@ -24,7 +24,7 @@
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_RESPONSE_DUE}}">{{vm.vari[0].DATE_RESPONSE_DUE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.dateResponseReceived" readonly>
+                    <input type="date" class="form-control" ng-model="vm.caDateReq" readonly>
                 </div>
             </div>
             <div class="row">
@@ -58,7 +58,7 @@
                     <div class="col-sm-12 input-group add-on has-feedback">
                         <input type="text" class="form-control" ng-model="vm.lastEscLoginid" maxlength="8" ng-change="vm.escalationUpdated()"
                             ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
-                        <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)"
+                        <span ng-click="vm.openLoginIdFindForm()" ng-if="!vm.domain.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.drilldownEscalationId()"><i
                                 class="glyphicon glyphicon-info-sign"></i></span>

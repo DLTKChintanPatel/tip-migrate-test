@@ -33,7 +33,9 @@
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-            <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.dispCommentNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
+            <div id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.dispCommentNotes"
+                ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly contenteditable="false"
+                style="height:83px; overflow: auto;"></div>
         </div>
     </div>
     <div class="row">

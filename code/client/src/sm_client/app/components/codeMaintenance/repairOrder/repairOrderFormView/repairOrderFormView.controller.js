@@ -1,4 +1,4 @@
-// LINT_TAG 9A1761CB476C30464C31013C1D54130528CBC77E0ED0E94EE91C9EAD9EA30BA5
+// LINT_TAG B81BD45438BAB98DB595FBAEB8077598AB21D10BF64FE153F3DE94258613A68A
 'use strict';
 import RepairOrderController from '../repairOrder.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -75,7 +75,7 @@ class RepairOrderFormViewController extends RepairOrderController {
                 "useAutogenTraceInRi": "F",
                 "useProgramMrbAppr":   "F",
                 "RStatus":             "A",
-                "customerNumber":      this.userData.restrictCustomer ? this.userData.restrictCustomer : ""
+                "customerNumber":      self.userData.restrictCustomer ? self.userData.restrictCustomer : ""
             };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -150,6 +150,10 @@ class RepairOrderFormViewController extends RepairOrderController {
             this.record.customerNumber = rows[0].customer;
             this.domain.recordIsEdited();
         }
+    }
+
+    isCheckRepairOrderCloseDisabled() {
+        return this.domain.viewOnly || !this.domain.currentSelectedRecord  || (this.domain.currentSelectedRecord && this.domain.recordEdited == true);
     }
 }
 

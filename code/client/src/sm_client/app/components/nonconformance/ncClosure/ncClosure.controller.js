@@ -146,6 +146,10 @@ class ncClosureController extends NonconformanceController {
         this.initUISortingOptions();
         this.loadNCClosureData();
         this.checkIfTaskPlanExist();
+        if (this.domain.failedLinkedRecMessage) {
+            this.handleValidationErrors(this.domain.failedLinkedRecMessage);
+            this.domain.failedLinkedRecMessage = "";
+        }
     }
 
     updateNcType(scope) {
@@ -395,7 +399,7 @@ class ncClosureController extends NonconformanceController {
             }
             this.updateWithNcRecord(this.ncRecord);
             if ( this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0 ) {
-                 let currentNumber = 0;
+                let currentNumber = 0;
                 if (currentNumber > -1) {
                     this.ncLineItem = this.getNCLine( currentNumber );
                     this.scope.currentNumber = currentNumber;
@@ -644,7 +648,7 @@ class ncClosureController extends NonconformanceController {
         };
         this.ncClosureService.processToNextNcStatus( params )
             .then( data => {
-                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message)) {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL);
                         angular.element('#warningMess').modal('show');
@@ -663,35 +667,42 @@ class ncClosureController extends NonconformanceController {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
                         angular.element('#warningMess').modal('show');
                     }
-                    if (data.message == "RI_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                        this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].RI_MOD_LINK_CAN_NOT_BE_COMPLETED);
-                        angular.element('#warningMess').modal('show');
+                    this.domain.failedLinkedRecMessage = "";
+                    if (this.IsJsonString(data.message)) {
+                        // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
+                        this.domain.failedLinkedRecMessage = data.message;
                     }
-                    let reqParams = {
-                        "ncnumber":       data.ncRecord.ncnumber,
-                        "loginId":        this.userData.loginId,
-                        "businessUnit":   this.userData.businessUnit,
-                        "ncsn":           data.ncRecord.ncsn,
-                        "siteCode":       data.ncRecord.siteCode,
-                        "supplierNumber": data.ncRecord.ncSupplier,
-                        "securityGroups": this.userData.securityGroups
-                    };
-                    this.ncClosureService.getNcRecord( reqParams )
-                        .then( ncData => {
-                            if ( ncData.message ) {
-                                this.ncScope.$emit("SET_WARNING_MESS", ncData.message);
-                                angular.element('#warningMess').modal('show');
-                            } else {
-                                this.domain.setNcData( ncData );
-                                this.ncRecord = ncData.ncRecord;
-                                this.updateWithNcRecord(this.ncRecord);
-                                if ( this.userData.restrictSupplier ) {
-                                    this.getDefaultContacts();
+                    // if (data.message == "RI_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                    //     this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].RI_MOD_LINK_CAN_NOT_BE_COMPLETED);
+                    //     angular.element('#warningMess').modal('show');
+                    // }
+                    if (data.ncRecord) {
+                        let reqParams = {
+                            "ncnumber":       data.ncRecord.ncnumber,
+                            "loginId":        this.userData.loginId,
+                            "businessUnit":   this.userData.businessUnit,
+                            "ncsn":           data.ncRecord.ncsn,
+                            "siteCode":       data.ncRecord.siteCode,
+                            "supplierNumber": data.ncRecord.ncSupplier,
+                            "securityGroups": this.userData.securityGroups
+                        };
+                        this.ncClosureService.getNcRecord( reqParams )
+                            .then( ncData => {
+                                if ( ncData.message ) {
+                                    this.ncScope.$emit("SET_WARNING_MESS", ncData.message);
+                                    angular.element('#warningMess').modal('show');
+                                } else {
+                                    this.domain.setNcData( ncData );
+                                    this.ncRecord = ncData.ncRecord;
+                                    this.updateWithNcRecord(this.ncRecord);
+                                    if ( this.userData.restrictSupplier ) {
+                                        this.getDefaultContacts();
+                                    }
+                                    // this.eraseRedBorders();
+                                    this.changeState();
                                 }
-                                // this.eraseRedBorders();
-                                this.changeState();
-                            }
-                        } );
+                            } );
+                    }
                 }
             } );
     }
@@ -886,6 +897,13 @@ class ncClosureController extends NonconformanceController {
         this.setIsStatusViewOnly( true );
         this.clsAttachSettings.isViewOnly = true;
         $('#clsCommentsText').attr('contenteditable', false);
+        setTimeout(()=>{
+            if (this.customDataDivArray) {
+                this.customDataDivArray.map(e =>{
+                    $("#" + e).attr('contenteditable', false);
+                });
+            }
+        });
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
@@ -1699,6 +1717,113 @@ class ncClosureController extends NonconformanceController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    clickWarningYesDynamic() {
+        var self = this;
+        let index = this.savedDataWarningMsgs.findIndex(function (element) {
+            return element[0] == self.focusId;
+        });
+
+        if (index > -1) {
+            this.savedDataWarningMsgs.splice(index, 1);
+        }
+        angular.element('#warningMessYesNoNcCloseDynamic').modal('hide');
+        this.showNextWarningMessage();
+    }
+
+    clickWarningNoDynamic() {
+        angular.element('#warningMessYesNoNcCloseDynamic').modal('hide');
+        this.focusId = "";
+    }
+
+    showNextWarningMessage() {
+        if (this.savedDataWarningMsgs.length) {
+            let key = this.savedDataWarningMsgs[0][0];
+            let ekey = this.savedDataWarningMsgs[0][1];
+            let dkey = this.domain.displayLabelID[key];
+
+            this.focusId = key;
+            let createWarningMessage = this.vari[0][ekey];
+            this.warningMessageDynamic = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            angular.element('#warningMessYesNoNcCloseDynamic').modal('show');
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.processToNextStatus();
+        }
+    }
+
+    IsJsonString(str) {
+        try {
+            JSON.parse(str);
+        } catch (e) {
+            return false;
+        }
+        return true;
+    }
+
+    handleValidationErrors(message) {
+        let errors;
+        let isJson = true;
+        let self = this;
+        try {
+            errors = JSON.parse(message);
+        } catch (e) {
+            isJson = false;
+        }
+        if (message.indexOf("exception") >= 0 || !isJson) {
+            if (this.vari[0][message]) {
+                this.warningMessage = this.vari[0][message];
+            } else {
+                this.warningMessage = message;
+            }
+            angular.element('#warningMessNcClose').modal('show');
+        } else {
+            this.focusId = "";
+            let validData = true;
+            this.savedDataWarningMsgs = [];
+
+            let str = "";
+            let errorMsg = "";
+            let ekey = "";
+            let dkey = "";
+
+            this.headerMessage = this.ncRecord.modLinkFrom == "RI" ? this.vari[0].RECEIVER_INSPECTION_CAN_NOT_BE_CLOSED_DUE_TO_FOLLOWING_REASONS : (this.ncRecord.modLinkFrom == "IP" ? this.vari[0].INPROCESS_INSPECTION_CAN_NOT_BE_CLOSED_DUE_TO_FOLLOWING_REASONS : "");
+
+            Object.keys(errors).forEach(key => {
+                let valType = errors[key][0];
+                if (valType == 'V' || valType == 'N') {
+                    validData = false;
+                    ekey = errors[key][1];
+                    str = self.vari[0][ekey];
+                    dkey = self.domain.displayLabelID[key];
+                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT") {
+                        errorMsg += (str.replace("%1%", key) + '\n');
+                    } else {
+                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                    }
+                    if (self.focusId == "") {
+                        self.focusId = key;
+                    }
+                } else {
+                    ekey = errors[key][1];
+                    let pair = [ key, ekey ];
+                    self.savedDataWarningMsgs.push(pair);
+                }
+            });
+
+            if (!validData) {
+                // If there are Errors, user cannot continue.
+                this.savedDataWarningMsgs = [];
+                this.warningMessageDynamic = errorMsg;
+                angular.element('#warningMessNcCloseDynamic').modal('show');
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.savedDataWarningMsgs != []) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
     }
 }
 

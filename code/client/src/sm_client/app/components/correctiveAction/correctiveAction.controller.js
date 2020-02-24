@@ -1,4 +1,4 @@
-// LINT_TAG 28DF6D2760373B5F3853AB0E58AC7EEEF35245DFE9493C68ACADC4ED96AE8DF5
+// LINT_TAG 931FB50B6C8BD7922F3B649E4A620AF1B244A2F6360FE100950B678ED71F2CC2
 import * as dx from 'DevExpress';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -97,6 +97,7 @@ class CorrectiveActionController extends ComponentController {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         this.displayErrorMessage(this.warningMessage);
                     } else {
+                        this.customDataDivArray = [];
                         if (data.elements && data.elements.length > 0) {
                             this.hasCustomElement = true;
                             this.isCustomElementUpdated = false;
@@ -104,6 +105,7 @@ class CorrectiveActionController extends ComponentController {
                                 data.elements[i].isCustomElement = true;
                                 this.prepareElementToDisplay(data.elements[i]);
                                 this.adminDrawerView.push(data.elements[i]);
+                                this.customDataDivArray.push(data.elements[i].id);
                             }
                         }
                     }
@@ -569,6 +571,7 @@ class CorrectiveActionController extends ComponentController {
             caRecord.dateResponseReceived = caRecord.dateResponseReceived ? this.dateToFrmtDate( caRecord.dateResponseReceived ) : null;
             caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? this.dateToFrmtDate( caRecord.dateSubmitToCust ) : null;
             caRecord.flwDateModified = caRecord.flwDateModified ? this.dateToFrmtDate( caRecord.flwDateModified ) : null;
+            caRecord.nextEscDate = caRecord.nextEscDate ? this.dateToFrmtDate( caRecord.nextEscDate ) : null;
         }
     }
 
@@ -876,7 +879,7 @@ class CorrectiveActionController extends ComponentController {
             if ( keys.length == 0 ) {
                 if (this.caTypeListGridData.length > 0) {
                     e.component.selectRowsByIndexes( 0 );
-                    this.caTypeSelect = this.caTypeListGridData[0];
+                    // this.caTypeSelect = this.caTypeListGridData[0];
                 }
             // this.caType = e.component.getSelectedRowsData(0)[0];
             // if(this.caType){
@@ -1295,7 +1298,9 @@ class CorrectiveActionController extends ComponentController {
 
     caSubscriptionClickOk () {
         this.caSubscriptionSaveSuccessAction = () => {
-            angular.element('#caSubscriptionModal').modal('hide');
+            this.timeout(() => {
+                angular.element('#caSubscriptionCloseButton').trigger('click');
+            }, 0);
         };
         this.saveCaSubscription();
     }
@@ -2397,6 +2402,11 @@ class CorrectiveActionController extends ComponentController {
 
     downloadProcessReport() {
         this.downloadReport();
+    }
+
+    // check the view-only user in caType screen
+    isViewOnlyUIConfig() {
+        return this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false;
     }
 }
 

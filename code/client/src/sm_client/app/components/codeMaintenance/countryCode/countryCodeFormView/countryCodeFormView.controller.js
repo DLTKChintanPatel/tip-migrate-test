@@ -29,7 +29,7 @@ class CountryCodeFormViewController extends CountryCodeController {
         } );
 
         $scope.$on('COUNTRY_CODE_RECORD_CHANGED', function (event, arg) {
-            self.$state.go("app.codemaintenance.countrycode.countrycodelist");
+            self.changeRecordTo(self.domain.currentSelectedRecord);
         });
 
         $scope.$on('CANCEL_COUNTRY_CODE_CHANGES', function() {

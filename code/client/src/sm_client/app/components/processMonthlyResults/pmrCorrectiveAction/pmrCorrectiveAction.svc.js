@@ -1,4 +1,4 @@
-// LINT_TAG B744F6A11CC10E62AA079E3F3CA0A3C782D2867280D5B37B707F392D91E8D8AF
+// LINT_TAG A4C15E78AA9A358D6DD40A1C47A1AC409B18E25ABE266515C751FE34D8CD81DA
 'use strict';
 import $log from 'hlog';
 
@@ -110,6 +110,13 @@ class PmrCorrectiveActionService {
                 "dataType":     'date',
                 "caption":      lang.DATE_PROCESSED_FROM_NEW_TO_WCA
             },
+            {
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT
+            }
         ];
         return columns;
     }

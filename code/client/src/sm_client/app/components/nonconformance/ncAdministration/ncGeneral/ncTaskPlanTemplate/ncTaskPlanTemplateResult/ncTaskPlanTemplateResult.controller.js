@@ -1,4 +1,4 @@
-// LINT_TAG CA4735521248A296817A6C17F180366DD9D842E8402CDECF50882BA11C775E65
+// LINT_TAG 26CF2F991F3072FE49630E725C286D7FBF14D6E52334A4D6A17EC13B87784CD2
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -289,7 +289,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         let params = {
             "businessUnit":            this.userData.businessUnit,
             "ncTaskPlanTemplateLowPk": 0,
-            "taskSequence":            1,
+            "taskSequence":            this.findNextSequenceNumber(),
             "preventPriorTaskEditSeq": "N",
             "taskPlanType":            "B"
         };
@@ -301,6 +301,19 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         dataGrid.selectRowsByIndexes(this.selectedTaskCodeIndex);
         this.taskCodeAttachSettings.attachmentGrp = 0;
         this.taskCodeNotes = "";
+    }
+
+    findNextSequenceNumber () {
+        let newSequence = 0;
+        if (this.templateTaskCodeGridData && this.templateTaskCodeGridData.length > 0) {
+            let sequences = this.templateTaskCodeGridData.map(ele =>  parseInt(ele.taskSequence));
+            if ( sequences.length > 0 ) {
+                newSequence = Math.max.apply( null, sequences );
+            } else {
+                newSequence = 0;
+            }
+        }
+        return ++newSequence;
     }
 
     deleteTaskCodeData() {
@@ -351,7 +364,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             "ncTaskPlanTemplateLowPk": this.oldRecord.ncTaskPlanTemplateLowPk ? 0 : this.selectedTaskCode.ncTaskPlanTemplateLowPk,
             "taskCode":                this.selectedTaskCode.taskCode ? this.selectedTaskCode.taskCode.toUpperCase() : null,
             "businessUnit":            this.selectedTaskCode.businessUnit,
-            "taskSequence":            this.selectedTaskCode.taskSequence ? this.selectedTaskCode.taskSequence : null,
+            "taskSequence":            this.selectedTaskCode.taskSequence || this.findNextSequenceNumber(),
             "taskDesc":                this.selectedTaskCode.taskDesc ? this.selectedTaskCode.taskDesc : null,
             "assignTo":                this.selectedTaskCode.assignTo ? this.selectedTaskCode.assignTo : null,
             "preventPriorTaskEditSeq": this.selectedTaskCode.preventPriorTaskEditSeq,
@@ -433,12 +446,16 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("taskCode", "allowEditing", false);
+                e.component.columnOption("taskSequence", "allowEditing", false);
+                e.component.columnOption("assignTo", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
                 e.component.columnOption("taskCode", "allowEditing", true);
+                e.component.columnOption("taskSequence", "allowEditing", true);
+                e.component.columnOption("assignTo", "allowEditing", true);
             }
             if (self.taskCodeDataEdited == false) {
                 self.newRec = self.templateTaskCodeGridData.indexOf(e.data);
@@ -476,7 +493,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridTaskCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -492,7 +509,9 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                                 }
                             })
                             .appendTo(cellElement);
-                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openGridTaskCodeFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
+                        if (cellInfo.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                            cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openGridTaskCodeFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
+                        }
                     };
                     col.validationRules = [
                         {
@@ -508,7 +527,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -523,7 +542,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                                     self.refreshDataGrid();
                                 }
                             }).appendTo(cellElement);
-                        if (options.data.businessUnit == self.userData.businessUnit ) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right cell-findform-edit" 
                             style="pointer-events: auto;cursor: pointer;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
@@ -640,7 +659,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         } else {
             this.LocationGridkey.taskCode = data[0].taskCode;
             this.LocationGridkey.taskDesc = data[0].taskDesc;
-            this.LocationGridkey.taskSequence = 1;
+            // this.LocationGridkey.taskSequence = 1;
             this.LocationGridkey.skillLevel = data[0].skillLevel;
             this.LocationGridkey.preventPriorTaskEditSeq = data[0].preventPriorTaskEditSeq;
             this.LocationGridkey.taskPlanType = data[0].taskPlanType;
@@ -686,6 +705,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             "taskPlanTemplateLowerData": [],
             "templateName":              null
         };
+        let nextSeqNum = this.findNextSequenceNumber();
         for (var i = 0; i < data.length; i++) {
             // var exists = false;
             // for (var j = 0; j < this.templateTaskCodeGridData.length; j++) {
@@ -707,7 +727,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
                 "taskCode":                data[i].taskCode,
                 "taskDesc":                data[i].taskDesc,
-                "taskSequence":            data[i].taskSequence ? data[i].taskSequence : 1,
+                "taskSequence":            data[i].taskSequence || nextSeqNum,
                 "preventPriorTaskEditSeq": data[i].preventPriorTaskEditSeq,
                 "taskPlanType":            data[i].taskPlanType,
                 "whoModified":             this.userData.loginId,
@@ -735,6 +755,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
 
             // }
             params.templateUlsn = this.domain.selectedTemplateName.templateUlsn;
+            nextSeqNum++;
         }
         // if (!exists) {
         this.dataService.saveNcTaskPlanTaskCodeTemplate(params).then(result => {

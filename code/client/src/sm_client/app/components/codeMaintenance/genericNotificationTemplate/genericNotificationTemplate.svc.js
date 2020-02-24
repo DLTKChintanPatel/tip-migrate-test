@@ -134,6 +134,16 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' }
             ];
         }
+        if (moduleType == 'GT') {
+            return [
+                { 'displayKey': 'ASSET_NUMBER', 'displayValue': 'Asset Number' },
+                { 'displayKey': 'GT_TYPE', 'displayValue': 'Asset Type' },
+                { 'displayKey': 'STOCK_ROOM', 'displayValue': 'Stock Room Location' },
+                { 'displayKey': 'CALIBRATION_DUE_DATE', 'displayValue': 'Calibration Due' },
+                { 'displayKey': 'TRANSACTION_DUE_DATE', 'displayValue': 'Transaction Due' },
+                { 'displayKey': 'PM_DUE_DATE', 'displayValue': 'Preventive Maintenance Due' },
+            ];
+        }
         return [];
     }
 

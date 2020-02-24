@@ -1,4 +1,4 @@
-// LINT_TAG 1A40D5DB5292E9F4F228C5DD74112BFFDC2AC7EE514F2CD5A91CAC0E2C873FB5
+// LINT_TAG 18F134E5FB73BDBF486063B5CB5E03ADE255A6108B13CA7212C1D3405154A348
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -504,8 +504,9 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
     updateDomainRelationRecords() {
         if (this.domain.exportLicenseRelations) {
             for (let i = 0;i < this.countryCodeRelationList.length;i++) {
-                if (this.countryCodeRelationList[i].acExportLicenseDetailPk == 0 && this.countryCodeRelationList[i].countryCode) {
+                if (this.countryCodeRelationList[i].acExportLicenseDetailPk == 0 && this.countryCodeRelationList[i].countryCode && !this.countryCodeRelationList[i].alreadyAdded) {
                     this.domain.exportLicenseRelations.push(this.countryCodeRelationList[i]);
+                    this.countryCodeRelationList[i].alreadyAdded = true;
                 } else if (this.countryCodeRelationList[i].acExportLicenseDetailPk > 0) {
                     this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.countryCodeRelationList[i].acExportLicenseDetailPk)] = this.countryCodeRelationList[i];
                 }

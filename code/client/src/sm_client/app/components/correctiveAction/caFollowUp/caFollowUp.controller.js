@@ -1,4 +1,4 @@
-// LINT_TAG 456EB616536A304F131B92F7A2DA0C0D28C0803DA0725A4879568E104486FADB
+// LINT_TAG 67AD4265A6D81D8A2FFD037D0097900895AF6BE24DB8A7FCE1567FA8F9DD3F2
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -183,7 +183,8 @@ class CaFollowUpController extends CorrectiveActionController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig ) {
+        if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig ||
+            (this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -200,10 +201,11 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     initAttachmentBars () {
+        let isViewOnly = this.isViewOnlyUIConfig();
         this.followupAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
-            "canInsertAttachment": true,
+            "canInsertAttachment": !isViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -212,9 +214,9 @@ class CaFollowUpController extends CorrectiveActionController {
             "viewingDoc":          false
         };
         this.effectivenessAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
-            "canInsertAttachment": true,
+            "canInsertAttachment": !isViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -259,7 +261,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "elementType":             "checkbox",
                 "displayLabelID":          "VERIFIED",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.isViewOnlyUIConfig(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caFlwOk",
                 "isRequired":              true,
@@ -360,6 +362,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "dataSourceName":          "caRecord",
                 "bindValue":               "followupText",
                 "zoomMemoEventName":       "openZoomMemoForm",
+                "disableResize":           this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -373,7 +376,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "elementType":             "number",
                 "displayLabelID":          "ON_HAND",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caReinOh",
                 "ngChangeEventName":       "dataModified",
@@ -388,7 +391,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "elementType":             "number",
                 "displayLabelID":          "ACCEPTED",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caReinAcc",
                 "ngChangeEventName":       "dataModified",
@@ -403,7 +406,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "elementType":             "number",
                 "displayLabelID":          "DISCREPANT",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caReinDiscr",
                 "ngChangeEventName":       "dataModified",
@@ -578,6 +581,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "ngChangeEventName":       "updateEffectivenessText",
                 "bindValue":               "effectivenessText",
                 "zoomMemoEventName":       "openZoomMemoForm",
+                "disableResize":           this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -586,6 +590,14 @@ class CaFollowUpController extends CorrectiveActionController {
             },
 
         ];
+        if (this.isViewOnlyUIConfig()) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.followUpView);
+            this.disableValidationIcons(this.reinspectionResultView);
+            this.disableValidationIcons(this.effectivityView);
+            this.disableValidationIcons(this.d6PermanentCorrectiveView);
+            this.disableValidationIcons(this.d7EffectivenessView);
+        }
     }
 
     drilldownCaFlwWho () {
@@ -848,6 +860,11 @@ class CaFollowUpController extends CorrectiveActionController {
         setTimeout(() =>{
             $('#followupText').attr('contenteditable', false);
             $('#effectivenessText').attr('contenteditable', false);
+            if (this.customDataDivArray) {
+                this.customDataDivArray.map(e =>{
+                    $("#" + e).attr('contenteditable', false);
+                });
+            }
         });
         let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
@@ -953,8 +970,8 @@ class CaFollowUpController extends CorrectiveActionController {
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
-                    let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
-                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T');
+                    let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
+                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WFL" || canEditWithoutReverse);
                     this.setIsStatusViewOnly(!this.canEditThisStatus);
                     this.canEditWithoutReverse = canEditWithoutReverse;

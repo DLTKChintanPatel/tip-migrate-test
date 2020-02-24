@@ -307,7 +307,11 @@ class ShopFloorExecutionController extends ComponentController {
                 let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
 
                 if (data.forWOInst) {
-                    message = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
+                    if (data.forApprStatus) {
+                        message = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
+                    } else {
+                        message = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE;
+                    }
                     message = message.replace('%step%', data.operationStep);
                 } else if (data.forApprStatus) {
                     message = this.vari[0].WO_CHANGED_NOTIFICATION_MESSAGE;
@@ -515,7 +519,7 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element('#notWitnessedSnPrev').modal('show');
                 } else {
                     if (this.domain.selectedWorkOrderData.workOrderStatus == 'REL') {
-                        this.domain.selectedWorkOrderData.workOrderStatus = 'CLS';
+                        this.domain.selectedWorkOrderData.workOrderStatus = 'WIP';
                     }
                 }
             });
@@ -6518,7 +6522,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
         ];
         travelerReportGridConfig['height'] = 400;
-        travelerReportGridConfig['width'] = 600;
+        //travelerReportGridConfig['width'] = 600;
         travelerReportGridConfig['bindingOptions'] = {
             "dataSource": 'vm.results',
         };

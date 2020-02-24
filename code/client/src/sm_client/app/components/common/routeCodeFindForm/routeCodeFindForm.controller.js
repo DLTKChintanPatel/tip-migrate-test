@@ -1,4 +1,4 @@
-// LINT_TAG BB77BF03407484270C40A97016687EC435823BC98D12CE705E15360B2DCD852A
+// LINT_TAG 580BA5791ABA51CCE8198F7597CCB1C3B5F4D856E826F17596259F90D6CB6694
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -107,6 +107,10 @@ class RouteCodeFindFormController {
         }
     }
 
+    objectIsEmpty(obj) {
+        return (!obj || Object.keys(obj).length <= 0);
+    }
+
     getRouteCodeListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getRouteCodeListGridColumns(this.vari[0]);
@@ -133,7 +137,7 @@ class RouteCodeFindFormController {
             // }
 
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && this.routeCodeRowData == null) {
+            if (keys.length == 0 && this.objectIsEmpty(this.routeCodeRowData)) {
                 e.component.selectRowsByIndexes(0);
                 this.routeCodeRowData = e.component.getSelectedRowsData(0)[0];
                 this.loadRouteCodeStepOperations();
@@ -265,7 +269,8 @@ class RouteCodeFindFormController {
                 "routingSequenceId": this.routeCodeRowData.routingSequenceId,
                 "planNumber":        this.routeCodeRowData.planNumber,
                 "planRevision":      this.routeCodeRowData.planRevision,
-                "businessUnit":      this.userData.businessUnit
+                "businessUnit":      this.userData.businessUnit,
+                "mrpRouteRev":       this.routeCodeRowData.mrpRouteRev
             };
             this.dataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {

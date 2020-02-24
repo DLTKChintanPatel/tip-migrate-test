@@ -3,7 +3,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].TITLE_OCCUPATION}}">{{vm.vari[0].TITLE_OCCUPATION}}</label>
-                <input type="text" class="form-control"
+                <input type="text" class="form-control" maxlength="40" 
                     ng-model="vm.titleOccupationRecord.personnelTitle"
                     ng-change="vm.onRecordChange()"
                     ng-disabled="vm.readOnly || !vm.domain.isCreatingNewTitleOccupation || vm.titleOccupationRecord.businessUnit != vm.userData.businessUnit "
@@ -14,7 +14,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control"
+                <input type="text" class="form-control" maxlength="80" 
                     ng-model="vm.titleOccupationRecord.personnelTitleDesc"
                     ng-change="vm.onRecordChange()"
                     ng-disabled="vm.readOnly || vm.titleOccupationRecord.rstatus == 'I' ||  vm.titleOccupationRecord.businessUnit != vm.userData.businessUnit"

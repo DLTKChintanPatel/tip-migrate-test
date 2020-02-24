@@ -1,4 +1,4 @@
-// LINT_TAG 1AFCCC0113B1F1164C362DC559B800A6EA63CD14F2A07CAFEFBC28AE8BF175
+// LINT_TAG F1D9265644A43D9E60883FE309634C3A58EDD21786DF095EE1BD655FEEE619EA
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -338,7 +338,8 @@ class TcManageIndentureController extends TraceableConfigurationController {
         };
         cond.conditions[0].criteriaValue = ncList.map(elem => elem.ncnumber);
         params.conditions = JSON.stringify(cond);
-        this.$state.go('app.nonconformance.nclist', { "data": { "params": params } } );
+        // this.$state.go('app.nonconformance.nclist', { "data": { "params": params } } );
+        this.openInNewWindow('app.nonconformance.nclist', params);
     }
 
     generateRiQueryDataAndMove(riRecList) {
@@ -357,7 +358,8 @@ class TcManageIndentureController extends TraceableConfigurationController {
         };
         cond.conditions[0].criteriaValue = riRecList.map(elem => elem.receiverNumber);
         params.conditions = JSON.stringify(cond);
-        this.$state.go('app.receivinginspection.receivinginspectionlist', { "data": { "params": params } } );
+        // this.$state.go('app.receivinginspection.receivinginspectionlist', { "data": { "params": params } } );
+        this.openInNewWindow('app.receivinginspection.receivinginspectionlist', params);
     }
 
     generateIpQueryDataAndMove(ipRecList) {
@@ -376,7 +378,19 @@ class TcManageIndentureController extends TraceableConfigurationController {
         };
         cond.conditions[0].criteriaValue = ipRecList.map(elem => elem.ipsn);
         params.conditions = JSON.stringify(cond);
-        this.$state.go('app.ipinspect.ipinspectlist', { "data": { "params": params } } );
+        // this.$state.go('app.ipinspect.ipinspectlist', { "data": { "params": params } } );
+        this.openInNewWindow('app.ipinspect.ipinspectlist', params);
+    }
+
+    openInNewWindow(state, query) {
+        let link = window.location.href;
+        let split = link.split("/", 3);
+        let clipboardLink = "%http%//%url%/TipQAWeb/views/index.spa.html?state=%state%&query=%query%&module=TC#!/app/transfer";
+        clipboardLink = clipboardLink.replace("%http%", split[0]);
+        clipboardLink = clipboardLink.replace("%url%", split[2]);
+        clipboardLink = clipboardLink.replace("%state%", state);
+        clipboardLink = clipboardLink.replace("%query%", JSON.stringify(query));
+        window.open(clipboardLink, "_blank");
     }
 }
 

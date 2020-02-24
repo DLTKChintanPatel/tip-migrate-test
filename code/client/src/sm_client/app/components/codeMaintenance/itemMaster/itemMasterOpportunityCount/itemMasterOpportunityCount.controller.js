@@ -69,6 +69,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
 
         this.isDataModified = false;
         this.gridCanEdit = true;
+        this.disableDeleteButton = true;
         // this.itemmasterdomain.createNewDisable = false
         // this.itemmasterdomain.deleteDisable = false
 

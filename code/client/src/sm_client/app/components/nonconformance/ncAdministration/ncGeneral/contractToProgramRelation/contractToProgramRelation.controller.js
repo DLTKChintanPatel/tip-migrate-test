@@ -1,4 +1,4 @@
-// LINT_TAG C3A4E1BD79DF2B4E3EB9366D3084C3AE721E5B10F30F5C0362B8EA0412717A79
+// LINT_TAG B418F2DC4C5E98CF4E464E9063B9D815F58341246695160E032252C460E47C73
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,8 @@ class ContractToProgramRelationController extends ComponentController {
 
         if ( this.userData.menuAccessMap.MDfrmContractToProgram953.accessType == "V" || !this.userData.menuAccessMap.MDfrmContractToProgram953.accessType ) {
             this.domain.screenIsViewOnly = true;
+        } else {
+            this.domain.screenIsViewOnly = false;
         }
     }
 
@@ -37,7 +39,7 @@ class ContractToProgramRelationController extends ComponentController {
                     } else {
                         this.domain.contractProgramData = [];
                     }
-                    
+
                     if (onClick) {
                         this.navigateToProgramCodeRelTab();
                     } else {
@@ -54,7 +56,7 @@ class ContractToProgramRelationController extends ComponentController {
     navigateToProgramCodeRelTab() {
         this.$state.go('app.contracttoprogramrelation.contracttoprogramrelationprogramcode');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.contractList && this.domain.contractList.length > 1 && this.domain.selectedContractIndex > 0) {

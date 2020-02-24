@@ -1,4 +1,4 @@
-// LINT_TAG 78050920084C5DC3FBCFD7E2F8478250F4E8787D433CB70BB86B67717D9E7E0A
+// LINT_TAG 9171E44F108B9C0630D8F6413809EB4509917861DC3576C0515F5858CCAA998B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -27,6 +27,26 @@ class RITraceabilityController extends ReceivingInspectionController {
         this.RiTraceCount = 0;
     }
 
+    populateGridIfMultipleShipment() {  //Populate the grid with host number so quantity gets delivered to host correctly, If user want to split the qty within a host order number then it can be done in RI Result screen
+        if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && !this.riTraceGridData.length) {
+            for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
+                if (shipment.hostOrderNumber) {
+                    let newTrace = {
+                        "tempKey":         this.RiTraceCount++,
+                        "isNew":           true,
+                        "qtySn":           shipment.lotQty,
+                        "hostOrderNumber": shipment.hostOrderNumber
+                    };
+                    this.riTraceGridData.push(newTrace);
+                    if (newTrace.tempKey == 0) {
+                        this.currentSelectedTrace = newTrace;
+                        this.changeSelectedRow();
+                    }
+                }
+            }
+        }
+    }
+
     loadTraceableGrid() {
         this.timeout(() => {
             let self = this;
@@ -34,19 +54,7 @@ class RITraceabilityController extends ReceivingInspectionController {
             this.loadTraceFromHost();
             this.traceability();
             this.riTraceGridData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : angular.copy(this.domain.modifiedRiIdentRec.transactList);
-            if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0) {
-                let idx = this.domain.modifiedRiIdentRec.deliveryDateDetail.findIndex(item => {
-                    return item.hostOrderNumber ? true : false;
-                });
-                if (idx >= 0) {
-                    let hostOrderNumber = this.domain.modifiedRiIdentRec.deliveryDateDetail[idx].hostOrderNumber;
-                    this.riTraceGridData.forEach(element => {
-                        if (!element.hostOrderNumber) {
-                            element.hostOrderNumber = hostOrderNumber;
-                        }
-                    });
-                }
-            }
+            this.populateGridIfMultipleShipment();
             this.timeout(function () {
                 let dataGrid = getGridInstance(self.RTraceabilityGridContainer);
 
@@ -307,7 +315,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         gridConfig.onEditingStart = (row) => {
             this.currentSelectedTrace = row.data;
             this.changeSelectedRow();
-            if (row.data.action && row.data.action != 'O') {
+            if ((row.data.action && row.data.action != 'O') || (row.data.hostOrderNumber && row.column && row.column.dataField == 'qtySn')) {
                 row.cancel = true;
             }
         };
@@ -356,6 +364,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         });
         if (this.riTraceGridData[idx]
             && (this.riTraceGridData[idx].action == 'O' || this.riTraceGridData[idx].isNew)
+            && (this.riTraceGridData[idx] && !this.riTraceGridData[idx].hostOrderNumber)
             && !this.riTraceGridData[idx].beginningSn) {
             this.riTraceGridData.splice(idx, 1);
             dataGrid.refresh();
@@ -374,7 +383,7 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     cantDeleteTrace() {
-        return (this.isSerialized()) || (this.currentSelectedTrace && this.currentSelectedTrace.action && this.currentSelectedTrace.action != 'O');
+        return (this.isSerialized()) || (this.currentSelectedTrace && this.currentSelectedTrace.action && this.currentSelectedTrace.action != 'O') || (this.currentSelectedTrace && this.currentSelectedTrace.hostOrderNumber);
     }
 }
 

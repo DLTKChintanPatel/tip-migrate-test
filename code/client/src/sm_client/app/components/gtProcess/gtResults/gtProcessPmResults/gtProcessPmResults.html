@@ -14,7 +14,7 @@
     </div>
     <div class="row margin-btn-rows" >
         <div class="col-md-12">
-            <button type="button" class="btn btn-primary" ng-click="vm.openMaintenanceDetails()" ng-disabled="vm.screenIsReadOnly()"> {{vm.vari[0].MAINTENANCE_DETAILS}} </button>
+            <button type="button" class="btn btn-primary" ng-click="vm.openMaintenanceDetails()" ng-disabled="vm.screenIsReadOnly() || !vm.domain.gtSelectRow || vm.domain.recordEdited"> {{vm.vari[0].MAINTENANCE_DETAILS}} </button>
             <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsReadOnly()" ng-click="vm.validateBeforeCompletion()"> {{vm.vari[0].PM_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" ng-disabled="!vm.allowGenerateNc() || vm.screenIsReadOnly()" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
             <button type="button" class="btn btn-primary" ng-click="vm.openStandardRemarks()" ng-disabled="vm.screenIsReadOnly()"> {{vm.vari[0].STANDARD_COMMENT}} </button>

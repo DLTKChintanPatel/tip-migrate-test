@@ -116,20 +116,63 @@ class TransferController extends ComponentController {
             if (this.userData.menuAccessMap.NCfrmNcProcess65 && url && url.searchParams) {
                 let state = url.searchParams.get("state");
                 if (state && state.includes("app.nonconformance")) {
-                    let params = {
-                        "ncsn": url.searchParams.get("ncsn")
-                    };
-                    if (state !== "" && params.ncsn !== "") {
-                        //url.search = "";
-                        //window.location.replace(url.href);
+                    let module = url.searchParams.get("module");
+                    if (module == "TC") {
+                        let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
+                        if (query) {
+                            document.title = "TIPQA - " + this.vari[0].NONCONFORMANCE;
+                            let paramsToNC = { "data": { "params": query } } ;
+                            this.$state.go(state, paramsToNC, { "inherit": false });
+                            return;
+                        }
+                    } else {
+                        let params = {
+                            "ncsn": url.searchParams.get("ncsn")
+                        };
+                        if (state !== "" && params.ncsn !== "") {
+                            //url.search = "";
+                            //window.location.replace(url.href);
 
-                        //Clear the url-params by setting inherit to false
-                        this.$state.go(state, params, { "inherit": false });
-                        return;
+                            //Clear the url-params by setting inherit to false
+                            document.title = "TIPQA - " + this.vari[0].NONCONFORMANCE;
+                            this.$state.go(state, params, { "inherit": false });
+                            return;
+                        }
                     }
                 }
             }
 
+            if (this.userData.menuAccessMap.RIfrmRIInspect2 && url && url.searchParams) {
+                let state = url.searchParams.get("state");
+                if (state && state.includes("app.receivinginspection")) {
+                    let module = url.searchParams.get("module");
+                    if (module == "TC") {
+                        let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
+                        if (query) {
+                            document.title = "TIPQA - " + this.vari[0].RECEIVING_INSPECTION;
+                            let paramsToRI = { "data": { "params": query } } ;
+                            this.$state.go(state, paramsToRI, { "inherit": false });
+                            return;
+                        }
+                    }
+                }
+            }
+
+            if (this.userData.menuAccessMap.IPfrmIpInspect4 && url && url.searchParams) {
+                let state = url.searchParams.get("state");
+                if (state && state.includes("app.ipinspect")) {
+                    let module = url.searchParams.get("module");
+                    if (module == "TC") {
+                        let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
+                        if (query) {
+                            document.title = "TIPQA - " + this.vari[0].IN_PROCESS_INSPECTION;
+                            let paramsToIP = { "data": { "params": query } } ;
+                            this.$state.go(state, paramsToIP, { "inherit": false });
+                            return;
+                        }
+                    }
+                }
+            }
             //This is for redirecting to CA identification from other app
             if (this.userData.menuAccessMap.CAfrmCaProcess1 && url && url.searchParams) {
                 let state = url.searchParams.get("state");

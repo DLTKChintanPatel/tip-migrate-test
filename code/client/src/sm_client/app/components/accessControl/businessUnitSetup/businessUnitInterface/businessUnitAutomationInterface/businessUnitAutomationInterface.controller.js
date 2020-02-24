@@ -1,4 +1,4 @@
-// LINT_TAG 94D6F2F2DC001CDA30AA05A1ED21E26E7E8FD92A9F96612ECC05805AA4D9BEE4
+// LINT_TAG C1C64553B9BB24C5B3B30B70F1A144D0873E504452E3E33C66EC65E4AB0A7489
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
@@ -38,6 +38,16 @@ class businessUnitAutomationInterfaceController extends BusinessUnitSetupControl
             this.screenIsViewOnly = false;
         }
         this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
+    }
+
+    changeChildCheckboxes() {
+        if (this.domain.currentBuRecord.autoProcessRiCertClose == "F") {
+            this.domain.currentBuRecord.autoProcessRiCertNotPnF = "F";
+            this.domain.currentBuRecord.autoProcessSupplierApproved = "F";
+        }
+        if (this.domain.currentBuRecord.autoCreateLotConfiguration == "F") {
+            this.domain.currentBuRecord.workOrderAsLotCode = "F";
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG A5A8969DFAF1A2C231E41A4657891CF231E2DC2F404EA46372E7D9A38CDA89E5
+// LINT_TAG B8757E007367BD568E5676E6482A5E6B698DCE3B83A82498E5E1A053A80F3DB
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -25,6 +25,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         this.currentSelectedPopupName = {};
         this.currentSelectedPopupCode = {};
         this.listOfPopupCodes = [];
+        this.listOfPopupForms = [];
         this.popupCodeSetupGridData = [];
         this.gDllCodeTypesData = [];
         this.gDllCodesData = [];
@@ -174,6 +175,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
                     this.gDllCodesData = data.data.gDllCodes;
                     this.gDllFormsData = data.data.gDllForms;
                     this.popupCodeSetupDataEdited = false;
+                    this.populateListOfPopupForms();
                 }
             });
     }
@@ -191,6 +193,14 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         this.selectedPopupCode = {};
         this.enableAdd = true;
         this.populatePopupCodeSetupGridData();
+    }
+
+    populateListOfPopupForms() {
+        this.listOfPopupForms = [];
+        let filteredPopupFormData = this.gDllFormsData.filter(popupForms => popupForms.dllFormSn == 78 || popupForms.dllFormSn == 81);
+        filteredPopupFormData.forEach(item => {
+            this.listOfPopupForms.push(item);
+        });
     }
 
     populateListOfPopupCodes() {
@@ -214,10 +224,19 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         let parentPk = 0;
         let message = this.vari[0].CA_6M_ADD_CODE_PROMPT;
         if (this.currentSelectedPopupName.allowNestedCodes == "T" && this.popupCodeSetupGridData.length > 0) {
-            message = message.replace('%1%', this.selectedPopupCode[0].codeDesc);
+            let codeDesc = null;
+            let popUpRecordPk = null;
+            if (Array.isArray(this.selectedPopupCode) && this.selectedPopupCode.length > 0 )  {
+                codeDesc = this.selectedPopupCode[0].codeDesc;
+                popUpRecordPk = this.selectedPopupCode[0].gdllCodesPk;
+            } else {
+                codeDesc = this.selectedPopupCode.codeDesc;
+                popUpRecordPk = this.selectedPopupCode.gdllCodesPk;
+            }
+            message = message.replace('%1%', codeDesc);
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    parentPk = this.selectedPopupCode[0].gdllCodesPk;
+                    parentPk = popUpRecordPk;
                 }
                 this.addPopupCodeRecord(parentPk);
             });

@@ -1,7 +1,8 @@
-// LINT_TAG BE144AF9B944C2D72E592BDCD4B64A7C8A3548BC9190FDEDD50744B8BBA03123
+// LINT_TAG 8B1DF21C8E1E500FF9B4881114FF833FC619833BC44BE79A013B72F4A9D9B476
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../grid/grid.controller';
+import { getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegration.controller';
@@ -21,6 +22,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
         self = this;
 
         this.eventViewerEmailRecordGridContainer = this.enums.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER;
+        this.eventViewerEmailRecordGenericName = this.enums.EVENT_VIEWER_EMAIL_RECORD_GENERIC_NAME;
         this.eventViewerEmailRecordGridConfig = this.getEventViewerEmailRecordGridConfig(this);
         this.messageDialogBoxService = messageDialogBoxService;
 
@@ -141,6 +143,12 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
             this.currentSelectedMsg.sentMsgDate = this.dateToFrmtDateDetailed(e.data.sentDate);
             this.emailModalShow();
         };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.eventViewerEmailRecordGridContainer, self.eventViewerEmailRecordGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.eventViewerEmailRecordGridContainer, self.eventViewerEmailRecordGenericName, self.gridConfigList, self.vari[0], false);
+        };
+
         return gridConfig;
     }
 

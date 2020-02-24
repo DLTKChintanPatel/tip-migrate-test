@@ -1,4 +1,4 @@
-// LINT_TAG 5D30A77EF6B0178990EBA2BDDBFC00F2FA5CC874977A122B1C8836A48364BDA7
+// LINT_TAG 2DF2E77F1F99C7CBED648DA43286F6618EC24D906A9E63E9F8E535AD2CEC35ED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -78,7 +78,7 @@ class CARiskAssessmentLevelController extends ComponentController {
                     this.domain.caRiskAssessmentLevelGridData.splice(idx, 1);
                     if (this.domain.caRiskAssessmentLevelGridData.length > 0) {
                         this.domain.currentRecordIndex = 0;
-                        this.domain.currentSelectedRecord = this.domain.caRiskAssessmentLevelGridData[0];
+                        this.setRecord(this.domain.caRiskAssessmentLevelGridData[0]);
                     } else {
                         this.domain.currentRecordIndex = -1;
                         this.domain.currentSelectedRecord = {};

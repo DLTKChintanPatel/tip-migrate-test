@@ -2,7 +2,7 @@
     <div id="CAIdentificationParentId" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="col-sm-8">
-                <button class="btn btn-sm btn-primary" ng-disabled=" !vm.caRecord || vm.caRecord.caStatus !== 'NEW' || vm.caRecord.caRev !== 'A' " type="button" name="button" ng-click="vm.openCaTypeChangeModal()">{{vm.vari[0].CHANGE_TYPE}}</button>
+                <button class="btn btn-sm btn-primary" ng-disabled=" !vm.caRecord || vm.caRecord.caStatus !== 'NEW' || vm.caRecord.caRev !== 'A' || !vm.domain.userHasEditAccess" type="button" name="button" ng-click="vm.openCaTypeChangeModal()">{{vm.vari[0].CHANGE_TYPE}}</button>
             </div>
             <div class="col-sm-4">
                 <div class="pull-right">

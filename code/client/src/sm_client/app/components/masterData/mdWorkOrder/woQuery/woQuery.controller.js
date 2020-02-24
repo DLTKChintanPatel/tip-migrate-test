@@ -1,4 +1,4 @@
-// LINT_TAG C84DB08E97ABB6D4FBD664D763F07A0E6613AF4AE993AF379B45AF16296D51E4
+// LINT_TAG 2B4347240E34D6F0003DD2B37D5507C32CB2C67DB99D38B5F43974CD925055C
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -50,7 +50,7 @@ class WOQueryController extends MasterDataController {
         });
 
         if (this.domain.queryData && this.domain.queryData != null) {
-            //blank for now
+            this.dataObject = this.domain.queryData;
         } else {
             this.loadPreQueryData();
         }
@@ -134,6 +134,7 @@ class WOQueryController extends MasterDataController {
     }
 
     queryApply() {
+        this.domain.queryData = this.dataObject;
         this.domain.active = this.dataObject.mdActive;
         this.domain.currentWoRecordIndex = 0;
         this.domain.selectedListRow = null;
@@ -346,7 +347,7 @@ class WOQueryController extends MasterDataController {
         this.dataObject.mdFracasIdentifier = "";
         this.dataObject.mdWareHouse = "";
         this.dataObject.mdSerialNumber = "";
-        this.dataObject.mdCurrentSNAssignment = true;
+        this.dataObject.mdCurrentSNAssignment = undefined;
         this.dataObject.mdPartStandardCost = "";
         this.dataObject.mdActualCost = "";
         this.dataObject.mdTotalIncurCost = "";
@@ -354,8 +355,8 @@ class WOQueryController extends MasterDataController {
         this.dataObject.mdRoutingTemplateRev = "";
         this.dataObject.mdRoutingNum = "";
         this.dataObject.mdMRPRev = "";
-        this.dataObject.routingReleased = "";
-        this.dataObject.fromHost = "";
+        this.dataObject.routingReleased = undefined;
+        this.dataObject.fromHost = undefined;
         this.dataObject.mdWOTemplateUsed = "";
         this.dataObject.mdWOTemplateRev = "";
         this.dataObject.mdRoutingType = "";
@@ -365,6 +366,11 @@ class WOQueryController extends MasterDataController {
         this.dataObject.mdDateCompletionScheduledTo = null;
         this.dataObject.mdDateAddedToSystemFrom = null;
         this.dataObject.mdDateAddedToSystemTo = null;
+        this.dataObject.planNumber = "";
+        this.dataObject.planRevision = "";
+        this.dataObject.alternate = "";
+        this.dataObject.taskName = "";
+        this.dataObject.planningGroup = "";
     }
 
     selectAllOpenStatus() {

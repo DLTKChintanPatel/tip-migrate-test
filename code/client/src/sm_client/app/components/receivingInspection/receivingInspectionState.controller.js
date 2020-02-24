@@ -148,6 +148,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             let promise = this.$q((resolve, reject) => {
                 this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
                     if (data.message) {
+                        this.performNextStep = this.saveChanges;
                         this.handleValidationErrors(data.message);
                         resolve([]);
                     } else {
@@ -454,6 +455,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.saveFunction = this.RIInitiationClickOK;
         return this.receivingInspectionService.getRiCriteriaList(params).then(data => {
             if (data.message) {
+                this.performNextStep = this.saveChanges;
                 this.handleValidationErrors(data.message);
             } else {
                 angular.element('#riinitiationmodal').modal('hide');
@@ -470,20 +472,27 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         });
     }
 
-    doSkipLot(params) {
-        params.risn = this.domain.modifiedRiIdentRec.riRecord.risn;
-        params.businessUnit = this.domain.modifiedRiIdentRec.riRecord.businessUnit;
-        params.transactList = this.domain.modifiedRiIdentRec.transactList;
+    doSkipLot(params, useCashedParam = true) {
+        let params_ = {};
+        if (!useCashedParam) {
+            params.risn = this.domain.modifiedRiIdentRec.riRecord.risn;
+            params.businessUnit = this.domain.modifiedRiIdentRec.riRecord.businessUnit;
+            params.transactList = this.domain.modifiedRiIdentRec.transactList;
+            params.userAcceptedAllWarnings = false;
+            params_ = params;
+        } else {
+            params_ = this.domain.skipLotParamsCashed;
+            params_.userAcceptedAllWarnings = this.domain.savedDataConfirmMsgs.length == 0;
+        }
 
-        $log.info("doSkipLot params: ", params);
-
-        this.dataService.skipRiInspect(params).then(result => {
+        $log.info("doSkipLot params: ", params_);
+        this.domain.skipLotParamsCashed = params_;
+        this.dataService.skipRiInspect(params_).then(result => {
             $log.info("skipRiInspect result: ", result);
             let data = result.data;
-
             if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element('#riinspwarningmodal').modal('show');
+                this.performNextStep = this.doSkipLot;
+                this.handleValidationErrors(data.message);
             } else {
                 angular.element('#riskiplotmodal').modal('hide');
                 angular.element('#riinitiationmodal').modal('hide');
@@ -583,7 +592,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         } else {
             angular.element('#riconfirmmodal').modal('hide');
             this.domain.focusId = "";
-            this.saveFunction();
+            if (this.performNextStep) {
+                this.performNextStep();
+            }
         }
     }
 

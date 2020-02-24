@@ -21,6 +21,16 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
             this.loadCaProcessReportTypeHeader();
             this.loadCaProcessReportTypeIntro();
         });
+
+        this.introTextEdit = () => {
+            self.domain.currentSelectedRecord.introTextUpdated = true;
+            this.dataModified()
+        }; 
+    
+        this.pageHeaderTextEdit = () => {
+            self.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
+            this.dataModified()
+        };
     }
 
     loadCaProcessReportTypeIntro() {
@@ -111,8 +121,7 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    self.domain.currentSelectedRecord.introTextUpdated = true;
-                    self.dataModified();
+                    self.introTextEdit();
                 }
             });
         };
@@ -135,8 +144,7 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    self.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
-                    self.dataModified();
+                    self.pageHeaderTextEdit();
                 }
             });
         };
@@ -153,8 +161,9 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
         this.pageHeaderElement = {
             "id":            "pageHeader",
             "isReadOnly":    this.domain.isScreenReadOnly,
-            "dataSource":     this.domain.currentSelectedRecord,
+            "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'pageHeaderText',
+            "ngChangeEvent": this.pageHeaderTextEdit,
         };
         this.zoomElement = this.pageHeaderElement;
         angular.element( "#zoomMemo" ).modal( "show" );
@@ -167,6 +176,7 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'introText',
+            "ngChangeEvent": this.introTextEdit,
         };
 
         this.zoomElement = this.pageIntroElement;

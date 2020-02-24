@@ -1,4 +1,4 @@
-// LINT_TAG 2955C330F885D5A3DCBDE59AF25D4F6010F6CFF602BF978EE10F876E144ED84A
+// LINT_TAG 718C525CBA5DFFEE5649435F3D3D3945C28B0260F02B552616B39E14175989C8
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -145,7 +145,7 @@ class CaClosureController extends CorrectiveActionController {
             "disabled": true
         };
         //Disable drag and drop when accessType is 'N' or 'V'
-        if (  !this.userData.isWebAdmin  || !this.isFromCaUIConfig) {
+        if (  !this.userData.isWebAdmin  || !this.isFromCaUIConfig || this.isViewOnlyUIConfig()) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -228,7 +228,7 @@ class CaClosureController extends CorrectiveActionController {
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "CLOSURE_COMMENTS",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.isViewOnlyUIConfig(),
                 "attachmentSettingsName":  "closureAttachSettings",
                 "attachmentSaveEventName": "saveClosureAttachments",
                 "dataSourceName":          "caLineItem",
@@ -236,6 +236,7 @@ class CaClosureController extends CorrectiveActionController {
                 "width":                   "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
                 "ngChangeEventName":       "updateClosureComment",
                 "zoomMemoEventName":       "openZoomMemoForm",
+                "disableResize":           this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -290,6 +291,11 @@ class CaClosureController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             }
         ];
+        if (this.isViewOnlyUIConfig()) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.generalView);
+            this.disableValidationIcons(this.teamRecognitionView);
+        }
     }
 
     drilldownRevisedBy () {
@@ -307,10 +313,11 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     initAttachmentBars () {
+        let isViewOnly = this.isViewOnlyUIConfig();
         this.closureAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
-            "canInsertAttachment": true,
+            "canInsertAttachment": !isViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -540,6 +547,11 @@ class CaClosureController extends CorrectiveActionController {
         this.closureAttachSettings.isViewOnly = true;
         setTimeout(() =>{
             $('#closureComment').attr('contenteditable', false);
+            if (this.customDataDivArray) {
+                this.customDataDivArray.map(e =>{
+                    $("#" + e).attr('contenteditable', false);
+                });
+            }
         });
         let combinedArrayOfAllSection = [ this.adminDrawerView, this.generalView, this.teamRecognitionView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );

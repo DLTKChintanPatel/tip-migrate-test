@@ -1,4 +1,4 @@
-// LINT_TAG DBF77CC294B0749537F1882F20641AF636D9D02D8F02AFCED1EB01BB7238DB6
+// LINT_TAG 2F429A451B4E6CC76C789317BA57E0626B448D88FEDD1CF7085A5BE3C1F6813E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -50,6 +50,9 @@ class RIResultController extends ReceivingInspectionController {
             "name": this.vari[0].ASSEMBLY
         } ];
         this.faiFaiTypes = [ {
+            "id":   '',
+            "name": ''
+        }, {
             "id":   'P',
             "name": this.vari[0].PARTIAL
         }, {
@@ -136,7 +139,8 @@ class RIResultController extends ReceivingInspectionController {
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
             let params = {
                 "risn":         this.domain.currentSelectedRI.risn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "inspOrigin":   this.domain.currentSelectedRI.inspOrigin 
             };
             this.dataService.getRiCritRequiredToolsValidationData(params).then(result => {
                 let data = result.data;
@@ -657,7 +661,7 @@ class RIResultController extends ReceivingInspectionController {
     initializeFaiCompletion() {
         this.riFirstArticle.faiComplete = this.riFirstArticle.faiComplete ? this.riFirstArticle.faiComplete : 'F';
         this.riFirstArticle.partType = this.riFirstArticle.partType ? this.riFirstArticle.partType : 'D';
-        this.riFirstArticle.faiType = this.riFirstArticle.faiType ? this.riFirstArticle.faiType : 'P';
+        //this.riFirstArticle.faiType = this.riFirstArticle.faiType ? this.riFirstArticle.faiType : 'P';
         angular.element('#faiCompletionModal').modal('show');
         this.updateSiteCode();
     }
@@ -741,7 +745,7 @@ class RIResultController extends ReceivingInspectionController {
             this.messageDialogBoxService.show(softUmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.resultAcceptedWarnings.push('lotResult');
-                    saveRiResult(fai);
+                    this.saveRiResult(fai);
                 } else {
                     this.doFocus(focusId);
                 }
@@ -750,7 +754,28 @@ class RIResultController extends ReceivingInspectionController {
         return message == '' && softUmMessage == '';
     }
 
+    validateFai() {
+        let isValid = true;
+        if (!this.riFirstArticle.faiType || this.riFirstArticle.faiType == "") {
+            isValid = false;
+            this.messageDialogBoxService.show(this.vari[0].FAITYPE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                this.doFocus('faiType');
+            });
+        }
+        if ((this.riFirstArticle.faiType == "P") && (!this.riFirstArticle.reason || this.riFirstArticle.reason == "")) {
+            isValid = false;
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REASON_FOR_PARTIAL_FAI_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                this.doFocus('faiPartialReason');
+            });
+        }
+        return isValid;
+    }
+
     saveRiResult(fai) {
+        if (fai && !this.validateFai()) {
+            return;
+        }
+        
         if (this.resultAcceptedWarnings.length == 0 && this.isInspectionComplete) {
             this.resultAcceptedWarnings = [];
             this.validateRiResult(fai);
@@ -1095,7 +1120,7 @@ class RIResultController extends ReceivingInspectionController {
             }
 
             if (this.failedCriteriaListGridData.length === 0) {
-                this.messageDialogBoxService.show(this.vari[0].NO_FAILED_RESULTS_WITHOUT_CHILD_NCS_ARE_AVAILABLE_TO_GENERATE_NC_FROM, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.vari[0].UNABLE_TO_GENERATE_A_NONCONFORMANCE_WITHOUT_A_FAILED_CRITERIA, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
             for (let criterion of this.failedCriteriaListGridData) {

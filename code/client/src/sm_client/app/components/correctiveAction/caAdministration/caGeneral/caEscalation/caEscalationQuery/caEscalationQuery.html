@@ -2,18 +2,15 @@
     <div class="row">
         <div class="col-md-8 col-sm-12">
             <div class="row">
-                <div class="col-xs-3 col-sm-3 col-lg-2 col-md-2">
+                <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_TYPE}}">{{vm.vari[0].CA_TYPE}}</label>
                 </div>
-                <div class="row no-gutters col-sm-12 col-md-12">
-                    <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
-                        <select class="form-control" ng-model="vm.queryData.caType" ng-options="option.type as option.type for option in vm.caTypeList"
-                            ng-change="vm.caTypeModified(vm.queryData.caType)"></select>
-                    </div>
-                    <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.queryData.typeDesc" readonly  name="none" autocomplete="off"/>
-                    </div>
+                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 margin-btn-rows" style="margin-bottom: 10px;">
+                    <select multiple class="form-control" ng-model="vm.queryData.caType" ng-options="option.type as option.fullDesc for option in vm.caTypeList"></select>
                 </div>
+                    <!-- <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
+                        <input type="text" class="form-control" ng-model="vm.queryData.typeDesc" readonly  name="none" autocomplete="off"/>
+                    </div> -->
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">

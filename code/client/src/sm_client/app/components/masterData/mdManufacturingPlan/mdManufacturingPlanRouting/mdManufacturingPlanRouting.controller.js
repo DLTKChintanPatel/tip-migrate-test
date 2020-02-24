@@ -1,4 +1,4 @@
-// LINT_TAG ABEAFF2801A047014F995053C9EED483F8DB261FA4C05BFD49A4575FAD658824
+// LINT_TAG 1C6B0285352865A62BAB5B3A98E7611617E670F24E0001E1FE75DBA7DAFE97AA
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -97,6 +97,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             "routeNumber":       routeData.routeNumber,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
+            "mrpRouteRev":       routeData.mrpRouteRev,
             "rStatus":           "A"
         };
         return this.dataService.getRoutingData(params)
@@ -544,6 +545,9 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     }
 
     routeCodeFindFormGridClickOK(routeCode) {
+        if (this.objectIsEmpty(routeCode)) {
+            return;
+        }
         this.getRouteCodeData(routeCode).then(data => {
             if (data) {
                 if (this.fromCopyPlan) {

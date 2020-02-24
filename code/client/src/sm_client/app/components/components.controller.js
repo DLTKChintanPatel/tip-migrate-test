@@ -1,4 +1,4 @@
-// LINT_TAG E02EB7EDC1C9C6EDDE0EAB0B5FE726FB79F7A4A3343B2B4F48C63FE8DFFADD8D
+// LINT_TAG D399F093EFD80114183CC8C48A0017A73BFA1C102ACC34756D8FD6C3D5B3093
 /**
  * Base controller class
  */
@@ -79,7 +79,7 @@ class ComponentController {
          */
         $scope.checkBoxToggled = function (e) {
             $log.info(e);
-            if (e.value == undefined) {
+            if (e.value == undefined || !e.event) {
                 /**
                  * Return - in this case, else we get into a loop
                  *  and go out of stack.
@@ -980,6 +980,35 @@ class ComponentController {
         });
     }
 
+    flashSelectedGridConfig(gridContainer, pageScope) {
+        let self = pageScope;
+        let newConfig = {
+            "configName":   "",
+            "configPk":     0,
+            "canEdit":      true,
+            "hasSecGroups": true
+        };
+        //Update the map with changed configuration
+        delete self.configListMap[gridContainer][newConfig.configPk];
+        self.configListMap[gridContainer][newConfig.configPk] = newConfig;
+        self.selectedGridLayoutConfig[gridContainer] = angular.copy(newConfig);
+
+        self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function(x) {
+            if (x.value !== newConfig.configPk) {
+                return x;
+            }
+        });
+
+        self.gridConfigList[gridContainer].push({
+            "value": self.selectedGridLayoutConfig[gridContainer].configPk,
+            "text":  self.selectedGridLayoutConfig[gridContainer].configName
+        });
+        //Update the selectbox datasource
+        self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
+        //Set current config as active in select box
+        self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
+    }
+
     saveTreeListConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
         angular.element('#' + gridContainer + 'Config').modal('hide');
         angular.element('#' + gridContainer + 'SavePrompt').modal('hide');
@@ -1132,7 +1161,7 @@ class ComponentController {
         }
     }
 
-    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
+    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss am/pm) with no milliseconds and a correct 12 hour date
     dateToFrmtDateDetailedCorrectHours(dateObj) {
         if (dateObj) {
             let date = new Date(dateObj);
@@ -1818,6 +1847,40 @@ class ComponentController {
         };
         let myConfig = angular.merge({}, gridConfig, customGridConfig);
         $("#" + gridId).dxDataGrid(myConfig);
+    }
+
+    // disable changing the validation Icon shown in UI configuration screen
+    disableValidationIcons(elements) {
+        elements.forEach(element => {
+            element.isValidationIconDisabled = true;
+        });
+    }
+
+    openHelpInfo(helpId, self_) {
+        //    Syntax:
+        //    FMCOpenHelp( id, skinName, searchQuery, firstPick )
+        //
+        //    id          - Identifier that was created in Flare. This can be either the identifier name or value. The topic and skin
+        //                  that is associated with the id will be used. If no skin is associated with the id, skinName will be used.
+        //                  Alternatively, id may contain a topic path. In this case, the specified topic will be loaded with the skin
+        //                  that is specified in skinName. Specify null to use the help system's default starting topic.
+        //    skinName    - This is a string indicating the name of the skin to use when opening the help system. Specify null to use
+        //                  the default skin or to use the skin that is associated with id. If a skin is associated with id AND a skin
+        //                  is specified in skinName, skinName will take precedence.
+        //    searchQuery - This is a string indicating the search query used when opening the help system. If a search query is specified,
+        //                  the help system will start with the search pane open and the search query executed. Specify null to open
+        //                  the help system without a search query.
+        //    firstPick   - This is a boolean indicating whether to automatically open the topic from the first search result that is
+        //                  returned by the search query (see searchQuery parameter). Use null if no search query was specified.
+        //
+        let timer = setTimeout(function () {
+            FMCOpenHelp( helpId, null, null, null );
+        }, 5000);
+        self_.timer = timer;
+    }
+
+    cleanHelpTimer(timer) {
+        clearTimeout(timer);
     }
 }
 

@@ -3,14 +3,14 @@
         <div class="col-md-9 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-12">
-                    <label>{{vm.vari[0].PART_NUMBER}} </label> <span> <input type="text" id="partNumber" ng-blur="vm.validatePnWhenCreation()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.gitemMasterPk > 0" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partNumber" capitalize="true" name="partNumber" autocomplete="off"/></span>
+                    <label>{{vm.vari[0].PART_NUMBER}} </label> <span> <input type="text" id="partNumber" maxlength="50" ng-blur="vm.validatePnWhenCreation()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.gitemMasterPk > 0" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partNumber" capitalize="true" name="partNumber" autocomplete="off"/></span>
                 </div>  
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12">
-                            <label>{{vm.vari[0].PART_REVISION}} </label> <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partRevision" capitalize="true" name="none" autocomplete="off"></span>
+                            <label>{{vm.vari[0].PART_REVISION}} </label> <span><input type="text" maxlength="10" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partRevision" capitalize="true" name="none" autocomplete="off"></span>
                         </div>
                     </div>
                 </div>
@@ -24,36 +24,36 @@
                 <div class="col-md-3">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 has-feedback">
-                            <label>{{vm.vari[0].BUYER}} </label> <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partBuyer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.showInfoDrilldownFrom(vm.itemMasterRecord.partBuyer, vm.vari[0].BUYER, vm.enums.INFO_DRILLDOWN_TYPE.BUYER)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span></span>
+                            <label>{{vm.vari[0].BUYER}} </label> <span><input type="text" maxlength="12" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partBuyer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.showInfoDrilldownFrom(vm.itemMasterRecord.partBuyer, vm.vari[0].BUYER, vm.enums.INFO_DRILLDOWN_TYPE.BUYER)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span></span>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 has-feedback">
-                            <label>{{vm.vari[0].PLANNER}} </label> <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partPlanner" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.showInfoDrilldownFrom(vm.itemMasterRecord.partPlanner, vm.vari[0].PLANNER, vm.enums.INFO_DRILLDOWN_TYPE.PLANNER)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span></span>
+                            <label>{{vm.vari[0].PLANNER}} </label> <span><input type="text" maxlength="12" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partPlanner" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.showInfoDrilldownFrom(vm.itemMasterRecord.partPlanner, vm.vari[0].PLANNER, vm.enums.INFO_DRILLDOWN_TYPE.PLANNER)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span></span>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-12">
-                        <label>{{vm.vari[0].DESCRIPTION }} </label> <textarea class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" cols="3" rows="5" ng-model="vm.itemMasterRecord.partDesc"></textarea>
+                        <label>{{vm.vari[0].DESCRIPTION }} </label> <textarea class="form-control" maxlength="240" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" cols="3" rows="5" ng-model="vm.itemMasterRecord.partDesc"></textarea>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].PRODUCT_GROUP }} </label> <span><input ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" type="text" class="form-control" ng-model="vm.itemMasterRecord.prodGroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProdGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label>{{vm.vari[0].PRODUCT_GROUP }} </label> <span><input ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" maxlength="16" type="text" class="form-control" ng-model="vm.itemMasterRecord.prodGroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProdGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].PRODUCT_SUB_GROUP }} </label> <span><input ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" type="text" class="form-control" ng-model="vm.itemMasterRecord.productSubgroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label>{{vm.vari[0].PRODUCT_SUB_GROUP }} </label> <span><input ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" maxlength="10" type="text" class="form-control" ng-model="vm.itemMasterRecord.productSubgroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].DRAWING_NUMBER }} </label> <span><input ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled" ng-change="vm.dataChanged()" type="text" class="form-control" ng-model="vm.itemMasterRecord.drawingNumber" capitalize="true" name="none" autocomplete="off"></span>
+                            <label>{{vm.vari[0].DRAWING_NUMBER }} </label> <span><input ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled" ng-change="vm.dataChanged()" type="text" maxlength="30" class="form-control" ng-model="vm.itemMasterRecord.drawingNumber" capitalize="true" name="none" autocomplete="off"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -72,34 +72,37 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="row margin-btn-rows has-feedback">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].PART_CRITICALITY_CODE }} </label> <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control"  ng-model="vm.itemMasterRecord.partCriticalityCode" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openPartCriticalityForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label>{{vm.vari[0].PART_CRITICALITY_CODE }} </label> <span><input type="text" maxlength="15" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control"  ng-model="vm.itemMasterRecord.partCriticalityCode" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openPartCriticalityForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].UNIT_OF_MEASURE }} </label> <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.unitOfMeasure" name="none" autocomplete="off"></span>
+                            <label>{{vm.vari[0].UNIT_OF_MEASURE }} </label> <span><input type="text" maxlength="4" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.unitOfMeasure" name="none" autocomplete="off"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].COMMODITY_CODE }} </label> <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.commRefNum" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openCommodityCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label>{{vm.vari[0].COMMODITY_CODE }} </label> <span><input type="text" maxlength="81" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.commRefNum" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openCommodityCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].RECEIVING_OPPORUNITY_COUNT }} </label> <span><input type="number" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control"  ng-model="vm.itemMasterRecord.recevingOpportunityCount"></span>
+                            <label>{{vm.vari[0].RECEIVING_OPPORUNITY_COUNT }} </label> <span><input type="number" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"  max="9999" min="0" class="form-control"  ng-model="vm.itemMasterRecord.recevingOpportunityCount"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].PART_STANDARD_COST }} </label> <span><input type="number" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control"  ng-model="vm.itemMasterRecord.partStdCost"></span>
+                            <label>{{vm.vari[0].PART_STANDARD_COST }} </label>
+                             <span>
+                                <div dx-number-box="{min:-99999999999, max:99999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.partStdCost" class="form-control margin-btn-rows"></div>
+                            </span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" style="margin-top: 30px">
                         <div class="col-md-12 col-sm-12">
                             <label>{{vm.vari[0].END_USE_PART_NUMBER}} </label><span><input type="text"
                                     class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
-                                    ng-model="vm.itemMasterRecord.modelNumber" name="none" autocomplete="off"></span>
+                                    ng-model="vm.itemMasterRecord.modelNumber" name="none" maxlength="50" autocomplete="off"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -109,7 +112,7 @@
                                     <label>{{vm.vari[0].ITEM_CLASS_CODE}} </label><span><input type="text"
                                             class="form-control" ng-disabled="vm.isScreenReadOnly"
                                             ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.classCode"
-                                            capitalize="true" name="none" autocomplete="off"></span>
+                                            capitalize="true" name="none" maxlength="6" autocomplete="off"></span>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -118,7 +121,7 @@
                                             class="form-control"
                                             ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled"
                                             ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.invCode"
-                                            capitalize="true" name="none" autocomplete="off"></span>
+                                            capitalize="true" name="none" maxlength="40" autocomplete="off"></span>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -128,7 +131,7 @@
                                             ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled"
                                             ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.partGroup"
                                             capitalize="true" name="none" autocomplete="off"><span
-                                            ng-click="vm.openPartGroupForm()" ng-disabled="vm.isScreenReadOnly"
+                                            ng-click="vm.openPartGroupForm()" maxlength="20" ng-disabled="vm.isScreenReadOnly"
                                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                                 </div>
@@ -139,7 +142,7 @@
                                             class="form-control" ng-disabled="vm.isScreenReadOnly"
                                             ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.factoryCode"
                                             capitalize="true" name="none" autocomplete="off"><span
-                                            ng-click="vm.openFactoryForm()" ng-disabled="vm.isScreenReadOnly"
+                                            ng-click="vm.openFactoryForm()" maxlength="10" ng-disabled="vm.isScreenReadOnly"
                                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                                 </div>
@@ -152,7 +155,7 @@
                             <label>{{vm.vari[0].ROUTE_CODE}} </label><span><input id="routeCode" type="text"
                                     ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
                                     ng-model="vm.itemMasterRecord.routeCodeSn" capitalize="true" name="routeCode"
-                                    autocomplete="off"><span ng-click="vm.openRouteFindForm()"
+                                    maxlength="32" autocomplete="off"><span ng-click="vm.openRouteFindForm()"
                                     ng-disabled="vm.isScreenReadOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
@@ -160,7 +163,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].ROUTING_NUMBER}} </label><span><input id="routeNumber" type="number"
+                            <label>{{vm.vari[0].ROUTING_NUMBER}} </label><span><input id="routeNumber" type="number" max="999999999" min="0"
                                     ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
                                     ng-model="vm.itemMasterRecord.routeNumber"></span>
                         </div>
@@ -168,7 +171,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
                             <label>{{vm.vari[0].NATIONAL_STOCK_NUMBER}} </label><span><input type="text"
-                                    ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
+                                    maxlength="15" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
                                     ng-model="vm.itemMasterRecord.nationalStockNumber" capitalize="true" name="none"
                                     autocomplete="off"></span>
                         </div>
@@ -179,6 +182,7 @@
                                 <input type="checkbox"
                                     ng-change="vm.manufacturingPlanRequiredChanged()"
                                     ng-model="vm.domain.headerData.manufacturingPlanRequired"
+                                    ng-disabled="vm.isScreenReadOnly"
                                     ng-true-value="'yes'" 
                                     ng-false-value="'no'">{{vm.vari[0].MANUFACTURING_PLAN_REQUIRED_FIELD}}
                             </label>
@@ -200,6 +204,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
                                 <label><span><input type="checkbox" ng-change="vm.dataChanged()"
+                                        ng-disabled="vm.isScreenReadOnly"
                                         ng-model="vm.itemMasterRecord.limitEditUserToChangeInventoryStatusOnly"
                                         ng-true-value="'T'" ng-false-value="'F'">{{vm.vari[0].LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY}}</span></label>
                             </div>
@@ -219,38 +224,23 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-10">
                                 <label>{{vm.vari[0].LIFE_CYCLE_DURATION }} </label><br>
-                                <input type="number"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       class="form-control"
-                                       ng-model="vm.itemMasterRecord.lifeCycleDuration">
+                                <div dx-number-box="{min:-9999999999, max:9999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.lifeCycleDuration" class="form-control margin-btn-rows"></div>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].SHELF_LIFE_DAYS}} </label><br>
-                                <input type="number" class="form-control"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       ng-model="vm.itemMasterRecord.shelfLife">
+                                <div dx-number-box="{min:-9999999999, max:9999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLife" class="form-control margin-btn-rows"></div>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].SHELF_LIFE_WARNING_DAYS}} </label><br>
-                                <input type="number"
-                                       class="form-control"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       ng-model="vm.itemMasterRecord.shelfLifeWarningDays">
+                                <div dx-number-box="{min:-9999999999, max:9999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLifeWarningDays" class="form-control margin-btn-rows"></div>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].SHELF_LIFE_DAYS_WIP}} </label><br>
-                                <input type="number"
-                                       class="form-control"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       ng-model="vm.itemMasterRecord.shelfLifeDaysWip">
+                                <div dx-number-box="{min:-9999999999, max:9999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLifeDaysWip" class="form-control margin-btn-rows"></div>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -268,8 +258,8 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-10">
                                 <label>{{vm.vari[0].DAYS_PAST_MANUFACTURE_TO_WARN }} </label><br>
-                                <input type="number"
-                                       ng-disabled="vm.isScreenReadOnly"
+                                <input type="number" max="999999999" min="0"
+                                       ng-disabled="vm.isScreenReadOnly" 
                                        ng-change="vm.dataChanged()"
                                        class="form-control"
                                        ng-model="vm.itemMasterRecord.warnDaysPastManufacture">
@@ -291,15 +281,11 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].ROOM_LIFE_MINUTES}} </label><br>
-                                <input type="number"
-                                       class="form-control"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       ng-model="vm.itemMasterRecord.roomLifeMinutes">
+                                <div dx-number-box="{min:-9999999999, max:9999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.roomLifeMinutes" class="form-control margin-btn-rows"></div>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].ROOM_LIFE_WARNING_MINUTES}} </label><br>
-                                <input type="number"
+                                <input type="number" max="999999999" min="0"
                                        class="form-control"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
@@ -309,7 +295,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].COOLER_LIFE_MINUTES}} </label><br>
-                                <input type="number"
+                                <input type="number" max="999999999" min="0"
                                        class="form-control"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
@@ -317,7 +303,7 @@
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].COOLER_LIFE_WARNING_MINUTES}} </label><br>
-                                <input type="number"
+                                <input type="number" max="999999999" min="0"
                                        class="form-control"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
@@ -327,7 +313,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].MINIMUM_WARMUP_MINUTES}}</label><br>
-                                <input type="number" class="form-control"
+                                <input type="number" class="form-control" max="999999999" min="0"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
                                        ng-model="vm.itemMasterRecord.minimumWarmupMinutes">
@@ -336,7 +322,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].REQUALIFICATION_LIMIT}} </label><br>
-                                <input type="number"
+                                <input type="number" max="999999999" min="0"
                                        class="form-control"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
@@ -393,7 +379,7 @@
                 <span style="padding:0 !important">{{vm.vari[0].REVISION}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].REVISED_BY }} </label>  <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.whoModified" readonly name="none" autocomplete="off">
+                        <label>{{vm.vari[0].REVISED_BY }} </label>  <span><input type="text" maxlength="8" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.whoModified" readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -403,7 +389,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].BUSINESS_UNIT }} </label> <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.businessUnit" readonly name="none" autocomplete="off"></span>
+                        <label>{{vm.vari[0].BUSINESS_UNIT }} </label> <span><input type="text" maxlength="3" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.businessUnit" readonly name="none" autocomplete="off"></span>
                     </div>
                 </div>
             </div>
@@ -496,7 +482,7 @@
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
                             <label>{{vm.vari[0].MSDS_NUMBER}}</label> <span><input type="text"
-                                    ng-disabled="vm.isScreenReadOnly"
+                                    ng-disabled="vm.isScreenReadOnly" maxlength="10" 
                                         ng-change="vm.dataChanged()" class="form-control"
                                         ng-model="vm.itemMasterRecord.msdsNumber" capitalize="true" name="none"
                                         autocomplete="off"></span>

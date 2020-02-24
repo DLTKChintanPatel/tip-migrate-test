@@ -280,6 +280,10 @@ class LinkedNcCreationPromptController {
                         "lotCode":      this.serialList[j].lotCode,
                         "traceCode":    this.serialList[j].traceCode,
                     };
+                    if (this.parentModule == 'RI') {
+                        serialMasterRecord.modLinkTransactSn = this.serialList[j].riTransactSn;
+                        serialMasterRecord.modLinkFrom = this.parentModule;
+                    }
                     serialMaster.push(serialMasterRecord);
                 }
             }
@@ -294,6 +298,10 @@ class LinkedNcCreationPromptController {
                     "lotCode":      this.serialList[j].lotCode,
                     "traceCode":    this.serialList[j].traceCode,
                 };
+                if (this.parentModule == 'RI') {
+                    serialMasterRecord.modLinkTransactSn = this.serialList[j].riTransactSn;
+                    serialMasterRecord.modLinkFrom = this.parentModule;
+                }
                 serialMaster.push(serialMasterRecord);
             }
         }

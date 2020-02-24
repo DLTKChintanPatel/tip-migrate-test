@@ -1,9 +1,14 @@
-// LINT_TAG CE98F3F82E7F36D2A43E7B2F1F10EE5C87805A7EF49E522829EB9CCA4722D04D
+// LINT_TAG 13FAF02C175C4835193A705EAA481A94CA3FB7850F9E98DAB4C05B1E019934AF
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    gridDoubleClick
+} from '../../../../../grid/grid.controller';
 
 class caEscalationListController extends caEscalationController {
     constructor(caEscalationListService, dataService, $state, caescalationdomain, $stateParams, $q, $scope, $timeout) {
@@ -17,7 +22,8 @@ class caEscalationListController extends caEscalationController {
         this.domain.escalationDataEdited = false;
         this.domain.disabledNavigationBar = false;
         this.EscalationListGridData = [];
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = 'caEscalationListContainer';
+        this.caEscalationListGenericName = this.enums.CA_ESCALATION_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         var self = this;
@@ -67,23 +73,32 @@ class caEscalationListController extends caEscalationController {
         gridConfig.bindingOptions = {
             'dataSource': 'vm.results',
         };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e, true);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && self.domain.selectedEscalation == null) {
                 e.component.selectRowsByIndexes(0);
                 self.domain.selectedEscalationIndex = 0;
                 self.domain.selectedEscalation = (self.domain.EscalationList && self.domain.EscalationList.length > 0) ? self.domain.EscalationList[0] : {};
-            } else {
-                // if (self.domain.EscalationList.length > 0) {
+            } else if (keys.length == 0) {
                 e.component.selectRowsByIndexes(self.domain.EscalationList.indexOf(self.domain.selectedEscalation));
                 self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(self.domain.selectedEscalation);
                 self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(self.domain.selectedEscalation)];
-                //}
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
             self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.selectedRowsData[0]);
             self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(e.selectedRowsData[0])];
         };
@@ -96,6 +111,12 @@ class caEscalationListController extends caEscalationController {
                 self.domain.selectedEscalation = e.data;
             }
         };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.caEscalationListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.caEscalationListGenericName, self.gridConfigList, self.vari[0], false);
+        };
+
         return gridConfig;
     }
 
@@ -104,7 +125,7 @@ class caEscalationListController extends caEscalationController {
             {
                 "alignment": 'center',
                 "dataField": 'canumber',
-                "caption":   lang.NCNUMBER,
+                "caption":   lang.CA_NUMBER,
             },
             {
                 "alignment": 'center',
@@ -119,7 +140,7 @@ class caEscalationListController extends caEscalationController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'dateResponseReceived',
+                "dataField": 'caDateReq',
                 "dataType":  'date',
                 "caption":   lang.DATE_RESPONSE_DUE,
             },

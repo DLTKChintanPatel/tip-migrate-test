@@ -1,4 +1,4 @@
-// LINT_TAG 4C38A0A98BB3ABE01493B051C7C43E2B190732C8DE22C01DA63062C2FF67DC15
+// LINT_TAG DBE40EFBFB56DD1FF891871BD3D455ACD81B8C37DA658F44506F489085ED8802
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -88,6 +88,12 @@ class TraceableBOMController extends ComponentController {
                 this.springlogout();
             }
         } );
+
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
+        }
+        this.domain.isScreenReadOnly = this.domain.accessType != 'E';
+
         this.initAttachmentBars();
     }
 
@@ -439,7 +445,7 @@ class TraceableBOMController extends ComponentController {
             "ulMemoTextEdited": this.domain.memoTextEdited,
             "businessUnit":     this.userData.businessUnit,
             "copyUlsn":         this.domain.copyUlsn || null,
-            "rstatusToggle":    true
+            "rStatusToggle":    true
         };
 
         return this.traceableBOMService.updateTraceableBOM(params).then(data => {
@@ -485,7 +491,7 @@ class TraceableBOMController extends ComponentController {
     }
 
     loadUlMemoText (element) {
-        $(element).attr('contenteditable', !this.isScreenReadOnly &&  this.domain.currentSelectedRecord ? true : false); //this.domain.newRecord
+        $(element).attr('contenteditable', !this.domain.isScreenReadOnly &&  this.domain.currentSelectedRecord ? true : false); //this.domain.newRecord
 
         var deferred = this.$q.defer();
         // crit instruction
@@ -627,10 +633,10 @@ class TraceableBOMController extends ComponentController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isScreenReadOnly || !vm.domain.currentSelectedRecord';
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.memoText',
-            "readOnly": 'vm.isScreenReadOnly || !vm.domain.currentSelectedRecord',
+            "readOnly": 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord',
             "disabled": 'false'
         };
         return editorConfig;
@@ -640,10 +646,10 @@ class TraceableBOMController extends ComponentController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        editorConfig.readOnly = 'vm.isScreenReadOnly || !vm.domain.currentSelectedRecord';
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.memoText',
-            "readOnly": 'vm.isScreenReadOnly || !vm.domain.currentSelectedRecord',
+            "readOnly": 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord',
             "disabled": 'false'
         };
         return editorConfig;

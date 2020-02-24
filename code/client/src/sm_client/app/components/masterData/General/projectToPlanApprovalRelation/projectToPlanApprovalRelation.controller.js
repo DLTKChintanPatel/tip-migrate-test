@@ -1,4 +1,4 @@
-// LINT_TAG DBCDAC80E588E0F0DE291D7E8223D1B69AC5A990069227CCFEFC46BD28CFA2A7
+// LINT_TAG 74A84BE53E79DBC256C82BB731C172A7CA9A2D6669D7BC70B11BA9C691AA18A2
 'use strict';
 
 import ComponentController from '../../../components.controller';
@@ -21,6 +21,24 @@ class ProjectToPlanApprovalRelationController extends ComponentController {
         } else {
             this.domain.isScreenReadOnly = false;
         }
+
+        let self = this;
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     showWarningMessage(msg, decision) {

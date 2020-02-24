@@ -1,4 +1,4 @@
-// LINT_TAG B9E5F2C243DF61EFAAE19946126170D5EFEBE9BF81C6BDFD4DA2A959EAD58BC3
+// LINT_TAG 9FC653647AFBC46596E34B5719C5A059BD8119AAE21A659DD5D22A6E3C5BFC40
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -10,6 +10,7 @@ class mdRoutingListController extends mdRoutingController {
         super( dataService, mdroutingdomain, mdroutingListservice, $state, $stateParams, $q, $scope, $timeout, $compile );
         this.domain = mdroutingdomain;
         this.Scope = $scope;
+        this.$timeout = $timeout;
         $scope.name = "mdRoutingList";
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
@@ -36,6 +37,8 @@ class mdRoutingListController extends mdRoutingController {
             self.changeSelectedRow();
         });
 
+        this.doubleClicked = false;
+
         this.activate();
     }
 
@@ -58,8 +61,13 @@ class mdRoutingListController extends mdRoutingController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
+        const defaultContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            defaultContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 &&  self.domain.selectedRouting == null) {
                 e.component.selectRowsByIndexes( 0 );
@@ -68,12 +76,15 @@ class mdRoutingListController extends mdRoutingController {
                 self.getRouteCodeData(self.domain.selectedRouting, false);
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
             self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.selectedRowsData[0]);
             self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];
             self.domain.isRouteReadOnly = self.domain.selectedRouting.planNumber > 0;
-            self.getRouteCodeData(self.domain.selectedRouting, false);
+            self.getRouteCodeDataIfNotDoubleClicked();
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -82,12 +93,21 @@ class mdRoutingListController extends mdRoutingController {
             self.domain.selectedRouting = e.data;
 
             if (gridDoubleClick(e)) {
+                self.doubleClicked = true;
                 self.getRouteCodeData(self.domain.selectedRouting, true);
             } else {
-                self.getRouteCodeData(self.domain.selectedRouting, false);
+                self.getRouteCodeDataIfNotDoubleClicked();
             }
         };
         return gridConfig;
+    }
+
+    getRouteCodeDataIfNotDoubleClicked() {
+        this.$timeout(() => {
+            if (!this.doubleClicked) {
+                this.getRouteCodeData(this.domain.selectedRouting, false);
+            }
+        }, 310); // since double click counts if user clicks twice within 300ms
     }
 
     changeSelectedRow () {

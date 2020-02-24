@@ -41,7 +41,7 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input type="text" class="form-control input" list="partNumberMRUList"  ng-model="vm.dataObject.mdPartNumber"  capitalize="true" name="none" autocomplete="off"/>
+                    <input type="text" maxlength="50" class="form-control input" list="partNumberMRUList"  ng-model="vm.dataObject.mdPartNumber"  capitalize="true" name="none" autocomplete="off"/>
                     <datalist id="partNumberMRUList">
                         <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
@@ -236,11 +236,11 @@
         <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="taskName">{{vm.vari[0].TASK_NAME}}</label>
-                    <input type="text" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.dataObject.taskName">
+                    <input type="text" maxlength="60" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.dataObject.taskName">
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="planningGroup">{{vm.vari[0].PLANNING_GROUP}}</label>
-                    <input type="text" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.dataObject.planningGroup">
+                    <input type="text" maxlength="30" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.dataObject.planningGroup">
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="priority">{{vm.vari[0].PRIORITY}}</label>

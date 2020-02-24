@@ -1,4 +1,4 @@
-// LINT_TAG 1207BD5063650AD69ADB15A62608C4C46E9D963B8C7B925C0DFDC3D610383A64
+// LINT_TAG 1949DE438C1C12282BBA78D995087D1FF437400C53076E4E731F559A67B1DFB2
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -23,6 +23,25 @@ class GTMasterGridViewController extends GTMasterController {
         this.gridListContainer = this.enums.GT_MASTER_LIST_GRID_CONTAINER;
         this.gridListGenericName = this.enums.GT_MASTER_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
+        this.gtTypeList = [ '' ];
+        this.stockroomList = [ '' ];
+
+        this.getStockRoomLocation();
+
+        this.addCol = {};
+        this.addCol.gtTypeStockroom = {
+            "display":        true,
+            "gtType":         this.userData.gtData.gtype,
+            "stockroom":      this.userData.gtData.stockRoom,
+            "gtTypeList":     this.gtTypeList,
+            "stockroomList":  this.stockroomList,
+            "gtTypeLabel":    'GTYPE',
+            "stockroomLabel": 'STOCK_ROOM'
+        };
+        this.addCol.active = {
+            "display": 'ACTIVE',
+            "val":     true
+        };
 
         this.queryArg = {
             "queryType":    'GT_MS',
@@ -30,7 +49,8 @@ class GTMasterGridViewController extends GTMasterController {
             "useDefault":   true,
             "loadFunction": this.loadGTMasterData,
             "autoLoad":     true,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         let self = this;
@@ -52,6 +72,88 @@ class GTMasterGridViewController extends GTMasterController {
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
     }
+
+    getStockRoomLocation () {
+        this.gtStockRoomListWithDups = [];
+        let gtStockRoomList = [];
+        let request = {
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getToolTypeToStockRoom(request)
+            .then(data => {
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
+                } else {
+                    this.gtStockRoomListWithDups = data.data.gtAccess; // list of AcGtAccess records
+                    this.stockRoomMap = {};
+                    for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
+                        let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
+                        if (!this.stockRoomMap[key]) {
+                            this.stockRoomMap[key] = [];
+                            gtStockRoomList.push(this.gtStockRoomListWithDups[i]);
+                            this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+                        } else {
+                            this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+                        }
+                    }
+                    for (let i = 0; i < gtStockRoomList.length; i++) {
+                        let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
+                        gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
+                    }
+                    this.gtStockRoomList = gtStockRoomList;
+                    for (let item of this.gtStockRoomList) {
+                        if (this.gtTypeList.indexOf(item.gtype) == -1) {
+                            this.gtTypeList.push(item.gtype);
+                        }
+                        if (this.stockroomList.indexOf(item.stockRoom) == -1) {
+                            this.stockroomList.push(item.stockRoom);
+                        }
+                    }
+                }
+            });
+    }
+
+    //     loadAllGtAccessTypeOnceToCheckAccess() {
+    //     this.gtMenuItemArray = [];
+    //     let menuAccessArray = [];
+    //     this.gtStockRoomList.forEach((stockRel) =>{
+    //         menuAccessArray.push(this.getGtMenuItemAccess(stockRel));
+    //     });
+    //     let self = this;
+    //     Promise.all( menuAccessArray ).then( function () {
+    //         if (self.gtMenuItemArray.length > 0) {
+    //             self.disableGT = false;
+    //         } else {
+    //             self.disableGT = true;
+    //         }
+    //     } );
+    // }
+
+    // getGtMenuItemAccess(selectedStockRoom) {
+    //     var deferred = this.$q.defer();
+    //     let request = {
+    //         "businessUnit": this.userData.businessUnit,
+    //         "gtsnGroup":    selectedStockRoom.gtsnGroup
+    //     };
+    //     return this.dataService.getGtMenuItemAccess(request)
+    //         .then(data => {
+    //             if (!data.data.message && Object.keys(data.data.menuItemAccess).length > 0) {
+    //                 this.gtMenuItemArray.push(data.data.menuItemAccess);
+    //             }
+    //             deferred.resolve([]);
+    //         });
+    // }
+
+    // loadMenuItemAccessByStockRoom(updateGtFlag = false) {
+    //     if (this.selectedStockRoom) {
+    //         this.userData.gtData.gtype = this.selectedStockRoom.gtype;
+    //         this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom;
+    //         // this.userData.gtData.gtTypeDesc = this.selectedStockRoom.gtTypeDesc;
+    //         // this.userData.gtData.stockRoomDesc = this.selectedStockRoom.stockRoomDesc;
+    //         // this.userData.gtData.gtPwadmin = null;
+    //         this.updateMenuAccessMapForGt(this.selectedStockRoom, updateGtFlag);
+    //     }
+    // }
 
     queryGtMaster(params) {
         return this.dataService.queryGtMaster( params ).then( result => result.data );
@@ -145,9 +247,10 @@ class GTMasterGridViewController extends GTMasterController {
         }
         let self = this;
         if (params && this.userData && this.userData.gtData) {
-            params.stockRoom = this.userData.gtData.stockRoom;
-            params.toolType = this.userData.gtData.gtype;
-            params.rStatus = self.domain.activeRecords ? 'A' : 'I';
+            if (qsource == 'QB') {
+                params.stockRoom = this.userData.gtData.stockRoom;
+                params.toolType = this.userData.gtData.gtype;
+            }
             this.queryGtMaster(params).then(data => {
                 $log.info("loadGTMasterData results: ", data);
                 if (data.message) {

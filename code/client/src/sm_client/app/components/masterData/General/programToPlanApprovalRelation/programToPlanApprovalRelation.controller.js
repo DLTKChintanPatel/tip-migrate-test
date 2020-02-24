@@ -1,4 +1,4 @@
-// LINT_TAG 5D339AB35C243753D5B4AE6C3E7B1CB1D2A244A9B5684BC1E4A5FBBDB592B649
+// LINT_TAG 3ADF0FF9CF78DFACA385D67A30D7F6579537101463EA3CC4EFA2453FFA0327D6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19,7 +19,27 @@ class ProgramToPlanApprovalRelationController extends ComponentController {
 
         if ( this.userData.menuAccessMap.MDfrmProgramToPlanAprovalRelation953.accessType == "V" || !this.userData.menuAccessMap.MDfrmProgramToPlanAprovalRelation953.accessType ) {
             this.domain.screenIsViewOnly = true;
+        } else {
+            this.domain.screenIsViewOnly = false;
         }
+
+        let self = this;
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     showWarningMessage(msg, decision) {
@@ -33,7 +53,7 @@ class ProgramToPlanApprovalRelationController extends ComponentController {
     navigateToPlanApprovalRelTab() {
         this.$state.go('app.programtoplanapprovalrelation.programtoplanapprovalrelationformview');
     }
-    
+
     //navigation
     prevRecord() {
         let currentRecordIndex = this.domain.originalProgramCodeGridData.indexOf(this.domain.currentSelectedProgramCodeRecord);
@@ -70,7 +90,7 @@ class ProgramToPlanApprovalRelationController extends ComponentController {
             this.setRecord();
         }
     }
-    
+
     setRecord() {
         this.domain.currentSelectedProgramCodeRecord = this.domain.originalProgramCodeGridData[this.domain.currentProgramCodeRecordIndex];
         this.Scope.$broadcast('PROGRAM_CODE_RECORD_CHANGED');
@@ -85,6 +105,5 @@ class ProgramToPlanApprovalRelationController extends ComponentController {
         let currentRecordIndex = this.domain.originalProgramCodeGridData.indexOf(this.domain.currentSelectedProgramCodeRecord);
         return !this.domain.relationDataEdited && this.domain.originalProgramCodeGridData.length && currentRecordIndex != -1 && currentRecordIndex;
     }
-
 }
 export default ProgramToPlanApprovalRelationController;

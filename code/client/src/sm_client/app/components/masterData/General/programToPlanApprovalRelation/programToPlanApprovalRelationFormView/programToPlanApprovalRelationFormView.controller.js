@@ -1,4 +1,4 @@
-// LINT_TAG 454147D1174CD0DDA7572CAF4BAC12EC0042D46FF90E588F72C48E20223A5E6
+// LINT_TAG 7225C5E7B2C54E54383018C51826B1E38D9C99AEEE4BF985E5A64EDFE0122B70
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
@@ -142,7 +142,7 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -160,7 +160,7 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                                     self.domain.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridLoginIdFindForm(${options.rowIndex})">`;

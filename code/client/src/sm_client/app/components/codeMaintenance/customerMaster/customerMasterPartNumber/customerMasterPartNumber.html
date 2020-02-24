@@ -45,10 +45,10 @@
                                 <label>{{vm.vari[0].CUSTOMER}}</label>
                             </div> 
                             <div class="col-sm-12 col-md-4">
-                                <input id="custNum" type="text" class="form-control" ng-model="vm.dispData.customerNumber" readonly>
+                                <input id="custNum" maxlength="30" type="text" class="form-control" ng-model="vm.dispData.customerNumber" readonly>
                             </div>
                             <div class="col-sm-12 col-md-8">
-                                <input id="custName" type="text" class="form-control" ng-model="vm.dispData.customerName" readonly>
+                                <input id="custName" maxlength="80" type="text" class="form-control" ng-model="vm.dispData.customerName" readonly>
                             </div>
                         </div>
                         <div class="col-xs-12 col-sm-6 col-md-5"> 
@@ -151,23 +151,23 @@
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
-                                    <input id="roStartSer" type="text" class="form-control" ng-model="vm.dispData.pStartingSerialNumber" readOnly>
+                                    <input id="roStartSer" maxlength="40" type="text" class="form-control" ng-model="vm.dispData.pStartingSerialNumber" readOnly>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <label>{{vm.vari[0].LAST_SERIAL_NUMBER_USED}}</label>
-                                    <input id="roLastSer" type="text" class="form-control" ng-model="vm.dispData.pLastSerialNumberUsed" readOnly>
+                                    <input id="roLastSer" maxlength="40" type="text" class="form-control" ng-model="vm.dispData.pLastSerialNumberUsed" readOnly>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <label>{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
-                                    <input id="roEndSer" type="text" class="form-control" ng-model="vm.dispData.pEndingSerialNumber" readOnly>
+                                    <input id="roEndSer" maxlength="40" type="text" class="form-control" ng-model="vm.dispData.pEndingSerialNumber" readOnly>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <label>{{vm.vari[0].PART_FAMILY}}</label>
-                                    <input id="roPartFam" type="text" class="form-control" ng-model="vm.dispData.pPartFamily" readOnly>
+                                    <input id="roPartFam" maxlength="50" type="text" class="form-control" ng-model="vm.dispData.pPartFamily" readOnly>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <label>{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
-                                    <input id="roPatFormat" type="text" class="form-control" ng-model="vm.dispData.pPatternNumber" readonly>
+                                    <input id="roPatFormat" maxlength="40" type="text" class="form-control" ng-model="vm.dispData.pPatternNumber" readonly>
                                 </div>
                             </fieldset>
                         </div>
@@ -176,7 +176,7 @@
                 
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" ng-if="!vm.dispData.ro" ng-disabled="!vm.dataEdited" ng-click="vm.custPartSerialClickSave()">{{vm.vari[0].SAVE}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-if="!vm.dispData.ro" ng-click="vm.custPartSerialClickSave()">{{vm.vari[0].SAVE}}</button>
                 <button type="button" class="btn-sm btn-primary" ng-mousedown="vm.setCancelling()" ng-click="vm.custPartSerialClickCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>

@@ -1,3 +1,4 @@
+// LINT_TAG 7CB663DD256515569D839304CE17F456727D75FE111D8A46C0791A1C30AEF355
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -17,7 +18,7 @@ class WOSerialNumbersController extends MasterDataController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.woSerialNumbersGridContainer = 'woSerialNumbersGridContainer';
         this.woSerialNumbersGridCanEdit = this.gridCanEdit;
-        
+
         var self = this;
         if ( this.vari ) {
             this.woSerialNumbersGridConfig = this.listGetGridConfig( this );
@@ -53,7 +54,7 @@ class WOSerialNumbersController extends MasterDataController {
         this.activate();
     }
 
-    activate(){
+    activate() {
         super.activate();
         this.getWoSerialNumbers();
     }
@@ -83,11 +84,13 @@ class WOSerialNumbersController extends MasterDataController {
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding':   'vm.gridcanedit',
         };
-        gridConfig.onContentReady = ( e ) => {
 
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e, true);
         };
         gridConfig.onSelectionChanged = ( e ) => {
- 
+
         };
         gridConfig.onRowClick = ( e ) => {
 
@@ -101,27 +104,24 @@ class WOSerialNumbersController extends MasterDataController {
         return gridConfig;
     }
 
-
-    getWoSerialNumbers(){
-        if(this.domain.selectedListRow) {
+    getWoSerialNumbers() {
+        if (this.domain.selectedListRow) {
             let request = {
-                "workOrder": this.domain.selectedListRow.workOrder,
+                "workOrder":    this.domain.selectedListRow.workOrder,
                 "businessUnit": this.userData.businessUnit
-            }
+            };
 
             this.woSerialNumbersService.getWoSerialNumbers(request)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        self.$state.go('error', { data: data.message });
-                    } 
-                    else{
+                        self.$state.go('error', { "data": data.message });
+                    } else {
                         this.woSerialNumbersGridData = data.snTransCurrList;
                     }
-            });
+                });
         }
     }
-  
 }
 
 export default WOSerialNumbersController;

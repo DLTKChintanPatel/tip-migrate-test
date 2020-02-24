@@ -1,4 +1,4 @@
-// LINT_TAG FEC4CF09EBC8EBBA50B70B984060BFB8E4AF645952DF696136327C85115E208E
+// LINT_TAG C709538F1CD2D0074E021AC6360080922BF382953CB1154AA09B26B37EAEE778
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -463,6 +463,12 @@ class GridController {
                 for ( let i = 0; i < columns.length; i++ ) {
                     columns[i].index = columns[i].visibleIndex;
                 }
+            },
+            "onRowScroll": (e) => {
+                console.info( 'onRowScroll super' );
+                var scrollable = e.component.getView('rowsView')._scrollable;
+                var selectedRowElements = e.component.element().find('tr.dx-selection');
+                scrollable.scrollToElement(selectedRowElements);
             }
         };
         DevExpress.ui.dxTreeView.defaultOptions( {
@@ -585,6 +591,7 @@ export function getToolBarConfig ( thisGrid, pageScope, gridContainer, genericCo
                 "icon":    "clearformat",
                 "onClick": function ( e ) {
                     dataGrid.clearFilter();
+                    pageScope.flashSelectedGridConfig(gridContainer, pageScope);
                 }
             }
         },

@@ -1,4 +1,4 @@
-// LINT_TAG A46C2A402EC32BE3A034A23F7DC44659979660BB53566CE00AFBF716AEAE2160
+// LINT_TAG 8C62FAAD89EDD45F068DCB764C6D583956F37DE5420C026D33D9606543A189F8
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -917,6 +917,9 @@ class CheckInTransactionController extends ComponentController {
         if (selectedRows && selectedRows[0]) {
             openMaintenanceDetails(this, selectedRows[0]);
         }
+    }
+
+    maintenanceDetailCallback(newInterval) {
     }
 
     getEditorConfigCheckOut() {

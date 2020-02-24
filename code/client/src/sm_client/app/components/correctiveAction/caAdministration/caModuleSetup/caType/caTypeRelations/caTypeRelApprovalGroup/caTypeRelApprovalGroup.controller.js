@@ -1,4 +1,4 @@
-// LINT_TAG 93FD94CFB802F2F29E0AED8B22040E8E22599F6CFADDC46B0E20C2949C0E9DCA
+// LINT_TAG AC94D48326838E7031A151271E14DFBBE5C7C043AB53DB9A28BE43CAE94EDED9
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -29,7 +29,8 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
         this.isAddingApprovalGroupRelation = true;
-        this.gridContainer = "caTypeRelApprovalGroup";
+        this.gridContainer = this.enums.CA_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName = this.enums.CA_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
         if (this.userData.menuAccessMap.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
@@ -86,8 +87,10 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
             "dataSource": 'vm.results'
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !self.selectedRelationIndex) {
@@ -121,11 +124,13 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                 self.disableDeleteButton = true;
                 e.component.columnOption("groupId", "allowEditing", false);
                 e.component.columnOption("asmntOrder", "allowEditing", false);
+                e.component.columnOption("asmntOrder", "cssClass", "readOnly");
                 e.component.columnOption("locateCode", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
                 e.component.columnOption("groupId", "allowEditing", true);
                 e.component.columnOption("asmntOrder", "allowEditing", true);
+                e.component.columnOption("asmntOrder", "cssClass", "");
                 e.component.columnOption("locateCode", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
@@ -257,6 +262,11 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
             //         self.domain.relationDataEdited = true;
             //     };
             // }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridContainerGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridContainer, self.gridContainerGenericName, self.gridConfigList, self.vari[0]);
         };
 
         return gridConfig;

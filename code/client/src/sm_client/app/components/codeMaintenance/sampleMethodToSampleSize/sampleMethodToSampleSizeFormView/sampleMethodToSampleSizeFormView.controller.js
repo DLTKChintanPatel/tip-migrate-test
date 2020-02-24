@@ -1,4 +1,4 @@
-// LINT_TAG 470659ECB9168020B54999F6C8F5458F7A0EF73BEB7472CA320F0BDFBA73DC1C
+// LINT_TAG 79C15FB8CF50A153266932DAB6D5A922A339C3A45F1A374DE34C5AB706798972
 'use strict';
 import $log from 'hlog';
 import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller';
@@ -42,7 +42,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
     }
 
     changeRecordTo(record) {
-        this.gridcanedit = !this.screenReadOnly && record.tipDefault != 'T';
+        this.gridcanedit = !this.domain.screenReadOnly && record.tipDefault != 'T';
         let params = {
             "planCode":     record.planCode,
             "businessUnit": record.businessUnit

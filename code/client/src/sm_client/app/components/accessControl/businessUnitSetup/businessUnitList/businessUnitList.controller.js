@@ -1,4 +1,4 @@
-// LINT_TAG 6424DCC2297A8F8FEFDD987FC853E513EF3E0EA709DF62B6040C2403783D7F7
+// LINT_TAG F56476F57378CBA7E21B3248E87B84785BB920560C834484BBB5B4583B4AE748
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -12,7 +12,7 @@ import {
     initGridStateStoring
 } from '../../../grid/grid.controller';
 
-import TreeListController from '../../../treeList/treeList.controller';
+import TreeListController, { getTreeListInstance } from '../../../treeList/treeList.controller';
 
 class BusinessUnitListController extends BusinessUnitSetupController {
     constructor(dataService, businessUnitSetupDomain, businessUnitListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -30,6 +30,9 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         this.businessUnitListTreeView = [];
         this.lastRowCLickedId = null;
         this.loadData();
+        $scope.$on('RECORD_CHANGED', () => {
+            this.changeSelectedRow();
+        });
     }
 
     loadData() {
@@ -44,14 +47,18 @@ class BusinessUnitListController extends BusinessUnitSetupController {
                     if (data.businessUnitList) {
                         this.domain.businessUnitList = data.businessUnitList;
                         this.businessUnitListTreeView =  data.businessUnitList;
+                        this.domain.createNavigateList(this, data.businessUnitList);
                     } else {
                         this.domain.businessUnitList = [];
                         this.businessUnitListTreeView = [];
+                        this.domain.navigateList = [];
                     }
                 }
             });
         } else {
             this.businessUnitListTreeView =  this.domain.businessUnitList;
+            this.domain.createNavigateList(this, this.domain.businessUnitList);
+            this.domain.updateNavigateListRecord(this.domain.currentBuRecord);
         }
         this.buListTreeOptions = this.getTreeListGridConfig();
     }
@@ -59,6 +66,10 @@ class BusinessUnitListController extends BusinessUnitSetupController {
     getTreeListGridConfig() {
         let gridConfig = new TreeListController().getGridDefaultConfig();
         var self = this;
+        gridConfig['paging'] = {
+            "enabled":  false,
+            "pageSize": 16
+        };
         gridConfig['columns'] = this.businessUnitListService.getBusinessUnitListColumns(this.vari[0]);
         gridConfig['height'] = 550;
         gridConfig['allowColumnReordering'] = true;
@@ -79,6 +90,18 @@ class BusinessUnitListController extends BusinessUnitSetupController {
             $log.info('onSelectionChanged', e);
             this.domain.setCurrentRecord(e.selectedRowsData[0]);
             this.domain.currentRecordIndex = this.getRowIndex(e.currentSelectedRowKeys[0]);
+            if (this.domain.isARootBU(this.domain.currentBuRecord)) {
+                this.domain.updateNavigateListRecord(this.domain.currentBuRecord);
+            } else {
+                this.domain.updateNavigateListRecord(this.domain.getParentRecord(this.domain.currentBuRecord));
+            }
+            let scrollToRow = this.domain.currentGridPointer ;
+            let gridInstance = getTreeListInstance(this.buListTreeViewContainer);
+            var pageSize = gridInstance.pageSize();
+            var pageIndex = Math.floor(scrollToRow / pageSize);
+            if (pageIndex !== gridInstance.pageIndex()) {
+                gridInstance.pageIndex(pageIndex);
+            }
         };
 
         let superGridConfig = gridConfig.onContentReady;
@@ -87,8 +110,10 @@ class BusinessUnitListController extends BusinessUnitSetupController {
             superGridConfig(e);
             if (self.domain.currentBuRecord && self.domain.currentBuRecord.businessUnit) {
                 e.component.selectRows([ self.domain.currentBuRecord.businessUnit ], false);
+                self.domain.updateNavigateListRecord(self.domain.currentBuRecord);
             } else {
                 e.component.selectRows([ self.userData.businessUnit ], false);
+                self.domain.updateNavigateListRecord({ 'businessUnit': self.userData.businessUnit });
             }
         };
         gridConfig['onRowClick'] = (e) => {
@@ -110,6 +135,11 @@ class BusinessUnitListController extends BusinessUnitSetupController {
             }
         }
         return 0;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getTreeListInstance(this.buListTreeViewContainer);
+        dataGrid.selectRows([ this.domain.currentBuRecord.businessUnit ], false);
     }
 }
 

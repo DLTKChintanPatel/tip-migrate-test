@@ -24,6 +24,10 @@ class WorkInstructionController extends ComponentController {
         this.planApprovalTypes = [];
         this.scope = $scope;
 
+        if (this.displayDetail == null) {
+            this.displayDetail = true;
+        }
+
         if ( !this.domain.workInstructions ) {
             this.domain.workInstructions = {};
             this.domain.workInstructions.header = {};
@@ -444,6 +448,10 @@ class WorkInstructionController extends ComponentController {
                     this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
                 }
             } );
+    }
+
+    toggleHeader() {
+        this.displayDetail = !this.displayDetail;
     }
 }
 

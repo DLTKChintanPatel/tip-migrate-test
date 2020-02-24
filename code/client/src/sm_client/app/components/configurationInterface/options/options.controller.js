@@ -244,7 +244,7 @@ class optionsController extends configurationInterface {
 
     notificationTemplateGridClickOK(template) {
         if (template) {
-            this.interfaceAgentOptionsData.EmailTemplateWO = template.description;
+            this.interfaceAgentOptionsData.EmailTemplateWoRoute = template.description;
             this.valueChanged();
         }
     }

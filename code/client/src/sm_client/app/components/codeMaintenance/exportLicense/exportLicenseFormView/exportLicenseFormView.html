@@ -2,32 +2,32 @@
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}">{{vm.vari[0].EXPORT_LICENSE}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense" ng-disabled="vm.isScreenReadOnly" capitalize="true" name="none" autocomplete="off">
+            <input type="text" maxlength="20" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense" ng-disabled="vm.isScreenReadOnly" capitalize="true" name="none" autocomplete="off">
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-8 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicenseDesc" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
+            <input type="text" maxlength="60" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicenseDesc" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY}}">{{vm.vari[0].ISSUING_AGENCY}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportAgency" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
+            <input type="text" maxlength="15" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportAgency" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESTINATION_COUNTRY}}">{{vm.vari[0].DESTINATION_COUNTRY}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDestCountry" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
+            <input type="text" maxlength="3" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDestCountry" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPORT_CLASSIFICATION_US}}">{{vm.vari[0].EXPORT_CLASSIFICATION_US}}</label>
-                <input type="text" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
+                <input type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
                     ng-model="vm.domain.currentSelectedRecord.exportClassificationUs"  capitalize="true"
                     name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openExportClassificationUsFind()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
@@ -41,7 +41,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPORT_CLASSIFICATION_UK}}">{{vm.vari[0].EXPORT_CLASSIFICATION_UK}}</label>
-                <input type="text" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
+                <input type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
                     ng-model="vm.domain.currentSelectedRecord.exportClassificationUk"  capitalize="true"
                     name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openExportClassificationUkFind()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
@@ -87,7 +87,7 @@
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}">{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pmddtcCode" ng-disabled="vm.isScreenReadOnly" name="none" autocomplete="off">
+            <input type="text" maxlength="10" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pmddtcCode" ng-disabled="vm.isScreenReadOnly" name="none" autocomplete="off">
         </div>
     </div>
     <div class="row">
@@ -163,25 +163,25 @@
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="exportLicenseTab" role="presentation" class="tablinks active" onclick="openTab(event, 'auditExportLicense')">
                         <a id="mtffresult" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}" class="inner_tab wrap-lablel "
-                            aria-controls="">
+                            aria-controls="" ng-click = "vm.auditSubTabChanged('exportLicense')">
                             {{vm.vari[0].EXPORT_LICENSE}}
                         </a>
                     </li>
                     <li id="partNumberRelTab" role="presentation" class="tablinks" onclick="openTab(event, 'auditTrailPartNumRel')">
                         <a id="mtffopnote" ng-attr-title="{{vm.vari[0].PART_NUMBER_RELATION}}" class="inner_tab wrap-lablel "
-                            aria-controls="">
+                            aria-controls="" ng-click = "vm.auditSubTabChanged('partNumRel')">
                             {{vm.vari[0].PART_NUMBER_RELATION}}
                         </a>
                     </li>
                     <li id="loginIdRelTab" role="presentation" class="tablinks" onclick="openTab(event, 'auditTrailLoginIdRel')">
-                        <a id="mtffrtraceability" ng-attr-title="{{vm.vari[0].LOGIN_ID_RELATION}}" ng-click="vm.refreshTcGrid()"
+                        <a id="mtffrtraceability" ng-attr-title="{{vm.vari[0].LOGIN_ID_RELATION}}" ng-click="vm.refreshTcGrid(); vm.auditSubTabChanged('loginIdRel')"
                             class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LOGIN_ID_RELATION}}
                         </a>
                     </li>
                     <li id="countryCodeRelTab" role="presentation" class="tablinks" onclick="openTab(event, 'auditTrailCountryCodeRel')">
                         <a id="mtffquery" ng-attr-title="{{vm.vari[0].COUNTRY_CODE_REL}}" class="inner_tab wrap-lablel "
-                            aria-controls="">
+                            aria-controls="" ng-click = "vm.auditSubTabChanged('countryCodeRel')">
                             {{vm.vari[0].COUNTRY_CODE_REL}}
                         </a>
                     </li>
@@ -189,8 +189,12 @@
                 <div id="auditExportLicense" class="tabcontent" style="display: block;">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid gridcontainer="vm.auditExportLicenseGridContainer" gridconfig="vm.auditExportLicenseGridConfig"
-                                results="vm.auditExportLicenseGridData" pagescope="vm">
+                            <tipgrid 
+                                gridcontainer="vm.auditExportLicenseGridContainer" 
+                                gridconfig="vm.auditExportLicenseGridConfig"
+                                stategenericname="vm.auditExportLicenseGridGenericeName" 
+                                results="vm.auditExportLicenseGridData" 
+                                pagescope="vm">
                             </tipgrid>
                         </div>
                     </div>
@@ -209,15 +213,23 @@
                 <div id="auditTrailPartNumRel" class="tabcontent" style="display: none;">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid gridcontainer="vm.auditUpperPartNumRelListGridContainer" gridconfig="vm.auditUpperPartNumRelListGridConfig"
-                                results="vm.auditUpperPartNumRelList" pagescope="vm">
+                            <tipgrid 
+                                gridcontainer="vm.auditUpperPartNumRelListGridContainer" 
+                                gridconfig="vm.auditUpperPartNumRelListGridConfig"
+                                stategenericname ="vm.auditUpperLevelPartNumberGridGridGenericeName"
+                                results="vm.auditUpperPartNumRelList" 
+                                pagescope="vm">
                             </tipgrid>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid gridcontainer="vm.auditLowerPartNumRelListGridContainer" gridconfig="vm.auditLowerPartNumRelListGridConfig"
-                                results="vm.auditLowerPartNumRelList" pagescope="vm">
+                            <tipgrid 
+                                gridcontainer="vm.auditLowerPartNumRelListGridContainer" 
+                                gridconfig="vm.auditLowerPartNumRelListGridConfig"
+                                stategenericname = "vm.auditLowerLevelPartNumberGridGenericName"
+                                results="vm.auditLowerPartNumRelList" 
+                                pagescope="vm">
                             </tipgrid>
                         </div>
                     </div>
@@ -225,8 +237,12 @@
                 <div id="auditTrailLoginIdRel" class="tabcontent" style="display: none;">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid gridcontainer="vm.auditLoginIdRelationListGridContainer" gridconfig="vm.auditLoginIdRelationListGridConfig"
-                                results="vm.auditLoginIdRelationListGridData">
+                            <tipgrid 
+                                gridcontainer="vm.auditLoginIdRelationListGridContainer" 
+                                gridconfig="vm.auditLoginIdRelationListGridConfig"
+                                stategenericname ="vm.auditLoginIdRelationGridGridGenericeName"
+                                results="vm.auditLoginIdRelationListGridData"
+                                pagescope = "vm">
                             </tipgrid>
                         </div>
                     </div>
@@ -235,8 +251,12 @@
                 <div id="auditTrailCountryCodeRel" class="tabcontent" style="display: none;">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid gridcontainer="vm.auditCountryCodeRelationListGridContainer" gridconfig="vm.auditCountryCodeRelationListGridConfig"
-                                results="vm.auditCountryCodeRelationList" pagescope="vm">
+                            <tipgrid 
+                                gridcontainer="vm.auditCountryCodeRelationListGridContainer" 
+                                gridconfig="vm.auditCountryCodeRelationListGridConfig"
+                                stategenericname="vm.auditCountryCodeRelationGridGenericeName"
+                                results="vm.auditCountryCodeRelationList" 
+                                pagescope="vm">
                             </tipgrid>
                         </div>
                     </div>

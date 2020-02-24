@@ -1,4 +1,4 @@
-// LINT_TAG F1B5AB4A31B667A71D8B1D73418125997DC1E09635D00EC64F587492C0A42312
+// LINT_TAG EC230CB5B975DFA21262A03E76D4C2FD93F17A7DD5DE76B8C8C289CE750CF49F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,7 +26,7 @@ class CaStdTextsFindFormController {
     initialize() {
         this.caStdTextAttachmentSettings = {
             "isViewOnly":          true,
-            "moduleType":          "NC",
+            "moduleType":          "G",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -50,16 +50,19 @@ class CaStdTextsFindFormController {
     findCaStdTexts() {
         this.caStdTextsListGridData = [];
         let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "useCaToStdText": 'F'
+            "businessUnit": this.userData.businessUnit,
+            "standardText": {
+                "businessUnit": this.userData.businessUnit,
+            }
         };
 
-        this.dataService.getStandardText(params).then(data =>{
+        this.dataService.getStandardTextListForCa(params).then(data =>{
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMessCaFindForm').modal('show');
             } else {
-                this.caStdTextsListGridData = data.data.standardTexts;
+                this.caStdTextsListGridData = data.data.standardTextList;
+                this.convertStandardTextToStdLineObj(this.caStdTextsListGridData);
             }
         });
     }
@@ -94,7 +97,7 @@ class CaStdTextsFindFormController {
                 let rowData = e.selectedRowsData[0];
                 this.currentStdTextCode = rowData.messagenum;
                 let memoRequestDto = {
-                    "moduleType":   "NC",
+                    "moduleType":   "G",
                     "rStatus":      "A",
                     "mtsn":         rowData.standMessMtsn,
                     "businessUnit": rowData.businessUnit
@@ -142,6 +145,15 @@ class CaStdTextsFindFormController {
         ];
 
         return this.columns;
+    }
+
+    convertStandardTextToStdLineObj(list) {
+        if (list) {
+            list.forEach(row => {
+                row.messagenum = row.shortDesc;
+                row.standMessMtsn = row.standardTextMtsn;
+            });
+        }
     }
 
     caStdTextsGridClickOK() {

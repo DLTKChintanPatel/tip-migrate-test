@@ -1,4 +1,4 @@
-// LINT_TAG 9EB0B5046BADFD00B274AE4E04943B8ED9589450E3B8A3069DD8E2B2CCAC4F7A
+// LINT_TAG E1531BB0B5EF63F4BD1B029E1B99593991B5ED0896CF09581F8631FA1C13840C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,8 @@ class ProcessToDefectRelationController extends ComponentController {
 
         if ( this.userData.menuAccessMap.MDfrmProcessToDefect953.accessType == "V" || !this.userData.menuAccessMap.MDfrmProcessToDefect953.accessType ) {
             this.domain.screenIsViewOnly = true;
+        } else {
+            this.domain.screenIsViewOnly = false;
         }
     }
 
@@ -54,7 +56,7 @@ class ProcessToDefectRelationController extends ComponentController {
     navigateToDefectCodeRelTab() {
         this.$state.go('app.processtodefectrelation.processtodefectrelationdefectcode');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.processList && this.domain.processList.length > 1 && this.domain.selectedProcessIndex > 0) {

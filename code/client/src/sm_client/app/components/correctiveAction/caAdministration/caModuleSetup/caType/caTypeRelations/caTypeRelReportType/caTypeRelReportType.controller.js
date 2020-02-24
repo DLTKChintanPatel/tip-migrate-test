@@ -1,4 +1,4 @@
-// LINT_TAG CCFB60C4CA8FC821F24D54F4EB19FA238D136DC56118D6E2645C1F2EC49706F4
+// LINT_TAG EAC094C3A19DCE818BDBA1CB8CD4239B4C2A72138F4E58158796FB8050B42E5A
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -27,6 +27,7 @@ class CaTypeRelReportTypeController extends CaTypeController {
         this.selectedRelation = {};
         this.isAddingReportTypeRelation = true;
         this.gridContainer = "caTypeRelReportType";
+        this.caTypeRelReportTypeListGenericName = this.enums.CA_TYPE_REL_REPORT_TYPE_LIST_GENERIC_NAME;
         if (this.userData.menuAccessMap.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
@@ -95,8 +96,10 @@ class CaTypeRelReportTypeController extends CaTypeController {
             "dataSource": 'vm.results'
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !self.selectedRelationIndex) {
@@ -155,7 +158,6 @@ class CaTypeRelReportTypeController extends CaTypeController {
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
             $.each( columns, function ( index, col ) {
                 if (col.dataField === 'caRptType') {
                     col.lookup = {
@@ -174,13 +176,18 @@ class CaTypeRelReportTypeController extends CaTypeController {
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            if (e.dataField == 'caRptType') {
+            if (e.parentType == 'dataRow' && e.dataField == 'caRptType') {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.caRptType = args.value;
                     self.domain.relationDataEdited = true;
                 };
             }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.caTypeRelReportTypeListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridContainer, self.caTypeRelReportTypeListGenericName, self.gridConfigList, self.vari[0], false);
         };
 
         return gridConfig;

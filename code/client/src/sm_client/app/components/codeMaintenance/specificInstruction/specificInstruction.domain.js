@@ -53,7 +53,7 @@ class SpecificInstructionDomain {
         this.deleteDisable = true;
         this.saveDataDisable = false;
         // WR-2019-MFG-PLAN-0031.07
-        if (this.currentSelectedSpecificInstructionRecord.planNumber) {
+        if (this.currentSelectedSpecificInstructionRecord.planNumber && this.currentSelectedSpecificInstructionRecord.planApprovalStatus == null || this.currentSelectedSpecificInstructionRecord.planApprovalStatus == undefined) {
             this.currentSelectedSpecificInstructionRecord.planApprovalStatus = "NEW";
         }
     }

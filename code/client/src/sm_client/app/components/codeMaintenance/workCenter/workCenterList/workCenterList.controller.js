@@ -1,4 +1,4 @@
-// LINT_TAG EBABA055DA12556BAD55CA523FB67775650A1E727EC2E03661FBB5E27E84F31B
+// LINT_TAG 38C0F64EEFCC7DDCF7A9FC98A9D18E9C2A4A3893009ACDBCFD6627C27F0E771A
 'use strict';
 import $log from 'hlog';
 import WorkCenterController from '../workCenter.controller';
@@ -18,6 +18,7 @@ class WorkCenterListController extends WorkCenterController {
         this.domain = workcenterdomain;
 
         this.gridListContainer = 'gridListContainer';
+        this.workCenterGenericName = this.enums.WORK_CENTER_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -80,6 +81,12 @@ class WorkCenterListController extends WorkCenterController {
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             }
         };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.workCenterGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.workCenterGenericName, self.gridConfigList, self.vari[0], false);
+        };
+
         return gridConfig;
     }
 

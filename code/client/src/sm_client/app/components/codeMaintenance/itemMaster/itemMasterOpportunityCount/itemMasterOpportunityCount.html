@@ -6,7 +6,7 @@
                     ng-click="vm.addRow()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="((!vm.itemMasterRecord) || vm.isDataModified  || vm.isScreenReadOnly || vm.disableDeleteButton)"
+                <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="((!vm.itemMasterRecord) || vm.isDataModified  || vm.isScreenReadOnly || !vm.disableDeleteButton)"
                     ng-click="vm.deleteData()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>

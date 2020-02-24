@@ -1,4 +1,4 @@
-// LINT_TAG 9710A63DC14735B7B6E8329ED04F03E0B97FC1A04CFF1172EA7CC5E1D90C14D
+// LINT_TAG 2EF207A5273D1AAE072691289DCB653E5AC27B368FCCACF9B7EFF65E85B31AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -218,7 +218,7 @@ class GtResultsController extends GtProcessController {
         },
         {
             "alignment":    'center',
-            "dataField":    'intervalQtyToDate',
+            "dataField":    'intervalsQtyToDate',
             "caption":      lang.CURRENT_INTERVAL,
             "allowEditing": false,
         },
@@ -230,7 +230,7 @@ class GtResultsController extends GtProcessController {
         },
         {
             "alignment":    'center',
-            "dataField":    'pmIntervalDue',
+            "dataField":    'pmIntervalsDue',
             "caption":      lang.INTERVAL_DUE,
             "allowEditing": false,
         },
