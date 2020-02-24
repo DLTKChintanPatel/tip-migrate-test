@@ -2378,7 +2378,7 @@ public class DMDocumentService {
         if(req.isUpdateChildren()){
             List<DmChildDocs> dmChildDocumentList = dmDocumentDAO.getDmChildDocumentList(dmDocument.getDmsn(), businessUnits);
             for(DmChildDocs child : dmChildDocumentList){
-                DmDocumentReverseRequestDTO childRequest = new DmDocumentReverseRequestDTO(child.getBusinessUnit(), child.getDmsn(), dmDocument.getDmStatus(), req.getComments());
+                DmDocumentReverseRequestDTO childRequest = new DmDocumentReverseRequestDTO(child.getBusinessUnit(), child.getChildDmsn(), dmDocument.getDmStatus(), req.getComments());
                 childRequest.setUpdateChildren(true);
                 childRequest.setDependancyVal(true);
                 documentReverse(childRequest);

@@ -1,4 +1,4 @@
-// LINT_TAG 6C931EDC8457506E20378B54BD96A4C8AF48A21499935EAD2B203CC27D90F3D4
+// LINT_TAG D507F727E3FA9A30322754A9A9AFD30844F144F5355611D2C5B5C241651BEBA5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -780,6 +780,9 @@ public class ManufacturingPlanService {
                 gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(newstep, true);
             }
         }
+
+        List<GOperation> oldOperationList = new ArrayList<>();
+        List<GOperation> newOperationList = new ArrayList<>();
         
         //copy new step/substep
         for ( GRouteOperationSteps addstep : addsteps ) {
@@ -787,6 +790,10 @@ public class ManufacturingPlanService {
             if ( addPlan == null ) {
                 addPlan = manufacturingPlanDAO.getManufacturingPlan(addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList, null);
             }
+            
+            GOperation oldOperationRecord = operationDAO.getOperation(addstep.getOperationCode(), addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList);
+            
+            oldOperationList.add(oldOperationRecord);
             
             CloneOperationCodeRequestDTO reqc = new CloneOperationCodeRequestDTO();
             reqc.setBusinessUnit(addstep.getBusinessUnit());
@@ -796,7 +803,9 @@ public class ManufacturingPlanService {
             reqc.setgRouteCode(routeCode);
             reqc.setRouteStep(addstep);
             GOperation newop = operationCodeService.cloneOperationCode(reqc);
-                    
+            
+            newOperationList.add(newop);
+            
             GRouteOperationSteps newstep = new GRouteOperationSteps();
             PropertyHelper.copyProperties(addstep, newstep);
             newstep.setGRouteOperationStepsPk(0);
@@ -827,6 +836,8 @@ public class ManufacturingPlanService {
         newRouteCode.setWhoModified(userInfo.getLoginId());
         newRouteCode.setDateModified(now);
         gRouteCodeDAO.saveOrUpdateRouteCode(newRouteCode, true);
+        
+        customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
         
         response.setRouteCode(newRouteCode);
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(newRouteCode.getRouteCode(), newRouteCode.getRouteRev(), newRouteCode.getRoutingSequenceId(), businessUnitList, newRouteCode.getRouteNumber(),
