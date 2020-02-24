@@ -2248,6 +2248,14 @@ public class NotificationTemplateService {
 
         text = text.replace(generateKeyForFields("BUSINESS_UNIT"), record.getBusinessUnit());
          
+        if (text.contains(generateKeyForFields("CHECKED_OUT_BY"))) {
+            text = text.replace(generateKeyForFields("CHECKED_OUT_BY"), record.getStatusCodeLogin());
+        }
+
+        if (text.contains(generateKeyForFields("CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL"))) {
+            text = text.replace(generateKeyForFields("CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL"), getLoginIdDetailsString(record.getStatusCodeLogin()));
+        }
+        
         return text;
     }
     
