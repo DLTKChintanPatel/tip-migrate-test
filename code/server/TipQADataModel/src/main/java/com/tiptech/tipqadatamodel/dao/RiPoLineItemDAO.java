@@ -89,7 +89,9 @@ public class RiPoLineItemDAO {
         final List<Predicate> predicates = new ArrayList<>(4);
 
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(root.get("releaseNum"), releaseNum));
+        if(releaseNum != null) {
+            predicates.add(builder.equal(root.get("releaseNum"), releaseNum));
+        }
         predicates.add(builder.equal(root.get("poNumber"), poNumber));
         predicates.add(builder.equal(root.get("poLine"), lineNumber));
 

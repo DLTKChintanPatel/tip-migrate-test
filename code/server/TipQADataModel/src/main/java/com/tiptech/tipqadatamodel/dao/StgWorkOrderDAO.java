@@ -6,8 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
@@ -364,10 +364,10 @@ public class StgWorkOrderDAO extends BaseDAO{
 
     public String getContractFromGontract(String project, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GContract.class);
+        Criteria cr = session.createCriteria(GProject.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("project", project));
-        GContract contract = (GContract) cr.uniqueResult();
+        GProject contract = (GProject) cr.uniqueResult();
         if(contract != null) {
             return contract.getContract();
         }

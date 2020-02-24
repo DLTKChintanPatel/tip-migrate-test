@@ -160,8 +160,8 @@ public class AuditDAO extends BaseDAO{
         sql.append(" G_LOCATION_CODES.LOCATE_CODE_DESC,\n");
         sql.append(" G_FACTORY_CODE.FACTORY_DESC,\n");
         sql.append(" G_VENDOR_SITES.ADD1,\n");
-        sql.append(" G_CONTRACT.CONTRACT,\n");
-        sql.append(" G_CONTRACT.PRIORITY_RATING,\n ");
+        sql.append(" G_PROJECT.CONTRACT,\n");
+        sql.append(" G_PROJECT.PRIORITY_RATING,\n ");
         sql.append(" (SELECT FIRSTNAME ");
         sql.append(addOp);
         sql.append(" ' ' ");
@@ -191,9 +191,9 @@ public class AuditDAO extends BaseDAO{
         sql.append("  (AM_RECORD.SUPPLIER = G_VENDOR_SITES.V_NUMBER)\n");
         sql.append("   AND (AM_RECORD.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT)\n");
         sql.append("   AND (AM_RECORD.SITE_CODE = G_VENDOR_SITES.SITE_CODE)\n");
-        sql.append("  LEFT JOIN G_CONTRACT ON\n");
-        sql.append("   (AM_RECORD.PROJECT = G_CONTRACT.PROJECT)\n");
-        sql.append("   AND (AM_RECORD.BUSINESS_UNIT = G_CONTRACT.BUSINESS_UNIT)\n");
+        sql.append("  LEFT JOIN G_PROJECT ON\n");
+        sql.append("   (AM_RECORD.PROJECT = G_PROJECT.PROJECT)\n");
+        sql.append("   AND (AM_RECORD.BUSINESS_UNIT = G_PROJECT.BUSINESS_UNIT)\n");
         sql.append("WHERE\n");
         sql.append("   (AM_RECORD.AMSN = :amSn)\n");
         sql.append("   AND (AM_RECORD.BUSINESS_UNIT = :businessUnit)");
@@ -698,8 +698,8 @@ public class AuditDAO extends BaseDAO{
         sql.append("    AM_RECORD.DATE_APPROVED, AM_RECORD.AUDIT_TYPE_REV, \n"); // 24, 25
         sql.append("    G_VENDOR.V_NAME,\n"); // 26
         sql.append("    G_CUSTOMER.CUSTOMER_NAME,\n"); // 27
-        sql.append("    G_CONTRACT.CONTRACT,\n"); // 28
-        sql.append("    G_CONTRACT.PRIORITY_RATING,\n"); // 29
+        sql.append("    G_PROJECT.CONTRACT,\n"); // 28
+        sql.append("    G_PROJECT.PRIORITY_RATING,\n"); // 29
         sql.append("    AC_IDS1.FIRSTNAME F1, AC_IDS1.LASTNAME L1, \n"); // 30, 31
         sql.append("    AC_IDS2.FIRSTNAME F2, AC_IDS2.LASTNAME L2, \n"); // 32, 33
         sql.append("    AC_IDS3.FIRSTNAME F3, AC_IDS3.LASTNAME L3, \n"); // 34, 35
@@ -719,8 +719,8 @@ public class AuditDAO extends BaseDAO{
         sql.append("                AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
         sql.append("LEFT JOIN G_CUSTOMER ON (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER)\n");
         sql.append("                AND (G_CUSTOMER.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
-        sql.append("LEFT JOIN G_CONTRACT ON (AM_RECORD.PROJECT = G_CONTRACT.PROJECT)\n");
-        sql.append("                AND (G_CONTRACT.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
+        sql.append("LEFT JOIN G_PROJECT ON (AM_RECORD.PROJECT = G_PROJECT.PROJECT)\n");
+        sql.append("                AND (G_PROJECT.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
         sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (AM_RECORD.ASSIGNED_TO = AC_IDS1.LOGINID)\n");
         sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (AM_RECORD.AUDIT_PERFORMED_BY = AC_IDS2.LOGINID)\n");
         sql.append("LEFT JOIN AC_IDS AC_IDS3 ON (AM_RECORD.TO_BE_AUDITED = AC_IDS3.LOGINID)\n");
@@ -859,8 +859,8 @@ public class AuditDAO extends BaseDAO{
             sql.append("    AM_RECORD.DATE_APPROVED, AM_RECORD.AUDIT_TYPE_REV, \n"); // 24, 25
             sql.append("    G_VENDOR.V_NAME,\n"); // 26
             sql.append("    G_CUSTOMER.CUSTOMER_NAME,\n"); // 27
-            sql.append("    G_CONTRACT.CONTRACT,\n"); // 28
-            sql.append("    G_CONTRACT.PRIORITY_RATING,\n"); // 29
+            sql.append("    G_PROJECT.CONTRACT,\n"); // 28
+            sql.append("    G_PROJECT.PRIORITY_RATING,\n"); // 29
             sql.append("    AC_IDS1.FIRSTNAME AS ACIDS1_FIRSTNAME, AC_IDS1.LASTNAME AS ACIDS1_LASTNAME, \n"); // 30, 31
             sql.append("    AC_IDS2.FIRSTNAME AS ACIDS2_FIRSTNAME, AC_IDS2.LASTNAME AS ACIDS2_LASTNAME, \n"); // 32, 33
             sql.append("    AC_IDS3.FIRSTNAME AS ACIDS3_FIRSTNAME, AC_IDS3.LASTNAME AS ACIDS3_LASTNAME, \n"); // 34, 35
@@ -870,8 +870,8 @@ public class AuditDAO extends BaseDAO{
             sql.append("                AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_CUSTOMER ON (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("                AND (G_CUSTOMER.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN G_CONTRACT ON (AM_RECORD.PROJECT = G_CONTRACT.PROJECT) \n");
-            sql.append("                AND (G_CONTRACT.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, '')) \n");
+            sql.append("LEFT JOIN G_PROJECT ON (AM_RECORD.PROJECT = G_PROJECT.PROJECT) \n");
+            sql.append("                AND (G_PROJECT.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (AM_RECORD.ASSIGNED_TO = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (AM_RECORD.AUDIT_PERFORMED_BY = AC_IDS2.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS3 ON (AM_RECORD.TO_BE_AUDITED = AC_IDS3.LOGINID) \n");

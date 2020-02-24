@@ -5,7 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -14,13 +14,13 @@ import java.util.List;
  * @author Dhaivat
  */
 public class GetContractListRequestDTO extends BaseDTO{
-    private List<GContract> contractList;
+    private List<GProject> contractList;
 
-    public List<GContract> getContractList() {
+    public List<GProject> getContractList() {
         return contractList;
     }
 
-    public void setContractList(List<GContract> contractList) {
+    public void setContractList(List<GProject> contractList) {
         this.contractList = contractList;
     }
     

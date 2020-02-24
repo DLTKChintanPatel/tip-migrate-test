@@ -2,7 +2,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
-import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
@@ -164,7 +164,7 @@ public class ManufacturingPlanService {
     private GPlanningTypeDAO gPlanningTypeDAO;
     
     @Autowired
-    private ContractDAO contractDAO;
+    private ProjectDAO projectDAO;
     
     @Autowired
     private GdProjectToLoginDAO gdProjectToLoginDAO;
@@ -321,7 +321,7 @@ public class ManufacturingPlanService {
     public GetContractListRequestDTO getContractList(GetContractRequestDTO request){
         GetContractListRequestDTO response = new GetContractListRequestDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setContractList(contractDAO.getContractList(request.getProject(), request.getContract(), request.getPriorityRating(), request.getRStatus(), businessUnitList));
+        response.setContractList(projectDAO.getContractList(request.getProject(), request.getContract(), request.getPriorityRating(), request.getRStatus(), businessUnitList));
         return response;
     } 
     

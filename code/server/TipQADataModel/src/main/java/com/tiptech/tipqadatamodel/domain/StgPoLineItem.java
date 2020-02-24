@@ -1,7 +1,13 @@
 // LINT_TAG 8527794155C3923BB35CC03ABDF03B8886FED293FC6EA4276C94ECE70AB5AFFE
 package com.tiptech.tipqadatamodel.domain;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 
 public class StgPoLineItem extends StgMasterBase{
     private long poLineItemId;
@@ -26,10 +32,25 @@ public class StgPoLineItem extends StgMasterBase{
     private String contractHeader;
     private Long contractLineItem;
     private String priorityRating;
-    private Clob purchaseHeaderText;
-    private Clob purchaseText;
+    
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "PURCHASE_HEADER_TEXT", columnDefinition = "CLOB", nullable = true)
+    private Clob purchaseHeaderTextClob;
+    //NON-DB Field
+    private String purchaseHeaderText;
+    
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "PURCHASE_TEXT", columnDefinition = "CLOB", nullable = true)
+    private Clob purchaseTextClob;
+    //NON-DB Field
+    private String purchaseText;
+    
     private Date processDate;
-
+    
     public Date getProcessDate() {
         return processDate;
     }
@@ -214,19 +235,39 @@ public class StgPoLineItem extends StgMasterBase{
         this.priorityRating = priorityRating;
     }
 
-    public Clob getPurchaseHeaderText() {
+    public Clob getPurchaseHeaderTextClob() {
+        return purchaseHeaderTextClob;
+    }
+
+    public void setPurchaseHeaderTextClob(Clob purchaseHeaderTextClob)  throws SQLException {
+        this.purchaseHeaderTextClob = purchaseHeaderTextClob;
+        this.purchaseHeaderText = clobToString(purchaseHeaderTextClob);
+    }
+
+    public String getPurchaseHeaderText() {
         return purchaseHeaderText;
     }
 
-    public void setPurchaseHeaderText(Clob purchaseHeaderText) {
+    public void setPurchaseHeaderText(String purchaseHeaderText) throws SQLException {
         this.purchaseHeaderText = purchaseHeaderText;
+        this.purchaseHeaderTextClob = stringToClob(purchaseHeaderText);
     }
 
-    public Clob getPurchaseText() {
+    public Clob getPurchaseTextClob() {
+        return purchaseTextClob;
+    }
+
+    public void setPurchaseTextClob(Clob purchaseTextClob)  throws SQLException {
+        this.purchaseTextClob = purchaseTextClob;
+         this.purchaseText = clobToString(purchaseTextClob);
+    }
+
+    public String getPurchaseText() {
         return purchaseText;
     }
 
-    public void setPurchaseText(Clob purchaseText) {
+    public void setPurchaseText(String purchaseText)  throws SQLException {
         this.purchaseText = purchaseText;
+         this.purchaseTextClob = stringToClob(purchaseText);
     }
 }

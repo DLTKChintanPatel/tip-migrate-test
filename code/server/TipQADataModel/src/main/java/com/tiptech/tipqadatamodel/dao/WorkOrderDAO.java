@@ -2313,14 +2313,14 @@ public class WorkOrderDAO extends BaseDAO {
         }else{
             sb.append("SELECT  TOP(1) ");
         }
-        sb.append("G_CONTRACT.PROJECT, \n ");
-        sb.append("G_CONTRACT.USE_PROJ_MRB_APPR, \n ");
+        sb.append("G_PROJECT.PROJECT, \n ");
+        sb.append("G_PROJECT.USE_PROJ_MRB_APPR, \n ");
         sb.append("G_BUSINESS_UNIT.SIG_NUM_OF_PRJ_CH, \n ");
         sb.append("G_BUSINESS_UNIT.ACTIVATE_PROJ_ACCS \n ");
-        sb.append("FROM G_CONTRACT INNER JOIN G_BUSINESS_UNIT \n");
-        sb.append("      ON G_CONTRACT.BUSINESS_UNIT = G_BUSINESS_UNIT.BUSINESS_UNIT \n");
-        sb.append("WHERE G_CONTRACT.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
-        sb.append("      AND G_CONTRACT.PROJECT = :project \n");
+        sb.append("FROM G_PROJECT INNER JOIN G_BUSINESS_UNIT \n");
+        sb.append("      ON G_PROJECT.BUSINESS_UNIT = G_BUSINESS_UNIT.BUSINESS_UNIT \n");
+        sb.append("WHERE G_PROJECT.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
+        sb.append("      AND G_PROJECT.PROJECT = :project \n");
         
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1 \n ");
