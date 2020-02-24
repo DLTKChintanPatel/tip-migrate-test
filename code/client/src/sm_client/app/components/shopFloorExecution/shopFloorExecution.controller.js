@@ -1,4 +1,4 @@
-// LINT_TAG 654D0683EB1A819DA9882C0BF94DB13ED53EF7872B6368802D564F22B3C259A
+// LINT_TAG F1C82D803498D4EFABDFECC9EA3B34DAB344E057EA8CC909C2F9219453601757
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8222,18 +8222,20 @@ class ShopFloorExecutionController extends ComponentController {
                 return row.allocStatus === this.lowerLevelTransactionType;
             });
             let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
-            if (this.currentLowerLevelTransactionType && this.currentLowerLevelTransactionType.transactionType === 'N') {
-                this.hideAvailableQuantity = true;
-                let opFilter = [
-                    [ [ "transactionType", "=", "N" ] ]
-                ];
-                dataGrid.filter(opFilter);
-            } else {
-                this.hideAvailableQuantity = false;
-                let opFilter = [
-                    [ [ "transactionType", "=", "P" ] ]
-                ];
-                dataGrid.filter(opFilter);
+            if (!this.objectIsEmpty(dataGrid) && !this.objectIsEmpty(dataGrid.getDataSource())) {
+                if (this.currentLowerLevelTransactionType && this.currentLowerLevelTransactionType.transactionType === 'N') {
+                    this.hideAvailableQuantity = true;
+                    let opFilter = [
+                        [ [ "transactionType", "=", "N" ] ]
+                    ];
+                    dataGrid.filter(opFilter);
+                } else {
+                    this.hideAvailableQuantity = false;
+                    let opFilter = [
+                        [ [ "transactionType", "=", "P" ] ]
+                    ];
+                    dataGrid.filter(opFilter);
+                }
             }
         }
     }
@@ -8274,6 +8276,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         }
+        pramasForWorkOrder.issuedQuantity = this.transactMaterialModalTransactionQuantity;
         pramasForWorkOrder.llComponentBomConfigId = this.currentLowerRecord ? this.currentLowerRecord.llComponentBomConfigId : null;
         pramasForWorkOrder.projectId = this.domain.selectedWorkOrderData.projectId;
         pramasForWorkOrder.taskId = this.domain.selectedWorkOrderData.taskId;
@@ -8316,6 +8319,8 @@ class ShopFloorExecutionController extends ComponentController {
             }
         };
 
+        this.currentLowerRecord = this.getSelectedRow(); // sometimes it is not being set properly
+
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             this.currentLowerRecord.issuedQuantity = this.currentLowerRecord.issuedQuantity - this.transactMaterialModalTransactionQuantity;
             if (this.currentLowerRecord.issuedQuantity === 0) {
@@ -8332,26 +8337,43 @@ class ShopFloorExecutionController extends ComponentController {
             this.clickApplyChanges();
             this.createTransactOutBoundRecord();
         } else {
-            if (this.transactMaterialModalTransactionQuantity < this.currentLowerRecord.totalRequiredQuantity) {
+            if ((!this.isNullOrEmpty(this.currentLowerRecord.lotCode))
+                 && (!this.isNullOrEmpty(this.currentSelectedTransactionModalRecord.lotNumber))
+                 && (this.currentLowerRecord.lotCode != this.currentSelectedTransactionModalRecord.lotNumber)) {
+                let originalCurrentLowerRecord = angular.copy(this.currentLowerRecord);
+                originalCurrentLowerRecord.issuedQuantity = this.transactMaterialModalTransactionQuantity;
+                originalCurrentLowerRecord.isInserted = true;
+                this.updateLowerRecordTransactionRelatedField(originalCurrentLowerRecord);
+                this.tcLowerLevelList.push(originalCurrentLowerRecord);
+                if (this.transactMaterialModalTransactionQuantity + this.currentLowerRecord.totalIssuedQuantity >= this.currentLowerRecord.totalRequiredQuantity) {
+                    deleteBlankRowIfExists(); // we donot need empty row anymore
+                }
+            } else if ((this.transactMaterialModalTransactionQuantity + this.currentLowerRecord.totalIssuedQuantity) < this.currentLowerRecord.totalRequiredQuantity) {
+                let lowerLevelToUpdate = this.tcLowerLevelList.find(x => x.stepOrder == this.currentLowerRecord.stepOrder
+                    && x.stepOrderSub == this.currentLowerRecord.stepOrderSub
+                    && x.llPartNumber == this.currentLowerRecord.llPartNumber
+                    && x.lotCode == null
+                    && x.llSerialNumber == null);
+                if (!lowerLevelToUpdate) { // for safety; if not exist add new row with current record details
+                    lowerLevelToUpdate = angular.copy(this.currentLowerRecord);
+                    lowerLevelToUpdate.issuedQuantity = 0;
+                    lowerLevelToUpdate.isInserted = true;
+                    this.tcLowerLevelList.push(lowerLevelToUpdate);
+                }
+                this.updateLowerRecordTransactionRelatedField(lowerLevelToUpdate, true);
                 let newRecord = angular.copy(this.currentLowerRecord);
                 newRecord.isInserted = true;
                 newRecord.lotCode = null;
                 newRecord.llSerialNumber = null;
-                newRecord.issuedQuantity = this.transactMaterialModalTransactionQuantity;
+                newRecord.issuedQuantity = null;
                 deleteBlankRowIfExists();
                 this.tcLowerLevelList.push(newRecord);
+            } else {
+                this.updateLowerRecordTransactionRelatedField(this.currentLowerRecord, true);
             }
-            if (!this.isNullOrEmpty(this.currentLowerRecord.lotCode)) {
-                let originalCurrentLowerRecord = angular.copy(this.currentLowerRecord);
-                this.tcLowerLevelList.push(originalCurrentLowerRecord);
-            }
-            this.currentLowerRecord.issuedQuantity = this.transactMaterialModalTransactionQuantity;
-            this.currentLowerRecord.lotCode = this.currentSelectedTransactionModalRecord.lotNumber ? this.currentSelectedTransactionModalRecord.lotNumber : this.currentLowerRecord.lotCode;
-            this.currentLowerRecord.llSerialNumber = this.currentSelectedTransactionModalRecord.serialnum ? this.currentSelectedTransactionModalRecord.serialnum : this.currentLowerRecord.llSerialNumber;
-            this.currentLowerRecord.shelfLifeExpiration = this.currentSelectedTransactionModalRecord.expirationDate ? this.currentSelectedTransactionModalRecord.expirationDate : this.currentLowerRecord.shelfLifeExpiration;
+
             this.currentSelectedTransactionModalRecord.transactionQuantity = this.currentSelectedTransactionModalRecord.transactionQuantity - this.transactMaterialModalTransactionQuantity;
             this.transactCompleted = true;
-            this.currentLowerRecord.isModified = true;
             this.traceabilityEdited = true;
             this.skipDupRowValidation = true;
             this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
@@ -8359,6 +8381,16 @@ class ShopFloorExecutionController extends ComponentController {
             this.clickApplyChanges();
             this.createTransactOutBoundRecord();
         }
+    }
+
+    updateLowerRecordTransactionRelatedField(lowerRecord, addCurrentTransaction) {
+        if (addCurrentTransaction) {
+            lowerRecord.issuedQuantity = (lowerRecord.issuedQuantity ? lowerRecord.issuedQuantity : 0) + this.transactMaterialModalTransactionQuantity;
+        }
+        lowerRecord.lotCode = this.currentSelectedTransactionModalRecord.lotNumber ? this.currentSelectedTransactionModalRecord.lotNumber : lowerRecord.lotCode;
+        lowerRecord.llSerialNumber = this.currentSelectedTransactionModalRecord.serialnum ? this.currentSelectedTransactionModalRecord.serialnum : lowerRecord.llSerialNumber;
+        lowerRecord.shelfLifeExpiration = this.currentSelectedTransactionModalRecord.expirationDate ? this.currentSelectedTransactionModalRecord.expirationDate : lowerRecord.shelfLifeExpiration;
+        lowerRecord.isModified = true;
     }
 
     transactMaterialModalClickTransact() {
