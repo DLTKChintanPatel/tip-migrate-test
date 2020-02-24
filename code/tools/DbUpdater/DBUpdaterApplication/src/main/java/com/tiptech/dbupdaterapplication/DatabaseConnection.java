@@ -124,9 +124,6 @@ public class DatabaseConnection {
 
         Log.appendLog("Running SQL  Scripts from "+ folderPath+" \n");
 
-        String sqlCommand = null;
-        Runtime rt = Runtime.getRuntime();
-        Process proc;
         String updateSqlPrepFilePath  = folderPath + "\\update_prep.sql";
         if(Settings.os.contains("linux")) {
             updateSqlPrepFilePath = updateSqlPrepFilePath.replaceAll("\\\\","/");
@@ -134,15 +131,7 @@ public class DatabaseConnection {
 
         File updatePrepSqlFile = new File(updateSqlPrepFilePath);
         if(updatePrepSqlFile.exists()) {
-            if ("mssql".equalsIgnoreCase(databaseType)) {
-                sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + folderPath + "\\update_prep.sql" + "\"  -b -r ";
-                proc = rt.exec(sqlCommand);
-                proc.waitFor();
-            } else {
-                sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName + " @\"" + updateSqlPrepFilePath+"\"";
-                proc = rt.exec(sqlCommand);
-                proc.waitFor();
-            }
+            runSQLFile(connectionSettings, serverName, updatePrepSqlFile);
         }
 
         
@@ -150,7 +139,7 @@ public class DatabaseConnection {
 
         for(File file : listOfFiles) {
             if (file.isFile()) {
-                runSQLFile(connectionSettings, serverName, file, rt);
+                runSQLFile(connectionSettings, serverName, file);
                 counter ++;
                 swingWorker.publish(counter);
             }
@@ -193,18 +182,24 @@ public class DatabaseConnection {
     }
 
     public static void runSQLFile(ConnectionSettings connectionSettings, 
-            String serverName, File file, Runtime rt) throws Exception {
+            String serverName, File file) throws Exception {
+        ProcessBuilder processBuilder = new ProcessBuilder();
         String sqlCommand;
         Process proc;
         try {
             if(connectionSettings.getDatabaseType().equalsIgnoreCase("mssql")) {
                 sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + file.getAbsolutePath() + "\"  -b -r ";
-                rt = Runtime.getRuntime();
             } else {
                 sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName + " @\"" + file.getAbsolutePath()+"\"";
-                
             }
-            proc = rt.exec(sqlCommand);
+
+            if(Settings.os.contains("win")) {
+                processBuilder.command("cmd.exe", "/c", sqlCommand);
+            }else{
+                processBuilder.command("bash", "-c", sqlCommand);
+            }
+
+            proc = processBuilder.start();
             BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));
             BufferedReader stdError = new BufferedReader(new InputStreamReader(proc.getErrorStream()));
             String s = null;
