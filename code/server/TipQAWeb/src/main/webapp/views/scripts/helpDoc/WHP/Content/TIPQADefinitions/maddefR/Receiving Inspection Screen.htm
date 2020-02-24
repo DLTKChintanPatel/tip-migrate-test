@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="" MadCap:InPreviewMode="false" MadCap:PreloadImages="false" MadCap:RuntimeFileType="Topic" MadCap:TargetType="WebHelpPlus" lang="en-us" xml:lang="en-us" MadCap:PathToHelpSystem="../../../" MadCap:HelpSystemFileName="Default.xml" MadCap:SearchType="Stem">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="MadCapSearchable" content="true" /><title>Example:</title>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <script src="../../SkinSupport/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapAll.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapTopicAll.js" type="text/javascript">
+        </script>
+    </head>
+    <body>
+        <p style="color: #000000;"><a name="kanchor1451"></a>Receiving Inspection Screen</p>
+        <p style="color: #000000;font-weight: normal;">The parameters in the group box work in conjunction with the Receiving Module as defined below and may affect Audit Type Setup Parameters as noted.</p>
+        <p style="color: #000000;font-weight: normal;">Please note that these parameters apply to Security Groups which may have specific <span style="color: #4169e1; text-decoration: underline;">Document Type Relation</span> to <span style="color: #4169e1; text-decoration: underline;">Login ID Relation</span> within each Security Group.</p>
+        <p style="color: #000000;">Group Box Field Definitions</p>
+        <p style="color: #000000;">Allow Edit of Closed Inspections With the Exception of Quantities on the <span style="color: #4169e1; text-decoration: underline;">Lot Results Tab</span></p>
+        <p style="color: #000000;font-weight: normal;">When <b>checked</b> (T)rue, this parameter will allow this Security Group to modify closed inspections.</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">The following parameters will then become active to allow further edit of closed inspections when <b>checked</b> (T)rue to</p>
+        <p style="color: #000000;">Allow Edit of Quantities for Closed Inspections on the <span style="color: #4169e1; text-decoration: underline;">Lot Results Tab</span></p>
+        <p style="color: #000000;">Allow Edit of Serial Numbers for Closed Inspections on the <span style="color: #4169e1; text-decoration: underline;">Lot Results Tab</span></p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;">Allow Reverse of Inspections from the Receiving Inspection Screen</p>
+        <p style="color: #000000;font-weight: normal;">When either box is <b>checked</b> (T)rue, allows all persons associated with this Security Group to reverse and revise Inspections from this screen</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;">Allow Edit of RTV</p>
+        <p style="color: #000000;">Allow Edit of Scrap</p>
+        <p style="color: #000000;">Allow Edit of Destroyed in Test</p>
+        <p style="color: #000000;">Allow Edit of NCR</p>
+        <p style="color: #000000;font-weight: normal;">When <b>checked</b> (T)rue, the field(s) will be editable on the <span style="color: #4169e1; text-decoration: underline;">Lot Results Tab</span>.</p>
+        <p style="color: #000000;font-weight: normal;">When <b>unchecked</b> (F)alse, the field(s) will not be editable on the <span style="color: #4169e1; text-decoration: underline;">Lot Results Tab</span> .</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;">TIP(s):</p>
+        <ul>
+            <li style="color: #000000;" value="1">These fields are normally selected to not be  editable, in conjunction with RI Parameters, to Use NC (on the <span style="color: #4169e1; text-decoration: underline;">Integration</span> tab) for disposition processing.</li>
+            <li style="color: #000000;" value="2">As part of #18592, the meaning of “LOCKOUT_” values in RI was modified to “Allow Edit of” to equate to other settings in the system. If the Lockout... value was (F)alse before, meaning the switch was allowed, the new value is now (T)rue.</li>
+        </ul>
+        <p style="color: #000000;">(7.2.0.18592); (6.6.3.16346); (7.10.0.34166)</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;">Allow Update of Quantities from the RI Maintenance Screen</p>
+        <p style="color: #000000;font-weight: normal;">When <b>checked</b> (T)rue, allows this user to change / update quantities from the <span style="color: #4169e1; text-decoration: underline;">RI Maintenance</span> screen when <i>Receiver From Host</i> is checked.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;">Allow Editing of Key Data</p>
+        <p style="color: #000000;font-weight: normal;">When <b>checked</b> (T)rue allows user (with proper Menu Item Access privileges) to modify/edit key data within specific modules.</p>
+        <h5>Example:</h5>
+        <p style="color: #000000;font-weight: normal;text-indent: 0.5in;">SN&gt;Process&gt;Serialized Configuration: Upper Level Part Number, Serial Number or Operation.</p>
+        <p style="color: #000000;font-weight: normal;text-indent: 0.5in;">NC&gt;Process, IP&gt;Process, RI&gt;Process: Serial Numbers.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;">Allow Insert/Edit/Delete of Criteria Steps from Existing Started of Completed Inspections</p>
+        <p style="color: #000000;font-weight: normal;">When <b>checked</b> (T)rue, this parameter will allow all persons associated with this Security Group to add Criteria to Inspections that have already been started or completed.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;">Allow Mass Update of Master Relation</p>
+        <p style="color: #000000;font-weight: normal;">When <b>checked</b> (T)rue, this parameter will allow Login IDs associated with this Security Group to utilize the RI&gt;Administration&gt;General&gt;Master Relation&gt;Skip Lot Mass Update button, located on the Grid View Tab.</p>
+        <p style="color: #000000;font-weight: normal;">Default parameter setting is (F)alse.</p>
+        <p style="color: #000000;">(6.6.1.15673)</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;">Allow ability to Add/Remove a Quality Clause from a PO/Line Item</p>
+        <p style="color: #000000;font-weight: normal;">When checked (T)rue, this parameter will allow all Login IDs associated with this Security Group to add or remove a quality clause from a PO/Line item.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;">Allow Use of Templates on the Set Inspection Parameters Screen</p>
+        <p style="color: #000000;font-weight: normal;">When checked (T)rue, this parameter will allow all Login IDs associated with this Security Group to utilize the <b>Templates</b> button</p>
+        <p style="color: #000000;">(6.6.3.10906)</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;">Allow "Re-Process for Automation" for Selected Receivers</p>
+        <p style="color: #000000;font-weight: normal;">When False (unchecked) there will be no change in current system functionality for automation of receivers.  When checked (T)rue, this parameter will provide reprocessing of receivers at a status of "Waiting" per the established automation setting for the business unit.</p>
+        <p style="color: #000000;font-weight: normal;">The functionality is designed per the following requirements.</p>
+        <ol>
+            <li style="color: #000000;" value="1">A True/False parameter located at AC&gt;Process&gt;Menu Item Access&gt;RI module Setup activates this functionality when set = True (checked) and displays a button on the RI Process&gt;Inspections grid view tab labeled "Re-process for Automation".</li>
+            <li style="color: #000000;" value="2">This button only displays if the Security Group is allowed to reprocess and the button will be hidden for any secuity group that is not allowed to reprocess receivers.</li>
+            <li style="color: #000000;" value="3">If authorized and using standard Windows "mutli-select" functionality, the user can select one or more receivers.</li>
+            <li style="color: #000000;" value="4">After selection of the receiver(s) when the button is pressed the system will review the selected list of receivers.</li>
+            <li style="color: #000000;" value="5"> If any selected receiver has a status other than "W", the user will be warned that only Receivers with an Inspection Status of "W" will be evaluated.</li>
+            <li style="color: #000000;" value="6"> User will then Press "OK" to continue or "Cancel" to re-select.</li>
+            <li style="color: #000000;" value="7">For all selected receivers with a status of "Waiting", the system will utilize all existing functionality defined for the Business Unit at AC&gt;Admin&gt;Product Setup&gt;Business Unit&gt;Interface tab&gt;"Receipt Automation" Group Box.</li>
+            <li style="color: #000000;" value="8">If any of the selected Receiver(s) with a status of "W" meets the automation rules, the receiver will be completed and the appropriate outbound record will be created.</li>
+            <li style="color: #000000;" value="9">The RI&gt;Process&gt;Receiving Inspection&gt;&gt;Inspections grid tab will update the receiver status to "C"</li>
+        </ol>
+        <p style="color: #000000;">(6.6.4. 16439)</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;">Allow View/Edit of Started/Completed Inspection performed by other than the currently logged in User</p>
+        <p style="color: #000000;font-weight: normal;">T/F parameter (default is (T)rue).</p>
+        <p style="color: #000000;font-weight: normal;">When <b>checked</b> (T)rue, there will be no limiting. If the user has multiple Security Groups, when any are set to (T)rue then the query is not limited.</p>
+        <p style="color: #000000;font-weight: normal;">When <b>unchecked</b> (F)alse,  queries of Started or <b>C</b>ompleted records are limited to Login ID only.  <b>W</b>aiting receivers are not part of this limitation. The user will see any waiting receiver or their own receivers.</p>
+        <p style="color: #000000;">(6.6.4.17341)</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;">Allow user to create a configuration from an inspection transaction:</p>
+        <p style="color: #000000;font-weight: normal;">When <b>checked</b> (T)rue, allows Login ID's (associated with this Security Group) the ability to create a configuration when processing records from the Inspection Transaction screen.</p>
+        <p style="color: #000000;font-weight: normal;">When <b>unchecked</b> (F)alse, the Login ID of the user will not be allowed to create a configuration.</p>
+        <p style="color: #000000;">(7.6.0.28168); (7.10.0.34166)</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;">Allow user to update a configuration from an inspection transaction:</p>
+        <p style="color: #000000;font-weight: normal;">When <b>checked</b> (T)rue, allows Login ID's (associated with this Security Group) the ability to update a configuration when processing records from the Inspection Transaction screen.</p>
+        <p style="color: #000000;font-weight: normal;">When <b>unchecked</b> (F)alse, the Login ID of the user will not be allowed to update a configuration.</p>
+        <p style="color: #000000;">(7.6.0.28168); (7.10.0.34166)</p>
+        <script type="text/javascript" src="../../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

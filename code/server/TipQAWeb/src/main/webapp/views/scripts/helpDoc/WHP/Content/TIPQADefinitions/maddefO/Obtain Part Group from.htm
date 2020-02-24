@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="" MadCap:InPreviewMode="false" MadCap:PreloadImages="false" MadCap:RuntimeFileType="Topic" MadCap:TargetType="WebHelpPlus" lang="en-us" xml:lang="en-us" MadCap:PathToHelpSystem="../../../" MadCap:HelpSystemFileName="Default.xml" MadCap:SearchType="Stem">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="MadCapSearchable" content="true" /><title>Obtain Part Group from</title>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <script src="../../SkinSupport/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapAll.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapTopicAll.js" type="text/javascript">
+        </script>
+    </head>
+    <body>
+        <p style="color: #000000;"><a name="kanchor1182"></a>Obtain Part Group from Item Master and Update Receiver When Starting an Inspection</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">When <b>checked</b> (true) the system will look to the TIPQA™ Item Master to determine the Part Group for a receiver and update the receiver upon starting the inspection.</p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;font-weight: normal;" value="1">If the receiver has Part Group "X" and the Item Master for the Part Number says "Y".  The Part Group on the RI record would be changed to "Y" prior to determining any inspection requirements.  This would include Skip lot and common criteria.</li>
+            <li style="color: #000000;font-weight: normal;" value="2">If the Receive Part Group is NULL and the Item Master has Part Group "Y" the RI record will be updated to "Y" and all inspection criteria would be based off this Part Group.</li>
+            <li style="color: #000000;font-weight: normal;" value="3">If the receiver had Part Group "Z"  and the Item Master is NULL, the receiver would use part group "Null".</li>
+        </ol>
+        <p style="color: #000000;font-weight: normal;">When <b>unchecked</b> (false) the system will function as presently designed.</p>
+        <script type="text/javascript" src="../../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>
