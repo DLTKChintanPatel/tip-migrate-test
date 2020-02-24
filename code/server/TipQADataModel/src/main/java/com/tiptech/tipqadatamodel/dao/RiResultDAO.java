@@ -263,8 +263,8 @@ public class RiResultDAO extends BaseDAO {
             session.save(audit);
         } else {
             RiResult riResult = new RiResult();
-            riResult.setRisn(risn);
             BeanUtils.copyProperties(receiverResult, riResult);
+            riResult.setRisn(risn);
             session.saveOrUpdate(riResult);
             RiResultAudit audit = new RiResultAudit();
             BeanUtils.copyProperties(riResult, audit);
