@@ -21,7 +21,7 @@ class ProjectToPlanApprovalRelationFormViewService {
         return this.dataService.deleteGdProjectToLogin(params).then(result => result.data);
     }
 
-    getGridColumns(lang){
+    getGridColumns(lang) {
         let columns = [
             {
                 "alignment":    'center',
@@ -62,7 +62,7 @@ class ProjectToPlanApprovalRelationFormViewService {
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass": 'readonly'
+                "cssClass":     'readonly'
             }
         ];
         return columns;
@@ -73,6 +73,6 @@ class ProjectToPlanApprovalRelationFormViewService {
     }
 }
 
-ProjectToPlanApprovalRelationFormViewService.factory.$inject = ['dataService'];
+ProjectToPlanApprovalRelationFormViewService.factory.$inject = [ 'dataService' ];
 
 export default ProjectToPlanApprovalRelationFormViewService;

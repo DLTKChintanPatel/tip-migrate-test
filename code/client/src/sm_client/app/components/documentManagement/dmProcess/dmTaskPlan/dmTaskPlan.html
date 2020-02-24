@@ -11,7 +11,8 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].DISP_TASK_INSTR}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.taskElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
-                        <textarea id="taskPlanTextArea" ng-disabled="vm.disableTextArea()" class="form-control" rows="6" ng-model="vm.taskPlanText" ng-change="vm.updateTaskPlanText()" ></textarea>
+                        <div id="taskPlanTextArea" dx-html-editor="vm.getEditorConfigTPTextConfig()"></div>
+                        <!--<textarea id="taskPlanTextArea" ng-disabled="vm.disableTextArea()" class="form-control" rows="6" ng-model="vm.taskPlanText" ng-change="vm.updateTaskPlanText()" ></textarea> -->
                         <attachmentbar class="dropdown" settings="vm.dispoTaskInsAttachSettings" save-parent="vm.saveTaskPlanAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
@@ -21,7 +22,8 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].RESULTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.resultElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
-                        <textarea  class="form-control" ng-disabled="vm.disableTextArea()" rows="6" ng-model="vm.resultsText" ng-change="vm.updateResultText()" ></textarea>
+                        <div id="taskPlanResultsTextArea" dx-html-editor="vm.getEditorConfigTPRTextConfig()"></div>
+                        <!--<textarea  class="form-control" ng-disabled="vm.disableTextArea()" rows="6" ng-model="vm.resultsText" ng-change="vm.updateResultText()" ></textarea>-->
                         <attachmentbar class="dropdown" settings="vm.resultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
@@ -79,7 +81,8 @@
                                 <tipgrid gridcontainer="vm.dmTaskCodesGridContainer" gridconfig="vm.dmTaskCodesGridConfig" results="vm.dmTaskCodesGridData"></tipgrid>
                             </div>
                             <div class="col-sm-12">
-                                <textarea id="" class="form-control" rows="6" ng-model="vm.dmTaskCodeText" readonly ></textarea>
+                                <div id="dmTaskCodeText" dx-html-editor="vm.getEditorConfigTCTextConfig()"></div>
+                                <!--<textarea id="" class="form-control" rows="6" ng-model="vm.dmTaskCodeText" readonly ></textarea>-->
                                 <attachmentbar class="dropdown" settings="vm.dmTaskPlanCodeAttachSettings"></attachmentbar>
                             </div>
                         </div>

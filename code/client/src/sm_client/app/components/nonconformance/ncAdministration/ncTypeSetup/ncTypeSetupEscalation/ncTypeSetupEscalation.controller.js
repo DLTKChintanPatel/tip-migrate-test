@@ -49,6 +49,7 @@ class ncTypeSetupEscalationController extends ncTypeSetupController {
     notificationTemplateGridClickOK(template) {
         if (template) {
             this.domain.ncType[this.templateFindFormDataField] = template.description;
+            this.dataModified();
         }
     }
 

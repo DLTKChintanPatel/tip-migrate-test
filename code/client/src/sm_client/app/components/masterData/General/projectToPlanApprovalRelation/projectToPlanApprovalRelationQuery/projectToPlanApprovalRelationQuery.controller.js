@@ -19,19 +19,19 @@ class ProjectToPlanApprovalRelationQueryController extends ProjectToPlanApproval
 
     clearQuery() {
         this.domain.queryData = {
-            active: true
-        }
+            "active": true
+        };
     }
-    
+
     getQueryData() {
         let params = {
-            project: this.domain.queryData.project,
-            contract: this.domain.queryData.contract,
-            priorityRating: this.domain.queryData.priorityRating,
-            loginId: this.domain.queryData.loginId,
-            RStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
-        }
+            "project":        this.domain.queryData.project,
+            "contract":       this.domain.queryData.contract,
+            "priorityRating": this.domain.queryData.priorityRating,
+            "loginId":        this.domain.queryData.loginId,
+            "RStatus":        this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":   this.userData.businessUnit
+        };
         this.service.getContractProjectList(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

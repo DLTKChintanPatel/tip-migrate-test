@@ -46,16 +46,16 @@ class ImSetupController extends ComponentController {
 
     getImSetupRevisionHistory() {
         let params = {
-            businessUnit: this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.imSetupService.getImSetupRevisionList(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
                 this.domain.revisionHistoryData = data.imSetupList ? data.imSetupList : [];
                 this.domain.revisionHistoryData = this.domain.revisionHistoryData.map(row => {
-                    row.reqToolNum = row.reqToolNum == 'F' ? false: true;
-                    row.allowShelfLifeExpirationEntry = row.allowShelfLifeExpirationEntry == 'T' ? true: false;
+                    row.reqToolNum = row.reqToolNum == 'F' ? false : true;
+                    row.allowShelfLifeExpirationEntry = row.allowShelfLifeExpirationEntry == 'T' ? true : false;
                     return row;
                 });
             }
@@ -130,18 +130,18 @@ class ImSetupController extends ComponentController {
     }
 
     createNewImSetup() {
-        let maxRevision = this.domain.revisionHistoryData[0] ? this.domain.revisionHistoryData[0].revision: 0;
+        let maxRevision = this.domain.revisionHistoryData[0] ? this.domain.revisionHistoryData[0].revision : 0;
         this.domain.lastSelectedRecord = this.domain.currentSelectedRecord;
         if (maxRevision > 0 && this.domain.currentSelectedRecord.revision < maxRevision) {
             this.messageDialogBoxService.show(this.getVariMessage('SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(res => {
-                    if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
                         this.domain.currentSelectedRecord.revision = maxRevision + 1;
                         this.startNewSetup();
                     }
                 });
-        } else if (maxRevision == 0){
+        } else if (maxRevision == 0) {
             this.domain.currentSelectedRecord = this.domain.getDefaultSetup();
             this.domain.currentSelectedRecord.commentsMtsn = 0;
             this.domain.currentSelectedRecord.commentsAttachmentGrp = 0;
@@ -169,29 +169,29 @@ class ImSetupController extends ComponentController {
 
     saveChanges() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            imSetup: {
+            "businessUnit": this.userData.businessUnit,
+            "imSetup":      {
                 ...this.domain.currentSelectedRecord,
-                reqToolNum: this.domain.currentSelectedRecord.reqToolNum == true ? 'T' : 'F',
-                allowShelfLifeExpirationEntry: this.domain.currentSelectedRecord.allowShelfLifeExpirationEntry == true ? 'T' : 'F',
+                "reqToolNum":                    this.domain.currentSelectedRecord.reqToolNum == true ? 'T' : 'F',
+                "allowShelfLifeExpirationEntry": this.domain.currentSelectedRecord.allowShelfLifeExpirationEntry == true ? 'T' : 'F',
             },
-            commentText: this.domain.currentSelectedRecord.commentText
+            "commentText": this.domain.currentSelectedRecord.commentText
         };
         this.imSetupService.saveImSetup(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
                 data.imSetup = {
                     ...data.imSetup,
-                    reqToolNum: data.imSetup.reqToolNum == 'T' ? true : false,
-                    allowShelfLifeExpirationEntry: data.imSetup.allowShelfLifeExpirationEntry == 'T' ? true : false,
+                    "reqToolNum":                    data.imSetup.reqToolNum == 'T' ? true : false,
+                    "allowShelfLifeExpirationEntry": data.imSetup.allowShelfLifeExpirationEntry == 'T' ? true : false,
                 };
                 this.domain.revisionHistoryData.unshift(data.imSetup);
                 this.domain.currentSelectedRecord = data.imSetup;
                 this.domain.recordEdited = false;
                 this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
             }
-        })
+        });
     }
 
     checkNavigationValidity() {
@@ -225,7 +225,6 @@ class ImSetupController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default ImSetupController;

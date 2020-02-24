@@ -57,6 +57,13 @@ class ItemMasterOpportunityCount extends ItemMasterController {
             self.loadDataOnScreen();
         } );
 
+        $scope.$on( 'LOAD_ITEM_MASTER_HOLD_DATA', function ( event, arg ) {
+            self.isDataModified = false;
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
+            self.loadDataOnScreen();
+        } );
+
         this.opportunityCountListGridContainer = this.enums.OPPORTUNITY_COUNT_LIST_GRID_CONTAINER;
         this.opportunityCountListGenericName = this.enums.OPPORTUNITY_COUNT_LIST_GENERIC_NAME;
         this.opportunityCountList = [];

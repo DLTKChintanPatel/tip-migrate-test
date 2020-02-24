@@ -63,6 +63,11 @@ class ItemMasterPartNumber extends ItemMasterController {
             self.loadDataOnScreen();
         });
 
+        $scope.$on( 'LOAD_ITEM_MASTER_HOLD_DATA', function ( event, arg ) {
+            self.isDataModified = false;
+            self.loadDataOnScreen();
+        } );
+
         this.mslLevelArray = [ '', '1', '2', '3', '3a', '4', '5', '5a', '6' ];
 
         this.itemmasterdomain.createNewDisable = false;
