@@ -643,7 +643,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
             StringBuilder contractSql = new StringBuilder(1024);
-            contractSql.append("select CONTRACT from G_CONTRACT ");
+            contractSql.append("select CONTRACT from G_PROJECT ");
             contractSql.append("where PROJECT = :project and (BUSINESS_UNIT in (:businessUnit)) ");
 
             if (!isNull(sessionFactoryDeltek)) {
@@ -2527,7 +2527,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Clause Code record: " + stgClauseCode.getClauseCode(),logs);
                         stgClauseCode.setClauseDesc((String) queryResults[6]);
-                        stgClauseCode.setClauseText((Clob) new javax.sql.rowset.serial.SerialClob(((String) queryResults[7]).toCharArray()));
+                        stgClauseCode.setClauseText((String) queryResults[7]);
                         stgClauseCode.setTransType("A");
                         stgClauseCode.setrStatus("A");
                         stgClauseCode.setBusinessUnit(agentInfo.getBusinessUnit());

@@ -485,9 +485,9 @@ public class CorrectiveActionService extends BaseDAO {
         sql.append("OR (EXISTS (SELECT CASN FROM CALINE_CA_CO \n");
         sql.append("INNER JOIN G_CA_CODE ON G_CA_CODE.CORRECT_CODE = CALINE_CA_CO.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CALINE_CA_CO.BUSINESS_UNIT \n");
         sql.append("WHERE CALINE_CA_CO.CASN = CORRECT.CASN AND CALINE_CA_CO.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND G_CA_CODE.APPLIES_TO_FRACAS = 'T')) \n");
-        sql.append("OR (CORRECT.CA_CONTRACT IN (SELECT CONTRACT FROM G_CONTRACT \n");
+        sql.append("OR (CORRECT.CA_CONTRACT IN (SELECT CONTRACT FROM G_PROJECT \n");
         sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
-        sql.append("OR (CORRECT.CA_PROJECT IN (SELECT PROJECT FROM G_CONTRACT \n");
+        sql.append("OR (CORRECT.CA_PROJECT IN (SELECT PROJECT FROM G_PROJECT \n");
         sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
         sql.append("OR (CORRECT.CA_SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR \n");
         sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
@@ -777,10 +777,10 @@ public class CorrectiveActionService extends BaseDAO {
             riskAssessmentLevel.add(riskAsses);
         }
         List<String> subtierSuppliers = new ArrayList<>();
-        List<CalineD> calineD = calineDDAO.getCalineDForCa(request.getBusinessUnit(), request.getCasn());
-        List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(request.getBusinessUnit(), request.getCasn());
+        List<CalineD> calineD = (request.getCasn() != 0) ? calineDDAO.getCalineDForCa(request.getBusinessUnit(), request.getCasn()) : new ArrayList<>();
+        List<CalineCaCo> calineCaCo = (request.getCasn() != 0) ? calineCaCoDAO.getCalineCaCoForCa(request.getBusinessUnit(), request.getCasn()) : new ArrayList<>();
 //        List<CaTaskPlan> caTaskPlan = caTaskPlanDAO.getCaTaskPlanForCa(request.getBusinessUnit(), request.getCasn());
-        List<CalineCls> CaClosure = calineClsDAO.getCaClosureForCa(request.getBusinessUnit(), request.getCasn());
+        List<CalineCls> CaClosure = (request.getCasn() != 0) ? calineClsDAO.getCaClosureForCa(request.getBusinessUnit(), request.getCasn()) : new ArrayList<>();
         //Set Pwadmin object for CA in response
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
         response.setCaPwadmin(caPwAdmin);

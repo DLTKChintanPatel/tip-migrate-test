@@ -1,8 +1,8 @@
-// LINT_TAG CA055C2EEB693ECA42E48E9CE991A609ECF425496EAAD50004CF684D4CF94280
+// LINT_TAG 6C931EDC8457506E20378B54BD96A4C8AF48A21499935EAD2B203CC27D90F3D4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
-import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
@@ -164,7 +164,7 @@ public class ManufacturingPlanService {
     private GPlanningTypeDAO gPlanningTypeDAO;
     
     @Autowired
-    private ContractDAO contractDAO;
+    private ProjectDAO projectDAO;
     
     @Autowired
     private GdProjectToLoginDAO gdProjectToLoginDAO;
@@ -321,7 +321,7 @@ public class ManufacturingPlanService {
     public GetContractListRequestDTO getContractList(GetContractRequestDTO request){
         GetContractListRequestDTO response = new GetContractListRequestDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setContractList(contractDAO.getContractList(request.getProject(), request.getContract(), request.getPriorityRating(), request.getRStatus(), businessUnitList));
+        response.setContractList(projectDAO.getContractList(request.getProject(), request.getContract(), request.getPriorityRating(), request.getRStatus(), businessUnitList));
         return response;
     } 
     
@@ -1418,6 +1418,8 @@ public class ManufacturingPlanService {
             SFEFindWorkOrderRequestDTO workOrderDTORequest = new SFEFindWorkOrderRequestDTO();
             workOrderDTORequest.setPartNumber(request.getManufacturingPlan().getPartNumber());
             workOrderDTORequest.setPartRevision(request.getManufacturingPlan().getPartRevision());
+            workOrderDTORequest.setExcludeWorkOrderOpSteps(true);
+            workOrderDTORequest.setAlternate(request.getManufacturingPlan().getAlternate());
             List<String> workOrders = shopFloorService.findWorkOrderList(workOrderDTORequest).getList()
                     .stream().map(SFEWorkOrderDTO::getWorkOrder).collect(Collectors.toList());
             if(workOrders != null && workOrders.size() > 0) {

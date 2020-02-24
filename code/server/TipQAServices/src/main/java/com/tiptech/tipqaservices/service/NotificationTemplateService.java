@@ -214,6 +214,7 @@ public class NotificationTemplateService {
                     isRelatedToRecordType = relatedRecordType != null;
                     break;
                 default:
+					//do nothing
                     break;
             }
             if (isRelatedToRecordType) {

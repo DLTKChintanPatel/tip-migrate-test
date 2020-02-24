@@ -2,9 +2,6 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
-import java.sql.SQLException;
-import java.util.Date;
-
 public class StgProject extends StgMasterBase {
     
     private long projectId;
@@ -18,32 +15,10 @@ public class StgProject extends StgMasterBase {
     private String priorityRating;
     private String useProjMrbAppr;
     
-    public StgProject(long projectId, String project, String projectDesc, long hostProjectId, long taskId, String taskNumber, String taskName, String contract, String priorityRating, String useProjMrbAppr, String businessUnit, String transType, String rStatus, int errorCode, String errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType, Date hostLastModifiedDate) throws SQLException {
-        
-        this.projectId = projectId;
-        this.project = project;
-        this.projectDesc = projectDesc;
-        this.hostProjectId = hostProjectId;
-        this.taskId = taskId;
-        this.taskNumber = taskNumber;
-        this.taskName = taskName;
-        this.contract = contract;
-        this.priorityRating = priorityRating;
-        this.useProjMrbAppr = useProjMrbAppr;
-        
-        super.setBusinessUnit(businessUnit);
-        super.setTransType(transType);
-        super.setrStatus(rStatus);
-        super.setErrorCode(errorCode);
-        super.setErrorMsg(errorMsg);
-        super.setHostLastImportDate(hostLastImportDate);
-        super.setHostOrganization(hostOrganization);
-        super.setHostMrpType(hostMrpType);
-        super.setHostLastModifiedDate(hostLastModifiedDate);
-    }
-
     public StgProject() {
         super();
+        this.hostProjectId = 0;
+        this.taskId = 0;
     }
     
     public long getProjectId() {
@@ -66,8 +41,8 @@ public class StgProject extends StgMasterBase {
         return hostProjectId;
     }
 
-    public void setHostProjectId(long hostProjectId) {
-        this.hostProjectId = hostProjectId;
+    public void setHostProjectId(Long hostProjectId) {
+        this.hostProjectId = hostProjectId == null ? 0 : hostProjectId;
     }
 
     public String getProjectDesc() {
@@ -82,8 +57,8 @@ public class StgProject extends StgMasterBase {
         return taskId;
     }
 
-    public void setTaskId(long taskId) {
-        this.taskId = taskId;
+    public void setTaskId(Long taskId) {
+        this.taskId = taskId == null ? 0 : taskId;
     }
 
     public String getTaskNumber() {
