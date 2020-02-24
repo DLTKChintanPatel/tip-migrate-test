@@ -1,4 +1,4 @@
-// LINT_TAG DC63D5993337F23EDE2A84D8EA8687DBCB5383693AFD74E4E2EB62535214500D
+// LINT_TAG 7C4DE19C2C22BA494B71ED134380EDED62A947F041F700FA36B8AE11F3D53A32
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -483,11 +483,11 @@ public class OperationCodeService {
                 if(customElementsForOldOperation.getCustomRecordDetail() != null) {
                     customDataCaptureService.copyElementsToNewRecord(customElementsForOldOperation.getElements(), newOperationRecord.getGOperationPk(), newOperationRecord.getRevision(), customElementsForOldOperation.getCustomRecordDetail().getModuleName(), userInfo.getLoginId(), customElementsForOldOperation.getCustomRecordDetail().getEnableCustomDataCapture());
                     // copy operation time lapse Data
-                    List<GOperation> oldOperationList = new ArrayList<>();
-                    oldOperationList.add(oldOperationRecord);
-                     List<GOperation> newOperationList = new ArrayList<>();
-                    newOperationList.add(newOperationRecord);
-                    customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
+//                    List<GOperation> oldOperationList = new ArrayList<>();
+//                    oldOperationList.add(oldOperationRecord);
+//                     List<GOperation> newOperationList = new ArrayList<>();
+//                    newOperationList.add(newOperationRecord);
+//                    customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
                 }
 
                 // skill relation
