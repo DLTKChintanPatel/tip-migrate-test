@@ -1482,7 +1482,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 newSn.setOperation(snSetup.getDfltLabelOpCode() != null ? snSetup.getDfltLabelOpCode(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
                 newSn.setOpdatetime(dateUtils.getCurrentDBDate());
                 newSn.setOperator("system");
-                newSn.setFromHost("F");
+                newSn.setFromHost("T");
                 newSn.setBusinessUnit(agentInfo.getBusinessUnit());
                 String autoCreateConfig = "F";
                 if ("T".equals(buObject.getAutoCreateConfiguration())
@@ -1554,7 +1554,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setOperation(snSetup.getDfltLabelOpCode() != null ? snSetup.getDfltLabelOpCode(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
-            newSn.setFromHost("F");
+            newSn.setFromHost("T");
             newSn.setLabelPrinted("F");
             newSn.setBusinessUnit(buObject.getBusinessUnit());
             String autoCreateConfig = "F";
@@ -1682,7 +1682,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setLabelPrinted("F");
             newSn.setOperator("system");
-            newSn.setFromHost("F");
+            newSn.setFromHost("T".equals(buObject.getActivateOutSnAssignments())? "T":"F");
             String autoCreateConfig = "F";
             if ("T".equals(buObject.getAutoCreateConfiguration())
                     && "T".equals(itemMaster.getConfigurationRequired())
@@ -1764,7 +1764,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setLabelPrinted("F");
             newSn.setOperator("system");
-            newSn.setFromHost("F");
+            newSn.setFromHost("T".equals(buObject.getActivateOutSnAssignments())? "T":"F");
             String autoCreateConfig = "F";
             if ("T".equals(buObject.getAutoCreateConfiguration())
                     && "T".equals(itemMaster.getConfigurationRequired())

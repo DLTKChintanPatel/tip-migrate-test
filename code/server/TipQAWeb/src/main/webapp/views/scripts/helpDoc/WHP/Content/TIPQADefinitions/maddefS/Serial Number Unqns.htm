@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="" MadCap:InPreviewMode="false" MadCap:PreloadImages="false" MadCap:RuntimeFileType="Topic" MadCap:TargetType="WebHelpPlus" lang="en-us" xml:lang="en-us" MadCap:PathToHelpSystem="../../../" MadCap:HelpSystemFileName="Default.xml" MadCap:SearchType="Stem">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="MadCapSearchable" content="true" /><title>Serial Number Unqns</title>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <script src="../../SkinSupport/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapAll.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapTopicAll.js" type="text/javascript">
+        </script>
+    </head>
+    <body>
+        <p style="color: #000000;"><a name="kanchor1598"></a>Serial Number Uniqueness Control</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">Single character flag on the Item Master, to be used when setting up Serial Number Control,  with the following options:</p>
+        <ul style="list-style-type: square;">
+            <li style="color: #000000;font-weight: bold;" value="1">Part / Serial Number</li>
+            <li style="color: #000000;font-weight: bold;" value="2">Serial Number Unique</li>
+            <li style="color: #000000;font-weight: normal;" value="3">Part Family</li>
+        </ul>
+        <p style="color: #000000;font-weight: normal;">The default value in the initial SQL to insert the fields will be whatever the SN Parameter is set to currently (<b>P</b> or <b>S</b>).</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">Upon inserting a new part number,</p>
+        <ul style="list-style-type: square;">
+            <li style="color: #000000;" value="1">If the SN&gt;Administration&gt;Module Setup&gt;SN Parameters&gt;&gt;<b>Unique Serial Number or Unique Serial/Part Number Combination</b> drop down window is set to S, then the "Serial Number Uniqueness Control" flag is forced to S and made read-only as well as making the "Part Family" field read only.</li>
+            <li style="color: #000000;" value="2">If the SN&gt;Administration&gt;Module Setup&gt;SN Parameters&gt;&gt;<b>Unique Serial Number or Unique Serial/Part Number Combination</b> drop down window is set to <b>P</b>, then the "Serial Number Uniqueness Control" flag is forced to "P". Changing it to S, or F will be allowed.</li>
+        </ul>
+        <p style="color: #000000;font-weight: normal;">(This is only applicable if the Part Family field is not set to read only by step 2 above) Upon inserting or editing a new part number and posting, if the Part Number is associated to a Part Family, then the field will be set to “F” and made read-only</p>
+        <p style="color: #000000;font-weight: normal;">Upon editing an existing Part Number, this field will not be automatically updated from the SN Parameter, but if a Part Family was added, then it will be set to 'F' and made read-only.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;">(6.6.2.16308)</p>
+        <script type="text/javascript" src="../../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

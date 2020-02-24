@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="" MadCap:InPreviewMode="false" MadCap:PreloadImages="false" MadCap:RuntimeFileType="Topic" MadCap:TargetType="WebHelpPlus" lang="en-us" xml:lang="en-us" MadCap:PathToHelpSystem="../../../" MadCap:HelpSystemFileName="Default.xml" MadCap:SearchType="Stem">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="MadCapSearchable" content="true" /><title>Allow total NC Line Qty</title>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <script src="../../SkinSupport/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapAll.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapTopicAll.js" type="text/javascript">
+        </script>
+    </head>
+    <body>
+        <p style="color: #000000;"><a name="kanchor167"></a>Allow Total NC Line Quantity to Exceed the NC Quantity Nonconforming</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">If <b>checked</b> (T)rue: This parameter will allow the system to evaluate each NC line item and the total of all line items will be allowed to exceed the Quantity Nonconforming for that NCSN. The report will give a Supplier Responsible Quantity that is the total quantity of defects charged against a supplier. This allow for counting the same item multiple times if it has different causes. For serialized items, this means that if the same serial number is included on multiple lines that are charged against a supplier, they will be counted each time. For non-serialized items, the quantities are simply summed together to represent the number of defects.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">If <b>unchecked</b> (F)alse: The total of all line items against a single NCSN cannot exceed the quantity nonconforming for pieces and lots. The report will give a Supplier Responsible Quantity that is the total item quantity of defects charged against a supplier, if possible. The report will also be limited so the Supplier Responsible Quantity will not exceed the nonconforming quantity. In the case of serialized items on the NC, this means that if the same serial number is included on multiple NC lines that are charged against a supplier, the serial number will only be counted once. For non-serialized items, it is not possible to know whether a given quantity on multiple NC lines represent the same item or not. Therefore the quantities are summed and limited if necessary as noted above.</p>
+        <p style="color: #000000;">(7.9.5.33321)</p>
+        <script type="text/javascript" src="../../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

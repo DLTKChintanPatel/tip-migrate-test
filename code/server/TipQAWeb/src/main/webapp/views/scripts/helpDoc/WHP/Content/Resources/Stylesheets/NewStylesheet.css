@@ -1,0 +1,117 @@
+/*<meta />*/
+
+p.MyStyle
+{
+	font-family: Arial;
+	font-size: 12pt;
+	margin: 0px;
+}
+
+img
+{
+	border: none;
+}
+
+a.Popup
+{
+	
+}
+
+h4
+{
+	background-color: #ffffff;
+	color: #a52a2a;
+}
+
+p
+{
+	margin-left: 14px;
+	font-weight: bold;
+	font-style: normal;
+	color: #4b0082;
+}
+
+p.Concept
+{
+	margin-left: 0;
+}
+
+h5
+{
+	font-weight: normal;
+	font-style: normal;
+	margin-left: 28px;
+	font-family: Arimo;
+}
+
+h6
+{
+	font-weight: normal;
+	font-style: normal;
+	font-family: Arimo;
+	font-size: 0.83em;
+	margin-left: 14px;
+}
+
+h3
+{
+	font-family: Arial;
+	font-size: 0.83em;
+	font-weight: bold;
+	font-style: normal;
+	margin-left: 14px;
+	color: #8b0000;
+}
+
+script
+{
+	font-family: Arimo;
+}
+
+h2
+{
+	font-size: 0.83em;
+	font-weight: bold;
+	font-style: normal;
+	margin-left: 14px;
+}
+
+p.Index7
+{
+	text-decoration: underline;
+	font-family: Arimo;
+	color: #696969;
+	margin-left: 14.2px;
+}
+
+h1
+{
+	font-family: Arimo;
+	font-size: 0.83em;
+	color: #808080;
+	font-weight: normal;
+	font-style: normal;
+}
+
+pre
+{
+	font-family: Arimo;
+	color: #000000;
+	font-size: 0.83em;
+}
+
+dir
+{
+	font-size: 0.83em;
+	margin-left: 0;
+	font-family: Arimo;
+	color: #000000;
+}
+
+div
+{
+	font-family: Arimo;
+	color: #000000;
+	font-size: 0.83em;
+}
+

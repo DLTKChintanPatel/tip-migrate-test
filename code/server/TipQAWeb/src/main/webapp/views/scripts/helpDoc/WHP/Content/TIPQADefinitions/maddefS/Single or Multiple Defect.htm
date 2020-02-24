@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="" MadCap:InPreviewMode="false" MadCap:PreloadImages="false" MadCap:RuntimeFileType="Topic" MadCap:TargetType="WebHelpPlus" lang="en-us" xml:lang="en-us" MadCap:PathToHelpSystem="../../../" MadCap:HelpSystemFileName="Default.xml" MadCap:SearchType="Stem">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="MadCapSearchable" content="true" /><title>Single or Multiple Defect</title>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <script src="../../SkinSupport/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapAll.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapTopicAll.js" type="text/javascript">
+        </script>
+    </head>
+    <body>
+        <p style="color: #000000;font-weight: bold;">Single Defect or Multiple Defect Radio Buttons</p>
+        <p style="font-weight: normal;color: #000000;">&#160;</p>
+        <p style="font-weight: normal;color: #000000;">Selection of one of these radio buttons allows entry of a Single Defect (same functionality as before the addition of the Multiple Defect capability was added) or entry of Multiple Defects found during a single test/inspection.</p>
+        <p style="font-weight: normal;color: #000000;">&#160;</p>
+        <p style="color: #000000;font-weight: bold;">General Requirements:</p>
+        <p style="font-weight: normal;color: #000000;">• The Specific Instructions portion of the Test/Inspection screen will not be impacted by this enhancement.</p>
+        <p style="font-weight: normal;color: #000000;">• Add new Pass / Fail radio group with the default = Pass.</p>
+        <p style="font-weight: normal;color: #000000;">• Add new “Single Defect” or “Multiple Defects” radio group with the default = Single Defect</p>
+        <p style="font-weight: normal;color: #000000;">• Relocate the Defect Code and code description data fields from the upper portion of the Test/Inspection screen to the Component Details section on the Results tab and will only be active if the transaction is marked as a Fail.</p>
+        <p style="font-weight: normal;color: #000000;">• The Date/Lot Code function will remain the same for Multiple or Single Defect entry</p>
+        <p style="font-weight: normal;color: #000000;">• The Defect Code field currently utilized to indicate a Pass result by use of the “0” defect code will be replaced by radio buttons for Pass and Fail.  The default will be “Pass”. A pass will be stored in the database as a ‘0’ defect.</p>
+        <p style="font-weight: normal;color: #000000;">• The general functionality of the Test/Inspection screen will remain the same as it is currently and all the current setup parameters for this screen will remain in effect when the new functionality is selected and will be applicable to the new multiple defect data entry.</p>
+        <p style="font-weight: normal;color: #000000;">• When the Test/Inspection is complete for a Single or Multiple defect data entry, the system will function as it currently does and write the appropriate lines to the INT_SN_TRANS_TMP table and the CRONS will function as it currently does.</p>
+        <p style="font-weight: normal;color: #000000;">&#160;</p>
+        <p style="color: #000000;font-weight: bold;">General Process Instructions</p>
+        <p style="color: #000000;font-weight: bold;">TEST/INSPECTION MAIN SCREEN</p>
+        <p style="font-weight: normal;color: #000000;">• When this screen is first entered, the Pass radio button will be the default and the user can select the Fail radio button if the test or inspection does not conform.</p>
+        <p style="font-weight: normal;color: #000000;">• On this screen the Pass/Fail radio buttons instead of the Defect Code field will indicate a Pass or Fail condition.</p>
+        <p style="font-weight: normal;color: #000000;">• A “Pass” will be stored in the database as a ‘0’ defect and when the user goes to the Results tab when recording a test/inspection transaction the Defect Code field and Defect Quantity fields will indicate a “0” and will be non editable.</p>
+        <p style="font-weight: normal;color: #000000;">• If the user selects the Fail radio button and then tries to select the “0” defect code a warning message will be presented informing that a “0” defect code cannot be used with the Fail indicator.  Please revise.  When this warning is presented the user cannot proceed with the transaction until they select the applicable defect code other than “0” or they must change the Fail to Pass.</p>
+        <p style="font-weight: normal;color: #000000;">• The Single Defect or Multiple Defect radio buttons will only be active if the Fail radio button is active.</p>
+        <p style="font-weight: normal;color: #000000;">• If the transaction is marked as a Pass, when the user tabs beyond the Pass / Fail radio buttons the Results screen will be presented to the user as it is currently with the Comments section active.</p>
+        <p style="font-weight: normal;color: #000000;">• Upon selection of the Fail radio button the Single Defect and Multiple Defect radio buttons will become active.</p>
+        <p style="font-weight: normal;color: #000000;">• The selection of the “Single Defect” versus “Multiple Defects” radio button can be made as the user is entering data on the Test/Inspection screen.</p>
+        <p style="font-weight: normal;color: #000000;">• The selection of this radio group button will be saved in the user settings as last marked upon exiting the screen and when the user enters the screen again their last selection will be their default if a defect is found. The default is ‘Single’.</p>
+        <p style="font-weight: normal;color: #000000;">• If the Single Defect radio button is selected the functionality of the Results tab on the screen will remain virtually unchanged except for the addition of the Defect Code on the Results tab.</p>
+        <p style="font-weight: normal;color: #000000;">• A new tab will be added to for the Results tab on the Test/Inspection screen for entry of Multiple Defects and the associated data elements.  The new tab will be hidden unless the “Multiple Defects” radio button is selected.</p>
+        <p style="font-weight: normal;color: #000000;">• If the “Multiple Defects” radio button is selected the Single Defect functionality will be hidden and will function as noted for the Multiple Defect tab below.</p>
+        <p style="font-weight: normal;color: #000000;">&#160;</p>
+        <p style="color: #000000;font-weight: bold;">TEST/INSPECTION RESULTS SCREEN – –MULTIPLE DEFECT DATA ENTRY</p>
+        <p style="font-weight: normal;color: #000000;">• When the user selects “Fail” and then selects the “Multiple Defects” radio button, the Results tab grid will be active. When the user presses the “insert” button, the cursor will be in the Defect Code field.</p>
+        <p style="font-weight: normal;color: #000000;">• User will select the desired defect code and tab to the next field, Defect Quantity.</p>
+        <p style="font-weight: normal;color: #000000;">• The Defect Quantity field will default to the number of the serials being processed in this transaction.  E.g.  3 serials are being processed and the result is a Fail = True, after selection of the Defect Code the defect Quantity field will default to 3.  This field will then be editable by the user.  This field must be greater than ‘0’</p>
+        <p style="font-weight: normal;color: #000000;">• After entry of the Defect Quantity selecting the Tab key will move the cursor to the Reference Designator field for entry of a reference designator for the defect being recorded.</p>
+        <p style="font-weight: normal;color: #000000;">• If the user continues to enter data and tab to the next field the cursor will follow the path below</p>
+        <p style="font-weight: normal;color: #000000;">o Defect Code</p>
+        <p style="font-weight: normal;color: #000000;">o Defect Quantity</p>
+        <p style="font-weight: normal;color: #000000;">o Reference Designator</p>
+        <p style="font-weight: normal;color: #000000;">o Operator Responsible</p>
+        <p style="font-weight: normal;color: #000000;">o Part Number</p>
+        <p style="font-weight: normal;color: #000000;">o Supplier</p>
+        <p style="font-weight: normal;color: #000000;">• The Reference Designator and Operator Responsible data fields are non validated fields and therefore are not required.</p>
+        <p style="font-weight: normal;color: #000000;">• If the test/inspection results in more that one defect the user can enter the first defect line and either save the row or select the “insert” button that will auto-save and insert the next defect row. The upper portion of the screen (Operator, Operation, Work Center, Starting Serial, Ending Serial, and Part Number) will be inserted into the INT_SN_TRANS_TMP table for each defect row in the grid, when the “OK” button is pressed.</p>
+        <p style="font-weight: normal;color: #000000;">• A “Copy Defect” button will be added. When a user highlights an existing defect row, the Copy Defect” button will insert a duplicate row that the user can then modify as needed.</p>
+        <p style="font-weight: normal;color: #000000;">• Each defect line will have the opportunity for an associated comment and attachments.</p>
+        <p style="font-weight: normal;color: #000000;">• Additionally, a ‘Require Nonconformance’ field will be added to the grid, along with a “NC Number” field, and a read only field “Defect Code Requires Nonconformance”” that is the G_DEFECT_CODES.FORCE_NC_CREATION value from the defect entered for the row.</p>
+        <p style="font-weight: normal;color: #000000;">• The  ‘require nonconformance’ will be set to true or false based on the Defect Code ‘Force NC’ parameter. If this parameter is “True”, the field will be set to true and be read only. If this parameter is set to false, the field will be false and allow the user to change it to true.</p>
+        <p style="font-weight: normal;color: #000000;">• When an NC is generated against a group of defects, the NC Number will be recorded in the grid for each defect line. This will always be a read only field. A single NC will be created for all defects row where “Require Nonconformance” is “T” Each defect will be copied as a new line item.</p>
+        <p style="font-weight: normal;color: #000000;">• Force Fail Chain for the defect code will be checked when the OK button is pressed. A failure chain window will pop up for each item where the defect code failure chain is marked “True”.</p>
+        <p style="font-weight: normal;color: #000000;">• There will be a record written to the SN Transaction table for each variation of Defect Code and/or component detail created within a transaction.</p>
+        <p style="font-weight: normal;color: #000000;">• If the Defect Code is set to Force a Failure Chain and/or to Force a Nonconformance when used, this functionality will be invoked when the OK button is selected indicating the completion of the transaction.</p>
+        <p style="font-weight: normal;color: #000000;">o If multiple defect codes have been entered and the Force SN Failure Chain = True on one or more of the defect codes used, the system would present the same screens as it does currently for the appropriate defect code(s).</p>
+        <p style="font-weight: normal;color: #000000;">• If multiple defect codes have been entered and the Force NC = True on one or more of the defect codes used, a nonconformance will be created as it is currently except that for each Defect Code entered the NC would have a new defect line.  The Reference Designators %See associated with each defect line would be entered in the Nonconformance Description text box immediately below the Defect Code description auto populated within text</p>
+        <p style="font-weight: normal;color: #000000;">• The Pop Up, Date/Lot Code, OK, Print Labels, Clear Partial and Clear All buttons will continue to function as they do now for either the Single or Multiple Defect screens</p>
+        <p style="font-weight: normal;color: #000000;">&#160;</p>
+        <p style="color: #000000;font-weight: bold;">TEST/INSPECTION RESULTS SCREEN – SINGLE DEFECT DATA ENTRY</p>
+        <p style="font-weight: normal;color: #000000;">• Relocate the Defect Code data fields to the Results tab.</p>
+        <p style="font-weight: normal;color: #000000;">• When the user tabs out of the Fail = True field and the “Single Defect” radio button is selected, the Results tab will be presented as it is currently and the cursor will be active in the Defect Code field.</p>
+        <p style="font-weight: normal;color: #000000;">• User will select the desired defect code and tab to the next field, Defect Quantity.</p>
+        <p style="font-weight: normal;color: #000000;">• The Defect Quantity field will default to the number of the serials being processed in this transaction.  E.g.  3 serials are being processed and the result is a Fail = True, after selection of the Defect Code the defect Quantity field will default to 3.  This field will then be editable by the user.  This field must be equal to or greater than 0.</p>
+        <p style="font-weight: normal;color: #000000;">• After entry of the Defect Quantity selecting the Tab key will move the cursor to the Part Number field for entry of a component part number for the defect being recorded.</p>
+        <p style="font-weight: normal;color: #000000;">• If the user continues to enter data and tab to the next field the cursor will follow the path below</p>
+        <p style="font-weight: normal;color: #000000;">o Defect Code</p>
+        <p style="font-weight: normal;color: #000000;">o Defect Quantity</p>
+        <p style="font-weight: normal;color: #000000;">o Part Number</p>
+        <p style="font-weight: normal;color: #000000;">o Supplier</p>
+        <p style="font-weight: normal;color: #000000;">o Reference Designator</p>
+        <p style="font-weight: normal;color: #000000;">o Operator Responsible</p>
+        <p style="font-weight: normal;color: #000000;">• The Reference Designator and Operator Responsible data fields are non validated fields and therefore are not required.</p>
+        <p style="font-weight: normal;color: #000000;">• There will be a record written to the SN Transaction table for each variation of Defect Code and/or Reference Designator created within a transaction.</p>
+        <p style="font-weight: normal;color: #000000;">• If the Defect Code is set to Force a Failure Chain and/or to Force a Nonconformance when used, this functionality will be invoked when the OK button is selected indicating the completion of the transaction.</p>
+        <p style="font-weight: normal;color: #000000;">• If the Pass radio button = True these new buttons and the Defect Code field will not be active and when the Results screen is presented only the Comments text box and attachment functionality would be active.</p>
+        <p style="font-weight: normal;color: #000000;">• When the user tabs out of the Pass = True field the Results tab will be presented as it is currently and the cursor will be active in the Comments field.  The Defect Code field and the Add Defect Code or Add Ref Designator buttons will be inactive.</p>
+        <p style="font-weight: normal;color: #000000;">• The Pop Up, Date/Lot Code, OK, Print Labels, Clear Partial and Clear All buttons will continue to function as they do now.</p>
+        <script type="text/javascript" src="../../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

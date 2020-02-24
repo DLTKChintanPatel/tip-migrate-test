@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="" MadCap:InPreviewMode="false" MadCap:PreloadImages="false" MadCap:RuntimeFileType="Topic" MadCap:TargetType="WebHelpPlus" lang="en-us" xml:lang="en-us" MadCap:PathToHelpSystem="../../../" MadCap:HelpSystemFileName="Default.xml" MadCap:SearchType="Stem">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="MadCapSearchable" content="true" /><title>Escalation</title>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <script src="../../SkinSupport/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapAll.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapTopicAll.js" type="text/javascript">
+        </script>
+    </head>
+    <body>
+        <p style="color: #000000;"><a name="kanchor767"></a>Escalation</p>
+        <p style="color: #000000;font-weight: normal;">For each desired status below, input the desired number of days (either number of work days or calendar days, depending on how your administrator set up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the assigned user's supervisor that work is overdue. Within the CA module at the status of WFL, negative numbers can be used in the Warn / Escalation parameters to provide an early notification before work becomes overdue. Within the CA module at the status of WCA negative numbers can be used in the Warn parameter only to provide an early notification before work becomes overdue.</p>
+        <p>&#160;</p>
+        <table style="width: 100%;">
+            <col />
+            <col />
+            <col />
+            <col />
+            <col />
+            <tbody>
+                <tr>
+                    <td style="background-color: #f0e68c;">NC Module</td>
+                    <td style="background-color: #f0e68c;">CH Module</td>
+                    <td style="background-color: #f0e68c;">CA Module</td>
+                    <td style="background-color: #f0e68c;">DM Module</td>
+                    <td style="background-color: #f0e68c;">SPR Module</td>
+                </tr>
+                <tr>
+                    <td><b>NEW</b> (New)</td>
+                    <td><b>NEW</b> (New)</td>
+                    <td><b>NEW</b> (New)</td>
+                    <td><b>WE</b> (Waiting Evaluation / Update)</td>
+                    <td><b>NEW</b> (New)</td>
+                </tr>
+                <tr>
+                    <td><b>SPR</b> (Supervisor Review)</td>
+                    <td><b>WC</b> (Waiting Complaint)</td>
+                    <td><b>WCA</b> (Waiting Cause/Corrective Action</td>
+                    <td><b>WA</b> (Waiting Approval)</td>
+                    <td><b>WAR</b> (Waiting Analysis / Resolution)</td>
+                </tr>
+                <tr>
+                    <td><b>WCA</b> (Waiting Cause/Corrective Action</td>
+                    <td><b>WE</b> (Waiting Evaluation)</td>
+                    <td><b>WA</b> (Waiting Approval)</td>
+                    <td><b>WR</b> (Waiting Release)</td>
+                    <td><b>WA</b> (Waiting Approval)</td>
+                </tr>
+                <tr>
+                    <td><b>WPD</b> (Waiting Predisposition)</td>
+                    <td><b>WCA</b> (Waiting Cause/Corrective Action</td>
+                    <td><b>WCL</b> (Waiting Closure)</td>
+                    <td><b>REL</b> (Released)</td>
+                    <td><b>WP</b> (Waiting Programming)</td>
+                </tr>
+                <tr>
+                    <td><b>WD</b> (Waiting Disposition)</td>
+                    <td><b>WA</b> (Waiting Approval)</td>
+                    <td><b>WFL</b> (Waiting Follow Up)</td>
+                    <td>&#160;</td>
+                    <td><b>WTR</b> (Waiting Test Results)</td>
+                </tr>
+                <tr>
+                    <td><b>WA</b> (Waiting Approval)</td>
+                    <td><b>WCL</b> (Waiting Closure)</td>
+                    <td>&#160;</td>
+                    <td>&#160;</td>
+                    <td><b>WR</b> (Waiting Resolution)</td>
+                </tr>
+                <tr>
+                    <td><b>WCL</b> (Waiting Closure)</td>
+                    <td>&#160;</td>
+                    <td>&#160;</td>
+                    <td>&#160;</td>
+                    <td>(6.6.2.12040)</td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">If there is no Warn User defined, then it goes straight to Escalation.</p>
+        <p style="color: #000000;font-style: italic;font-weight: normal;">Sample: NC (or CA) Type AA: Status Warn User NEW = 3; Status NEW = 5</p>
+        <p style="color: #000000;font-weight: normal;font-style: italic;">NC (or CA) Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within 5 days from the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor</p>
+        <script type="text/javascript" src="../../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

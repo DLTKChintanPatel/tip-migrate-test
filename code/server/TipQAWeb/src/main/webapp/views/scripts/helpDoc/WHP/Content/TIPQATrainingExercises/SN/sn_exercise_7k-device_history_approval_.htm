@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="" MadCap:InPreviewMode="false" MadCap:PreloadImages="false" MadCap:RuntimeFileType="Topic" MadCap:TargetType="WebHelpPlus" lang="en-us" xml:lang="en-us" MadCap:PathToHelpSystem="../../../" MadCap:HelpSystemFileName="Default.xml" MadCap:SearchType="Stem">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="MadCapSearchable" content="true" /><title>sn_exercise_7k-device_history_approval_</title>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <script src="../../SkinSupport/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapAll.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapTopicAll.js" type="text/javascript">
+        </script>
+    </head>
+    <body>
+        <p style="color: #800000;font-weight: bold;"><a name="kanchor2199"></a>SN Exercise 7K - Device History Approval</p>
+        <p style="color: #000000;font-weight: bold;">1.    SN&gt;Process&gt;Configuration Management&gt;Traceable Configuration&gt;Query</p>
+        <p style="color: #000000;">2.    On <b style="font-style: italic; text-decoration: underline;">Query</b> tab:</p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;" value="1">    Mark <b>Configuration Complete</b> = checked (True).</li>
+            <li style="color: #000000;" value="2">    Select <b>OK</b><![CDATA[  ]]><img src="../../Resources/Images/ok button.png" />button.</li>
+        </ol>
+        <p style="color: #000000;">3.    On <b style="font-style: italic; text-decoration: underline;">Upper Level List</b> tab - Double Click on the Upper Level Part / Serial to be completed.</p>
+        <p style="color: #000000;">4.    On <b style="font-style: italic; text-decoration: underline;">Lower Level Relation</b> tab - Review Lower Level configuration for completeness.</p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;" value="1">    Select <b>Device Approval</b>  button.</li>
+            <li style="color: #000000;" value="2">    Using the <b>Use Device History Record Only</b> - On <b>Device / Component History Approval</b> screen:<ol style="list-style-type: lower-alpha;"><li style="color: #000000;" value="1">      Check the <b>Use Device History Record Only</b> box.</li><li style="color: #000000;" value="2">     Select the <b>Check Exceptions</b> button.</li><li style="color: #000000;" value="3">    If no exceptions are found the <b>Approve Device History</b> button will become active.</li><li style="color: #000000;" value="4">    If exceptions are found, no approval can be given (the Approve Device History button will be disabled).</li></ol></li>
+            <li style="color: #000000;" value="3">    Select <b>Approve Device History</b> button.</li>
+            <li style="color: #000000;" value="4"><![CDATA[    ]]><u>Not</u> using the Use Device History Record Only - On <b>Device / Component History Approval</b> screen.</li>
+            <li style="color: #000000;" value="5">    Verify the <b>Use Device History Record Only</b> box is Unchecked.</li>
+            <li style="color: #000000;" value="6">     Select <b>Check for Exceptions</b> button .</li>
+            <li style="color: #000000;" value="7">    If no exceptions are found the <b>Approve Device History</b> button  will become active.</li>
+            <li style="color: #000000;" value="8">    If exceptions are found, no approval can be given (the Approve Device History button will be disabled).</li>
+            <li style="color: #000000;" value="9">     Select <b>Approve Device History</b> button.</li>
+            <li style="color: #000000;" value="10">     Select <b>Show Device History</b> button .</li>
+        </ol>
+        <p style="color: #000000;">5.    If record needs to be Disapproved - See <span style="color: #9400d3; text-decoration: underline;">SN Exercise 7L - Device History Disapproval</span>.</p>
+        <p style="color: #000000;">6.    Select the <b>Clear</b> button <img src="../../Resources/Images/clear.png" />, to refresh the screen and make additional changes, if needed.</p>
+        <p style="color: #000000;">7.    Select the <b>Done</b> button <img src="../../Resources/Images/done.png" />, to close the screen.</p>
+        <p style="color: #000000;font-weight: bold;">Summary Explanation of Exception Messages</p>
+        <table style="width: 100%;">
+            <col />
+            <col />
+            <tbody>
+                <tr>
+                    <td style="color: #000000;background-color: #f0e68c;font-weight: bold;">Exception Message Displayed</td>
+                    <td style="color: #000000;background-color: #f0e68c;font-weight: bold;">Cause for Message</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">[OPEN NONCONFORMANCE]</td>
+                    <td style="color: #000000;">A nonconformance for that specific part/serial number does not have a status of CLS or VD</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">[UNACCEPTABLE NC DISPOSITION]</td>
+                    <td style="color: #000000;">
+The nonconformance for that part /serial number does not have a disposition = “A” (acceptable)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">[UNACCEPTABLE RECEIVER DISPOSITION]</td>
+                    <td style="color: #000000;">The Receiver for that part /serial number does not have a disposition = “A” (acceptable)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">[UNACCEPTABLE IN PROCESS DISPOSITION]</td>
+                    <td style="color: #000000;">The In Process Record for that part /serial number does not have a disposition = “A” (acceptable)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">[MISSING T/I OPERATION: XXXX]</td>
+                    <td style="color: #000000;">There is no SN&gt;Process&gt;Test/Inspection transaction for the Part/Serial number for those operations listed.  (This assumes the Work Order for the Part/Serial unit has a Standard Routing established)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">[FAILED T/I OPERATION: XXXX]</td>
+                    <td style="color: #000000;">The SN&gt;Process&gt;Test/Inspection transaction for that Part/Serial and Operation Code has a DEFECT &gt;0.</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">[LOWER LEVEL PART WITH NO TRACEABILITY]</td>
+                    <td style="color: #000000;">The lower level part number does not at least one of the following three items on the configuration:1.  No Serial Number2.  Reference Designator3.  Customer Code</td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;font-weight: bold;">TIP(s):</p>
+        <ul>
+            <li style="color: #000000;" value="1">      For a definition of a data field, press F1 when the cursor is in the field.</li>
+            <li style="color: #000000;" value="2">      This functionality is only applicable for Upper Level of a serialized configurations maintained within the SN Module.</li>
+            <li style="color: #000000;" value="3">     Parts that are <b>On Hold</b>, via settings on the Item Master will not be able to be approved, if the Item Master Control parameter <b>Prevent Device Approval on a Traceable Configuration if it is a Held Part</b> is set to = (T)rue.</li>
+        </ul>
+        <p style="color: #000000;font-weight: bold;">(r7.5.2); (6.8.0.20273); (r6.6.4sp3)</p>
+        <script type="text/javascript" src="../../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

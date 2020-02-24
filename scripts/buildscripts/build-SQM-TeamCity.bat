@@ -32,6 +32,6 @@ copy /B DBUpdaterApplication\target\DB-Updater.jar ..\sqm_installer\sm_installat
 
 cd ..
 cd sqm_installer
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.10"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.10a"
 cd ..
 cd TipQABase

@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="" MadCap:InPreviewMode="false" MadCap:PreloadImages="false" MadCap:RuntimeFileType="Topic" MadCap:TargetType="WebHelpPlus" lang="en-us" xml:lang="en-us" MadCap:PathToHelpSystem="../../../" MadCap:HelpSystemFileName="Default.xml" MadCap:SearchType="Stem">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="MadCapSearchable" content="true" /><title>code_maintenance_exercise_13a_single_function</title>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <script src="../../SkinSupport/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapAll.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapTopicAll.js" type="text/javascript">
+        </script>
+    </head>
+    <body>
+        <p style="color: #800000;font-weight: bold;"><a name="kanchor2100"></a>Code Maintenance Exercise 13A - Single Function</p>
+        <p><span style="color: #000000;">These are training exercises associated with how to maintain Code tables, as well as how to establish parameters from the administration perspective.  They are to be used in conjunction with the other TIP Technologies, Inc. Training Exercise course material, the</span> <span style="color: #4169e1; text-decoration: underline;">System Setup</span> <span style="color: #000000;">document, and the</span> <span style="color: #4169e1; text-decoration: underline;">Process Flow Charts</span></p>
+        <p>&#160;</p>
+        <table style="width: 100%;">
+            <col />
+            <col />
+            <tbody>
+                <tr>
+                    <td style="background-color: #f0e68c;color: #000000;">Code Table</td>
+                    <td style="background-color: #f0e68c;color: #000000;">Modules Where Used</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Capability</td>
+                    <td style="color: #000000;">(SR)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Category</td>
+                    <td style="color: #000000;">(CA)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Category</td>
+                    <td style="color: #000000;">(SPR)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Clause</td>
+                    <td style="color: #000000;">(RI)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Criteria Classification</td>
+                    <td style="color: #000000;">(GT, IP, RI)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Complaint Code</td>
+                    <td style="color: #000000;">(CH, NC)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Cost / Work Type</td>
+                    <td style="color: #000000;">(CH - standard only)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Customer Type</td>
+                    <td style="color: #000000;">(CH)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Defect Location</td>
+                    <td style="color: #000000;">(IP&#160;&amp; NC)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Department</td>
+                    <td style="color: #000000;">(AC, CA, DM, GT, NC, TM)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Design Authority</td>
+                    <td style="color: #000000;">(AM, CA, CH, GT, IP, NC, RI, SR, SN)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Device Related</td>
+                    <td style="color: #000000;">(CH-Medical version only)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Environment</td>
+                    <td style="color: #000000;">(CH&#160;- Standard Version Only)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Event Location</td>
+                    <td style="color: #000000;">(CH)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Federal Supply Code</td>
+                    <td style="color: #000000;">(GT)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Federal Supply Classification</td>
+                    <td style="color: #000000;">(GT)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">FRACAS Indentifier</td>
+                    <td style="color: #000000;">(AM, CA, CH, DM, NC)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Job Code</td>
+                    <td style="color: #000000;">(TM)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Keyword</td>
+                    <td style="color: #000000;">(DM)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Machine Codes</td>
+                    <td style="color: #000000;">(SPC)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Manufacturer</td>
+                    <td style="color: #000000;">(GT,  NC, RI)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Operator Grouping</td>
+                    <td style="color: #000000;">(SN)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Pass / Fail Code</td>
+                    <td style="color: #000000;">(AM)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Patient Related</td>
+                    <td style="color: #000000;">(CH - Medical Version Only)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Personnel Class</td>
+                    <td style="color: #000000;">(TM)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Personnel Type</td>
+                    <td style="color: #000000;">(TM)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Procedure Codes</td>
+                    <td style="color: #000000;">(GT)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Product</td>
+                    <td style="color: #000000;">(SPR)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Product Group</td>
+                    <td style="color: #000000;">(CA, CH - Std, DM, NC)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Product Sub Group</td>
+                    <td style="color: #000000;">(CA, CH - Std, DM, NC)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Repair Codes</td>
+                    <td style="color: #000000;">(GT)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Screen</td>
+                    <td style="color: #000000;">(SPR)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Source Code</td>
+                    <td style="color: #000000;">(CH)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Stockrooms</td>
+                    <td style="color: #000000;">(GT)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Subscription Identifier</td>
+                    <td style="color: #000000;">(CA) maintained within AC Module</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Supplier Status</td>
+                    <td style="color: #000000;">(SR)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Survey Approval Class</td>
+                    <td style="color: #000000;">(SR)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Survey Follow Up Type</td>
+                    <td style="color: #000000;">(TM)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Task Code</td>
+                    <td style="color: #000000;">(NC, SPR)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Test Status</td>
+                    <td style="color: #000000;">(SPR)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Title / Occupation</td>
+                    <td style="color: #000000;">(AC, TM)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Tool Categories</td>
+                    <td style="color: #000000;">(GT)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Tool Classification</td>
+                    <td style="color: #000000;">(GT)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Tool Limitations</td>
+                    <td style="color: #000000;">(GT)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Training Method</td>
+                    <td style="color: #000000;">(TM)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Training Room Setup</td>
+                    <td style="color: #000000;">(TM)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Training Type</td>
+                    <td style="color: #000000;">(TM)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Work Center</td>
+                    <td style="color: #000000;">(IP,  NC, TM)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Work Oder</td>
+                    <td style="color: #000000;">(CA, GT, IP, NC, SN, &amp; SPC)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Work Type</td>
+                    <td style="color: #000000;">(CH - Standard Version Only)</td>
+                </tr>
+                <tr>
+                    <td style="color: #000000;">Work Shift</td>
+                    <td style="color: #000000;">(TM)</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+        <p style="color: #000000;">NOTE:  For a definition of a data field, press F1 when the cursor is in the field.</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="font-weight: bold;color: #000000;">NOTE:  Once a code has been entered and posted (saved) the code itself cannot be edited.  Only the description of the code is editable.  If an error was made the incorrect code can only be deactivated (deleted) and the correct code then added.</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;">The process to ADD any of the codes shown above is:</p>
+        <ol>
+            <li style="color: #000000;" value="1">Module&gt;Administration&gt;Code Maintenance&gt;(desired code table)</li>
+            <li style="color: #000000;" value="2">On <b style="font-style: italic; text-decoration: underline;">Query tab -</b><ol><li style="color: #000000;" value="1">Select the  <b>OK</b> button  <img src="../../Resources/Images/ok button.png" />to perform Query</li><li style="color: #000000;" value="2">Select <b>Add Record</b> button  <img src="../../Resources/Images/insert record button.png" />(+ icon).</li></ol></li>
+            <li style="color: #000000;" value="3">On <b style="font-style: italic; text-decoration: underline;">Form View tab</b><ol><li style="color: #000000;" value="1">Input unique code</li><li style="color: #000000;" value="2">Input Description of code</li><li style="color: #000000;" value="3">Select the <b>Post</b> button  <img src="../../Resources/Images/post button.png" />to save</li></ol></li>
+            <li style="color: #000000;" value="4">Continue steps above until all new codes of that type have been added.</li>
+            <li style="color: #000000;" value="5">When complete, close out of Code Table Screen.</li>
+        </ol>
+        <p style="font-weight: bold;color: #000000;">(revised 6.6.4sp3)</p>
+        <script type="text/javascript" src="../../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>
