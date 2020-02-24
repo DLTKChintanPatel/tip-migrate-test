@@ -146,11 +146,16 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
             List<GApprGroupsToLoginRel> records = getGApprGroupsToLoginRelByLoginId(loginId, businessUnitList);
-            session.delete(records);
-            tx.commit();
+            if(records != null && !records.isEmpty()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+                records.forEach((gApprGroupsToLoginRelToDelete) -> {
+                    session.delete(gApprGroupsToLoginRelToDelete);
+                });
+                tx.commit();
+            }
+            
             response = true;
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);

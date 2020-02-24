@@ -1286,7 +1286,7 @@ public class CorrectiveActionReportService {
                 break;
             case "project":
                 map.put("joinCa", "ca.CA_PROJECT");
-                map.put("groupTable", "G_CONTRACT");
+                map.put("groupTable", "G_PROJECT");
                 map.put("joinGroup", "PROJECT");
                 map.put("groupDesc", "PROJECT_DESC");
                 map.put("columnHeader2", "Project");
@@ -1294,7 +1294,7 @@ public class CorrectiveActionReportService {
                 break;
             case "contract":
                 map.put("joinCa", "ca.CA_CONTRACT");
-                map.put("groupTable", "G_CONTRACT");
+                map.put("groupTable", "G_PROJECT");
                 map.put("joinGroup", "CONTRACT");
                 map.put("groupDesc", "PROJECT_DESC");
                 map.put("columnHeader2", "Contract");

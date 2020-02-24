@@ -25,7 +25,11 @@ public class JsonDateDetailedDeserializer extends JsonDeserializer<Date>{
         try {
             return new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").parse(jsonParser.getText());
         } catch (ParseException e) {
-            throw new JsonParseException("Could not parse date", jsonParser.getCurrentLocation(), e);
+            try {
+                return new SimpleDateFormat("MM/dd/yyyy").parse(jsonParser.getText());
+            } catch (ParseException e1) {
+                throw new JsonParseException("Could not parse date", jsonParser.getCurrentLocation(), e1);
+            }
         }
     }
 }

@@ -992,7 +992,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.COMM_REF_NUM,  \n" );
         sb.append( "G_ITEM_MASTER.PART_BUYER,  \n" );
         sb.append( "G_ITEM_MASTER.PART_FAMILY,  \n" );
-        sb.append( "G_CONTRACT.PRIORITY_RATING, \n" );
+        sb.append( "G_PROJECT.PRIORITY_RATING, \n" );
         sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
@@ -1000,9 +1000,9 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append( " \n" );
         }
         //Left Join with Contract table
-        sb.append(" LEFT JOIN G_CONTRACT \n");
-        sb.append(" ON G_WORK_ORDERS.PROJECT IS NOT NULL AND G_CONTRACT.R_STATUS = 'A' \n");
-        sb.append(" AND G_WORK_ORDERS.PROJECT =  G_CONTRACT.PROJECT AND G_WORK_ORDERS.BUSINESS_UNIT  = G_CONTRACT.BUSINESS_UNIT \n");
+        sb.append(" LEFT JOIN G_PROJECT \n");
+        sb.append(" ON G_WORK_ORDERS.PROJECT IS NOT NULL AND G_PROJECT.R_STATUS = 'A' \n");
+        sb.append(" AND G_WORK_ORDERS.PROJECT =  G_PROJECT.PROJECT AND G_WORK_ORDERS.BUSINESS_UNIT  = G_PROJECT.BUSINESS_UNIT \n");
         //Left Join with Item Master table
         sb.append(" LEFT JOIN G_ITEM_MASTER \n");
         sb.append(" ON G_WORK_ORDERS.PART_NUMBER IS NOT NULL AND G_ITEM_MASTER.R_STATUS = 'A' \n");

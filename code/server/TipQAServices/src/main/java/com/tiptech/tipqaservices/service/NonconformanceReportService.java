@@ -1967,7 +1967,7 @@ public class NonconformanceReportService {
                 break;
             case "project":
                 map.put("joinNc", "nc.NC_PROJECT");
-                map.put("groupTable", "G_CONTRACT");
+                map.put("groupTable", "G_PROJECT");
                 map.put("joinGroup", "PROJECT");
                 map.put("groupDesc", "PROJECT_DESC");
                 map.put("columnHeader2", "Project");
@@ -1975,7 +1975,7 @@ public class NonconformanceReportService {
                 break;
             case "contract":
                 map.put("joinNc", "nc.NC_CONTRACT");
-                map.put("groupTable", "G_CONTRACT");
+                map.put("groupTable", "G_PROJECT");
                 map.put("joinGroup", "CONTRACT");
                 map.put("groupDesc", "PROJECT_DESC");
                 map.put("columnHeader2", "Contract");
@@ -2217,7 +2217,7 @@ public class NonconformanceReportService {
                 break;
             case "project":
                 map.put("joinNc", "NONCONFORM.NC_PROJECT");
-                map.put("groupTable", "G_CONTRACT");
+                map.put("groupTable", "G_PROJECT");
                 map.put("joinGroup", "PROJECT");
                 map.put("groupDesc", "PROJECT_DESC");
                 map.put("columnHeader2", "Project");

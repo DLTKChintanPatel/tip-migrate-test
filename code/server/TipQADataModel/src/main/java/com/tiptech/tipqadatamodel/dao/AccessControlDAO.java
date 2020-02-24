@@ -1271,7 +1271,7 @@ public class AccessControlDAO extends BaseDAO {
         sql.append(" SELECT P.G_PROJECT_ID_REL_PK, P.PROJECT, C.CONTRACT, ");
         sql.append(" P.WHO_MODIFIED, P.DATE_MODIFIED, C.PRIORITY_RATING, C.R_STATUS ");
         sql.append(" FROM G_PROJECT_ID_REL P ");
-        sql.append(" LEFT JOIN G_CONTRACT C ON (P.PROJECT = C.PROJECT) ");
+        sql.append(" LEFT JOIN G_PROJECT C ON (P.PROJECT = C.PROJECT) ");
         sql.append(" AND (C.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append(" WHERE P.LOGINID = :loginid ");
         sql.append(" AND P.BUSINESS_UNIT = :businessUnit");
@@ -1301,7 +1301,7 @@ public class AccessControlDAO extends BaseDAO {
         sql.append(" SELECT P.G_PROJECT_ID_REL_AUDIT_PK, P.PROJECT, C.CONTRACT, ");
         sql.append(" P.WHO_MODIFIED, P.DATE_MODIFIED, C.PRIORITY_RATING, P.RECORD_STATUS ");
         sql.append(" FROM G_PROJECT_ID_REL_AUDIT P ");
-        sql.append(" LEFT JOIN G_CONTRACT C ON (P.PROJECT = C.PROJECT) ");
+        sql.append(" LEFT JOIN G_PROJECT C ON (P.PROJECT = C.PROJECT) ");
         sql.append(" AND (C.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append(" WHERE P.LOGINID = :loginid ");
         sql.append(" AND P.BUSINESS_UNIT = :businessUnit");
@@ -1330,7 +1330,7 @@ public class AccessControlDAO extends BaseDAO {
 
         sql.append(" SELECT P.BUSINESS_UNIT, BUM.PROJECT_ACCESS, P.PROJECT, ");
         sql.append(" C.CONTRACT, C.PRIORITY_RATING ");
-        sql.append(" FROM G_PROJECT_ID_REL P, G_CONTRACT C, AC_IDS_BUM BUM ");
+        sql.append(" FROM G_PROJECT_ID_REL P, G_PROJECT C, AC_IDS_BUM BUM ");
         sql.append(" WHERE (P.LOGINID = :loginid) ");
         sql.append(" AND (P.PROJECT = C.PROJECT) ");
         sql.append(" AND (P.BUSINESS_UNIT = C.BUSINESS_UNIT) ");

@@ -7,7 +7,6 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -20,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.NcProLog;
@@ -700,7 +700,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < programProjectData.size(); i++) {
             ProgramProjectRelDTO obj = new ProgramProjectRelDTO();
-            GContract projectCodeData = nonconformanceGeneralDAO.getProjectCodeData(programProjectData.get(i).getProject(), programProjectData.get(i).getBusinessUnit());
+            GProject projectCodeData = nonconformanceGeneralDAO.getProjectCodeData(programProjectData.get(i).getProject(), programProjectData.get(i).getBusinessUnit());
             PropertyHelper.copyProperties(programProjectData.get(i), obj);
             obj.setProjectDesc(projectCodeData.getProjectDesc());
             res.add(obj);
@@ -714,7 +714,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         ProgramProjectDataResponseDTO response = new ProgramProjectDataResponseDTO();
 
         for (int i = 0; i < request.getgProgramProjectRel().size(); i++) {
-            GContract projectCodeData = nonconformanceGeneralDAO.getProjectCodeData(request.getgProgramProjectRel().get(i).getProject(), request.getgProgramProjectRel().get(i).getBusinessUnit());
+            GProject projectCodeData = nonconformanceGeneralDAO.getProjectCodeData(request.getgProgramProjectRel().get(i).getProject(), request.getgProgramProjectRel().get(i).getBusinessUnit());
             if (!isNull(projectCodeData)) {
                 if (request.getOldRecordKey() != 0) {
                     nonconformanceGeneralDAO.deleteProgramToProjectCode(request.getOldRecordKey());

@@ -3082,9 +3082,6 @@ public class ReceivingInspectionService {
 
     private Map<String, String[]> validateRiRecord(Session session, RiRecord rec, RiSetup riSetup, boolean isNew, List<String> warningsAccepted, boolean isFromNC) throws Throwable {
 
-        if(isNew) {
-        }
-
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
 
@@ -3093,88 +3090,90 @@ public class ReceivingInspectionService {
 
         List<String> buList = new ArrayList<>();
         buList.add(businessUnit);
-        if(gBusinessUnit.getParentBu() != null) {
+        if (gBusinessUnit.getParentBu() != null) {
             buList.add(gBusinessUnit.getParentBu());
         }
 
         ValidationType validationType = ValidationType.Off;
 
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiSup())) {
+        if (!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiSup())) {
             validationType = ValidationType.fromString(riSetup.getSupplierValidate());
             resultPair = validationService.validateSupplier(session, rec.getSupplier(), businessUnit, validationType);
             addThisFailure(fails, resultPair, validationType, "supplier", warningsAccepted);
 
-            if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+            if ("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
                 validationType = ValidationType.fromString(riSetup.getSupplierValidate());
                 resultPair = validationService.validateSupplierSite(session, rec.getSiteCode(), businessUnit, validationType, rec.getSupplier());
                 addThisFailure(fails, resultPair, validationType, "siteCode", warningsAccepted);
             }
         }
-
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiMan())) {
+        
+        if (!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiMan())) {
             validationType = ValidationType.fromString(riSetup.getManufactrValidate());
             resultPair = validationService.validateManufacturer(session, rec.getManufacturer(), buList, validationType);
             addThisFailure(fails, resultPair, validationType, "manufacturer", warningsAccepted);
         }
-
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiLoc())) {
+        
+        if (!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiLoc())) {
             validationType = ValidationType.fromString(riSetup.getLocationValidate());
             resultPair = validationService.validateLocation(session, rec.getLocation(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI, "F", null);
             addThisFailure(fails, resultPair, validationType, "location", warningsAccepted);
         }
 
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiFac())) {
+        if (!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiFac())) {
             validationType = ValidationType.fromString(riSetup.getFactoryValidate());
             resultPair = validationService.validateFactory(session, rec.getFactoryCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI);
             addThisFailure(fails, resultPair, validationType, "factoryCode", warningsAccepted);
         }
 
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProgram())) {
+        if (!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProgram())) {
             validationType = ValidationType.fromString(riSetup.getProgramValidate());
             resultPair = validationService.validateProgram(session, rec.getProgramCode(), businessUnit, validationType, "F", null, riSetup.getUseProjectToProgram(), rec.getWdsProject());
             addThisFailure(fails, resultPair, validationType, "programCode", warningsAccepted);
         }
 
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProj())) {
+        if (!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProj())) {
             validationType = ValidationType.fromString(riSetup.getProjectValidate());
             resultPair = validationService.validateProject(session, rec.getWdsProject(), businessUnit, validationType, "F", null);
             addThisFailure(fails, resultPair, validationType, "wdsProject", warningsAccepted);
         }
 
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiContract())) {
+        if (!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiContract())) {
             validationType = ValidationType.fromString(riSetup.getContractValidate());
             resultPair = validationService.validateContract(session, rec.getContract(), businessUnit, buList, validationType);
             addThisFailure(fails, resultPair, validationType, "contract", warningsAccepted);
         }
 
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPoNumber())) {
+        if (!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPoNumber())) {
             validationType = ValidationType.fromString(riSetup.getPoNumberValidate());
             String usePoLine = ("O".equals(rec.getIitype()) && "F".equals(riSetup.getReqPoLineNumSi())) ? "F" : "T";
             resultPair = validationService.validatePO(session, rec.getPoNumber(), rec.getLineNumber(), rec.getReleaseNum(), businessUnit, usePoLine, validationType);
             addThisFailure(fails, resultPair, validationType, "poNumber", warningsAccepted);
         }
 
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPartFamily())) {
+        if (!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPartFamily())) {
             validationType = ValidationType.fromString(riSetup.getPartFamilyValidate());
             resultPair = validationService.validatePartFamily(session, rec.getPartFamily(), buList, validationType);
             addThisFailure(fails, resultPair, validationType, "partFamily", warningsAccepted);
         }
 
-        if(StringUtils.isNotEmpty(rec.getPartRevision()) && !"T".equals(riSetup.getIgnorePartRev())) {
+        if (StringUtils.isNotEmpty(rec.getPartRevision()) && !"T".equals(riSetup.getIgnorePartRev())) {
+            
             validationType = validationService.convertNMPtoValidationType(riSetup.getCheckPartRev());
 
             resultPair = validationService.validatePartRev(session, rec.getPartNumber(), rec.getPartRevision(), buList, validationType);
-            if(isFromNC && !isNullorEmpty(resultPair.getMessage())){
+            
+            if (isFromNC && !isNullorEmpty(resultPair.getMessage())) {
                 String message = resultPair.getMessage();
-                if("NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE".equals(message)) {
+                if(message.equals("NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE")){
                     resultPair.setMessage("NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE_RI_COMPLETE");
-                } else if ("NO_CURRENT_PART_REVISION_IS_AVAILABLE".equals(message)) {
+                } else if (message.equals("NO_CURRENT_PART_REVISION_IS_AVAILABLE")){
                     resultPair.setMessage("NO_CURRENT_PART_REVISION_IS_AVAILABLE_RI_COMPLETE");
-                } else if ("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE".equals(message)) {
+                } else if (message.equals("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE")){
                     resultPair.setMessage("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE_RI_COMPLETE");
-                } else if ("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION".equals(message)) {
+                } else if (message.equals("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION")){
                     resultPair.setMessage("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_RI_COMPLETE");
-                } 
+                }
             }
             addThisFailure(fails, resultPair, validationType, "partRevision", warningsAccepted);
         }
@@ -4566,21 +4565,19 @@ public class ReceivingInspectionService {
 
     private Map<String, String[]> validateRiResult(Session session, RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req) throws Throwable {
         ResultAndMessage resultPair;
-        
+
         boolean isFromNC = !isNull(req.getIsFromNC()) && req.getIsFromNC();
         List<String> acceptedWarnings = req.getUserAcceptedWarnings();
         boolean userAcceptedAllWarning = !isNull(req.getUserAcceptedAllWarnings()) && req.getUserAcceptedAllWarnings();
-        Map<String, String[]> fails = userAcceptedAllWarning ? new HashMap(): validateRiRecord(session, riRecord, riSetup, false, acceptedWarnings, isFromNC);
-
+        Map<String, String[]> fails = userAcceptedAllWarning ? new HashMap() : validateRiRecord(session, riRecord, riSetup, false, acceptedWarnings, isFromNC);
         List<GOperationStatus> opStatList = null;
         Map<String, GOperationStatus> opStatMap = null;
         List<RiResult> resList = null;
-
         // inspect attachment?
-        if("T".equals(riSetup.getReqInspectorAttach()) && !userAcceptedAllWarning) {
+        if ("T".equals(riSetup.getReqInspectorAttach()) && !userAcceptedAllWarning) {
             resultPair = new ResultAndMessage();
             long attachGroup = riRecord.getAttachmentGrp();
-            if(attachGroup == 0) {
+            if (attachGroup == 0) {
                 resultPair.setIsSuccessful(false);
                 resultPair.setMessage("REQ_ONE_ATTACHMENT");
             } else {
@@ -4592,20 +4589,20 @@ public class ReceivingInspectionService {
         }
 
         // inspector remarks?
-        if(("P".equals(riSetup.getReqInspectorRemarks()) || "M".equals(riSetup.getReqInspectorRemarks())) && !userAcceptedAllWarning) {
+        if (("P".equals(riSetup.getReqInspectorRemarks()) || "M".equals(riSetup.getReqInspectorRemarks())) && !userAcceptedAllWarning) {
             resultPair = new ResultAndMessage();
             long mtsn = !isNull(riRecord.getLotResultMtsn()) ? riRecord.getLotResultMtsn() : 0;
             String memoText = req.getInspectorMemoText();
             boolean changed = req.isInspectorMemoChanged();
-            if(changed && StringUtils.isEmpty(memoText)) {
+            if (changed && StringUtils.isEmpty(memoText)) {
                 resultPair.setIsSuccessful(false);
-            } else if(!changed && mtsn == 0) {
+            } else if (!changed && mtsn == 0) {
                 resultPair.setIsSuccessful(false);
             } else {
                 resultPair.setIsSuccessful(true);
             }
-            if(!resultPair.isIsSuccessful()) {
-                if("P".equals(riSetup.getReqInspectorRemarks())) {
+            if (!resultPair.isIsSuccessful()) {
+                if ("P".equals(riSetup.getReqInspectorRemarks())) {
                     resultPair.setMessage("INSPECT_REMARKS_HARD");
                     addThisFailure(fails, resultPair, ValidationType.Validation, "lotResult", acceptedWarnings);
                 } else {
@@ -4616,20 +4613,21 @@ public class ReceivingInspectionService {
         }
 
         // open NC hold?
-        if(("T".equals(riSetup.getHoldOpenInMrb()) && !isNull(riRecord.getQtyMrb()) &&  BigDecimal.ZERO.compareTo(riRecord.getQtyMrb()) < 0) && !userAcceptedAllWarning) {
+        if (("T".equals(riSetup.getHoldOpenInMrb()) && !isNull(riRecord.getQtyMrb()) && BigDecimal.ZERO.compareTo(riRecord.getQtyMrb()) < 0) && !userAcceptedAllWarning) {
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);
             resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY");
             addThisFailure(fails, resultPair, ValidationType.Validation, "qtyMrb", acceptedWarnings);
         }
         // complete without NC
-        if("T".equals(riSetup.getPreventCompleteWoNc()) && !userAcceptedAllWarning) {
-            if(resList == null) {
+        if ("T".equals(riSetup.getPreventCompleteWoNc()) && !userAcceptedAllWarning) {
+            if (resList == null) {
                 resList = riResultDAO.getRiResultList(session, req.getBusinessUnit(), req.getRisn());
             }
+            
             if (resList != null) {
-                for(RiResult riResult : resList) {
-                    if(!isNull(riResult.getFailQty()) && BigDecimal.ZERO.compareTo(riResult.getFailQty()) < 0
+                for (RiResult riResult : resList) {
+                    if (!isNull(riResult.getFailQty()) && BigDecimal.ZERO.compareTo(riResult.getFailQty()) < 0
                             && (riResult.getChildNcsn() == null || riResult.getChildNcsn() == 0)) {
                         resultPair = new ResultAndMessage();
                         resultPair.setIsSuccessful(false);
@@ -4640,51 +4638,50 @@ public class ReceivingInspectionService {
             }
         }
         // results complete?
-        if("T".equals(riSetup.getStatusRequired()) && !userAcceptedAllWarning) {
-            if(opStatList == null) {
+        if ("T".equals(riSetup.getStatusRequired()) && !userAcceptedAllWarning) {
+            if (opStatList == null) {
                 opStatList = gOperationStatusDAO.getOperationStatusList(session, buList, "RI");
                 opStatMap = getOpStatusMap(opStatList);
             }
-            if(resList == null) {
+            if (resList == null) {
                 resList = riResultDAO.getRiResultList(session, req.getBusinessUnit(), req.getRisn());
             }
-            if (resList != null) {
-                for(RiResult riResult : resList) {
-                    String opStat = riResult.getOperationStatus();
-                    if(StringUtils.isEmpty(opStat)) {
-                        resultPair = new ResultAndMessage();
-                        resultPair.setIsSuccessful(false);
-                        resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
-                        addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
-                        continue;
-                    }
-                    GOperationStatus gOpStat = opStatMap.get(riResult.getOperationStatus());
-                    if(!isNull(gOpStat)) {
-                        if(!"T".equals(gOpStat.getRiComplete())) {
-                            resultPair = new ResultAndMessage();
-                            resultPair.setIsSuccessful(false);
-                            resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
-                            addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
-                        }
-                    } else {
+            for(RiResult riResult : resList) {
+                String opStat = riResult.getOperationStatus();
+                if(StringUtils.isEmpty(opStat)) {
+                    resultPair = new ResultAndMessage();
+                    resultPair.setIsSuccessful(false);
+                    resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
+                    addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
+                    continue;
+                }
+                GOperationStatus gOpStat = opStatMap.get(riResult.getOperationStatus());
+                if(!isNull(gOpStat)) {
+                    if(!"T".equals(gOpStat.getRiComplete())) {
                         resultPair = new ResultAndMessage();
                         resultPair.setIsSuccessful(false);
                         resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
                         addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
                     }
+                } else {
+                    resultPair = new ResultAndMessage();
+                    resultPair.setIsSuccessful(false);
+                    resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
+                    addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
                 }
             }
         }
 
         // viewed purchasing details?
-        if((!"D".equals(riSetup.getActivatePurchDetail()) && !"T".equals(riRecord.getPurchDetailViewed())) && !userAcceptedAllWarning) {
+        if ((!"D".equals(riSetup.getActivatePurchDetail()) && !"T".equals(riRecord.getPurchDetailViewed())) && !userAcceptedAllWarning) {
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);
-            if("R".equals(riSetup.getActivatePurchDetail())) {
-                if("P".equals(riSetup.getPoInspRequiredValidate())) {
+            
+            if ("R".equals(riSetup.getActivatePurchDetail())) {
+                if ("P".equals(riSetup.getPoInspRequiredValidate())) {
                     resultPair.setMessage("PURCHASING_DETAIL_ERR");
                     addThisFailure(fails, resultPair, ValidationType.Validation, "purchDetailViewed", acceptedWarnings);
-                } else if("M".equals(riSetup.getPoInspRequiredValidate())) {
+                } else if ("M".equals(riSetup.getPoInspRequiredValidate())) {
                     resultPair.setMessage("PURCHASING_DETAIL_WARN");
                     addThisFailure(fails, resultPair, ValidationType.Lookup, "purchDetailViewed", acceptedWarnings);
                 }
@@ -4734,9 +4731,8 @@ public class ReceivingInspectionService {
         Session session = sessionFactory.getCurrentSession();
 
         RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
-
-        RiRecord existRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         
+        RiRecord existRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         if(isNull(existRecord)) {
             existRecord = new RiRecord();
         }
@@ -4765,6 +4761,7 @@ public class ReceivingInspectionService {
 
         // validate
         if(req.isCompleteInspection()) {
+            
             Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, req);
             if(fails.size() > 0) {
                 String tempMessage = new ObjectMapper().writeValueAsString(fails);
@@ -4775,7 +4772,6 @@ public class ReceivingInspectionService {
                 }
             }
         }
-
         // save memo, if needed
         if(req.isInspectorMemoChanged()) {
             long mtsn = memosDAO.updateMemo(session, "RI", req.getInspectorMemoText(), businessUnit, !isNull(riRecord.getLotResultMtsn()) ? riRecord.getLotResultMtsn() : 0);
@@ -4844,6 +4840,7 @@ public class ReceivingInspectionService {
         // skip lot check/process
         boolean resetSkipLot = false;
         RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
+
         if(req.isCompleteInspection()) {
             if(!isNull(riMaster.getSkipFrequency()) && !isNull(riMaster.getLotsSkipped()) && riMaster.getSkipFrequency() > 0 && riMaster.getLotsSkipped() >= riMaster.getSkipFrequency()){
                 resetSkipLot = true;
@@ -4923,10 +4920,8 @@ public class ReceivingInspectionService {
                         break;
                 }
             }
-
             riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
         }
-
         saveGHostTrans(req.getRiRecord(), req.getTransactList(), existRecord);
 
         return response;
@@ -4996,7 +4991,7 @@ public class ReceivingInspectionService {
         response.setClauseList(clauseList);
 
         RiPoLineItem lineItem = null;
-        if(riRecord.getPoNumber() != null && riRecord.getLineNumber() != null && riRecord.getReleaseNum() != null) {
+        if(riRecord.getPoNumber() != null && riRecord.getLineNumber() != null) {
             lineItem = riPoLineItemDAO.getLineItem(session, riRecord.getReleaseNum(), riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getLineNumber());
         }
         if(lineItem != null) {

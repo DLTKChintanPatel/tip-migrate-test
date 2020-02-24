@@ -59,7 +59,7 @@ public class AcIdsDAO {
                         " FROM\n" +
                         " AC_IDS AC\n" +
                         " WHERE\n" +
-                        " R_STATUS = 'A'\n" +
+                        " R_STATUS IN ('A', 'I')\n" +
                         " AND ( 1=0 \n");
             if(!StringHelper.isNullorEmpty(personnelId)){
                 sql.append(" OR AC.PERSONNEL_ID = :personnelId");

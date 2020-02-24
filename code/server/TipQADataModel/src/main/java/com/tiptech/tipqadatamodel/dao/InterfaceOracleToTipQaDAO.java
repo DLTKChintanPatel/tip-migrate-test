@@ -777,7 +777,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             projectSql.append(" ORDER BY PROJECT DESC");
 
 //            StringBuilder contractSql = new StringBuilder(1024);
-//            contractSql.append("select CONTRACT from G_CONTRACT ");
+//            contractSql.append("select CONTRACT from G_PROJECT ");
 //            contractSql.append("where PROJECT = :project and (BUSINESS_UNIT in (:businessUnit)) ");
             if (!isNull(sessionFactoryORA)) {
                 Session session = null;
@@ -3220,26 +3220,20 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         return attachmentCategoryCapitalized;
     }
-    Clob getClauseText(Object shortText,Object longText) throws Exception{
-        Clob clauseTextClob = null;
-        try{
+
+    String getClauseTextStr(Object shortText,Object longText) throws Exception{
             String clauseTextStr =  shortText == null ? "" : shortText.toString();
             clauseTextStr += (longText == null ? "" : longText.toString());
-            StringBuilder clauseText =  new StringBuilder(clauseTextStr);
-            clauseTextClob = (clauseText != null ? new javax.sql.rowset.serial.SerialClob(clauseText.toString().toCharArray()) : null) ;
-        } catch(Exception e){
-            logger.error("InterfaceOracleToTipQaDAO.getAttachmentCategory Exception[3124] ", e);
-            throw e;
-        }
-        return clauseTextClob;
+            return clauseTextStr;
     }
+    
     public Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId)
             throws Exception {
 
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            
+
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line Clause Code");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             List<String> attachmentCategory = getAttachmentCategory(agentOptions.attachmentCategories.split(";"));
@@ -3266,7 +3260,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 sql.append("and upper(ATTACHMENT_TITLE) like  upper(:attachmentTitle)");
             }
 
-
             Date hostRecordDate = null;
             Date currentDate = null;
 
@@ -3279,28 +3272,28 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                           "PoLine agent Error: " + mainViewName + " not found");
+                                "PoLine agent Error: " + mainViewName + " not found");
                         return false;
                     }
-                    
+
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    if(!isNull(agentOptions.activateAttachments) &&  !isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
+                    if (!isNull(agentOptions.activateAttachments) && !isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
                         query.setParameterList("categorySetName", agentOptions.attachmentUsageType.split(";"));
                     } else {
                         List<String> categorySetName = new ArrayList<>();
                         categorySetName.add("S");
-                        query.setParameterList("categorySetName",categorySetName);
+                        query.setParameterList("categorySetName", categorySetName);
                     }
-                    if(!isNull(agentOptions.attachmentOrganization)) {
-                        organizationIds = getOrganizationIds(sessionFactoryORA,agentOptions.attachmentOrganization.split((";")));
+                    if (!isNull(agentOptions.attachmentOrganization)) {
+                        organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.attachmentOrganization.split((";")));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.attachmentOrganization.split(";"));
-                    } else{
+                    } else {
                         organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     }
-                    if(organizationIds.isEmpty() && operatingUnits.isEmpty()){
+                    if (organizationIds.isEmpty() && operatingUnits.isEmpty()) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                           "PoLine agent Error: 'Organization Code' is invalid");
+                                "PoLine agent Error: 'Organization Code' is invalid");
                         return false;
                     }
                     query.setParameterList("orgIds", organizationIds);
@@ -3315,30 +3308,30 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!agentOptions.attachmentCategories.isEmpty()) {
                         query.setParameter("attachmentCategory", attachmentCategory);
                     }
-                    if(!agentOptions.attachmentTitleFilter.isEmpty() ) {
-                            query.setParameter("attachmentTitle", "%"+agentOptions.attachmentTitleFilter+"%" );
+                    if (!agentOptions.attachmentTitleFilter.isEmpty()) {
+                        query.setParameter("attachmentTitle", "%" + agentOptions.attachmentTitleFilter + "%");
                     }
                     currentDate = lastRan;
 
                     List<Object[]> hostQualityClause = query.list();
                     for (Object[] queryResult : hostQualityClause) {
-                        
+
                         StgClauseCode stgClauseCode = new StgClauseCode();
                         stgClauseCode.setClauseCode(queryResult[1].toString());
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Clause Code record: " + stgClauseCode.getClauseCode(),logs);
-                        
+                                "Clause Code record: " + stgClauseCode.getClauseCode(), logs);
+
                         stgClauseCode.setClauseDesc((String) queryResult[2]);
                         stgClauseCode.setAttachmentFileName((String) queryResult[8]);
                         stgClauseCode.setFileAttachment((Blob) queryResult[9]);
                         stgClauseCode.setTransType("A");
                         stgClauseCode.setrStatus("A");
-                        stgClauseCode.setClauseText(getClauseText(queryResult[6],queryResult[7]));
+                        stgClauseCode.setClauseText(getClauseTextStr(queryResult[6], queryResult[7]));
                         stgClauseCode.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgClauseCode.setHostLastImportDate(dateUtils.getDateTime());
                         hostRecordDate = (Date) queryResult[0];
                         stgClauseCode.setHostLastModifiedDate(hostRecordDate);  //or hostRecordDateSets
-                        stgClauseCode.setHostOrganization( queryResult[16].toString());
+                        stgClauseCode.setHostOrganization(queryResult[16].toString());
 
                         stgClauseCode.setHostMrpType(agentInfo.getMrpType());
 
@@ -3346,9 +3339,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
-                    
-                }
-                }finally {
+
+                    }
+                } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     if (session != null) {
                         session.close();
@@ -3356,7 +3349,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     agentLog.pushAgentLog(logs, true);
                 }
             }
-            
+
             logs.clear();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line Clause Code");
             lastRan = null;
@@ -3368,7 +3361,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             mainViewName = "TIPQA_PO_LINE_ITEM_V";
             sql.append("select * from TIPQA_PO_LINE_ITEM_V ");
 
-            sql.append("where upper(SHIP_TO_ORGANIZATION_ID) in ( :orgIds ) " );
+            sql.append("where upper(SHIP_TO_ORGANIZATION_ID) in ( :orgIds ) ");
             if (!isNull(lastRan)) {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
@@ -3382,14 +3375,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                           "Po Line agent Error: " + mainViewName + " not found");
+                                "Po Line agent Error: " + mainViewName + " not found");
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
-                    if(organizationIds.isEmpty()){
+                    if (organizationIds.isEmpty()) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                           "PoLine agent Error: 'Organization Code' is invalid");
+                                "PoLine agent Error: 'Organization Code' is invalid");
                         return false;
                     }
                     query.setParameterList("orgIds", organizationIds);
@@ -3402,9 +3395,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> poLines = query.list();
                     for (Object[] queryResult : poLines) {
-                        
+
                         String poNumber = (String) queryResult[3];
-                        agentLog.addAgentLogDetails(agentInfo, logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Po Line Item record: " + poNumber, logs);
                         StgPoLineItem stgPoLineItem = new StgPoLineItem();
                         String poLineStatus = queryResult[18] == null ? null : queryResult[18].toString();
@@ -3416,13 +3409,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         } else {
                             stgPoLineItem.setrStatus("A");
                         }
-                        if(!isNull(agentOptions.activateAttachments) && agentOptions.activateAttachments ) {
+                        if (!isNull(agentOptions.activateAttachments) && agentOptions.activateAttachments) {
                             StringBuilder sqlQuery = new StringBuilder(1204);
-                            mainViewName="TIPQA_PO_ATTACHMENTS_V";
+                            mainViewName = "TIPQA_PO_ATTACHMENTS_V";
                             mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                             if (!mainViewPresent) {
                                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                                    "PoLine agent Error: " + mainViewName + " not found");
+                                        "PoLine agent Error: " + mainViewName + " not found");
                                 continue;
                             }
                             sqlQuery.append("select * from TIPQA_PO_ATTACHMENTS_V ");
@@ -3449,7 +3442,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 subQuery.setParameter("agentCategories", attachmentCategory);
                             }
                             if (!isNull(agentOptions.attachmentTitleFilter) && !agentOptions.attachmentTitleFilter.isEmpty()) {
-                                subQuery.setParameter("agentFilter", "%"+agentOptions.attachmentTitleFilter+"%");
+                                subQuery.setParameter("agentFilter", "%" + agentOptions.attachmentTitleFilter + "%");
                             }
                             if (!isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
                                 subQuery.setParameterList("attachmentUsageType", agentOptions.attachmentUsageType.split(";"));
@@ -3461,55 +3454,49 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             for (Object[] QR : queries) {
                                 String poLevel = (String) QR[5];
                                 if ("PO_HEAD".equals(poLevel) || "PO_HEADERS".equals(poLevel) || "PO_VENDORS".equals(poLevel)) {
-                                    if(!isNull(QR[23])) {
+                                    if (!isNull(QR[23])) {
                                         headerText.append(QR[23].toString());
                                         headerText.append("br br");
                                     }
-                                    if(!isNull( QR[22])) {
+                                    if (!isNull(QR[22])) {
                                         headerText.append(QR[22].toString());
                                         headerText.append("br br");
                                     }
 
                                 } else if ("PO_LINES".equals(poLevel) || "MTL_SYSTEM_ITEMS".equals(poLevel)) {
-                                    if(!isNull(QR[23])) {
+                                    if (!isNull(QR[23])) {
                                         purchaseText.append(QR[23].toString());
                                         purchaseText.append("br br");
                                     }
-                                    if(!isNull( QR[22])) {
+                                    if (!isNull(QR[22])) {
                                         purchaseText.append(QR[22].toString());
                                         purchaseText.append("br br");
                                     }
                                 }
                             }
-                            if(headerText.length() > 0) {
-                                Clob text = new javax.sql.rowset.serial.SerialClob(headerText.toString().toCharArray());
-                                stgPoLineItem.setPurchaseHeaderText(text);
-                            }
-                            if(purchaseText.length() > 0) {
-                                Clob text = new javax.sql.rowset.serial.SerialClob(purchaseText.toString().toCharArray());
-                                stgPoLineItem.setPurchaseText(text);
-                            }
+                            stgPoLineItem.setPurchaseHeaderText(headerText.toString());
+                            stgPoLineItem.setPurchaseText(purchaseText.toString());
+
                         }
 
-                         hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = (Date) queryResult[0];
 
                         stgPoLineItem.setHostLastModifiedDate(hostRecordDate);
                         stgPoLineItem.setHostOrganization(orgId);
 
-                        BigDecimal releaseNum =(BigDecimal) queryResult[4];
-                        BigDecimal shipmentNum =(BigDecimal)  queryResult[6];
-                        BigDecimal shiptmentQty =(BigDecimal)   queryResult[7];
-
+                        BigDecimal releaseNum = (BigDecimal) queryResult[4];
+                        BigDecimal shipmentNum = (BigDecimal) queryResult[6];
+                        BigDecimal shiptmentQty = (BigDecimal) queryResult[7];
 
                         stgPoLineItem.setPoNumber(poNumber);
-                        stgPoLineItem.setReleaseNum( releaseNum == null ? null : releaseNum.longValue() );
+                        stgPoLineItem.setReleaseNum(releaseNum == null ? null : releaseNum.longValue());
                         stgPoLineItem.setPoLine(poLine == null ? null : poLine.longValue());
                         stgPoLineItem.setShipmentNum(shipmentNum == null ? null : shipmentNum.longValue());
-                        stgPoLineItem.setShipmentQty( isNull(shiptmentQty) ? null : shiptmentQty.longValue());
-                        stgPoLineItem.setScheduleDate(stgPoLineItem.getValidDate((Date)queryResult[8]));
+                        stgPoLineItem.setShipmentQty(isNull(shiptmentQty) ? null : shiptmentQty.longValue());
+                        stgPoLineItem.setScheduleDate(stgPoLineItem.getValidDate((Date) queryResult[8]));
 
-                        stgPoLineItem.setDateMrpNeeded(stgPoLineItem.getValidDate((Date)queryResult[9]));
-                        stgPoLineItem.setDateOrgPromised(stgPoLineItem.getValidDate((Date)queryResult[10]));
+                        stgPoLineItem.setDateMrpNeeded(stgPoLineItem.getValidDate((Date) queryResult[9]));
+                        stgPoLineItem.setDateOrgPromised(stgPoLineItem.getValidDate((Date) queryResult[10]));
                         stgPoLineItem.setPartNumber((String) queryResult[11]);
                         stgPoLineItem.setPartRevision((String) queryResult[12]);
                         stgPoLineItem.setSupplier((String) queryResult[14]);
@@ -3528,7 +3515,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
-                        
+
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -3554,49 +3541,44 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     session = sessionFactoryORA.openSession();
                     StringBuilder deletionCheckSql = new StringBuilder(1024);
                     String attachmentSql = getPoLineAttachmentSql("TIPQA_PO_ATTACHMENTS_V", agentOptions, lastRan);
-                    
+
                     String deleteViewName = "TIPQA_PO_ATTACHMENTS_DV";
                     boolean deleteViewPresent = isViewPresent(sessionFactoryORA, deleteViewName, agentInfo);
-                    if(deleteViewPresent){
-                    deletionCheckSql.append("SELECT count(*) FROM user_views WHERE view_name = 'TIPQA_PO_ATTACHMENTS_DV'");
-                    SQLQuery deletionCheckQuery = session.createSQLQuery(deletionCheckSql.toString());
-                    BigDecimal totalViews = (BigDecimal) deletionCheckQuery.uniqueResult();
-                    
-                    if (totalViews.longValue() > 0) {
-                        attachmentSql += " union all "+ getPoLineAttachmentSql("TIPQA_PO_ATTACHMENTS_DV", agentOptions, lastRan);
+                    if (deleteViewPresent) {
+                        deletionCheckSql.append("SELECT count(*) FROM user_views WHERE view_name = 'TIPQA_PO_ATTACHMENTS_DV'");
+                        SQLQuery deletionCheckQuery = session.createSQLQuery(deletionCheckSql.toString());
+                        BigDecimal totalViews = (BigDecimal) deletionCheckQuery.uniqueResult();
 
-                    }
-                    }
-                    else{
+                        if (totalViews.longValue() > 0) {
+                            attachmentSql += " union all " + getPoLineAttachmentSql("TIPQA_PO_ATTACHMENTS_DV", agentOptions, lastRan);
+
+                        }
+                    } else {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                           "PoLine Agent Warning: " + deleteViewName + " not found");
+                                "PoLine Agent Warning: " + deleteViewName + " not found");
                     }
-                    
-
-                    
 
                     SQLQuery query = session.createSQLQuery(attachmentSql);
-                    if(!isNull(agentOptions.activateAttachments) &&  !isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
+                    if (!isNull(agentOptions.activateAttachments) && !isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
                         query.setParameterList("categorySetName", agentOptions.attachmentUsageType.split(";"));
                     } else {
                         List<String> categorySetName = new ArrayList<>();
                         categorySetName.add("S");
-                        query.setParameterList("categorySetName",categorySetName);
+                        query.setParameterList("categorySetName", categorySetName);
                     }
-                    if(!isNull(agentOptions.attachmentOrganization)) {
-                        organizationIds = getOrganizationIds(sessionFactoryORA,agentOptions.attachmentOrganization.split((";")));
+                    if (!isNull(agentOptions.attachmentOrganization)) {
+                        organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.attachmentOrganization.split((";")));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.attachmentOrganization.split(";"));
-                    }
-                    else{
+                    } else {
                         organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     }
-                    if(organizationIds.isEmpty() || operatingUnits.isEmpty()){
+                    if (organizationIds.isEmpty() || operatingUnits.isEmpty()) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                           "PoLine agent Error: 'Organization Code' is invalid");
+                                "PoLine agent Error: 'Organization Code' is invalid");
                         return false;
                     }
-                    
+
                     query.setParameterList("orgIds", organizationIds);
                     query.setParameterList("operatingUnits", operatingUnits);
 
@@ -3609,26 +3591,25 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!agentOptions.attachmentCategories.isEmpty()) {
                         query.setParameter("attachmentCategory", attachmentCategory);
                     }
-                    if(!agentOptions.attachmentTitleFilter.isEmpty() ) {
-                        query.setParameter("attachmentTitle", "%"+agentOptions.attachmentTitleFilter+"%");
+                    if (!agentOptions.attachmentTitleFilter.isEmpty()) {
+                        query.setParameter("attachmentTitle", "%" + agentOptions.attachmentTitleFilter + "%");
                     }
                     currentDate = lastRan;
 
                     List<Object[]> hostQualityClause = query.list();
 
                     for (Object[] queryResults : hostQualityClause) {
-                        
+
                         String clauseCode = queryResults[10] == null ? null : queryResults[10].toString();
 
                         GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(agentInfo.getBusinessUnit(), clauseCode);
-                        if(isNull(gClauseCode)) {
+                        if (isNull(gClauseCode)) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                                    "GClauseCode does not exist for : "  + clauseCode, logs);
+                                    "GClauseCode does not exist for : " + clauseCode, logs);
                             continue;
                         }
 
-
-                        String clauseDes = concatObject (  queryResults[23] , queryResults[22]);
+                        String clauseDes = concatObject(queryResults[23], queryResults[22]);
                         String transType = queryResults[1] == null ? null : queryResults[1].toString();
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Po Line Item Clause record: " + clauseCode, logs);
@@ -3636,15 +3617,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         StgPoLineItemClause stgPoLineItemClause = new StgPoLineItemClause();
                         if ("I".equals(transType)) {
                             stgPoLineItemClause.setrStatus("I");
-                        }
-                        else {
+                        } else {
                             stgPoLineItemClause.setrStatus("A");
                         }
 
                         BigDecimal poLine = (BigDecimal) queryResults[7];
                         BigDecimal releaseNum = (BigDecimal) queryResults[6];
                         BigDecimal shipmentNum = (BigDecimal) queryResults[8];
-                        hostRecordDate =  (Date) queryResults[0];
+                        hostRecordDate = (Date) queryResults[0];
 
                         stgPoLineItemClause.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgPoLineItemClause.setPoNumber(queryResults[3] == null ? null : queryResults[3].toString());
@@ -3663,7 +3643,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
-                        
+
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -3676,7 +3656,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             logs.clear();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed PoLineItemClause");
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            String stackTrace = AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentPoLine Exception: " + e.getMessage(), stackTrace);
             logger.error("InterfaceOracleToTipQaDAO.processAgentPoLine Exception[3565] ", e);
