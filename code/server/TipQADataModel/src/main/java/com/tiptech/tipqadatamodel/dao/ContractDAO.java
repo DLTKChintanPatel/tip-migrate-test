@@ -7,26 +7,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GContract;
-import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
-import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
-import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
-import com.tiptech.tipqadatamodel.util.ProjectAccess;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -36,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "ContractDAO")
 public class ContractDAO extends BaseDAO {
     
-    @Autowired
+    /*@Autowired
     private ProjectAccess projectAccess;
 
     @Transactional
@@ -303,7 +286,7 @@ public class ContractDAO extends BaseDAO {
         
         List<GContract> response = queryList(GContract.class, conditions);
         return response;
-    }
+    }*/
     
     public Boolean updateSaveContract(GContract contract, Boolean isNewRecord) throws Exception{
         Boolean response = false;

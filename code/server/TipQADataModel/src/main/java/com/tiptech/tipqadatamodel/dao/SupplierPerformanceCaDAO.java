@@ -133,7 +133,7 @@ public class SupplierPerformanceCaDAO {
             response.append("   FROM CALINE_CA_CO A, G_CAUSE_CODES G ");
             response.append("   WHERE (A.CAUSE_CODE = G.CAUSE_CODE) ");
             /** @TODO : Need to verify this :BU_MBU_LIST */
-            response.append("     AND (G.BUSINESS_UNIT IN (:BU_MBU_LIST)) ");   // IN (C.BUSINESS_UNIT, :MBU)) 
+            response.append("     AND (G.BUSINESS_UNIT = C.BUSINESS_UNIT or G.BUSINESS_UNIT in (:BU_MBU_LIST)) ");   // IN (C.BUSINESS_UNIT, :MBU)) 
             response.append("     AND (A.BUSINESS_UNIT = C.BUSINESS_UNIT) and (G.CHARGE_V = 'T')) ");
         }
         
@@ -305,7 +305,7 @@ public class SupplierPerformanceCaDAO {
         sql.append("FROM CORRECT C, CA_TYPE_HIST T ");
         sql.append("WHERE (C.CA_SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR ");
         sql.append("        WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
-        sql.append("          AND (G_VENDOR.BUSINESS_UNIT IN (:BU_MBU_LIST)))) ");
+        sql.append("          AND (G_VENDOR.BUSINESS_UNIT in (:BU_MBU_LIST) or G_VENDOR.BUSINESS_UNIT IN (:CHILD_BU_LIST)))) ");
         
         sql.append(getSetupSql(penaltyType, srSetup.getCaStatusRate(), srSetup.getUseCaCcaCode()));
         

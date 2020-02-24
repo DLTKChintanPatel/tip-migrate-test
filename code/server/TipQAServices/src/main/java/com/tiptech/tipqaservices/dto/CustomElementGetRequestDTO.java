@@ -1,4 +1,4 @@
-// LINT_TAG ECFD045CC23C14AE4E79CE27FCA090075A821369999D03456D5404B94A29D18E
+// LINT_TAG 846BAAA2BCDE3BCE9EA82D209353E711AF194DB7E4FA2AA9C7714B87C70FB0E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,14 @@ public class CustomElementGetRequestDTO {
         this.screenName = screenName;
         this.moduleSn = moduleSn;
         this.businessUnit = businessUnit;
+    }
+
+    public CustomElementGetRequestDTO(long moduleFk, long moduleRev, String businessUnit, String moduleName, String screenName) {
+        this.moduleFk = moduleFk;
+        this.moduleRev = moduleRev;
+        this.businessUnit = businessUnit;
+        this.moduleName = moduleName;
+        this.screenName = screenName;
     }
 
     public long getModuleFk() {

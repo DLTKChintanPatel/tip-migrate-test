@@ -14,7 +14,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
-import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
@@ -70,7 +70,6 @@ import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
@@ -102,6 +101,7 @@ import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.dto.AuditFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
@@ -276,7 +276,7 @@ public class LookupService {
     private GManufacturerDAO gManufacturerDAO;
 
     @Autowired
-    private ContractDAO contractDAO;
+    private ProjectDAO projectDAO;
 
     @Autowired
     private FindPersonOrApprGrpDAO findpersonOrApprGrpDAO;
@@ -618,12 +618,12 @@ public class LookupService {
 
     public GetContractListRequestDTO getContractList(GetContractRequestDTO gContractReq) {
         GetContractListRequestDTO response = new GetContractListRequestDTO();
-        List<GContract> contractList = new ArrayList<>();
+        List<GProject> contractList = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         if(isNullorEmpty(gContractReq.getLoginId())){
             gContractReq.setLoginId(userInfo.getLoginId());
         }
-        contractList = contractDAO.getContractList(gContractReq, businessUnitList);
+        contractList = projectDAO.getContractList(gContractReq, businessUnitList);
         response.setContractList(contractList);
         return response;
     }
@@ -659,7 +659,7 @@ public class LookupService {
         FindFormProjectListResponseDTO response = new FindFormProjectListResponseDTO();
         AcIdsBum aRecord = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), userInfo.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GContract> projectList = contractDAO.getProjectCodesPerModule(businessUnits, req, userInfo.getLoginId(), aRecord.getProjectAccess());
+        List<GProject> projectList = projectDAO.getProjectCodesPerModule(businessUnits, req, userInfo.getLoginId(), aRecord.getProjectAccess());
         response.setProjectList(projectList);
         return response;
     }

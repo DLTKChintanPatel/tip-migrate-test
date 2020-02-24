@@ -151,6 +151,27 @@ public class NotificationTemplateDAO extends BaseDAO {
         return response;
     }
     
+    public String getGtRecordTypeRelatedToTemplate(GNotificationTemplate template, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT GTYPE FROM GT_TYPE_EXT ")
+                .append(" WHERE ")
+                .append(" BUSINESS_UNIT IN (:businessUnitList) ")
+                .append(" AND ( ")
+                .append(" NOTI_TEMPLT_WARN_USER = :templateDescription ")
+                .append(" OR NOTI_TEMPLT_ESCALATION = :templateDescription ")
+                .append(" ) ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("templateDescription", template.getDescription());
+        List<Object> recordTypeList = query.list();
+        String response = null;
+        if(recordTypeList != null && !recordTypeList.isEmpty()) {
+            response = (String) recordTypeList.get(0);
+        }
+        return response;
+    }
+    
     public String getNcRecordTypeRelatedToTemplate(GNotificationTemplate template, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT TYPE_CODE FROM NC_TYPE_EXT ")

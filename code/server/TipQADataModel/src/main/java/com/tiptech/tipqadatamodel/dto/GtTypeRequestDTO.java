@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.GtTypeExt;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
@@ -140,6 +141,7 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
      private boolean certReportTextEdited;
      
      private boolean useHistory;
+     private GtTypeExt gtTypeExt;
 
     public String getCcPrimaryLocationContact() {
         return ccPrimaryLocationContact;
@@ -1091,6 +1093,14 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
 
     public void setManageCalibByStatus(String manageCalibByStatus) {
         this.manageCalibByStatus = manageCalibByStatus;
+    }
+
+    public GtTypeExt getGtTypeExt() {
+        return gtTypeExt;
+    }
+
+    public void setGtTypeExt(GtTypeExt gtTypeExt) {
+        this.gtTypeExt = gtTypeExt;
     }
 
     @Override

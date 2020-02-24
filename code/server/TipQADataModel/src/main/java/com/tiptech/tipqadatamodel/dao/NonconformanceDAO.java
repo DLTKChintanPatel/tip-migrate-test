@@ -3203,18 +3203,18 @@ public class NonconformanceDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
 
-        sb.append(" SELECT NC_PRO_LOG.LOGINID, NC_PRO_LOG.NC_PROJECT, G_CONTRACT.USE_PROJ_MRB_APPR \n"
+        sb.append(" SELECT NC_PRO_LOG.LOGINID, NC_PRO_LOG.NC_PROJECT, G_PROJECT.USE_PROJ_MRB_APPR \n"
                 + " FROM NC_PRO_LOG \n"
-                + " LEFT JOIN G_CONTRACT ON (G_CONTRACT.PROJECT = NC_PRO_LOG.NC_PROJECT AND G_CONTRACT.BUSINESS_UNIT = NC_PRO_LOG.BUSINESS_UNIT) \n"
-                + " WHERE G_CONTRACT.BUSINESS_UNIT = :businessUnit \n"
-                + " AND G_CONTRACT.USE_PROJ_MRB_APPR = 'T' \n"); 
+                + " LEFT JOIN G_PROJECT ON (G_PROJECT.PROJECT = NC_PRO_LOG.NC_PROJECT AND G_PROJECT.BUSINESS_UNIT = NC_PRO_LOG.BUSINESS_UNIT) \n"
+                + " WHERE G_PROJECT.BUSINESS_UNIT = :businessUnit \n"
+                + " AND G_PROJECT.USE_PROJ_MRB_APPR = 'T' \n"); 
         
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sb.append(" AND SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTRING( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
-                + " AND (SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
+            sb.append(" AND SUBSTRING(G_PROJECT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTRING( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
+                + " AND (SUBSTRING(G_PROJECT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
         } else {
-            sb.append(" AND SUBSTR(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTR( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
-                    + " AND (SUBSTR(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
+            sb.append(" AND SUBSTR(G_PROJECT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTR( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
+                    + " AND (SUBSTR(G_PROJECT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
         }
         if(!"A".equals(userBuInfo.getProjectAccess())){
             sb.append(" NOT ");
@@ -3225,7 +3225,7 @@ public class NonconformanceDAO extends BaseDAO {
              sb.append(" IN (SELECT SUBSTR(PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") FROM G_PROJECT_ID_REL WHERE LOGINID = :loginId AND BUSINESS_UNIT = :businessUnit)) \n");
          }
         
-//        String projFilteredQuery = projectAccess.CreateProjectSQL("G_CONTRACT", userBuInfo.getProjectAccess(), loginId, businessUnit.getBusinessUnit(), businessUnit.getSigNumOfPrjCh(), "T");
+//        String projFilteredQuery = projectAccess.CreateProjectSQL("G_PROJECT", userBuInfo.getProjectAccess(), loginId, businessUnit.getBusinessUnit(), businessUnit.getSigNumOfPrjCh(), "T");
 //        sb.append(projFilteredQuery);
         
         NativeQuery query = session.createNativeQuery( sb.toString() );       

@@ -1,11 +1,11 @@
-// LINT_TAG 7EC9603AFD89E1CFFD1BBA369153CC7651DB1096E16878E98F4FD32AABB73DCE
+// LINT_TAG 2D1BFD006D7CC3D7B13543D08F2E0F7B62DA418B0027D28FC2B71AC83AAF0D2A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
@@ -51,7 +51,6 @@ import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
@@ -61,6 +60,7 @@ import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -349,7 +349,7 @@ public class NonconformanceService {
     private ItemDAO itemDAO;
 
     @Autowired
-    private ContractDAO contractDAO;
+    private ProjectDAO projectDAO;
 
     @Autowired
     private TransactionDAO transactionDAO;
@@ -806,7 +806,7 @@ public class NonconformanceService {
 
             List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(nonconformance.getBusinessUnit());
 
-            GContract contract = contractDAO.getContractByProject(nonconformance.getNcProject(), businessUnits);
+            GProject contract = projectDAO.getContractByProject(nonconformance.getNcProject(), businessUnits);
             if (nonNull(contract)) {
                 if (isNullorEmpty(nonconformance.getNcPriority()) && nonNull(contract.getPriorityRating())) {
                     nonconformance.setNcPriority(contract.getPriorityRating());
@@ -817,7 +817,7 @@ public class NonconformanceService {
                 }
             }
 
-            List<GProgramProjectRel> records = contractDAO.getProgramProjectRel(nonconformance.getNcProject(), businessUnits);
+            List<GProgramProjectRel> records = projectDAO.getProgramProjectRel(nonconformance.getNcProject(), businessUnits);
             if(nonNull(records) && records.size() == 1 && isNullorEmpty(nonconformance.getNcProgramcode())
                     && nonNull(records.get(0).getProgramCode())) {
                 nonconformance.setNcProgramcode(records.get(0).getProgramCode());
@@ -4523,7 +4523,20 @@ public class NonconformanceService {
                     this.updateGWorkOrderOperationsSteps(aNonconformance);
                     aNonconformance.setNcStatus("CLS");
                     aNonconformance.setNextEscDate(null);
-                    aNonconformance.setNcDateCls(dateUtils.getCurrentDBDate());
+                    Date dbDate = dateUtils.getCurrentDBDate();
+                    aNonconformance.setNcDateCls(dbDate);
+                    if(isNull(aNonconformance.getNcDateCca())){
+                        aNonconformance.setNcDateCca(dbDate);
+                    }
+                    if(isNull(aNonconformance.getNcDatePre())){
+                        aNonconformance.setNcDatePre(dbDate);
+                    }
+                    if(isNull(aNonconformance.getNcDateDis())){
+                        aNonconformance.setNcDateDis(dbDate);
+                    }
+                    if(isNull(aNonconformance.getNcDateAppr())){
+                        aNonconformance.setNcDateAppr(dbDate);
+                    }
                     //Create out bound record on close
                     doMrbUploadClose(aNonconformance);
                 } else if (!clsOpen && ncTypeHistObj.getPventClsWOpnCa().equals("T")){

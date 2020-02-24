@@ -1,4 +1,4 @@
-// LINT_TAG E6CAF918B1FE748754D9E5410C4BC9DE21C20490AA702D006057861B00889889
+// LINT_TAG 85FC635E1A342D503F4D9CC9AAF8DE936CEB6C469615DB72E5987C40575E6F32
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -55,6 +55,7 @@ public class GRouteOperationSteps  extends DomainBase {
      private String alternate;
      
      private String workCenterDesc;
+     private String operationDesc;
 
     public String getWorkCenterDesc() {
         return workCenterDesc;
@@ -316,6 +317,14 @@ public class GRouteOperationSteps  extends DomainBase {
 
     public void setAlternate(String alternate) {
         this.alternate = alternate;
+    }
+
+    public String getOperationDesc() {
+        return operationDesc;
+    }
+
+    public void setOperationDesc(String operationDesc) {
+        this.operationDesc = operationDesc;
     }
 
     @Override

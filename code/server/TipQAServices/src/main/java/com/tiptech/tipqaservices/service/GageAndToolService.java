@@ -1,4 +1,4 @@
-// LINT_TAG B6D3F5BCEC2698C8E1293075CAFDB009D17FB1893F6660616E84AF9C9283FDC1
+// LINT_TAG B2EBF293FFB7D2152BDD46D8D4FAA1CB730159639A862A00BBD4E45C69AAA49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,7 +91,6 @@ import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIssuedToUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
@@ -199,6 +198,7 @@ import java.math.MathContext;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
@@ -1491,9 +1491,7 @@ public class GageAndToolService {
                 gtMaster.setCertificateNum(transaction.getCertificateNum());
                 gtMaster.setLastCalDate(transaction.getLastCalDate());
                 gtMaster.setLocation(transaction.getLocation());
-                gtMaster.setEscCalibDate(null);
-                gtMaster.setEscCalibLoginid(null);
-
+                this.clearEscalationInfoOnCheckIn(gtMaster);
                 // Update Vend Use
                 gtVendUse.setToolNumStatus("I");
                 gtVendUse.setGtStatusCode(gtMaster.getGtStatusCode());
@@ -1549,9 +1547,7 @@ public class GageAndToolService {
                 gtMaster.setContractAuthDoc(transaction.getContractAuthDoc());
                 gtMaster.setContractAuthDate(transaction.getContractAuthDate());
                 gtMaster.setContractPostDate(transaction.getContractPostDate());
-                gtMaster.setEscTransDate(null);
-                gtMaster.setEscTransLoginid(null);
-                
+                this.clearEscalationInfoOnCheckIn(gtMaster);
 
                 // Update Vend Use
                 gtCustTrans.setToolNumStatus("I");
@@ -1638,12 +1634,10 @@ public class GageAndToolService {
                 gtMaster.setDueDate(null);
                 gtMaster.setDateModified(currentDbDate);
                 gtMaster.setWhoModified(transaction.getWhoModified());
-                gtMaster.setEscTransDate(null);
-                gtMaster.setEscTransLoginid(null);
                 gtMaster.setLocationCode(null); 
                 gtMaster.setToolCriticalityCode(transaction.getToolCriticalityCode());
                 gtMaster.setPriority(transaction.getPriority());
-
+                this.clearEscalationInfoOnCheckIn(gtMaster);
                 gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtToolUse, gtMaster);
             }
             
@@ -1651,6 +1645,21 @@ public class GageAndToolService {
         response.setFailsList(failsList);
         return response;
         
+    }
+    
+    public void clearEscalationInfoOnCheckIn(GtMaster gtMaster) {
+        //Clear Calibration and Transaction escalation info
+        gtMaster.setEscTransDate(null);
+        gtMaster.setEscTransLoginid(null);
+        gtMaster.setEscCalibDate(null);
+        gtMaster.setEscCalibLoginid(null);
+        //Clear next PM escalation date and loginid for all checked in tools
+        List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getToolNum(), gtMaster.getBusinessUnit(), 0);
+        for(GtPreventMaintenance gtPmRecord : resultList) {
+            gtPmRecord.setEscPmDate(null);
+            gtPmRecord.setEscPmLoginid(null);
+            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(gtPmRecord, false);
+        }
     }
     
     public GtTransactionOutByEmployeeResponseDTO checkOutTransactionByEmployee(SaveGtTransactionOutRequestDTO request, String remoteHost) throws Exception{
@@ -1900,6 +1909,7 @@ public class GageAndToolService {
         gtMaster.setEscTransDate(null);
         gtMaster.setEscTransLoginid(null);
 //        gtMaster.setPriority();
+        List<GtPreventMaintenance> gtPreventMaintenance = gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), 0);
         if("T".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage())){
             // For Calibration
             if( "Uses".equalsIgnoreCase(gtMaster.getFrequencyType())){
@@ -1911,9 +1921,6 @@ public class GageAndToolService {
             }
             // For PM
 //            List<String> businessUnits = businessUnitService.getBusinessUnitList(gtMaster.getBusinessUnit());
-            GtPreventMaintenanceRequestDTO pmMaintReq = new GtPreventMaintenanceRequestDTO();
-            pmMaintReq.setToolNum(gtMaster.getToolNum());
-            List<GtPreventMaintenance> gtPreventMaintenance = gtPreventMaintenanceDAO.getGtPreventMaintenance(businessUnits, pmMaintReq);
             if(gtPreventMaintenance != null && !gtPreventMaintenance.isEmpty()){
                 List<GtPreventMaintenance> usesPmList = gtPreventMaintenance.stream().filter(pmRec -> "Uses".equals(pmRec.getPmType())).collect(Collectors.toList());
                 if(usesPmList !=null && !usesPmList.isEmpty()){
@@ -1929,11 +1936,25 @@ public class GageAndToolService {
                 }
             }
         }
-
+        
         gtMaster.setEscCalibDate(assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
         gtMaster.setEscCalibLoginid(null);
-        gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
-
+        
+        if(trasnactionType != ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER) {
+            //We don't need to send notification/escalation since there is no Date of Expected Return for Customer Check out transaction
+            gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
+        } else {
+            gtMaster.setEscTransDate(null);
+        }
+        
+        if(gtPreventMaintenance != null && !gtPreventMaintenance.isEmpty()) {
+            for(GtPreventMaintenance gtPmRecord : gtPreventMaintenance) {
+                gtPmRecord.setEscPmDate(assetManagementService.getEscPmDate(gtPmRecord.getBusinessUnit(), gtPmRecord, gtType));
+                gtPmRecord.setEscPmLoginid(null);
+                gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(gtPmRecord, false);
+            }
+        }
+        
         toolDAO.saveGtMaster(gtMaster);
     }
     
@@ -2151,9 +2172,7 @@ public class GageAndToolService {
                 gtMaster.setLocation(transaction.getLocation());
                 gtMaster.setToolFamily(request.getGtType());
                 gtMaster.setStockRoom(request.getStockRoom());
-                gtMaster.setEscTransDate(null);
-                gtMaster.setEscTransLoginid(null);
-                
+                this.clearEscalationInfoOnCheckIn(gtMaster);
                 //Update Gt Trans Use  
                 gtTransUse.setToolNumStatus("I");
                 gtTransUse.setInEmployee(request.getEmployee());
@@ -2694,8 +2713,13 @@ public class GageAndToolService {
                             gtCalRecordFromReq.setNextCalDate(newNextCalDue);
                             gtMaster.setLastCalDate(baseDate);
                             gtMaster.setCalDueDate(gtCalRecordFromReq.getNextCalDate());
-                            if(!isNull(gtType.getEscNotifyCalib())){
+                            List<String> outTransactions = Arrays.asList(new String[]{"OE", "OC", "OS"});   //send Calibration notification for those tools which are in out state
+                            if(!isNull(gtType.getEscNotifyCalib()) && outTransactions.contains(gtMaster.getGtStatusCode())){
                                 gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscNotifyCalib(), gtCalRecordFromReq.getBusinessUnit()));
+                            } if(isNull(gtType.getEscNotifyCalib()) && "T".equals(gtType.getSendWarnDirectToEscid()) && !isNull(gtType.getEscOverdueCalib()) && outTransactions.contains(gtMaster.getGtStatusCode())){
+                                gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscNotifyCalib(), gtCalRecordFromReq.getBusinessUnit()));
+                            } else {
+                                gtMaster.setEscCalibDate(null);
                             }
                         }
                     }
@@ -3010,6 +3034,13 @@ public class GageAndToolService {
             record.setPmComplete("T");
             record.setDateModified(today);
             record.setWhoModified(userInfo.getLoginId());
+            record.setEscPmLoginid("");
+            List<String> outTransactions = Arrays.asList(new String[]{"OE", "OC", "OS"});   //send Calibration notification for those tools which are in out state
+            if(outTransactions.contains(gtMaster.getGtStatusCode())) {
+                record.setEscPmDate(assetManagementService.getEscPmDate(record.getBusinessUnit(), record, gtType));
+            } else {
+                record.setEscPmDate(null);
+            }
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
         }
 

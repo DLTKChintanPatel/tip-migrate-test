@@ -51,6 +51,7 @@ public class CountryCodeDAO {
                 ca.add(Restrictions.eq("countryName", countryName));
             }
         }
+        ca.add(Restrictions.eq("RStatus", "A"));
         List<GCountryCode> resultList = ca.list();
         return resultList;
     }

@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenanceHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -24,7 +25,10 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -212,6 +216,22 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
 
         GtPreventMaintenance gtPrevMaintRec = (GtPreventMaintenance)cr.uniqueResult();
         return gtPrevMaintRec;
+    }
+    
+    public List<GtPreventMaintenance> getGtPreventMaintenanceByToolStatus(String businessUnit, List<String> toolStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
+        
+        DetachedCriteria detachedCr = DetachedCriteria.forClass(GtMaster.class);
+        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+        detachedCr.add(Restrictions.in("gtStatusCode", toolStatus));
+        detachedCr.add(Restrictions.eq("RStatus", "A"));
+        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("toolNum")));
+
+        cr.add(Subqueries.propertyIn("toolNum", detachedCr));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<GtPreventMaintenance> pmRecords = cr.list();   
+        return pmRecords;
     }
 
 }

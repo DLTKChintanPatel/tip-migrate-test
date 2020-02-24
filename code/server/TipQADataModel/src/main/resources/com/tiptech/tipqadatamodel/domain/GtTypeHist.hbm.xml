@@ -707,6 +707,7 @@
     <property name="manageCalibByStatus" type="string">
       <column length="1" name="MANAGE_CALIB_BY_STATUS" default="'N'"/>
     </property>
+    <one-to-one name="gtTypeExt" cascade="all" />
   </class>
 
   <database-object>

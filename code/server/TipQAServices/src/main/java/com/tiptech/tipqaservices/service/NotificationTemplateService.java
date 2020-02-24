@@ -30,6 +30,8 @@ import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
@@ -206,7 +208,13 @@ public class NotificationTemplateService {
                     relatedRecordType = notificationTemplateDAO.getAmRecordTypeRelatedToTemplate(existingTemplate, businessUnitList);
                     isRelatedToRecordType = relatedRecordType != null;
                     break;
+                case "GT":
+                    relatedModuleType = "GT";
+                    relatedRecordType = notificationTemplateDAO.getGtRecordTypeRelatedToTemplate(existingTemplate, businessUnitList);
+                    isRelatedToRecordType = relatedRecordType != null;
+                    break;
                 default:
+					//do nothing
                     break;
             }
             if (isRelatedToRecordType) {
@@ -2043,6 +2051,223 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
         }
         return text;
+    }
+    
+     public EmailResponseDTO writeEmailRecordForGt(GtMaster record, GtPreventMaintenance pmRecord, String escLoginid, String templateDescription, String comments, boolean escalation, boolean sendToSupervisor, List<String> ccLoginIdList) throws Exception {
+        Boolean response = false;
+        EmailResponseDTO emailResponse = new EmailResponseDTO();
+        emailResponse.setSentSuccess(false);
+        AcIds acIds = null;
+        String toId = "";
+        if (sendToSupervisor) {
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(escLoginid, record.getBusinessUnit());
+            if (acIdsBums != null) {
+                toId = acIdsBums.getSupervisor();
+            }
+        } else {
+            toId = record.getStatusCodeLogin();
+        }
+        if (!StringHelper.isNullorEmpty(toId)) {
+            response = writeEmailRecordForGt(record, pmRecord, templateDescription, comments, escalation, toId, ccLoginIdList);
+        } else {
+            emailResponse.setSupervisorNotFound(true);
+            emailResponse.setSentSuccess(true);
+        }
+        acIds = businessUnitDAO.getAcIds(toId);
+        if (response) {
+            emailResponse.setLastSuccessfulSentId(acIds);
+            emailResponse.setSentSuccess(response);
+        }
+        return emailResponse;
+    }
+    
+    @Transactional
+    public boolean writeEmailRecordForGt(GtMaster record, GtPreventMaintenance pmRecord, String templateDescription, String comments, boolean escalation, String toId, List<String> ccLoginIdList) throws Exception {
+        boolean res = false;
+        Transaction tx = null;
+        try (org.hibernate.Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            
+            res = writeEmailRecordForGt(session, record, pmRecord, templateDescription, comments, escalation, toId, ccLoginIdList);
+
+            tx.commit();
+        }  catch (Exception e) {
+            e.printStackTrace();
+        }
+        return res;
+    }
+    
+    public boolean writeEmailRecordForGt(org.hibernate.Session session, GtMaster record, GtPreventMaintenance pmRecord, String templateDescription, String comments, boolean escalation, String toId, List<String> ccLoginIdList) throws Exception {
+        boolean result = false;
+        if (record != null) {
+            if (templateDescription == null || templateDescription.isEmpty()) {
+                templateDescription = escalation ? "Default GT Escalation Template" : "Default NC Notification Template";
+            }
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(record.getBusinessUnit());
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, record.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+            TEmailOptions emailOptions = new TEmailOptions();
+            if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+            }
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session, templateDescription, "GT", businessUnitList);
+            if (notificationTemplateDb == null) {
+                templateDescription = escalation ? "Default GT Escalation Template" : "Default GT Notification Template";
+                notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session, templateDescription, "GT", businessUnitList);
+            }
+            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+            if(notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+            } else {
+                notificationTemplate.setBusinessUnit(record.getBusinessUnit());
+                notificationTemplate.setContent("");
+                notificationTemplate.setContentText("");
+                notificationTemplate.setFromEmail("SMTP_USERNAME");
+                notificationTemplate.setModuleType("GT");
+                notificationTemplate.setSubject(escalation ? "GT Escalation" : "GT Notification");
+                notificationTemplate.setDescription("Template Not Found");
+            }
+            Map<String, String> emailByLogin = new HashMap<>();
+            Map<String, String> nameByLogin = new HashMap<>();
+            Set<String> primaryLogins = new HashSet<>();
+            Set<String> ccLogins = new HashSet<>();
+            
+            if (StringUtils.isEmpty(toId)) {
+                toId = record.getStatusCodeLogin();
+            }
+            String rtype = "U";
+            primaryLogins.add(toId);
+            AcIds acIds = businessUnitDAO.getAcIds(session, toId);
+            if (acIds != null && StringUtils.isNotEmpty(acIds.getEmail())) {
+                emailByLogin.put(toId,acIds.getEmail());
+                String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+                nameByLogin.put(toId, fullName);
+                if (escalation) {
+                    updateCCForEscalation(session, ccLogins, record.getStatusCodeLogin(), toId, record.getBusinessUnit(), emailByLogin, nameByLogin);
+                } 
+            }
+            
+            if (!toId.equals(record.getStatusCodeLogin()) && !escalation) {
+                toId = record.getStatusCodeLogin();
+                primaryLogins.add(toId);
+                AcIds toIdAcIds = businessUnitDAO.getAcIds(session, toId);
+                if (toIdAcIds != null && StringUtils.isNotEmpty(toIdAcIds.getEmail())) {
+                    emailByLogin.put(toId,toIdAcIds.getEmail());
+                    String fullName = StringHelper.getConcatenatedString(toIdAcIds.getFirstname(), toIdAcIds.getLastname());
+                    nameByLogin.put(toId, fullName);
+                }
+            }
+            
+           
+            for (String ccLoginId : ccLoginIdList) {
+                if (StringUtils.isNotEmpty(ccLoginId)) {
+                    ccLogins.add(ccLoginId);
+                    AcIds ccLoginIdAcId = businessUnitDAO.getAcIds(session, ccLoginId);
+                    if (ccLoginIdAcId != null && StringUtils.isNotEmpty(ccLoginIdAcId.getEmail())) {
+                        emailByLogin.put(ccLoginId, ccLoginIdAcId.getEmail());
+                        String fullName = StringHelper.getConcatenatedString(ccLoginIdAcId.getFirstname(), ccLoginIdAcId.getLastname());
+                        nameByLogin.put(ccLoginId, fullName);
+                    }
+                }
+            }
+            
+            ccLogins.removeAll(primaryLogins);
+            
+            if (!primaryLogins.isEmpty()) {
+                
+                String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
+                populateTemplateFieldsForGT(notificationTemplate, record, pmRecord, comments, emailOptions, formattedWhoResp);
+
+                String sep = System.lineSeparator();
+                String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
+                if (primlog.length() > 200) {
+                    primlog = primlog.substring(0, 197) + "...";
+                }
+                String cclog = StringHelper.getConcatenatedString(new ArrayList<String>(ccLogins), sep);
+                if (cclog.length() > 1000) {
+                    cclog = cclog.substring(0, 997) + "...";
+                }
+            
+                List<String> toEmails = primaryLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
+                List<String> ccEmails = ccLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
+                final int limit = 255;
+                StringBuilder sb1 = new StringBuilder(limit);
+                StringBuilder sb2 = new StringBuilder(limit);
+                boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+                
+                String toEmails1 = sb1.toString();
+                String toEmails2 = sb2.toString();
+                
+                sb1.setLength(0);
+                sb2.setLength(0);
+                boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+                
+                String ccEmails1 = sb1.toString();
+                String ccEmails2 = sb2.toString();
+                
+                Date today = dateUtils.getCurrentDBDate();
+                
+                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate,record.getStatusCodeLogin() , rtype, primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
+             
+                sendEmailAndInsertLogEmail(session, emailMsg,
+                        today,
+                        getGTEmailErrorTextHeader(record, templateDescription),
+                        getGTEmailSuccessfulMessage(record, templateDescription),
+                        emailOptions);
+                
+                result = allFit && allFitCc;
+            }
+        }
+        return result;
+    }
+    
+    private void populateTemplateFieldsForGT(GNotificationTemplate template, GtMaster record, GtPreventMaintenance pmRecord, String comments, TEmailOptions emailOptions, String whoRespFormatted) {
+        if (template != null) {
+            template.setContentText(populateFieldsForGT(template.getContentText(), record, pmRecord, false, comments, emailOptions, whoRespFormatted));
+            template.setSubject(populateFieldsForGT(template.getSubject(), record, pmRecord, true, comments, emailOptions, whoRespFormatted));
+            // to handle default notifications
+            if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+                template.setFromEmail(emailOptions.smtpUserName);
+            }
+        }
+    }
+
+    private String populateFieldsForGT(String text,  GtMaster record,GtPreventMaintenance pmRecord, boolean forSubject, String comments, TEmailOptions emailOptions, String whoRespFormatted) {
+        
+        text = text.replace(generateKeyForFields("ASSET_NUMBER"), record.getToolNum());
+        text = text.replace(generateKeyForFields("GT_TYPE"), record.getGtype());
+        text = text.replace(generateKeyForFields("STOCK_ROOM"), record.getStockRoom());
+        text = text.replace(generateKeyForFields("CALIBRATION_DUE_DATE"), sanitizeString(getDateString(record.getCalDueDate())));
+        text = text.replace(generateKeyForFields("TRANSACTION_DUE_DATE"), sanitizeString(getDateString(record.getDueDate())));
+        if( pmRecord != null ) {
+            text = text.replace(generateKeyForFields("PM_DUE_DATE"), sanitizeString(getDateString(pmRecord.getPmDueDate())));
+        } else {
+            text = text.replace(generateKeyForFields("PM_DUE_DATE"), sanitizeString("N/A"));
+        }
+
+        text = text.replace(generateKeyForFields("BUSINESS_UNIT"), record.getBusinessUnit());
+         
+        return text;
+    }
+    
+    public String getGTEmailSuccessfulMessage(GtMaster record, String templateDescription) {
+        String msg = "Successfully Sent <RT> Warning Notification for <RT>: <RN>, to user <USER> using the <RT> Notification Template <NT>";
+        msg = msg.replace("<RT>", "GT");
+        msg = msg.replace("<RN>", record.getToolNum());
+        msg = msg.replace("<USER>", record.getStatusCodeLogin());
+        msg = msg.replace("<NT>", templateDescription);
+        return msg;
+    }
+
+    public String getGTEmailErrorTextHeader(GtMaster record, String templateDescription) {
+        String errorMsg = "Error Processing <RT> Warning Notification for <RT>: <RN>, to user <USER> using the <RT> Notification Template <NT>\n"
+                + "\n";
+        errorMsg = errorMsg.replace("<RT>", "GT");
+        errorMsg = errorMsg.replace("<RN>", record.getToolNum());
+        errorMsg = errorMsg.replace("<USER>", record.getStatusCodeLogin());
+        errorMsg = errorMsg.replace("<NT>", templateDescription);
+        return errorMsg;
     }
 
     @Transactional

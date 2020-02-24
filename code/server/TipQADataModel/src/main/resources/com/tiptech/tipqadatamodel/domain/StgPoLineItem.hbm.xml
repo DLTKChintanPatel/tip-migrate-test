@@ -100,10 +100,10 @@
         <property name="hostLastModifiedDate" type="timestamp">
             <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
         </property>
-        <property name="purchaseHeaderText" type="clob">
+        <property name="purchaseHeaderTextClob" type="clob">
             <column name="PURCHASE_HEADER_TEXT"/>
         </property>
-        <property name="purchaseText" type="clob">
+        <property name="purchaseTextClob" type="clob">
             <column name="PURCHASE_TEXT"/>
         </property>
         <property name="processDate" type="timestamp">
