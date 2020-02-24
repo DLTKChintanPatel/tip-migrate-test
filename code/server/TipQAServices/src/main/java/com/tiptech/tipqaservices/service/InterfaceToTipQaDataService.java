@@ -1,4 +1,4 @@
-// LINT_TAG DD2A2D5827F2EEBC7A07F5A5CD94BFDD374D76B6F95A5F0B352F88AF42DB3705
+// LINT_TAG 7015A0EB8377A620D4CCD55DC88D52E9D0DD41BFBE9C687AF6CC4C6A8B97B05B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -240,6 +240,7 @@ import java.util.ListIterator;
 import java.util.Map;
 import java.util.StringJoiner;
 import org.apache.commons.io.IOUtils;
+import org.apache.commons.lang3.StringUtils;
 
 
 /**
@@ -1920,19 +1921,19 @@ public class InterfaceToTipQaDataService {
                     workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
                     workOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
-                    Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(businessUnit);
-                    if (!warehouseExists) {
-                        GWarehouse warehouse = new GWarehouse();
-                        warehouse.setBusinessUnit(businessUnit);
-                        warehouse.setWarehouse(stgWorkOrder.getWarehouse());
-                        warehouse.setRStatus("A");
-                        warehouse.setReasonCdScrap(businessUnitObject.getReasonCdScrap());
-                        warehouse.setReasonCdReject(businessUnitObject.getReasonCdReject());
-                        warehouse.setReasonCdDestroy(businessUnitObject.getReasonCdDestroy());
-                        warehouse.setReqBaanAutomation("F");
-                        warehouse.setAutoCompleteReceiver("F");
-                        warehouse.setCostpointLeftpadRisn("F");
-                        warehouseDAO.saveOrUpdateWarehouseRecord(warehouse, true);
+                    List<String> busList = new ArrayList();
+                    busList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
+            
+                    Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(busList);
+                    if (!warehouseExists) {                                               
+                        String warehouse = stgWorkOrder.getWarehouse();
+                        if(!StringUtils.isBlank(warehouse)) {
+                           addWarehouse(stgWorkOrder.getBusinessUnit(), warehouse, null, businessUnitObject); 
+                        } else {
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                "Warehouse does not exists for work order : " + workOrder.getWorkOrder(), logs);
+                        }
+                        
                     }
 
                     if(newRecord) {
@@ -2375,14 +2376,21 @@ public class InterfaceToTipQaDataService {
                         emailTemplate = hostToQaOptions.emailTemplateWoRoute;
                     }
                     // use default email if no template 
-                    if(StringHelper.isNullorEmpty(emailTemplate) && !StringHelper.isNullorEmpty(itemMaster.getPartPlanner())){
+                    if(!StringHelper.isNullorEmpty(emailTemplate) && !StringHelper.isNullorEmpty(itemMaster.getPartPlanner())){
                         AcIdAssociation acAssociation = accessControlDAO.getLoginAssociation(itemMaster.getPartPlanner(), "PLANNER");
                         if(!Objects.isNull(acAssociation)){
                             AcIds acIds = accessControlDAO.getLoginId(acAssociation.getLoginid());
                             if(!Objects.isNull(acIds)){
-                                notificationTemplateService.writeEmailRecordForIntWoRoute(gWorkOrders, itemMaster, emailTemplate, agentInfo, acIds);
-                                String logMessage = "Work order(" + gWorkOrders.getWorkOrder() + ") with no routing. Email submitted to planner(" + acIds.getLoginid() + ")";
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, logMessage, logs);
+                                try {
+                                    notificationTemplateService.writeEmailRecordForIntWoRoute(gWorkOrders, itemMaster, emailTemplate, agentInfo, acIds);
+                                    String logMessage = "Work order(" + gWorkOrders.getWorkOrder() + ") with no routing. Email submitted to planner(" + acIds.getLoginid() + ")";
+                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, logMessage, logs);
+                                } catch (Exception e) {
+                                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
+                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceToTipQaDAO Exception: " + e.getMessage() + " Email Template exception", logs, stackTrace);
+                                    logger.error(e);
+                                }
                             }
                         }
                     } else {
@@ -2531,7 +2539,7 @@ public class InterfaceToTipQaDataService {
 
 
         for(GWorkOrdersPickList pickList : gWoPickListsResult) {
-            BigDecimal totalQtyIssued = stgWoPickListDAO.getTotalQty(pickList.getSerialNumber(), pickList.getWorkOrder(), pickList.getComponent(), pickList.getRStatus());
+            BigDecimal totalQtyIssued = stgWoPickListDAO.getTotalQty(pickList.getSerialNumber(), pickList.getWorkOrder(), pickList.getComponent(), pickList.getRStatus(), pickList.getBusinessUnit());
             BigDecimal qtyPerLine = stgWoPickListDAO.getQtyPerLine(pickList.getWorkOrder(), businessUnit, pickList.getSerialNumber());
             List<Object[]> filteredList = new ArrayList<>();
             if( Objects.equals(totalQtyIssued, pickList.getQtyRequired())) {
@@ -4222,7 +4230,8 @@ public class InterfaceToTipQaDataService {
                                     stgRouting.getDeptCode() != null && stgRouting.getDeptCode().equals(op.getDeptCode()) ) ) {
                                 continue;
                             }
-                            GOperation gOperation = stgOperationDAO.getGOperation(op.getOperationCode(), businessUnit);
+                            
+                            GOperation gOperation = stgOperationDAO.getGOperationWithMBU(op.getOperationCode(), businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
 
                             if (gOperation != null && gOperation.getGOperationPk() > 0L ) {
                                 op.setLaunchExternalType(gOperation.getLaunchExternalType());
@@ -4417,10 +4426,12 @@ public class InterfaceToTipQaDataService {
 
 
                     copyProperties(stgOperation, gOperation, propertiesToSkip);
-
+                    
+                    gOperation.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    gOperation.setDateModified(dateUtils.getDateTime());
                     gOperation.setHostMrpType(agentInfo.getMrpType());
                     gOperation.setHostLastImportDate(dateUtils.getDateTime());
-                    gOperation.setHostOrganization(stgOperation.getOrganizationId());
+                    gOperation.setHostOrganization(stgOperation.getHostOrganization());
                     gOperation.setCommonOperation("T");
                     gOperation.setOperationDesc(stgOperation.getOperationDesc());
 
@@ -4994,21 +5005,15 @@ public class InterfaceToTipQaDataService {
                     gCommCodeDAO.updateSaveCommodityCode(gCommCode, true);
                 }
             }
-
-            List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
-            if (warehouseList.isEmpty()) {
-                GWarehouse gWarehouse = new GWarehouse();
-                gWarehouse.setWarehouse(stgReceiver.getWarehouse());
-                gWarehouse.setLocation(stgReceiver.getLocation());
-                gWarehouse.setReqBaanAutomation("F");
-                gWarehouse.setAutoCompleteReceiver("F");
-                gWarehouse.setCostpointLeftpadRisn("F");
-                gWarehouse.setRStatus("A");
-                gWarehouse.setReasonCdScrap(gBusinessUnit.getReasonCdScrap());
-                gWarehouse.setReasonCdReject(gBusinessUnit.getReasonCdReject());
-                gWarehouse.setReasonCdDestroy(gBusinessUnit.getReasonCdDestroy());
-                gWarehouse.setBusinessUnit(businessUnit);
-                warehouseDAO.saveOrUpdateWarehouseRecord(gWarehouse, true);
+            
+            if(!StringUtils.isBlank(stgReceiver.getWarehouse())) {
+                List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
+                if(warehouseList.isEmpty()) {
+                    addWarehouse(stgReceiver.getBusinessUnit(), stgReceiver.getWarehouse(), stgReceiver.getLocation(), gBusinessUnit); 
+                }
+            } else {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                        "InterfaceToTipQaDAO.processTransactionTypeReceive Warning: Warehouse does not exists for receiver num :" + stgReceiver.getReceiverNum(), logs);
             }
 
             if ("F".equals(stgReceiver.getInspRequired())) {
@@ -5046,7 +5051,7 @@ public class InterfaceToTipQaDataService {
             }
 
             RiPoLineShipment riPoLineShipment = riPoLineShipmentDAO.getPoLineShipment(businessUnit, stgReceiver.getPoNumber(),
-                    stgReceiver.getLineNumber(), stgReceiver.getShipmentNum());
+                    stgReceiver.getLineNumber(), stgReceiver.getShipmentNum(), stgReceiver.getReleaseNum());
 
             if(!Objects.isNull(riPoLineShipment)) {
                 srReceiver.setScheduleDate(riPoLineShipment.getScheduleDate());
@@ -5402,13 +5407,21 @@ public class InterfaceToTipQaDataService {
             for (StgPersonnel stgPersonnel : stgPersonnelList) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Personnel record: " + stgPersonnel.getPersonnelId(), logs);
-
-                TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(), stgPersonnel.getPersonnelId());
+                AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs, stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias());
+                if(acIds == null) {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                        "Unable to find a matching login record for the given Personnel Id: "+ stgPersonnel.getPersonnelId()+ ", Loginid: " + stgPersonnel.getLoginid() + " and Login alias: " + stgPersonnel.getLoginidAlias() , logs);
+                }
+                String loginId = stgPersonnel.getLoginid();
+                if(StringHelper.isNullorEmpty(loginId) && acIds != null) {
+                    loginId = acIds.getLoginid();
+                }
+                TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(loginId, stgPersonnel.getPersonnelId());
                 Boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
 
                 if ("A".equals(tmPersonnel.getRStatus())) {
                     
-                    String[] defaultAuditPropToSkip = {"commentsTextString"};
+                    String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
                     applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord,
                         new HashMap<>(), defaultAuditPropToSkip);
                     
@@ -5418,9 +5431,10 @@ public class InterfaceToTipQaDataService {
                     
                     // Overwrite settings will not affect this field
                     tmPersonnel.setFirstInitial(stgPersonnel.getMiddleInitial());
-                    
-                    AcIds acIds = acIdsDAO.getAcIdsByPersonnelId(stgPersonnel.getPersonnelId(), agentInfo, logId, logs);
-                    if (acIds != null) {
+
+                    if(!StringHelper.isNullorEmpty(stgPersonnel.getLoginid())){
+                        tmPersonnel.setLoginid(stgPersonnel.getLoginid());
+                    } else if (acIds != null) {
                         tmPersonnel.setLoginid(acIds.getLoginid());
                     }
 
@@ -5435,13 +5449,13 @@ public class InterfaceToTipQaDataService {
 
                     /*Update AcIds*/
                     if (acIds != null) {
-                        String[] properties = {"revision"};
+                        String[] properties = {"revision", "dateModified", "whoModified", "loginid", "RStatus"};
                         String[] defaultAcIdsProperties = Stream.concat(Arrays.stream(getNullPropertyNames(tmPersonnel)), Arrays.stream(properties)).toArray(String[]::new);
                         
-                        copyProperties(tmPersonnel, acIds, defaultAcIdsProperties);
-                        if (stgPersonnel.getrStatus().equals("I")) {
-                            acIds.setRStatus("I");
-                        }
+                        copyProperties(stgPersonnel, acIds, defaultAcIdsProperties);
+                        acIds.setFirstInitial(tmPersonnel.getFirstInitial());
+                        acIds.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        acIds.setDateModified(dateUtils.getCurrentDBDate());
                         acIds.setRevision(acIds.getRevision() + 1);
                         acIdsDAO.saveOrUpdateAcIds(acIds, false, agentInfo, logId, logs);
                         // TO-DO: implement same logic for AC_IDS insert
@@ -5741,5 +5755,20 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, errorMessage, logs);
             }
         }
+    }
+    
+    public void addWarehouse(String businessUnit, String warehouse, String location, GBusinessUnit businessUnitObject) throws Exception {
+        GWarehouse gWarehouse = new GWarehouse();
+        gWarehouse.setBusinessUnit(businessUnit);
+        gWarehouse.setLocation(location);
+        gWarehouse.setWarehouse(warehouse);
+        gWarehouse.setRStatus("A");
+        gWarehouse.setReasonCdScrap(businessUnitObject.getReasonCdScrap());
+        gWarehouse.setReasonCdReject(businessUnitObject.getReasonCdReject());
+        gWarehouse.setReasonCdDestroy(businessUnitObject.getReasonCdDestroy());
+        gWarehouse.setReqBaanAutomation("F");
+        gWarehouse.setAutoCompleteReceiver("F");
+        gWarehouse.setCostpointLeftpadRisn("F");
+        warehouseDAO.saveOrUpdateWarehouseRecord(gWarehouse, true); 
     }
 }

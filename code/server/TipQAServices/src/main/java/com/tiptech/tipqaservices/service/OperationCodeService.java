@@ -1,4 +1,4 @@
-// LINT_TAG F2CDD935F2AB3918A132E791402691ED166C8DB5CC8AAA51B682BC28292927EC
+// LINT_TAG DC63D5993337F23EDE2A84D8EA8687DBCB5383693AFD74E4E2EB62535214500D
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -547,7 +547,6 @@ public class OperationCodeService {
             newOperationRecord.setBusinessUnit(userInfo.getBusinessUnit());
             newOperationRecord.setRStatus("A");
             newOperationRecord.setRevision(1);
-            newOperationRecord.setCommonOperation("F");
             newOperationRecord.setPlanNumber(request.getNewPlanNumber());
             newOperationRecord.setPlanRevision(request.getNewPlanRevision());
             newOperationRecord.setPlanApprovalStatus(request.getNewPlanApprovalStatus());

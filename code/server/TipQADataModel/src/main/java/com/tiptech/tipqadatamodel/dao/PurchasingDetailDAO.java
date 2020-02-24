@@ -1,4 +1,4 @@
-// LINT_TAG FFBA83425577327450BBFC10CD4E0E59F1493F9798F22D0978EA3A4032FFD9
+// LINT_TAG CB01BB359AEFEB17E15E17E26C753EDF035A3CEC45912D14D936B05F65DAD4C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -427,7 +427,8 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("select RPD.RECEIVER_NUM, RPD.PROJECT, RPD.QUANTITY_ORDERED, RPD.QUANTITY_DELIVERED, ");
         sql.append("RPD.TRANSACTION_TYPE, RPD.HOST_MRP_TYPE, RPD.HOST_LAST_IMPORT_DATE, ");
         sql.append("RPD.HOST_ORGANIZATION, RPD.PO_DISTRIBUTION_ID, RPD.PROJECT_ID, ");
-        sql.append("RPD.TASK_ID, RPD.QUANTITY_CANCELLED, RI.LOT_QTY, RI.INSP_STATUS, RI.DATE_REC , RI.PO_NUMBER, RI.LINE_NUMBER ");
+        sql.append("RPD.TASK_ID, RPD.QUANTITY_CANCELLED, RI.LOT_QTY, RI.INSP_STATUS, RI.DATE_REC , RI.PO_NUMBER, RI.LINE_NUMBER, ");
+        sql.append("RPD.QTY_OPEN, RPD.QTY_ACCEPTED, RPD.QTY_REJECTED, RPD.QTY_SCRAP, RPD.QTY_MRB, RPD.QTY_DESTROYED ");
         sql.append("from RI_RECORD RI, RI_PO_DISTRIBUTIONS RPD ");
         sql.append("where RI.PO_NUMBER = :poNumber and RI.LINE_NUMBER = :poLine ");
         sql.append("and RI.BUSINESS_UNIT = :businessUnit and RPD.R_STATUS = 'A' ");
@@ -944,7 +945,8 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append(" RIC.DATE_NEXT_LOAD, \n");
             sql.append(" RIC.DATE_EXPIRES, \n");
             sql.append(" RIC.QUANTITY_TYPE, \n");
-            sql.append(" RIC.TOLERANCE_TYPE \n");
+            sql.append(" RIC.TOLERANCE_TYPE, \n");
+            sql.append(" RIC.FIRSTARTICLE \n");
             sql.append("FROM RI_CRITERIA RIC \n");
             sql.append("LEFT JOIN G_ITEM_MASTER GIM ON GIM.PART_NUMBER = RIC.PART_NUMBER AND GIM.BUSINESS_UNIT IN ( :businessUnits ) \n");
             sql.append("WHERE (RIC.BUSINESS_UNIT in (:businessUnits)) \n");
@@ -1098,7 +1100,8 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append(" COMM.PRELOAD_QTY_TYPE, COMM.CRIT_SN, \n");
         sql.append(" COMM.SPEC_MIN, COMM.TARGET, COMM.SPEC_MAX, COMM.UNITS2, \n");
         sql.append(" COMM.MIN_DECIMAL_PRECISION, COMM.MEASUREMENT_TYPE, ");
-        sql.append(" COMM.PERCENT_QTY, COMM.NUMBER_ROWS_PER_PIECE, COMM.TOLERANCE_TYPE \n");
+        sql.append(" COMM.PERCENT_QTY, COMM.NUMBER_ROWS_PER_PIECE, COMM.TOLERANCE_TYPE, \n");
+        sql.append(" COMM.FIRSTARTICLE \n");
         return sql;
     }
     

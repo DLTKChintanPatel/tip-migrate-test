@@ -1,4 +1,4 @@
-// LINT_TAG A32894609B5CE144F2A96739790F17652EA8C58579F94807E03D154060FC8AC2
+// LINT_TAG C5CD2D6225F543BACCDE7CDC25167ED3DD1FED95E0AB5BB9249441844716A6FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,7 @@ public class InspectionPlanDTO extends BaseDTO {
     private Date dateExpires;
     private String quantityType;
     private String toleranceType;
+    private String firstarticle;
 
     public InspectionPlanDTO() {
     }
@@ -158,8 +159,10 @@ public class InspectionPlanDTO extends BaseDTO {
             }
             this.quantityType = (String)item[41];
             this.toleranceType = (String)item[42];
+            this.firstarticle = (String)item[43];
         } else {
             this.toleranceType = (String)item[36];
+            this.firstarticle = (String)item[37];
         }
     }
 
@@ -515,6 +518,14 @@ public class InspectionPlanDTO extends BaseDTO {
         this.toleranceType = toleranceType;
     }
 
+    public String getFirstarticle() {
+        return firstarticle;
+    }
+
+    public void setFirstarticle(String firstarticle) {
+        this.firstarticle = firstarticle;
+    }
+
     @Override
     public int hashCode() {
         int hash = 7;
@@ -725,6 +736,9 @@ public class InspectionPlanDTO extends BaseDTO {
             return false;
         }
         if(!TipUtils.longEqual(this.getNumberRowsPerPiece(), o.getNumberRowsPerPiece())) {
+            return false;
+        }
+        if(!StringUtils.equals(o.getFirstarticle(), this.getFirstarticle())) {
             return false;
         }
         return true;

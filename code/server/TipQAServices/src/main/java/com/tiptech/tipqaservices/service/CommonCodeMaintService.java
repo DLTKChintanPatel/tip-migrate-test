@@ -1,4 +1,4 @@
-// LINT_TAG 86B4B87AB6980717440477A0AE396A234C581DD4B5D1B7BBC96A4BF72505563A
+// LINT_TAG 8B3F008BB99908A497A5AC7A68CDEB89B1D833E5D6D5BA476AA5F43E2C3A8E8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -216,6 +216,8 @@ import com.tiptech.tipqadatamodel.domain.GtToolLimitations;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.GtTypeExt;
+import com.tiptech.tipqadatamodel.domain.GtTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.IpType;
@@ -1777,10 +1779,8 @@ public class CommonCodeMaintService {
             request.getWorkShiftRecord().setDateRevised(dateUtils.getCurrentDBDate());
             request.getWorkShiftRecord().setRevisedBy(userInfo.getLoginId());
             TmWorkShift workShiftRecord = accessControlDAO.saveOrUpdateWorkShiftRecord(request.getWorkShiftRecord(), request.isIsNew());
-            if(request.isIsNew()) {
-                workShiftRecord.setTmWorkShiftPk(workShiftRecord.getTmWorkShiftPk() + 1);
-            }
-            response.setWorkShiftRecord(workShiftRecord);
+            TmWorkShift savedOrUpdatedWorkShiftRecord = accessControlDAO.getTmWorkShift(workShiftRecord.getWorkShift(), businessUnits);
+            response.setWorkShiftRecord(savedOrUpdatedWorkShiftRecord);
         }
         return response;
     }
@@ -3322,9 +3322,20 @@ public class CommonCodeMaintService {
 
             PropertyHelper.copyProperties(gtTy, newgtType);
             gtTypeList.add(newgtType);
-
+            
         }
-
+        
+        for (GtType gtTypes : gtTypeList) {
+            if (gtTypes.getGtTypeExt() == null) {
+                GtTypeExt gtTypeExt = new GtTypeExt();
+                gtTypeExt.setNotiTempltEscalation("Default GT Escalation Template");
+                gtTypeExt.setNotiTempltWarnUser("Default GT Notification Template");
+                gtTypes.setGtTypeExt(gtTypeExt);
+            } else {
+                gtTypes.getGtTypeExt().setGtType(null);
+            }
+        }
+        
         response.setGtTypeList(gtTypeList);
 
         return response;
@@ -3343,7 +3354,18 @@ public class CommonCodeMaintService {
             gtTypeHistList.add(newgtTypeHist);
 
         }
-
+        
+         for (GtTypeHist gtTypesHist : gtTypeHistList) {
+            if (gtTypesHist.getGtTypeExt() == null) {
+                GtTypeExtHist gtTypeExtHist = new GtTypeExtHist();
+                gtTypeExtHist.setNotiTempltEscalation("Default GT Escalation Template");
+                gtTypeExtHist.setNotiTempltWarnUser("Default GT Notification Template");
+                gtTypesHist.setGtTypeExt(gtTypeExtHist);
+            } else {
+                gtTypesHist.getGtTypeExt().setGtTypeHist(null);
+            }
+        }
+         
         response.setGtTypeHistList(gtTypeHistList);
 
         return response;
@@ -3383,8 +3405,8 @@ public class CommonCodeMaintService {
             response.setMessage("GT_TYPE_NOT_FOUND");
             return response;
         }
-        //String[] excluded = {"gtTypePk", "businessUnit", "typeRev", "whoModified"};
-        //PropertyHelper.copyProperties(req, newgtType, excluded);
+        String[] excluded = {"gtTypePk", "businessUnit", "typeRev", "whoModified"};
+        PropertyHelper.copyProperties(req, newgtType, excluded);
 
         newgtType.setRevDate(dateUtils.getCurrentDBDate());
         newgtType.setWhoModified(userInfo.getLoginId());
@@ -3401,6 +3423,10 @@ public class CommonCodeMaintService {
         if(isNullorEmpty(newgtType.getPromptPasswd())){
             newgtType.setPromptPasswd("F");
         }
+        newgtType.getGtTypeExt().setGtType(newgtType);
+        newgtType.getGtTypeExt().setBusinessUnit(newgtType.getBusinessUnit());
+        newgtType.getGtTypeExt().setGtype(newgtType.getGtype());
+        newgtType.getGtTypeExt().setTypeRev(newgtType.getTypeRev());
         gtTypeDAO.saveOrUpdateGtType(newgtType, req.isIsNew());
         gtType = gtTypeDAO.getGtType(req.getGtype(), req.getBusinessUnit(), businessUnits);
         response.setGtType(gtType);
@@ -3551,12 +3577,14 @@ public class CommonCodeMaintService {
         if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
+        
+        List<String> securityGroups = userInfo.getSecurityGroups();
 
         String active = "A";
         if(StringUtils.isNotEmpty(req.getrStatus())) {
             active = req.getrStatus();
         }
-        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType());
+        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups);
 
         List<GtMasterResponseDTO> reslist = new ArrayList<>();
 
@@ -4113,18 +4141,18 @@ public class CommonCodeMaintService {
         gtMasterUsage = gtMasterUsageDAO.getGtMasterUsage(businessUnits, req.getToolNum());
         GtMaster gtMaster = null;
         gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
-        if(gtMasterUsage != null && req.isIsNew()) {
-            response.setMessage("DUPLICATE_GTPREVENTIVE_CODE");
-        } else {
+//        if(gtMasterUsage != null && req.isIsNew()) {
+//            response.setMessage("DUPLICATE_GTPREVENTIVE_CODE");
+//        } else {
 
-            if(req.isIsNew()) {
+            if(gtMasterUsage == null) {
                 PropertyHelper.copyProperties(req, newGtMasterUsage);
-                gtMasterUsageDAO.saveOrUpdate(newGtMasterUsage, req.isIsNew());
+                gtMasterUsageDAO.saveOrUpdate(newGtMasterUsage, true);
                 PropertyHelper.copyProperties(newGtMasterUsage, response);
 
             } else {
                 PropertyHelper.copyProperties(req, gtMasterUsage);
-                gtMasterUsageDAO.saveOrUpdate(gtMasterUsage, req.isIsNew());
+                gtMasterUsageDAO.saveOrUpdate(gtMasterUsage, false);
                 PropertyHelper.copyProperties(gtMasterUsage, response);
             }
 
@@ -4136,7 +4164,7 @@ public class CommonCodeMaintService {
             gtMaster.setWhoModified(userInfo.getLoginId());
             gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
 
-        }
+//        }
 
         return response;
     }
@@ -4168,7 +4196,7 @@ public class CommonCodeMaintService {
         }
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         if (req.isIsDeleted()) {
-            gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType());
+            gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType(), req.getGtPmSn());
         } else { //Means new or Update to existing record
             PropertyHelper.copyProperties(req, newgtPreventMaintenance);
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(newgtPreventMaintenance, req.isIsNew());
@@ -4851,6 +4879,13 @@ public class CommonCodeMaintService {
         StandardTextListResponseDTO response = new StandardTextListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setStandardTextList(gStandardTextDAO.getCriteriaStatusList(request.getStandardText(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
+    public StandardTextListResponseDTO getStandardTextListForCa(StandardTextListRequestDTO request) throws Exception {
+        StandardTextListResponseDTO response = new StandardTextListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setStandardTextList(gStandardTextDAO.getStandardTextListForCa(request.getStandardText(), request.getrStatus(), businessUnits));
         return response;
     }
 

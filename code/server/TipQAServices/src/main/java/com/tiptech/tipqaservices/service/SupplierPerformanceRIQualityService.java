@@ -66,11 +66,13 @@ public class SupplierPerformanceRIQualityService {
         //Pieces Qty Accepted = Sum of qtyAccepted in riQualityList (List<SupplierRIQuality>)
         qualityPieces.setQtyAccepted(riQualityList.stream()
                                     .map(SupplierRIQuality::getQtyAccepted)
+                                    .filter(Objects::nonNull)
                                     .reduce(BigDecimal.ZERO, BigDecimal::add));
-        
+                
         //Pieces Qty Rejected = Sum of qtyRejected in riQualityList (List<SupplierRIQuality>)
         qualityPieces.setQtyRejected(riQualityList.stream()
                                     .map(SupplierRIQuality::getQtyRejected)
+                                    .filter(Objects::nonNull)
                                     .reduce(BigDecimal.ZERO, BigDecimal::add));
         
         qualityPieces.calculate();
@@ -78,13 +80,13 @@ public class SupplierPerformanceRIQualityService {
         //Lots Qty Accepted = size of riQualityList (List<SupplierRIQuality>) with qtyAccepted > 0
         qualityLots.setQtyAccepted(new BigDecimal(riQualityList.stream()
                                     .map(SupplierRIQuality::getQtyAccepted)
-                                    .filter(q -> q.compareTo(BigDecimal.ZERO) > 0)
+                                    .filter(q -> q != null && q.compareTo(BigDecimal.ZERO) > 0)
                                     .count()));
         
         //Lots Qty Rejected = size of riQualityList (List<SupplierRIQuality>) with qtyRejected > 0
         qualityLots.setQtyRejected(new BigDecimal(riQualityList.stream()
                                     .map(SupplierRIQuality::getQtyRejected)
-                                    .filter(q -> q.compareTo(BigDecimal.ZERO) > 0)
+                                    .filter(q -> q != null && q.compareTo(BigDecimal.ZERO) > 0)
                                     .count()));
         
         qualityLots.calculate();

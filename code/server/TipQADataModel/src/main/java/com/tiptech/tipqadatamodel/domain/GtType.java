@@ -129,6 +129,9 @@ public class GtType  extends DomainBase {
      private String ccSecondaryLocationContact;
      private String ccAlternateLocationContact;
      private String manageCalibByStatus;
+     
+    // one-to-one
+    private GtTypeExt gtTypeExt;
 
     public GtType() {
     }
@@ -1113,6 +1116,12 @@ public class GtType  extends DomainBase {
     public void setManageCalibByStatus(String manageCalibByStatus) {
         this.manageCalibByStatus = manageCalibByStatus;
     }
+
+    public GtTypeExt getGtTypeExt() {
+        return gtTypeExt;
+    }
+
+    public void setGtTypeExt(GtTypeExt gtTypeExt) {
+        this.gtTypeExt = gtTypeExt;
+    }
 }
-
-

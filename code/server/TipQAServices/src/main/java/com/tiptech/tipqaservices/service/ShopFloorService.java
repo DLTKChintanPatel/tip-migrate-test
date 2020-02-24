@@ -1,4 +1,4 @@
-// LINT_TAG 1503B57149BF903E171FD68A377FC4E51549116E31D7E545E3F11ED8370AE9FF
+// LINT_TAG 485B1AE49684C455A79D3F78944B3EA658C110B1C1DF523E0E3408BBE1690ECD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
@@ -292,6 +293,9 @@ public class ShopFloorService {
 
     @Autowired
     private SecurityDAO securityDAO;
+    
+    @Autowired
+    private UserDAO userDAO;
 
     @Autowired
     private SerialNumberRangeService serialNumberRangeService;
@@ -2362,7 +2366,7 @@ public class ShopFloorService {
                 }
             }
         }
-        if(success && "N".equals(request.getCurrentWoOperationStep().getLaunchExternalType()) && ((request.isSerializedWorkOrder() && !request.getSerialNumbers().isEmpty()) || !request.isSerializedWorkOrder())) {
+        if(success && "N".equals(request.getCurrentWoOperationStep().getFromHost()) && "N".equals(request.getCurrentWoOperationStep().getLaunchExternalType()) && ((request.isSerializedWorkOrder() && !request.getSerialNumbers().isEmpty()) || !request.isSerializedWorkOrder())) {
             //Do this only for manufacturing operation
             this.doMrbUploadCreate(request.getWorkOrderOperationStep(), request.getSerialNumbers());
         }
@@ -2441,7 +2445,7 @@ public class ShopFloorService {
         String masterBusinessUnit = gBusinessUnit.getParentBu();
         boolean outboundActivated = (gBusinessUnit.getActivateOutboundMfg().equals("T") && !StringHelper.isNullorEmpty(request.getWorkOrder()));
         if (outboundActivated) {
-            shopFloorDAO.mrbUpload(request, masterBusinessUnit, serialNums);
+            shopFloorDAO.mrbUpload(request, masterBusinessUnit, serialNums, userInfo.getLoginId(), userDAO.getPersonnelId(userInfo.getLoginId()));
         }
     }
 

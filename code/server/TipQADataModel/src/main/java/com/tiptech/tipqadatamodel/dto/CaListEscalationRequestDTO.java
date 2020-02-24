@@ -1,4 +1,4 @@
-// LINT_TAG 6F37CAA2431380EB4693A236A7F1AF90678962661DF93A092F96487020C3E12B
+// LINT_TAG 52DD7A7BDF2ED529517F53A71E9414BD00EF3BF793858EF3F210A83EE782D3DB
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -20,6 +20,7 @@ public class CaListEscalationRequestDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date nextEscDate;
     private List<String> selectedNcStatus;
+    private List<String> selectedCaType;
     private String businessUnit;
 
     public String getCaType() {
@@ -60,6 +61,14 @@ public class CaListEscalationRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public List<String> getSelectedCaType() {
+        return selectedCaType;
+    }
+
+    public void setSelectedCaType(List<String> selectedCaType) {
+        this.selectedCaType = selectedCaType;
     }
 
     @Override

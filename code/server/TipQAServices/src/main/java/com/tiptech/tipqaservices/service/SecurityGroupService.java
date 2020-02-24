@@ -422,6 +422,7 @@ public class SecurityGroupService {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
                 listRequest.setSecurityGroup(request.getSecurityGroup());
                 listRequest.setBusinessUnit(request.getBusinessUnit());
+                listRequest.setSecurityGroupList(request.getSecurityGroupList());
                 response = this.getSecToGtTypeRelList(listRequest);
             }
         }

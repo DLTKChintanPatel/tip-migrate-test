@@ -1710,15 +1710,15 @@ public class ShopFloorDAO extends BaseDAO {
         return predicates;
     }
 
-    public void mrbUpload(UpdateWorkOrderOperationStepsRequestDTO operationStep, String masterBusinessUnit, List<String> serialNums) throws Exception {
+    public void mrbUpload(UpdateWorkOrderOperationStepsRequestDTO operationStep, String masterBusinessUnit, List<String> serialNums, String loginId, String personnelId) throws Exception {
         if(isNull(operationStep.getWorkOrder()) || operationStep.getWorkOrder().isEmpty()) {
             return;
 }
-        this.updateGHostTrans(operationStep, serialNums);
+        this.updateGHostTrans(operationStep, serialNums, loginId, personnelId);
 //        updateGHostTransDisp(aNonconformance, transId, masterBusinessUnit);
     }
 
-    private void updateGHostTrans(UpdateWorkOrderOperationStepsRequestDTO operationStepsReq, List<String> serialNums) throws SQLException, Exception {
+    private void updateGHostTrans(UpdateWorkOrderOperationStepsRequestDTO operationStepsReq, List<String> serialNums, String loginId, String personnelId) throws SQLException, Exception {
         GWorkOrders workOrder = workOrderDao.getGWorkOrder(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit());
         GWorkOrderOperationSteps steps = workOrderOperationStepsDao.getWOOperationStepsRecord(operationStepsReq.getWorkOrder(), operationStepsReq.getRouteRev(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit());
         GHostTrans gHostTrans = new GHostTrans();
@@ -1727,7 +1727,8 @@ public class ShopFloorDAO extends BaseDAO {
         gHostTrans.setQaOrderNumber(operationStepsReq.getWorkOrder());
         gHostTrans.setTranstat("R");
         gHostTrans.setDateCompleted(dateUtils.getCurrentDBDate());
-        gHostTrans.setInspBy(""); //TODO
+        gHostTrans.setInspBy(loginId);
+        gHostTrans.setPersonnelId(personnelId);
         gHostTrans.setBusinessUnit(operationStepsReq.getBusinessUnit());
         
         if(workOrder != null && !isNullorEmpty(workOrder.getPartNumber())) {

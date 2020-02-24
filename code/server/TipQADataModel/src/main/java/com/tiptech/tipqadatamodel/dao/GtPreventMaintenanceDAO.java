@@ -1,4 +1,4 @@
-// LINT_TAG 42BEBBBF874A83E3D0BDA2C50B7BFC8B3DDB6092E4C0667780D97C063BC28644
+// LINT_TAG EB03A98C66FA4A3C3BFC90CCCAD54E59328FCA7D12B663E4CBC155DCA6394FAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenanceHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -24,7 +25,10 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -175,16 +179,17 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
             throw e;
         }
     }
-     
-    public Boolean deleteGtPreventMaintenance(String businessUnit, String toolNum, String pmType) {
+    
+    public Boolean deleteGtPreventMaintenance(String businessUnit, String toolNum, String pmType, long gtPmSn) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("DELETE FROM GT_PREVENT_MAINTENANCE WHERE BUSINESS_UNIT = :businessUnit AND TOOL_NUM = :toolNum AND PM_TYPE = :pmType");
+        sb.append("DELETE FROM GT_PREVENT_MAINTENANCE WHERE BUSINESS_UNIT = :businessUnit AND TOOL_NUM = :toolNum AND PM_TYPE = :pmType AND GT_PM_SN = :gtPmSn");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("toolNum", toolNum);
         query.setParameter("pmType", pmType);
+        query.setParameter("gtPmSn", gtPmSn);
         query.executeUpdate();
         return true;
     }
@@ -211,6 +216,22 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
 
         GtPreventMaintenance gtPrevMaintRec = (GtPreventMaintenance)cr.uniqueResult();
         return gtPrevMaintRec;
+    }
+    
+    public List<GtPreventMaintenance> getGtPreventMaintenanceByToolStatus(String businessUnit, List<String> toolStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
+        
+        DetachedCriteria detachedCr = DetachedCriteria.forClass(GtMaster.class);
+        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+        detachedCr.add(Restrictions.in("gtStatusCode", toolStatus));
+        detachedCr.add(Restrictions.eq("RStatus", "A"));
+        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("toolNum")));
+
+        cr.add(Subqueries.propertyIn("toolNum", detachedCr));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<GtPreventMaintenance> pmRecords = cr.list();   
+        return pmRecords;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A5272C2589CC345D0D6FEFB29987A8A831E41BA05958FA84825514BED1739DB8
+// LINT_TAG 2D1BFD006D7CC3D7B13543D08F2E0F7B62DA418B0027D28FC2B71AC83AAF0D2A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3779,6 +3779,10 @@ public class NonconformanceService {
         List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, ncTypeHistObj.getTypeCode(), ncTypeHistObj.getUseCcToTypeRel());
         
         NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformObj.getNcStatus().toUpperCase());
+        if (NonconformanceStatus.CLS.equals(originalStatus)) { 
+            this.performClosingRitualsForLinkedRecords(req, nonconformObj, response, businessUnitList);
+            return response; // always return if status is closed
+        }
         if("WPD".equals(originalStatus.toString()) && !this.isPopup75valid(nonconformObj, response, ncTypeHistObj)){
             return response;
         }
@@ -3845,17 +3849,11 @@ public class NonconformanceService {
             if (NonconformanceStatus.WD.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.16
                 doMrbUploadRepair(nonconformRes);
             }
-
+            
             if (NonconformanceStatus.CLS.equals(finalStatus)) { // rjw 4/30/18: WR-II-35481-0169.16
                 doMrbUploadClose(nonconformRes);
-                //Close ip if ModLink is ip
-                if(("IP").equals(nonconformRes.getModLinkFrom())){
-                    String canCompleteIP = doIpModLinkClose(nonconformRes);
-                    response.setMessage(canCompleteIP);
-                } else if(("RI").equals(nonconformRes.getModLinkFrom())) {
-                    String canCompleteRI = doRiModLinkClose(nonconformRes, businessUnitList);
-                    response.setMessage(canCompleteRI);
-                }
+                req.setUserAcceptedAllWarnings(false); // Should always be false so validations always happen for the first time. Then it will always perform validation on line 3782 and will never reach here
+                this.performClosingRitualsForLinkedRecords(req, nonconformRes, response, businessUnitList);
             }
             
             if (NonconformanceStatus.WA.equals(originalStatus) && !NonconformanceStatus.WA.equals(finalStatus) && "T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
@@ -3865,6 +3863,17 @@ public class NonconformanceService {
             response.setNcRecord(nonconformRes);
         }
         return response;
+    }
+    
+    private void performClosingRitualsForLinkedRecords(NcProcessToNextStatusRequestDTO req, Nonconform ncRec, NcProcessToNextStatusResponseDTO response, List<String> businessUnitList) throws Exception{
+        //Close ip if ModLink is ip
+        if(("IP").equals(ncRec.getModLinkFrom())){
+            String canCompleteIP = doIpModLinkClose(ncRec);
+            response.setMessage(canCompleteIP);
+        } else if(("RI").equals(ncRec.getModLinkFrom())) {
+            String canCompleteRI = doRiModLinkClose(ncRec, businessUnitList, req.getUserAcceptedAllWarnings());
+            response.setMessage(canCompleteRI);
+        }
     }
     
     private void resetRiMasterRelSkipLot(List<GCauseCodes> ncCauseCodes, Nonconform ncRec, String oldStatus) throws Exception{
@@ -4514,7 +4523,20 @@ public class NonconformanceService {
                     this.updateGWorkOrderOperationsSteps(aNonconformance);
                     aNonconformance.setNcStatus("CLS");
                     aNonconformance.setNextEscDate(null);
-                    aNonconformance.setNcDateCls(dateUtils.getCurrentDBDate());
+                    Date dbDate = dateUtils.getCurrentDBDate();
+                    aNonconformance.setNcDateCls(dbDate);
+                    if(isNull(aNonconformance.getNcDateCca())){
+                        aNonconformance.setNcDateCca(dbDate);
+                    }
+                    if(isNull(aNonconformance.getNcDatePre())){
+                        aNonconformance.setNcDatePre(dbDate);
+                    }
+                    if(isNull(aNonconformance.getNcDateDis())){
+                        aNonconformance.setNcDateDis(dbDate);
+                    }
+                    if(isNull(aNonconformance.getNcDateAppr())){
+                        aNonconformance.setNcDateAppr(dbDate);
+                    }
                     //Create out bound record on close
                     doMrbUploadClose(aNonconformance);
                 } else if (!clsOpen && ncTypeHistObj.getPventClsWOpnCa().equals("T")){
@@ -6456,7 +6478,7 @@ public class NonconformanceService {
         return response;
     }
     
-    private String doRiModLinkClose(Nonconform nonconformRec, List<String> businessUnitList) throws Exception {
+    private String doRiModLinkClose(Nonconform nonconformRec, List<String> businessUnitList, boolean userAcceptedAllWarnings) throws Exception {
         
         String response = new String();
         RiRecord riRecord = receivingDAO.getRiRecord(nonconformRec.getBusinessUnit(), nonconformRec.getModLinkSn(), null);
@@ -6521,6 +6543,8 @@ public class NonconformanceService {
         riRequest.setUserAcceptedWarnings(new ArrayList<>());
         riRequest.setTransactList(riTransact);
         riRequest.setUpdatedQtyFromNc(true);
+        riRequest.setUserAcceptedAllWarnings(userAcceptedAllWarnings);
+        riRequest.setIsFromNC(true);
         RiResultSaveResponseDTO saveRiResult = new RiResultSaveResponseDTO();
         try {
             saveRiResult = receivingInspectionService.saveRiResult(riRequest);
@@ -6529,7 +6553,7 @@ public class NonconformanceService {
             throw new Exception(ex);
         }
         if(!isNullorEmpty(saveRiResult.getMessage())){
-            response = "RI_MOD_LINK_CAN_NOT_BE_COMPLETED";
+            response = saveRiResult.getMessage();
         }
         return response;
     }
@@ -6557,7 +6581,7 @@ public class NonconformanceService {
             List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
             for( RiTransact riTrans : riTransact) {
                 //get full closure traceable list
-                List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByLot(nonconformRec.getNcsn(), riTrans.getLotCode(), riTrans.getHeatCode(), riTrans.getDateCode(), nonconformRec.getBusinessUnit());
+                List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByModLink(nonconformRec.getNcsn(), "RI", riTrans.getRiTransactSn(), nonconformRec.getBusinessUnit());
                 if(ncLineClsList != null && ncLineClsList.size() > 0){
                     boolean firstTrans = true;
                     for(NcSerialDataDTO ncLine : ncLineClsList) {

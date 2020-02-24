@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.GtTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
@@ -984,7 +985,11 @@ public class GtTypeDOA extends BaseDAO {
             session.update(gtType);
         }
         GtTypeHist gtTypeHist = new GtTypeHist();
+        GtTypeExtHist gtTypeExtHist = new GtTypeExtHist();
         copyProperties(gtType, gtTypeHist);
+        copyProperties(gtType.getGtTypeExt(), gtTypeExtHist);
+        gtTypeHist.setGtTypeExt(gtTypeExtHist);
+        gtTypeExtHist.setGtTypeHist(gtTypeHist);
         session.save(gtTypeHist);
     }
     

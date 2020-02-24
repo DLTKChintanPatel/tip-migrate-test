@@ -11,15 +11,15 @@
             </generator>
         </id>
         <property name="tmAcRecord" type="string">
-            <column length="1" name="TM_AC_RECORD" not-null="true">
+            <column length="1" name="TM_AC_RECORD" not-null="true" default = "'T'">
                 <comment>Indicates if the record is a Personnel record, a Login ID record, or both.</comment>
             </column>
         </property>
         <property name="rStatus" type="string">
-            <column length="1" name="R_STATUS" not-null="true"/>
+            <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
         </property>
         <property name="transType" type="string">
-            <column length="1" name="TRANS_TYPE" not-null="true">
+            <column length="1" name="TRANS_TYPE" not-null="true" default="'A'">
                 <comment>Transaction Type.A = AddD = DeleteU = Update</comment>
             </column>
         </property>
@@ -99,12 +99,12 @@
             </column>
         </property>
         <property name="validDl" type="string">
-            <column length="1" name="VALID_DL" not-null="true">
+            <column length="1" name="VALID_DL" not-null="true" default = "'F'">
                 <comment>Valid Drivers License: Indicator if personnel holds a valid drivers license (T/F).</comment>
             </column>
         </property>
         <property name="devPlanCreated" type="string">
-            <column length="1" name="DEV_PLAN_CREATED" not-null="true">
+            <column length="1" name="DEV_PLAN_CREATED" not-null="true"  default = "'F'">
                 <comment>Development Plan Created: Indicates if a Personnel Development plan has been created for the personnel.</comment>
             </column>
         </property>
@@ -114,51 +114,51 @@
             </column>
         </property>
         <property name="showStatus" type="string">
-            <column length="1" name="SHOW_STATUS" not-null="true">
+            <column length="1" name="SHOW_STATUS" not-null="true" default = "'F'">
                 <comment>Show Status : if this field is true, then the Status Screen will appear at the initial login of the corresponding LoginID.orindicates if the Document
                     Status will be displayed on the Report.</comment>
             </column>
         </property>
         <property name="receiveAmEmail" type="string">
-            <column length="1" name="RECEIVE_AM_EMAIL" not-null="true">
+            <column length="1" name="RECEIVE_AM_EMAIL" not-null="true" default = "'F'">
                 <comment>Receive AM Email: In order for this user (Login ID) to Messages</comment>
             </column>
         </property>
         <property name="receiveCaEmail" type="string">
-            <column length="1" name="RECEIVE_CA_EMAIL" not-null="true">
+            <column length="1" name="RECEIVE_CA_EMAIL" not-null="true" default = "'F'">
                 <comment>Receive CA Email: In order for this user (Login ID) to Messages</comment>
             </column>
         </property>
         <property name="receiveChEmail" type="string">
-            <column length="1" name="RECEIVE_CH_EMAIL" not-null="true">
+            <column length="1" name="RECEIVE_CH_EMAIL" not-null="true" default = "'F'">
                 <comment>Receive CH Email: In order for this user (Login ID) to Messages</comment>
             </column>
         </property>
         <property name="receiveDmEmail" type="string">
-            <column length="1" name="RECEIVE_DM_EMAIL" not-null="true">
+            <column length="1" name="RECEIVE_DM_EMAIL" not-null="true" default = "'F'">
                 <comment>Receive DM E-mail: When set (T)rue, allows the user to receive email from DM.</comment>
             </column>
         </property>
         <property name="receiveNcEmail" type="string">
-            <column length="1" name="RECEIVE_NC_EMAIL" not-null="true">
+            <column length="1" name="RECEIVE_NC_EMAIL" not-null="true" default = "'F'">
                 <comment>Receive NC Email: In order for this user (Login ID) to Messages</comment>
             </column>
         </property>
         <property name="receiveTmEmail" type="string">
-            <column length="1" name="RECEIVE_TM_EMAIL" not-null="true"/>
+            <column length="1" name="RECEIVE_TM_EMAIL" not-null="true" default = "'F'"/>
         </property>
         <property name="receiveSprEmail" type="string">
-            <column length="1" name="RECEIVE_SPR_EMAIL" not-null="true">
+            <column length="1" name="RECEIVE_SPR_EMAIL" not-null="true" default = "'F'">
                 <comment>Receive SPR E-mail: When set (T)rue, allows the user to receive email from SPR.</comment>
             </column>
         </property>
         <property name="receiveRiEmail" type="string">
-            <column length="1" name="RECEIVE_RI_EMAIL" not-null="true">
+            <column length="1" name="RECEIVE_RI_EMAIL" not-null="true" default = "'F'">
                 <comment>Receive RI E-mail: When set (T)rue, allows the user to receive email from SPR.</comment>
             </column>
         </property>
         <property name="receiveGtEmail" type="string">
-            <column length="1" name="RECEIVE_GT_EMAIL" not-null="true">
+            <column length="1" name="RECEIVE_GT_EMAIL" not-null="true" default = "'F'">
                 <comment>Receive GT E-mail: When set (T)rue, allows the user to receive email from SPR.</comment>
             </column>
         </property>
@@ -175,7 +175,7 @@
             <column name="HOST_LAST_IMPORT_DATE" length="23"/>
         </property>
         <property name="hostMrpType" type="string">
-            <column length="12" name="HOST_MRP_TYPE" not-null="true"/>
+            <column length="20" name="HOST_MRP_TYPE" not-null="true" default="'TIPQA'"/>
         </property>
         <property name="hostOrganization" type="string">
             <column length="10" name="HOST_ORGANIZATION"/>

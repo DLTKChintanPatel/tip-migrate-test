@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="amProcessReport" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="amProcessReport" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -197,43 +196,43 @@
 					<textFieldExpression><![CDATA["Audit Type"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="81" y="0" width="69" height="23" uuid="fd99e35e-938c-49cf-a86a-571a4a45aa00"/>
+					<reportElement x="78" y="0" width="69" height="21" uuid="fd99e35e-938c-49cf-a86a-571a4a45aa00"/>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$P{auditType}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="341" y="1" width="20" height="21" uuid="167f687a-25be-4273-b99b-a4c371c433ec"/>
+					<reportElement x="341" y="0" width="20" height="21" uuid="167f687a-25be-4273-b99b-a4c371c433ec"/>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$P{status}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="281" y="1" width="51" height="21" uuid="b69d9f40-d944-4214-91e1-6753fde4c49f"/>
+					<reportElement x="281" y="0" width="51" height="21" uuid="b69d9f40-d944-4214-91e1-6753fde4c49f"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font isBold="true" pdfFontName="Helvetica-Bold"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="470" y="1" width="80" height="21" uuid="49f86f72-21d7-482c-9a0d-4e9cac6dae4e"/>
+					<reportElement x="470" y="0" width="80" height="21" uuid="49f86f72-21d7-482c-9a0d-4e9cac6dae4e"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$P{businessUnit}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="371" y="1" width="90" height="21" uuid="e32e45c1-d3c2-4045-b7e6-03d833c127e3"/>
+					<reportElement x="371" y="0" width="90" height="21" uuid="e32e45c1-d3c2-4045-b7e6-03d833c127e3"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font isBold="true" pdfFontName="Helvetica-Bold"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Business Unit"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="161" y="1" width="50" height="21" uuid="f6ccf1db-bba1-49f5-8620-1b640f3c496f"/>
+					<reportElement x="161" y="0" width="50" height="21" uuid="f6ccf1db-bba1-49f5-8620-1b640f3c496f"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font isBold="true" pdfFontName="Helvetica-Bold"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Sequence"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="221" y="1" width="49" height="21" uuid="698712da-29a1-4418-b867-b9cd1bcb878f"/>
+					<reportElement x="221" y="0" width="49" height="21" uuid="698712da-29a1-4418-b867-b9cd1bcb878f"/>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$P{sequence}]]></textFieldExpression>
 				</textField>

@@ -1,4 +1,4 @@
-// LINT_TAG 4C0EBFBC5E0DC79D8434B11D7027859B62B0919A5128541317A5F980D205F26A
+// LINT_TAG 3C0D03C1C888FC4079E598668140E595607F8F3EE14B6AFD6A634E9CD2EEE79C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,9 +49,9 @@ public class NonconformanceRatingDAO {
         sql.append("N.NC_PN, 0 as lotsRated, N.NC_QTY_NC, 0 as piecesRated, N.NC_LOT_QTY, N.NC_DATE_DIS, ");
         sql.append("N.NC_DATE_CLS, N.NC_DATE_APPR, N.NC_SUPPLIER, N.SITE_CODE, ");
         sql.append("N.NC_TYPE, N.NC_TYPE_REV, N.BUSINESS_UNIT ");
-        sql.append("from NONCONFORM N, NC_TYPE NT ");
+        sql.append("from NONCONFORM N, NC_TYPE_HIST NT ");
         sql.append("where (N.NC_SUPPLIER in (select V_NUMBER from G_VENDOR where (V_NUMBER = :SUPPLIER or PARENT_V_NUMBER = :SUPPLIER) ");
-        sql.append("and BUSINESS_UNIT in (:BU_MBU_LIST))) ");
+        sql.append("and BUSINESS_UNIT in (:BU_MBU_LIST) or BUSINESS_UNIT IN (:CHILD_BU_LIST))) ");
         
         switch (spSupplierSearch.getCalcType()) {
             case PART_NUMBER:
@@ -75,7 +75,7 @@ public class NonconformanceRatingDAO {
         }
         sql.append("and (N.BUSINESS_UNIT in (:CHILD_BU_LIST)) ");
         
-        sql.append("and (N.NC_TYPE = NT.TYPE_CODE) and (N.BUSINESS_UNIT = NT.BUSINESS_UNIT) and (NT.TYPE_SR_RATE = 'T') ");
+        sql.append("and (N.NC_TYPE = NT.TYPE_CODE) and (N.BUSINESS_UNIT = NT.BUSINESS_UNIT) and (N.NC_TYPE_REV = NT.TYPE_REV) and (NT.TYPE_SR_RATE = 'T') ");
         sql.append("and (((NT.MOVE_CCA_TO_CLS = 'T') and ");
         sql.append("(((NT.SR_USE_NC_TYPE_STATUS = 'WA') and (N.NC_STATUS in ('WA','WCL','WCA','CLS')) and (N.NC_DATE_DIS >= :fromDate) and (N.NC_DATE_DIS < :toDate)) ");
         sql.append("or ");
@@ -93,13 +93,13 @@ public class NonconformanceRatingDAO {
         sql.append("((NT.SR_CAUSE_CODE_USED_FROM_TAB = 'C') and ");
         sql.append("(N.NCSN in (select C.NCSN from NCLINE_C C, G_CAUSE_CODES G ");
         sql.append("where (C.CA_CODE = G.CAUSE_CODE) ");
-        sql.append("and G.BUSINESS_UNIT in (:BU_MBU_LIST) ");
+        sql.append("and (G.BUSINESS_UNIT = N.BUSINESS_UNIT or G.BUSINESS_UNIT in (:BU_MBU_LIST)) ");
         sql.append("and (C.BUSINESS_UNIT = N.BUSINESS_UNIT) and (G.CHARGE_V = 'T')))) ");
         sql.append("or ");
         sql.append("((NT.SR_CAUSE_CODE_USED_FROM_TAB = 'D') ");
         sql.append("and (N.NCSN in (select D.NCSN from NCLINE_D D, G_CAUSE_CODES G ");
         sql.append("where (D.CAUSE_CODE = G.CAUSE_CODE) ");
-        sql.append("and G.BUSINESS_UNIT in (:BU_MBU_LIST) ");
+        sql.append("and (G.BUSINESS_UNIT = N.BUSINESS_UNIT or G.BUSINESS_UNIT in (:BU_MBU_LIST)) ");
         sql.append("and (D.BUSINESS_UNIT = N.BUSINESS_UNIT) and (G.CHARGE_V = 'T'))))) ");
                 
         Session session = sessionFactory.getCurrentSession();
@@ -147,7 +147,7 @@ public class NonconformanceRatingDAO {
         sql.append("and (N.NCSN = ND.NCSN) ");
         sql.append("and (N.BUSINESS_UNIT = ND.BUSINESS_UNIT) ");
         sql.append("and (ND.CAUSE_CODE = GCC.CAUSE_CODE) ");
-        sql.append("and (GCC.BUSINESS_UNIT in (:BU_MBU_LIST)) ");
+        sql.append("and (GCC.BUSINESS_UNIT = ND.BUSINESS_UNIT or GCC.BUSINESS_UNIT in (:BU_MBU_LIST)) ");
         sql.append("and (GCC.CHARGE_V = 'T') ");
         
         Session session = sessionFactory.getCurrentSession();

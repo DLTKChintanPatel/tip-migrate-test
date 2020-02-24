@@ -1,4 +1,4 @@
-// LINT_TAG EA05C98F2F8F3FCC55B2757B24D193C72B62B4C632A3CA1C94D6EE94BBA331FB
+// LINT_TAG 638AA1AAFD8397D791080EBD8A1C7373F224671562B1D39E61843E5434734C79
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -826,7 +826,7 @@ public class GtMasterDAO extends BaseDAO {
         return newRec;
     }
     
-    public List<GtMasterDTO> queryGtMaster(List<String> buList, QueryOptionsDTO qOptions, String active, String stockRoom, String toolType) {
+    public List<GtMasterDTO> queryGtMaster(List<String> buList, QueryOptionsDTO qOptions, String active, String stockRoom, String toolType, List<String> securityGroups) {
         Session session = sessionFactory.getCurrentSession();
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -848,7 +848,7 @@ public class GtMasterDAO extends BaseDAO {
         }
         sql.append(" \n");
         
-        sql.append( "FROM GT_MASTER \n" );
+        sql.append( "FROM GT_MASTER, AC_GT_ACCESS \n" );
                 
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -857,10 +857,31 @@ public class GtMasterDAO extends BaseDAO {
 
         sql.append( "WHERE GT_MASTER.BUSINESS_UNIT = :busUnit \n" );
         sql.append( "AND GT_MASTER.R_STATUS = :active \n" );
-        if(!StringHelper.isNullorEmpty(stockRoom)) {
+        sql.append( "AND AC_GT_ACCESS.GTYPE = GT_MASTER.GTYPE \n" );
+        sql.append( "AND AC_GT_ACCESS.STOCK_ROOM = GT_MASTER.STOCK_ROOM \n");
+        sql.append( "AND AC_GT_ACCESS.SECURITY_GROUP in (:securityGroups) \n");
+        sql.append( "AND AC_GT_ACCESS.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
+        
+        boolean stockRoomSpecified = false;
+        boolean toolTypeSpecified = false;
+        
+        for (String crit : qOptions.getCriteria()) {
+            if (crit.contains("GT_MASTER.STOCK_ROOM")) {
+                stockRoomSpecified = true;
+                break;
+            }
+        }
+        for (String crit : qOptions.getCriteria()) {
+            if (crit.contains("GT_MASTER.GTYPE")) {
+                toolTypeSpecified = true;
+                break;
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(stockRoom) && !stockRoomSpecified) {
             sql.append( "AND GT_MASTER.STOCK_ROOM = :stockRoom \n" );
         }
-        if(!StringHelper.isNullorEmpty(toolType)) {
+        if(!StringHelper.isNullorEmpty(toolType) && !toolTypeSpecified) {
             sql.append( "AND GT_MASTER.GTYPE = :toolType \n" );
         }
         for(String crit : qOptions.getCriteria()) {
@@ -874,13 +895,14 @@ public class GtMasterDAO extends BaseDAO {
 
         query.setParameter("busUnit", buList.get(0));
         query.setParameter("active", active);
+        query.setParameterList("securityGroups", securityGroups);
         if (sql.indexOf("buList") > 0) {
             query.setParameterList("buList", buList);
         }
-        if(!StringHelper.isNullorEmpty(stockRoom)) {
+        if(!StringHelper.isNullorEmpty(stockRoom) && !stockRoomSpecified) {
             query.setParameter("stockRoom", stockRoom);
         }
-        if(!StringHelper.isNullorEmpty(toolType)) {
+        if(!StringHelper.isNullorEmpty(toolType) && !toolTypeSpecified) {
             query.setParameter("toolType", toolType);
         }
         Map<String, List> vars = qOptions.getLists();
@@ -1487,6 +1509,27 @@ public class GtMasterDAO extends BaseDAO {
         return response;
      }
      
+     public List<GtMaster> getGtMasterByStatus(List<String> gtStatusList, String agentBusinessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtMaster.class);
+        cr.add(Restrictions.in("gtStatusCode", gtStatusList));
+        cr.add(Restrictions.eq("businessUnit", agentBusinessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        List<GtMaster> gtMaster = cr.list();
+        return gtMaster;
+     }
+     
+     public List<GtMaster> getGtMasterByToolNumList(List<String> toolNumbers, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtMaster.class);
+        cr.add(Restrictions.in("toolNum", toolNumbers));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        List<GtMaster> gtMaster = cr.list();
+        return gtMaster;
+     }
+    
      public long getPassQuantity(String toolNum, String agentOptionsBusinessUnit){
         StringBuilder sql = new StringBuilder(256);
         sql.append( " SELECT COUNT(*) AS CNT  ");

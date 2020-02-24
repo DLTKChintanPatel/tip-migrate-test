@@ -1,4 +1,4 @@
-// LINT_TAG C3A80A1DF021C61D2E17F30B7A15BA0964DC7EF7FF196CF54D4E923FE6528439
+// LINT_TAG B3EBFBD7225B4428C755E5FA84ACD7915058779C8CDAF554AB558C51BA0D764B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
@@ -198,19 +198,19 @@ public class GRepairOrdersDAO extends BaseDAO {
         }
         
         if( req.getDateCreated() != null ){
-            cr.add(Restrictions.eq("dateCreated", req.getDateCreated()));
+            addDateRestriction(cr, "dateCreated", req.getDateCreated());
         }
         
         if( req.getDateClosed() != null ){
-            cr.add(Restrictions.eq("dateClosed", req.getDateClosed()));
+            addDateRestriction(cr, "dateClosed", req.getDateClosed());
         }
         
         if( req.getResolveByDate() != null ){
-            cr.add(Restrictions.eq("resolveByDate", req.getResolveByDate()));
+            addDateRestriction(cr, "resolveByDate", req.getResolveByDate());
         }
         
         if( req.getPromiseDate() != null ){
-            cr.add(Restrictions.eq("promiseDate", req.getPromiseDate()));
+            addDateRestriction(cr, "promiseDate", req.getPromiseDate());
         }
         
         if( req.getQuantity() != null ){
@@ -232,6 +232,11 @@ public class GRepairOrdersDAO extends BaseDAO {
         List<GRepairOrders> repairOrders = cr.list();
         
         return repairOrders;
+    }
+    
+    private void addDateRestriction(Criteria cr, String field, Date value){
+        cr.add(Restrictions.ge(field, value));
+        cr.add(Restrictions.lt(field, dateUtils.addDay(value, 1)));
     }
     
     @Transactional

@@ -1,4 +1,4 @@
-// LINT_TAG 9EF1DBC3E41423E251D8B45241BED99504CE32F3B5DD987D1C15F471632BC19
+// LINT_TAG 8416C226B77294377C4AF1ED68DEA23834C241E9800CDFC5CAFA4B161870BAB6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1971,6 +1971,7 @@ public class CorrectiveActionService extends BaseDAO {
                     return response;
                 }
                 CalineCaCo calineCaCoByA = correctiveActionDAO.getCalineCaCoByLetterA(req.getCasn(), req.getBusinessUnit(), "A");
+                correctObj.setProcessDateAppr(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 if (calineCaCoByA.getActionDueDate() != null) {
                     correctObj.setCaFlwActionDue(calineCaCoByA.getActionDueDate());
@@ -2429,6 +2430,11 @@ public class CorrectiveActionService extends BaseDAO {
         caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         BeanUtils.copyProperties(req.getCaRecord(), caRecord);
         caRecord.setApprovalMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getApprovalDescription(), 0L));
+        caRecord.setRevision(caRecord.getRevision()+1);
+        caRecord.setIsApprovalTextRevised("T");
+        if(caRecord.getAttachGrpAppr() != req.getCaRecord().getAttachGrpAppr()) {
+            caRecord.setIsApprovalAttachmentRevised("T");
+        }
         correctiveActionDAO.updateCaRecord(caRecord);
         response.setCaRecord(caRecord);
         return response;
@@ -2791,7 +2797,10 @@ public class CorrectiveActionService extends BaseDAO {
     public CorrectListResponseDTO getCaListForEsca(CaListEscalationRequestDTO request) {
         CorrectListResponseDTO response = new CorrectListResponseDTO();
         List<String> caTypeList = new ArrayList<>();
-        if (isNull(request.getCaType())) {
+        if(request.getSelectedCaType() != null && !request.getSelectedCaType().isEmpty()) {
+            request.setCaType(null);
+            caTypeList = request.getSelectedCaType();
+        } else if (isNull(request.getCaType())) {
             CaTypesResponseDTO caType = new CaTypesResponseDTO();
             caType.setCaTypes(caTypeDAO.getCaTypeListForBU(request.getBusinessUnit()));
             for (int i = 0; i < caType.getCaTypes().size(); i++) {

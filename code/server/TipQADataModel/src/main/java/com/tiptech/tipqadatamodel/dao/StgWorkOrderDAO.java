@@ -1,4 +1,4 @@
-// LINT_TAG 7AED095DD22741C35BACC3B07095D680D4A821F41B3D94A962DA6FA4A3AA83D1
+// LINT_TAG 1D113A619A15A00C7EF7AAEE462200F643FBE4AFB89FF43654A24AF19A169DE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -266,11 +266,11 @@ public class StgWorkOrderDAO extends BaseDAO{
         }
     }
     
-    public Boolean checkIfExistsWarehouse(String businessUnit) {
+    public Boolean checkIfExistsWarehouse(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GWarehouse.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("reqBaanAutomation", "F"));
         cr.add(Restrictions.eq("autoCompleteReceiver", "F"));
         cr.add(Restrictions.eq("costpointLeftpadRisn", "F"));
@@ -358,14 +358,14 @@ public class StgWorkOrderDAO extends BaseDAO{
         stgWorkOrder.setWorkOrderStatus(stgWorkOrder.validate("WORK_ORDER_STATUS", stgWorkOrder.getWorkOrderStatus(), 3, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setWarehouse(stgWorkOrder.validate("WAREHOUSE", stgWorkOrder.getWarehouse(), 8, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setContract(stgWorkOrder.validate("CONTRACT", stgWorkOrder.getContract(), 130, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrder.setHostMrpType(stgWorkOrder.validate("HOST_MRP_TYPE", stgWorkOrder.getHostMrpType(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrder.setHostMrpType(stgWorkOrder.validate("HOST_MRP_TYPE", stgWorkOrder.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setHostOrganization(stgWorkOrder.validate("HOST_ORGANIZATION", stgWorkOrder.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 
-    public String getContractFromGontract(String project, String businessUnit) {
+    public String getContractFromGontract(String project, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GContract.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("project", project));
         GContract contract = (GContract) cr.uniqueResult();
         if(contract != null) {

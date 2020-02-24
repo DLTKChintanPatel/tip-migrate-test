@@ -1,4 +1,4 @@
-// LINT_TAG 8BC042130E2ABD2B46BB751C58BC102932492B1D41D1A4A23385D6BADC591F52
+// LINT_TAG 8E25EB600D2479A977DFA464B1BBE9860CCC6A0E05F9CC9C7122EBB6A8E21701
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4976,6 +4976,15 @@ public class NonconformanceDAO extends BaseDAO {
             newRelationForNc.setCaData(newCaDataListForNc);
             relationList.add(newRelationForNc);
         }
+
+        if(relationList.size() <= 0){
+            CaDataByNcNumber newEmptyRelationForNc = new CaDataByNcNumber();
+            List<CAdataForNcToCaReport> newEmptyCaDataListForNc = new ArrayList<>();
+            newEmptyRelationForNc.setNcNumber("");
+            newEmptyRelationForNc.setCaData(newEmptyCaDataListForNc);
+            relationList.add(newEmptyRelationForNc);
+        }
+
         NcToCaRelDataSourceDTO ncToCaRelationDataCollection = new NcToCaRelDataSourceDTO();
         ncToCaRelationDataCollection.setNcToCaRelationList(relationList);
         ncToCaRelationDataCollection.setQuery(sb.append("ORDER BY ncn.NCSN ASC").toString());
@@ -5446,5 +5455,14 @@ public class NonconformanceDAO extends BaseDAO {
             response.add(dto);
         }
         return  response;
+    }
+
+    public String getAllNcListQuery() {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT NONCONFORM.* FROM NONCONFORM ");
+        sql.append("WHERE (NONCONFORM.BUSINESS_UNIT = :BU) ");
+        sql.append("AND (NONCONFORM.NCSN IN :ncSnList) ");
+        sql.append("ORDER BY NONCONFORM.NCSN");
+        return sql.toString();
     }
 }

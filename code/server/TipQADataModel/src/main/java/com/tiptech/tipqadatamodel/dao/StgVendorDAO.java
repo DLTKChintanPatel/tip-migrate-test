@@ -1,4 +1,4 @@
-// LINT_TAG D7D9C2FF46FF108596B3664F6FD99AE4FD28DB7B49F8B0E986D6722719D6294E
+// LINT_TAG DBBD61F5BC53C30E163F0F96595E5EEC6E701BCF7978016C5FD2EEE8645836FE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -198,13 +198,16 @@ public class StgVendorDAO {
         return vendorSites;
     }
 
-    public StgVendorSites getVendorSite(String vNumber, String siteCode, String vendorSiteId) {
+     public StgVendorSites getVendorSite(String vNumber, String siteCode, String vendorSiteId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgVendorSites.class);
         cr.add(Restrictions.eq("vNumber", vNumber));
         cr.add(Restrictions.eq("siteCode",siteCode));
         cr.add(Restrictions.eq("hostSiteId",vendorSiteId));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.addOrder(Order.desc("vendorSitesId"));
+       
+
         List<StgVendorSites> result = (List<StgVendorSites>)cr.list();
         if(result.size()== 0){
             return null;
@@ -232,7 +235,7 @@ public class StgVendorDAO {
         stgVendor.setrStatus(stgVendor.validate("R_STATUS", stgVendor.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgVendor.setBusinessUnit(stgVendor.validate("BUSINESS_UNIT", stgVendor.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
         stgVendor.setTransType(stgVendor.validate("TRANS_TYPE", stgVendor.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendor.setHostMrpType(stgVendor.validate("HOST_MRP_TYPE", stgVendor.getHostMrpType(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgVendor.setHostMrpType(stgVendor.validate("HOST_MRP_TYPE", stgVendor.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         stgVendor.setHostOrganization(stgVendor.validate("HOST_ORGANIZATION", stgVendor.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 

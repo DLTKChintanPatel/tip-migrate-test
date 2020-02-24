@@ -1,4 +1,4 @@
-// LINT_TAG E3759472C5AA52F82A839FF8B52DB6310BDE1CA95C66EF6F6A883A21287CF45
+// LINT_TAG 3C28F16DE428012B75E5F9F575A45D65814EF5B6E8B1839E62C9B809013298AC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -1140,7 +1140,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return gAgeHours;
     }
 
-    public Boolean deleteDayData(Long dow, String businessUnit) {
+    public Boolean deleteDayData(Long dow, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
@@ -1150,7 +1150,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("DOW", dow);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameterList("BUSINESS_UNIT", businessUnitList);
         query.executeUpdate();
         return true;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 187FEEC0DBA1F8F9DE8761AB0033D660981A4E1CF7EDC4AAF018BB118282E6FD
+// LINT_TAG 1C2E038635D461453DDF62B17CAFF121AFF5EA9B9840F7FD0B78F844D97FF02F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -403,11 +403,21 @@ public class DMDocumentDAO extends BaseDAO {
         if ( "T".equals( req.getIsFillInTemplate() ) ) {
             sql.append( " AND (D.IS_FILL_IN_TEMPLATE = :isFillInTemplate) \n" );
         }
-        if ( !StringHelper.isNullorEmpty( req.getDmsn() ) ) {
-            if (req.getDmsn().contains("%") || req.getDmsn().contains("_")) {
-                sql.append( " AND (CAST(D.DMSN as CHAR) LIKE :dmsn) \n" );
-            } else {
-                sql.append( " AND (CAST(D.DMSN as CHAR) = :dmsn) \n" );
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            if (!StringHelper.isNullorEmpty(req.getDmsn())) {
+                if (req.getDmsn().contains("%") || req.getDmsn().contains("_")) {
+                    sql.append(" AND (TO_CHAR(D.DMSN) LIKE :dmsn) \n");
+                } else {
+                    sql.append(" AND (TO_CHAR(D.DMSN) = :dmsn) \n");
+                }
+            }
+        } else {
+            if (!StringHelper.isNullorEmpty(req.getDmsn())) {
+                if (req.getDmsn().contains("%") || req.getDmsn().contains("_")) {
+                    sql.append(" AND (CAST(D.DMSN as CHAR) LIKE :dmsn) \n");
+                } else {
+                    sql.append(" AND (CAST(D.DMSN as CHAR) = :dmsn) \n");
+                }
             }
         }
         if ( !StringHelper.isNullorEmpty( req.getDocTitle() ) ) {
@@ -1228,12 +1238,20 @@ public class DMDocumentDAO extends BaseDAO {
         return dmDocument;
     }
     
-    
-     public DmDocument getDmDocument(String businessUnit, long dmsn,long dmDocumentPk ,String dmType,String fileNme, String docTitle ) {
+    public DmDocument getDmDocument(String businessUnit, long dmsn ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(DmDocument.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
-        if (dmsn > 0) {
+        ca.add(Restrictions.eq("dmsn", dmsn));
+        DmDocument dmDocument = (DmDocument) ca.uniqueResult();
+        return dmDocument;
+    }
+    
+    public DmDocument getDmDocument(String businessUnit, long dmsn,long dmDocumentPk ,String dmType,String fileNme, String docTitle ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmDocument.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        if (dmDocumentPk == 0) {
             ca.add(Restrictions.eq("dmsn", dmsn));
         }
         if (dmDocumentPk > 0) {
@@ -1285,18 +1303,17 @@ public class DMDocumentDAO extends BaseDAO {
         return dmChildDocs;
     }
     
-    public DmChildDocs getDmChildDocument(long dmsn, long chilDmsn, List<String> businessUnits) {
+    public DmChildDocs getDmParentDocument(long chilDmsn, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(DmChildDocs.class);
-        if(dmsn>0){
-            ca.add(Restrictions.eq("dmsn", dmsn));
-        }
-        if (chilDmsn>0) {
-            ca.add(Restrictions.eq("childDmsn", chilDmsn));
-        }
+        ca.add(Restrictions.eq("childDmsn", chilDmsn));
         ca.add(Restrictions.in("businessUnit", businessUnits));
-        DmChildDocs dmChildDocs = (DmChildDocs) ca.uniqueResult();
-        return dmChildDocs;
+        List<DmChildDocs> dmChildDocs = (List<DmChildDocs>)ca.list();
+        if (dmChildDocs.size() > 0) {
+            return dmChildDocs.get(0);
+        } else {
+            return null;
+        }
     }
     
     public List<DmSubscriptionRelation> getDmSubscriptionRel(long dmsn, String loginid, List<String> businessUnits) {

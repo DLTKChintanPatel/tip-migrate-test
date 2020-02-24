@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2018-11-14T15:43:55 -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="auditScheduleCalendarReport" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="auditScheduleCalendarReport" pageWidth="792" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -36,16 +34,13 @@
 	<field name="caNumber" class="java.lang.String"/>
 	<field name="caStatus" class="java.lang.String"/>
 	<variable name="12MonthTotalS" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[$F{scheduleDate}.after( $P{fromDate} ) && $F{scheduleDate}.before( $P{toDate} ) ? 1 : 0
-
-
-]]></variableExpression>
+		<variableExpression><![CDATA[$F{scheduleDate}.after( $P{fromDate} ) && $F{scheduleDate}.before( $P{toDate} ) ? 1 : 0]]></variableExpression>
 	</variable>
 	<variable name="12monthTotalA" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[$F{dateStarted}.after( $P{fromDate} ) && $F{dateStarted}.before( $P{toDate} ) ? 1 : 0 ]]></variableExpression>
+		<variableExpression><![CDATA[$F{dateStarted}.after( $P{fromDate} ) && $F{dateStarted}.before( $P{toDate} ) ? 1 : 0]]></variableExpression>
 	</variable>
 	<variable name="12monthTotalC" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[$F{dateCompleted}.after( $P{fromDate} ) && $F{dateCompleted}.before( $P{toDate} ) ? 1 : 0  ]]></variableExpression>
+		<variableExpression><![CDATA[$F{dateCompleted}.after( $P{fromDate} ) && $F{dateCompleted}.before( $P{toDate} ) ? 1 : 0]]></variableExpression>
 	</variable>
 	<variable name="JanS" class="java.lang.Long" calculation="Sum">
 		<variableExpression><![CDATA[($F{scheduleDate} != null ? ($F{scheduleDate}.after($P{fromDate}) && $F{scheduleDate}.before( $P{toDate} ) ? ($F{scheduleDate}.getMonth() == 0 ? 1 : 0 ) : 0 ) : 0 )]]></variableExpression>
@@ -156,114 +151,89 @@
 		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 11 ? 1 : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="JanCl" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 0 ? ( $F{caStatus} != null  ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 0 ? ( $F{caStatus} != null  ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="FebCl" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 1 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 1 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="MarCl" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 2 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 2 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="AprCl" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 3 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 3 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="MayCl" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 4 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 4 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="JunCl" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 5 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 5 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="JulCl" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 6 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 6 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="AugCl" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 7 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 7 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="SepCl" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 8 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 8 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="OctCl" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 9 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 9 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="NovCl" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 10 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 10 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="DecCl" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 11 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 11 ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="JanN" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 0 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 0 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="FebN" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 1 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 1 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="MarN" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 2 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 2 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="AprN" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 3 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 3 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="MayN" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 4 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 4 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="JunN" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 5 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 5 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="JulN" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 6 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 6 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="AugN" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 7 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 7 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="SepN" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 8 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 8 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="OctN" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 9 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 9 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="NovN" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 10 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 10 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="DecN" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 11 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ($F{dateCompleted}.getMonth() == 11 ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="12monthTotalCl" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 ) 
-]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ( $F{caStatus} != null ? 1 : 0  ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<variable name="12monthTotalN" class="java.lang.Long" calculation="Sum">
-		<variableExpression><![CDATA[ ($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 ) ]]></variableExpression>
+		<variableExpression><![CDATA[($F{dateCompleted} != null ? ($F{dateCompleted}.after($P{fromDate}) && $F{dateCompleted}.before( $P{toDate} ) ? ( $F{caStatus} == null ? 1 : 0  ) : 0 ) : 0 )]]></variableExpression>
 	</variable>
 	<group name="ReportContents" isReprintHeaderOnEachPage="true">
 		<groupHeader>
 			<band height="30">
 				<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				<textField>
-					<reportElement x="0" y="0" width="65" height="30" uuid="32255eaa-766e-47e4-a14c-ccd192bd97ed"/>
+					<reportElement x="-8" y="0" width="65" height="30" uuid="32255eaa-766e-47e4-a14c-ccd192bd97ed"/>
 					<box>
 						<topPen lineWidth="1.0"/>
 						<leftPen lineWidth="1.0"/>
@@ -275,7 +245,7 @@
 					<textFieldExpression><![CDATA["Audit Type"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="65" y="0" width="50" height="30" uuid="77fc348c-a09e-4276-afed-3e5d07332179">
+					<reportElement x="57" y="0" width="50" height="30" uuid="77fc348c-a09e-4276-afed-3e5d07332179">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 					</reportElement>
@@ -291,7 +261,7 @@
 					<textFieldExpression><![CDATA["Business Unit"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="115" y="0" width="55" height="30" uuid="40a22ea6-cc70-48c4-a034-5c6f76b74927">
+					<reportElement x="107" y="0" width="55" height="30" uuid="40a22ea6-cc70-48c4-a034-5c6f76b74927">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -306,7 +276,7 @@
 					<textFieldExpression><![CDATA["Sequence Number"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="170" y="0" width="50" height="30" uuid="0cd3e6f3-a3f8-4a30-abe3-3217cd668a22">
+					<reportElement x="162" y="0" width="50" height="30" uuid="0cd3e6f3-a3f8-4a30-abe3-3217cd668a22">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -321,7 +291,7 @@
 					<textFieldExpression><![CDATA["Jan"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="220" y="0" width="50" height="30" uuid="902ea24b-4dfc-4fe4-be3b-a9e28049d2ff">
+					<reportElement x="212" y="0" width="50" height="30" uuid="902ea24b-4dfc-4fe4-be3b-a9e28049d2ff">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -336,7 +306,7 @@
 					<textFieldExpression><![CDATA["Feb"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="270" y="0" width="50" height="30" uuid="e57942f9-8a80-4617-b012-688aa3eef751">
+					<reportElement x="262" y="0" width="50" height="30" uuid="e57942f9-8a80-4617-b012-688aa3eef751">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -351,7 +321,7 @@
 					<textFieldExpression><![CDATA["Mar"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="320" y="0" width="50" height="30" uuid="acdfd077-7e63-4225-a67c-83586ec3f0e9">
+					<reportElement x="312" y="0" width="50" height="30" uuid="acdfd077-7e63-4225-a67c-83586ec3f0e9">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -366,7 +336,7 @@
 					<textFieldExpression><![CDATA["Apr"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="370" y="0" width="50" height="30" uuid="bf5fdc5c-968f-4b55-9e41-0217e7b9505b">
+					<reportElement x="362" y="0" width="50" height="30" uuid="bf5fdc5c-968f-4b55-9e41-0217e7b9505b">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -381,7 +351,7 @@
 					<textFieldExpression><![CDATA["May"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="420" y="0" width="50" height="30" uuid="89368a5c-a387-4c16-9f23-682df6cfae91">
+					<reportElement x="412" y="0" width="50" height="30" uuid="89368a5c-a387-4c16-9f23-682df6cfae91">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -396,7 +366,7 @@
 					<textFieldExpression><![CDATA["Jun"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="470" y="0" width="50" height="30" uuid="bf4d010f-562e-4b3c-9d64-43917a6bffbe">
+					<reportElement x="462" y="0" width="50" height="30" uuid="bf4d010f-562e-4b3c-9d64-43917a6bffbe">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -411,7 +381,7 @@
 					<textFieldExpression><![CDATA["Jul"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="520" y="0" width="50" height="30" uuid="e25d7e38-e84a-444a-a3f5-a4286dfe8eb5">
+					<reportElement x="512" y="0" width="50" height="30" uuid="e25d7e38-e84a-444a-a3f5-a4286dfe8eb5">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -426,7 +396,7 @@
 					<textFieldExpression><![CDATA["Aug"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="570" y="0" width="50" height="30" uuid="ee8d6fbd-7f38-4199-afa3-c199c1e18730">
+					<reportElement x="562" y="0" width="50" height="30" uuid="ee8d6fbd-7f38-4199-afa3-c199c1e18730">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -441,7 +411,7 @@
 					<textFieldExpression><![CDATA["Sep"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="620" y="0" width="50" height="30" uuid="71945b01-6125-4be2-84d4-a8132a1612f5">
+					<reportElement x="612" y="0" width="50" height="30" uuid="71945b01-6125-4be2-84d4-a8132a1612f5">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -456,7 +426,7 @@
 					<textFieldExpression><![CDATA["Oct"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="670" y="0" width="50" height="30" uuid="e2cb1eec-d27c-4819-a436-447a1d267885">
+					<reportElement x="662" y="0" width="50" height="30" uuid="e2cb1eec-d27c-4819-a436-447a1d267885">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -471,7 +441,7 @@
 					<textFieldExpression><![CDATA["Nov"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="720" y="0" width="50" height="30" uuid="b6bbf3f1-3dc2-45b2-8c08-7b0b483b64d1">
+					<reportElement x="712" y="0" width="50" height="30" uuid="b6bbf3f1-3dc2-45b2-8c08-7b0b483b64d1">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -489,7 +459,7 @@
 		<groupFooter>
 			<band height="126">
 				<textField>
-					<reportElement x="0" y="17" width="70" height="26" uuid="ad041154-958b-44be-933e-8cf95564bb09"/>
+					<reportElement x="-8" y="17" width="70" height="26" uuid="ad041154-958b-44be-933e-8cf95564bb09"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -502,7 +472,7 @@
 					<textFieldExpression><![CDATA["12 Month Total"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="270" y="9" width="200" height="21" backcolor="#A1A1A1" uuid="9ae07494-3644-4840-a4c2-21fed7c61e0a"/>
+					<reportElement positionType="Float" mode="Opaque" x="262" y="9" width="200" height="21" backcolor="#A1A1A1" uuid="9ae07494-3644-4840-a4c2-21fed7c61e0a"/>
 					<box>
 						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -513,7 +483,7 @@
 					<textFieldExpression><![CDATA["Summary"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="70" y="17" width="100" height="26" uuid="601c7959-55d2-44ba-9373-818afb690b07"/>
+					<reportElement x="62" y="17" width="100" height="26" uuid="601c7959-55d2-44ba-9373-818afb690b07"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -526,7 +496,7 @@
 					<textFieldExpression><![CDATA["Monthly Totals Scheduled"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="0" y="43" width="70" height="15" uuid="17f52498-43ee-470a-b149-eb5c4857f136"/>
+					<reportElement x="-8" y="43" width="70" height="15" uuid="17f52498-43ee-470a-b149-eb5c4857f136"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -539,7 +509,7 @@
 					<textFieldExpression><![CDATA[$V{12MonthTotalS}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="70" y="43" width="100" height="15" uuid="63936d23-8466-4952-832a-7742007b9cd4"/>
+					<reportElement x="62" y="43" width="100" height="15" uuid="63936d23-8466-4952-832a-7742007b9cd4"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -552,7 +522,7 @@
 					<textFieldExpression><![CDATA["Scheduled"]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="170" y="43" width="50" height="15" uuid="f597337b-56f1-49b8-b083-026a6ff377bf">
+					<reportElement x="162" y="43" width="50" height="15" uuid="f597337b-56f1-49b8-b083-026a6ff377bf">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -569,7 +539,7 @@
 					<textFieldExpression><![CDATA[$V{JanS}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="220" y="43" width="50" height="15" uuid="7a9d617a-b8a2-46e4-9480-7e2efdc821a0">
+					<reportElement x="212" y="43" width="50" height="15" uuid="7a9d617a-b8a2-46e4-9480-7e2efdc821a0">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -586,7 +556,7 @@
 					<textFieldExpression><![CDATA[$V{FebS}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="270" y="43" width="50" height="15" uuid="f26a0b71-5b10-48a4-b9c2-4ea3592490d6">
+					<reportElement x="262" y="43" width="50" height="15" uuid="f26a0b71-5b10-48a4-b9c2-4ea3592490d6">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -603,7 +573,7 @@
 					<textFieldExpression><![CDATA[$V{MarS}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="320" y="43" width="50" height="15" uuid="9622ccc7-24ed-402e-8d56-3c539eb5db6c">
+					<reportElement x="312" y="43" width="50" height="15" uuid="9622ccc7-24ed-402e-8d56-3c539eb5db6c">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -620,7 +590,7 @@
 					<textFieldExpression><![CDATA[$V{AprS}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="370" y="43" width="50" height="15" uuid="40b92bab-388b-4aea-afdf-21410f3d3444">
+					<reportElement x="362" y="43" width="50" height="15" uuid="40b92bab-388b-4aea-afdf-21410f3d3444">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -637,7 +607,7 @@
 					<textFieldExpression><![CDATA[$V{MayS}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="420" y="43" width="50" height="15" uuid="a803cb0e-2704-440d-ab9a-618ee2c3893c">
+					<reportElement x="412" y="43" width="50" height="15" uuid="a803cb0e-2704-440d-ab9a-618ee2c3893c">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -654,7 +624,7 @@
 					<textFieldExpression><![CDATA[$V{JunS}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="470" y="43" width="50" height="15" uuid="42d3ae93-59b4-4f42-b848-32f696eb78be">
+					<reportElement x="462" y="43" width="50" height="15" uuid="42d3ae93-59b4-4f42-b848-32f696eb78be">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -671,7 +641,7 @@
 					<textFieldExpression><![CDATA[$V{JulS}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="520" y="43" width="50" height="15" uuid="6329a4ff-8536-4bb8-864d-b7d49ce307a5">
+					<reportElement x="512" y="43" width="50" height="15" uuid="6329a4ff-8536-4bb8-864d-b7d49ce307a5">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -688,7 +658,7 @@
 					<textFieldExpression><![CDATA[$V{AugS}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="570" y="43" width="50" height="15" uuid="670e1d36-7d24-402e-8373-00a9b9a9ab74">
+					<reportElement x="562" y="43" width="50" height="15" uuid="670e1d36-7d24-402e-8373-00a9b9a9ab74">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -705,7 +675,7 @@
 					<textFieldExpression><![CDATA[$V{SepS}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="620" y="43" width="50" height="15" uuid="7190536d-d414-4206-a892-15924fc17ec4">
+					<reportElement x="612" y="43" width="50" height="15" uuid="7190536d-d414-4206-a892-15924fc17ec4">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -722,7 +692,7 @@
 					<textFieldExpression><![CDATA[$V{OctS}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="670" y="43" width="50" height="15" uuid="e05ab7a0-6bad-4dc4-8579-6821d0f83f8c">
+					<reportElement x="662" y="43" width="50" height="15" uuid="e05ab7a0-6bad-4dc4-8579-6821d0f83f8c">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -739,7 +709,7 @@
 					<textFieldExpression><![CDATA[$V{NovS}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="720" y="43" width="50" height="15" uuid="320d0e80-cf2b-4b06-bc2e-232c626a52b3">
+					<reportElement x="712" y="43" width="50" height="15" uuid="320d0e80-cf2b-4b06-bc2e-232c626a52b3">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -756,7 +726,7 @@
 					<textFieldExpression><![CDATA[$V{DecS}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="0" y="58" width="70" height="15" uuid="04520d2d-a9b1-4590-a864-a3038f7bd5b7"/>
+					<reportElement x="-8" y="58" width="70" height="15" uuid="04520d2d-a9b1-4590-a864-a3038f7bd5b7"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -769,7 +739,7 @@
 					<textFieldExpression><![CDATA[$V{12monthTotalA}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="70" y="58" width="100" height="15" uuid="1550e982-f879-4b4e-bba3-cf1967dfea46"/>
+					<reportElement x="62" y="58" width="100" height="15" uuid="1550e982-f879-4b4e-bba3-cf1967dfea46"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -782,7 +752,7 @@
 					<textFieldExpression><![CDATA["Started"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="0" y="73" width="70" height="15" uuid="5a78f063-0ba0-4595-9336-11ee588f15c1"/>
+					<reportElement x="-8" y="73" width="70" height="15" uuid="5a78f063-0ba0-4595-9336-11ee588f15c1"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -795,7 +765,7 @@
 					<textFieldExpression><![CDATA[$V{12monthTotalC}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="70" y="73" width="100" height="15" uuid="a0f8c200-b06f-4227-b5c4-5829017910b8"/>
+					<reportElement x="62" y="73" width="100" height="15" uuid="a0f8c200-b06f-4227-b5c4-5829017910b8"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -808,7 +778,7 @@
 					<textFieldExpression><![CDATA["Completed"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="0" y="88" width="70" height="15" uuid="050c8b6f-70cb-46d8-82da-8cd997b980f0"/>
+					<reportElement x="-8" y="88" width="70" height="15" uuid="050c8b6f-70cb-46d8-82da-8cd997b980f0"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -821,7 +791,7 @@
 					<textFieldExpression><![CDATA[$V{12monthTotalCl}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="70" y="88" width="100" height="15" uuid="087fbe2a-e84d-4b9f-aadf-614bdc52dcea"/>
+					<reportElement x="62" y="88" width="100" height="15" uuid="087fbe2a-e84d-4b9f-aadf-614bdc52dcea"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -834,7 +804,7 @@
 					<textFieldExpression><![CDATA["CAs Closed"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="0" y="103" width="70" height="15" uuid="10a26e1a-68c6-4380-9df1-8fb9dfcf748d"/>
+					<reportElement x="-8" y="103" width="70" height="15" uuid="10a26e1a-68c6-4380-9df1-8fb9dfcf748d"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -847,7 +817,7 @@
 					<textFieldExpression><![CDATA[$V{12monthTotalN}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="70" y="103" width="100" height="15" uuid="b6e910a2-0283-4817-8173-b20f2376ac47"/>
+					<reportElement x="62" y="103" width="100" height="15" uuid="b6e910a2-0283-4817-8173-b20f2376ac47"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -860,7 +830,7 @@
 					<textFieldExpression><![CDATA["No CAs"]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="170" y="58" width="50" height="15" uuid="efa152e0-2216-408d-a096-f96e093a56ef">
+					<reportElement x="162" y="58" width="50" height="15" uuid="efa152e0-2216-408d-a096-f96e093a56ef">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -877,7 +847,7 @@
 					<textFieldExpression><![CDATA[$V{JanA}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="220" y="58" width="50" height="15" uuid="368551f0-6f0d-44dd-b815-984aab188fb3">
+					<reportElement x="212" y="58" width="50" height="15" uuid="368551f0-6f0d-44dd-b815-984aab188fb3">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -894,7 +864,7 @@
 					<textFieldExpression><![CDATA[$V{FebA}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="270" y="58" width="50" height="15" uuid="d86ff27e-4dc5-4266-aa16-2255c89a0742">
+					<reportElement x="262" y="58" width="50" height="15" uuid="d86ff27e-4dc5-4266-aa16-2255c89a0742">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -911,7 +881,7 @@
 					<textFieldExpression><![CDATA[$V{MarA}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="320" y="58" width="50" height="15" uuid="9b30d0d2-08da-426b-889f-4175499cd482">
+					<reportElement x="312" y="58" width="50" height="15" uuid="9b30d0d2-08da-426b-889f-4175499cd482">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -928,7 +898,7 @@
 					<textFieldExpression><![CDATA[$V{AprA}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="370" y="58" width="50" height="15" uuid="6f45ce2d-7361-4fab-96ba-02fdd5505f08">
+					<reportElement x="362" y="58" width="50" height="15" uuid="6f45ce2d-7361-4fab-96ba-02fdd5505f08">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -945,7 +915,7 @@
 					<textFieldExpression><![CDATA[$V{MayA}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="420" y="58" width="50" height="15" uuid="4f0180f2-37e6-4134-bfeb-209a7121d8e9">
+					<reportElement x="412" y="58" width="50" height="15" uuid="4f0180f2-37e6-4134-bfeb-209a7121d8e9">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -962,7 +932,7 @@
 					<textFieldExpression><![CDATA[$V{JunA}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="470" y="58" width="50" height="15" uuid="96580855-72b5-4524-886c-a89bc428f3e1">
+					<reportElement x="462" y="58" width="50" height="15" uuid="96580855-72b5-4524-886c-a89bc428f3e1">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -979,7 +949,7 @@
 					<textFieldExpression><![CDATA[$V{JulA}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="520" y="58" width="50" height="15" uuid="fcbfbc6a-9cfe-4bd1-bc45-416d47b29e24">
+					<reportElement x="512" y="58" width="50" height="15" uuid="fcbfbc6a-9cfe-4bd1-bc45-416d47b29e24">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -996,7 +966,7 @@
 					<textFieldExpression><![CDATA[$V{AugA}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="570" y="58" width="50" height="15" uuid="536b62f0-769c-4705-af4f-0c467d54e9d6">
+					<reportElement x="562" y="58" width="50" height="15" uuid="536b62f0-769c-4705-af4f-0c467d54e9d6">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1013,7 +983,7 @@
 					<textFieldExpression><![CDATA[$V{SepA}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="620" y="58" width="50" height="15" uuid="8f9e4aa0-6046-432d-a7b4-2add02e58ea4">
+					<reportElement x="612" y="58" width="50" height="15" uuid="8f9e4aa0-6046-432d-a7b4-2add02e58ea4">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1030,7 +1000,7 @@
 					<textFieldExpression><![CDATA[$V{OctA}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="670" y="58" width="50" height="15" uuid="9ec33d80-edcb-4481-aa77-ea5c0cd33bee">
+					<reportElement x="662" y="58" width="50" height="15" uuid="9ec33d80-edcb-4481-aa77-ea5c0cd33bee">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1047,7 +1017,7 @@
 					<textFieldExpression><![CDATA[$V{NovA}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="720" y="58" width="50" height="15" uuid="a759208f-f220-40c9-a70d-b5965f7334ef">
+					<reportElement x="712" y="58" width="50" height="15" uuid="a759208f-f220-40c9-a70d-b5965f7334ef">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1064,7 +1034,7 @@
 					<textFieldExpression><![CDATA[$V{DecA}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="170" y="73" width="50" height="15" uuid="bbd18f91-71da-4840-b22b-68e92895ac28">
+					<reportElement x="162" y="73" width="50" height="15" uuid="bbd18f91-71da-4840-b22b-68e92895ac28">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1081,7 +1051,7 @@
 					<textFieldExpression><![CDATA[$V{JanC}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="220" y="73" width="50" height="15" uuid="d12d3621-8d7b-4ef8-b1ed-13ad6a5d3021">
+					<reportElement x="212" y="73" width="50" height="15" uuid="d12d3621-8d7b-4ef8-b1ed-13ad6a5d3021">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1098,7 +1068,7 @@
 					<textFieldExpression><![CDATA[$V{FebC}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="270" y="73" width="50" height="15" uuid="66a72076-889e-4973-b426-8e6ee0fc7a35">
+					<reportElement x="262" y="73" width="50" height="15" uuid="66a72076-889e-4973-b426-8e6ee0fc7a35">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1115,7 +1085,7 @@
 					<textFieldExpression><![CDATA[$V{MarC}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="320" y="73" width="50" height="15" uuid="6744cdf7-ae9f-49d6-a9e8-08747977abec">
+					<reportElement x="312" y="73" width="50" height="15" uuid="6744cdf7-ae9f-49d6-a9e8-08747977abec">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1132,7 +1102,7 @@
 					<textFieldExpression><![CDATA[$V{AprC}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="370" y="73" width="50" height="15" uuid="7d2ffa5d-e4b3-4230-b381-6c25b0e8bb2c">
+					<reportElement x="362" y="73" width="50" height="15" uuid="7d2ffa5d-e4b3-4230-b381-6c25b0e8bb2c">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1149,7 +1119,7 @@
 					<textFieldExpression><![CDATA[$V{MayC}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="420" y="73" width="50" height="15" uuid="00448f99-99b1-4c35-9f2a-ad5d9ec49916">
+					<reportElement x="412" y="73" width="50" height="15" uuid="00448f99-99b1-4c35-9f2a-ad5d9ec49916">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1166,7 +1136,7 @@
 					<textFieldExpression><![CDATA[$V{JunC}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="470" y="73" width="50" height="15" uuid="08e57ccc-9aad-4b93-9ed4-82b23f174a30">
+					<reportElement x="462" y="73" width="50" height="15" uuid="08e57ccc-9aad-4b93-9ed4-82b23f174a30">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1183,7 +1153,7 @@
 					<textFieldExpression><![CDATA[$V{JulC}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="520" y="73" width="50" height="15" uuid="cd738859-6f13-46af-a70a-7888330aa3a3">
+					<reportElement x="512" y="73" width="50" height="15" uuid="cd738859-6f13-46af-a70a-7888330aa3a3">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1200,7 +1170,7 @@
 					<textFieldExpression><![CDATA[$V{AugC}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="570" y="73" width="50" height="15" uuid="071abb26-e15b-4c53-9843-3629257afcd3">
+					<reportElement x="562" y="73" width="50" height="15" uuid="071abb26-e15b-4c53-9843-3629257afcd3">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1217,7 +1187,7 @@
 					<textFieldExpression><![CDATA[$V{SepC}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="620" y="73" width="50" height="15" uuid="3efe0f91-d7f0-4428-93c1-10352b46f290">
+					<reportElement x="612" y="73" width="50" height="15" uuid="3efe0f91-d7f0-4428-93c1-10352b46f290">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1234,7 +1204,7 @@
 					<textFieldExpression><![CDATA[$V{OctC}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="670" y="73" width="50" height="15" uuid="e05bd466-5669-4054-9b31-879230725c4f">
+					<reportElement x="662" y="73" width="50" height="15" uuid="e05bd466-5669-4054-9b31-879230725c4f">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1251,7 +1221,7 @@
 					<textFieldExpression><![CDATA[$V{NovC}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="720" y="73" width="50" height="15" uuid="a04d0cee-c9ee-47a5-9f35-1da348da8dfd">
+					<reportElement x="712" y="73" width="50" height="15" uuid="a04d0cee-c9ee-47a5-9f35-1da348da8dfd">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1268,7 +1238,7 @@
 					<textFieldExpression><![CDATA[$V{DecC}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="170" y="88" width="50" height="15" uuid="03b00181-ebe5-46d5-aabc-acdb2c74aa36">
+					<reportElement x="162" y="88" width="50" height="15" uuid="03b00181-ebe5-46d5-aabc-acdb2c74aa36">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1285,7 +1255,7 @@
 					<textFieldExpression><![CDATA[$V{JanCl}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="220" y="88" width="50" height="15" uuid="7f86abad-3a48-4285-846a-664334adfb47">
+					<reportElement x="212" y="88" width="50" height="15" uuid="7f86abad-3a48-4285-846a-664334adfb47">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1302,7 +1272,7 @@
 					<textFieldExpression><![CDATA[$V{FebCl}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="270" y="88" width="50" height="15" uuid="cae690bb-7223-4452-bdb9-c23173af51ba">
+					<reportElement x="262" y="88" width="50" height="15" uuid="cae690bb-7223-4452-bdb9-c23173af51ba">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1319,7 +1289,7 @@
 					<textFieldExpression><![CDATA[$V{MarCl}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="320" y="88" width="50" height="15" uuid="c0e3accf-7faa-413c-a745-0876e85baa83">
+					<reportElement x="312" y="88" width="50" height="15" uuid="c0e3accf-7faa-413c-a745-0876e85baa83">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1336,7 +1306,7 @@
 					<textFieldExpression><![CDATA[$V{AprCl}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="370" y="88" width="50" height="15" uuid="117d5ac6-f839-47ac-b9d3-1c22b24953d6">
+					<reportElement x="362" y="88" width="50" height="15" uuid="117d5ac6-f839-47ac-b9d3-1c22b24953d6">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1353,7 +1323,7 @@
 					<textFieldExpression><![CDATA[$V{MayCl}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="420" y="88" width="50" height="15" uuid="f4c7142b-165a-47dd-9f34-def074697e08">
+					<reportElement x="412" y="88" width="50" height="15" uuid="f4c7142b-165a-47dd-9f34-def074697e08">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1370,7 +1340,7 @@
 					<textFieldExpression><![CDATA[$V{JunCl}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="470" y="88" width="50" height="15" uuid="c5d1dd9c-442e-4279-a40c-a1d6699232ee">
+					<reportElement x="462" y="88" width="50" height="15" uuid="c5d1dd9c-442e-4279-a40c-a1d6699232ee">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1387,7 +1357,7 @@
 					<textFieldExpression><![CDATA[$V{JulCl}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="520" y="88" width="50" height="15" uuid="b2c360b6-37d3-4202-b634-299e3587f89d">
+					<reportElement x="512" y="88" width="50" height="15" uuid="b2c360b6-37d3-4202-b634-299e3587f89d">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1404,7 +1374,7 @@
 					<textFieldExpression><![CDATA[$V{AugCl}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="570" y="88" width="50" height="15" uuid="03b7a84c-d80a-49e1-9796-a012e18fb130">
+					<reportElement x="562" y="88" width="50" height="15" uuid="03b7a84c-d80a-49e1-9796-a012e18fb130">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1421,7 +1391,7 @@
 					<textFieldExpression><![CDATA[$V{SepCl}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="620" y="88" width="50" height="15" uuid="affa298a-a11a-49b9-9649-a5b04f870940">
+					<reportElement x="612" y="88" width="50" height="15" uuid="affa298a-a11a-49b9-9649-a5b04f870940">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1438,7 +1408,7 @@
 					<textFieldExpression><![CDATA[$V{OctCl}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="670" y="88" width="50" height="15" uuid="fa12b348-2169-456f-ace7-c0e48f7eb397">
+					<reportElement x="662" y="88" width="50" height="15" uuid="fa12b348-2169-456f-ace7-c0e48f7eb397">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1455,7 +1425,7 @@
 					<textFieldExpression><![CDATA[$V{NovCl}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="720" y="88" width="50" height="15" uuid="e8738ab6-fafe-4375-8b67-42de71cc21ca">
+					<reportElement x="712" y="88" width="50" height="15" uuid="e8738ab6-fafe-4375-8b67-42de71cc21ca">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1472,7 +1442,7 @@
 					<textFieldExpression><![CDATA[$V{DecCl}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="170" y="103" width="50" height="15" uuid="f6295fc2-3ab6-47d7-83b0-6b26f019fb1d">
+					<reportElement x="162" y="103" width="50" height="15" uuid="f6295fc2-3ab6-47d7-83b0-6b26f019fb1d">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1489,7 +1459,7 @@
 					<textFieldExpression><![CDATA[$V{JanN}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="220" y="103" width="50" height="15" uuid="c7f98aa9-2dc4-4e9a-91f1-8dd1e4e2282f">
+					<reportElement x="212" y="103" width="50" height="15" uuid="c7f98aa9-2dc4-4e9a-91f1-8dd1e4e2282f">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1506,7 +1476,7 @@
 					<textFieldExpression><![CDATA[$V{FebN}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="270" y="103" width="50" height="15" uuid="4201cc73-3573-4e5e-9341-e6da77976790">
+					<reportElement x="262" y="103" width="50" height="15" uuid="4201cc73-3573-4e5e-9341-e6da77976790">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1523,7 +1493,7 @@
 					<textFieldExpression><![CDATA[$V{MarN}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="320" y="103" width="50" height="15" uuid="6ff4aaf4-6b03-41c9-a95a-e8bf49046623">
+					<reportElement x="312" y="103" width="50" height="15" uuid="6ff4aaf4-6b03-41c9-a95a-e8bf49046623">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1540,7 +1510,7 @@
 					<textFieldExpression><![CDATA[$V{AprN}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="370" y="103" width="50" height="15" uuid="a50c2091-1378-4284-8eab-1cbcab998969">
+					<reportElement x="362" y="103" width="50" height="15" uuid="a50c2091-1378-4284-8eab-1cbcab998969">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1557,7 +1527,7 @@
 					<textFieldExpression><![CDATA[$V{MayN}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="420" y="103" width="50" height="15" uuid="55345c63-80fb-434f-b916-c3b0b468dd80">
+					<reportElement x="412" y="103" width="50" height="15" uuid="55345c63-80fb-434f-b916-c3b0b468dd80">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1574,7 +1544,7 @@
 					<textFieldExpression><![CDATA[$V{JunN}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="470" y="103" width="50" height="15" uuid="de2a6ebe-cf6a-4e13-a3fa-58d5f1e5f382">
+					<reportElement x="462" y="103" width="50" height="15" uuid="de2a6ebe-cf6a-4e13-a3fa-58d5f1e5f382">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1591,7 +1561,7 @@
 					<textFieldExpression><![CDATA[$V{JulN}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="520" y="103" width="50" height="15" uuid="5724b736-b925-434d-a0b8-560ea4296e21">
+					<reportElement x="512" y="103" width="50" height="15" uuid="5724b736-b925-434d-a0b8-560ea4296e21">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1608,7 +1578,7 @@
 					<textFieldExpression><![CDATA[$V{AugN}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="570" y="103" width="50" height="15" uuid="db968ffd-be68-4af6-a1b2-7d94f43f5f00">
+					<reportElement x="562" y="103" width="50" height="15" uuid="db968ffd-be68-4af6-a1b2-7d94f43f5f00">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1625,7 +1595,7 @@
 					<textFieldExpression><![CDATA[$V{SepN}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="620" y="103" width="50" height="15" uuid="63f6b5fb-68c5-422b-aea0-35eab9a879f9">
+					<reportElement x="612" y="103" width="50" height="15" uuid="63f6b5fb-68c5-422b-aea0-35eab9a879f9">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1642,7 +1612,7 @@
 					<textFieldExpression><![CDATA[$V{OctN}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="670" y="103" width="50" height="15" uuid="93806c25-d86b-4940-bd91-5cae5d339f84">
+					<reportElement x="662" y="103" width="50" height="15" uuid="93806c25-d86b-4940-bd91-5cae5d339f84">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1659,7 +1629,7 @@
 					<textFieldExpression><![CDATA[$V{NovN}]]></textFieldExpression>
 				</textField>
 				<textField pattern="" isBlankWhenNull="false">
-					<reportElement x="720" y="103" width="50" height="15" uuid="ee1a703c-cd90-4044-a7fd-9d6bef526593">
+					<reportElement x="712" y="103" width="50" height="15" uuid="ee1a703c-cd90-4044-a7fd-9d6bef526593">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
 					<box>
@@ -1791,7 +1761,7 @@
 		<band height="15">
 			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 			<textField>
-				<reportElement x="0" y="0" width="65" height="15" uuid="a6fc2f74-7a5e-4c6d-b6ad-0fe4924bb287"/>
+				<reportElement x="-8" y="0" width="65" height="15" uuid="a6fc2f74-7a5e-4c6d-b6ad-0fe4924bb287"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -1804,7 +1774,7 @@
 				<textFieldExpression><![CDATA[$F{auditType}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="65" y="0" width="50" height="15" uuid="9d59e904-96b1-4b26-b711-f8fa3aa39a5d">
+				<reportElement x="57" y="0" width="50" height="15" uuid="9d59e904-96b1-4b26-b711-f8fa3aa39a5d">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
@@ -1821,7 +1791,7 @@
 				<textFieldExpression><![CDATA[$F{businessUnit}]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
-				<reportElement x="115" y="0" width="55" height="15" uuid="45b58bf7-1490-43d5-aa6f-44ac43d2fb6e">
+				<reportElement x="107" y="0" width="55" height="15" uuid="45b58bf7-1490-43d5-aa6f-44ac43d2fb6e">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -1838,7 +1808,7 @@
 				<textFieldExpression><![CDATA[$F{amSn}]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
-				<reportElement x="220" y="0" width="50" height="15" uuid="07c5f188-6d18-45b1-9c1d-8233a5f1616b">
+				<reportElement x="212" y="0" width="50" height="15" uuid="07c5f188-6d18-45b1-9c1d-8233a5f1616b">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -1852,12 +1822,12 @@
 					<font isBold="false"/>
 					<paragraph lineSpacing="AtLeast"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 1 ? "S/" : "")  + 
+				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 1 ? "S/" : "")  +
 ($F{dateStarted} != null ? ($F{dateStarted}.getMonth() == 1 ? ($P{fromDate}.getYear() == $F{dateStarted}.getYear() || $P{toDate}.getYear() == $F{dateStarted}.getYear() ? "A/" : "" ) : "") : "" ) +
 ($F{dateCompleted} != null ? ($F{dateCompleted}.getMonth() == 1 ? ($P{fromDate}.getYear() == $F{dateCompleted}.getYear() || $P{toDate}.getYear() == $F{dateCompleted}.getYear() ? ($F{caStatus} != null ? "C/CL" : "C/N") : "" ) : "") : "" )]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="false">
-				<reportElement x="170" y="0" width="50" height="15" uuid="86441575-b077-43e5-8d0e-b1c007b10de9">
+				<reportElement x="162" y="0" width="50" height="15" uuid="86441575-b077-43e5-8d0e-b1c007b10de9">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -1871,12 +1841,12 @@
 					<font fontName="SansSerif" isBold="false"/>
 					<paragraph lineSpacing="AtLeast"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 0 ? "S/" : "")  + 
+				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 0 ? "S/" : "")  +
 ($F{dateStarted} != null ? ($F{dateStarted}.getMonth() == 0 ? ($P{fromDate}.getYear() == $F{dateStarted}.getYear() || $P{toDate}.getYear() == $F{dateStarted}.getYear() ? "A/" : "" ) : "") : "" ) +
 ($F{dateCompleted} != null ? ($F{dateCompleted}.getMonth() == 0 ? ($P{fromDate}.getYear() == $F{dateCompleted}.getYear() || $P{toDate}.getYear() == $F{dateCompleted}.getYear() ? ($F{caStatus} != null ? "C/CL" : "C/N") : "" ) : "") : "" )]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
-				<reportElement x="270" y="0" width="50" height="15" uuid="7b7073af-1dc4-442e-bbda-c47bf430b199">
+				<reportElement x="262" y="0" width="50" height="15" uuid="7b7073af-1dc4-442e-bbda-c47bf430b199">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -1890,12 +1860,12 @@
 					<font isBold="false"/>
 					<paragraph lineSpacing="AtLeast"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 2 ? "S/" : "")  + 
+				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 2 ? "S/" : "")  +
 ($F{dateStarted} != null ? ($F{dateStarted}.getMonth() == 2 ? ($P{fromDate}.getYear() == $F{dateStarted}.getYear() || $P{toDate}.getYear() == $F{dateStarted}.getYear() ? "A/" : "" ) : "") : "" ) +
 ($F{dateCompleted} != null ? ($F{dateCompleted}.getMonth() == 2 ? ($P{fromDate}.getYear() == $F{dateCompleted}.getYear() || $P{toDate}.getYear() == $F{dateCompleted}.getYear() ? ($F{caStatus} != null ? "C/CL" : "C/N") : "" ) : "") : "" )]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
-				<reportElement x="320" y="0" width="50" height="15" uuid="6f3d714a-95cf-40fe-be6c-c72c68e990e7">
+				<reportElement x="312" y="0" width="50" height="15" uuid="6f3d714a-95cf-40fe-be6c-c72c68e990e7">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -1909,12 +1879,12 @@
 					<font isBold="false"/>
 					<paragraph lineSpacing="AtLeast"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 3 ? "S/" : "")  + 
+				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 3 ? "S/" : "")  +
 ($F{dateStarted} != null ? ($F{dateStarted}.getMonth() == 3 ? ($P{fromDate}.getYear() == $F{dateStarted}.getYear() || $P{toDate}.getYear() == $F{dateStarted}.getYear() ? "A/" : "" ) : "") : "" ) +
 ($F{dateCompleted} != null ? ($F{dateCompleted}.getMonth() == 3 ? ($P{fromDate}.getYear() == $F{dateCompleted}.getYear() || $P{toDate}.getYear() == $F{dateCompleted}.getYear() ? ($F{caStatus} != null ? "C/CL" : "C/N") : "" ) : "") : "" )]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
-				<reportElement x="370" y="0" width="50" height="15" uuid="3ed453b0-c766-4668-a174-9a6d2f00da51">
+				<reportElement x="362" y="0" width="50" height="15" uuid="3ed453b0-c766-4668-a174-9a6d2f00da51">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -1928,12 +1898,12 @@
 					<font isBold="false"/>
 					<paragraph lineSpacing="AtLeast"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 4 ? "S/" : "")  + 
+				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 4 ? "S/" : "")  +
 ($F{dateStarted} != null ? ($F{dateStarted}.getMonth() == 4 ? ($P{fromDate}.getYear() == $F{dateStarted}.getYear() || $P{toDate}.getYear() == $F{dateStarted}.getYear() ? "A/" : "" ) : "") : "" ) +
 ($F{dateCompleted} != null ? ($F{dateCompleted}.getMonth() == 4 ? ($P{fromDate}.getYear() == $F{dateCompleted}.getYear() || $P{toDate}.getYear() == $F{dateCompleted}.getYear() ? ($F{caStatus} != null ? "C/CL" : "C/N") : "" ) : "") : "" )]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
-				<reportElement x="420" y="0" width="50" height="15" uuid="ca67a6f3-cbf9-424b-ae7b-543dac54d951">
+				<reportElement x="412" y="0" width="50" height="15" uuid="ca67a6f3-cbf9-424b-ae7b-543dac54d951">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -1947,12 +1917,12 @@
 					<font isBold="false"/>
 					<paragraph lineSpacing="AtLeast"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 5 ? "S/" : "")  + 
+				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 5 ? "S/" : "")  +
 ($F{dateStarted} != null ? ($F{dateStarted}.getMonth() == 5 ? ($P{fromDate}.getYear() == $F{dateStarted}.getYear() || $P{toDate}.getYear() == $F{dateStarted}.getYear() ? "A/" : "" ) : "") : "" ) +
 ($F{dateCompleted} != null ? ($F{dateCompleted}.getMonth() == 5 ? ($P{fromDate}.getYear() == $F{dateCompleted}.getYear() || $P{toDate}.getYear() == $F{dateCompleted}.getYear() ? ($F{caStatus} != null ? "C/CL" : "C/N") : "" ) : "") : "" )]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
-				<reportElement x="470" y="0" width="50" height="15" uuid="6be1259e-d147-4fd1-8130-b8450f8be733">
+				<reportElement x="462" y="0" width="50" height="15" uuid="6be1259e-d147-4fd1-8130-b8450f8be733">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -1966,12 +1936,12 @@
 					<font isBold="false"/>
 					<paragraph lineSpacing="AtLeast"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 6 ? "S/" : "")  + 
+				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 6 ? "S/" : "")  +
 ($F{dateStarted} != null ? ($F{dateStarted}.getMonth() == 6 ? ($P{fromDate}.getYear() == $F{dateStarted}.getYear() || $P{toDate}.getYear() == $F{dateStarted}.getYear() ? "A/" : "" ) : "") : "" ) +
 ($F{dateCompleted} != null ? ($F{dateCompleted}.getMonth() == 6 ? ($P{fromDate}.getYear() == $F{dateCompleted}.getYear() || $P{toDate}.getYear() == $F{dateCompleted}.getYear() ? ($F{caStatus} != null ? "C/CL" : "C/N") : "" ) : "") : "" )]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
-				<reportElement x="520" y="0" width="50" height="15" uuid="05a657b6-ba02-4ed3-887e-2969239de4a9">
+				<reportElement x="512" y="0" width="50" height="15" uuid="05a657b6-ba02-4ed3-887e-2969239de4a9">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -1985,12 +1955,12 @@
 					<font isBold="false"/>
 					<paragraph lineSpacing="AtLeast"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 7 ? "S/" : "")  + 
+				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 7 ? "S/" : "")  +
 ($F{dateStarted} != null ? ($F{dateStarted}.getMonth() == 7 ? ($P{fromDate}.getYear() == $F{dateStarted}.getYear() || $P{toDate}.getYear() == $F{dateStarted}.getYear() ? "A/" : "" ) : "") : "" ) +
 ($F{dateCompleted} != null ? ($F{dateCompleted}.getMonth() == 7 ? ($P{fromDate}.getYear() == $F{dateCompleted}.getYear() || $P{toDate}.getYear() == $F{dateCompleted}.getYear() ? ($F{caStatus} != null ? "C/CL" : "C/N") : "" ) : "") : "" )]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
-				<reportElement x="570" y="0" width="50" height="15" uuid="6c101325-74ca-420d-b051-8010b556658b">
+				<reportElement x="562" y="0" width="50" height="15" uuid="6c101325-74ca-420d-b051-8010b556658b">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -2004,12 +1974,12 @@
 					<font isBold="false"/>
 					<paragraph lineSpacing="AtLeast"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 8 ? "S/" : "")  + 
+				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 8 ? "S/" : "")  +
 ($F{dateStarted} != null ? ($F{dateStarted}.getMonth() == 8 ? ($P{fromDate}.getYear() == $F{dateStarted}.getYear() || $P{toDate}.getYear() == $F{dateStarted}.getYear() ? "A/" : "" ) : "") : "" ) +
 ($F{dateCompleted} != null ? ($F{dateCompleted}.getMonth() == 8 ? ($P{fromDate}.getYear() == $F{dateCompleted}.getYear() || $P{toDate}.getYear() == $F{dateCompleted}.getYear() ? ($F{caStatus} != null ? "C/CL" : "C/N") : "" ) : "") : "" )]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
-				<reportElement x="620" y="0" width="50" height="15" uuid="822fb8c7-bdf4-4aa6-b2c9-335debd773f4">
+				<reportElement x="612" y="0" width="50" height="15" uuid="822fb8c7-bdf4-4aa6-b2c9-335debd773f4">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -2023,12 +1993,12 @@
 					<font isBold="false"/>
 					<paragraph lineSpacing="AtLeast"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 9 ? "S/" : "")  + 
+				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 9 ? "S/" : "")  +
 ($F{dateStarted} != null ? ($F{dateStarted}.getMonth() == 9 ? ($P{fromDate}.getYear() == $F{dateStarted}.getYear() || $P{toDate}.getYear() == $F{dateStarted}.getYear() ? "A/" : "" ) : "") : "" ) +
 ($F{dateCompleted} != null ? ($F{dateCompleted}.getMonth() == 9 ? ($P{fromDate}.getYear() == $F{dateCompleted}.getYear() || $P{toDate}.getYear() == $F{dateCompleted}.getYear() ? ($F{caStatus} != null ? "C/CL" : "C/N") : "" ) : "") : "" )]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
-				<reportElement x="670" y="0" width="50" height="15" uuid="c957450a-4259-46d0-b05e-d1fd8e293565">
+				<reportElement x="662" y="0" width="50" height="15" uuid="c957450a-4259-46d0-b05e-d1fd8e293565">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -2042,12 +2012,12 @@
 					<font isBold="false"/>
 					<paragraph lineSpacing="AtLeast"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 10 ? "S/" : "")  + 
+				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 10 ? "S/" : "")  +
 ($F{dateStarted} != null ? ($F{dateStarted}.getMonth() == 10 ? ($P{fromDate}.getYear() == $F{dateStarted}.getYear() || $P{toDate}.getYear() == $F{dateStarted}.getYear() ? "A/" : "" ) : "") : "" ) +
 ($F{dateCompleted} != null ? ($F{dateCompleted}.getMonth() == 10 ? ($P{fromDate}.getYear() == $F{dateCompleted}.getYear() || $P{toDate}.getYear() == $F{dateCompleted}.getYear() ? ($F{caStatus} != null ? "C/CL" : "C/N") : "" ) : "") : "" )]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
-				<reportElement x="720" y="0" width="50" height="15" uuid="c9023a79-7669-43d9-963c-15ec46119f1b">
+				<reportElement x="712" y="0" width="50" height="15" uuid="c9023a79-7669-43d9-963c-15ec46119f1b">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -2061,7 +2031,7 @@
 					<font isBold="false"/>
 					<paragraph lineSpacing="AtLeast"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 11 ? "S/" : "")  + 
+				<textFieldExpression><![CDATA[($F{scheduleDate}.getMonth() == 11 ? "S/" : "")  +
 ($F{dateStarted} != null ? ($F{dateStarted}.getMonth() == 11 ? ($P{fromDate}.getYear() == $F{dateStarted}.getYear() || $P{toDate}.getYear() == $F{dateStarted}.getYear() ? "A/" : "" ) : "") : "" ) +
 ($F{dateCompleted} != null ? ($F{dateCompleted}.getMonth() == 11 ? ($P{fromDate}.getYear() == $F{dateCompleted}.getYear() || $P{toDate}.getYear() == $F{dateCompleted}.getYear() ? ($F{caStatus} != null ? "C/CL" : "C/N") : "" ) : "") : "" )]]></textFieldExpression>
 			</textField>
@@ -2070,17 +2040,17 @@
 	<pageFooter>
 		<band height="32">
 			<textField>
-				<reportElement x="663" y="14" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<reportElement x="655" y="14" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="720" y="14" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<reportElement x="712" y="14" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
 				<textElement textAlignment="Left"/>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="0" y="13" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement x="-8" y="13" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 		</band>

@@ -1,4 +1,4 @@
-// LINT_TAG 14F89AECD017096FB6BEC3AFBE48F10E229CBB8D852FCAB549B6F5616853850A
+// LINT_TAG DD2FC35AE33765E3EFFC5986C9F22656551F27580B33E3B87A348FB3EA910B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -124,7 +124,7 @@ public class QueryService {
         if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
-        List<QueryOperationDTO> top = queryDAO.getQueryOperations(opNeeded, buList);
+        List<QueryOperationDTO> top = queryDAO.getQueryOperations(opNeeded, buList, userInfo.getSecurityGroups());
         response.setOperations(top);
 
         return response;
@@ -644,7 +644,7 @@ public class QueryService {
         // add variables
         String key = null;
         if("T".equals(op.getValueAllowed()) && "listtext".equals(op.getValueType())
-                || "choicemulti".equals(op.getValueType())) {
+                || "choicemulti".equals(op.getValueType()) || "listtextfind".equals(op.getValueType())) {
             varCnt++;
             key = "QB" + Integer.toString(varCnt);
             if(variables == null) {
