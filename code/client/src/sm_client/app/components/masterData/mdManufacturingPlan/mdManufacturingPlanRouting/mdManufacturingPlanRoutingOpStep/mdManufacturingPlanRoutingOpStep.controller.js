@@ -1,4 +1,4 @@
-// LINT_TAG 6C03EEE1CA1C48C8826522702FD849EAA6B36FF72B6D11C3CC164A7BAD6E273C
+// LINT_TAG 518907A1F7EA52373817369E3FD18392501F0B4EB45036A89FC68F2B3473C9B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -218,17 +218,17 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             this.recordEdited = true;
             this.opNewRecord = false;
             this.newRec = this.selectedStepIndex;
-            if (this.dataWithCommaneOperation != null && this.isCommaneOperation) {
-                let warningMessage = this.vari[0].REMOVING_THE_OPERATION_COMMON_OPERATION_FLAG_WILL_CLONE_THE_OPERATION_CODE_AND_UPDATE_THE_ROUGING_TO_MAKE_THE_OPERATION_CODE_PLAN_SPECIFIC;
-                warningMessage = warningMessage.replace("%1%", '(' + this.dataWithCommaneOperation.operationCode + ')');
+            // if (this.dataWithCommaneOperation != null && this.isCommaneOperation) {
+            //     let warningMessage = this.vari[0].REMOVING_THE_OPERATION_COMMON_OPERATION_FLAG_WILL_CLONE_THE_OPERATION_CODE_AND_UPDATE_THE_ROUGING_TO_MAKE_THE_OPERATION_CODE_PLAN_SPECIFIC;
+            //     warningMessage = warningMessage.replace("%1%", '(' + this.dataWithCommaneOperation.operationCode + ')');
 
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                    if (res != this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.rowCancelChanges();
-                    }
-                });
-                this.clearCommonOperationCheck(this);
-            }
+            //     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            //         if (res != this.enums.MESSAGE_DIALOG_BOX.YES) {
+            //             this.rowCancelChanges();
+            //         }
+            //     });
+            this.clearCommonOperationCheck(this);
+            // }
         }
     }
 

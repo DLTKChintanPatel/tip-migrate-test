@@ -1,11 +1,11 @@
 // LINT_TAG 695362DF6F1E0D071A12C0D45C31CDE0E772D7DB96F843942277F2ECCE7B3844
 'use strict';
 import $log from 'hlog';
-import ProjectController from '../project.controller'
+import ProjectController from '../project.controller';
 
 class ProjectQueryController extends ProjectController {
     constructor(projectQueryService, dataService, $state, projectDomain, $stateParams, $q, $scope, $location, $timeout, projectService) {
-        super("projectQuery", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout)
+        super("projectQuery", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -21,22 +21,22 @@ class ProjectQueryController extends ProjectController {
     clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {
-            contractType: ""
+            "contractType": ""
         };
     }
 
     queryData() {
         $log.info('queryData');
         let params = {
-            project: this.domain.queryData.project,
-            projectDesc: this.domain.queryData.projectDesc,
-            contract: this.domain.queryData.contract,
-            priorityRating: this.domain.queryData.priorityRating,
-            contractType: this.domain.queryData.contractType,
-            appliesToFracas: this.domain.queryData.appliesToFracas == true ? 'T' : (this.domain.queryData.appliesToFracas == false ? 'F' : null),
-            RStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId
+            "project":         this.domain.queryData.project,
+            "projectDesc":     this.domain.queryData.projectDesc,
+            "contract":        this.domain.queryData.contract,
+            "priorityRating":  this.domain.queryData.priorityRating,
+            "contractType":    this.domain.queryData.contractType,
+            "appliesToFracas": this.domain.queryData.appliesToFracas == true ? 'T' : (this.domain.queryData.appliesToFracas == false ? 'F' : null),
+            "RStatus":         this.domain.active == true ? "A" : "I",
+            "businessUnit":    this.userData.businessUnit,
+            "loginId":         this.userData.loginId
         };
         this.projectQueryService.getProjectList(params)
             .then(data => {
@@ -58,7 +58,6 @@ class ProjectQueryController extends ProjectController {
                 }
             });
     }
-
 }
 
 export default ProjectQueryController;

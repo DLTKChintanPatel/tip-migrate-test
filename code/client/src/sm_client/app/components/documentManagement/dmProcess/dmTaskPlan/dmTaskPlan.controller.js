@@ -576,6 +576,72 @@ class DmTaskPlanController extends dmProcessController {
         this.$state.go( this.fromState );
     }
 
+    getEditorConfigTPTextConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250; // Height you want to specify
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateTaskPlanText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.disableTextArea()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.taskPlanText',
+            "readOnly": 'vm.disableTextArea()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigTCTextConfig() {
+        //let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250; // Height you want to specify
+        /*editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateTaskPlanText();
+                }
+            });
+        };*/
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.dmTaskCodeText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigTPRTextConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250; // Height you want to specify
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateResultText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.disableTextArea()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.resultsText',
+            "readOnly": 'vm.disableTextArea()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
     updateMemoText ( rowData ) {
         let taskPlanTextReqDto = {
             "moduleType":   "G",

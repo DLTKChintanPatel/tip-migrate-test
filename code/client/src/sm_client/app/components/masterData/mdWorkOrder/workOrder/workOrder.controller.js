@@ -1,4 +1,4 @@
-// LINT_TAG 268A6BAAC1D2AD476398522D7A2AE60995EECFDF5C50906C24D98361C9518138
+// LINT_TAG D57E6C2BD83B283059006A46602214B71BE457C5FC82DDFD7D82007EDC802FC7
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -152,6 +152,9 @@ class WorkOrderController extends MasterDataController {
                 }
                 if (data.typeList) {
                     let tempList = [];
+                    if (data.typeList.length && !this.workOrderData.workOrderType) {
+                        this.workOrderData.workOrderType = data.typeList[0].workOrderType;
+                    }
                     data.typeList.forEach( function(item) {
                         let obj = {};
                         obj.id = item.workOrderType;
@@ -168,9 +171,6 @@ class WorkOrderController extends MasterDataController {
         if (!this.workOrderData.workOrderStatus) {
             this.workOrderData.workOrderStatus = 'REL';
         }
-        if (!this.workOrderData.workOrderType) {
-            this.workOrderData.workOrderType = 'P';
-        }
     }
 
     completeWO() {
@@ -180,6 +180,10 @@ class WorkOrderController extends MasterDataController {
     saveRecord() {
         if ((!this.workOrderData.orderQty && this.workOrderData.orderQty !== 0) || this.workOrderData.orderQty == 0) {
             this.warningMessage = this.vari[0].ENTER_ORDER_QTY;
+            angular.element('#warningMessWorkOrder').modal('show');
+            this.isOrderQtyBlank = true;
+        } else if (this.workOrderData.orderQty < 0) {
+            this.warningMessage = this.vari[0].ENTER_POSITIVE_ORDER_QTY;
             angular.element('#warningMessWorkOrder').modal('show');
             this.isOrderQtyBlank = true;
         } else if (!this.skipPartValidation && this.pnChanged && !this.isPnMessageFromSave) {
@@ -553,6 +557,8 @@ class WorkOrderController extends MasterDataController {
         this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
         this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
         this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
+        this.workOrderData.planNumber = routeCodeRowData.planNumber;
+        this.workOrderData.planRevision = routeCodeRowData.planRevision;
         this.workOrderData.woRoutingTemplate = "";
         this.workOrderData.woRoutingTemplateRev = "";
         this.skipSpecificRouting = false;

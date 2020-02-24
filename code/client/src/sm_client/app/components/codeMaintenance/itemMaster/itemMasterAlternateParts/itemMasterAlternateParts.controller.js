@@ -52,6 +52,11 @@ class ItemMasterAlternateParts extends ItemMasterController {
             self.loadDataOnScreen();
         } );
 
+        $scope.$on( 'LOAD_ITEM_MASTER_HOLD_DATA', function ( event, arg ) {
+            self.isDataModified = false;
+            self.loadDataOnScreen();
+        } );
+
         this.alternatePartsListGridContainer = this.enums.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
         this.alternatePartsListGenericName = this.enums.ALTERNATE_PARTS_LIST_GENERIC_NAME;
         this.alternatePartsList = [];

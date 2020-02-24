@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="" MadCap:InPreviewMode="false" MadCap:PreloadImages="false" MadCap:RuntimeFileType="Topic" MadCap:TargetType="WebHelpPlus" lang="en-us" xml:lang="en-us" MadCap:PathToHelpSystem="../../../" MadCap:HelpSystemFileName="Default.xml" MadCap:SearchType="Stem">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="MadCapSearchable" content="true" /><title>am_exercise_10a_establish_audit_type</title>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <script src="../../SkinSupport/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapAll.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapTopicAll.js" type="text/javascript">
+        </script>
+    </head>
+    <body>
+        <p style="color: #800000;font-weight: bold;"><a name="kanchor2063"></a>AM Exercise 10A - Establish Audit Type</p>
+        <p style="color: #000000;font-weight: bold;">1.     AM&gt;Administration&gt;Module Setup&gt;Audit Type</p>
+        <p style="color: #000000;">2.     On <b style="font-style: italic; text-decoration: underline;">Activation</b> tab- select <b>Insert Record</b><![CDATA[  ]]><img src="../../Resources/Images/insert record button.png" />button (+ icon) to add new type.</p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;" value="1">     Input code for <b>Audit Type</b> to be established.</li>
+            <li style="color: #000000;" value="2">     Input text <b>Description</b> of the <b>Audit Type</b> code.</li>
+            <li style="color: #000000;" value="3">     Input <b>Display Order</b> number (the position in the list of Audit types where this audit type will be displayed).</li>
+            <li style="color: #000000;" value="4">     Input <b>Administrator</b>, if desired. Generally, this is the person responsible for this audit type.</li>
+            <li style="color: #000000;" value="5">     In <b>Audit Scheduling</b> group box:<ol style="list-style-type: lower-roman;"><li style="color: #000000;" value="1">     Input the <b>Audit Frequency</b> (the number of days, weeks, months or years between Audits of this type).</li><li style="color: #000000;" value="2">     Select Frequency Type (D)ays, (W)eeks, (M)onths, (Y)ears.</li><li style="color: #000000;" value="3">    Indicate if the <b>Next Scheduled Date is based off of (T)oday or (C)urrent Due Date</b>.</li></ol></li>
+            <li style="color: #000000;" value="6">      In <b>Scheduled Fields</b> group box select which, if any, fields will be cleared when Inserting the Next Scheduled Audit (checked = true).</li>
+        </ol>
+        <p style="color: #000000;">Supplier | Project | Site Code | Location Code | Factory Code</p>
+        <p style="color: #000000;text-indent: 0.5in;">g.     In <b>Show Sub Tab for</b> group box, select one or more of the fields below:</p>
+        <p style="color: #000000;text-indent: 1in;">i.      Process Code</p>
+        <p style="color: #000000;text-indent: 1in;">ii.     Commodity Code</p>
+        <p style="color: #000000;text-indent: 1in;">iii.    Part Group</p>
+        <p style="color: #000000;text-indent: 1in;">iv.    Part Number</p>
+        <p style="color: #000000;">3.     Select the <b style="font-style: italic; text-decoration: underline;">Integration</b> tab.</p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;" value="1">     Indicate if this audit type is to use <b>Manual</b> (default) or <b>Automatic</b> in the <b>Update Supplier Survey Results</b> group box.<ol style="list-style-type: lower-roman;"><li style="color: #000000;" value="1">      If <b>Automatic</b>, then the fields “Set Supplier Status Equal To if Percent of Passed Audit Steps is &gt; or =” and “Set Supplier Status to Equal To if Passed Audit Steps is &lt;” will be available to edit in order to establish the value and status for suppliers based on successful or unsuccessful Audit completions.</li></ol></li>
+            <li style="color: #000000;" value="2">     Indicate if this <b>Audit Type</b> is to “Require Linked CA to be Closed Before Completing Audit”.</li>
+            <li style="color: #000000;" value="3">    Set parameter "Allow Audit to be Completed When a Criteria Line Requires a CA and no Ca has been Created”.<ol style="list-style-type: lower-roman;"><li style="color: #000000;" value="1">      (N)o Verification</li><li style="color: #000000;" value="2">     (M)essage</li><li style="color: #000000;" value="3">    (P)revent</li></ol></li>
+            <li style="color: #000000;" value="4">     Set parameter "Transfer Criteria Instruction and Result Text when Generating a Corrective Action" (checked = True).</li>
+            <li style="color: #000000;" value="5">     Set parameter “Use AM Type to CA Type Relation” (checked = True).</li>
+        </ol>
+        <p style="color: #000000;">4.     Select the <b style="font-style: italic; text-decoration: underline;">Criteria</b> tab.</p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;" value="1">     Select / Set the display order of criteria within the Audit module if different than the default using the available drop down menus.</li>
+            <li style="color: #000000;" value="2">     Indicate if this audit type is to “Require Criteria Status Field to be Filled in Before Completing Audit” (checked = True).</li>
+            <li style="color: #000000;" value="3">     Indicate if the audit type is to “Include Audit Score Totals (O)n or (D)isable”.</li>
+        </ol>
+        <p style="color: #000000;">5.     Select the <b style="font-style: italic; text-decoration: underline;">Validation</b> tab.</p>
+        <p style="color: #000000;text-indent: 0.5in;">a.     Establish Lookup/Validation parameters for this Audit type in the following fields:</p>
+        <p style="color: #000000;">Location Code | Supplier | Site Code | Factory Code | Part Number | Program Code | Process Code | Project | Commodity Code | Part Group | Customer | FRACAS</p>
+        <p style="color: #000000;text-indent: 1in;">i.    Options include Turn (O)ff Validation, (D)isable field, (L)ook up, Turn (V)alidation On, Allow (N)ull.</p>
+        <p style="color: #000000;text-indent: 1.5in;"><b style="color: #191970;">TIP(s):</b> Press F1 when cursor is in data field for more of a definition.</p>
+        <p style="color: #000000;text-indent: 0.5in;">b.     Use the check boxes to <b>Lock</b> the Associated Field- this prevents changes to the field within <b>TIP<i>Q</i>A™</b>.</p>
+        <p style="color: #000000;text-indent: 0.5in;">c.     Select the radio boxes of the following fields as desired:</p>
+        <p style="color: #000000;">Require Summary | Allow Entry of Date Started Field | Allow Entry Of Date Completed Field | Require a Supplier Site Code to be entered when initiating an Audit Process Screen | Require Approval of an Audit Prior to Completion</p>
+        <p style="color: #000000;text-indent: 0.5in;">d.     Set parameter "Require Pass / Fail Field to be Filled".</p>
+        <p style="color: #000000;text-indent: 1in;">i.     Options include (N)o Verification, (M)essage, (P)revent.</p>
+        <p style="color: #000000;">6.     Select <b style="font-style: italic; text-decoration: underline;">Pop Up</b> tab:</p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;" value="1">     In <b>Pop Up Used</b> group box, select one of the following:<ol style="list-style-type: lower-roman;"><li style="color: #000000;" value="1">     None</li><li style="color: #000000;" value="2">    Audit Cost</li><li style="color: #000000;" value="3">    Marine Industry Location</li></ol></li>
+            <li style="color: #000000;" value="2">     If check box other than <b>None</b> is selected, set "Force Pop Up to be Complete Before Audit can be Closed" parameter to True if desired.</li>
+        </ol>
+        <p style="color: #000000;">7.     Select <b style="font-style: italic; text-decoration: underline;">Escalation</b> tab.</p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;" value="1">     Establish the number of days for <b>Assigned To</b> and <b>To Be Audited</b> parameters for this Audit Type, if desired.</li>
+            <li style="color: #000000;" value="2">     Establish the number of days for <b>Warn User</b> and <b>Escalation</b> parameters for this Audit Type, if desired.</li>
+            <li style="color: #000000;" value="3">     Set parameter "When Reassigning this Document Type, Reset Escalation Information" (checked = True).</li>
+        </ol>
+        <p style="color: #000000;">8.     Select <b style="font-style: italic; text-decoration: underline;">Comments</b> tab.</p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;" value="1">     Enter <b>Comments</b> concerning Audit Type setup.</li>
+            <li style="color: #000000;" value="2"><![CDATA[     ]]><b>Post</b><![CDATA[  ]]><img src="../../Resources/Images/post button.png" />the data (select check mark icon).</li>
+        </ol>
+        <p style="color: #000000;">9.     Repeat the above steps for additional new Audit Types.</p>
+        <p style="color: #000000;"><b>TIP(s):</b> For a definition of a data field, press F1 when the cursor is in the field.</p>
+        <p style="color: #000000;font-weight: bold;">(r7.5.2)</p>
+        <script type="text/javascript" src="../../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

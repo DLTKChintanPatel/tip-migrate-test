@@ -14,7 +14,6 @@ import workCenterFind from '../../common/workCenterFind/workCenterFind';
 import departmentFindForm from '../../common/departmentFindForm/departmentFindForm';
 import workOrderStepSpecificCriteria from './workOrderStepSpecificCriteria/workOrderStepSpecificCriteria';
 import workOrderStepSpecificInstructions from './workOrderStepSpecificInstructions/workOrderStepSpecificInstructions';
-import workOrdeStepWorkOrderApproval from './workOrderStepWorkOrderApproval/workOrderStepWorkOrderApproval';
 
 let workOrderStepRelation = angular.module('workOrderStepRelation', [
     'ui.router',
@@ -26,8 +25,7 @@ let workOrderStepRelation = angular.module('workOrderStepRelation', [
     workCenterFind.name,
     departmentFindForm.name,
     workOrderStepSpecificCriteria.name,
-    workOrderStepSpecificInstructions.name,
-    workOrdeStepWorkOrderApproval.name
+    workOrderStepSpecificInstructions.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

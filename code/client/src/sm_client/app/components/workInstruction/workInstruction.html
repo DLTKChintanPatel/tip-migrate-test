@@ -14,7 +14,7 @@
         <div class="row">
             <div class="col-sm-6">
                 <div class="row">
-                    <div class="col-sm-12  has-feedback">
+                    <div ng-hide="vm.domain.workInstructions.queryType == 'routing'" class="col-sm-12  has-feedback">
                         <label>{{vm.vari[0].WORK_ORDER}}</label>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType == 'routing'" list="workOrderMRUList" ng-model="vm.domain.workInstructions.header.workOrder" capitalize="true" name="none" autocomplete="off"/>
@@ -26,7 +26,7 @@
                             </span>
                         </div>
                     </div>
-                    <div class="col-sm-12  has-feedback">
+                    <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="col-sm-12  has-feedback">
                         <label>{{vm.vari[0].ROUTE_CODE}}</label>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType != 'routing'" list="routeCodeMRUList" ng-model="vm.domain.workInstructions.header.routeCode" capitalize="true" name="none" autocomplete="off"/>
@@ -39,6 +39,13 @@
                         </div>
                     </div>
                     <div class="col-sm-12  has-feedback">
+                        <label>{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
+                        <span>
+                            <select ng-model="vm.domain.planningApprovalType"  ng-disabled="vm.domain.workInstructions.header.approvalStatus != 'NEW'" class="form-control input" id="approvalTypeList" ng-options="approvalType for approvalType in vm.planApprovalTypes">
+                            </select>
+                        </span>
+                    </div>
+                    <div ng-if="vm.displayDetail" class="col-sm-12  has-feedback">
                         <label>{{vm.vari[0].PART_NUMBER}}</label>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType != 'routing'" list="partNumberMRUList" ng-model="vm.domain.workInstructions.header.partNumber" capitalize="true" name="none" autocomplete="off"/>
@@ -50,7 +57,7 @@
                             </span>
                         </div>
                     </div>
-                    <div class="col-sm-12  has-feedback" ng-hide="vm.domain.workInstructions.queryType == 'routing'">
+                    <div ng-if="vm.displayDetail" class="col-sm-12  has-feedback" ng-hide="vm.domain.workInstructions.queryType == 'routing'">
                         <label>{{vm.vari[0].APPROVAL_STATUS}}</label>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" ng-disabled="true" ng-model="vm.domain.workInstructions.header.approvalStatus" capitalize="true"/>
@@ -66,8 +73,11 @@
                     <button class="btn btn-default" ng-disabled="false" title="Refresh" ng-click="vm.refresh(vm.domain.workInstructions.queryType)">
                         <i class="glyphicon glyphicon-refresh "></i>
                     </button>
+                    <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
+                        {{vm.vari[0].HEADER}}
+                    </button>
                 </div>
-                <div class="row" style="margin-top: 10px; margin-bottom: 10px;">
+                <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="row" style="margin-top: 10px; margin-bottom: 10px;">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].ROUTING_NUMBER}}</label>
                         <div>
@@ -80,25 +90,14 @@
                         <i class="glyphicon glyphicon-tasks "></i>
                     </button> -->
                 </div>
-                <div class="row" style="margin-left: 5px;">
+                <div ng-if="vm.displayDetail" class="row" style="margin-left: -5px;margin-top: 5px;">
                     <button class="btn btn-primary" type="button" ng-disabled="!vm.massUpdateAllowed()" title="{{vm.vari[0].MASS_UPDATE}}" ng-click="vm.massUpdate()">
                         {{vm.vari[0].MASS_UPDATE}}
                     </button>
                 </div>
             </div>
         </div>
-        <div class="row">
-            <div class="col-sm-6  has-feedback"> 
-                <div class="input-group add-on" style="width: 100%;">
-                    <label >{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
-                    <span>
-                        <select ng-model="vm.domain.planningApprovalType"  ng-disabled="vm.domain.workInstructions.header.approvalStatus != 'NEW'" class="form-control input" id="approvalTypeList" ng-options="approvalType for approvalType in vm.planApprovalTypes">
-                        </select>
-                    </span>
-                </div>
-            </div>
-        </div>
-        <div class="row" ng-hide="vm.domain.workInstructions.queryType != 'workOrder'">
+        <div class="row" ng-hide="vm.domain.workInstructions.queryType != 'workOrder' || !vm.displayDetail">
             <div class="col-sm-6  has-feedback">
                 <label>{{vm.vari[0].PLAN_NUMBER}}</label>
                 <div class="input-group add-on" style="width: 100%;">
@@ -143,6 +142,13 @@
                         role="tab">
                         {{vm.vari[0].WORK_INSTRUCTIONS}}
                     </a> 
+                </li>
+                <li id="workOrderApproval" role="presentation" ui-sref-active="active" style="max-width:18em" ng-hide="vm.domain.workInstructions.disallowApprove">
+                    <a id="sfe_workinstruction_workorderapproval" ng-attr-title="{{vm.vari[0].WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workorderapproval"
+                       aria-controls="tab_disposition"
+                       role="tab">
+                        {{vm.vari[0].WORK_ORDER_APPROVAL}}
+                    </a>
                 </li>
             </ul>
         </div>

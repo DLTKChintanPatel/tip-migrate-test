@@ -1,4 +1,4 @@
-// LINT_TAG CE2647016D148A99AF9E6A3D859ABA44C708BEEE1EAB91CA817E3D39F3E5411A
+// LINT_TAG CE6C75628FD83BF684E01FF2BB46E0F94060D94BBF80FB87292884FDD98CCAAA
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -63,7 +63,8 @@ class mdRoutingController extends masterDataController {
                 "routeNumber":       routeData.routeNumber,
                 "planNumber":        routeData.planNumber,
                 "planRevision":      routeData.planRevision,
-                "rStatus":           this.domain.active ? "A" : "I"
+                "rStatus":           this.domain.active ? "A" : "I",
+                "mrpRouteRev":       routeData.mrpRouteRev
             };
             this.dataService.getRoutingData(params)
                 .then(data => {
@@ -437,7 +438,8 @@ class mdRoutingController extends masterDataController {
             "alternate":         routeData.alternate,
             "rStatus":           routeData.rstatus,
             "routingSequenceId": routeData.routingSequenceId,
-            "routeNumber":       routeData.routeNumber
+            "routeNumber":       routeData.routeNumber,
+            "mrpRouteRev":       routeData.mrpRouteRev
         };
         this.dataService.getRoutingData(params)
             .then(data => {

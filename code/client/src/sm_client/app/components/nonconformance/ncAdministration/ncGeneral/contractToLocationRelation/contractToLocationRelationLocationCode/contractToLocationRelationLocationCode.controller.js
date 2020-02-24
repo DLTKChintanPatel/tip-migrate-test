@@ -1,4 +1,4 @@
-// LINT_TAG 31C45DC61945CD3EB017EFDEC360058233889BFEBD42A4092EE9114B84F03056
+// LINT_TAG E6448B0946C7341C1A1943A3BAF8ED4B51A282537D6CABBB93CF83E4030770C3
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -211,8 +211,13 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
         };
 
         gridConfig.onCellClick = (e) => {
-            self.disableDeleteButton = false;
-            e.component.columnOption("locateCode", "allowEditing", true);
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("locateCode", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("locateCode", "allowEditing", true);
+            }
 
             if (self.relationDataEdited == false) {
                 self.selectedRelationCopy = angular.copy(e.data);

@@ -1,4 +1,4 @@
-// LINT_TAG 8896FC1B15711BEF148086CB9DE459C4A567AF2BF7A9FCA01BDAD4530C4C6BAD
+// LINT_TAG A6398A593486C2EAF0419E38F5B0FA1589ED21133A60FC338837BF63B6A2E296
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -90,7 +90,7 @@ class SecurityGroupListController extends MenuItemAccessController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -152,8 +152,10 @@ class SecurityGroupListController extends MenuItemAccessController {
             }
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
         };
 
         gridConfig.onRowClick = (e) => {
@@ -175,7 +177,7 @@ class SecurityGroupListController extends MenuItemAccessController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.securityGroupListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedSecurityGroupRecord, false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+        //this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
     }
 
     scrollToSelectedListRow(dataGrid, rowIndex) {

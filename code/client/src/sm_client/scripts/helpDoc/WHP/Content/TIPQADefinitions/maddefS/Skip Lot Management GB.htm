@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="" MadCap:InPreviewMode="false" MadCap:PreloadImages="false" MadCap:RuntimeFileType="Topic" MadCap:TargetType="WebHelpPlus" lang="en-us" xml:lang="en-us" MadCap:PathToHelpSystem="../../../" MadCap:HelpSystemFileName="Default.xml" MadCap:SearchType="Stem">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="MadCapSearchable" content="true" /><title>Skip Lot Management GB</title>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <script src="../../SkinSupport/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapAll.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapTopicAll.js" type="text/javascript">
+        </script>
+    </head>
+    <body>
+        <p style="color: #000000;"><a name="kanchor1685"></a>Skip Lot Management (group box) - SR Parameters</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;font-weight: bold;">Category used in Skip Lot processing</p>
+        <p style="color: #000000;font-weight: normal;">(T)rue/(F)alse parameter (Default = (F)alse)</p>
+        <ul>
+            <li style="color: #000000;font-weight: normal;" value="1">If <b>unchecked</b> (F)alse: Skip Lot qualifying data will not be determined at the SR Category level.</li>
+        </ul>
+        <ul>
+            <li style="color: #000000;font-weight: normal;" value="1">If <b>checked</b> (T)rue: All suppliers within the category are eligible for use in with Skip Lot. However, prior to being able to be used, a new parameter on the Supplier Master (G_VENDOR_SURVEY. SL_USE_SUPPLIER)  for each supplier must be set to True for those to be used with Skip Lot.</li>
+        </ul>
+        <p style="color: #000000;font-weight: bold;">Set/Reset Suppliers in Category for use</p>
+        <p style="color: #000000;font-weight: normal;">(T)rue/(F)alse parameter (Default = (F)alse)</p>
+        <ul>
+            <li style="color: #000000;font-weight: normal;" value="1">If <b>unchecked</b> (F)alse: Radio buttons for Set/Reset options are disabled for use.</li>
+        </ul>
+        <ul>
+            <li style="color: #000000;font-weight: normal;" value="1">If <b>checked</b> (T)rue: Radio buttons for Set/Reset become enabled for use.</li>
+        </ul>
+        <p style="color: #000000;font-weight: normal;">Set (radio button): Each Supplier in the SR Category shall have its Use in Skip Lot parameter set to (T)rue. Copy the SR Category Skip Lot parameters over to each of the Supplier’s parts in the RI_MASTER and set Use As Skip Lot to (T)rue. The system will also set the SKIP_DATE_MOD and the SKIP_WHO_MOD to system and update the Audit Trail accordingly.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;"><b>Reset</b> (radio button): Each Supplier in the SR Category shall have its Use in Skip Lot parameter set to (F)alse, if the parameter Use in Skip Lot is currently (T)rue. The USE_AS_SKIPLOT flag in the RI_MASTER for each of the Supplier’s parts shall also be set to (F)alse. Also set the SKIP_DATE_MOD and the SKIP_WHO_MOD to system and update the Audit Trail accordingly.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: bold;">Rating Required to be eligible for Supplier Skip Lot Processing</p>
+        <p style="color: #000000;font-weight: normal;">Ratings above the value entered will allow the Supplier to be automatically added into the Skip Lot processing realm. This field works in conjunction with the next parameter.</p>
+        <p style="color: #000000;font-weight: normal;">If the <b>Category used in Skip Lot processing</b> parameter is checked (T)rue, then the system will not allow the user to enter in a value less than zero or greater than 100, or to leave this field blank.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;"><b>Use Rating Of</b> (group box) - This option allows the setup to determine which rating to monitor in relation to the value to monitor for from the above parameter. Available values are Overall 3 Month, Quality 3 Month, Overall 6 Month, Quality 6 Month, Overall 12 Month, and Quality 12 Month. [Default = Quality 12 Month]. If the Category used in Skip Lot Process parameter is checked then require the selection of a field here.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;"><b>Skip Parameters</b> (group box) - The standard <b>Skip Lot</b> parameters of Number of Lots to Skip, Number of Qualifying Lots Requested in order to start skipping, and the Number of Override Days between skipped lots.  If the Category used in Skip Lot Process parameter is checked then require the selection of a field here. Note: If Supplier Site Code Management is enabled then this settings shall effect the operation of the Supplier – Site Code combination and not just at the Supplier Level.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: bold;">When Ratings Drop Below Eligible Ratings</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: bold;">Turn off Skip Lot for the Supplier's Parts</p>
+        <p style="color: #000000;font-weight: normal;">A (T)rue / (F)alse parameter. (Default = (F)alse)</p>
+        <p style="color: #000000;font-weight: normal;">If <b>checked</b> (T)rue: When the SR Rating CRON runs and evaluates the supplier performance:</p>
+        <p style="color: #000000;font-weight: normal;">- If the supplier’s rating drops below the requirement then set RI_MASTER.USE_AS_SKIP_LOT to FALSE.</p>
+        <p style="color: #000000;font-weight: normal;">- If the supplier’s rating goes above the requirement then for each PN on the SR_PN_CERT tab where SR_PN_CERT.SKIP_LOT_APPROVED=TRUE, set RI_MASTER.USE_AS_SKIP_LOT to TRUE.</p>
+        <p style="color: #000000;font-weight: normal;">If <b>unchecked</b> (F)alse: When the SR Rating CRON runs and evaluates the supplier performance:</p>
+        <p style="color: #000000;font-weight: normal;">- The RI_MASTER_USE_AS_SKIP_LOT will not be adjusted for any of the supplier’s parts when the rating drops below the requirement.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: bold;">Reset Qual Lots to Zero for the Supplier's Parts</p>
+        <p style="color: #000000;font-weight: normal;">A (T)rue / (F)alse parameter. (Default = (F)alse)</p>
+        <p style="color: #000000;font-weight: normal;">If <b>checked</b> (T)rue: When the SR Rating CRON runs and evaluates the supplier performance:</p>
+        <p style="color: #000000;font-weight: normal;">- If the supplier’s rating drops below the requirement then set RI_MASTER.QUAL_LOTS_COMPL = 0.</p>
+        <p style="color: #000000;font-weight: normal;">If <b>unchecked</b> (F)alse: When the SR Rating CRON runs and evaluates the supplier performance:</p>
+        <p style="color: #000000;font-weight: normal;">- If the supplier's rating drops below the requirement, then the RI_MASTER.QUAL_LOTS_COMPL value will not change.</p>
+        <p style="color: #000000;font-weight: normal;">(7.4.1.27427)</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">(7.4.0.24573)</p>
+        <script type="text/javascript" src="../../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

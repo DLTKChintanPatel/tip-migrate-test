@@ -1,4 +1,4 @@
-// LINT_TAG 822A983DF5FBE25A4A5259589596CE18B54391143005DBEDA1FA81A5C616705C
+// LINT_TAG A1B8BC7935CCA8E9209326496DCC04BD2226EF012732FC52F9DC9AB9F36BB745
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -180,7 +180,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
     getListGridConfigs() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = self.contractToProgramRelationProgramCodeService.getListGridColumns(this.vari[0], this.userData);
+        gridConfig.columns = self.contractToProgramRelationProgramCodeService.getListGridColumns(this.vari[0], this.userData, self);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -219,7 +219,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("programCode", "allowEditing", false);
             } else {

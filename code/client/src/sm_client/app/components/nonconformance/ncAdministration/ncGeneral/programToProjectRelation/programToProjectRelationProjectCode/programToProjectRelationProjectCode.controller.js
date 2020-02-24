@@ -1,4 +1,4 @@
-// LINT_TAG 711329C8D5B0D93CAA33C4AEB16CE74347F7E6A5B889B1B97E20CFDCFD700FD0
+// LINT_TAG 6831EA4476D3321F6C07FE3612B1C46BD5B5AD9B75EC544908C0643CD7E7705E
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -232,7 +232,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("project", "allowEditing", false);
             } else {

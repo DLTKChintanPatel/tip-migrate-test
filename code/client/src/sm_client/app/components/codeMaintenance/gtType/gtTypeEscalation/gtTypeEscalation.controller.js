@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
+import { openNotificationTemplateFindForm } from '../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class gtTypeEscalationController extends gtTypeController {
     constructor(gtTypeEscalationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -40,6 +41,18 @@ class gtTypeEscalationController extends gtTypeController {
         this.screenIsViewOnly = false;
         if (this.isGTTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
+        }
+    }
+
+    openNotificationTemplateFindForm(dataField) {
+        this.templateFindFormDataField = dataField;
+        openNotificationTemplateFindForm(this, 'GT');
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.domain.gtType.gtTypeExt[this.templateFindFormDataField] = template.description;
+            this.dataModified();
         }
     }
 

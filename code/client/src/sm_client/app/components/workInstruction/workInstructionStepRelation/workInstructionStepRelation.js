@@ -1,4 +1,4 @@
-// LINT_TAG AC136CEB852702D7FA255511B828AA666F9F011A772246647A817832DF6302F6
+// LINT_TAG ABCCEE69983E704795A922584F315BC150C0BAFD2488CB6C9FD4A4FB3ED37806
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,7 +11,6 @@ import * as dx from 'DevExpress';
 import workInstructionStepRelationService from './workInstructionStepRelation.svc';
 import workInstructionStepSpecificCriteria from './workInstructionStepSpecificCriteria/workInstructionStepSpecificCriteria';
 import workInstructionStepSpecificInstructions from './workInstructionStepSpecificInstructions/workInstructionStepSpecificInstructions';
-import workInstructionWorkOrderApproval from './workInstructionStepWorkOrderApproval/workInstructionStepWorkOrderApproval';
 
 import 'angular-ui-sortable';
 
@@ -19,8 +18,7 @@ let workInstructionStepRelation = angular.module('workinstructionsteprelation', 
     'ui.router',
     'ui.bootstrap',
     workInstructionStepSpecificCriteria.name,
-    workInstructionStepSpecificInstructions.name,
-    workInstructionWorkOrderApproval.name
+    workInstructionStepSpecificInstructions.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

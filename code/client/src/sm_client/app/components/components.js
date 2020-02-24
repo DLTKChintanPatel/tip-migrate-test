@@ -181,6 +181,7 @@ import './accessControl/acAdministration/acGeneral/motd/motd';
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
 import caNotificationTemplate from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate";
 import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate";
+import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate";
 import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/chNotificationTemplate";
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
@@ -354,6 +355,7 @@ export default angular.module('app.components', [
     riSkipLotGeneral.name,
     // "app.fracas",
     ncNotificationTemplate.name,
+    gtNotificationTemplate.name,
     chNotificationTemplate.name,
     dmNotificationTemplate.name,
     caNotificationTemplate.name,

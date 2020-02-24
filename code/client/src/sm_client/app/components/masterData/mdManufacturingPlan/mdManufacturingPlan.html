@@ -83,7 +83,7 @@
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label><span class="required">*</span>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.mrpRouteRev" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.mrpRouteRev" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>

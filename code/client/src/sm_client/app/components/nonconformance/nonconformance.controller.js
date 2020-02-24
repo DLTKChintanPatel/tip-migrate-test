@@ -491,7 +491,9 @@ class NonconformanceController extends ComponentController {
         };
         if (this.processReport.reportOption == "selectedCurNc") {
             params.ncsnList = [];
-            params.ncsnList.push(this.domain.ncData.ncsn);
+            if (this.domain.selectedListRow && this.domain.selectedListRow.ncsn) {
+                params.ncsnList.push(this.domain.selectedListRow.ncsn);
+            }
         } else if (this.processReport.reportOption == "selectedNc") {
             let selectedRows = this.domain.allSelectedListRows;
             params.ncsnList = selectedRows.map(item => item.ncsn);
@@ -3631,6 +3633,36 @@ class NonconformanceController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'qtyCancelled',
                 "caption":   lang.QUANTITY_CANCELED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyOpen',
+                "caption":   lang.QUANTITY_OPEN,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyAccepted',
+                "caption":   lang.QUANTITY_ACCEPTED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyRejected',
+                "caption":   lang.QUANTITY_REJECTED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyScrap',
+                "caption":   lang.QUANTITY_SCRAPPED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyMrb',
+                "caption":   lang.QUANTITY_MRB,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyDestroyed',
+                "caption":   lang.QUANTITY_DESTROYED,
             },
             {
                 "alignment": 'center',
