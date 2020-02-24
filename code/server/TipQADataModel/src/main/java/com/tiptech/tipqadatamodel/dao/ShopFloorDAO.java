@@ -1789,18 +1789,20 @@ public class ShopFloorDAO extends BaseDAO {
         if(gHostTransPk != 0) {
             List<GSerialAssign> woSerials = gSerialAssignDao.getGSerialAssignRecords(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit(), serialNums);
             for (GSerialAssign serialDTO : woSerials) {
-                GHostTransDisp gHostTransDisp = new GHostTransDisp();
-                logger.log(Level.DEBUG, "set gHostTransDisp data");
-                gHostTransDisp.setTranstat("R");
-                gHostTransDisp.setModuleCode("SFE");
-                gHostTransDisp.setQuantity(new BigDecimal(1L));
-                gHostTransDisp.setBusinessUnit(operationStepsReq.getBusinessUnit());
-                gHostTransDisp.setQaOrderNumber(operationStepsReq.getWorkOrder());
-                gHostTransDisp.setSerialNum(serialDTO.getSerialnum());
-                gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
-                gHostTransDisp.setgHostTransPk(gHostTransPk);
-                logger.log(Level.DEBUG, "save gHostTransDisp data");
-                inspectionDao.saveGHostTransDisp(gHostTransDisp);
+                if ("T".equals(serialDTO.getFromHost()))  {
+                    GHostTransDisp gHostTransDisp = new GHostTransDisp();
+                    logger.log(Level.DEBUG, "set gHostTransDisp data");
+                    gHostTransDisp.setTranstat("R");
+                    gHostTransDisp.setModuleCode("SFE");
+                    gHostTransDisp.setQuantity(new BigDecimal(1L));
+                    gHostTransDisp.setBusinessUnit(operationStepsReq.getBusinessUnit());
+                    gHostTransDisp.setQaOrderNumber(operationStepsReq.getWorkOrder());
+                    gHostTransDisp.setSerialNum(serialDTO.getSerialnum());
+                    gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
+                    gHostTransDisp.setgHostTransPk(gHostTransPk);
+                    logger.log(Level.DEBUG, "save gHostTransDisp data");
+                    inspectionDao.saveGHostTransDisp(gHostTransDisp);
+                }
             }
         }
     }
