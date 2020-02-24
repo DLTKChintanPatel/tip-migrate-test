@@ -1,4 +1,4 @@
-// LINT_TAG 7D68D867C0B9778041D1921787259A035C0E7356F86BAA156E02350EE643B587
+// LINT_TAG 8EC3EED2433564A9E3DD68607E997C6F554D4D94A90F252AF832054059741A6C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2033,6 +2033,7 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add(Restrictions.eq("component", request.getPartNumber()));
             cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
         cr.add(Restrictions.eq("llComponentBomConfigId", request.getLlComponentBomConfigId()));
+        cr.add(Restrictions.eq("RStatus", "A"));
 //        if(!isNull(request.getHostOrganization())) {
 //            cr.add(Restrictions.eq("hostOrganization", request.getHostOrganization()));
 //        } else {
@@ -2052,7 +2053,7 @@ public class ShopFloorDAO extends BaseDAO {
         if (request.getWarehouse() != null) {
             cr.add(Restrictions.eq("warehouse", request.getWarehouse()));
         }
-        if (request.getPlanningGroup() != null) {
+        if (!isNullorEmpty(request.getPlanningGroup())) {
             cr.add(Restrictions.eq("planningGroup", request.getPlanningGroup()));
         }
         return (List<GWorkOrdersPickList>) cr.list();
