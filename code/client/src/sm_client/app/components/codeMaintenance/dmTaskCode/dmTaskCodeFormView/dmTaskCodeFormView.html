@@ -9,7 +9,7 @@
             </div>
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.record.taskDesc"
+                <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.record.taskDesc" ng-disabled="vm.domain.isScreenReadOnly"
                 ng-change="vm.dataModified()" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group">
@@ -33,7 +33,7 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)" readonly name="none" autocomplete="off">
+                        <input type="text" maxlength="50" class="form-control input-sm" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)" readonly name="none" autocomplete="off">
                     </div>
                 </div>
             </div> 
@@ -41,7 +41,7 @@
         </div>
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div id="" dx-check-box='{value: undifined, onValueChanged: checkBoxToggled}' ng-model="vm.record.appliesToDM" ng-change="vm.dataModified()"></div>&nbsp;<label
+                <div id="" dx-check-box="{value: undifined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToDM" ng-change="vm.dataModified()"></div>&nbsp;<label
                     ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
             </div>
         </div>
@@ -52,11 +52,11 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="row" id="radioset">
                             <div class="col-md-6 col-sm-6">
-                                <input type="radio" id="radio1" name="radio" ng-model="vm.record.taskPlanCompletion" 
+                                <input type="radio" id="radio1" name="radio" ng-model="vm.record.taskPlanCompletion" ng-disabled="vm.domain.isScreenReadOnly"
                                     value="P" ng-change="vm.dataModified()"><label for="radio1">{{vm.vari[0].PRE_APPROVAL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="radio" id="radio2" name="radio" ng-model="vm.record.taskPlanCompletion"
+                                <input type="radio" id="radio2" name="radio" ng-model="vm.record.taskPlanCompletion" ng-disabled="vm.domain.isScreenReadOnly"
                                     value="T" ng-change="vm.dataModified()"><label for="radio1">{{vm.vari[0].POST_APPROVAL}}</label>
                             </div>
                         </div>
