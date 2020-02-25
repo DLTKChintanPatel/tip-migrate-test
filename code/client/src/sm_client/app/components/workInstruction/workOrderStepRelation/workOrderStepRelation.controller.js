@@ -1,4 +1,4 @@
-// LINT_TAG BFF7097E351A6F7FB30C35AB67B3E5617F66F945F940EE6134AF6FE287232F62
+// LINT_TAG 597338F211CC38D8985F39718993F2A57D13D5545B13DF0A29A9217AE5BE1A96
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -212,14 +212,14 @@ class WOOpStepRelController extends WorkInstructionController {
             },
             {
                 "alignment":          'center',
-                "dataField":          'preventIfPriorInComplete',
+                "dataField":          'preventIfPriorIncomplete',
                 "caption":            lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
                 "allowEditing":       false,
                 "cssClass":           'readonly',
                 "dataType":           'boolean',
                 "width":              190,
                 "calculateCellValue": function (data) {
-                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -302,6 +302,26 @@ class WOOpStepRelController extends WorkInstructionController {
             }
         ];
         return columns;
+    }
+
+    preventPriorCompleteForOperationSteps(operationStep) {
+        let preventEdit = false;
+        if (!this.opNewRecord
+            && !this.objectIsEmpty(this.opStepListGridData)
+            && !this.objectIsEmpty(operationStep)
+            && operationStep.stepOrder
+            && this.isTrueValue(operationStep.preventIfPriorIncomplete)) {
+            this.opStepListGridData.forEach(step => {
+                if (step.stepOrder < operationStep.stepOrder && step.operationStatus != 'C') {
+                    preventEdit = true;
+                }
+            });
+        }
+        return preventEdit;
+    }
+
+    isTrueValue(value) {
+        return value && (value === 'T' || value === true);
     }
 
     activate() {
@@ -692,38 +712,32 @@ class WOOpStepRelController extends WorkInstructionController {
                 e.cancel = true;
             }
         };
+        const editableColumns = [
+            "stepOrder",
+            "stepOrderDesc",
+            "stepOrderSub",
+            "operationCode",
+            "operationStatus",
+            "launchExternalType",
+            "opControlOsp",
+            "deptCode",
+            "workCenter",
+            "reworkStep",
+            "reworkType",
+            "operationHours",
+            "altOperation",
+            "priorityOverrideType",
+        ];
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.operationStatus == 'C') {
-                e.component.columnOption("stepOrder", "allowEditing", false);
-                e.component.columnOption("stepOrderDesc", "allowEditing", false);
-                e.component.columnOption("stepOrderSub", "allowEditing", false);
-                e.component.columnOption("operationCode", "allowEditing", false);
-                e.component.columnOption("operationStatus", "allowEditing", false);
-                e.component.columnOption("launchExternalType", "allowEditing", false);
-                e.component.columnOption("opControlOsp", "allowEditing", false);
-                e.component.columnOption("deptCode", "allowEditing", false);
-                e.component.columnOption("workCenter", "allowEditing", false);
-                e.component.columnOption("reworkStep", "allowEditing", false);
-                e.component.columnOption("reworkType", "allowEditing", false);
-                e.component.columnOption("operationHours", "allowEditing", false);
-                e.component.columnOption("altOperation", "allowEditing", false);
-                e.component.columnOption("priorityOverrideType", "allowEditing", false);
+            if (e.data && (e.data.operationStatus == 'C' || this.preventPriorCompleteForOperationSteps(e.data))) {
+                if (e.column && editableColumns.includes(e.column.dataField)) {
+                    e.component.columnOption(e.column.dataField, "allowEditing", false);
+                }
             } else {
-                e.component.columnOption("stepOrder", "allowEditing", true);
-                e.component.columnOption("stepOrderDesc", "allowEditing", true);
-                e.component.columnOption("stepOrderSub", "allowEditing", true);
-                e.component.columnOption("operationCode", "allowEditing", true);
-                e.component.columnOption("operationStatus", "allowEditing", true);
-                e.component.columnOption("launchExternalType", "allowEditing", true);
-                e.component.columnOption("opControlOsp", "allowEditing", true);
-                e.component.columnOption("deptCode", "allowEditing", true);
-                e.component.columnOption("workCenter", "allowEditing", true);
-                e.component.columnOption("reworkStep", "allowEditing", true);
-                e.component.columnOption("reworkType", "allowEditing", true);
-                e.component.columnOption("operationHours", "allowEditing", true);
-                e.component.columnOption("altOperation", "allowEditing", true);
-                e.component.columnOption("priorityOverrideType", "allowEditing", true);
+                if (e.column && editableColumns.includes(e.column.dataField)) {
+                    e.component.columnOption(e.column.dataField, "allowEditing", true);
+                }
             }
             if (self.opRecordedEdited == false) {
                 self.newRec = self.opStepListGridData.indexOf(e.data);
@@ -916,7 +930,9 @@ class WOOpStepRelController extends WorkInstructionController {
         datagrid.selectRows(this.selectedStep, false);
         let params = {
         };
-        openOperationFindForm(this, params, false);
+        if (!this.preventPriorCompleteForOperationSteps(this.selectedStep)) {
+            openOperationFindForm(this, params, false);
+        }
     }
 
     selectOperationFind (rows) {
@@ -1106,10 +1122,12 @@ class WOOpStepRelController extends WorkInstructionController {
         this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
         this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         datagrid.selectRows(this.selectedStep, false);
-        this.findFormLoaded.workCenterFindForm = true;
-        this.timeout(() => {
-            openWorkCenterFindForm(this);
-        }, 0);
+        if (!this.preventPriorCompleteForOperationSteps(this.selectedStep)) {
+            this.findFormLoaded.workCenterFindForm = true;
+            this.timeout(() => {
+                openWorkCenterFindForm(this);
+            }, 0);
+        }
     }
 
     workCenterFindFormGridClickOK(data) {
@@ -1136,10 +1154,12 @@ class WOOpStepRelController extends WorkInstructionController {
         this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
         this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         datagrid.selectRows(this.selectedStep, false);
-        this.findFormLoaded.departmentFindForm = true;
-        this.timeout(() => {
-            openDepartmentFindForm(this);
-        }, 0);
+        if (!this.preventPriorCompleteForOperationSteps(this.selectedStep)) {
+            this.findFormLoaded.departmentFindForm = true;
+            this.timeout(() => {
+                openDepartmentFindForm(this);
+            }, 0);
+        }
     }
 
     departmentFindFormGridClickOK(rows) {

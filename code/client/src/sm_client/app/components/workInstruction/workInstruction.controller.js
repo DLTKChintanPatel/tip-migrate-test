@@ -1,4 +1,4 @@
-// LINT_TAG 133118FACCE44E8D7159C0E059CAE64C20CE9049E6896181689446E5DB40A37D
+// LINT_TAG 70E0D18AB72577A8034E739ED3FC5A9008A31B3A2E4ECAEAD1FD8530487CB4C2
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -203,6 +203,9 @@ class WorkInstructionController extends ComponentController {
     }
 
     getSpecificInstructionList (selectedOpStep, navigate) {
+        if (this.objectIsEmpty(selectedOpStep)) {
+            return;
+        }
         this.clearSpecificInstructionDomain();
         let selectedRecord = this.domain.workInstructions.header;
         let params = {
