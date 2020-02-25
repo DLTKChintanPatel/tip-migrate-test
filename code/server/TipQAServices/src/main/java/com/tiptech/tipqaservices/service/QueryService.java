@@ -1,4 +1,4 @@
-// LINT_TAG DD2FC35AE33765E3EFFC5986C9F22656551F27580B33E3B87A348FB3EA910B5
+// LINT_TAG 323EB90D1E7A1DC8D90C5477FF6CA9B4AC51948CCAD57103050EDEF39C55FA8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -511,8 +511,8 @@ public class QueryService {
         String opGroup = op.getqOpGroupName();
         
         String key = null;
-        if("T".equals(op.getValueAllowed()) && "listtext".equals(op.getValueType())
-                || "choicemulti".equals(op.getValueType())) {
+        if("T".equals(op.getValueAllowed()) && ("listtext".equals(op.getValueType()) || "listtextfind".equals(op.getValueType())
+                || "choicemulti".equals(op.getValueType()))) {
             key = "QB" + extkey;
             if(variables == null) {
                 variables = new HashMap<>();
@@ -1341,7 +1341,7 @@ public class QueryService {
         List vals = curr.getValues();
         String temp = ((vals!=null && !vals.isEmpty()) ? vals.get(0).toString(): "");
         boolean isFirst = true;
-        if("listtext".equals(curr.getOp().getValueType())) {
+        if("listtext".equals(curr.getOp().getValueType()) || "listtextfind".equals(curr.getOp().getValueType())) {
             temp = ":" + key;
             variables.put(key, vals);
         }
