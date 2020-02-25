@@ -1,4 +1,4 @@
-// LINT_TAG 212BBCDD6F7EF674684523D499823CE1DF4ED7E3D9B96C5C2FE14767D7582C88
+// LINT_TAG D73E82A45B674351CEFF8623F847FC3717A3B9D8BF420892F7279D69D3D3E255
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -453,6 +453,134 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         return result;
     }
 
+    private List<Object[]> getHostItemMasters(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                              String viewName, Date lastRan ) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select PART_TIME_STAMP,\n" +
+                " ITEM_TIME_STAMP,\n" +
+                " ITEM_CST_TIME_STAMP,\n" +
+                " PART_NUMBER,\n" +
+                " PART_PLANNER,\n" +
+                " CLASS_CODE,\n" +
+                " PART_REVISION,\n" +
+                " PART_DESC,\n" +
+                " PART_DESC2,  \n" +
+                " PART_BUYER,\n" +
+                " PROD_GROUP,\n" +
+                " COMM_REF_NUM,\n" +
+                " PART_STD_COST,\n" +
+                " INV_CODE,\n" +
+                " FACTORY_CODE,\n" +
+                " SHELF_LIFE,\n" +
+                " TRACE_BY_SERIAL_NUMBER,\n" +
+                " TRACE_BY_LOT_CODE,\n" +
+                " TRACE_BY_DATE_CODE,\n" +
+                " TRACE_BY_RECEIVER_NUMBER, \n" +
+                " UNIT_OF_MEASURE,\n" +
+                " MODEL_NUMBER,\n" +
+                " ITEM_MAKE,\n" +
+                " ITEM_BUY,\n" +
+                " INSP_REQUIRED, \n" +
+                " RI_PLANNING_REQUIRED,\n" +
+                " PART_REVISION_CTRLD,\n" +
+                " HOST_ORGANIZATION from ");
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        if (!agentOptions.companyID.isEmpty()) {
+            sql.append(" AND HOST_ORGANIZATION = :hostOrganizationFilter ");
+        }
+        if (!isNull(lastRan)) {
+            sql.append(" AND (ITEM_TIME_STAMP > :lastRan) ");
+        }
+
+        Session session = null;
+        List<Object[]> hostItemMasters = new ArrayList<>();
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            if (!agentOptions.companyID.isEmpty()) {
+                query.setParameter("hostOrganizationFilter", agentOptions.companyID);
+            }
+            if (!isNull(lastRan)) {
+                String lastRanString = lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            hostItemMasters = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostItemMasters;
+    }
+
+    private void populateDefaultValuesForItemMaster(StgItemMaster stgItemMaster) {
+        stgItemMaster.setTransType("A");
+        stgItemMaster.setrStatus("A");
+        stgItemMaster.setTraceByHeatCode("F");
+        stgItemMaster.setTraceByTraceCode("F");
+        stgItemMaster.setAutoGenSerialNumber("O");
+        stgItemMaster.setItemCfeGfe("F");
+        stgItemMaster.setProprietary("F");
+        stgItemMaster.setTraceByUid("F");
+        stgItemMaster.setTraceByWorkOrder("F");
+        stgItemMaster.setConfigurationRequired("F");
+        stgItemMaster.setPrvntWoCloseOpenIp("F");
+        stgItemMaster.setPrvntWoCloseOpenNc("F");
+        stgItemMaster.setPrvntWoCloseMissingConfig("F");
+        stgItemMaster.setPrvntWoCloseIncompConfig("F");
+        stgItemMaster.setPrvntWoCloseDeviceConfig("F");
+        stgItemMaster.setPrvntWoCloseRoutedQty("F");
+        stgItemMaster.setTimeControlledItem("F");
+        stgItemMaster.setSoftwareRequired("F");
+        stgItemMaster.setHazmatControlled("F");
+        stgItemMaster.setItemType("E");
+        stgItemMaster.setSoftwareType("N");
+        stgItemMaster.setLineReplaceableUnit("N");
+        stgItemMaster.setMslLevel("1");
+        stgItemMaster.setCotsItem("F");
+        stgItemMaster.setExternallyManaged("F");
+        stgItemMaster.setTraceByShelfLife("F");
+    }
+
+    private void populateItemMasterFromView(StgItemMaster stgItemMaster, Object[] queryResult, boolean deltekRevisionInControl) {
+        String partNumber = (String) queryResult[3];
+        stgItemMaster.setHostOrganization(queryResult[27].toString());
+        stgItemMaster.setPartNumber(partNumber);
+        int fieldNo = 4;
+        stgItemMaster.setPartPlanner((String) queryResult[fieldNo++]);
+        stgItemMaster.setClassCode((String) queryResult[fieldNo++]);
+
+        if(deltekRevisionInControl) {
+            fieldNo++;
+            stgItemMaster.setPartRevision(queryResult[26].toString());
+        } else {
+            stgItemMaster.setPartRevision((String) queryResult[fieldNo++]);
+        }
+        stgItemMaster.setPartDesc((String) queryResult[fieldNo++]);
+        fieldNo++;
+        stgItemMaster.setPartBuyer((String) queryResult[fieldNo++]);
+        stgItemMaster.setProdGroup((String) queryResult[fieldNo++]);
+
+        stgItemMaster.setCommRefNum((String) queryResult[fieldNo++]);
+        BigDecimal partStdCost = (BigDecimal) queryResult[fieldNo++];
+        stgItemMaster.setPartStdCost(partStdCost);
+        stgItemMaster.setInvCode((String) queryResult[fieldNo++]);
+        stgItemMaster.setFactoryCode((String) queryResult[fieldNo++]);
+        Long selfLife = Long.valueOf(String.valueOf(queryResult[fieldNo++]));
+        stgItemMaster.setShelfLife(selfLife);
+        stgItemMaster.setTraceBySerialNumber((String) queryResult[fieldNo++]);
+        stgItemMaster.setTraceByLotCode((String) queryResult[fieldNo++]);
+        stgItemMaster.setTraceByDateCode(queryResult[fieldNo++].toString());
+        stgItemMaster.setTraceByReceiverNumber(queryResult[fieldNo++].toString());
+        stgItemMaster.setUnitOfMeasure(queryResult[fieldNo++].toString());
+        stgItemMaster.setModelNumber((String) queryResult[fieldNo++]);
+        stgItemMaster.setItemMake((String) queryResult[fieldNo++]);
+        stgItemMaster.setItemBuy((String) queryResult[fieldNo++]);
+        stgItemMaster.setInspRequired( (String) queryResult[fieldNo++]);
+        stgItemMaster.setRiPlanningRequired((String) queryResult[fieldNo]);
+    }
+
     public Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
@@ -465,34 +593,21 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master filter 'companyID' is empty");
                 return false;
             }
+            String viewName =  "TIPQA_ITEM_MASTER_V";
+            String tableName = "ITEM_MASTER";
 
             Boolean deltekRevisionInControl = agentOptions.revisionControl;
-            String organizationFilter = agentOptions.companyID;
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ITEM_MASTER");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
             lastRan = hostDateObj.getDateModified();
-            StringBuilder sql = new StringBuilder(1024);
-            String viewName =  "TIPQA_ITEM_MASTER_V";
-            sql.append("select * from ");
-            sql.append(viewName);
-            sql.append(" WHERE 1=1 ");
-            if (!agentOptions.companyID.isEmpty()) {
-                sql.append(" AND HOST_ORGANIZATION = :hostOrganizationFilter ");
-            }
-            if (!isNull(lastRan)) {
-                sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
-            }
 
             Date hostRecordDate = null;
             Date currentDate = null;
 
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
-            if (!isNull(sessionFactoryDel)) {
-                Session session = sessionFactoryDel.openSession();
-                try {
-                    SQLQuery query = session.createSQLQuery(sql.toString());
-
+            if(!isNull(sessionFactoryDel)) {
+                try{
                     Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName, agentInfo);
 
                     if (!isMainViewPresent) {
@@ -500,89 +615,22 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
 
-                    if (!agentOptions.companyID.isEmpty()) {
-                        query.setParameter("hostOrganizationFilter", organizationFilter);
-                    }
-                    if (!isNull(lastRan)) {
-                        String lastRanString = lastRunDateFormat.format(lastRan);
-                        query.setParameter("lastRan", lastRanString);
-                    } else {
+                    List<Object[]> hostItemMasters = getHostItemMasters(sessionFactoryDel, agentOptions, viewName, lastRan);
+                    if(isNull(lastRan)) {
                         lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                     }
-
                     currentDate = lastRan;
 
-                    List<Object[]> hostItemMasters = query.list();
                     for (Object[] queryResult : hostItemMasters) {
-
-                        String partNumber = (String) queryResult[4];
+                        String partNumber = (String) queryResult[3];
+                        hostRecordDate = (Date) queryResult[1];
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "ItemMaster record: " + partNumber, logs);
-
                         StgItemMaster stgItemMaster = new StgItemMaster();
-                        stgItemMaster.setHostOrganization(queryResult[28].toString());
-                        stgItemMaster.setPartNumber(partNumber);
-                        hostRecordDate = (Date) queryResult[0];
-                        int fieldNo = 5;
-                        stgItemMaster.setPartPlanner((String) queryResult[fieldNo++]);
-                        stgItemMaster.setClassCode((String) queryResult[fieldNo++]);
-
-                        if(deltekRevisionInControl) {
-                            fieldNo++;
-                            stgItemMaster.setPartBuyer(queryResult[27].toString());
-                        } else {
-                            stgItemMaster.setPartRevision((String) queryResult[fieldNo++]);
-                        }
-                        stgItemMaster.setPartDesc((String) queryResult[fieldNo++]);
-                        fieldNo++;
-                        stgItemMaster.setPartBuyer((String) queryResult[fieldNo++]);
-                        stgItemMaster.setProdGroup((String) queryResult[fieldNo++]);
-
-                        stgItemMaster.setCommRefNum((String) queryResult[fieldNo++]);
-                        BigDecimal partStdCost = (BigDecimal) queryResult[fieldNo++];
-                        stgItemMaster.setPartStdCost(partStdCost);
-                        stgItemMaster.setInvCode((String) queryResult[fieldNo++]);
-                        stgItemMaster.setFactoryCode((String) queryResult[fieldNo++]);
-                        Short selfLife = (Short) queryResult[fieldNo++];
-                        stgItemMaster.setShelfLife(selfLife.longValue());
-                        stgItemMaster.setTraceBySerialNumber((String) queryResult[fieldNo++]);
-                        stgItemMaster.setTraceByLotCode((String) queryResult[fieldNo++]);
-                        stgItemMaster.setTraceByDateCode(queryResult[fieldNo++].toString());
-                        stgItemMaster.setTraceByShelfLife("F");  // default F
-                        stgItemMaster.setTraceByReceiverNumber(queryResult[fieldNo++].toString());
-                        stgItemMaster.setUnitOfMeasure(queryResult[fieldNo++].toString());
-                        stgItemMaster.setModelNumber((String) queryResult[fieldNo++]);
-                        stgItemMaster.setItemMake((String) queryResult[fieldNo++]);
-                        stgItemMaster.setItemBuy((String) queryResult[fieldNo++]);
-                        stgItemMaster.setInspRequired( (String) queryResult[fieldNo++]);
-                        stgItemMaster.setRiPlanningRequired((String) queryResult[fieldNo++]);
-
-                        stgItemMaster.setTransType("A");
-                        stgItemMaster.setrStatus("A");
-                        stgItemMaster.setTraceByHeatCode("F");
-                        stgItemMaster.setTraceByTraceCode("F");
-                        stgItemMaster.setAutoGenSerialNumber("O");
-                        stgItemMaster.setItemCfeGfe("F");
-                        stgItemMaster.setProprietary("F");
-                        stgItemMaster.setTraceByUid("F");
-                        stgItemMaster.setTraceByWorkOrder("F");
-                        stgItemMaster.setConfigurationRequired("F");
-                        stgItemMaster.setPrvntWoCloseOpenIp("F");
-                        stgItemMaster.setPrvntWoCloseOpenNc("F");
-                        stgItemMaster.setPrvntWoCloseMissingConfig("F");
-                        stgItemMaster.setPrvntWoCloseIncompConfig("F");
-                        stgItemMaster.setPrvntWoCloseDeviceConfig("F");
-                        stgItemMaster.setPrvntWoCloseRoutedQty("F");
-                        stgItemMaster.setTimeControlledItem("F");
-                        stgItemMaster.setSoftwareRequired("F");
-                        stgItemMaster.setHazmatControlled("F");
-                        stgItemMaster.setItemType("E");
-                        stgItemMaster.setSoftwareType("N");
-                        stgItemMaster.setLineReplaceableUnit("N");
-                        stgItemMaster.setMslLevel("1");
-                        stgItemMaster.setCotsItem("F");
-                        stgItemMaster.setExternallyManaged("F");
+                        populateItemMasterFromView(stgItemMaster,queryResult, deltekRevisionInControl);
+                        populateDefaultValuesForItemMaster(stgItemMaster);
                         stgItemMaster.setBusinessUnit(agentInfo.getBusinessUnit());
+
                         stgItemMaster.setHostLastImportDate(dateUtils.getDateTime());
                         stgItemMaster.setHostMrpType(agentInfo.getMrpType());
                         stgItemMaster.setHostLastModifiedDate(hostRecordDate);
@@ -594,13 +642,13 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                    session.close();
                 }
             }
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceDeltekToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaDAO.processAgentItemMaster Exception ", e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
@@ -3178,7 +3226,6 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 agentLog.pushAgentLog(logs, true);
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Department");
-                session.close();
             }
         }
         return  response;
