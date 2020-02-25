@@ -1,4 +1,4 @@
-// LINT_TAG 1E364D30410A2069F6E4492D8FED36A9073E9BED89850BCC5B71D1EAE324FAB8
+// LINT_TAG BFF7097E351A6F7FB30C35AB67B3E5617F66F945F940EE6134AF6FE287232F62
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -643,6 +643,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
                 self.domain.workInstructions.selectedOperationStepIndex = self.selectedStepIndex;
                 self.domain.workInstructions.selectedOperationStep = self.selectedStep;
+                self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep && self.domain.workInstructions.selectedOperationStep.operationStatus == 'C');
                 if (!self.objectIsEmpty(self.opStepListGridData)) {
                     self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
                     self.getSpecificInstructionList(self.selectedStep, false);
@@ -693,6 +694,37 @@ class WOOpStepRelController extends WorkInstructionController {
         };
 
         gridConfig.onCellClick = (e) => {
+            if (e.data && e.data.operationStatus == 'C') {
+                e.component.columnOption("stepOrder", "allowEditing", false);
+                e.component.columnOption("stepOrderDesc", "allowEditing", false);
+                e.component.columnOption("stepOrderSub", "allowEditing", false);
+                e.component.columnOption("operationCode", "allowEditing", false);
+                e.component.columnOption("operationStatus", "allowEditing", false);
+                e.component.columnOption("launchExternalType", "allowEditing", false);
+                e.component.columnOption("opControlOsp", "allowEditing", false);
+                e.component.columnOption("deptCode", "allowEditing", false);
+                e.component.columnOption("workCenter", "allowEditing", false);
+                e.component.columnOption("reworkStep", "allowEditing", false);
+                e.component.columnOption("reworkType", "allowEditing", false);
+                e.component.columnOption("operationHours", "allowEditing", false);
+                e.component.columnOption("altOperation", "allowEditing", false);
+                e.component.columnOption("priorityOverrideType", "allowEditing", false);
+            } else {
+                e.component.columnOption("stepOrder", "allowEditing", true);
+                e.component.columnOption("stepOrderDesc", "allowEditing", true);
+                e.component.columnOption("stepOrderSub", "allowEditing", true);
+                e.component.columnOption("operationCode", "allowEditing", true);
+                e.component.columnOption("operationStatus", "allowEditing", true);
+                e.component.columnOption("launchExternalType", "allowEditing", true);
+                e.component.columnOption("opControlOsp", "allowEditing", true);
+                e.component.columnOption("deptCode", "allowEditing", true);
+                e.component.columnOption("workCenter", "allowEditing", true);
+                e.component.columnOption("reworkStep", "allowEditing", true);
+                e.component.columnOption("reworkType", "allowEditing", true);
+                e.component.columnOption("operationHours", "allowEditing", true);
+                e.component.columnOption("altOperation", "allowEditing", true);
+                e.component.columnOption("priorityOverrideType", "allowEditing", true);
+            }
             if (self.opRecordedEdited == false) {
                 self.newRec = self.opStepListGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes(self.newRec);
