@@ -70,12 +70,12 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
-                                <input type="text" maxlength="81" class="form-control" list="commodityCodeMRUList"
+                                <input type="text" maxlength="81" class="form-control" list="caResponsePenCommodityCodeMRUList"
                                     ng-model="vm.record.caCommodity" capitalize="true" name="none"
                                     autocomplete="off"><span ng-click="vm.openCommodityFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                <datalist id="commodityCodeMRUList">
+                                <datalist id="caResponsePenCommodityCodeMRUList">
                                     <option ng-repeat="mruData in vm.commodityCodeMRUValues" value="{{mruData}}">
                                     </option>
                                 </datalist>

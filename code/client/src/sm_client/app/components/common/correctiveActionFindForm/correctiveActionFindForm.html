@@ -95,8 +95,8 @@
                             <label for="CorrectiveAction">{{vm.vari[0].COMMODITY_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " list="commodityCodeMRUList" ng-model="vm.findForm.commodityCode" name="none" autocomplete="off"><span ng-click="vm.queryCommodityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
-                            <datalist id="commodityCodeMRUList">
+                            <input type="text" class="form-control input-sm " list="caCommodityCodeMRUList" ng-model="vm.findForm.commodityCode" name="none" autocomplete="off"><span ng-click="vm.queryCommodityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
+                            <datalist id="caCommodityCodeMRUList">
                                 <option ng-repeat="mruData in vm.commodityCodeMRUValues" value="{{mruData}}"></option>
                             </datalist>
                         </div>
