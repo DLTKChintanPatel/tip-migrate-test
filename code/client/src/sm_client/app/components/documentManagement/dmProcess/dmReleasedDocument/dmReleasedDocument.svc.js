@@ -1,4 +1,4 @@
-// LINT_TAG 2E390ED9456E25CB2824B8479BD0BD15EC05025B278560E4479FDA1974BE768
+// LINT_TAG F82FF496C5630B9C4AA38554DD5A09E9FA218F7910802CC01986BF54ECE34CB
 'use strict';
 
 class dmReleasedDocumentService {
@@ -23,7 +23,7 @@ class dmReleasedDocumentService {
             {
                 "alignment":    'center',
                 "dataField":    'parentId',
-                "caption":      lang.DOWNLAOD,
+                "caption":      lang.DOWNLOAD,
                 "cellTemplate": (container) => {
                     container.append(self.$compile(`<i class="glyphicon glyphicon-download-alt show-pointer"></i>`)(self.$scope));
                 }

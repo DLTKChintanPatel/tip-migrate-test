@@ -4,7 +4,7 @@
         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
             <div class="row">
                 <div class="col-md-2">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].NC_TYPE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}" ng-mouseenter="vm.openHelpInfo('NC_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_TYPE}}</label>
                 </div>
                 <div class="col-md-2">
                     <input type="text" id="ncTypeFld" class="form-control" maxlength="2" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.ncTypePk  > 0" ng-model="vm.domain.ncType.typeCode" capitalize="true"
@@ -19,12 +19,12 @@
                 </div>
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}">{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}</label>
+                <label class="wrap-lablel" style="width:170px;"  ng-attr-title="{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}">{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}</label>
                 <select class="form-control" ng-model="vm.domain.ncType.typeSrClass" ng-disabled="vm.screenIsViewOnly" style="max-width:80px" ng-options="x for x in vm.prcOptions"
                 ng-change="vm.typeSrClassEdit(vm.domain.ncType.typeSrClass);" ></select>
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
+                <label class="wrap-lablel" style="width:170px;"  ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
                 <input type="number" step="1" class="form-control" ng-model="vm.domain.ncType.typeOrder" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('typeOrder', vm.domain.ncType.typeOrder);" >
             </div>

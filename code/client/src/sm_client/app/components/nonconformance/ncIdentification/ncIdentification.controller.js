@@ -1,4 +1,4 @@
-// LINT_TAG C7DAFB4E7ED7592718F2E150976FC0AD79D88A3D0C2B80644928FB8204D8FA85
+// LINT_TAG D11F2F8DE14904248FF05B1D3F9210711676425BF08DA87E564781FA6F10F104
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -763,6 +763,9 @@ class NcIdentificationController extends NonconformanceController {
             }
             ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             ncRecordParams.serialMaster = this.serialMasterList;
+            if (this.serialMasterList && this.serialMasterList.length > 0) {
+                ncRecordParams.isSerialized = true;
+            }
             if (this.dataService.childNcCreating) {
                 if (this.dataService.priviousState == "app.nonconformance.ncdisposition") {
                     ncRecordParams.createFromDisposition = true;
@@ -4469,6 +4472,9 @@ class NcIdentificationController extends NonconformanceController {
             "modLinkTransactSn": null,
             "modLinkFrom":       null
         };
+        if (!this.serialMasterList || this.serialMasterList == null) {
+            this.serialMasterList = [];
+        }
         this.serialMasterList.push(element);
     }
 

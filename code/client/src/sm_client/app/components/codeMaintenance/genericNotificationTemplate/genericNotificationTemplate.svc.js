@@ -142,6 +142,8 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'CALIBRATION_DUE_DATE', 'displayValue': 'Calibration Due' },
                 { 'displayKey': 'TRANSACTION_DUE_DATE', 'displayValue': 'Transaction Due' },
                 { 'displayKey': 'PM_DUE_DATE', 'displayValue': 'Preventive Maintenance Due' },
+                { 'displayKey': 'CHECKED_OUT_BY', 'displayValue': 'Checked Out By' },
+                { 'displayKey': 'CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Checked Out By Details' },
             ];
         }
         return [];

@@ -110,7 +110,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <select size="15" class="form-control" ng-model="vm.selectedField"
-                            ng-options="field for field in vm.insertFieldList" />
+                            ng-options="field.displayKey as field.displayValue for field in vm.insertFieldList" />
                     </div>
                 </div>
             </div>
