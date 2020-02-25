@@ -1,4 +1,4 @@
-// LINT_TAG A6938EE407CEEBEA13D0FEC1182A673C2611D19236DC0844A4EE6F75D4406D57
+// LINT_TAG BE22B598DD9A5C2D386F7308E8BA8EA67FC490224A494FF8531C8181E364F78F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,7 +69,6 @@ import javax.annotation.PreDestroy;
 
 import java.math.BigDecimal;
 import java.sql.Blob;
-import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -498,6 +497,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
+        
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
@@ -656,12 +657,22 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgItemMaster.setTraceByUid("F");
                         stgItemMaster.setTraceByWorkOrder("F");
                         stgItemMaster.setConfigurationRequired("F");
-                        stgItemMaster.setPrvntWoCloseOpenIp("F");
-                        stgItemMaster.setPrvntWoCloseOpenNc("F");
-                        stgItemMaster.setPrvntWoCloseMissingConfig("F");
-                        stgItemMaster.setPrvntWoCloseIncompConfig("F");
-                        stgItemMaster.setPrvntWoCloseDeviceConfig("F");
-                        stgItemMaster.setPrvntWoCloseRoutedQty("F");
+                        if(!isNull(businessUnit) && "T".equals(businessUnit.getUsePrvntWoDfltInInt())) {
+                            stgItemMaster.setPrvntWoCloseOpenIp(businessUnit.getPrvntWoCloseOpenIp());
+                            stgItemMaster.setPrvntWoCloseOpenNc(businessUnit.getPrvntWoCloseOpenNc());
+                            stgItemMaster.setPrvntWoCloseMissingConfig(businessUnit.getPrvntWoCloseMissingConfig());
+                            stgItemMaster.setPrvntWoCloseIncompConfig(businessUnit.getPrvntWoCloseIncompConfig());
+                            stgItemMaster.setPrvntWoCloseDeviceConfig(businessUnit.getPrvntWoCloseDeviceConfig());
+                            stgItemMaster.setPrvntWoCloseRoutedQty(businessUnit.getPrvntWoCloseRoutedQty());
+                        } else {
+                            stgItemMaster.setPrvntWoCloseOpenIp("F");
+                            stgItemMaster.setPrvntWoCloseOpenNc("F");
+                            stgItemMaster.setPrvntWoCloseMissingConfig("F");
+                            stgItemMaster.setPrvntWoCloseIncompConfig("F");
+                            stgItemMaster.setPrvntWoCloseDeviceConfig("F");
+                            stgItemMaster.setPrvntWoCloseRoutedQty("F");
+                        }
+                        
                         stgItemMaster.setTimeControlledItem("F");
                         stgItemMaster.setSoftwareRequired("F");
                         stgItemMaster.setHazmatControlled("F");
