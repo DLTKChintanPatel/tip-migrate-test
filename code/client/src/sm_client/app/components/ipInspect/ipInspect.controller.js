@@ -1349,44 +1349,47 @@ class IpInspectController extends ComponentController {
             return false;
         }
 
-        if ( this.isSerialized() && this.domain.ipDto.serialList.length < 1 ) {
+        let typeObj = this.getIPType( this.newRec.typeCode );
+
+        if ( this.isSerialized() && this.domain.ipDto.serialList.length < 1 && typeObj && typeObj.forceWoSn == 'T') {
             this.setIpInspectMessage( this.vari[0].SELECT_AT_LEAST_ONE_SN );
             angular.element( "#ipInspectWarn" ).modal( "show" );
             return false;
         }
 
-        if ( this.domain.part ) {
-            if ( this.domain.part.traceByDateCode === 'T' ) {
-                let str = this.doTraceableCheckWarn( "dateCode", this.vari[0].DATE_CODE );
-                if ( str ) {
-                    list = list ? list + ', ' + str : str;
-                }
-            }
-            if ( this.domain.part.traceByHeatCode === 'T' ) {
-                let str = this.doTraceableCheckWarn( "heatCode", this.vari[0].HEAT_CODE );
-                if ( str ) {
-                    list = list ? list + ', ' + str : str;
-                }
-            }
-            if ( this.domain.part.traceByLotCode === 'T' ) {
-                let str = this.doTraceableCheckWarn( "lotCode", this.vari[0].LOT_CODE );
-                if ( str ) {
-                    list = list ? list + ', ' + str : str;
-                }
-            }
-            if ( this.domain.part.traceBySerialNumber === 'T' ) {
-                let str = this.doTraceableCheckWarn( "serialNum", this.vari[0].SERIAL_NUMBER );
-                if ( str ) {
-                    list = list ? list + ', ' + str : str;
-                }
-            }
-            if ( list ) {
-                let str = this.vari[0].TRACEABLE_REQUIRED.replace( "%1%", list );
-                this.setIpInspectMessage( str );
-                angular.element( "#ipInspectWarn" ).modal( "show" );
-                return false;
-            }
-        }
+        //DDD : 39740 - Commenting out as per Jim's design change on the issue. No Part Number Traceability related validation. Instead we will be doing WO related validations
+        // if ( this.domain.part ) {
+        //     if ( this.domain.part.traceByDateCode === 'T' ) {
+        //         let str = this.doTraceableCheckWarn( "dateCode", this.vari[0].DATE_CODE );
+        //         if ( str ) {
+        //             list = list ? list + ', ' + str : str;
+        //         }
+        //     }
+        //     if ( this.domain.part.traceByHeatCode === 'T' ) {
+        //         let str = this.doTraceableCheckWarn( "heatCode", this.vari[0].HEAT_CODE );
+        //         if ( str ) {
+        //             list = list ? list + ', ' + str : str;
+        //         }
+        //     }
+        //     if ( this.domain.part.traceByLotCode === 'T' ) {
+        //         let str = this.doTraceableCheckWarn( "lotCode", this.vari[0].LOT_CODE );
+        //         if ( str ) {
+        //             list = list ? list + ', ' + str : str;
+        //         }
+        //     }
+        //     if ( this.domain.part.traceBySerialNumber === 'T' ) {
+        //         let str = this.doTraceableCheckWarn( "serialNum", this.vari[0].SERIAL_NUMBER );
+        //         if ( str ) {
+        //             list = list ? list + ', ' + str : str;
+        //         }
+        //     }
+        //     if ( list ) {
+        //         let str = this.vari[0].TRACEABLE_REQUIRED.replace( "%1%", list );
+        //         this.setIpInspectMessage( str );
+        //         angular.element( "#ipInspectWarn" ).modal( "show" );
+        //         return false;
+        //     }
+        // }
 
         return true;
     }
