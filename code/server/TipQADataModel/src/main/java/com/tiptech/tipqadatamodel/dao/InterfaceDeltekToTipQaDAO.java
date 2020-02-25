@@ -1,4 +1,4 @@
-// LINT_TAG D73E82A45B674351CEFF8623F847FC3717A3B9D8BF420892F7279D69D3D3E255
+// LINT_TAG 9D745A05017E65827AD499E0908F8873615E90629AE93F170756120A93AFE404
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,7 +74,6 @@ import java.util.StringJoiner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import java.sql.Clob;
 
 import static java.util.Objects.isNull;
 
@@ -343,78 +342,58 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
 
-        DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-        if(agentOptions.companyID.isEmpty()) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Commodity filter 'companyID' is empty");
-            return false;
-        }
-
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
+
+            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+            if(agentOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Commodity filter 'companyID' is empty");
+                return false;
+            }
 
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "COMMODITY");
             lastRan = hostDateObj.getDateModified();
 
-            String viewName = "TIPQA_COMM_CODE_V";
-
-            StringBuilder sql = new StringBuilder(1024);
-            sql.append("select * FROM ");
-            sql.append(viewName);
-            sql.append(" where HOST_ORGANIZATION = :compId ");
-            if (!isNull(lastRan)) {
-                sql.append(" AND (LAST_UPDATE_DATE > :lastRan)");
-            }
-
             Date hostRecordDate = null;
             Date currentDate = null;
-
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
             if (!isNull(sessionFactoryDeltek)) {
-                Session session = sessionFactoryDeltek.openSession();
-                try {
 
+                try {
+                    String viewName = "TIPQA_COMM_CODE_V";
                     Boolean isMainViewPresent = isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
 
                     if (!isMainViewPresent) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Commodity View: " + viewName + " is missing", logs);
-                        session.close();
                         return false;
                     }
 
-                    SQLQuery query = session.createSQLQuery(sql.toString());
-                    if (!isNull(lastRan)) {
-                        String lastRanString =  lastRunDateFormat.format(lastRan);
-                        query.setParameter("lastRan", lastRanString);
-                    } else {
+                    List<Object[]> hostCommodities = getCommodityData(viewName, lastRan, agentOptions, sessionFactoryDeltek);
+
+                    if (isNull(lastRan)) {
                         lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                     }
 
-                    query.setParameter("compId", agentOptions.companyID);
-
                     currentDate = lastRan;
 
-                    List<Object[]> hostCommodities = query.list();
                     for (Object[] queryResult : hostCommodities) {
 
                         String commRefNum = (String) queryResult[0];
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: " + commRefNum, logs);
 
-
                         StgCommCode stgCommodity = new StgCommCode();
+                        stgCommodity.setCommRefNum(commRefNum);
                         stgCommodity.setCommDesc((String) queryResult[1]);
                         stgCommodity.setHostOrganization((String) queryResult[2]);
                         hostRecordDate = (Date) queryResult[3];
-                        stgCommodity.setTransType("A");
-                        stgCommodity.setrStatus("A");
-                        stgCommodity.setCommRefNum(commRefNum);
+
                         stgCommodity.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgCommodity.setHostLastImportDate(dateUtils.getDateTime());
                         stgCommodity.setHostMrpType(agentInfo.getMrpType());
-
                         stgCommodity.setHostLastModifiedDate(hostRecordDate);
-
+                        stgCommodity.setTransType("A");
+                        stgCommodity.setrStatus("A");
 
                         response = stgCommCodeDAO.saveCommodityCode(stgCommodity, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
@@ -423,7 +402,6 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                    session.close();
                 }
             }
 
@@ -436,6 +414,42 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
         }
         return response;
+    }
+
+    private List<Object[]> getCommodityData(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select COMM_REF_NUM, ");
+        sql.append(" COMM_DESC, ");
+        sql.append(" HOST_ORGANIZATION, ");
+        sql.append("TIME_STAMP ");
+        sql.append("FROM ");
+
+        sql.append(viewName);
+        sql.append(" where HOST_ORGANIZATION = :compId ");
+        if (!isNull(lastRan)) {
+            sql.append(" AND (TIME_STAMP > :lastRan)");
+        }
+
+        Session session = null;
+        List<Object[]> result;
+
+        try {
+            session = sessionFactoryDeltek.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            if (!isNull(lastRan)) {
+                String lastRanString =  lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+
+            query.setParameter("compId", agentOptions.companyID);
+            result = query.list();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+
+        return result;
     }
 
     public Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId)
