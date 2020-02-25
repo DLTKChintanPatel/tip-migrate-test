@@ -16,6 +16,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Properties;
@@ -112,6 +113,8 @@ public class DatabaseConnection {
 
         File folder = new File(folderPath);
         File[] listOfFiles = folder.listFiles();
+        Arrays.sort(listOfFiles);
+
         if(!folder.exists()) {
             throw new Exception("Directory Not Found");
         }
