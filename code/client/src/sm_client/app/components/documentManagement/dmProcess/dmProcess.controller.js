@@ -1122,12 +1122,12 @@ class dmProcessController extends ComponentController {
                     //bypass secondary warning and reprocess
                     this.yesAction = () => {
                         angular.element('#warningMessYesNoDm').modal('hide');
-                        this.processDm(true, true);
+                        this.reverseDm(true, true);
                     };
                     //cancel process
                     this.noAction = () => {
                         angular.element('#warningMessYesNoDm').modal('hide');
-                        this.processDm(true, false)
+                        this.reverseDm(true, false)
                         ;
                     };
                     angular.element("#warningMessYesNoDm").modal("show");
@@ -1136,7 +1136,7 @@ class dmProcessController extends ComponentController {
                     //bypass secondary warning and reprocess
                     this.yesAction = () => {
                         angular.element('#warningMessYesNoDm').modal('hide');
-                        this.processDm(true, false)
+                        this.reverseDm(true, false)
                         ;
                     };
                     //cancel process

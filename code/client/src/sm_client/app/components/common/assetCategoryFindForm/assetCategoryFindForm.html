@@ -32,8 +32,8 @@
                             <label for="CaCategory">{{vm.vari[0].CATEGORY}}</label>
                         </div>
                         <div class="col-sm-2 input-group add-on">
-                            <input type="text" maxlength="3" class="form-control input-sm " list="caCategoryMRUList" ng-model="vm.findForm.caCategory" capitalize="true" name="none" autocomplete="off"/>
-                            <datalist id="caCategoryMRUList">
+                            <input type="text" maxlength="3" class="form-control input-sm " list="assetCategoryMRUList" ng-model="vm.findForm.caCategory" capitalize="true" name="none" autocomplete="off"/>
+                            <datalist id="assetCategoryMRUList">
                                 <option ng-repeat="mruData in vm.caCategoryMRUValues" value="{{mruData}}"></option>
                             </datalist>
                         </div>

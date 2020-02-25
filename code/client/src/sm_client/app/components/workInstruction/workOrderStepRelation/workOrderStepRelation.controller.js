@@ -1,4 +1,4 @@
-// LINT_TAG 1E364D30410A2069F6E4492D8FED36A9073E9BED89850BCC5B71D1EAE324FAB8
+// LINT_TAG 597338F211CC38D8985F39718993F2A57D13D5545B13DF0A29A9217AE5BE1A96
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -212,14 +212,14 @@ class WOOpStepRelController extends WorkInstructionController {
             },
             {
                 "alignment":          'center',
-                "dataField":          'preventIfPriorInComplete',
+                "dataField":          'preventIfPriorIncomplete',
                 "caption":            lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
                 "allowEditing":       false,
                 "cssClass":           'readonly',
                 "dataType":           'boolean',
                 "width":              190,
                 "calculateCellValue": function (data) {
-                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -302,6 +302,26 @@ class WOOpStepRelController extends WorkInstructionController {
             }
         ];
         return columns;
+    }
+
+    preventPriorCompleteForOperationSteps(operationStep) {
+        let preventEdit = false;
+        if (!this.opNewRecord
+            && !this.objectIsEmpty(this.opStepListGridData)
+            && !this.objectIsEmpty(operationStep)
+            && operationStep.stepOrder
+            && this.isTrueValue(operationStep.preventIfPriorIncomplete)) {
+            this.opStepListGridData.forEach(step => {
+                if (step.stepOrder < operationStep.stepOrder && step.operationStatus != 'C') {
+                    preventEdit = true;
+                }
+            });
+        }
+        return preventEdit;
+    }
+
+    isTrueValue(value) {
+        return value && (value === 'T' || value === true);
     }
 
     activate() {
@@ -643,6 +663,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
                 self.domain.workInstructions.selectedOperationStepIndex = self.selectedStepIndex;
                 self.domain.workInstructions.selectedOperationStep = self.selectedStep;
+                self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep && self.domain.workInstructions.selectedOperationStep.operationStatus == 'C');
                 if (!self.objectIsEmpty(self.opStepListGridData)) {
                     self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
                     self.getSpecificInstructionList(self.selectedStep, false);
@@ -691,8 +712,33 @@ class WOOpStepRelController extends WorkInstructionController {
                 e.cancel = true;
             }
         };
+        const editableColumns = [
+            "stepOrder",
+            "stepOrderDesc",
+            "stepOrderSub",
+            "operationCode",
+            "operationStatus",
+            "launchExternalType",
+            "opControlOsp",
+            "deptCode",
+            "workCenter",
+            "reworkStep",
+            "reworkType",
+            "operationHours",
+            "altOperation",
+            "priorityOverrideType",
+        ];
 
         gridConfig.onCellClick = (e) => {
+            if (e.data && (e.data.operationStatus == 'C' || this.preventPriorCompleteForOperationSteps(e.data))) {
+                if (e.column && editableColumns.includes(e.column.dataField)) {
+                    e.component.columnOption(e.column.dataField, "allowEditing", false);
+                }
+            } else {
+                if (e.column && editableColumns.includes(e.column.dataField)) {
+                    e.component.columnOption(e.column.dataField, "allowEditing", true);
+                }
+            }
             if (self.opRecordedEdited == false) {
                 self.newRec = self.opStepListGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes(self.newRec);
@@ -884,7 +930,9 @@ class WOOpStepRelController extends WorkInstructionController {
         datagrid.selectRows(this.selectedStep, false);
         let params = {
         };
-        openOperationFindForm(this, params, false);
+        if (!this.preventPriorCompleteForOperationSteps(this.selectedStep)) {
+            openOperationFindForm(this, params, false);
+        }
     }
 
     selectOperationFind (rows) {
@@ -1074,10 +1122,12 @@ class WOOpStepRelController extends WorkInstructionController {
         this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
         this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         datagrid.selectRows(this.selectedStep, false);
-        this.findFormLoaded.workCenterFindForm = true;
-        this.timeout(() => {
-            openWorkCenterFindForm(this);
-        }, 0);
+        if (!this.preventPriorCompleteForOperationSteps(this.selectedStep)) {
+            this.findFormLoaded.workCenterFindForm = true;
+            this.timeout(() => {
+                openWorkCenterFindForm(this);
+            }, 0);
+        }
     }
 
     workCenterFindFormGridClickOK(data) {
@@ -1104,10 +1154,12 @@ class WOOpStepRelController extends WorkInstructionController {
         this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
         this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         datagrid.selectRows(this.selectedStep, false);
-        this.findFormLoaded.departmentFindForm = true;
-        this.timeout(() => {
-            openDepartmentFindForm(this);
-        }, 0);
+        if (!this.preventPriorCompleteForOperationSteps(this.selectedStep)) {
+            this.findFormLoaded.departmentFindForm = true;
+            this.timeout(() => {
+                openDepartmentFindForm(this);
+            }, 0);
+        }
     }
 
     departmentFindFormGridClickOK(rows) {

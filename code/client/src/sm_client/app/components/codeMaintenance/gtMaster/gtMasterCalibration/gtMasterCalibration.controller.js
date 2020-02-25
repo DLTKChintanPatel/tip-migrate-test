@@ -79,6 +79,8 @@ class GTMasterCalibrationController extends GTMasterController {
         } );
 
         this.activate();
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane); 
     }
 
     warningMessOkClick() {
