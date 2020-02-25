@@ -1,4 +1,4 @@
-// LINT_TAG E4B2EC1FFDD5DBF0D7E7F771C53D9F0AE290B926CCE3D27F87724DB3EEF1623F
+// LINT_TAG B4891BDECA6E11978967C493FDBF3850EB9A329F9FB2EA54FAEA741F326AB1B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -141,11 +141,11 @@ public class SupplierPerformanceCaService {
             resultListCaCreated = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.CA_CREATED);
         }
         List<SupplierCaTransaction> resultListLateResponse = new ArrayList<>();
-        if ((!isNull(srSetup.getCaLateFlwPnts()) && srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0)) {
+        if ((!isNull(srSetup.getCaLatePoints()) && srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
             resultListLateResponse = resultListCaCreated;
         }
         List<SupplierCaTransaction> resultListLateAction = new ArrayList<>();
-        if((!isNull(srSetup.getCaLatePoints()) && srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
+        if((!isNull(srSetup.getCaLateFlwPnts()) && srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0)) {
             resultListLateAction = resultListCaCreated;
         }
         List<SupplierCaTransaction> resultListLateActionInTask = new ArrayList<>();

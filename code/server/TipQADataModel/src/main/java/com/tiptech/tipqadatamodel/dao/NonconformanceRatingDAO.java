@@ -1,4 +1,4 @@
-// LINT_TAG 3C0D03C1C888FC4079E598668140E595607F8F3EE14B6AFD6A634E9CD2EEE79C
+// LINT_TAG F0239F19AEBAFBC2CDF03CAB256D95C43DE43FAF0222FF633FCF28AE903A8EC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,7 +51,7 @@ public class NonconformanceRatingDAO {
         sql.append("N.NC_TYPE, N.NC_TYPE_REV, N.BUSINESS_UNIT ");
         sql.append("from NONCONFORM N, NC_TYPE_HIST NT ");
         sql.append("where (N.NC_SUPPLIER in (select V_NUMBER from G_VENDOR where (V_NUMBER = :SUPPLIER or PARENT_V_NUMBER = :SUPPLIER) ");
-        sql.append("and BUSINESS_UNIT in (:BU_MBU_LIST) or BUSINESS_UNIT IN (:CHILD_BU_LIST))) ");
+        sql.append("and (BUSINESS_UNIT in (:BU_MBU_LIST) or BUSINESS_UNIT IN (:CHILD_BU_LIST)))) ");
         
         switch (spSupplierSearch.getCalcType()) {
             case PART_NUMBER:
