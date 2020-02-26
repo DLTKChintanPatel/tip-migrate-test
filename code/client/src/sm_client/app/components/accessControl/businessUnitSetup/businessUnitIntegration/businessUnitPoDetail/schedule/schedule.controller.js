@@ -1,4 +1,4 @@
-// LINT_TAG 3801222054EFEDB25CAB1056B45A77AF0DA90C12DA43B47E84CB180B888B19C
+// LINT_TAG 6382C7B202492B56F09AF809FAAD4AF33F12C55C4A3C2CA8DF2715E2D3986278
 'use strict';
 import $log from 'hlog';
 import businessUnitPoDetail from '../businessUnitPoDetail.controller';
@@ -181,6 +181,23 @@ class scheduleController extends businessUnitPoDetail {
                 this.interfaceServer = [];
             }
         });
+    }
+
+    hourMinuteTimeValidation() {
+        if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes') {
+            if (this.ScheduleIntervalNumber <= 0) {
+                this.ScheduleIntervalNumber = 1;
+            } else if (this.ScheduleIntervalNumber > 2147483647) {
+                this.ScheduleIntervalNumber = 2147483647;
+            }
+        } else if (this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
+            if (this.ScheduleIntervalNumber <= 0) {
+                this.ScheduleIntervalNumber = 1;
+            } else if (this.ScheduleIntervalNumber > 2147483647) {
+                this.ScheduleIntervalNumber = 2147483647;
+            }
+        }
+        this.valueChanged();
     }
 
     refreshDataFields() {

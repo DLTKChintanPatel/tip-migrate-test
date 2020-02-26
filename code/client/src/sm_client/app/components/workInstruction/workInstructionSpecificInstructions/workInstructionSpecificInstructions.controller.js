@@ -1,4 +1,4 @@
-// LINT_TAG B341498641A01827C975C491DA55D45B05A66942F16875F3A25B438617C9335E
+// LINT_TAG 587979A100AAF3FCF1503891B5626A9931D1F08AB1908467B5877783E96AA315
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -180,7 +180,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
         || (this.domain.workInstructions.queryType == 'workOrder'
         && record.workOrder == header.workOrder)
-        && (this.domain.workInstructions.selectedOperationStep && !this.domain.workInstructions.selectedOperationStep.operationStatus == 'C')
+        && (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus != 'C' && this.domain.canEditCurrentOperationStep))
         );
     }
 
