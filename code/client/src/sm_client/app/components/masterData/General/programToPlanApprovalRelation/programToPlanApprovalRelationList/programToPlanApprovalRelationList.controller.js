@@ -1,4 +1,4 @@
-// LINT_TAG 17362430E2FC606612172D80885F00B0D80989C51416B2F8BCFE5DE3600F3755
+// LINT_TAG 89F179FFDE3CC4929B9C8BDCE14DA25773EB5CD0879FE2B8B75AE3CDF286F41A
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
@@ -10,9 +10,8 @@ import {
     gridDoubleClick
 } from '../../../../grid/grid.controller';
 
-class ProgramToPlanApprovalRelationListController extends ProgramToPlanApprovalRelationController
-{
-    constructor(programToPlanApprovalRelationListService, dataService, $state, programToPlanApprovalRelationDomain, $stateParams, $q, $scope, $location, $timeout, programToPlanApprovalRelationService, messageDialogBoxService){
+class ProgramToPlanApprovalRelationListController extends ProgramToPlanApprovalRelationController {
+    constructor(programToPlanApprovalRelationListService, dataService, $state, programToPlanApprovalRelationDomain, $stateParams, $q, $scope, $location, $timeout, programToPlanApprovalRelationService, messageDialogBoxService) {
         super("programToPlanApprovalRelationList", programToPlanApprovalRelationService, dataService, $state, programToPlanApprovalRelationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
@@ -26,7 +25,7 @@ class ProgramToPlanApprovalRelationListController extends ProgramToPlanApprovalR
         $scope.$on('PROGRAM_CODE_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         });
-        
+
         this.loadData();
     }
 
@@ -39,29 +38,30 @@ class ProgramToPlanApprovalRelationListController extends ProgramToPlanApprovalR
         dataGrid.selectRows(this.domain.currentSelectedProgramCodeRecord);
     }
 
-    getProgramCodetListGridConfig(self){
+    getProgramCodetListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.programToPlanApprovalRelationListService.getProgramCodeListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
-
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            superOnContentReady(e);
             this.domain.originalProgramCodeGridData = e.component.getVisibleRows().map(row => row.data);
-            if(self.domain.originalProgramCodeGridData.length > 0){
+            if (self.domain.originalProgramCodeGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.domain.currentSelectedProgramCodeRecord;
-                if(keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))){
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentSelectedProgramCodeRecord = e.component.getSelectedRowsData()[0];
-                } else{
+                } else {
                     e.component.selectRows(this.domain.currentSelectedProgramCodeRecord, false);
                 }
             }
@@ -75,7 +75,7 @@ class ProgramToPlanApprovalRelationListController extends ProgramToPlanApprovalR
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.programtoplanapprovalrelation.programtoplanapprovalrelationformview');
-            }else{
+            } else {
                 this.domain.currentSelectedProgramCodeRecord = e.data;
             }
         };

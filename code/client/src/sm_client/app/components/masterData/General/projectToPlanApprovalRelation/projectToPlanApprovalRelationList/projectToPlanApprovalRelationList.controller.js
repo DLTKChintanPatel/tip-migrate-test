@@ -1,4 +1,4 @@
-// LINT_TAG 8D129391D5E0C607B3B8A72F5C7BB924ABA67B19040E5D61123CEC9EA9AC0D91
+// LINT_TAG 3A7181CE13B5E08CEBBB20957F4C01320E596DB15D30B4F4E6F42089E4086940
 'use strict';
 
 import ProjectToPlanApprovalRelationController from '../projectToPlanApprovalRelation.controller';
@@ -61,8 +61,9 @@ class ProjectToPlanApprovalRelationListController extends ProjectToPlanApprovalR
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
-
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
             this.domain.originalProjectCodeGridData = e.component.getVisibleRows().map(row => row.data);
             if (self.domain.originalProjectCodeGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
