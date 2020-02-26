@@ -5746,22 +5746,25 @@ public class ReceivingInspectionService {
         BigDecimal riRecordQtyScrap = !isNull(riRecord.getQtyScrap()) ? riRecord.getQtyScrap() : BigDecimal.ZERO;
         BigDecimal riRecordQtyDestroyed = !isNull(riRecord.getQtyDestroyed()) ? riRecord.getQtyDestroyed() : BigDecimal.ZERO;
         
-        if(!isNull(oldRecord.getQtyAccepted())) {
-            riRecordQtyAccepted = riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
+        if("F".equals(bu.getSendOnlyCompletedReceiver())) {
+            //send the difference only
+            if(!isNull(oldRecord.getQtyAccepted())) {
+                riRecordQtyAccepted = riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
+            }
+            if(!isNull(oldRecord.getQtyRejected())) {
+                riRecordQtyRejected = riRecordQtyRejected.subtract(oldRecord.getQtyRejected());
+            } 
+            if(!isNull(oldRecord.getQtyMrb())) {
+                riRecordQtyMrb = riRecordQtyMrb.subtract(oldRecord.getQtyMrb());
+            } 
+            if(!isNull(oldRecord.getQtyScrap())) {
+                riRecordQtyScrap = riRecordQtyScrap.subtract(oldRecord.getQtyScrap());
+            } 
+            if(!isNull(oldRecord.getQtyDestroyed())) {
+                riRecordQtyDestroyed = riRecordQtyDestroyed.subtract(oldRecord.getQtyDestroyed());
+            }
         }
-        if(!isNull(oldRecord.getQtyRejected())) {
-            riRecordQtyRejected = riRecordQtyRejected.subtract(oldRecord.getQtyRejected());
-        } 
-        if(!isNull(oldRecord.getQtyMrb())) {
-            riRecordQtyMrb = riRecordQtyMrb.subtract(oldRecord.getQtyMrb());
-        } 
-        if(!isNull(oldRecord.getQtyScrap())) {
-            riRecordQtyScrap = riRecordQtyScrap.subtract(oldRecord.getQtyScrap());
-        } 
-        if(!isNull(oldRecord.getQtyDestroyed())) {
-            riRecordQtyDestroyed = riRecordQtyDestroyed.subtract(oldRecord.getQtyDestroyed());
-        }
-        
+
         //Insert each disposition into seperate row of G_HOST_TRANS
         if(riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0) {
             saveGHostTables(riRecordQtyAccepted, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu);
