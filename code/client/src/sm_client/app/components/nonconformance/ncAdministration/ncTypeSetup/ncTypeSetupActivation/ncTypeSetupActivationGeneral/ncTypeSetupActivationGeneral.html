@@ -4,14 +4,14 @@
         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
             <div class="row">
                 <div class="col-md-2">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}" ng-mouseenter="vm.openHelpInfo('NC_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_TYPE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}"  ng-mouseenter="vm.openHelpInfo('NC_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_TYPE}}</label>
                 </div>
                 <div class="col-md-2">
                     <input type="text" id="ncTypeFld" class="form-control" maxlength="2" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.ncTypePk  > 0" ng-model="vm.domain.ncType.typeCode" capitalize="true"
                     ng-change="vm.domain.setEditedNcType('typeCode', vm.domain.ncType.typeCode);" ng-blur="vm.ncTypeBlur();" name="ncTypeFld" autocomplete="off">
                 </div>
                 <div class="col-md-2">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-6">
                     <input type="text" class="form-control" ng-model="vm.domain.ncType.typeDesc" ng-disabled="vm.screenIsViewOnly" 
@@ -19,22 +19,22 @@
                 </div>
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;"  ng-attr-title="{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}">{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}</label>
+                <label class="wrap-lablel" style="width:170px;"  ng-attr-title="{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}" ng-mouseenter="vm.openHelpInfo('Production_or_Receiving', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}</label>
                 <select class="form-control" ng-model="vm.domain.ncType.typeSrClass" ng-disabled="vm.screenIsViewOnly" style="max-width:80px" ng-options="x for x in vm.prcOptions"
                 ng-change="vm.typeSrClassEdit(vm.domain.ncType.typeSrClass);" ></select>
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;"  ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
+                <label class="wrap-lablel" style="width:170px;"  ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
                 <input type="number" step="1" class="form-control" ng-model="vm.domain.ncType.typeOrder" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('typeOrder', vm.domain.ncType.typeOrder);" >
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}"ng-mouseenter="vm.openHelpInfo('Administrator', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADMINISTRATOR}}</label>
                 <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.ncType.typeAdmin" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('typeAdmin', vm.domain.ncType.typeAdmin);"  name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REPORT_TITLE}}">{{vm.vari[0].REPORT_TITLE}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REPORT_TITLE}}"ng-mouseenter="vm.openHelpInfo('Report_Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPORT_TITLE}}</label>
                 <input type="text" maxlength="70" class="form-control" ng-model="vm.domain.ncType.typeSpecTitle" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('typeSpecTitle', vm.domain.ncType.typeSpecTitle);"  name="none" autocomplete="off">
             </div>
@@ -46,32 +46,32 @@
             <div>
                 <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateSpr" ng-change="vm.activateSprEdit(vm.domain.ncType.activateSpr);"/>
-                <label class="ng-binding">SPR - {{vm.vari[0].SPR}}</label>
+                <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Status_Activation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">SPR - {{vm.vari[0].SPR}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateNca" ng-change="vm.activateNcaEdit(vm.domain.ncType.activateNca);"/>
-                <label class="ng-binding">WCA - {{vm.vari[0].WCA}}</label>
+                <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Status_Activation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">WCA - {{vm.vari[0].WCA}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activatePre" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activatePre" ng-change="vm.activatePreEdit(vm.domain.ncType.activatePre);"/>
-                <label class="ng-binding">WPD - {{vm.vari[0].WPD}}</label>
+                <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Status_Activation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">WPD - {{vm.vari[0].WPD}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activateDis" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateDis" ng-change="vm.activateDisEdit(vm.domain.ncType.activateDis);"/>
-                <label class="ng-binding">WD - {{vm.vari[0].WD}}</label>
+                <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Status_Activation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">WD - {{vm.vari[0].WD}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activateApp" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateApp" ng-change="vm.activateAppEdit(vm.domain.ncType.activateApp)"/>
-                <label class="ng-binding">WA - {{vm.vari[0].WA}}</label>
+                <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Status_Activation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">WA - {{vm.vari[0].WA}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activateCls" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateCls" ng-change="vm.activateClsEdit(vm.domain.ncType.activateCls);"/>
-                <label class="ng-binding">WCL - {{vm.vari[0].WCL}}</label>
+                <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Status_Activation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">WCL - {{vm.vari[0].WCL}}</label>
             </div>
         </fieldset>
     </div>
@@ -79,15 +79,15 @@
         <fieldset class="scheduler-border">
             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}"ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
                 <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.ncType.typeRev" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.ncType.whoModified" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" ng-disabled="true" ng-model="vm.revDate" name="none" autocomplete="off">
             </div>
         </fieldset>
@@ -98,27 +98,27 @@
                 <input type="checkbox" id="moveCcaToCls" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
                 ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T'"
                 ng-model="vm.domain.ncType.moveCcaToCls" ng-change="vm.domain.setEditedNcType('moveCcaToCls', vm.domain.ncType.moveCcaToCls);"/>
-                <label>{{vm.vari[0].NCTYPE_MOVE_CCA_TO_CLS}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Move_Cause_Corr_Act', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_MOVE_CCA_TO_CLS}}</label>
             </div>
             <div>
                 <input type="checkbox" id="printLabels" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.printLabels" ng-change="vm.domain.setEditedNcType('printLabels', vm.domain.ncType.printLabels);"/>
-                <label>{{vm.vari[0].PRINT_LABELS}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Print_Label_Local', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRINT_LABELS}}</label>
             </div>
             <div>
                 <input type="checkbox" id="appliesToMultipleNc" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.appliesToMultipleNc" ng-change="vm.domain.setEditedNcType('appliesToMultipleNc', vm.domain.ncType.appliesToMultipleNc);"/>
-                <label>{{vm.vari[0].NCTYPE_APPLIES_TO_MULTIPLE_NC}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('NC_Type_available_when', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_APPLIES_TO_MULTIPLE_NC}}</label>
             </div>
             <div>
                 <input type="checkbox" id="appliesToMassProcess" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.appliesToMassProcess" ng-change="vm.domain.setEditedNcType('appliesToMassProcess', vm.domain.ncType.appliesToMassProcess);"/>
-                <label>{{vm.vari[0].NCTYPE_APPLIES_TO_MASS_PROCESS}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Allow_Mass_Process_from_NEW_or_WCL', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_APPLIES_TO_MASS_PROCESS}}</label>
             </div>
             <div>
                 <input type="checkbox" id="appliesToMassReverse" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.appliesToMassReverse" ng-change="vm.domain.setEditedNcType('appliesToMassReverse', vm.domain.ncType.appliesToMassReverse);"/>
-                <label>{{vm.vari[0].NCTYPE_APPLIES_TO_MASS_REVERSE}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Allow_Mass_Reverse_from_WCL_to_NEW', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_APPLIES_TO_MASS_REVERSE}}</label>
             </div>
             <div>
                 <input type="checkbox" id="notifyPriorSnPnUsage" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
