@@ -5,9 +5,9 @@
                 <label style="font-size:1.3em;">{{vm.vari[0].DOCUMENT_VIEWER}}</label>
                 <hr class="sqm-hr">
             </div>
-            <div class="col-sm-12 col-md-6 col-lg-6">
+            <div class="col-sm-12 col-md-5 col-lg-6">
             </div>
-            <div class="col-sm-12 col-md-2 col-lg-2">
+            <div class="col-sm-12 col-md-3 col-lg-2">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearAllFields()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.queryApply(vm.vari[0])">{{vm.vari[0].APPLY}}</button>
             </div>
@@ -18,7 +18,7 @@
                 <label for="dMDocumentNumber">{{vm.vari[0].DM_DOC_NUM}}</label>
                 <input class="form-control   input-sm" ng-model="vm.dataObject.dmDocumentNumber" capitalize="true">
                 <label for="identifier">{{vm.vari[0].IDENTIFIER}}</label>
-                <input class="form-control   input-sm" ng-model="vm.dataObject.identifier" capitalize="true">
+                <input class="form-control   input-sm" ng-model="vm.dataObject.identifier">
                 <label for="title">{{vm.vari[0].TITLE}}</label>
                 <input class="form-control   input-sm" ng-model="vm.dataObject.title" capitalize="true">
                 <label for="referenceDocument">{{vm.vari[0].REFERENCE_DOCUMENT}}</label>
@@ -47,12 +47,18 @@
                     <label for="owner">{{vm.vari[0].OWNER}}</label>
                     <input class="form-control   input-sm" ng-model="vm.dataObject.owner" capitalize="true"><span ng-click="vm.openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>    
-                <label for="dateCreated">{{vm.vari[0].DATE_CREATED}}</label>
-                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.dateCreated" capitalize="true">
-                <label for="dateReleased">{{vm.vari[0].DATE_RELEASED}}</label>
-                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.dateReleased" capitalize="true">
-                <label for="datePeriodicReviewDue">{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE}}</label>
-                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.datePeriodicReviewDue" capitalize="true">
+                <label for="dateCreatedFrom">{{vm.vari[0].DATE_CREATED_FROM}}</label>
+                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.dateCreatedFrom" >
+                <label for="dateCreatedTo">{{vm.vari[0].DATE_CREATED_TO_FULL}}</label>
+                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.dateCreatedTo" >
+                <label for="dateReleasedFrom">{{vm.vari[0].DATE_RELEASED_FROM}}</label>
+                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.dateReleasedFrom" >
+                <label for="dateReleasedTo">{{vm.vari[0].DATE_RELEASED_TO}}</label>
+                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.dateReleasedTo" >
+                <label for="docReviewDateFrom">{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE_FROM}}</label>
+                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.docReviewDateFrom" >
+                <label for="docReviewDateTo">{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE_TO}}</label>
+                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.docReviewDateTo" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <div class="has-feedback">

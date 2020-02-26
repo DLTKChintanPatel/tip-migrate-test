@@ -89,11 +89,11 @@ class documentViewerListService {
                 "dataField": 'owner',
                 "caption":   lang.OWNER
             },
-            {
-                "alignment": "center",
-                "dataField": 'dateReleased',
-                "caption":   lang.DOCUMENT_RELEASED
-            },
+            // {
+            //     "alignment": "center",
+            //     "dataField": 'dateReleased',
+            //     "caption":   lang.DOCUMENT_RELEASED
+            // },
             {
                 "alignment": "center",
                 "dataField": '', // NEED TO FIND

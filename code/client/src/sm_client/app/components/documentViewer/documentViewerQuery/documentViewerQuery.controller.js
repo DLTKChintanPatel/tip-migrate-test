@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
 import GridController from '../../grid/grid.controller';
+import moment from 'moment';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -247,6 +248,34 @@ class DocumentViewerQueryController extends DocumentViewerController {
     }
 
     setBaseParams() {
+        let dateCreateFrom = angular.copy(this.dataObject.dateCreatedFrom);
+        let dateCreateTo = angular.copy(this.dataObject.dateCreatedTo);
+        let dateReleasedFrom = angular.copy(this.dataObject.dateReleasedFrom);
+        let dateReleasedTo = angular.copy(this.dataObject.dateReleasedTo);
+        let docReviewDateFrom = angular.copy(this.dataObject.docReviewDateFrom);
+        let docReviewDateTo = angular.copy(this.dataObject.docReviewDateTo);
+
+        if (dateCreateFrom && !dateCreateTo) {
+            dateCreateTo = dateCreateFrom;
+        } else if (!dateCreateFrom && dateCreateTo) {
+            dateCreateFrom = dateCreateTo;
+        }
+
+        if (dateReleasedFrom && !dateReleasedTo) {
+            dateReleasedTo = dateReleasedFrom;
+        } else if (!dateReleasedFrom && dateReleasedTo) {
+            dateReleasedFrom = dateReleasedTo;
+        }
+
+        if (docReviewDateFrom && !docReviewDateTo) {
+            docReviewDateTo = docReviewDateFrom;
+        } else if (!docReviewDateFrom && docReviewDateTo) {
+            docReviewDateFrom = docReviewDateTo;
+        }
+
+        dateCreateTo = dateCreateTo ? moment(new Date(dateCreateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
+        dateReleasedTo = dateReleasedTo ? moment(new Date(dateReleasedTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
+        docReviewDateTo = docReviewDateTo ? moment(new Date(docReviewDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
         return {
             "loginId":            this.userData.loginId ? this.userData.loginId : null,
             "businessUnit":       this.userData.businessUnit ? this.userData.businessUnit : null,
@@ -260,9 +289,12 @@ class DocumentViewerQueryController extends DocumentViewerController {
             "customerNumber":     this.dataObject.customer ? this.dataObject.customer : null,
             "docAuthor":          this.dataObject.author ? this.dataObject.author : null,
             "owner":              this.dataObject.owner ? this.dataObject.owner : null,
-            "dateCreate":         this.dataObject.dateCreated ? this.dataObject.dateCreated : null,
-            "dateReleased":       this.dataObject.dateReleased ? this.dataObject.dateReleased : null,
-            "docReviewDate":      this.dataObject.datePeriodicReviewDue ? this.dataObject.datePeriodicReviewDue : null,
+            "dateCreateTo":       dateCreateTo || null,
+            "dateCreateFrom":     dateCreateFrom || null,
+            "dateReleasedTo":     dateReleasedTo || null,
+            "dateReleasedFrom":   dateReleasedFrom || null,
+            "docReviewDateTo":    docReviewDateTo || null,
+            "docReviewDateFrom":  docReviewDateFrom || null,
             "factoryCode":        this.dataObject.factoryCode ? this.dataObject.factoryCode : null,
             "location":           this.dataObject.locationCode ? this.dataObject.locationCode : null,
             "programCode":        this.dataObject.programCode ? this.dataObject.programCode : null,
