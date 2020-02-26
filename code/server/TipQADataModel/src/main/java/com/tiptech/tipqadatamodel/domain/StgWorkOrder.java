@@ -36,6 +36,7 @@ public class StgWorkOrder extends StgMasterBase {
     private String planningGroup;
     private String mrpRouteRev;
     private String alternate;
+    private String lotCode;
 
     public StgWorkOrder() {
     }
@@ -313,6 +314,15 @@ public class StgWorkOrder extends StgMasterBase {
         return alternate;
     }
 
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+
+    
     public void setAlternate(String alternate) {
         this.alternate = alternate;
     }
