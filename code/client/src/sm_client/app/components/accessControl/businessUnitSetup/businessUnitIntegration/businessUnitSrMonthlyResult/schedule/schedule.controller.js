@@ -1,4 +1,4 @@
-// LINT_TAG D31DCFDE4D9FACA9AECF5E20CF940A3C2F4812F7FBEB122A94427B5C08543456
+// LINT_TAG 3A0508AB5A7D821FBA9C23F97DA90BDEBC0B0BBD9774FBE9C879E2730EE845CE
 'use strict';
 import $log from 'hlog';
 import businessUnitSrMonthlyResult from '../businessUnitSrMonthlyResult.controller';
@@ -179,6 +179,23 @@ class scheduleController extends businessUnitSrMonthlyResult {
                 this.interfaceServer = [];
             }
         });
+    }
+
+    hourMinuteTimeValidation() {
+        if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes') {
+            if (this.ScheduleIntervalNumber <= 0) {
+                this.ScheduleIntervalNumber = 1;
+            } else if (this.ScheduleIntervalNumber > 2147483647) {
+                this.ScheduleIntervalNumber = 2147483647;
+            }
+        } else if (this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
+            if (this.ScheduleIntervalNumber <= 0) {
+                this.ScheduleIntervalNumber = 1;
+            } else if (this.ScheduleIntervalNumber > 2147483647) {
+                this.ScheduleIntervalNumber = 2147483647;
+            }
+        }
+        this.valueChanged();
     }
 
     refreshDataFields() {

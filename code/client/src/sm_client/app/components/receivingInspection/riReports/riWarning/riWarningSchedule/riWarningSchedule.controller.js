@@ -1,4 +1,4 @@
-// LINT_TAG 5F613E92D4D717A2B7606EB56AFCA91F73CCA36AF046145BF2C36CB4689E1AEB
+// LINT_TAG 44BC232A07195F7B3946C94042A1180C82E24FF9175544A6EE3B0348B8FD9C2E
 'use strict';
 import $log from 'hlog';
 import RiWarningController from '../riWarning.controller';
@@ -52,13 +52,13 @@ class RiWarningScheduleController extends RiWarningController {
     }
 
     convertScheduleTimeToString() {
-        if (this.OriginalTRIWarningOptions.ScheduleType == 'Daily' && this.ScheduleTime) {
+        if (this.tRIWarningOptions.ScheduleType == 'Daily' && this.ScheduleTime) {
             return this.convertTimeToString();
-        } else if (this.OriginalTRIWarningOptions.ScheduleType == 'Weekly') {
+        } else if (this.tRIWarningOptions.ScheduleType == 'Weekly') {
             return '' + this.daysList.indexOf(this.ScheduleDay) + ((this.ScheduleTime) ? (':' + this.convertTimeToString()) : '');
-        } else if (this.OriginalTRIWarningOptions.ScheduleType == 'Monthly') {
+        } else if (this.tRIWarningOptions.ScheduleType == 'Monthly') {
             return '' + this.ScheduleDate + ((this.ScheduleTime) ? (':' + this.convertTimeToString()) : '');
-        } else if (this.OriginalTRIWarningOptions.ScheduleType != 'Daily') {
+        } else if (this.tRIWarningOptions.ScheduleType != 'Daily') {
             return '' + this.ScheduleIntervalNumber;
         } else {
             return '';
@@ -77,7 +77,7 @@ class RiWarningScheduleController extends RiWarningController {
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.OriginalTRIWarningOptions.ScheduleType == 'Monthly') {
                 let i = 0;
-                this.ScheduleDay = Number.parseInt(timeList[i++]);
+                this.ScheduleDate = Number.parseInt(timeList[i++]);
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.OriginalTRIWarningOptions.ScheduleType != 'Daily') {
                 this.ScheduleDay = '';
@@ -235,6 +235,23 @@ class RiWarningScheduleController extends RiWarningController {
                     this.getAgentDetailRiWarningSchedule();
                 }
             });
+    }
+
+    hourMinuteTimeValidation() {
+        if (this.tRIWarningOptions.ScheduleType == 'Minutes') {
+            if (this.ScheduleIntervalNumber <= 0) {
+                this.ScheduleIntervalNumber = 1;
+            } else if (this.ScheduleIntervalNumber > 2147483647) {
+                this.ScheduleIntervalNumber = 2147483647;
+            }
+        } else if (this.tRIWarningOptions.ScheduleType == 'Hours') {
+            if (this.ScheduleIntervalNumber <= 0) {
+                this.ScheduleIntervalNumber = 1;
+            } else if (this.ScheduleIntervalNumber > 2147483647) {
+                this.ScheduleIntervalNumber = 2147483647;
+            }
+        }
+        this.valueChanged();
     }
 }
 
