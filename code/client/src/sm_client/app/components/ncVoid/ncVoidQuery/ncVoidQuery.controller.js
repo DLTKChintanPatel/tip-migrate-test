@@ -20,6 +20,7 @@ class NcVoidQueryController extends NcVoidController {
         this.ncVoidQueryService = ncVoidQueryService;
 
         this.query = this.newQuery();
+        this.allOpenNcStatus();
 
         this.initialize();
         
@@ -68,7 +69,7 @@ class NcVoidQueryController extends NcVoidController {
             },
             {
                 "id": "ncStatus",
-                "elementType": "dropdownMulti",
+                "elementType": "dropdownMultiButtons",
                 "displayLabelID": "NC_STATUS",
                 "showLabel": true,
                 "isVisible": true,
@@ -77,7 +78,10 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "dropdownselection": "statusList",
-                "bindValue": "ncStatus"
+                "bindValue": "ncStatus",
+                "allOpenEventName":  "allOpenNcStatus",
+                "maxlength":         3,
+                "clearEventName":    "clearNcStatus"
             },
             {
                 "id": "ncPn",
@@ -324,6 +328,15 @@ class NcVoidQueryController extends NcVoidController {
         this.query.ncCommodity = rows[0].commRefNum;
     }
 
+    allOpenNcStatus(element) {
+        this.query.ncStatus = this.query.statusList.map(item => item.id);
+        let index = this.query.ncStatus.indexOf('CLS');
+        this.query.ncStatus.splice(index, 1);
+    }
+
+    clearNcStatus(element) {
+        this.query.ncStatus = [];
+    }
 }
 
 export default NcVoidQueryController;
