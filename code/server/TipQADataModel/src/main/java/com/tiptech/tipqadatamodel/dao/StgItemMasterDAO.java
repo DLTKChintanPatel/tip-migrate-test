@@ -1,4 +1,4 @@
-// LINT_TAG 46920A6BF47E69C76108694C8CC0B611DF0D86711342CECCF7B1415CFF79E702
+// LINT_TAG 2B95D6E078E39B9826B5C368BCFDAF0FA092AD8E597052DAA34D9E878133EBFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,6 +93,7 @@ public class StgItemMasterDAO {
             if (tx != null) {
                 tx.rollback();
             }
+            logger.error("StgItemMasterDAO.saveItemMaster Exception : ", e);
             session.close();
             throw e;
         } finally {

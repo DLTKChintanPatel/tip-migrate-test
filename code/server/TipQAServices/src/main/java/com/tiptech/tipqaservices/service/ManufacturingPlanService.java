@@ -1,4 +1,4 @@
-// LINT_TAG D507F727E3FA9A30322754A9A9AFD30844F144F5355611D2C5B5C241651BEBA5
+// LINT_TAG 4658F7D7C706298AFE94611BC348EFF2F0E5296146DCE0AFD718529A25C277CE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -937,6 +937,31 @@ public class ManufacturingPlanService {
                     operationList.add(gOp);
                     captureList.add(customRecords);
                 } else {
+                    //need to bring instructions if plan specific 
+//                    List<SnSpecInstructions> instructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(step.getOperationCode(),
+//                            latestPlan.getPartNumber(), latestPlan.getPartRevision(), latestPlan.getPlanNumber(), latestPlan.getPlanRevision(), businessUnitList); 
+                    GetSpecificInstructiosForPlanRequestDTO specificInstRequest = new GetSpecificInstructiosForPlanRequestDTO();
+                    specificInstRequest.setPlanNumber(latestPlan.getPlanNumber());
+                    specificInstRequest.setPlanRevision(latestPlan.getPlanRevision());
+                    specificInstRequest.setBusinessUnit(latestPlan.getBusinessUnit());
+                    specificInstRequest.setrStatus("A");
+                    GetSpecificInstructiosForPlanResponseDTO specificInstResponse = getSpecificInstructiosForPlan(specificInstRequest);
+                    for(SnSpecInstructions instruction:specificInstResponse.getSpecificInstructionList()) {
+                        if(instruction.getOperationCode().equals(step.getOperationCode()) &&  instruction.getPlanNumber() != null && instruction.getPlanNumber() != 0) {
+                            instruction.setOperationCode(step.getOperationCode());
+                            ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
+                            instructionListRelation.put(instruction.getSpecInstSn(), zNextIdStepSN.getNextId());
+                            instruction.setSpecInstSn(zNextIdStepSN.getNextId());
+                            instruction.setSnSpecInstructionsPk(0);
+                            instruction.setSpecInstRev(1);
+                            instruction.setPlanNumber(req.getPlanNumber());
+                            instruction.setPlanRevision(req.getPlanRevision());
+                            instruction.setPlanApprovalStatus("NEW");
+                            instruction.setWhoModified(userInfo.getLoginId());
+                            instruction.setDateModified(dateUtils.getCurrentDBDate());
+                            instructionList.add(instruction);
+                        }
+                    }
                     step.setGRouteOperationStepsPk(0); // not necessary
                     step.setPlanNumber(req.getPlanNumber());
                     step.setPlanRevision(req.getPlanRevision());
@@ -1935,7 +1960,7 @@ public class ManufacturingPlanService {
         return response;
     }
 
-    public UpdateReadyForApprovalStatusResponseDTO UpdateReadyForApprovalStatus(UpdateReadyForApprovalStatusRequestDTO request) {
+    public UpdateReadyForApprovalStatusResponseDTO UpdateReadyForApprovalStatus(UpdateReadyForApprovalStatusRequestDTO request) throws Throwable {
         UpdateReadyForApprovalStatusResponseDTO response = new UpdateReadyForApprovalStatusResponseDTO();
 
         GPlanAppr gPlanAppr = new GPlanAppr();
@@ -2354,8 +2379,13 @@ public class ManufacturingPlanService {
                        specificInstReadyRequest.setSpecInstSn(specInstRecord.getSpecInstSn());
                        specificInstReadyRequest.setgPlanningApprovalType(request.getgPlanningApprovalType());
                        UpdateReadyForApprovalStatusResponseDTO resp = UpdateReadyForApprovalStatus(specificInstReadyRequest);
-                       //update datasegments
+                       //update datasegments for waiting status
                        updateSnInstructionsDataSegments(resp.getSnSpecInstructionsResponse(), specInstRecord);
+                       // check if status moved to approved
+                       SnSpecInstructions SpecInstApproved = snSpecInstDAO.getSpecificInstructionDetails(specInstRecord.getSpecInstSn(), specInstRecord.getBusinessUnit(), null);
+                       if("APPROVED".equals(SpecInstApproved.getPlanApprovalStatus())) {
+                           updateSnInstructionsDataSegments(SpecInstApproved, resp.getSnSpecInstructionsResponse());
+                       }
                        if(resp != null && resp.getgPlanApprResponse() != null && !"APPROVED".equals(resp.getgPlanApprResponse().getPlanApprovalStatus())) {
                             responseMessage = "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST";
                        }

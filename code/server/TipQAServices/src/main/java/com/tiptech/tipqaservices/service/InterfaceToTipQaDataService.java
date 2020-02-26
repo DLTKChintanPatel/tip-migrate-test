@@ -1,4 +1,4 @@
-// LINT_TAG 7015A0EB8377A620D4CCD55DC88D52E9D0DD41BFBE9C687AF6CC4C6A8B97B05B
+// LINT_TAG 187A13D640112DC5786E099DE116F249B467D43B1F305F426453DA268242CF51
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1826,7 +1826,7 @@ public class InterfaceToTipQaDataService {
                         warehouseToItemRel.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
                         try {
-                            saveResult = warehouseToItemRelDAO.saveOrUpdateWarehouseItemRel(warehouseToItemRel, true);
+                            saveResult = warehouseToItemRelDAO.saveOrUpdateWarehouseItemRel(warehouseToItemRel);
                         } catch (Exception ex) {
                             saveResult = false;
                             errorMessage = ex.getMessage();
