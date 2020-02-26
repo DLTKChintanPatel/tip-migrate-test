@@ -2,7 +2,7 @@
         <div class="row margin-btn-rows">
             <div class="col-md-4 col-sm-4">
                 <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
-                <input type="text" maxlength="10" class="form-control col-md-5 col-sm-5" ng-model="vm.domain.currentSelectedRecord.rptHeader" name="none" autocomplete="off">
+                <input type="text" maxlength="10" class="form-control col-md-5 col-sm-5" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.rptHeader" name="none" autocomplete="off">
             </div>
             <div class="col-sm-5">
                 <div class="pull-right">
