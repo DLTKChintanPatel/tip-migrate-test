@@ -1,4 +1,4 @@
-// LINT_TAG 187A13D640112DC5786E099DE116F249B467D43B1F305F426453DA268242CF51
+// LINT_TAG D289241F43DE134D4963A17B17F64F09B1ED6A8D42B6DBAE75E8713D4205B5BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO;
 import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
 import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
 import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
+import com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO;
 import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
 import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
@@ -169,6 +170,7 @@ import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
+import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
@@ -231,6 +233,7 @@ import java.util.stream.Stream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
@@ -498,6 +501,12 @@ public class InterfaceToTipQaDataService {
     
     @Autowired
     private NotificationTemplateService notificationTemplateService;
+    
+    @Autowired
+    private StgReceiverStockDAO stgReceiverStockDAO;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -5802,5 +5811,158 @@ public class InterfaceToTipQaDataService {
         gWarehouse.setAutoCompleteReceiver("F");
         gWarehouse.setCostpointLeftpadRisn("F");
         warehouseDAO.saveOrUpdateWarehouseRecord(gWarehouse, true); 
+    }
+
+    public Boolean processAgentReceiverStock(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver Stock");
+            List<StgReceiverStock> stgReceiverStockList = stgReceiverStockDAO.getStgReceiverStockList(businessUnit, "A");
+            for(StgReceiverStock stgReceiverStock : stgReceiverStockList){
+                String errorMessage = null;
+                RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(stgReceiverStock.getReceiverNum(), stgReceiverStock.getBusinessUnit());
+                if(riRecord == null){
+                    errorMessage = "IRT-01 No Receiver record (RI_RECORD) found for RECEIVER_NUM: "+ stgReceiverStock.getReceiverNum();
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
+                    saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
+                    continue;
+                } 
+                if(!lockRiRecord(riRecord, businessUnit)){
+                    errorMessage = "Cannot Lock Receiver Record for Update. Business Unit = " + stgReceiverStock.getBusinessUnit() + 
+                            " Receiver Number = " + stgReceiverStock.getReceiverNum() + " Receiver Stock Seq. = " + stgReceiverStock.getStgReceiverStockId();
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
+                    saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
+                    continue;
+                }
+                if("D".equals(stgReceiverStock.getTransType())){
+                    riRecord.setRStatus("I");
+                } else {
+                    riRecord.setRStatus("A");
+                }
+                if(stgReceiverStock.getQtyStocked() == 0){
+                    errorMessage = "IRT-10 Stock Quantity is zero (RECEIVER_NUM: "+ stgReceiverStock.getReceiverNum() + ")";
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
+                    saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
+                    continue;
+                }
+                boolean setQty = setQtyStockToRiRecord(riRecord, stgReceiverStock, agentInfo, logId, errorMessage, logs);
+                if(!setQty) {
+                    continue;
+                }
+                Boolean saveResult = true;
+                try {
+                    riRecord.setRevision(riRecord.getRevision() + 1);
+                    riRecord.setDateModified(dateUtils.getCurrentDBDate());
+                    riRecord.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    riRecordDAO.UpdateSIRecord(riRecord);
+                } catch (Exception e){
+                    saveResult = false;
+                    errorMessage = e.getMessage();
+                    logger.error(e);
+                }
+                unlockRiRecord(riRecord, businessUnit);
+                stgReceiverStock.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                saveStgReceiverStock(stgReceiverStock, false, saveResult, errorMessage, agentInfo, logId, logs);
+            }
+            response = true;
+        }
+        catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentReceiver Exception: " + e.getMessage(), stackTrace);
+            logger.error(e);
+
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+        }
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Receiver Stock");
+        return  response;
+    }
+    
+    private boolean setQtyStockToRiRecord(RiRecord riRecord, StgReceiverStock stgReceiverStock, AgentInfoDTO agentInfo, long logId, String errorMessage, List<AgentLogDTO> logs) {
+        boolean response = true;
+        long riQtyStocked = (riRecord.getQtyStocked() != null) ? riRecord.getQtyStocked().longValue() : 0;
+        long updatedRiQtyStocked;
+        if("I".equals(riRecord.getRStatus())){
+            updatedRiQtyStocked = riQtyStocked - stgReceiverStock.getQtyStocked();
+            if(updatedRiQtyStocked >= 0){
+                riRecord.setQtyStocked(BigDecimal.valueOf(updatedRiQtyStocked));
+            } else {
+                errorMessage = "IRT-11 Quantity in Stock can not be less than zero (RECEIVER_NUM: " + stgReceiverStock.getReceiverNum() + ")";
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
+                try {
+                    saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
+                } catch(Exception e){
+                    logger.error(e);
+                } finally {
+                    response = false;
+                }
+            }
+        } else if("A".equals(riRecord.getRStatus())){
+            long riQtyAccepted = (riRecord.getQtyAccepted() != null) ? riRecord.getQtyAccepted().longValue() : 0;
+            if(riQtyAccepted > 0){
+                if(riQtyAccepted >= riQtyStocked + stgReceiverStock.getQtyStocked()){
+                    updatedRiQtyStocked = riQtyStocked + stgReceiverStock.getQtyStocked();
+                    riRecord.setQtyStocked(BigDecimal.valueOf(updatedRiQtyStocked));
+                } else {
+                    errorMessage = "IRT-12 Quantity in Stock can not be greater than Accepted Quantity (RECEIVER_NUM: " + stgReceiverStock.getReceiverNum() + ")";
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
+                    try {
+                        saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
+                    } catch(Exception e) {
+                        logger.error(e);
+                    } finally {
+                        response = false;
+                    }
+                }
+            } else {
+                errorMessage = "IRT-13 Quantity in Stock can not be updated due to insufficient Accepted Quantity on the Receiver (RECEIVER_NUM: " 
+                        + stgReceiverStock.getReceiverNum() + ")";
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
+                try {
+                    saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
+                } catch(Exception e){
+                    logger.error(e);
+                } finally {
+                    response = false;
+                }
+            }
+        }
+        return response;
+    }
+    
+    private void saveStgReceiverStock(StgReceiverStock stgReceiverStock, boolean newRecord, boolean saveResult, 
+            String errorMessage, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        
+        try{
+            stgReceiverStock.setrStatus(saveResult ? "C" : "E");
+            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgReceiverStock);
+            stgReceiverStockDAO.saveStgReceiverStock(stgReceiverStock, newRecord, logId, agentInfo, logs);
+        } catch(Exception e){
+            logger.error(e);
+        }
+    }
+    
+    private boolean lockRiRecord (RiRecord riRecord, String businessUnit) {
+        boolean response = false;
+        RecordLockingResponseDTO recordLockResponseDTO = null;
+        try{
+            recordLockResponseDTO = recordLockingService.lockRecord(riRecord.getRisn(), "RI", EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), businessUnit, false);
+            if(recordLockResponseDTO != null) {
+                response = recordLockResponseDTO.isSuccess();
+            }
+        } catch (Exception e){
+            logger.error(e);
+        }
+        return response;
+    }
+    
+    private void unlockRiRecord (RiRecord riRecord, String businessUnit) {
+        try {
+            recordLockingService.unLockRecord(riRecord.getRisn(), "RI", EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), businessUnit);
+        } catch (Exception e){
+            logger.error(e);
+        }
     }
 }

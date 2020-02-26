@@ -1,4 +1,4 @@
-// LINT_TAG 3C3BB69EC1213F026B40C9E682C424351AE8902DAB98EE70C13FAD848BFBC7F9
+// LINT_TAG 860774D172AE68A07C1DB20B5D5831D9084FF37141DE09495E9E2FF5915FE3C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,6 +92,9 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             //and so on...add the rest....
             case INVENTORY:
                 response = processAgentInventory(agentInfo.getBusinessUnit(), agentInfo);
+                break;
+            case RECEIVER_STOCK:
+                response = processAgentReceiverStock(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             default:
                 logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -410,6 +413,23 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentInventory Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        return response;
+    }
+    
+    private Boolean processAgentReceiverStock(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Receiver Stock staging to TipQa",true);
+            response = interfaceToTipQaDAO.processAgentReceiverStock(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Receiver Stock staging to TipQa",true);
+        }
+        catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentReceiver Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
         return response;

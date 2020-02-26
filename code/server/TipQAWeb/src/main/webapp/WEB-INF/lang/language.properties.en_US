@@ -9700,3 +9700,4 @@ ENTER_POSITIVE_ORDER_QTY = Please enter a positive Order Quantity before continu
 DATE_PERIODIC_REVIEW_DUE_FROM = Date Periodic Review Due From
 DATE_PERIODIC_REVIEW_DUE_TO = Date Periodic Review Due To
 DATE_CREATED_TO_FULL = Date Created To
+RECEIVER_STOCK = Receiver Stock
