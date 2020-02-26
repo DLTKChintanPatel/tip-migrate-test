@@ -1,4 +1,4 @@
-// LINT_TAG 4728C998BB67DC14093EA74DAE23FBF494AA41B9325375A48751316C23FF1732
+// LINT_TAG 43515E2ED42CA13F85D81544E630458FF8CE12B55D16050000F31AFFDE9635A2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -711,7 +711,8 @@ class NcApprovalsController extends NonconformanceController {
                     "loginid":            this.userData.loginId,
                     "businessUnit":       this.userData.businessUnit,
                     "responsibleForAppr": this.selectedRowData.presp,
-                    "moduleName":         "NC"
+                    "moduleName":         "NC",
+                    "moduleSn":           this.ncRecord.ncsn,
                 };
                 this.validateApprovedGrp = this.ncApprovalsService.validateApprovedGrp( params )
                     .then( data => {
@@ -787,7 +788,8 @@ class NcApprovalsController extends NonconformanceController {
                 "businessUnit":       this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
                 "userChanged":        true,
-                "moduleName":         "NC"
+                "moduleName":         "NC",
+                "moduleSn":           this.ncRecord.ncsn,
             };
             this.validateApprovedGrp = this.ncApprovalsService.validateApprovedGrp( params )
                 .then( data => {
@@ -894,7 +896,8 @@ class NcApprovalsController extends NonconformanceController {
                     "loginid":            this.userData.loginId,
                     "businessUnit":       this.userData.businessUnit,
                     "responsibleForAppr": this.selectedRowData.presp,
-                    "moduleName":         "NC"
+                    "moduleName":         "NC",
+                    "moduleSn":           this.ncRecord.ncsn,
                 };
                 this.validateApprovedGrp = this.ncApprovalsService.validateApprovedGrp( params )
                     .then( data => {
@@ -970,7 +973,8 @@ class NcApprovalsController extends NonconformanceController {
                 "businessUnit":       this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
                 "userChanged":        true,
-                "moduleName":         "NC"
+                "moduleName":         "NC",
+                "moduleSn":           this.ncRecord.ncsn,
             };
             this.validateApprovedGrp = this.ncApprovalsService.validateApprovedGrp( params )
                 .then( data => {
@@ -1005,7 +1009,8 @@ class NcApprovalsController extends NonconformanceController {
                 "businessUnit":       this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
                 "userChanged":        true,
-                "moduleName":         "NC"
+                "moduleName":         "NC",
+                "moduleSn":           this.ncRecord.ncsn,
             };
             this.validateApprovedGrp = this.ncApprovalsService.validateApprovedGrp( params )
                 .then( data => {

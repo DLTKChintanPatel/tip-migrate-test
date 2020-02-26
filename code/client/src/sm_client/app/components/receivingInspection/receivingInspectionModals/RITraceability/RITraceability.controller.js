@@ -53,7 +53,11 @@ class RITraceabilityController extends ReceivingInspectionController {
             this.riTraceGridData = [];
             this.loadTraceFromHost();
             this.traceability();
-            this.riTraceGridData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : angular.copy(this.domain.modifiedRiIdentRec.transactList);
+            if (this.domain && this.domain.modifiedRiIdentRec) {
+                this.riTraceGridData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : angular.copy(this.domain.modifiedRiIdentRec.transactList);
+            } else {
+                this.riTraceGridData = [];
+            }
             this.populateGridIfMultipleShipment();
             this.timeout(function () {
                 let dataGrid = getGridInstance(self.RTraceabilityGridContainer);
