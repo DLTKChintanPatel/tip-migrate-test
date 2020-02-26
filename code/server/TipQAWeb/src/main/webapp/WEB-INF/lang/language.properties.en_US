@@ -9697,3 +9697,6 @@ GTYPE = Tool Type
 PLEASE_ENTER_A_REASON_FOR_PARTIAL_FAI_BEFORE_CONTINUING = Please enter a reason for Partial FAI before continuing.
 REQUIRED_FIELD_MISSING_FOR_GETTING_PURCHASING_DETAILS = The fields Receiver Number, PO Number, PO Line Number and Release Number should be populated to fetch the Purchasing Detail Information
 ENTER_POSITIVE_ORDER_QTY = Please enter a positive Order Quantity before continuing.
+DATE_PERIODIC_REVIEW_DUE_FROM = Date Periodic Review Due From
+DATE_PERIODIC_REVIEW_DUE_TO = Date Periodic Review Due To
+DATE_CREATED_TO_FULL = Date Created To

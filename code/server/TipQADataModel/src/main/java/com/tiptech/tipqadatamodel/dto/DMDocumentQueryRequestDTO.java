@@ -27,9 +27,12 @@ public class DMDocumentQueryRequestDTO {
     //customer
     private String docAuthor;
     private String owner;
-    private Date dateCreate;
-    private Date dateReleased;
-    private Date docReviewDate;
+    private Date dateCreateFrom;
+    private Date dateCreateTo; 
+    private Date dateReleasedFrom;
+    private Date dateReleasedTo;
+    private Date docReviewDateFrom;
+    private Date docReviewDateTo;
     private String factoryCode;
     private String location;
     private String programCode;
@@ -38,7 +41,7 @@ public class DMDocumentQueryRequestDTO {
     private String project;
     private String priorityRating;
     private String isdocSuperseded;
-    //show Obsolete Document
+    private String isObsoleteDocument;
     private String isFillInTemplate;
     private String partNumber;
     private String customerNumber;
@@ -145,29 +148,55 @@ public class DMDocumentQueryRequestDTO {
         this.owner = owner;
     }
 
-    public Date getDateCreate() {
-        return dateCreate;
+    public Date getDateCreateFrom() {
+        return dateCreateFrom;
     }
 
-    public void setDateCreate(Date dateCreate) {
-        this.dateCreate = dateCreate;
+    public void setDateCreateFrom(Date dateCreateFrom) {
+        this.dateCreateFrom = dateCreateFrom;
     }
 
-    public Date getDateReleased() {
-        return dateReleased;
+    public Date getDateCreateTo() {
+        return dateCreateTo;
     }
 
-    public void setDateReleased(Date dateReleased) {
-        this.dateReleased = dateReleased;
+    public void setDateCreateTo(Date dateCreateTo) {
+        this.dateCreateTo = dateCreateTo;
     }
 
-    public Date getDocReviewDate() {
-        return docReviewDate;
+    public Date getDateReleasedFrom() {
+        return dateReleasedFrom;
     }
 
-    public void setDocReviewDate(Date docReviewDate) {
-        this.docReviewDate = docReviewDate;
+    public void setDateReleasedFrom(Date dateReleasedFrom) {
+        this.dateReleasedFrom = dateReleasedFrom;
     }
+
+    public Date getDateReleasedTo() {
+        return dateReleasedTo;
+    }
+
+    public void setDateReleasedTo(Date dateReleasedTo) {
+        this.dateReleasedTo = dateReleasedTo;
+    }
+
+    public Date getDocReviewDateFrom() {
+        return docReviewDateFrom;
+    }
+
+    public void setDocReviewDateFrom(Date docReviewDateFrom) {
+        this.docReviewDateFrom = docReviewDateFrom;
+    }
+
+    public Date getDocReviewDateTo() {
+        return docReviewDateTo;
+    }
+
+    public void setDocReviewDateTo(Date docReviewDateTo) {
+        this.docReviewDateTo = docReviewDateTo;
+    }
+
+
 
     public String getFactoryCode() {
         return factoryCode;
@@ -288,6 +317,16 @@ public class DMDocumentQueryRequestDTO {
     public void setIsForAttachmentBar(String isForAttachmentBar) {
         this.isForAttachmentBar = isForAttachmentBar;
     }
+
+    public String getIsObsoleteDocument() {
+        return isObsoleteDocument;
+    }
+
+    public void setIsObsoleteDocument(String isObsoleteDocument) {
+        this.isObsoleteDocument = isObsoleteDocument;
+    }
+    
+    
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

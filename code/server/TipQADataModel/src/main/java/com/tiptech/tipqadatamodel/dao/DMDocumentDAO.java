@@ -382,7 +382,12 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( " WHERE (dm_status NOT IN ('OBS', 'VD')) AND \n" );
         } else {
             if (!"T".equals(req.getIsForAttachmentBar())) {
-                sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') OR (dm_status NOT IN ('OBS', 'VD'))) AND \n" );
+                if("T".equals(req.getIsObsoleteDocument())){
+                    sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') AND (dm_status IN ('OBS'))) AND \n" );
+                }
+                else{
+                    sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') OR (dm_status NOT IN ('OBS', 'VD'))) AND \n" );
+                }
             } else {
                 sql.append( " WHERE ");
             }
@@ -434,8 +439,41 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( " AND (D.OWNER = :owner) \n" );
         }
         if ( !StringHelper.isNullorEmpty( req.getDocumentIdentifier() ) ) {
-            sql.append( " AND (UPPER (D.DOCUMENT_IDENTIFIER) = :identifier) \n" );
+            if (req.getDocumentIdentifier().contains("%") || req.getDocumentIdentifier().contains("_")) {
+                sql.append(" AND (D.DOCUMENT_IDENTIFIER  LIKE :identifier) \n");
+            } else {
+                sql.append(" AND (D.DOCUMENT_IDENTIFIER = :identifier) \n");
+            }
         }
+        if ( !StringHelper.isNullorEmpty( req.getDmCategory()) ) {
+            if (req.getDmCategory().contains("%") || req.getDmCategory().contains("_")) {
+                sql.append(" AND (D.dm_category  LIKE :dmCategory) \n");
+            } else {
+                sql.append(" AND (D.dm_category = :dmCategory) \n");
+            }
+        }
+        
+        if ( !isNull( req.getDateCreateFrom()) ) {
+            sql.append( " AND ( d.date_create >= :dateCreateFrom ) \n" );
+        }
+        if ( !isNull( req.getDateCreateTo()) ) {
+            sql.append( " AND ( d.date_create < :dateCreateTo ) \n" );
+        }
+        
+        if ( !isNull( req.getDateReleasedFrom()) ) {
+            sql.append( " AND ( d.date_released >= :dateReleasedFrom ) \n" );
+        }
+        if ( !isNull( req.getDateReleasedTo()) ) {
+            sql.append( " AND ( d.date_released < :dateReleasedTo ) \n" );
+        }
+        
+        if ( !isNull( req.getDocReviewDateFrom()) ) {
+            sql.append( " AND ( d.doc_review_date >= :docReviewDateFrom ) \n" );
+        }
+        if ( !isNull( req.getDocReviewDateTo()) ) {
+            sql.append( " AND ( d.doc_review_date < :docReviewDateTo ) \n" );
+        }
+        
         if ( !StringHelper.isNullorEmpty( req.getAssignedTo()) ) {
             sql.append( " AND ( d.who_resp = :assignedTo ) \n" );
         }
@@ -558,6 +596,31 @@ public class DMDocumentDAO extends BaseDAO {
         if ( !StringHelper.isNullorEmpty( req.getDocumentIdentifier() ) ) {
             query.setParameter( "identifier", req.getDocumentIdentifier() );
         }
+        if ( !StringHelper.isNullorEmpty( req.getDmCategory()) ) {
+            query.setParameter( "dmCategory", req.getDmCategory() );
+        }
+        
+        if ( !isNull( req.getDateCreateFrom()) ) {
+            query.setParameter( "dateCreateFrom", req.getDateCreateFrom() );
+        }
+        if ( !isNull( req.getDateCreateTo()) ) {
+            query.setParameter( "dateCreateTo", req.getDateCreateTo() );
+        }
+        
+        if ( !isNull( req.getDateReleasedFrom()) ) {
+            query.setParameter( "dateReleasedFrom", req.getDateReleasedFrom() );
+        }
+        if ( !isNull( req.getDateReleasedTo() ) ) {
+            query.setParameter( "dateReleasedTo", req.getDateReleasedTo() );
+        }
+        
+        if ( !isNull( req.getDocReviewDateFrom()) ) {
+            query.setParameter( "docReviewDateFrom", req.getDocReviewDateFrom() );
+        }    
+        if ( !isNull( req.getDocReviewDateTo() ) ) {
+            query.setParameter( "docReviewDateTo", req.getDocReviewDateTo() );
+        }
+        
         if ( !StringHelper.isNullorEmpty( req.getDeptNumber() ) ) {
             query.setParameter( "deptNumber", req.getDeptNumber() );
         }
