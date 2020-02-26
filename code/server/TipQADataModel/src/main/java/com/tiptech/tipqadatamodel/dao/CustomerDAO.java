@@ -1,4 +1,4 @@
-// LINT_TAG A81FC109EB1D930805E13181DD8DBF63432C49117515345BBF6AAD2493C57494
+// LINT_TAG BEDB3A810C23527B7579F7A949720B0B43E060AC269AA54E118C6E3CF985D0A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -219,24 +219,19 @@ public class CustomerDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", req.getRStatus()));
-
-        if (!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
-            if (req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains("_")) {
-                detachedCr.add(Restrictions.like("customerNumber", req.getCustomerNumber()));
-            } else {
-                detachedCr.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
-            }
-        }
+        
+        boolean isQueryOnAddressFields = false;
 
         if (!StringHelper.isNullorEmpty(req.getCustomerName())) {
             if (req.getCustomerName().contains("%") || req.getCustomerName().contains("_")) {
-                detachedCr.add(Restrictions.like("customerName2", req.getCustomerName()));
+                cr.add(Restrictions.like("customerName", req.getCustomerName()));
             } else {
-                detachedCr.add(Restrictions.eq("customerName2", req.getCustomerName()));
+                cr.add(Restrictions.eq("customerName", req.getCustomerName()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getCity())) {
+            isQueryOnAddressFields = true;
             if (req.getCity().contains("%") || req.getCity().contains(" ")) {
                 detachedCr.add(Restrictions.like("city", req.getCity()));
             } else {
@@ -245,6 +240,7 @@ public class CustomerDAO {
         }
 
         if (!StringHelper.isNullorEmpty(req.getState())) {
+            isQueryOnAddressFields = true;
             if (req.getState().contains("%") || req.getState().contains(" ")) {
                 detachedCr.add(Restrictions.like("state", req.getState()));
             } else {
@@ -252,15 +248,17 @@ public class CustomerDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(req.getCounty())) {
-            if (req.getCounty().contains("%") || req.getCounty().contains(" ")) {
-                detachedCr.add(Restrictions.like("county", req.getCounty()));
+        if (!StringHelper.isNullorEmpty(req.getCountry())) {
+            isQueryOnAddressFields = true;
+            if (req.getCountry().contains("%") || req.getCountry().contains(" ")) {
+                detachedCr.add(Restrictions.like("country", req.getCountry()));
             } else {
-                detachedCr.add(Restrictions.eq("county", req.getCounty()));
+                detachedCr.add(Restrictions.eq("country", req.getCountry()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getHostAddressId())) {
+            isQueryOnAddressFields = true;
             if (req.getHostAddressId().contains("%") || req.getHostAddressId().contains(" ")) {
                 detachedCr.add(Restrictions.like("hostAddressId", req.getHostAddressId()));
             } else {
@@ -291,9 +289,26 @@ public class CustomerDAO {
                 cr.add(Restrictions.eq("enterpriseIdentifier", req.getEnterpriseIdentifier()));
             }
         }
-
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("customerNumber")));
-        cr.add(Subqueries.propertyIn("customerNumber", detachedCr));
+        
+        if (!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
+            if (req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains("_")) {
+                if(isQueryOnAddressFields){
+                    detachedCr.add(Restrictions.like("customerNumber", req.getCustomerNumber()));
+                } else{
+                    cr.add(Restrictions.like("customerNumber", req.getCustomerNumber()));
+                }
+            } else {
+                if(isQueryOnAddressFields){
+                    detachedCr.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
+                } else{
+                    cr.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
+                }
+            }
+        }
+        if(isQueryOnAddressFields){
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("customerNumber")));
+            cr.add(Subqueries.propertyIn("customerNumber", detachedCr));
+        }
         List<GCustomer> customerData = cr.list();
 
         return customerData;

@@ -1,4 +1,4 @@
-// LINT_TAG 44E48360EBB4B8DB77B898BA0838DE1BDB4DD93293C2F8BA56401F5BD5E56F9D
+// LINT_TAG B971DB928B669552AEFAB228DF5E35D3A77462A5CEB0FCBD3552623A4C995696
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,10 +7,16 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GNotificationDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GNotification;
+import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SendNotificationRequestDTO;
@@ -95,11 +101,40 @@ public class NotificationService {
     BusinessUnitDAO businessUnitDao;
     
     @Autowired
+    InterfaceDAO interfaceDAO;
+    
+    @Autowired
+    UserInfo userInfo;
+    
+    @Autowired
+    AccessControlDAO accessControlDAO;
+    
+    @Autowired
+    GSetupDAO gSetupDAO;
+    
+    @Autowired
     private ConnectionStats connectionStats;
     
     public final long RETRY_LIMIT = 3;
     
     Map<String , Future<SendNotificationResponseDTO>> futures = new HashMap<>();
+    
+    public void sendNotificationForSessionOut(String userName, String businessUnit) {
+        try {
+            GSetup gSetup = gSetupDAO.getGSetup();
+            if(!StringHelper.isNullorEmpty(gSetup.getInactiveUserNotify())) {
+                AcIds acIds = accessControlDAO.getLoginId(gSetup.getInactiveUserNotify());
+                if(acIds != null && !StringHelper.isNullorEmpty(acIds.getEmail())) {
+                    String emailSubject = "Session Timed out for user : " + userName;
+                    String emailBody = "The session has been timed our for User: " + userName + ", BU: " + businessUnit + ", At: " + dateUtils.getCurrentDBDate();
+                    sendEmail(emailSubject, emailBody, acIds.getEmail(), businessUnit);
+                }
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            logger.error(ex);
+        }
+    }
 
     public GNotificationCreateUpdateResponseDTO createOrUpdateNotification( GNotificationCreateUpdateRequestDTO request ) throws SQLException, Exception {
         GNotificationCreateUpdateResponseDTO response = new GNotificationCreateUpdateResponseDTO();
@@ -166,6 +201,26 @@ public class NotificationService {
             }
         }
         return response;
+    }
+    
+    public void sendEmail(String emailSubject, String emailBody, String toEmail, String businessUnit) throws Exception {
+        try {
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(businessUnit, "CRONS", "EMAIL", "CRONS");
+            TEmailOptions emailOptions = new TEmailOptions();
+            if(agentInfo != null && agentInfo.getAgentOptions() != null
+                    && agentInfo.getAgentOptions().tEmailOptions != null) {
+                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+            }
+            NotificationService.sendHTMLEmail(NotificationService.createEmailSession(emailOptions.smtpServer,
+                    emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
+                    emailOptions.smtpUserName,
+                    emailOptions.decryptPassword(emailOptions.smtpPwd),
+                    Boolean.parseBoolean(emailOptions.smtpUserAuth),
+                    Boolean.parseBoolean(emailOptions.smtpUseTLS)),
+                    emailOptions.smtpUserName, emailOptions.smtpUserName, toEmail, "", emailSubject, emailBody, dateUtils.getCurrentDBDate());
+        } catch (Exception e) {
+            throw e;
+        }
     }
     
     public SendNotificationResponseDTO sendNotification( SendNotificationRequestDTO request ) throws SQLException, Exception {

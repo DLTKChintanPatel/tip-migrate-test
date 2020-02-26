@@ -1,4 +1,4 @@
-// LINT_TAG AAE382B7F7D8E65428D755DBCC8759DB60FB6923C70BED780ADAA4B65079631
+// LINT_TAG 590C0C07B0E0F98E2B5B749489FB01C5DB46CAB332CDC4E890A2A8BA5CD3D7E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,23 +7,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GContract;
-import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
-import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -32,6 +18,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "ContractDAO")
 public class ContractDAO extends BaseDAO {
+    
+    /*@Autowired
+    private ProjectAccess projectAccess;
 
     @Transactional
     public GContract getContract(String aContract, String businessUnit, List<String> businessUnits) {
@@ -112,12 +101,8 @@ public class ContractDAO extends BaseDAO {
                                 sql.append( " (PROJECT = :project) AND \n" );
                             }                           
                         }
-
-                        sql.append("  (   project NOT IN\n" +
-                        "               (SELECT PROJECT\n" +
-                        "                      FROM G_PROJECT_ID_REL\n" +
-                        "                     WHERE (LOGINID = :loginid) AND (BUSINESS_UNIT IN :businessUnits))\n" +
-                        "            OR (project IS NULL))\n" );
+                        sql.append( " 1 = 1 \n" );
+                        sql.append(projectAccess.createProjectSQL("PROJECT", gContract.getLoginId(), gContract.getBusinessUnit(), true) );
                         if(!isNullorEmpty(gContract.getContract())){
                             if(gContract.getContract().contains("%") || gContract.getContract().contains("_")) {
                                 sql.append(" AND (CONTRACT LIKE :contract)\n" );
@@ -154,7 +139,7 @@ public class ContractDAO extends BaseDAO {
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.addEntity(GContract.class);
-            query.setParameter("loginid", gContract.getLoginId());
+//            query.setParameter("loginid", gContract.getLoginId());
             
             if(!isNullorEmpty(gContract.getProject())){
                 query.setParameter("project", gContract.getProject());
@@ -185,13 +170,13 @@ public class ContractDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<GContract> getProjectCodesPerModule(List<String> businessUnitList, FindFormProjectListRequestDTO req){
+    public List<GContract> getProjectCodesPerModule(List<String> businessUnitList, FindFormProjectListRequestDTO req, String loginId, String projectAccess){
         Session session = sessionFactory.getCurrentSession();
         
-        return getProjectCodesPerModule(session, businessUnitList, req);
+        return getProjectCodesPerModule(session, businessUnitList, req, loginId, projectAccess);
     }
     
-    public List<GContract> getProjectCodesPerModule(Session session, List<String> businessUnitList, FindFormProjectListRequestDTO req){
+    public List<GContract> getProjectCodesPerModule(Session session, List<String> businessUnitList, FindFormProjectListRequestDTO req, String loginId, String projectAccess){
         
         Criteria cr = session.createCriteria(GContract.class);
         
@@ -257,7 +242,21 @@ public class ContractDAO extends BaseDAO {
             }
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("project")));
             cr.add(Subqueries.propertyIn("project", detachedCr));            
-        }        
+        }
+
+        if (!isNullorEmpty(loginId) && !isNullorEmpty(projectAccess)) {
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(GProjectIdRel.class);
+            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+            detachedCr.add(Restrictions.eq("loginid", loginId));
+            
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("project")));
+            if ("D".equals(projectAccess)) {
+                cr.add(Subqueries.propertyNotIn("project", detachedCr));
+            } else if ("A".equals(projectAccess)) {
+                cr.add(Subqueries.propertyIn("project", detachedCr));  
+            }          
+        } 
+        
         List<GContract> contractCodes = cr.list();
         
         return contractCodes;
@@ -287,7 +286,7 @@ public class ContractDAO extends BaseDAO {
         
         List<GContract> response = queryList(GContract.class, conditions);
         return response;
-    }
+    }*/
     
     public Boolean updateSaveContract(GContract contract, Boolean isNewRecord) throws Exception{
         Boolean response = false;

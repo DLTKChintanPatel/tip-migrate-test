@@ -13,7 +13,7 @@ public class CustomerMasterQueryRequestDTO {
     private String customerName;
     private String city;
     private String state;
-    private String county;
+    private String country;
     private String hostAddressId;
     private String appliesToFracas;
     private String issuingAgencyCode;
@@ -52,14 +52,6 @@ public class CustomerMasterQueryRequestDTO {
 
     public void setState(String state) {
         this.state = state;
-    }
-
-    public String getCounty() {
-        return county;
-    }
-
-    public void setCounty(String county) {
-        this.county = county;
     }
 
     public String getHostAddressId() {
@@ -109,4 +101,14 @@ public class CustomerMasterQueryRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+    
+    
 }

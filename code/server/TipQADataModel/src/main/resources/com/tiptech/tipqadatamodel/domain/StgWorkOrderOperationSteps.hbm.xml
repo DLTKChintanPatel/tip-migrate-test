@@ -20,10 +20,10 @@
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true"/>
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="transType" type="string">
-            <column name="TRANS_TYPE" length="1" not-null="true"/>
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="stepOrderDesc" type="string">
             <column name="STEP_ORDER_DESC" length="60"/>
@@ -56,13 +56,13 @@
             <column name="SKILL_LEVEL" length="10"/>
         </property>
         <property name="launchExternalType" type="string">
-            <column name="LAUNCH_EXTERNAL_TYPE" length="1" not-null="true"/>
+            <column name="LAUNCH_EXTERNAL_TYPE" length="1" not-null="true" default="'N'"/>
         </property>
         <property name="operationRemarks" type="string">
             <column name="OPERATION_REMARKS" length="255"/>
         </property>
         <property name="altOperation" type="string">
-            <column name="ALT_OPERATION" length="1" not-null="true"/>
+            <column name="ALT_OPERATION" length="1" not-null="true" default="'N'"/>
         </property>
         <property name="operationDesc" type="string">
             <column name="OPERATION_DESC" length="60"/>
@@ -74,13 +74,13 @@
             <column name="ERROR_MSG"/>
         </property>
         <property name="opControlInspection" type="string">
-            <column name="OP_CONTROL_INSPECTION" length="1" not-null="true"/>
+            <column name="OP_CONTROL_INSPECTION" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="opControlManufacturing" type="string">
-            <column name="OP_CONTROL_MANUFACTURING" length="1" not-null="true"/>
+            <column name="OP_CONTROL_MANUFACTURING" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="opControlOsp" type="string">
-            <column name="OP_CONTROL_OSP" length="1" not-null="true"/>
+            <column name="OP_CONTROL_OSP" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">
             <column name="HOST_LAST_IMPORT_DATE" length="8"/>

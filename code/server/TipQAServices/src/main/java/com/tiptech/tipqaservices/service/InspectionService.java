@@ -4,7 +4,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
@@ -30,13 +30,13 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
@@ -245,7 +245,7 @@ public class InspectionService {
     private BusinessUnitService businessUnitService;
     
     @Autowired
-    private ContractDAO contractDAO;
+    private ProjectDAO projectDAO;
     
     @Autowired
     private CriteriaDAO criteriaDAO;
@@ -831,7 +831,7 @@ public class InspectionService {
         if ( reqRec.getBusinessUnit() == null ) {
             reqRec.setBusinessUnit( userInfo.getBusinessUnit() );
         }
-        List<String> buList = businessUnitService.getBusinessUnitList( reqRec.getBusinessUnit() );
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits( reqRec.getBusinessUnit() );
         GWorkOrders gWorkOrders = null;
         if(!isNullorEmpty(req.getIpRec().getWorkOrder()) && !isNull(req.isIsFromSfe()) && (req.isIsFromSfe() == true)){
             gWorkOrders = workOrderDAO.getGWorkOrder( reqRec.getWorkOrder(), reqRec.getBusinessUnit() );
@@ -2920,7 +2920,7 @@ public class InspectionService {
                 reqtool.setProject( ipRecord.getProject() );
                 reqtool.setStepOrder( ipRecord.getStepOrder() );
                 reqtool.setStepOrderSub( ipRecord.getStepOrderSub() );
-                GContract contract = contractDAO.getContractByProject( ipRecord.getProject(), businessUnits );
+                GProject contract = projectDAO.getContractByProject( ipRecord.getProject(), businessUnits );
                 if ( !isNull( contract ) ) {
                     reqtool.setContract( contract.getContract() );
                 }

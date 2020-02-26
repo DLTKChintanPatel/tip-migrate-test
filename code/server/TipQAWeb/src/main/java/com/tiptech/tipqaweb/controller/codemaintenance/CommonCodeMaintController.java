@@ -1,4 +1,4 @@
-// LINT_TAG A221BFEF6F58A91D9DC1CBA70328A9CBA6222CD68965287F490EA9603B1172DE
+// LINT_TAG 9CA594BC2A291A01E0CE30BC53A8D37A78B42562271D9E3685C96C1A55EC619D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3070,6 +3070,22 @@ public class CommonCodeMaintController {
         try {
             if (request != null && request.validate()) {
                 response = commonCodeMaintService.getStandardTextList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new StandardTextListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getStandardTextListForCa", method = RequestMethod.PUT)
+    public StandardTextListResponseDTO getStandardTextListForCa(@RequestBody StandardTextListRequestDTO request) {
+        StandardTextListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getStandardTextListForCa(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

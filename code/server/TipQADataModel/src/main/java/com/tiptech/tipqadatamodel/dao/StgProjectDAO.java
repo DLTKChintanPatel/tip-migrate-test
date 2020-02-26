@@ -1,4 +1,4 @@
-// LINT_TAG CFCFDE64B47CB6D15E27E362678BDA9C69A526D9E3413BD93C233EC0B2F8A169
+// LINT_TAG 748CA92D1819429B436750F239BB9AC178FECD054A5C6497BBD470112D702C7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,12 +97,12 @@ public class StgProjectDAO {
     
     private void validateProject(StgProject project, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> list) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        project.setrStatus(project.validate("R_STATUS", project.getrStatus(), 1, false, logId, agentInfo, agentLog, currentTime, list));
+        project.setrStatus(project.validate("R_STATUS", project.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, list));
         project.setContract(project.validate("CONTRACT", project.getContract(), 130, false, logId, agentInfo, agentLog, currentTime, list));
         project.setPriorityRating(project.validate("PRIORITY_RATING", project.getPriorityRating(), 30, false, logId, agentInfo, agentLog, currentTime, list));
         project.setBusinessUnit(project.validate("BUSINESS_UNIT", project.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, list));
         project.setTransType(project.validate("TRANS_TYPE", project.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, list));
-        project.setHostMrpType(project.validate("HOST_MRP_TYPE", project.getHostMrpType(), 12, false, logId, agentInfo, agentLog, currentTime, list));
+        project.setHostMrpType(project.validate("HOST_MRP_TYPE", project.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, list));
         project.setHostOrganization(project.validate("HOST_ORGANIZATION", project.getHostOrganization(), 10, (!"TIPQA".equals(agentInfo.getMrpType())), logId, agentInfo, agentLog, currentTime, list));
         project.setProject(project.validate("PROJECT", project.getProject(), 50, true, logId, agentInfo, agentLog, currentTime, list));
         project.setProjectDesc(project.validate("PROJECT_DESC", project.getProjectDesc(), 60, false, logId, agentInfo, agentLog, currentTime, list));

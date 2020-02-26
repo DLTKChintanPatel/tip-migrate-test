@@ -18,6 +18,7 @@ public class SecGrpToGtTypeRelSaveRequestDTO {
     private String businessUnit;
     private List<AcGtAccess> secGrpToGtTypeRelList;
     private boolean isDeleting;
+    private List<String> securityGroupList;
 
     public String getSecurityGroup() {
         return securityGroup;
@@ -51,6 +52,14 @@ public class SecGrpToGtTypeRelSaveRequestDTO {
         this.isDeleting = isDeleting;
     }
 
+    public List<String> getSecurityGroupList() {
+        return securityGroupList;
+    }
+
+    public void setSecurityGroupList(List<String> securityGroupList) {
+        this.securityGroupList = securityGroupList;
+    }
+    
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (StringHelper.isNullorEmpty(businessUnit) && StringHelper.isNullorEmpty(getSecurityGroup())) {

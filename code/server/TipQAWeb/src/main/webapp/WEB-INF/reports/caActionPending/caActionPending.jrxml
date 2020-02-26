@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.6528925619834722"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="52"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<style name="table">
@@ -39,7 +38,7 @@
 	<field name="dateActionDue" class="java.util.Date"/>
 	<field name="assignedTo" class="java.lang.String"/>
 	<field name="caType" class="java.lang.String"/>
-	<group name="subGroup">
+	<group name="subGroup" isReprintHeaderOnEachPage="true">
 		<groupExpression><![CDATA[$F{caType}]]></groupExpression>
 		<groupHeader>
 			<band height="53">
@@ -113,13 +112,13 @@
 			</band>
 		</groupHeader>
 	</group>
-	<title>
-		<band height="52" splitType="Stretch">
+	<pageHeader>
+		<band height="50">
 			<rectangle>
-				<reportElement x="70" y="26" width="419" height="18" uuid="b04d3b61-7480-40e4-99c9-c1156682f2ed"/>
+				<reportElement x="13" y="26" width="419" height="18" uuid="b04d3b61-7480-40e4-99c9-c1156682f2ed"/>
 			</rectangle>
 			<textField isBlankWhenNull="true">
-				<reportElement x="255" y="28" width="159" height="13" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58">
+				<reportElement x="198" y="28" width="159" height="13" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -128,14 +127,14 @@
 				<textFieldExpression><![CDATA[$P{dateRange}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="57" y="0" width="437" height="20" backcolor="#A1A1A1" uuid="dd719878-7425-4329-a8e9-d76c09f2c6e6"/>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="437" height="20" backcolor="#A1A1A1" uuid="dd719878-7425-4329-a8e9-d76c09f2c6e6"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="true" isStrikeThrough="false" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="183" y="28" width="65" height="14" uuid="a5c88cc8-2068-4241-8fcf-ec1746b9c8c3">
+				<reportElement x="126" y="28" width="65" height="14" uuid="a5c88cc8-2068-4241-8fcf-ec1746b9c8c3">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left">
@@ -144,7 +143,7 @@
 				<text><![CDATA[Date Range: ]]></text>
 			</staticText>
 		</band>
-	</title>
+	</pageHeader>
 	<detail>
 		<band height="29" splitType="Stretch">
 			<textField isBlankWhenNull="true">

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="employeeTransactionDetailSubReport" pageWidth="700" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="69b1faf4-3c93-4a32-8222-01e73da0d406">
-	<property name="ireport.zoom" value="1.0"/>
-	<property name="ireport.x" value="0"/>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="employeeTransactionDetailSubReport" pageWidth="572" pageHeight="752" columnWidth="572" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="69b1faf4-3c93-4a32-8222-01e73da0d406">
+	<property name="ireport.zoom" value="1.7715610000000017"/>
+	<property name="ireport.x" value="174"/>
 	<property name="ireport.y" value="0"/>
 	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
 		<defaultValueExpression><![CDATA["D:\\Project\\TipTech\\Source\\TipGit\\server\\TipQABase\\TipQAWeb\\src\\main\\webapp\\WEB-INF\\reports\\assetHistory\\"]]></defaultValueExpression>
@@ -25,7 +25,7 @@
 				<textFieldExpression><![CDATA["Employee:  " + $F{outEmployee}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="205" y="5" width="478" height="22" backcolor="#A1A1A1" uuid="733e4aea-7dfa-4c35-a8e5-11b9c2b53897"/>
+				<reportElement mode="Opaque" x="205" y="5" width="367" height="22" backcolor="#A1A1A1" uuid="733e4aea-7dfa-4c35-a8e5-11b9c2b53897"/>
 				<box rightPadding="5">
 					<topPen lineWidth="1.0"/>
 					<bottomPen lineWidth="1.0"/>
@@ -37,133 +37,133 @@
 		</band>
 		<band height="97" splitType="Stretch">
 			<subreport runToBottom="false">
-				<reportElement x="12" y="68" width="682" height="24" uuid="1f087e46-c3ec-4777-a9dd-2ab5828f18d2">
+				<reportElement x="8" y="68" width="553" height="24" uuid="1f087e46-c3ec-4777-a9dd-2ab5828f18d2">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{assetHistoryResult})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["employeeAssetHistorySubReport.jasper"]]></subreportExpression>
 			</subreport>
-			<staticText>
-				<reportElement x="100" y="0" width="241" height="20" uuid="1b82fee8-ecb3-4434-ae1f-3b094200b741"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font isBold="true" isUnderline="false"/>
-				</textElement>
-				<text><![CDATA[Check Out or Issue]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="404" y="0" width="204" height="20" uuid="e72c0954-b2c8-43ce-bd33-89dbdef982c5"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font isBold="true" isUnderline="false"/>
-				</textElement>
-				<text><![CDATA[Check In or Restock]]></text>
-			</staticText>
 			<line>
-				<reportElement x="100" y="22" width="238" height="1" uuid="0a322e6d-305b-42ca-8a5b-f3633aca6a4b"/>
+				<reportElement x="20" y="23" width="238" height="1" uuid="0a322e6d-305b-42ca-8a5b-f3633aca6a4b"/>
 			</line>
 			<line>
-				<reportElement x="404" y="22" width="208" height="1" uuid="4ce26ce6-b13b-4673-b4fb-ecb5b8b76e45"/>
+				<reportElement x="324" y="23" width="208" height="1" uuid="4ce26ce6-b13b-4673-b4fb-ecb5b8b76e45"/>
 			</line>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="12" y="32" width="74" height="35" uuid="a947c610-21f4-4e44-a502-8da8f5406b2e"/>
+				<reportElement x="12" y="23" width="59" height="44" uuid="a947c610-21f4-4e44-a502-8da8f5406b2e"/>
 				<textElement textAlignment="Center" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Asset Number/ Description"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="86" y="47" width="65" height="20" uuid="6bd360b2-be11-4e19-b580-0e69c0e28545"/>
+				<reportElement x="73" y="47" width="59" height="20" uuid="6bd360b2-be11-4e19-b580-0e69c0e28545"/>
 				<textElement textAlignment="Center" markup="none">
 					<font isBold="true" isItalic="false" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="151" y="36" width="65" height="31" uuid="98560594-347c-49ae-abc8-0eb765ff32c1"/>
+				<reportElement x="132" y="25" width="50" height="42" uuid="98560594-347c-49ae-abc8-0eb765ff32c1"/>
 				<textElement textAlignment="Center" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="216" y="38" width="64" height="29" uuid="7ceed272-d53d-454d-991e-97dd5f35a304"/>
+				<reportElement x="186" y="36" width="45" height="31" uuid="7ceed272-d53d-454d-991e-97dd5f35a304"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="280" y="38" width="61" height="29" uuid="eb8146b4-1f58-4cbb-97aa-e747a39cb328"/>
+				<reportElement x="232" y="36" width="40" height="31" uuid="eb8146b4-1f58-4cbb-97aa-e747a39cb328"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Work Order"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="341" y="47" width="63" height="20" uuid="f09e43df-14f2-4f67-a568-bec9c97ce558"/>
+				<reportElement x="272" y="37" width="65" height="31" uuid="f09e43df-14f2-4f67-a568-bec9c97ce558"/>
 				<textElement textAlignment="Center" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Due Date"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="404" y="47" width="69" height="20" uuid="b72df3d9-4059-4767-a862-27ae532aec42"/>
+				<reportElement x="337" y="47" width="57" height="20" uuid="b72df3d9-4059-4767-a862-27ae532aec42"/>
 				<textElement textAlignment="Center" markup="none">
 					<font isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="473" y="36" width="73" height="31" uuid="a5abf211-cd2e-4fd2-beb4-f62c753f10cf"/>
+				<reportElement x="394" y="25" width="52" height="42" uuid="a5abf211-cd2e-4fd2-beb4-f62c753f10cf"/>
 				<textElement textAlignment="Center" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="544" y="42" width="64" height="26" uuid="db304da5-3d0b-4464-b2f1-b895b83f053a"/>
+				<reportElement x="447" y="37" width="47" height="26" uuid="db304da5-3d0b-4464-b2f1-b895b83f053a"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="612" y="32" width="82" height="35" uuid="d7ab4cc7-8618-4637-803a-6f076a5ad132"/>
+				<reportElement x="494" y="25" width="67" height="43" uuid="d7ab4cc7-8618-4637-803a-6f076a5ad132"/>
 				<textElement textAlignment="Center" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Issued To Location Code"]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="12" y="67" width="70" height="1" uuid="09ac5458-0eb0-46a4-b543-419b281395d5"/>
+				<reportElement x="12" y="67" width="59" height="1" uuid="09ac5458-0eb0-46a4-b543-419b281395d5"/>
 			</line>
 			<line>
-				<reportElement x="86" y="67" width="62" height="1" uuid="8e9e8658-763e-4f99-a86b-26988d23a870"/>
+				<reportElement x="73" y="67" width="59" height="1" uuid="8e9e8658-763e-4f99-a86b-26988d23a870"/>
 			</line>
 			<line>
-				<reportElement x="151" y="67" width="62" height="1" uuid="59cd2750-62cf-412c-bc1d-cbbeaa3a9cee"/>
+				<reportElement x="132" y="67" width="50" height="1" uuid="59cd2750-62cf-412c-bc1d-cbbeaa3a9cee"/>
 			</line>
 			<line>
-				<reportElement x="216" y="67" width="60" height="1" uuid="951886ef-fc97-4708-9d96-b75c89109032"/>
+				<reportElement x="186" y="67" width="41" height="1" uuid="951886ef-fc97-4708-9d96-b75c89109032"/>
 			</line>
 			<line>
-				<reportElement x="280" y="67" width="58" height="1" uuid="4cf7cda0-e72e-4211-a25d-7c806ad764aa"/>
+				<reportElement x="232" y="67" width="40" height="1" uuid="4cf7cda0-e72e-4211-a25d-7c806ad764aa"/>
 			</line>
 			<line>
-				<reportElement x="341" y="67" width="59" height="1" uuid="07471894-d04f-45c8-abb3-556143fcc6f0"/>
+				<reportElement x="272" y="67" width="65" height="1" uuid="07471894-d04f-45c8-abb3-556143fcc6f0"/>
 			</line>
 			<line>
-				<reportElement x="404" y="67" width="63" height="1" uuid="c460ea2c-64a9-44c4-8242-afba208ae1af"/>
+				<reportElement x="337" y="67" width="57" height="1" uuid="c460ea2c-64a9-44c4-8242-afba208ae1af"/>
 			</line>
 			<line>
-				<reportElement x="473" y="67" width="68" height="1" uuid="9eff2b8c-c928-4f7c-a545-57ff560bd1f2"/>
+				<reportElement x="394" y="67" width="47" height="1" uuid="9eff2b8c-c928-4f7c-a545-57ff560bd1f2"/>
 			</line>
 			<line>
-				<reportElement x="544" y="67" width="64" height="1" uuid="7e963038-de11-47a2-a907-e3347acbab46"/>
+				<reportElement x="447" y="67" width="47" height="1" uuid="7e963038-de11-47a2-a907-e3347acbab46"/>
 			</line>
 			<line>
-				<reportElement x="612" y="67" width="82" height="1" uuid="0ffc242a-a0ff-4923-86b1-dece82733cc2"/>
+				<reportElement x="494" y="67" width="67" height="1" uuid="0ffc242a-a0ff-4923-86b1-dece82733cc2"/>
 			</line>
+			<staticText>
+				<reportElement x="20" y="3" width="241" height="20" uuid="1b82fee8-ecb3-4434-ae1f-3b094200b741"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true" isUnderline="false"/>
+				</textElement>
+				<text><![CDATA[Check Out or Issue]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="324" y="3" width="204" height="20" uuid="e72c0954-b2c8-43ce-bd33-89dbdef982c5"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true" isUnderline="false"/>
+				</textElement>
+				<text><![CDATA[Check In or Restock]]></text>
+			</staticText>
 		</band>
 	</detail>
 </jasperReport>

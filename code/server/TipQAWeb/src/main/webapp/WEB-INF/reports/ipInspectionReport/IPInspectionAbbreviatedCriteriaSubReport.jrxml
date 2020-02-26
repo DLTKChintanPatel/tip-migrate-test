@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="750" pageHeight="842" columnWidth="750" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="572" pageHeight="752" columnWidth="572" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.1000000000000012"/>
 	<property name="ireport.x" value="0"/>
@@ -47,7 +47,7 @@
 	<detail>
 		<band height="30" splitType="Stretch">
 			<rectangle>
-				<reportElement x="8" y="1" width="737" height="29" uuid="c47824dc-55d8-4a3f-a9a2-fac3f043cec1"/>
+				<reportElement x="8" y="1" width="554" height="29" uuid="c47824dc-55d8-4a3f-a9a2-fac3f043cec1"/>
 			</rectangle>
 			<textField>
 				<reportElement x="105" y="6" width="83" height="20" uuid="e9d1c915-ec24-4d10-8fe8-1847e79a9230"/>
@@ -63,25 +63,25 @@
 		</band>
 		<band height="60" splitType="Stretch">
 			<componentElement>
-				<reportElement x="9" y="4" width="733" height="50" uuid="5e5f97da-aa67-4fda-a8f1-26438b162576">
+				<reportElement x="9" y="4" width="553" height="50" uuid="5e5f97da-aa67-4fda-a8f1-26438b162576">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="AllSectionsNoDetail">
 					<datasetRun subDataset="ItemDataset" uuid="f1912aaf-1434-4f89-9c5d-afd78ad89f19">
 						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{inspectionCriteriaDTO})]]></dataSourceExpression>
 					</datasetRun>
-					<jr:column width="102" uuid="77e94c89-03aa-4158-8719-6b468ca7bbc0">
+					<jr:column width="63" uuid="77e94c89-03aa-4158-8719-6b468ca7bbc0">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
 						<jr:columnHeader height="49" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="16" width="102" height="30" uuid="6ae09b3c-7138-4091-924f-ede2db43cc46"/>
+								<reportElement x="0" y="0" width="61" height="46" uuid="6ae09b3c-7138-4091-924f-ede2db43cc46"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10" isBold="true" isUnderline="false"/>
 								</textElement>
 								<text><![CDATA[Reference Location]]></text>
 							</staticText>
 							<line>
-								<reportElement x="5" y="46" width="96" height="1" uuid="e0e5ecdc-44cd-40db-89fc-405772962263"/>
+								<reportElement x="5" y="46" width="55" height="1" uuid="e0e5ecdc-44cd-40db-89fc-405772962263"/>
 								<graphicElement>
 									<pen lineWidth="2.0"/>
 								</graphicElement>
@@ -89,7 +89,7 @@
 						</jr:columnHeader>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="102" height="30" uuid="a4c8168c-3234-4635-947f-8afe1ab316f2"/>
+								<reportElement x="0" y="0" width="61" height="30" uuid="a4c8168c-3234-4635-947f-8afe1ab316f2"/>
 								<textElement textAlignment="Left" verticalAlignment="Middle">
 									<font size="8"/>
 								</textElement>
@@ -97,18 +97,18 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="85" uuid="60b70d92-0cea-427d-be94-27854afd2266">
+					<jr:column width="58" uuid="60b70d92-0cea-427d-be94-27854afd2266">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
 						<jr:columnHeader height="49" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="16" width="85" height="30" uuid="732dcd0a-4740-4c27-833d-c3b7e0fcb2cb"/>
+								<reportElement x="0" y="0" width="57" height="46" uuid="732dcd0a-4740-4c27-833d-c3b7e0fcb2cb"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10" isBold="true" isUnderline="false"/>
 								</textElement>
 								<text><![CDATA[Criteria Code]]></text>
 							</staticText>
 							<line>
-								<reportElement x="5" y="46" width="78" height="1" uuid="ae130429-d6cb-4c03-9eb5-faaaee4ed766"/>
+								<reportElement x="5" y="46" width="50" height="1" uuid="ae130429-d6cb-4c03-9eb5-faaaee4ed766"/>
 								<graphicElement>
 									<pen lineWidth="2.0"/>
 								</graphicElement>
@@ -116,7 +116,7 @@
 						</jr:columnHeader>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="3" y="0" width="82" height="30" uuid="5af1352f-2ceb-46c3-9033-de0f9fadb335"/>
+								<reportElement x="3" y="0" width="54" height="30" uuid="5af1352f-2ceb-46c3-9033-de0f9fadb335"/>
 								<textElement textAlignment="Left" verticalAlignment="Middle">
 									<font size="8"/>
 								</textElement>
@@ -124,18 +124,18 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="96" uuid="26f394c5-1b44-48d3-baf0-39a09512cda7">
+					<jr:column width="68" uuid="26f394c5-1b44-48d3-baf0-39a09512cda7">
 						<jr:tableFooter height="60" rowSpan="1"/>
 						<jr:columnHeader height="49" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="16" width="96" height="30" uuid="edabc129-e307-490e-a750-9b6080090a3b"/>
+								<reportElement x="0" y="0" width="67" height="46" uuid="edabc129-e307-490e-a750-9b6080090a3b"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10" isBold="true" isUnderline="false"/>
 								</textElement>
 								<text><![CDATA[Criteria Desctiption]]></text>
 							</staticText>
 							<line>
-								<reportElement x="5" y="46" width="88" height="1" uuid="99d001ca-83a0-4d70-b9e1-d754335083fd"/>
+								<reportElement x="5" y="46" width="59" height="1" uuid="99d001ca-83a0-4d70-b9e1-d754335083fd"/>
 								<graphicElement>
 									<pen lineWidth="2.0"/>
 								</graphicElement>
@@ -144,7 +144,7 @@
 						<jr:columnFooter height="60" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="5" y="0" width="91" height="30" uuid="fae58d51-3d5d-4648-9ae2-26558afeba29"/>
+								<reportElement x="5" y="0" width="62" height="30" uuid="fae58d51-3d5d-4648-9ae2-26558afeba29"/>
 								<textElement textAlignment="Left" verticalAlignment="Middle">
 									<font size="8"/>
 								</textElement>
@@ -152,18 +152,18 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="51" uuid="d19559f0-3cda-4d61-89f5-ea63537b3225">
+					<jr:column width="38" uuid="d19559f0-3cda-4d61-89f5-ea63537b3225">
 						<jr:tableFooter height="60" rowSpan="1"/>
 						<jr:columnHeader height="49" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="16" width="51" height="30" uuid="cb8b2e1c-7c74-4046-88da-d5204f2f963b"/>
+								<reportElement x="0" y="16" width="37" height="30" uuid="cb8b2e1c-7c74-4046-88da-d5204f2f963b"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10" isBold="true" isUnderline="false"/>
 								</textElement>
 								<text><![CDATA[Min]]></text>
 							</staticText>
 							<line>
-								<reportElement x="5" y="46" width="45" height="1" uuid="f85d432c-1da5-496c-aab1-c4e40c4bec56"/>
+								<reportElement x="5" y="46" width="31" height="1" uuid="f85d432c-1da5-496c-aab1-c4e40c4bec56"/>
 								<graphicElement>
 									<pen lineWidth="2.0"/>
 								</graphicElement>
@@ -172,7 +172,7 @@
 						<jr:columnFooter height="60" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="51" height="30" uuid="a72adab0-cbc6-48a8-8525-792e436e1118"/>
+								<reportElement x="0" y="0" width="37" height="30" uuid="a72adab0-cbc6-48a8-8525-792e436e1118"/>
 								<textElement textAlignment="Left" verticalAlignment="Middle">
 									<font size="8"/>
 								</textElement>
@@ -180,18 +180,18 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="51" uuid="0980a1d8-575c-4751-a1a8-eb2474484f12">
+					<jr:column width="35" uuid="0980a1d8-575c-4751-a1a8-eb2474484f12">
 						<jr:tableFooter height="60" rowSpan="1"/>
 						<jr:columnHeader height="49" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="16" width="51" height="30" uuid="392a3354-4ecb-4279-a54a-72a7f74f38fa"/>
+								<reportElement x="0" y="16" width="35" height="30" uuid="392a3354-4ecb-4279-a54a-72a7f74f38fa"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10" isBold="true" isUnderline="false"/>
 								</textElement>
 								<text><![CDATA[Max]]></text>
 							</staticText>
 							<line>
-								<reportElement x="5" y="46" width="45" height="1" uuid="83d99035-10c3-4eb9-a5df-97d1b94d4bb8"/>
+								<reportElement x="5" y="46" width="29" height="1" uuid="83d99035-10c3-4eb9-a5df-97d1b94d4bb8"/>
 								<graphicElement>
 									<pen lineWidth="2.0"/>
 								</graphicElement>
@@ -200,7 +200,7 @@
 						<jr:columnFooter height="60" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField pattern="" isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="51" height="30" uuid="caacb109-e076-49c8-ad6b-84b30ce5ce38"/>
+								<reportElement x="0" y="0" width="35" height="30" uuid="caacb109-e076-49c8-ad6b-84b30ce5ce38"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="8"/>
 								</textElement>
@@ -208,18 +208,18 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="58" uuid="ef784fd4-1225-4807-ab61-356ea3fd72c2">
+					<jr:column width="45" uuid="ef784fd4-1225-4807-ab61-356ea3fd72c2">
 						<jr:tableFooter height="60" rowSpan="1"/>
 						<jr:columnHeader height="49" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="58" height="46" uuid="a3ab962b-99e7-4c9e-8823-dda7986d6ade"/>
+								<reportElement x="0" y="0" width="44" height="46" uuid="a3ab962b-99e7-4c9e-8823-dda7986d6ade"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10" isBold="true" isUnderline="false" isStrikeThrough="false"/>
 								</textElement>
 								<text><![CDATA[Result / Attrib]]></text>
 							</staticText>
 							<line>
-								<reportElement x="5" y="46" width="50" height="1" uuid="091f7318-f332-4f5f-9851-a047f7a7c0df"/>
+								<reportElement x="5" y="46" width="39" height="1" uuid="091f7318-f332-4f5f-9851-a047f7a7c0df"/>
 								<graphicElement>
 									<pen lineWidth="2.0"/>
 								</graphicElement>
@@ -228,7 +228,7 @@
 						<jr:columnFooter height="60" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField pattern="" isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="58" height="30" uuid="bfe1579c-2699-4807-951d-f0fee7d54a05"/>
+								<reportElement x="0" y="0" width="44" height="30" uuid="bfe1579c-2699-4807-951d-f0fee7d54a05"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="8"/>
 								</textElement>
@@ -236,18 +236,18 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="54" uuid="7309fa4b-26e8-4f98-bde6-5f131f40c813">
+					<jr:column width="45" uuid="7309fa4b-26e8-4f98-bde6-5f131f40c813">
 						<jr:tableFooter height="60" rowSpan="1"/>
 						<jr:columnHeader height="49" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="54" height="46" uuid="ea3772b5-c635-4025-9280-fdb2f7e9c2d0"/>
+								<reportElement x="0" y="0" width="42" height="46" uuid="ea3772b5-c635-4025-9280-fdb2f7e9c2d0"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10" isBold="true" isUnderline="false"/>
 								</textElement>
 								<text><![CDATA[Sample Size]]></text>
 							</staticText>
 							<line>
-								<reportElement x="4" y="46" width="45" height="1" uuid="a5286802-e98c-431e-b806-290a3888a9b3"/>
+								<reportElement x="4" y="46" width="33" height="1" uuid="a5286802-e98c-431e-b806-290a3888a9b3"/>
 								<graphicElement>
 									<pen lineWidth="2.0"/>
 								</graphicElement>
@@ -256,7 +256,7 @@
 						<jr:columnFooter height="60" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="54" height="30" uuid="8529297f-d5f8-42a3-a400-66767aa81938"/>
+								<reportElement x="0" y="0" width="42" height="30" uuid="8529297f-d5f8-42a3-a400-66767aa81938"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="8"/>
 								</textElement>
@@ -320,18 +320,18 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="66" uuid="7309fa4b-26e8-4f98-bde6-5f131f40c813">
+					<jr:column width="46" uuid="7309fa4b-26e8-4f98-bde6-5f131f40c813">
 						<jr:tableFooter height="60" rowSpan="1"/>
 						<jr:columnHeader height="49" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="66" height="46" uuid="ea3772b5-c635-4025-9280-fdb2f7e9c2d0"/>
+								<reportElement x="0" y="0" width="46" height="46" uuid="ea3772b5-c635-4025-9280-fdb2f7e9c2d0"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10" isBold="true" isUnderline="false"/>
 								</textElement>
 								<text><![CDATA[Revised By]]></text>
 							</staticText>
 							<line>
-								<reportElement x="4" y="46" width="58" height="1" uuid="a5286802-e98c-431e-b806-290a3888a9b3"/>
+								<reportElement x="4" y="46" width="38" height="1" uuid="a5286802-e98c-431e-b806-290a3888a9b3"/>
 								<graphicElement>
 									<pen lineWidth="2.0"/>
 								</graphicElement>
@@ -340,7 +340,7 @@
 						<jr:columnFooter height="60" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField pattern="" isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="66" height="30" uuid="8529297f-d5f8-42a3-a400-66767aa81938"/>
+								<reportElement x="0" y="0" width="46" height="30" uuid="8529297f-d5f8-42a3-a400-66767aa81938"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="8"/>
 								</textElement>
@@ -348,18 +348,18 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="71" uuid="7309fa4b-26e8-4f98-bde6-5f131f40c813">
+					<jr:column width="59" uuid="7309fa4b-26e8-4f98-bde6-5f131f40c813">
 						<jr:tableFooter height="60" rowSpan="1"/>
 						<jr:columnHeader height="49" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="70" height="46" uuid="ea3772b5-c635-4025-9280-fdb2f7e9c2d0"/>
+								<reportElement x="0" y="0" width="58" height="46" uuid="ea3772b5-c635-4025-9280-fdb2f7e9c2d0"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10" isBold="true" isUnderline="false"/>
 								</textElement>
 								<text><![CDATA[Date Revised]]></text>
 							</staticText>
 							<line>
-								<reportElement x="4" y="46" width="65" height="1" uuid="a5286802-e98c-431e-b806-290a3888a9b3"/>
+								<reportElement x="4" y="46" width="53" height="1" uuid="a5286802-e98c-431e-b806-290a3888a9b3"/>
 								<graphicElement>
 									<pen lineWidth="2.0"/>
 								</graphicElement>
@@ -368,7 +368,7 @@
 						<jr:columnFooter height="60" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField pattern="h.mm.ss a" isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="70" height="30" uuid="8529297f-d5f8-42a3-a400-66767aa81938"/>
+								<reportElement x="0" y="0" width="58" height="30" uuid="8529297f-d5f8-42a3-a400-66767aa81938"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="8"/>
 								</textElement>

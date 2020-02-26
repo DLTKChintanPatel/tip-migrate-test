@@ -20,10 +20,10 @@
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true"/>
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="transType" type="string">
-            <column name="TRANS_TYPE" length="1" not-null="true"/>
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="workOrder" type="string">
             <column name="WORK_ORDER" length="50"/>
@@ -35,7 +35,7 @@
             <column name="ROUTE_DESC" length="60"/>
         </property>
         <property name="supersedePrev" type="string">
-            <column name="SUPERSEDE_PREV" length="1" not-null="true"/>
+            <column name="SUPERSEDE_PREV" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="stepOrder" type="long">
             <column name="STEP_ORDER" precision="10" scale="0" not-null="true"/>
@@ -71,7 +71,7 @@
             <column name="SKILL_LEVEL" length="10"/>
         </property>
         <property name="launchExternalType" type="string">
-            <column name="LAUNCH_EXTERNAL_TYPE" length="1" not-null="true"/>
+            <column name="LAUNCH_EXTERNAL_TYPE" length="1" not-null="true" default="'N'"/>
         </property>
         <property name="whoModified" type="string">
             <column name="WHO_MODIFIED" length="8"/>
@@ -83,7 +83,7 @@
             <column name="STEP_ORDER_DESC" length="60"/>
         </property>
         <property name="altOperation" type="string">
-            <column name="ALT_OPERATION" length="1" not-null="true"/>
+            <column name="ALT_OPERATION" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="errorCode" type="java.lang.Integer">
             <column name="ERROR_CODE" precision="1" scale="0"/>
@@ -105,13 +105,13 @@
             <column name="TYPE_RECORD" length="10"/>
         </property>
         <property name="routeReleased" type="string">
-            <column name="ROUTE_RELEASED" length="1" not-null="true"/>
+            <column name="ROUTE_RELEASED" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="routeType" type="string">
-            <column name="ROUTE_TYPE" length="1" not-null="true"/>
+            <column name="ROUTE_TYPE" length="1" not-null="true" default="'S'"/>
         </property>
         <property name="routingSequenceId" type="long">
-            <column name="ROUTING_SEQUENCE_ID" precision="10" scale="0" not-null="true"/>
+            <column name="ROUTING_SEQUENCE_ID" precision="10" scale="0" not-null="true" default="1"/>
         </property>
         <property name="alternate" type="string">
             <column name="ALTERNATE" length="10"/>

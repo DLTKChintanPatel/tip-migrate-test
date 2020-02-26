@@ -82,10 +82,10 @@
             <column name="TRANSACTION_QUANTITY" precision="22" scale="10"/>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true"/>
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="transType" type="string">
-            <column name="TRANS_TYPE" length="1" not-null="true"/>
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="errorCode" type="java.lang.Integer">
             <column name="ERROR_CODE" precision="1" scale="0"/>
@@ -94,7 +94,7 @@
             <column name="ERROR_MSG"/>
         </property>
         <property name="hostMrpType" type="string">
-            <column name="HOST_MRP_TYPE" length="24"/>
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
         </property>
         <property name="subinventory" type="string">
             <column name="SUBINVENTORY" length="20" not-null="true"/>

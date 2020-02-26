@@ -3,11 +3,17 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
 public class ProjectAccessLoginIdDTO {
     private long gProjectIdRelPk;
     private String project;
     private String whoModified;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private String contract;
     private String priorityRating;

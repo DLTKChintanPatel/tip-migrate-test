@@ -1,8 +1,7 @@
-// LINT_TAG E3759472C5AA52F82A839FF8B52DB6310BDE1CA95C66EF6F6A883A21287CF45
+// LINT_TAG 3C28F16DE428012B75E5F9F575A45D65814EF5B6E8B1839E62C9B809013298AC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -16,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.NcProLog;
@@ -67,7 +67,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         List<NcGeneralContractDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT CONTRACT, BUSINESS_UNIT \n");
-        sql.append(" FROM G_CONTRACT \n");
+        sql.append(" FROM G_PROJECT \n");
         if (!StringHelper.isNullorEmpty(contract)) {
             if (contract.contains("%") || contract.contains(" ")) {
                 sql.append(" WHERE CONTRACT LIKE :contract \n");
@@ -802,12 +802,12 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return programProjectData;
     }
 
-    public GContract getProjectCodeData(String project, String businessUnit) {
+    public GProject getProjectCodeData(String project, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GContract.class);
+        Criteria cr = session.createCriteria(GProject.class);
         cr.add(Restrictions.eq("project", project));
         cr.add(Restrictions.in("businessUnit", businessUnit));
-        GContract projectData = (GContract) cr.uniqueResult();
+        GProject projectData = (GProject) cr.uniqueResult();
         return projectData;
     }
 
@@ -849,7 +849,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         List<NcGeneralProjectDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT PROJECT, CONTRACT, PRIORITY_RATING, PROJECT_DESC,  BUSINESS_UNIT \n");
-        sql.append(" FROM G_CONTRACT WHERE 1=1 \n");
+        sql.append(" FROM G_PROJECT WHERE 1=1 \n");
         if (!StringHelper.isNullorEmpty(project)) {
             if (project.contains("%") || project.contains(" ")) {
                 sql.append(" AND PROJECT LIKE :project \n");
@@ -1140,7 +1140,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return gAgeHours;
     }
 
-    public Boolean deleteDayData(Long dow, String businessUnit) {
+    public Boolean deleteDayData(Long dow, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
@@ -1150,7 +1150,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("DOW", dow);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameterList("BUSINESS_UNIT", businessUnitList);
         query.executeUpdate();
         return true;
     }

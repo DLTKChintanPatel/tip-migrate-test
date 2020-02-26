@@ -1,4 +1,4 @@
-// LINT_TAG CA413A647886DD8EA0043815FBBF214F90452316B24B63B7F7F1F0C4B55B4C30
+// LINT_TAG D606953A3729173BBADB6BBE9983FDD85CDD955F59ADCE0D643AC5FEED23888B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
@@ -82,7 +82,7 @@ public class StgLocationCodesDAO {
         return  response;
     }
 
-    public StgLocationCodes getLocationById(long locationId) throws Exception {
+    public StgLocationCodes getLocationById(long locationId, String businessUnit) throws Exception {
         Transaction tx = null;
         Session session = null;
         StgLocationCodes stgLocationCode = null;
@@ -92,6 +92,7 @@ public class StgLocationCodesDAO {
             tx.setTimeout(1000);
             Criteria cr = session.createCriteria(StgLocationCodes.class);
             cr.add(Restrictions.eq("locationId",locationId));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
             //cr.add(Restrictions.eq("rStatus","A"));
             cr.addOrder(Order.desc("hostLastImportDate"));
             List<StgLocationCodes> locationCodes = cr.list();
@@ -119,7 +120,7 @@ public class StgLocationCodesDAO {
         locationCodes.setrStatus(locationCodes.validate("R_STATUS", locationCodes.getrStatus(), 1, true, logId, agentInfo, agentLog));
         locationCodes.setTransType(locationCodes.validate("TRANS_TYPE", locationCodes.getTransType(), 1, true, logId, agentInfo, agentLog));
         locationCodes.setAppliesToRi(locationCodes.validate("APPLIES_TO_RI", locationCodes.getAppliesToRi(), 1, true, logId, agentInfo, agentLog));
-        locationCodes.setHostMrpType(locationCodes.validate("HOST_MRP_TYPE", locationCodes.getHostMrpType(), 12, false, logId, agentInfo, agentLog));
+        locationCodes.setHostMrpType(locationCodes.validate("HOST_MRP_TYPE", locationCodes.getHostMrpType(), 20, true, logId, agentInfo, agentLog));
         locationCodes.setHostOrganization(locationCodes.validate("HOST_ORGANIZATION", locationCodes.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
     }
 

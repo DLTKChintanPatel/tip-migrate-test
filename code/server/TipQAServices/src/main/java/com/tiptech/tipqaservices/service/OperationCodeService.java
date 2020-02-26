@@ -1,4 +1,4 @@
-// LINT_TAG F2CDD935F2AB3918A132E791402691ED166C8DB5CC8AAA51B682BC28292927EC
+// LINT_TAG 7C4DE19C2C22BA494B71ED134380EDED62A947F041F700FA36B8AE11F3D53A32
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -483,11 +483,11 @@ public class OperationCodeService {
                 if(customElementsForOldOperation.getCustomRecordDetail() != null) {
                     customDataCaptureService.copyElementsToNewRecord(customElementsForOldOperation.getElements(), newOperationRecord.getGOperationPk(), newOperationRecord.getRevision(), customElementsForOldOperation.getCustomRecordDetail().getModuleName(), userInfo.getLoginId(), customElementsForOldOperation.getCustomRecordDetail().getEnableCustomDataCapture());
                     // copy operation time lapse Data
-                    List<GOperation> oldOperationList = new ArrayList<>();
-                    oldOperationList.add(oldOperationRecord);
-                     List<GOperation> newOperationList = new ArrayList<>();
-                    newOperationList.add(newOperationRecord);
-                    customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
+//                    List<GOperation> oldOperationList = new ArrayList<>();
+//                    oldOperationList.add(oldOperationRecord);
+//                     List<GOperation> newOperationList = new ArrayList<>();
+//                    newOperationList.add(newOperationRecord);
+//                    customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
                 }
 
                 // skill relation
@@ -547,7 +547,6 @@ public class OperationCodeService {
             newOperationRecord.setBusinessUnit(userInfo.getBusinessUnit());
             newOperationRecord.setRStatus("A");
             newOperationRecord.setRevision(1);
-            newOperationRecord.setCommonOperation("F");
             newOperationRecord.setPlanNumber(request.getNewPlanNumber());
             newOperationRecord.setPlanRevision(request.getNewPlanRevision());
             newOperationRecord.setPlanApprovalStatus(request.getNewPlanApprovalStatus());

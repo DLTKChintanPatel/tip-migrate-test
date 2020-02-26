@@ -1,4 +1,4 @@
-// LINT_TAG 869F849D5998B54BDB915D1D18C686862233428B5EEE68BC31FF4DF79DEDDDE3
+// LINT_TAG 2E345DA162E4E3434E8BE5BD2760F7114759D702139F74B0EC73A3B4B95E2D28
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
@@ -119,7 +119,7 @@ public class ToolUsageService {
         
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtMaster gtMaster = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
-        GtPreventMaintenance gtPM = toolDAO.getGtPM(req.getToolNum(), req.getBusinessUnit());
+        List<GtPreventMaintenance> pms = toolDAO.getGtPMs(req.getToolNum(), req.getBusinessUnit(), "", "Uses");
         GtType gtType = null;
         if(!isNull(gtMaster)){           
             gtType = toolDAO.getGtType(gtMaster.getGtype(), gtMaster.getStockRoom(), businessUnits);
@@ -134,8 +134,8 @@ public class ToolUsageService {
             if(!isNull(gtMaster) && !req.getPMInfo()){
                 updateGtMaster(gtMaster, req);
             }
-            if(!isNull(gtPM)){
-                updateGtPM(gtPM, req);
+            for(GtPreventMaintenance pm : pms) {
+                updateGtPM(pm, req);
             }        
         }
         return gtMaster;

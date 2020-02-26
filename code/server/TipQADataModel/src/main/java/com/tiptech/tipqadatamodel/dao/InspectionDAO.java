@@ -1773,7 +1773,7 @@ public class InspectionDAO extends BaseDAO {
             case "R":
                 if ( processCodes != null ) {
                     if ( processCodes.length > 0 ) {
-                        query.setParameter( "PROCESS_CODE", processCodes );
+                        query.setParameterList( "PROCESS_CODE", processCodes );
                     } else {
                         query.setParameter( "PROCESS_CODE", "" );
                     }
@@ -1787,7 +1787,7 @@ public class InspectionDAO extends BaseDAO {
             default:
                 break;
         }
-        query.setParameter( "BUSINESS_UNITS", businessUnits );
+        query.setParameterList( "BUSINESS_UNITS", businessUnits );
 
         return query;
     }

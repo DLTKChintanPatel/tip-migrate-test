@@ -1,4 +1,4 @@
-// LINT_TAG 9EF1DBC3E41423E251D8B45241BED99504CE32F3B5DD987D1C15F471632BC19
+// LINT_TAG 8416C226B77294377C4AF1ED68DEA23834C241E9800CDFC5CAFA4B161870BAB6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -485,9 +485,9 @@ public class CorrectiveActionService extends BaseDAO {
         sql.append("OR (EXISTS (SELECT CASN FROM CALINE_CA_CO \n");
         sql.append("INNER JOIN G_CA_CODE ON G_CA_CODE.CORRECT_CODE = CALINE_CA_CO.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CALINE_CA_CO.BUSINESS_UNIT \n");
         sql.append("WHERE CALINE_CA_CO.CASN = CORRECT.CASN AND CALINE_CA_CO.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND G_CA_CODE.APPLIES_TO_FRACAS = 'T')) \n");
-        sql.append("OR (CORRECT.CA_CONTRACT IN (SELECT CONTRACT FROM G_CONTRACT \n");
+        sql.append("OR (CORRECT.CA_CONTRACT IN (SELECT CONTRACT FROM G_PROJECT \n");
         sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
-        sql.append("OR (CORRECT.CA_PROJECT IN (SELECT PROJECT FROM G_CONTRACT \n");
+        sql.append("OR (CORRECT.CA_PROJECT IN (SELECT PROJECT FROM G_PROJECT \n");
         sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
         sql.append("OR (CORRECT.CA_SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR \n");
         sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
@@ -777,10 +777,10 @@ public class CorrectiveActionService extends BaseDAO {
             riskAssessmentLevel.add(riskAsses);
         }
         List<String> subtierSuppliers = new ArrayList<>();
-        List<CalineD> calineD = calineDDAO.getCalineDForCa(request.getBusinessUnit(), request.getCasn());
-        List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(request.getBusinessUnit(), request.getCasn());
+        List<CalineD> calineD = (request.getCasn() != 0) ? calineDDAO.getCalineDForCa(request.getBusinessUnit(), request.getCasn()) : new ArrayList<>();
+        List<CalineCaCo> calineCaCo = (request.getCasn() != 0) ? calineCaCoDAO.getCalineCaCoForCa(request.getBusinessUnit(), request.getCasn()) : new ArrayList<>();
 //        List<CaTaskPlan> caTaskPlan = caTaskPlanDAO.getCaTaskPlanForCa(request.getBusinessUnit(), request.getCasn());
-        List<CalineCls> CaClosure = calineClsDAO.getCaClosureForCa(request.getBusinessUnit(), request.getCasn());
+        List<CalineCls> CaClosure = (request.getCasn() != 0) ? calineClsDAO.getCaClosureForCa(request.getBusinessUnit(), request.getCasn()) : new ArrayList<>();
         //Set Pwadmin object for CA in response
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
         response.setCaPwadmin(caPwAdmin);
@@ -1971,6 +1971,7 @@ public class CorrectiveActionService extends BaseDAO {
                     return response;
                 }
                 CalineCaCo calineCaCoByA = correctiveActionDAO.getCalineCaCoByLetterA(req.getCasn(), req.getBusinessUnit(), "A");
+                correctObj.setProcessDateAppr(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 if (calineCaCoByA.getActionDueDate() != null) {
                     correctObj.setCaFlwActionDue(calineCaCoByA.getActionDueDate());
@@ -2429,6 +2430,11 @@ public class CorrectiveActionService extends BaseDAO {
         caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         BeanUtils.copyProperties(req.getCaRecord(), caRecord);
         caRecord.setApprovalMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getApprovalDescription(), 0L));
+        caRecord.setRevision(caRecord.getRevision()+1);
+        caRecord.setIsApprovalTextRevised("T");
+        if(caRecord.getAttachGrpAppr() != req.getCaRecord().getAttachGrpAppr()) {
+            caRecord.setIsApprovalAttachmentRevised("T");
+        }
         correctiveActionDAO.updateCaRecord(caRecord);
         response.setCaRecord(caRecord);
         return response;
@@ -2791,7 +2797,10 @@ public class CorrectiveActionService extends BaseDAO {
     public CorrectListResponseDTO getCaListForEsca(CaListEscalationRequestDTO request) {
         CorrectListResponseDTO response = new CorrectListResponseDTO();
         List<String> caTypeList = new ArrayList<>();
-        if (isNull(request.getCaType())) {
+        if(request.getSelectedCaType() != null && !request.getSelectedCaType().isEmpty()) {
+            request.setCaType(null);
+            caTypeList = request.getSelectedCaType();
+        } else if (isNull(request.getCaType())) {
             CaTypesResponseDTO caType = new CaTypesResponseDTO();
             caType.setCaTypes(caTypeDAO.getCaTypeListForBU(request.getBusinessUnit()));
             for (int i = 0; i < caType.getCaTypes().size(); i++) {

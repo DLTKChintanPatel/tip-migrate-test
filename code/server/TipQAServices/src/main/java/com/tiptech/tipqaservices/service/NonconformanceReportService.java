@@ -1,4 +1,4 @@
-// LINT_TAG 89526878937780DD849FC7FC406BC4D30292D044A3FC26B8EB301D87DEE046D4
+// LINT_TAG 267854A03657F350908B5E845F522A716D47BE3C031237D8FF0F31E99D54D7BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,6 +117,8 @@ import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
+import java.util.Comparator;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -318,7 +320,7 @@ public class NonconformanceReportService {
         Session session = sessionFactory.getCurrentSession();
         
         if ("listOfAllNc".equals(request.getReportOption())) {
-            response = fillJasperReportForAllNc(session, request.getNcsnList(), request.getBusinessUnit());
+            response = fillJasperReportForAllNc(session, request.getNcsnList(), request.getBusinessUnit(), request.isShowSqlQueryOnReport());
         } else {
             String webAppContextPath = context.getRealPath("");
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
@@ -401,10 +403,12 @@ public class NonconformanceReportService {
                     if (zipFile.exists()) {
                         FileUtils.forceDelete(zipFile);
                     }
-                } else {
-//                    FileInputStream allSent = new FileInputStream(allSentFilePath);
-//                    response.setAttachment(allSent.readAllBytes);
+                } else if(request.isUseEmail()){
                     response.setFilename("AllSent.pdf");            
+                } else {
+//                    response = responsePdf;
+                  // TODO: no selection found.
+                    response.setFilename("No selection found.pdf");
                 }
             } else {
                 //TODO
@@ -414,7 +418,7 @@ public class NonconformanceReportService {
         return response;
     }
     
-    public ReportResponseDTO fillJasperReportForAllNc(Session session, List<Long> ncsnList, String businessUnit) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    public ReportResponseDTO fillJasperReportForAllNc(Session session, List<Long> ncsnList, String businessUnit, boolean showSqlQuery) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, businessUnit);
         /* Fetching All NC Records */
         List<Nonconform> ncRecords = nonconformanceDAO.getNonconformance(session, ncsnList, businessUnitList);
@@ -425,6 +429,11 @@ public class NonconformanceReportService {
         /* Map to hold Jasper report Parameters */
         Map<String, Object> parameters = new HashMap<String, Object>();
         parameters.put("ItemDataSource", itemsJRBean);
+        String sqlString = "";
+        if(showSqlQuery) {
+            sqlString = nonconformanceDAO.getAllNcListQuery();
+        }
+        parameters.put("sqlString", sqlString);
 
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
@@ -1393,6 +1402,28 @@ public class NonconformanceReportService {
     
     private void fillTaskPlanData(ArrayList<NcTaskPlanReportDTO> response, Nonconform ncRecord) throws SQLException {  //NOPMD
         List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), null, null);
+        Collections.sort(ncTaskPlansFromDb, new Comparator() {
+            @Override
+            public int compare(Object arg0, Object arg1) {
+                NcTaskPlan ncTaskPlan1 = (NcTaskPlan)arg0;
+                NcTaskPlan ncTaskPlan2 = (NcTaskPlan)arg1;
+                
+                int result = ncTaskPlan1.getBusinessUnit().compareTo(ncTaskPlan2.getBusinessUnit());
+                if(result == 0) {
+                    result = Long.compare(ncTaskPlan1.getNcsn(), ncTaskPlan2.getNcsn());
+                }
+                if(result == 0) {
+                    result = ncTaskPlan1.getNcLetter().compareTo(ncTaskPlan2.getNcLetter());
+                }
+                if(result == 0) {
+                     result = Long.compare(ncTaskPlan1.getLineNumber(), ncTaskPlan2.getLineNumber());
+                }
+                if(result == 0) {
+                     result = ncTaskPlan1.getTaskSequence().compareTo(ncTaskPlan2.getTaskSequence());
+                }
+                return result;
+            }
+        });
         for(NcTaskPlan ncTaskPlan : ncTaskPlansFromDb){
             NcTaskPlanReportDTO row = new NcTaskPlanReportDTO();
             BeanUtils.copyProperties(ncTaskPlan, row);
@@ -1936,7 +1967,7 @@ public class NonconformanceReportService {
                 break;
             case "project":
                 map.put("joinNc", "nc.NC_PROJECT");
-                map.put("groupTable", "G_CONTRACT");
+                map.put("groupTable", "G_PROJECT");
                 map.put("joinGroup", "PROJECT");
                 map.put("groupDesc", "PROJECT_DESC");
                 map.put("columnHeader2", "Project");
@@ -1944,7 +1975,7 @@ public class NonconformanceReportService {
                 break;
             case "contract":
                 map.put("joinNc", "nc.NC_CONTRACT");
-                map.put("groupTable", "G_CONTRACT");
+                map.put("groupTable", "G_PROJECT");
                 map.put("joinGroup", "CONTRACT");
                 map.put("groupDesc", "PROJECT_DESC");
                 map.put("columnHeader2", "Contract");
@@ -2186,7 +2217,7 @@ public class NonconformanceReportService {
                 break;
             case "project":
                 map.put("joinNc", "NONCONFORM.NC_PROJECT");
-                map.put("groupTable", "G_CONTRACT");
+                map.put("groupTable", "G_PROJECT");
                 map.put("joinGroup", "PROJECT");
                 map.put("groupDesc", "PROJECT_DESC");
                 map.put("columnHeader2", "Project");

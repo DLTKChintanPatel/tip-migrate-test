@@ -2937,10 +2937,21 @@ public class TraceableConfigurationListService {
     }
     
     public TraceableIndenturedTreeView findSpecificRecordByKeyIdFromTreeList(Long keyId, List<TraceableIndenturedTreeView> treeList) {
-        return treeList
+        TraceableIndenturedTreeView returnObject = null;
+        if(keyId != null && treeList != null && !treeList.isEmpty()) {
+            System.out.println("KeyID: "+keyId + ", treeList --> "+treeList.toString());
+            for(TraceableIndenturedTreeView titv : treeList) {
+                if(titv.getKeyId().compareTo(keyId) == 0) {
+                    returnObject = titv;
+                    break;
+                }
+            }
+        }
+        return returnObject;
+        /*return treeList
                 .stream()
                 .filter(record -> record.getKeyId().equals(keyId))
-                .collect(Collectors.toList()).get(0);
+                .collect(Collectors.toList()).get(0);*/
     }
     
     
@@ -3287,15 +3298,17 @@ public class TraceableConfigurationListService {
         Long currentParentId = currentSerial.getParentId();
         
         directPath.add(currentSerial.getKeyId());
-        while(currentParentId !=0) {
+        while(currentSerial != null && currentParentId !=0) {
             currentSerial = findSpecificRecordByKeyIdFromTreeList(currentParentId, treeList);
-            directPath.add(currentSerial.getKeyId());
-            if(currentSerial.getParentId() != 0) {
-                String currentFolderName = getCurrentFolderNameForReport(currentSerial);
-                finalFolderPath = currentFolderName + File.separator + finalFolderPath;
+            if (currentSerial != null) {
+                directPath.add(currentSerial.getKeyId());
+                if (currentSerial.getParentId() != 0) {
+                    String currentFolderName = getCurrentFolderNameForReport(currentSerial);
+                    finalFolderPath = currentFolderName + File.separator + finalFolderPath;
+                }
+                currentParentId = currentSerial.getParentId();
+                acceptedParentIds.add(currentParentId);
             }
-            currentParentId = currentSerial.getParentId();
-            acceptedParentIds.add(currentParentId);
         }
         if (!isNullorEmpty(finalFolderPath)) {
             finalFolderPath = topLevelFolderPath + File.separator + finalFolderPath;
@@ -3356,7 +3369,7 @@ public class TraceableConfigurationListService {
     public Long findLevelForLowerRecord(TraceableIndenturedTreeView currentRecord, List<TraceableIndenturedTreeView> treeList) {
         Long level = new Long(0);
         Long currentParentId = currentRecord.getParentId();
-        while(currentParentId != 0) {
+        while(currentRecord != null && currentParentId != 0) {
             level += 1;
             currentRecord = findSpecificRecordByKeyIdFromTreeList(currentParentId, treeList);
             currentParentId = currentRecord.getParentId();
@@ -3371,14 +3384,16 @@ public class TraceableConfigurationListService {
                 + "_"
                 + currentSerial.getLotCode() != null ? currentSerial.getLotCode() : "";
         Long currentParentId = currentSerial.getParentId();
-        while(currentParentId !=0) {
+        while (currentSerial != null && currentParentId != 0) {
             currentSerial = findSpecificRecordByKeyIdFromTreeList(currentParentId, treeList);
-            if(currentSerial.getParentId() != 0) {
-                pathName = getCurrentFolderNameForReport(currentSerial)
-                        + File.separator
-                        + pathName;
+            if (currentSerial != null) {
+                if (currentSerial.getParentId() != 0) {
+                    pathName = getCurrentFolderNameForReport(currentSerial)
+                            + File.separator
+                            + pathName;
+                }
+                currentParentId = currentSerial.getParentId();
             }
-            currentParentId = currentSerial.getParentId();
         }
         if (isNullorEmpty(pathName)) {
             pathName = topLevelName;

@@ -1,4 +1,4 @@
-// LINT_TAG 71DC4ACAE1F9E8FAE45AABEB985530CF16D6A39FD640794BF8D948927325D258
+// LINT_TAG D2D565EE07A9363B8D7DA94C74831A5360FE36FE48A022E885DD8040F8D6A15E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -618,9 +618,9 @@ public class WorkOrderService {
         } else {
             //Update Work Order
             workOrderNew.setRouteRev(request.getWorkOrderRecord().getRouteRev() + 1);
-            if(workOrderNew.getPlanNumber() != 0) {
-                workOrderNew.setPlanApprovalStatus("NEW");
-            }
+//            if(workOrderNew.getPlanNumber() != 0) {
+//                workOrderNew.setPlanApprovalStatus("NEW");
+//            }
             workOrderDAO.saveGWorkOrders(workOrderNew);
             response.setWorkOrder(workOrderNew);
             sfePriorityDAO.saveOrUpdateWorkOrderPriority(workOrderNew.getWorkOrder(),

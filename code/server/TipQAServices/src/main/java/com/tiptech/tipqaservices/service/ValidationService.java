@@ -1,4 +1,4 @@
-// LINT_TAG BDD077C7446DE39B9FC48F742735F2CB3792E448BEC7492A1A42A1901A969E0A
+// LINT_TAG 3073FD96E29AD8933CEE908525442D531EF5A91A153DA440632036A6CC4ECAD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
-import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
@@ -54,7 +54,6 @@ import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
@@ -73,6 +72,7 @@ import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -194,7 +194,7 @@ public class ValidationService {
     private BusinessUnitService businessUnitService;
 
     @Autowired
-    private ContractDAO contractDAO;
+    private ProjectDAO projectDAO;
 
     @Autowired
     private CustomerDAO customerDAO;
@@ -680,11 +680,11 @@ public class ValidationService {
             req.setProgramCode(programCode);
             req.setBusinessUnit(aBusinessUnit);
 
-            List<GContract> projects;
+            List<GProject> projects;
             if(session == null) {
-                projects = contractDAO.getProjectCodesPerModule(businessUnits, req);
+                projects = projectDAO.getProjectCodesPerModule(businessUnits, req, null, null);
             } else {
-                projects = contractDAO.getProjectCodesPerModule(session, businessUnits, req);
+                projects = projectDAO.getProjectCodesPerModule(session, businessUnits, req, null, null);
             }
             resultPair.isSuccessful = (!projects.isEmpty());
 
@@ -1088,13 +1088,13 @@ public class ValidationService {
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GContract aRecord;
+            GProject aRecord;
             if(session == null) {
-                aRecord = contractDAO.getContract(value, businessUnit, aBusinessUnits);
+                aRecord = projectDAO.getContract(value, businessUnit, aBusinessUnits);
             } else {
-                aRecord = contractDAO.getContract(session, value, businessUnit, aBusinessUnits);
+                aRecord = projectDAO.getContract(session, value, businessUnit, aBusinessUnits);
             }
-            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getContract()) && "A".equals(aRecord.getRStatus()));
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getContract()) && "A".equals(aRecord.getrStatus()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Contract", value);
             }

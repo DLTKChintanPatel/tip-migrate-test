@@ -1,4 +1,4 @@
-// LINT_TAG 55D9E5F92709927ADFE6E1A318D8A34AA95C920C8F28556DAFE4EFE61BCA804F
+// LINT_TAG 52122DA9FF3BF5BB728B6F45BB7C9381C21B0B275BC23856DDC14AC6AEC42045
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -17,6 +17,7 @@ public class StgPoDistributions extends StgBase{
     private BigDecimal quantityOrdered;
     private Date hostLastImportDate;
     private String hostOrganization;
+    private Date hostLastModifiedDate;
 
 
     public long getPoDistributionsId() {
@@ -107,4 +108,11 @@ public class StgPoDistributions extends StgBase{
         this.hostOrganization = hostOrganization;
     }
 
+    public Date getHostLastModifiedDate() {
+        return hostLastModifiedDate;
+    }
+
+    public void setHostLastModifiedDate(Date hostLastModifiedDate) {
+        this.hostLastModifiedDate = hostLastModifiedDate;
+    }
 }

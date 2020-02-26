@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2018-12-11T14:53:49 -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="auditCompletionSubReport" pageWidth="800" pageHeight="555" orientation="Landscape" whenNoDataType="NoDataSection" columnWidth="800" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="auditCompletionSubReport" pageWidth="752" pageHeight="555" orientation="Landscape" whenNoDataType="NoDataSection" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
@@ -11,6 +9,9 @@
 	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="41"/>
+	<property name="ireport.y" value="0"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -46,7 +47,7 @@
 	<columnHeader>
 		<band height="63">
 			<textField>
-				<reportElement positionType="Float" x="505" y="10" width="190" height="30" uuid="3533b7f1-c589-45cb-ab7d-5fcb287f6b05"/>
+				<reportElement positionType="Float" x="460" y="10" width="190" height="30" uuid="3533b7f1-c589-45cb-ab7d-5fcb287f6b05"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -60,7 +61,7 @@
 				<textFieldExpression><![CDATA["Criteria Nonconforming"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="305" y="10" width="190" height="30" uuid="7e2b9b28-635a-4175-bf39-9839077d0f54"/>
+				<reportElement positionType="Float" x="260" y="10" width="190" height="30" uuid="7e2b9b28-635a-4175-bf39-9839077d0f54"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -74,7 +75,7 @@
 				<textFieldExpression><![CDATA["Criteria Conforming"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="6" y="43" width="189" height="17" uuid="09f7b9cd-6250-4af4-8312-167d86fb39d9"/>
+				<reportElement positionType="Float" x="6" y="43" width="145" height="17" uuid="09f7b9cd-6250-4af4-8312-167d86fb39d9"/>
 				<box>
 					<pen lineWidth="1.4"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -88,7 +89,7 @@
 				<textFieldExpression><![CDATA[""]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="205" y="43" width="90" height="17" uuid="6b2cca84-69e7-47af-956c-17970ed42731"/>
+				<reportElement positionType="Float" x="160" y="43" width="90" height="17" uuid="6b2cca84-69e7-47af-956c-17970ed42731"/>
 				<box>
 					<pen lineWidth="1.4"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -102,7 +103,7 @@
 				<textFieldExpression><![CDATA["Total Audits"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="305" y="43" width="90" height="17" uuid="233b1026-e21c-4d50-b060-b1080576e770"/>
+				<reportElement positionType="Float" x="260" y="43" width="90" height="17" uuid="233b1026-e21c-4d50-b060-b1080576e770"/>
 				<box>
 					<pen lineWidth="1.4"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -116,7 +117,7 @@
 				<textFieldExpression><![CDATA["Count"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="405" y="43" width="90" height="17" uuid="f17f8702-91e2-473c-bd8e-0a038ca36a66"/>
+				<reportElement positionType="Float" x="360" y="43" width="90" height="17" uuid="f17f8702-91e2-473c-bd8e-0a038ca36a66"/>
 				<box>
 					<pen lineWidth="1.4"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -130,7 +131,7 @@
 				<textFieldExpression><![CDATA["Percent"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="505" y="43" width="90" height="17" uuid="1fc69c8d-e526-4fc8-a9e6-c5ccd190cbe5"/>
+				<reportElement positionType="Float" x="460" y="43" width="90" height="17" uuid="1fc69c8d-e526-4fc8-a9e6-c5ccd190cbe5"/>
 				<box>
 					<pen lineWidth="1.4"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -144,7 +145,7 @@
 				<textFieldExpression><![CDATA["Count"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="605" y="43" width="90" height="17" uuid="b6e70ad0-34f9-466f-bae3-1b1363779e31"/>
+				<reportElement positionType="Float" x="560" y="43" width="90" height="17" uuid="b6e70ad0-34f9-466f-bae3-1b1363779e31"/>
 				<box>
 					<pen lineWidth="1.4"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -158,7 +159,7 @@
 				<textFieldExpression><![CDATA["Percent"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="705" y="43" width="90" height="17" uuid="f814855d-afc8-40a5-9d12-903f74f68637"/>
+				<reportElement positionType="Float" x="660" y="43" width="90" height="17" uuid="f814855d-afc8-40a5-9d12-903f74f68637"/>
 				<box>
 					<pen lineWidth="1.4"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -176,7 +177,7 @@
 	<detail>
 		<band height="23" splitType="Immediate">
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="6" y="3" width="189" height="15" uuid="267be7ac-17f1-4d41-97d6-d46e9af37e31"/>
+				<reportElement positionType="Float" x="6" y="3" width="145" height="15" uuid="267be7ac-17f1-4d41-97d6-d46e9af37e31"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -190,7 +191,7 @@
 				<textFieldExpression><![CDATA[$F{groupBy}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="205" y="3" width="90" height="15" uuid="e216c66b-bc02-47c4-a72e-51cb7b677c84"/>
+				<reportElement positionType="Float" x="160" y="3" width="90" height="15" uuid="e216c66b-bc02-47c4-a72e-51cb7b677c84"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -204,7 +205,7 @@
 				<textFieldExpression><![CDATA[$F{totalGroup}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="305" y="3" width="90" height="15" uuid="2f016f37-17b4-4835-b4a8-e6968fafb383"/>
+				<reportElement positionType="Float" x="260" y="3" width="90" height="15" uuid="2f016f37-17b4-4835-b4a8-e6968fafb383"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -218,7 +219,7 @@
 				<textFieldExpression><![CDATA[$F{conformingCount}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,###.00#;(#,###.00#-)">
-				<reportElement positionType="Float" x="405" y="3" width="90" height="15" uuid="30fa5097-8a63-4bae-b0b2-0ca7798f635d"/>
+				<reportElement positionType="Float" x="360" y="3" width="90" height="15" uuid="30fa5097-8a63-4bae-b0b2-0ca7798f635d"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -232,7 +233,7 @@
 				<textFieldExpression><![CDATA[$F{conformingPercent}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="505" y="3" width="90" height="15" uuid="516c4c15-4f65-4d50-b798-d9e8efb63f1b"/>
+				<reportElement positionType="Float" x="460" y="3" width="90" height="15" uuid="516c4c15-4f65-4d50-b798-d9e8efb63f1b"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -246,7 +247,7 @@
 				<textFieldExpression><![CDATA[$F{nonconformingCount}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.00#;(#,##0.00#-)">
-				<reportElement positionType="Float" x="605" y="3" width="90" height="15" uuid="c7908c7a-9ede-43b6-8b2c-1a6606b0e782"/>
+				<reportElement positionType="Float" x="560" y="3" width="90" height="15" uuid="c7908c7a-9ede-43b6-8b2c-1a6606b0e782"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -260,7 +261,7 @@
 				<textFieldExpression><![CDATA[$F{nonconformingPercent}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="705" y="3" width="90" height="15" uuid="6ccd23ee-e3a6-4575-bde7-d270b6f6d939"/>
+				<reportElement positionType="Float" x="660" y="3" width="90" height="15" uuid="6ccd23ee-e3a6-4575-bde7-d270b6f6d939"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -278,7 +279,7 @@
 	<columnFooter>
 		<band height="23">
 			<textField>
-				<reportElement positionType="Float" x="105" y="4" width="90" height="16" uuid="b1aa6335-59cf-48c4-b042-64a70d9cbb54"/>
+				<reportElement positionType="Float" x="61" y="3" width="90" height="16" uuid="b1aa6335-59cf-48c4-b042-64a70d9cbb54"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Double"/>
 					<topPen lineWidth="1.5" lineStyle="Double" lineColor="#000000"/>
@@ -292,7 +293,7 @@
 				<textFieldExpression><![CDATA["Total"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="205" y="4" width="90" height="15" uuid="e17147c3-7f43-4c60-b3ac-919d35feb266"/>
+				<reportElement positionType="Float" x="160" y="4" width="90" height="15" uuid="e17147c3-7f43-4c60-b3ac-919d35feb266"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Double"/>
 					<topPen lineWidth="1.5" lineStyle="Double" lineColor="#000000"/>
@@ -306,7 +307,7 @@
 				<textFieldExpression><![CDATA[$V{totalAuditsVari}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="305" y="4" width="90" height="15" uuid="6fb8bb46-85a3-4445-8ee0-e55a7d320fe8"/>
+				<reportElement positionType="Float" x="260" y="4" width="90" height="15" uuid="6fb8bb46-85a3-4445-8ee0-e55a7d320fe8"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Double"/>
 					<topPen lineWidth="1.5" lineStyle="Double" lineColor="#000000"/>
@@ -320,7 +321,7 @@
 				<textFieldExpression><![CDATA[$V{conformingCountVari}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,###.00#;(#,###.00#-)">
-				<reportElement positionType="Float" x="405" y="4" width="90" height="15" uuid="d5b6f18c-3cda-4fde-b725-4f443b3af6a0"/>
+				<reportElement positionType="Float" x="360" y="4" width="90" height="15" uuid="d5b6f18c-3cda-4fde-b725-4f443b3af6a0"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Double"/>
 					<topPen lineWidth="1.5" lineStyle="Double" lineColor="#000000"/>
@@ -334,7 +335,7 @@
 				<textFieldExpression><![CDATA[$V{conformingPercentVari}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="505" y="4" width="90" height="15" uuid="568ec034-87c0-4445-9633-9df545155278"/>
+				<reportElement positionType="Float" x="460" y="4" width="90" height="15" uuid="568ec034-87c0-4445-9633-9df545155278"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Double"/>
 					<topPen lineWidth="1.5" lineStyle="Double" lineColor="#000000"/>
@@ -348,7 +349,7 @@
 				<textFieldExpression><![CDATA[$V{nonconformingCountVari}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.00#;(#,##0.00#-)">
-				<reportElement positionType="Float" x="605" y="4" width="90" height="15" uuid="48327f3f-ec50-4c2d-a6db-25a5805d2e89"/>
+				<reportElement positionType="Float" x="560" y="4" width="90" height="15" uuid="48327f3f-ec50-4c2d-a6db-25a5805d2e89"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Double"/>
 					<topPen lineWidth="1.5" lineStyle="Double" lineColor="#000000"/>
@@ -362,7 +363,7 @@
 				<textFieldExpression><![CDATA[$V{nonconformingPercentVari}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="705" y="4" width="90" height="15" uuid="b4fea03d-f389-458b-81b3-39b954d3b0da"/>
+				<reportElement positionType="Float" x="660" y="4" width="90" height="15" uuid="b4fea03d-f389-458b-81b3-39b954d3b0da"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Double"/>
 					<topPen lineWidth="1.5" lineStyle="Double" lineColor="#000000"/>

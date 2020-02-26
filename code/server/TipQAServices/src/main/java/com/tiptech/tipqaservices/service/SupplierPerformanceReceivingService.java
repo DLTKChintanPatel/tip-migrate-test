@@ -26,6 +26,7 @@ import java.util.Date;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.function.BiConsumer;
@@ -154,6 +155,7 @@ public class SupplierPerformanceReceivingService {
         //Pieces Qty Total = Sum of srLotQty in riDeliveryList (List<SupplierRIDelivery>)
         deliveryPieces.setQtyTotal(riDeliveryList.stream()
                                     .map(SupplierRIDelivery::getSrLotQty)
+                                    .filter(Objects::nonNull)
                                     .reduce(BigDecimal.ZERO, BigDecimal::add));
         
         //Pieces Qty Early = Sum of qtyEarly in srDeliveryList (List<SrDelivery>)

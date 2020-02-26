@@ -1,4 +1,4 @@
-// LINT_TAG C877E621DFC47AE77E871A3FD68F187D71218F5D0265BBABDE12E9385AF31748
+// LINT_TAG FFEFFA2DA1A3A8371EE8082E2511428C02142C9B1070F3689105CE1BDE62287C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -299,7 +299,7 @@ public class QueryDAO extends BaseDAO {
         return response;
     }
     
-    public List<QueryOperationDTO> getQueryOperations ( Set<String> needed, List<String> buList ) throws Exception {
+    public List<QueryOperationDTO> getQueryOperations ( Set<String> needed, List<String> buList, List<String> securityGroups ) throws Exception {
         List<QueryOperationDTO> response = new ArrayList<>();
         // Iterate types needed
         for (String name : needed) {
@@ -337,6 +337,9 @@ public class QueryDAO extends BaseDAO {
                 }
                 if ( sql.contains( ":buList" ) ) {
                     query.setParameter( "buList", buList );
+                }
+                if ( sql.contains( ":securityGroups" ) ) {
+                    query.setParameter( "securityGroups", securityGroups );
                 }
                 List<String> queryResponse = query.list();
                 choices = new ArrayList<>();
@@ -485,7 +488,7 @@ public class QueryDAO extends BaseDAO {
             newq.setqType( qType );
             newq.setqDefault( qDefault );
             newq.setConditions( conditions );
-            newq.setSavePublic(savePublic);
+            newq.setSavePublic(savePublic != null ? savePublic : "F");
             session.save( newq );
             return newq;
         } else {
@@ -510,7 +513,9 @@ public class QueryDAO extends BaseDAO {
                 myq.setConditions(conditions);
                 myq.setName(name);
                 myq.setqDefault(qDefault);
-                myq.setSavePublic(savePublic);
+                if (savePublic != null) {
+                    myq.setSavePublic(savePublic);
+                }
                 //session.save(myq);
             } catch (NoResultException e) {
                 return null;

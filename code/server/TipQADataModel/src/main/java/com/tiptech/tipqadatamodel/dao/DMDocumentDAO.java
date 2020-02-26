@@ -1,4 +1,4 @@
-// LINT_TAG 187FEEC0DBA1F8F9DE8761AB0033D660981A4E1CF7EDC4AAF018BB118282E6FD
+// LINT_TAG 1C2E038635D461453DDF62B17CAFF121AFF5EA9B9840F7FD0B78F844D97FF02F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,7 @@ import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -382,7 +382,12 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( " WHERE (dm_status NOT IN ('OBS', 'VD')) AND \n" );
         } else {
             if (!"T".equals(req.getIsForAttachmentBar())) {
-                sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') OR (dm_status NOT IN ('OBS', 'VD'))) AND \n" );
+                if("T".equals(req.getIsObsoleteDocument())){
+                    sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') AND (dm_status IN ('OBS'))) AND \n" );
+                }
+                else{
+                    sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') OR (dm_status NOT IN ('OBS', 'VD'))) AND \n" );
+                }
             } else {
                 sql.append( " WHERE ");
             }
@@ -403,11 +408,21 @@ public class DMDocumentDAO extends BaseDAO {
         if ( "T".equals( req.getIsFillInTemplate() ) ) {
             sql.append( " AND (D.IS_FILL_IN_TEMPLATE = :isFillInTemplate) \n" );
         }
-        if ( !StringHelper.isNullorEmpty( req.getDmsn() ) ) {
-            if (req.getDmsn().contains("%") || req.getDmsn().contains("_")) {
-                sql.append( " AND (CAST(D.DMSN as CHAR) LIKE :dmsn) \n" );
-            } else {
-                sql.append( " AND (CAST(D.DMSN as CHAR) = :dmsn) \n" );
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            if (!StringHelper.isNullorEmpty(req.getDmsn())) {
+                if (req.getDmsn().contains("%") || req.getDmsn().contains("_")) {
+                    sql.append(" AND (TO_CHAR(D.DMSN) LIKE :dmsn) \n");
+                } else {
+                    sql.append(" AND (TO_CHAR(D.DMSN) = :dmsn) \n");
+                }
+            }
+        } else {
+            if (!StringHelper.isNullorEmpty(req.getDmsn())) {
+                if (req.getDmsn().contains("%") || req.getDmsn().contains("_")) {
+                    sql.append(" AND (CAST(D.DMSN as CHAR) LIKE :dmsn) \n");
+                } else {
+                    sql.append(" AND (CAST(D.DMSN as CHAR) = :dmsn) \n");
+                }
             }
         }
         if ( !StringHelper.isNullorEmpty( req.getDocTitle() ) ) {
@@ -424,8 +439,41 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( " AND (D.OWNER = :owner) \n" );
         }
         if ( !StringHelper.isNullorEmpty( req.getDocumentIdentifier() ) ) {
-            sql.append( " AND (UPPER (D.DOCUMENT_IDENTIFIER) = :identifier) \n" );
+            if (req.getDocumentIdentifier().contains("%") || req.getDocumentIdentifier().contains("_")) {
+                sql.append(" AND (D.DOCUMENT_IDENTIFIER  LIKE :identifier) \n");
+            } else {
+                sql.append(" AND (D.DOCUMENT_IDENTIFIER = :identifier) \n");
+            }
         }
+        if ( !StringHelper.isNullorEmpty( req.getDmCategory()) ) {
+            if (req.getDmCategory().contains("%") || req.getDmCategory().contains("_")) {
+                sql.append(" AND (D.dm_category  LIKE :dmCategory) \n");
+            } else {
+                sql.append(" AND (D.dm_category = :dmCategory) \n");
+            }
+        }
+        
+        if ( !isNull( req.getDateCreateFrom()) ) {
+            sql.append( " AND ( d.date_create >= :dateCreateFrom ) \n" );
+        }
+        if ( !isNull( req.getDateCreateTo()) ) {
+            sql.append( " AND ( d.date_create < :dateCreateTo ) \n" );
+        }
+        
+        if ( !isNull( req.getDateReleasedFrom()) ) {
+            sql.append( " AND ( d.date_released >= :dateReleasedFrom ) \n" );
+        }
+        if ( !isNull( req.getDateReleasedTo()) ) {
+            sql.append( " AND ( d.date_released < :dateReleasedTo ) \n" );
+        }
+        
+        if ( !isNull( req.getDocReviewDateFrom()) ) {
+            sql.append( " AND ( d.doc_review_date >= :docReviewDateFrom ) \n" );
+        }
+        if ( !isNull( req.getDocReviewDateTo()) ) {
+            sql.append( " AND ( d.doc_review_date < :docReviewDateTo ) \n" );
+        }
+        
         if ( !StringHelper.isNullorEmpty( req.getAssignedTo()) ) {
             sql.append( " AND ( d.who_resp = :assignedTo ) \n" );
         }
@@ -548,6 +596,31 @@ public class DMDocumentDAO extends BaseDAO {
         if ( !StringHelper.isNullorEmpty( req.getDocumentIdentifier() ) ) {
             query.setParameter( "identifier", req.getDocumentIdentifier() );
         }
+        if ( !StringHelper.isNullorEmpty( req.getDmCategory()) ) {
+            query.setParameter( "dmCategory", req.getDmCategory() );
+        }
+        
+        if ( !isNull( req.getDateCreateFrom()) ) {
+            query.setParameter( "dateCreateFrom", req.getDateCreateFrom() );
+        }
+        if ( !isNull( req.getDateCreateTo()) ) {
+            query.setParameter( "dateCreateTo", req.getDateCreateTo() );
+        }
+        
+        if ( !isNull( req.getDateReleasedFrom()) ) {
+            query.setParameter( "dateReleasedFrom", req.getDateReleasedFrom() );
+        }
+        if ( !isNull( req.getDateReleasedTo() ) ) {
+            query.setParameter( "dateReleasedTo", req.getDateReleasedTo() );
+        }
+        
+        if ( !isNull( req.getDocReviewDateFrom()) ) {
+            query.setParameter( "docReviewDateFrom", req.getDocReviewDateFrom() );
+        }    
+        if ( !isNull( req.getDocReviewDateTo() ) ) {
+            query.setParameter( "docReviewDateTo", req.getDocReviewDateTo() );
+        }
+        
         if ( !StringHelper.isNullorEmpty( req.getDeptNumber() ) ) {
             query.setParameter( "deptNumber", req.getDeptNumber() );
         }
@@ -1228,12 +1301,20 @@ public class DMDocumentDAO extends BaseDAO {
         return dmDocument;
     }
     
-    
-     public DmDocument getDmDocument(String businessUnit, long dmsn,long dmDocumentPk ,String dmType,String fileNme, String docTitle ) {
+    public DmDocument getDmDocument(String businessUnit, long dmsn ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(DmDocument.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
-        if (dmsn > 0) {
+        ca.add(Restrictions.eq("dmsn", dmsn));
+        DmDocument dmDocument = (DmDocument) ca.uniqueResult();
+        return dmDocument;
+    }
+    
+    public DmDocument getDmDocument(String businessUnit, long dmsn,long dmDocumentPk ,String dmType,String fileNme, String docTitle ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmDocument.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        if (dmDocumentPk == 0) {
             ca.add(Restrictions.eq("dmsn", dmsn));
         }
         if (dmDocumentPk > 0) {
@@ -1285,18 +1366,17 @@ public class DMDocumentDAO extends BaseDAO {
         return dmChildDocs;
     }
     
-    public DmChildDocs getDmChildDocument(long dmsn, long chilDmsn, List<String> businessUnits) {
+    public DmChildDocs getDmParentDocument(long chilDmsn, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(DmChildDocs.class);
-        if(dmsn>0){
-            ca.add(Restrictions.eq("dmsn", dmsn));
-        }
-        if (chilDmsn>0) {
-            ca.add(Restrictions.eq("childDmsn", chilDmsn));
-        }
+        ca.add(Restrictions.eq("childDmsn", chilDmsn));
         ca.add(Restrictions.in("businessUnit", businessUnits));
-        DmChildDocs dmChildDocs = (DmChildDocs) ca.uniqueResult();
-        return dmChildDocs;
+        List<DmChildDocs> dmChildDocs = (List<DmChildDocs>)ca.list();
+        if (dmChildDocs.size() > 0) {
+            return dmChildDocs.get(0);
+        } else {
+            return null;
+        }
     }
     
     public List<DmSubscriptionRelation> getDmSubscriptionRel(long dmsn, String loginid, List<String> businessUnits) {
@@ -1365,9 +1445,9 @@ public class DMDocumentDAO extends BaseDAO {
         return result;
     }
      
-    public List<GContract> getContract(List<String> businessUnits, String aContract, String project, String priortyRating) {
+    public List<GProject> getContract(List<String> businessUnits, String aContract, String project, String priortyRating) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GContract.class);
+        Criteria cr = session.createCriteria(GProject.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         if (!StringHelper.isNullorEmpty(aContract)) {
             cr.add(Restrictions.eq("contract", aContract));
@@ -1378,7 +1458,7 @@ public class DMDocumentDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(priortyRating)) {
             cr.add(Restrictions.eq("priorityRating", priortyRating));
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("rStatus", "A"));
         return cr.list();
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 4D7C13B93A6B5E5730AC2C4D3A4C442F20F84791C08BE4AFFEB59491EF91FC35
+// LINT_TAG 99395B84FA1F1830B5240B07BC3CE98E0F0649C463CBEFFEA9C55599CB435415
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,7 +92,7 @@ public class StgWoCustomerDAO {
         stgWoCustomer.setCustomerId(stgWoCustomer.validate("CUSTOMER_ID", stgWoCustomer.getCustomerId(), 30, false, logId, agentInfo, agentLog));
         stgWoCustomer.setrStatus(stgWoCustomer.validate("R_STATUS", stgWoCustomer.getrStatus(), 1, true, logId, agentInfo, agentLog));
         stgWoCustomer.setTransType(stgWoCustomer.validate("TRANS_TYPE", stgWoCustomer.getTransType(), 1, true, logId, agentInfo, agentLog));
-        stgWoCustomer.setHostMrpType(stgWoCustomer.validate("HOST_MRP_TYPE", stgWoCustomer.getHostMrpType(), 20, false, logId, agentInfo, agentLog));
+        stgWoCustomer.setHostMrpType(stgWoCustomer.validate("HOST_MRP_TYPE", stgWoCustomer.getHostMrpType(), 20, true, logId, agentInfo, agentLog));
         stgWoCustomer.setHostOrganization(stgWoCustomer.validate("HOST_ORGANIZATION", stgWoCustomer.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A60DC1A2F994101FC83EAD02C58554552AE26ABF0EEE6C2001C78C66FBD57DA4
+// LINT_TAG 8EC3EED2433564A9E3DD68607E997C6F554D4D94A90F252AF832054059741A6C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -992,7 +992,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.COMM_REF_NUM,  \n" );
         sb.append( "G_ITEM_MASTER.PART_BUYER,  \n" );
         sb.append( "G_ITEM_MASTER.PART_FAMILY,  \n" );
-        sb.append( "G_CONTRACT.PRIORITY_RATING, \n" );
+        sb.append( "G_PROJECT.PRIORITY_RATING, \n" );
         sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
@@ -1000,9 +1000,9 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append( " \n" );
         }
         //Left Join with Contract table
-        sb.append(" LEFT JOIN G_CONTRACT \n");
-        sb.append(" ON G_WORK_ORDERS.PROJECT IS NOT NULL AND G_CONTRACT.R_STATUS = 'A' \n");
-        sb.append(" AND G_WORK_ORDERS.PROJECT =  G_CONTRACT.PROJECT AND G_WORK_ORDERS.BUSINESS_UNIT  = G_CONTRACT.BUSINESS_UNIT \n");
+        sb.append(" LEFT JOIN G_PROJECT \n");
+        sb.append(" ON G_WORK_ORDERS.PROJECT IS NOT NULL AND G_PROJECT.R_STATUS = 'A' \n");
+        sb.append(" AND G_WORK_ORDERS.PROJECT =  G_PROJECT.PROJECT AND G_WORK_ORDERS.BUSINESS_UNIT  = G_PROJECT.BUSINESS_UNIT \n");
         //Left Join with Item Master table
         sb.append(" LEFT JOIN G_ITEM_MASTER \n");
         sb.append(" ON G_WORK_ORDERS.PART_NUMBER IS NOT NULL AND G_ITEM_MASTER.R_STATUS = 'A' \n");
@@ -1710,15 +1710,15 @@ public class ShopFloorDAO extends BaseDAO {
         return predicates;
     }
 
-    public void mrbUpload(UpdateWorkOrderOperationStepsRequestDTO operationStep, String masterBusinessUnit, List<String> serialNums) throws Exception {
+    public void mrbUpload(UpdateWorkOrderOperationStepsRequestDTO operationStep, String masterBusinessUnit, List<String> serialNums, String loginId, String personnelId) throws Exception {
         if(isNull(operationStep.getWorkOrder()) || operationStep.getWorkOrder().isEmpty()) {
             return;
 }
-        this.updateGHostTrans(operationStep, serialNums);
+        this.updateGHostTrans(operationStep, serialNums, loginId, personnelId);
 //        updateGHostTransDisp(aNonconformance, transId, masterBusinessUnit);
     }
 
-    private void updateGHostTrans(UpdateWorkOrderOperationStepsRequestDTO operationStepsReq, List<String> serialNums) throws SQLException, Exception {
+    private void updateGHostTrans(UpdateWorkOrderOperationStepsRequestDTO operationStepsReq, List<String> serialNums, String loginId, String personnelId) throws SQLException, Exception {
         GWorkOrders workOrder = workOrderDao.getGWorkOrder(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit());
         GWorkOrderOperationSteps steps = workOrderOperationStepsDao.getWOOperationStepsRecord(operationStepsReq.getWorkOrder(), operationStepsReq.getRouteRev(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit());
         GHostTrans gHostTrans = new GHostTrans();
@@ -1727,7 +1727,8 @@ public class ShopFloorDAO extends BaseDAO {
         gHostTrans.setQaOrderNumber(operationStepsReq.getWorkOrder());
         gHostTrans.setTranstat("R");
         gHostTrans.setDateCompleted(dateUtils.getCurrentDBDate());
-        gHostTrans.setInspBy(""); //TODO
+        gHostTrans.setInspBy(loginId);
+        gHostTrans.setPersonnelId(personnelId);
         gHostTrans.setBusinessUnit(operationStepsReq.getBusinessUnit());
         
         if(workOrder != null && !isNullorEmpty(workOrder.getPartNumber())) {
@@ -1788,18 +1789,20 @@ public class ShopFloorDAO extends BaseDAO {
         if(gHostTransPk != 0) {
             List<GSerialAssign> woSerials = gSerialAssignDao.getGSerialAssignRecords(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit(), serialNums);
             for (GSerialAssign serialDTO : woSerials) {
-                GHostTransDisp gHostTransDisp = new GHostTransDisp();
-                logger.log(Level.DEBUG, "set gHostTransDisp data");
-                gHostTransDisp.setTranstat("R");
-                gHostTransDisp.setModuleCode("SFE");
-                gHostTransDisp.setQuantity(new BigDecimal(1L));
-                gHostTransDisp.setBusinessUnit(operationStepsReq.getBusinessUnit());
-                gHostTransDisp.setQaOrderNumber(operationStepsReq.getWorkOrder());
-                gHostTransDisp.setSerialNum(serialDTO.getSerialnum());
-                gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
-                gHostTransDisp.setgHostTransPk(gHostTransPk);
-                logger.log(Level.DEBUG, "save gHostTransDisp data");
-                inspectionDao.saveGHostTransDisp(gHostTransDisp);
+                if ("T".equals(serialDTO.getFromHost()))  {
+                    GHostTransDisp gHostTransDisp = new GHostTransDisp();
+                    logger.log(Level.DEBUG, "set gHostTransDisp data");
+                    gHostTransDisp.setTranstat("R");
+                    gHostTransDisp.setModuleCode("SFE");
+                    gHostTransDisp.setQuantity(new BigDecimal(1L));
+                    gHostTransDisp.setBusinessUnit(operationStepsReq.getBusinessUnit());
+                    gHostTransDisp.setQaOrderNumber(operationStepsReq.getWorkOrder());
+                    gHostTransDisp.setSerialNum(serialDTO.getSerialnum());
+                    gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
+                    gHostTransDisp.setgHostTransPk(gHostTransPk);
+                    logger.log(Level.DEBUG, "save gHostTransDisp data");
+                    inspectionDao.saveGHostTransDisp(gHostTransDisp);
+                }
             }
         }
     }
@@ -2032,6 +2035,7 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add(Restrictions.eq("component", request.getPartNumber()));
             cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
         cr.add(Restrictions.eq("llComponentBomConfigId", request.getLlComponentBomConfigId()));
+        cr.add(Restrictions.eq("RStatus", "A"));
 //        if(!isNull(request.getHostOrganization())) {
 //            cr.add(Restrictions.eq("hostOrganization", request.getHostOrganization()));
 //        } else {
@@ -2051,7 +2055,7 @@ public class ShopFloorDAO extends BaseDAO {
         if (request.getWarehouse() != null) {
             cr.add(Restrictions.eq("warehouse", request.getWarehouse()));
         }
-        if (request.getPlanningGroup() != null) {
+        if (!isNullorEmpty(request.getPlanningGroup())) {
             cr.add(Restrictions.eq("planningGroup", request.getPlanningGroup()));
         }
         return (List<GWorkOrdersPickList>) cr.list();

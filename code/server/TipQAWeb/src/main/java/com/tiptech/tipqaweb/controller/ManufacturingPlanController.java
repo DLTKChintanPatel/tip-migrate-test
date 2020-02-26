@@ -1,4 +1,4 @@
-// LINT_TAG 4896DF1935DF5900849F8DED0DC27A952B0C4A06B0E651A578B727CEC4DBA038
+// LINT_TAG 3A19FD9C2BD99B823FD2835BDBCAFD519AF879CBFD8652718E68E10DC48AD783
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -273,7 +273,7 @@ public class ManufacturingPlanController {
     }
     
     @RequestMapping(value = "gd/addRouteToPlan", method = RequestMethod.PUT)
-    public RoutingUpdateResponseDTO addRouteToPlan(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) {
+    public RoutingUpdateResponseDTO addRouteToPlan(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) throws Throwable {
         RoutingUpdateResponseDTO response = null;
         try {
             if(request != null && request.validate()) {
@@ -321,7 +321,7 @@ public class ManufacturingPlanController {
     }
     
     @RequestMapping(value = "gd/updateManufacturingPlan", method = RequestMethod.PUT)
-    public SaveUpdateManufacturingPlanResponseDTO updateManufacturingPlan(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request){
+    public SaveUpdateManufacturingPlanResponseDTO updateManufacturingPlan(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) throws Throwable{
         SaveUpdateManufacturingPlanResponseDTO response = null;
         try {
             if(request != null && request.validate()) {
@@ -457,7 +457,7 @@ public class ManufacturingPlanController {
     }
     
     @RequestMapping(value = "gd/createUpdatePlanApprovals", method = RequestMethod.PUT)
-    public CreateUpdatePlanApprovalRequestDTO createUpdatePlanApprovals(@RequestBody CreateUpdatePlanApprovalRequestDTO request){
+    public CreateUpdatePlanApprovalRequestDTO createUpdatePlanApprovals(@RequestBody CreateUpdatePlanApprovalRequestDTO request) throws Throwable{
         CreateUpdatePlanApprovalRequestDTO response = null;
         try{
             if(request != null && request.validate()){
@@ -516,7 +516,7 @@ public class ManufacturingPlanController {
     }
 
     @RequestMapping(value = "gd/readyForApproval", method = RequestMethod.PUT)
-    public UpdateReadyForApprovalStatusResponseDTO UpdateReadyForApprovalStatus(@RequestBody UpdateReadyForApprovalStatusRequestDTO request) {
+    public UpdateReadyForApprovalStatusResponseDTO UpdateReadyForApprovalStatus(@RequestBody UpdateReadyForApprovalStatusRequestDTO request) throws Throwable {
         UpdateReadyForApprovalStatusResponseDTO response = null;
         try {
             if (request != null && request.validate()) {

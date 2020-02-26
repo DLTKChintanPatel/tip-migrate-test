@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="" MadCap:InPreviewMode="false" MadCap:PreloadImages="false" MadCap:RuntimeFileType="Topic" MadCap:TargetType="WebHelpPlus" lang="en-us" xml:lang="en-us" MadCap:PathToHelpSystem="../../../" MadCap:HelpSystemFileName="Default.xml" MadCap:SearchType="Stem">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="MadCapSearchable" content="true" /><title>Validation</title>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <script src="../../SkinSupport/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapAll.js" type="text/javascript">
+        </script>
+        <script src="../../SkinSupport/MadCapTopicAll.js" type="text/javascript">
+        </script>
+    </head>
+    <body>
+        <p style="color: #000000;">Validation</p>
+        <p style="color: #000000;font-weight: normal;">Parameter to set the system for some level of Data validation. The options are:</p>
+        <p style="color: #000000;font-weight: normal;"><b>O</b> = Turn off validation (anything input in the field will be accepted)</p>
+        <p style="color: #000000;font-weight: normal;"><b>D</b> = Disable field (when available, selecting this option will disable use of the specific field and label)</p>
+        <p style="color: #000000;font-weight: normal;"><b>L</b> = Look up (any entry, including blank, will be checked against the appropriate Master table within <b>TIP</b><i style="font-weight: bold;">Q</i><b>A™</b> and if not found the system will query the user ‘The field you are trying to validate is not on file OK to continue?’. The user can say OK and continue or respond NO and correct the data.</p>
+        <p style="color: #000000;font-weight: normal;"><b>V</b> = Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)</p>
+        <p style="color: #000000;font-weight: normal;"><b>N</b> = Null (if anything is input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">TIP(s):</p>
+        <ul style="list-style-type: square;">
+            <li style="color: #000000;font-weight: normal;" value="1">Not all options will be available for certain validation fields.  Red borders denote  "required" fields (which are  based on a global &amp; module setup parameter or a  validation requirement within TIPQA™). Bordered fields will show up for all controls on a screen *except* for grids.</li>
+            <li style="color: #000000;font-weight: normal;" value="2">The validation settings in AM setup are intended for the AM Processing screen. An Administrator may need to create a reoccurring audit that is not tied to a specific key details (Supplier, Location, Project, Program, or Factory) at the time of scheduling, thus they need to be able to not enter a Supplier even if the Validation type is set to (V)alidation - force a valid supplier. If the scheduler enters any of those key data elements, then the user cannot modify the values when they start the Audit on the Processing screen. At the time a user starts the audit, they are prompted to enter any key data that was not assigned during Scheduling, this is when the AM Type Validation rules are fully applied. <b>(7.95.32021)</b></li>
+        </ul>
+        <script type="text/javascript" src="../../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,4 +1,4 @@
-// LINT_TAG FEEC22CF75F2B88A3AD52CD1BDED7700DB80EA0C6469B11F9B905406969FCE39
+// LINT_TAG F280D2F88CF571947B529F4CC8AA2B69486348831DE29BBFA69BE4B6F72AA7CB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
@@ -9,9 +9,11 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Objects;
 import org.hibernate.Transaction;
+import org.springframework.transaction.annotation.Transactional;
 
 
 @Repository(value = "GWarehouseToItemRelDAO")
+@Transactional
 public class GWarehouseToItemRelDAO extends BaseDAO {
 
     public Boolean updateSaveWarehouseItemRel(GWarehouseToItemRel warehouseToItemRel, boolean isNewRecord){
@@ -21,16 +23,14 @@ public class GWarehouseToItemRelDAO extends BaseDAO {
         }
         return saveOrUpdate(warehouseToItemRel);
     }
-    public Boolean saveOrUpdateWarehouseItemRel(GWarehouseToItemRel warehouseToItemRel,boolean isNewRecord){
+
+    public Boolean saveOrUpdateWarehouseItemRel(GWarehouseToItemRel warehouseToItemRel){
         Session session = sessionFactory.openSession();
         Boolean isSuccess = true;
         Transaction tx = null ; 
         try{
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            if(isNewRecord){
-                warehouseToItemRel.setrStatus("A");
-            }
             session.saveOrUpdate(warehouseToItemRel);
             tx.commit();          
         } catch (Exception e) {

@@ -201,11 +201,10 @@ public class MainMenuActionListeners implements ActionListener {
                                     connectionSettings.getDatabaseType(),
                                     connectionSettings);
                     File file = new File(filePath);
-                    Runtime rt = Runtime.getRuntime();
 
                     DatabaseConnection.runSQLFile(connectionSettings,
                             serverName,
-                            file, rt);
+                            file);
                 }
 
                 Log.appendLog("License  file "

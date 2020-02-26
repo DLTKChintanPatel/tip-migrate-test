@@ -1,4 +1,4 @@
-// LINT_TAG A98BF13E65940E05FB81C27617F54E62C9800F695F2B76F4651D98D2BBD7FFDB
+// LINT_TAG B2CD8E7BC07F41C7E042D86F977391848842D0085CD9D5F8C3E283F1EB9D75B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -319,7 +319,7 @@ public class StgWoPickListDAO {
         }
     }
 
-    public BigDecimal getTotalQty(String serialNum, String workOrder, String component, String rStatus) {
+    public BigDecimal getTotalQty(String serialNum, String workOrder, String component, String rStatus, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
         if(serialNum == null || serialNum.isEmpty()) {
@@ -328,7 +328,7 @@ public class StgWoPickListDAO {
             sql.append("SELECT QTY_ISSUED ");
         }
         sql.append(" FROM G_WORK_ORDERS_PICK_LIST  ");
-        sql.append(" WHERE WORK_ORDER = :workOrder AND COMPONENT = :component and  R_STATUS = :rStatus ");
+        sql.append(" WHERE WORK_ORDER = :workOrder AND COMPONENT = :component and  R_STATUS = :rStatus and BUSINESS_UNIT = :BU ");
         if(serialNum == null || serialNum.isEmpty()) {
             sql.append(" GROUP BY WORK_ORDER, COMPONENT, R_STATUS ");
         }
@@ -336,6 +336,7 @@ public class StgWoPickListDAO {
         query.setParameter("workOrder", workOrder);
         query.setParameter("component", component);
         query.setParameter("rStatus", rStatus);
+        query.setParameter("BU", businessUnit);
         List<BigDecimal> resultSet =  query.list();
         if(resultSet == null || resultSet.isEmpty()) {
             return null;
@@ -490,7 +491,7 @@ public class StgWoPickListDAO {
         stgWoPickList.setHeatCode(stgWoPickList.validate("HEAT_CODE", stgWoPickList.getHeatCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWoPickList.setLowerWorkOrder(stgWoPickList.validate("LOWER_WORK_ORDER", stgWoPickList.getLowerWorkOrder(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWoPickList.setLlComponentBomConfigId(stgWoPickList.validate("LL_COMPONENT_BOM_CONFIG_ID", stgWoPickList.getLlComponentBomConfigId(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWoPickList.setHostMrpType(stgWoPickList.validate("HOST_MRP_TYPE", stgWoPickList.getHostMrpType(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setHostMrpType(stgWoPickList.validate("HOST_MRP_TYPE", stgWoPickList.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWoPickList.setHostOrganization(stgWoPickList.validate("HOST_ORGANIZATION", stgWoPickList.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWoPickList.setPlanningGroup(stgWoPickList.validate("PLANNING_GROUP", stgWoPickList.getPlanningGroup(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
     }

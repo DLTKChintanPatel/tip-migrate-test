@@ -17,10 +17,10 @@
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true"/>
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="transType" type="string">
-            <column name="TRANS_TYPE" length="1" not-null="true"/>
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="mrpRouteRev" type="string">
             <column name="MRP_ROUTE_REV" length="6"/>
@@ -40,7 +40,7 @@
             <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
         </property>
         <property name="hostMrpType" type="string">
-            <column name="HOST_MRP_TYPE" length="20" not-null="true"/>
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
         </property>
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>
@@ -53,10 +53,10 @@
             <column name="TEMPLATE_ROUTE_REV_USED" precision="10" scale="0"/>
         </property>
         <property name="templateRouteNumberUsed" type="java.lang.Long">
-            <column name="TEMPLATE_ROUTE_NUMBER_USED" precision="10" scale="0" not-null="true"/>
+            <column name="TEMPLATE_ROUTE_NUMBER_USED" precision="10" scale="0" not-null="true" default="1"/>
         </property>
         <property name="workOrderStatus" type="string">
-            <column name="WORK_ORDER_STATUS" length="3" not-null="true"/>
+            <column name="WORK_ORDER_STATUS" length="3" not-null="true" default="'REL'"/>
         </property>
     </class>
 

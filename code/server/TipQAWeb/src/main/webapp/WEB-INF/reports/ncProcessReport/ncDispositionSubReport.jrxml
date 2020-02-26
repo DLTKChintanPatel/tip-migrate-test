@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="590" leftMargin="5" rightMargin="0" topMargin="5" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.6528925619834725"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="488"/>
+	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<style name="table">
@@ -52,23 +51,23 @@
 		<band splitType="Stretch"/>
 	</title>
 	<pageHeader>
-		<band height="20">
+		<band height="23">
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="47" y="0" width="509" height="20" backcolor="#A1A1A1" uuid="dd719878-7425-4329-a8e9-d76c09f2c6e6"/>
+				<reportElement positionType="Float" mode="Opaque" x="45" y="0" width="507" height="20" backcolor="#A1A1A1" uuid="dd719878-7425-4329-a8e9-d76c09f2c6e6"/>
 				<textElement verticalAlignment="Middle">
 					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{letter}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Opaque" x="2" y="0" width="45" height="20" backcolor="#A1A1A1" uuid="ce77e51e-b537-47ac-8a66-fa38740902c6"/>
+				<reportElement mode="Opaque" x="0" y="0" width="45" height="20" backcolor="#A1A1A1" uuid="ce77e51e-b537-47ac-8a66-fa38740902c6"/>
 				<textElement verticalAlignment="Middle"/>
 				<text><![CDATA[Letter]]></text>
 			</staticText>
 		</band>
 	</pageHeader>
 	<detail>
-		<band height="206" splitType="Stretch">
+		<band height="208" splitType="Stretch">
 			<staticText>
 				<reportElement x="57" y="0" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<text><![CDATA[Date Revised]]></text>
@@ -172,13 +171,13 @@
 		</band>
 		<band height="64" splitType="Stretch">
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="555" height="18" backcolor="#A1A1A1" uuid="23a69a25-a7fa-4016-8876-ab0cd04ae6ee">
+				<reportElement mode="Opaque" x="4" y="0" width="550" height="18" backcolor="#A1A1A1" uuid="23a69a25-a7fa-4016-8876-ab0cd04ae6ee">
 					<printWhenExpression><![CDATA[new Boolean($F{ncSubAssayList}!= null)]]></printWhenExpression>
 				</reportElement>
 				<text><![CDATA[Subassembly/Component Part Information]]></text>
 			</staticText>
 			<subreport>
-				<reportElement x="0" y="18" width="555" height="46" isRemoveLineWhenBlank="true" uuid="4f20e1d7-32a2-4c14-a26b-db6c4db294d2">
+				<reportElement x="3" y="18" width="552" height="46" isRemoveLineWhenBlank="true" uuid="4f20e1d7-32a2-4c14-a26b-db6c4db294d2">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{ncSubAssayList}!= null)]]></printWhenExpression>

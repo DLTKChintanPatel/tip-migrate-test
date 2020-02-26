@@ -1,9 +1,10 @@
-// LINT_TAG 36160A1549087BED78E9EF8996B5340C15D85265FDF45E8BDDC84B475158D07D
+// LINT_TAG 5F1E9D438475F7148687DF537A3596815CF7257E97E668E4C4B80D65C09142BF
 
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import java.util.List;
+import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
@@ -31,7 +32,7 @@ public class GtIntervalResultDAO extends BaseDAO{
         Root<GtIntervalResult> root = criteria.from(GtIntervalResult.class);
         criteria.select(root).where(
                 builder.equal(root.get("toolNum"), toolNum),
-                builder.equal(root.get("intervalType"), intervalType),
+                !isNull(intervalType) ? builder.equal(root.get("intervalType"), intervalType) : builder.isNull(root.get("intervalType")),
                 builder.equal(root.get("businessUnit"), businessUnit)
         );
         List<GtIntervalResult> gtIntervalResultList = session.createQuery(criteria).getResultList();
@@ -49,7 +50,7 @@ public class GtIntervalResultDAO extends BaseDAO{
         Root<GtIntervalResult> root = criteria.from(GtIntervalResult.class);
         criteria.select(root).where(
                 builder.equal(root.get("toolNum"), toolNum),
-                builder.equal(root.get("intervalType"), intervalType),
+                !isNull(intervalType) ? builder.equal(root.get("intervalType"), intervalType) : builder.isNull(root.get("intervalType")),
                 builder.equal(root.get("businessUnit"), businessUnit),
                 builder.equal(root.get("RStatus"), rStatus)
         );

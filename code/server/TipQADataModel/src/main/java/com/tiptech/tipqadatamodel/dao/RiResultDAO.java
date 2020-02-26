@@ -1,7 +1,8 @@
-// LINT_TAG A0608BA5D5234260BEE956CD29572E6B53DE69184B80ACA7D1838F8467BBB8C
+// LINT_TAG EA69CCBB1B1E54DD92173E112E41A20C54B608F9BAC65CFD15923BCFEEF7EA43
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
+import com.tiptech.tipqadatamodel.domain.ReceiverResult;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
 import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiResultAudit;
@@ -244,6 +245,31 @@ public class RiResultDAO extends BaseDAO {
         RiResultAudit audit = new RiResultAudit();
         org.apache.commons.beanutils.BeanUtils.copyProperties(audit, riResult);
         session.save(audit);
+    }
+    
+    public void saveReceiverResult(Session session, ReceiverResult receiverResult, String inspOrigin, long risn) throws Exception {
+        long rev = receiverResult.getRevision();
+        rev++;
+        receiverResult.setRevision(rev);
+
+
+        if ("S".equals(inspOrigin)) {
+            RiSrcResult riSrcResult = new RiSrcResult();
+            BeanUtils.copyProperties(receiverResult, riSrcResult);
+            riSrcResult.setSrcsn(risn);
+            session.saveOrUpdate(riSrcResult);
+            RiSrcResultAudit audit = new RiSrcResultAudit();
+            BeanUtils.copyProperties(riSrcResult, audit);
+            session.save(audit);
+        } else {
+            RiResult riResult = new RiResult();
+            BeanUtils.copyProperties(receiverResult, riResult);
+            riResult.setRisn(risn);
+            session.saveOrUpdate(riResult);
+            RiResultAudit audit = new RiResultAudit();
+            BeanUtils.copyProperties(riResult, audit);
+            session.save(audit);
+        }
     }
     
     public void saveRiResultSkillOverride(Session session, GSkillLevelOverride skillOverride) throws Exception {

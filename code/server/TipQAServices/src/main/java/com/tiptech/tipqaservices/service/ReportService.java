@@ -1,4 +1,4 @@
-// LINT_TAG 4AA256D53AC9F2CF0B34313D0FB021C4BEBC9139665B53E43FD8D88EC2CEA574
+// LINT_TAG 304D795AA78A3946037F689E8EB68050639B639BAE9BF27B93FD6035770ACD5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,16 +24,14 @@ import java.io.OutputStream;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Enumeration;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+
 import static java.util.Objects.isNull;
-import java.util.Properties;
+
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 import javax.servlet.ServletContext;
@@ -123,7 +121,7 @@ public class ReportService {
         exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outputStream));
         SimpleXlsReportConfiguration configuration = new SimpleXlsReportConfiguration();
         configuration.setOnePagePerSheet(true);
-        configuration.setDetectCellType(true);
+        configuration.setDetectCellType(false);
         configuration.setCollapseRowSpan(false);
         exporter.setConfiguration(configuration);
         exporter.exportReport();
@@ -139,12 +137,16 @@ public class ReportService {
     
     public void createLableValuePairForReport(List<LabelValuePairDTO> objectToFill, Object objectToPrint, Map<String,String> lablesToPrint, String screenPrefix) throws IllegalArgumentException, IllegalAccessException{
         Object fieldValueObject;
+        DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy hh:mm:ss a");
         List<Field> allFields = getAllFields(new ArrayList(), objectToPrint.getClass());
         for (Field field : allFields){
             String key = StringHelper.isNullorEmpty(screenPrefix)? field.getName() : screenPrefix+"."+field.getName();
             if(lablesToPrint.containsKey(key)){
                 field.setAccessible(true);
                 fieldValueObject = field.get(objectToPrint);
+                if(fieldValueObject instanceof Date){
+                    fieldValueObject = dateFormat.format(fieldValueObject);
+                }
                 if (fieldValueObject != null) {
                    objectToFill.add(new LabelValuePairDTO(lablesToPrint.get(key), fieldValueObject.toString()));
                 } 

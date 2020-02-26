@@ -1,4 +1,4 @@
-// LINT_TAG EAC796BEA2B675F0901929214920A03E6D4482DD54ADEFC3F64F9CEE70A84029
+// LINT_TAG 2067FCC8216EB60981519EF0C2B63C145CF61DF49B8C4B8A6B1776C3ACA022DA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
@@ -124,7 +124,7 @@ public class StgAslDAO  {
         stgAsl.setTransType(stgAsl.validate("TRANS_TYPE", stgAsl.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgAsl.setrStatus(stgAsl.validate("R_STATUS", stgAsl.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgAsl.setBusinessUnit(stgAsl.validate("BUSINESS_UNIT", stgAsl.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgAsl.setHostMrpType(stgAsl.validate("HOST_MRP_TYPE", stgAsl.getHostMrpType(), 7, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgAsl.setHostMrpType(stgAsl.validate("HOST_MRP_TYPE", stgAsl.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         stgAsl.setHostOrganization(stgAsl.validate("HOST_ORGANIZATION", stgAsl.getHostOrganization(), 7, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 

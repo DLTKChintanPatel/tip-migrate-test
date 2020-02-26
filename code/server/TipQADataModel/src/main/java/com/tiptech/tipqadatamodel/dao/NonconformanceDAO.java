@@ -1,4 +1,4 @@
-// LINT_TAG 8BC042130E2ABD2B46BB751C58BC102932492B1D41D1A4A23385D6BADC591F52
+// LINT_TAG 8E25EB600D2479A977DFA464B1BBE9860CCC6A0E05F9CC9C7122EBB6A8E21701
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3203,18 +3203,18 @@ public class NonconformanceDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
 
-        sb.append(" SELECT NC_PRO_LOG.LOGINID, NC_PRO_LOG.NC_PROJECT, G_CONTRACT.USE_PROJ_MRB_APPR \n"
+        sb.append(" SELECT NC_PRO_LOG.LOGINID, NC_PRO_LOG.NC_PROJECT, G_PROJECT.USE_PROJ_MRB_APPR \n"
                 + " FROM NC_PRO_LOG \n"
-                + " LEFT JOIN G_CONTRACT ON (G_CONTRACT.PROJECT = NC_PRO_LOG.NC_PROJECT AND G_CONTRACT.BUSINESS_UNIT = NC_PRO_LOG.BUSINESS_UNIT) \n"
-                + " WHERE G_CONTRACT.BUSINESS_UNIT = :businessUnit \n"
-                + " AND G_CONTRACT.USE_PROJ_MRB_APPR = 'T' \n"); 
+                + " LEFT JOIN G_PROJECT ON (G_PROJECT.PROJECT = NC_PRO_LOG.NC_PROJECT AND G_PROJECT.BUSINESS_UNIT = NC_PRO_LOG.BUSINESS_UNIT) \n"
+                + " WHERE G_PROJECT.BUSINESS_UNIT = :businessUnit \n"
+                + " AND G_PROJECT.USE_PROJ_MRB_APPR = 'T' \n"); 
         
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sb.append(" AND SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTRING( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
-                + " AND (SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
+            sb.append(" AND SUBSTRING(G_PROJECT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTRING( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
+                + " AND (SUBSTRING(G_PROJECT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
         } else {
-            sb.append(" AND SUBSTR(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTR( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
-                    + " AND (SUBSTR(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
+            sb.append(" AND SUBSTR(G_PROJECT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTR( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
+                    + " AND (SUBSTR(G_PROJECT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
         }
         if(!"A".equals(userBuInfo.getProjectAccess())){
             sb.append(" NOT ");
@@ -3225,7 +3225,7 @@ public class NonconformanceDAO extends BaseDAO {
              sb.append(" IN (SELECT SUBSTR(PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") FROM G_PROJECT_ID_REL WHERE LOGINID = :loginId AND BUSINESS_UNIT = :businessUnit)) \n");
          }
         
-//        String projFilteredQuery = projectAccess.CreateProjectSQL("G_CONTRACT", userBuInfo.getProjectAccess(), loginId, businessUnit.getBusinessUnit(), businessUnit.getSigNumOfPrjCh(), "T");
+//        String projFilteredQuery = projectAccess.CreateProjectSQL("G_PROJECT", userBuInfo.getProjectAccess(), loginId, businessUnit.getBusinessUnit(), businessUnit.getSigNumOfPrjCh(), "T");
 //        sb.append(projFilteredQuery);
         
         NativeQuery query = session.createNativeQuery( sb.toString() );       
@@ -4976,6 +4976,15 @@ public class NonconformanceDAO extends BaseDAO {
             newRelationForNc.setCaData(newCaDataListForNc);
             relationList.add(newRelationForNc);
         }
+
+        if(relationList.size() <= 0){
+            CaDataByNcNumber newEmptyRelationForNc = new CaDataByNcNumber();
+            List<CAdataForNcToCaReport> newEmptyCaDataListForNc = new ArrayList<>();
+            newEmptyRelationForNc.setNcNumber("");
+            newEmptyRelationForNc.setCaData(newEmptyCaDataListForNc);
+            relationList.add(newEmptyRelationForNc);
+        }
+
         NcToCaRelDataSourceDTO ncToCaRelationDataCollection = new NcToCaRelDataSourceDTO();
         ncToCaRelationDataCollection.setNcToCaRelationList(relationList);
         ncToCaRelationDataCollection.setQuery(sb.append("ORDER BY ncn.NCSN ASC").toString());
@@ -5446,5 +5455,14 @@ public class NonconformanceDAO extends BaseDAO {
             response.add(dto);
         }
         return  response;
+    }
+
+    public String getAllNcListQuery() {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT NONCONFORM.* FROM NONCONFORM ");
+        sql.append("WHERE (NONCONFORM.BUSINESS_UNIT = :BU) ");
+        sql.append("AND (NONCONFORM.NCSN IN :ncSnList) ");
+        sql.append("ORDER BY NONCONFORM.NCSN");
+        return sql.toString();
     }
 }

@@ -71,10 +71,10 @@
       <column name="CONTACT2_EMAIL" length="100"/>
     </property>
     <property name="useForReports" type="string">
-      <column name="USE_FOR_REPORTS" length="1" not-null="true"/>
+      <column name="USE_FOR_REPORTS" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="rStatus" type="string">
-      <column name="R_STATUS" length="1" not-null="true"/>
+      <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
     </property>
     <property name="add4" type="string">
       <column name="ADD4" length="35"/>
@@ -89,7 +89,7 @@
       <column name="V_NAME_2" length="80"/>
     </property>
     <property name="transType" type="string">
-      <column name="TRANS_TYPE" length="1" not-null="true"/>
+      <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
     </property>
     <property name="errorCode" type="java.lang.Integer">
       <column name="ERROR_CODE" precision="1" scale="0"/>
