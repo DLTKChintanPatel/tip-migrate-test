@@ -33,6 +33,7 @@ class dmReleaseController extends dmProcessController {
         this.textLoadedSet = new Set();
         this.investTextLoadedSet = new Set();
         this.hasDependency = true;
+        this.currentDate = this.getCurrentDate();
 
         this.loadData(this);
         this.canEditWithoutReverse = false;
@@ -161,6 +162,12 @@ class dmReleaseController extends dmProcessController {
         } else {
             this.doFocus();
         }
+    }
+
+    getCurrentDate() {
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDateYyyyMmDd(currentDate);
+        return currentDate;
     }
 
     openTaskPlanning() {
