@@ -1,4 +1,4 @@
-// LINT_TAG 96233D216530C2B4F62B3E64B299458F5179090C751C72B3FF3393D113D3D390
+// LINT_TAG 54D311789340E03EE3F21FBFC6693028A5ADEBF860440F01BBCF1629A34B5161
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -14,6 +14,7 @@ public class ValidateApprovedGrpRequestDTO {
     private String passwd;
     private boolean userChanged;
     private EnumTypes.MODULE_NAME moduleName;
+    private long moduleSn;
 
     public String getLoginid() {
         return loginid;
@@ -61,6 +62,14 @@ public class ValidateApprovedGrpRequestDTO {
 
     public void setModuleName(EnumTypes.MODULE_NAME moduleName) {
         this.moduleName = moduleName;
+    }
+
+    public long getModuleSn() {
+        return moduleSn;
+    }
+
+    public void setModuleSn(long moduleSn) {
+        this.moduleSn = moduleSn;
     }
     
     public boolean validate() throws Exception {

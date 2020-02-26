@@ -1,4 +1,4 @@
-// LINT_TAG A0A60FEC0DA5D6BC9049E9F43DA954F16E0FE15341BB590AB982745AE1300FD7
+// LINT_TAG 73298464A4DD5B651576C8F8C32A686EA95B7073C5DADD877581F97352D287B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,14 +11,22 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.NcProLog;
+import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -91,6 +99,15 @@ public class ApprovalGroupService {
     @Autowired
     private SecurityDAO securityDao;
     
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
+    
+    @Autowired
+    private ProgramDAO programDAO;
+    
+    @Autowired
+    private ProjectDAO projectDAO;
+    
     public ValidateApprovedGrpResponseDTO validateApprovedGrp ( ValidateApprovedGrpRequestDTO req ) throws Throwable {
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
 
@@ -106,11 +123,18 @@ public class ApprovalGroupService {
         } else {
             //Validate if Login id is same as responsible for approvale. If not then validate if login id is valid member of approval group
             if ( req.getResponsibleForAppr().toUpperCase().equals( req.getResponsibleForAppr() ) ) {
-                if ( this.validateLoginIdOrApprGrp( req.getLoginid(), req.getBusinessUnit(), req.getResponsibleForAppr(), req.getModuleName(), response ) && req.isUserChanged() ) {
+                if ( this.validateLoginIdOrApprGrp( req.getLoginid(), req.getBusinessUnit(), req.getResponsibleForAppr(), req.getModuleName(), response, req.getModuleSn() ) && req.isUserChanged() ) {
                     response = validateLoginIdAndPassword( req, response );
                 }
             } else {
-                response.setIsValid( Boolean.FALSE );
+                //NC program to ncr
+                if(EnumTypes.MODULE_NAME.NC == req.getModuleName() && req.getModuleSn() != 0 && this.ncNcrApprovalCheck(req.getLoginid(), req.getBusinessUnit(), req.getModuleSn())){
+                    response.setIsValid(Boolean.TRUE);
+                    response = validateLoginIdAndPassword( req, response );
+                } else {
+                    response.setIsValid( Boolean.FALSE );
+                }
+                
             }
         }
 
@@ -163,7 +187,7 @@ public class ApprovalGroupService {
         return allowedApprovalGroupsSet;
     }
 
-    public boolean validateLoginIdOrApprGrp ( String loginId, String businessUnit, String responsibleForAppr, EnumTypes.MODULE_NAME moduleName, ValidateApprovedGrpResponseDTO response ) {
+    public boolean validateLoginIdOrApprGrp ( String loginId, String businessUnit, String responsibleForAppr, EnumTypes.MODULE_NAME moduleName, ValidateApprovedGrpResponseDTO response, long moduleSn ) {
         boolean isValid = false;
         Set<String> allowedApprovalGroupsSet = this.getApprovalGroupsBySecurityGroup( loginId, businessUnit );
         if ( allowedApprovalGroupsSet.contains( responsibleForAppr ) ) {
@@ -181,8 +205,41 @@ public class ApprovalGroupService {
             } else {
                 response.setIsValid( false );
             }
+            //NC program to ncr
+            if(!isValid && EnumTypes.MODULE_NAME.NC == moduleName && moduleSn != 0){
+                isValid = ncNcrApprovalCheck(loginId, businessUnit, moduleSn);
+                response.setIsValid( isValid );
+            }
         }
 
+        return isValid;
+    }
+    
+    public boolean ncNcrApprovalCheck(String loginId, String businessUnit, long moduleSn) {
+        boolean isValid = false;
+        Nonconform nonconform = nonconformanceDAO.getNonconformance(moduleSn, businessUnit);
+        List<String> ncrLoginIds = new ArrayList<>();
+        if(!isNullorEmpty(nonconform.getNcProgramcode())){
+            GProgramCode programCode = programDAO.getProgram(nonconform.getNcProgramcode(), businessUnitService.getBusinessUnitList( businessUnit ));
+            if(programCode != null && !isNullorEmpty(programCode.getUseProgramMrbAppr()) && "T".equals(programCode.getUseProgramMrbAppr())) {
+                List<NcProgramToLogin> programList = nonconformanceDAO.getProgramToNCRRelation(businessUnitService.getBusinessUnitList( businessUnit ), nonconform.getNcProgramcode());
+                for(NcProgramToLogin ls : programList){
+                    ncrLoginIds.add(ls.getLoginid());
+                }
+            }
+        }
+        if(!isNullorEmpty(nonconform.getNcProject())){
+            GProject projectCode = projectDAO.getProject(nonconform.getNcProject(), businessUnitService.getBusinessUnitList( businessUnit ));
+            if(projectCode != null && !isNullorEmpty(projectCode.getUseProjMrbAppr()) && "T".equals(projectCode.getUseProjMrbAppr())) {
+                List<NcProLog> projectList = nonconformanceDAO.getProjectToNCRRelation(businessUnitService.getBusinessUnitList( businessUnit ), nonconform.getNcProject());
+                for(NcProLog ls : projectList){
+                    ncrLoginIds.add(ls.getLoginid());
+                }
+            }
+        }
+        if(ncrLoginIds.contains(loginId)){
+            isValid = true;
+        }
         return isValid;
     }
 

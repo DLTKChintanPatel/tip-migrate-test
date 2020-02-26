@@ -17,7 +17,7 @@
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="qtyStocked" type="long">
-            <column name="QTY_STOCKED" precision="10" scale="0" not-null="true"/>
+            <column name="QTY_STOCKED" precision="10" scale="4" not-null="true"/>
         </property>
         <property name="rStatus" type="string">
             <column name="R_STATUS" length="1" default="'A'" not-null="true"/>

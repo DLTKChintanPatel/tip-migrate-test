@@ -382,12 +382,13 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( " WHERE (dm_status NOT IN ('OBS', 'VD')) AND \n" );
         } else {
             if (!"T".equals(req.getIsForAttachmentBar())) {
-                if("T".equals(req.getIsObsoleteDocument())){
-                    sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') AND (dm_status IN ('OBS'))) AND \n" );
-                }
-                else{
+                // DDD: Commenting cause this openes the rabbit hole. Will create new issue to deal with this bad boy
+//                if("T".equals(req.getIsObsoleteDocument())){
+//                    sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') AND (dm_status IN ('OBS'))) AND \n" );
+//                }
+//                else{
                     sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') OR (dm_status NOT IN ('OBS', 'VD'))) AND \n" );
-                }
+//                }
             } else {
                 sql.append( " WHERE ");
             }
