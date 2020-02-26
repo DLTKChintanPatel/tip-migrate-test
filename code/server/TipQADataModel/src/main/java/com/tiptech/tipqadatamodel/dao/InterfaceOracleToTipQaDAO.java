@@ -760,7 +760,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     + " PLANNING_GROUP, \n"
                     + " COMPLETION_SUBINVENTORY, \n"
                     + " ROUTING_REVISION, \n"
-                    + " ALTERNATE_ROUTING_DESIGNATOR from TIPQA_WORK_ORDER_V ");
+                    + " ALTERNATE_ROUTING_DESIGNATOR,"
+                    + " LOT_NUMBER from TIPQA_WORK_ORDER_V ");
             sql.append("WHERE 1=1 ");
 
             if (!isNull(subAgentWorkOrder)) {
@@ -886,7 +887,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setCompletionSubinventory(queryResult[19] != null ? String.valueOf(queryResult[19]) : "");
                         stgWorkOrder.setMrpRouteRev((String)queryResult[20]);
                         stgWorkOrder.setAlternate((String)queryResult[21]);
-
+                        stgWorkOrder.setLotCode((String)queryResult[22]);
+                        
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);
 
@@ -2131,7 +2133,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
         
         if ( itemMaster != null && "T".equals(buObject.getAutoCreateLotConfiguration()) &&
-                "T".equals(buObject.getWorkOrderAsLotCode()) &&
+                //"T".equals(buObject.getWorkOrderAsLotCode()) &&
                 "T".equals(snSetup.getActivateTraceItemConfig()) &&
                 "T".equals(itemMaster.getConfigurationRequired()) && 
                 "T".equals(itemMaster.getTraceByLotCode()) &&
@@ -2143,8 +2145,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             intSnTransTmp.setHostOrganization(workOrder.getHostOrganization());
             intSnTransTmp.setComponent(workOrder.getPartNumber());
             intSnTransTmp.setPartRev(workOrder.getPartRevision());
-            intSnTransTmp.setLotCode(workOrder.getWorkOrder());
-            
+            intSnTransTmp.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode()); 
             intSnTransTmp.setRStatus("P");
             intSnTransTmp.setSerialnum(null);
             intSnTransTmp.setOpdatetime(dateUtils.getDateTime());
