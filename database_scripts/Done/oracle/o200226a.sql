@@ -38,7 +38,7 @@ BEGIN
 			ERROR_MSG CLOB,
 			HOST_LAST_MODIFIED_DATE date,
 			HOST_LAST_IMPORT_DATE date default sysdate not null,
-			HOST_MRP_TYPE varchar2(20 char) default (''TIPQA'') not null,
+			HOST_MRP_TYPE varchar2(20 char) default ''TIPQA'' not null,
 			HOST_ORGANIZATION varchar2(10 char)
 		)';
 		
