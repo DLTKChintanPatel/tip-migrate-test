@@ -1,4 +1,4 @@
-// LINT_TAG 8EC3EED2433564A9E3DD68607E997C6F554D4D94A90F252AF832054059741A6C
+// LINT_TAG 6883CD866C4B3DF7E40459B3A77111CA4DFC0E9208F093592DD1D7753D96F0D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,9 @@ import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist;
+import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
@@ -2089,5 +2092,48 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         return isSuccess;
+    }
+    
+    public List<SfeBatchRecords> getBatchRecordsBySnsn(long snsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(SfeBatchRecords.class, conditions, session);
+    }
+    
+    public List<SfeBatchToSerialNums> getSerialNumbersListPerBatch(long batchRecordPk) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "sfeBatchRecordsPk", batchRecordPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        return queryList(SfeBatchToSerialNums.class, conditions, session);
+    } 
+    
+    public void updateOrSaveSfeBatchRecords(SfeBatchRecords sfeBatchRecord, boolean isNew) throws  Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew) {
+                session.save(sfeBatchRecord);
+            } else {
+                session.update(sfeBatchRecord);
+            }
+            SfeBatchRecordsHist batchRecordHist = new SfeBatchRecordsHist();
+            BeanUtils.copyProperties(sfeBatchRecord, batchRecordHist);
+            session.save(batchRecordHist);
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
     }
 }

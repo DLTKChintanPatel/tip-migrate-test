@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums" table = "SFE_BATCH_TO_SERIAL_NUMS"  optimistic-lock="version">
+      <id name="sfeBatchToSerialNumsPk" type="long">
+            <column name="SFE_BATCH_TO_SERIAL_NUMS_PK" precision="10" scale="0" />
+            <generator class="native">
+                <param name="sequence">SFE_BATCH_TO_SERIAL_NUMS_SEQ</param>
+            </generator>
+        </id>
+        <property name="whoModified" type="string">
+            <column name="WHO_MODIFIED" length="8" not-null="true" />
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column name="DATE_MODIFIED" length="7" not-null="true" />
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true" />
+        </property>
+        <property name="sfeBatchRecordsPk" type="long">
+            <column name="SFE_BATCH_RECORDS_PK" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="gSerialAssignPk" type="long">
+            <column name="G_SERIAL_ASSIGN_PK" precision="10" scale="0" not-null="true" />
+        </property>
+  </class>
+</hibernate-mapping>

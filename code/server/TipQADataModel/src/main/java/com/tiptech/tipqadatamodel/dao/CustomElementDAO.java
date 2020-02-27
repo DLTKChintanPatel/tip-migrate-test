@@ -1,4 +1,4 @@
-// LINT_TAG 74E95E284E31772305D96CAA53C2A2D255FB07BF3170F8FF9B8E792EACAF018E
+// LINT_TAG 183D547D49287BABEA7FEAB0D32A75A804E64CBEA5602E41DD0DA649A5791AC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,7 +66,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName) {
+    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnCustomData.class);
         Projection proj = Projections.max("revision");
@@ -79,6 +79,9 @@ public class CustomElementDAO extends BaseDAO {
             maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
         } else {
             maxRevisionQuery.add(Restrictions.eq("screenName", "shopData"));
+        }
+        if(!StringHelper.isNullorEmpty(batchNumber)) {
+            maxRevisionQuery.add(Restrictions.eq("batchNumber", batchNumber));
         }
         maxRevisionQuery.setProjection(proj);
         Criteria cr = session.createCriteria(SnCustomData.class);
@@ -298,7 +301,8 @@ public class CustomElementDAO extends BaseDAO {
                         "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
-                        "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n");
+                        "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
+                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
@@ -1128,7 +1132,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public SnCustDataCalcHist getSnCustDataCalcHist(long snsn, long elementId, String businessUnit, long snTransHistSnsn) {
+    public SnCustDataCalcHist getSnCustDataCalcHist(long snsn, long elementId, String businessUnit, long snTransHistSnsn, String batchNumber) {
         SnCustDataCalcHist response = null;
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -1143,6 +1147,9 @@ public class CustomElementDAO extends BaseDAO {
             predicates.add(builder.equal(root.get("snsn"), 0));
         } else {
             predicates.add(builder.equal(root.get("snsn"), snsn));
+        }
+        if(!StringHelper.isNullorEmpty(batchNumber)) {
+            predicates.add(builder.equal(root.get("batchNumber"), batchNumber));
         }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         criteria.orderBy(builder.desc(root.get("revision")));

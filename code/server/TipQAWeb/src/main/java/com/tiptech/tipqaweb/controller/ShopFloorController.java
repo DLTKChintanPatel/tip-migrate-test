@@ -1,4 +1,4 @@
-// LINT_TAG E759076BF4B1CC80422CDF7A4B046A3CED496DBD369495B221C26F77A35C40E6
+// LINT_TAG D39A9BA818701A6FCC0B3A2F7883428D6F4E462C75563ACE4531FC1B93AD8E74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -75,6 +76,7 @@ import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
@@ -1109,6 +1111,22 @@ public class ShopFloorController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new SFEClockResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/getSfeBatchRecords", method = RequestMethod.PUT)
+    public GetSfeBatchRecordsResponseDTO getSfeBatchRecords (@RequestBody GetSfeBatchRecordsRequestDTO request) {
+        GetSfeBatchRecordsResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.getSfeBatchRecords(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetSfeBatchRecordsResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

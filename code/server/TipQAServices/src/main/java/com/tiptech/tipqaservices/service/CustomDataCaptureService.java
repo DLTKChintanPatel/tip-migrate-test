@@ -1,4 +1,4 @@
-// LINT_TAG B1CFDEA97E0684002952B58B136191E1FBEB324C163A1E1ABE52D5F299AF9D7A
+// LINT_TAG 8FEBDA31E126769A15BDE8E8BFDC017EBF9E693F264F7CC3AB02E795EEC0315B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
@@ -43,6 +44,8 @@ import com.tiptech.tipqadatamodel.domain.GtCustomData;
 import com.tiptech.tipqadatamodel.domain.IpCustomData;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.RiCustomData;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
+import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.dto.DmCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCustomDataGetResponseDTO;
@@ -74,6 +77,7 @@ import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.SnCustDataCalcHistDataMapper;
 import com.tiptech.tipqadatamodel.dto.SnCustDataCalcHistMapper;
 import com.tiptech.tipqaservices.dto.CustomElementDataDTO;
@@ -191,6 +195,9 @@ public class CustomDataCaptureService {
     
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
     
     public class AttributeClass {
         
@@ -948,9 +955,100 @@ public class CustomDataCaptureService {
     public CustomElementSaveResponseDTO saveSnCustomData(CustomElementSaveRequestDto req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
-        if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty()) {
+        SfeBatchRecords batchRecord = null;
+        List<SfeBatchToSerialNums> reqSerialNums = null;
+        SfeBatchRecordsDTO batchRecordDTO = req.getBatchRecordDTO();
+        if(batchRecordDTO != null) {
+            boolean isNew = true;
+            batchRecord = batchRecordDTO.getBatchReocord();
+            reqSerialNums = batchRecordDTO.getSerialNumbersAssociatedToBatch();
+            batchRecord.setWhoModified(userInfo.getLoginId());
+            batchRecord.setDateModified(dateUtils.getCurrentDBDate());
+            if(batchRecord.getSfeBatchRecordsPk() != 0) {
+                isNew = false;
+                batchRecord.setRevision(batchRecord.getRevision()+1);
+                if(req.isWorkOrderSerializable()) {
+                    //Finding mismathes in existing associations and updated associations
+                    List<SfeBatchToSerialNums> existingSerialNums = shopFloorDAO.getSerialNumbersListPerBatch(
+                            batchRecord.getSfeBatchRecordsPk());
+                    List<SfeBatchToSerialNums> relationsToSave = new ArrayList();
+                    if(existingSerialNums != null && existingSerialNums.size() > 0) {
+                        if(reqSerialNums != null && reqSerialNums.size() > 0) {
+                            List<SfeBatchToSerialNums> updatedSerialNums = new ArrayList<SfeBatchToSerialNums> 
+                                                            (reqSerialNums);
+                            List<Long> updateSerialPks = updatedSerialNums.stream()
+                                    .map(serial -> serial.getgSerialAssignPk()).collect(Collectors.toList());
+                            List<Long> requestedSerialPks = new ArrayList<Long> (updateSerialPks);
+                            List<Long> existingSerialPks = existingSerialNums.stream()
+                                    .map(serial -> serial.getgSerialAssignPk()).collect(Collectors.toList());
+                            //Finding newly added association and saving them
+                            updateSerialPks.removeAll(existingSerialPks);
+                            
+                            if(updateSerialPks.size() > 0) {
+                                updatedSerialNums = updatedSerialNums.stream()
+                                        .filter(serial -> updateSerialPks.contains(serial.getgSerialAssignPk()))
+                                        .collect(Collectors.toList());
+                                for(SfeBatchToSerialNums serial : updatedSerialNums) {
+                                    serial.setWhoModified(userInfo.getLoginId());
+                                    serial.setDateModified(dateUtils.getCurrentDBDate());
+                                    relationsToSave.add(serial);
+                                }
+                            }
+                            //Finding deleted associations and deleting them from db
+                            existingSerialPks.removeAll(requestedSerialPks);
+                            if(existingSerialPks.size() > 0){
+                                existingSerialNums = existingSerialNums.stream()
+                                        .filter(serial -> existingSerialPks.contains(serial.getgSerialAssignPk()))
+                                        .collect(Collectors.toList());
+                                for(SfeBatchToSerialNums serial : existingSerialNums) {
+                                    serial.setWhoModified(userInfo.getLoginId());
+                                    serial.setDateModified(dateUtils.getCurrentDBDate());
+                                    serial.setrStatus("I");
+                                    relationsToSave.add(serial);
+                                }
+                            }
+                        } else {
+                            for(SfeBatchToSerialNums serial : existingSerialNums) {
+                                    serial.setWhoModified(userInfo.getLoginId());
+                                    serial.setDateModified(dateUtils.getCurrentDBDate());
+                                    serial.setrStatus("I");
+                                    relationsToSave.add(serial);
+                                }
+                        }
+                    } else {
+                        if(reqSerialNums != null && reqSerialNums.size() > 0) {
+                            for(SfeBatchToSerialNums serial : reqSerialNums) {
+                                    serial.setWhoModified(userInfo.getLoginId());
+                                    serial.setDateModified(dateUtils.getCurrentDBDate());
+                                    relationsToSave.add(serial);
+                                }
+                        }
+                    }
+//                    TODO: Need to save it with batch record
+                    shopFloorDAO.saveOrUpdateObjects(relationsToSave);
+                }
+                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew);
+            } else {
+                batchRecord.setRevision(1);
+                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew);
+                if(req.isWorkOrderSerializable() && reqSerialNums != null && reqSerialNums.size() > 0) {
+                    for(SfeBatchToSerialNums serial: reqSerialNums) {
+                        serial.setWhoModified(userInfo.getLoginId());
+                        serial.setDateModified(dateUtils.getCurrentDBDate());
+                        serial.setSfeBatchRecordsPk(batchRecord.getSfeBatchRecordsPk());
+                    }
+                    shopFloorDAO.saveOrUpdateObjects(reqSerialNums);
+                }
+            } 
+        }
+        
+//      TODO: If we prevent to update data segment without batch then need to bring it into upper if block
+        if(req.isCustomDataEdited() 
+                && req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty()) {
             List<SnCustomElementDataDTO> customElementData = req.getCustomElementsData();
-            success = this.saveCustomElementData(customElementData, req.getLoginId(), req.getModuleSn(), req.getWorkOrder(), req.getWorkCenter(), req.getOperationCode(), req.getStepOrder(), req.getOperationStatus(), req.getPartNumber(), req.getModuleType(), req.getBusinessUnit(), req.getModuleFk(), req.getModuleRev(), req.getScreenName());
+            success = this.saveCustomElementData(customElementData, req.getLoginId(), req.getModuleSn(), req.getWorkOrder(), req.getWorkCenter(), req.getOperationCode(), req.getStepOrder(), req.getOperationStatus(), req.getPartNumber(), req.getModuleType(), 
+                    req.getBusinessUnit(), req.getModuleFk(), req.getModuleRev(), req.getScreenName(), 
+                    batchRecord != null ? batchRecord.getBatchNumber(): null);
         }
         response.setSuccess(success);
         return response;
@@ -1284,7 +1382,7 @@ public class CustomDataCaptureService {
         
     }
     
-    public boolean saveCustomElementData(List<SnCustomElementDataDTO> elementDataList, String whoModified, long moduleSn, String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, String moduleType, String businessUnit, long operationPk, long operationRev, String screenName) throws Exception {
+    public boolean saveCustomElementData(List<SnCustomElementDataDTO> elementDataList, String whoModified, long moduleSn, String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, String moduleType, String businessUnit, long operationPk, long operationRev, String screenName, String batchNumber) throws Exception {
         boolean success = true;
         
         //Check for locked revisions of element
@@ -1325,7 +1423,8 @@ public class CustomDataCaptureService {
         String template = "The condition '$condDesc$' has been met for the following:\nWork Order: $workOrder$\nOperation Code: $operationCode$\nStep Order: $stepOrder$";
 
         for(SnCustomElementDataDTO elementData : elementDataList){
-            SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), moduleSn, elementData.getSerialNum(), businessUnit, screenName);
+            SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), moduleSn,
+                    elementData.getSerialNum(), businessUnit, screenName, batchNumber);
             SnCustomData snCustomData = new SnCustomData();
             if(snCustomDataOld != null) {
                 BeanUtils.copyProperties(snCustomDataOld, snCustomData);
@@ -1337,7 +1436,8 @@ public class CustomDataCaptureService {
                 snCustomData.setSnsn(moduleSn);
                 snCustomData.setSerialNum(elementData.getSerialNum());
                 snCustomData.setBusinessUnit(businessUnit);
-                snCustomData.setGUiElementsFk(elementData.getGUiElementsFk()); 
+                snCustomData.setGUiElementsFk(elementData.getGUiElementsFk());
+                snCustomData.setBatchNumber(batchNumber);
             }
             //Starts--------actual data attributes
             if(elementData.isIsMemoTextChanged()) {
@@ -1484,7 +1584,8 @@ public class CustomDataCaptureService {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
                 if(StringHelper.isNullorEmpty(elementData.getSerialNum())) {
-                    SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName());
+                    //TODO: Need to send bathcNumber
+                    SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName(), null);
                     if(snCustomDataOld != null) {
                         //Create transaction record
                         SnCustomData snCustomDataTrans = new SnCustomData();
@@ -1514,7 +1615,7 @@ public class CustomDataCaptureService {
                         }
                         
                         //Create transaction record for custom data calculation element
-                        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(elementData.getSnsn(), snCustomDataOld.getElementId(), snCustomDataOld.getBusinessUnit(), 0);
+                        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(elementData.getSnsn(), snCustomDataOld.getElementId(), snCustomDataOld.getBusinessUnit(), 0, null); //for the time being
                         if(customData != null && customData.getCustomDataCalc() != null) {
                             try {
                                 String jsonString = customData.getCustomDataCalc().getSubString(1, (int) customData.getCustomDataCalc().length());
@@ -2121,7 +2222,8 @@ public class CustomDataCaptureService {
     
     public GetCustomDataCalcRunTimeDataForSnResponseDTO getCustomDataCalcRunTimeDataForSn(GetCustomDataCalcRunTimeDataForSnRequestDTO req) throws SQLException {
         GetCustomDataCalcRunTimeDataForSnResponseDTO response = new GetCustomDataCalcRunTimeDataForSnResponseDTO();
-        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(req.getSnsn(), req.getElementId(), req.getBusinessUnit(), req.getSnTransHistSnsn());
+        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(req.getSnsn(), req.getElementId(), req.getBusinessUnit(), 
+                req.getSnTransHistSnsn(), req.getBatchNumber());
         if(customData != null) {
             SnCustDataCalcHistDTO responseDto = new SnCustDataCalcHistDTO();
             String[] propertiesToIgnore = {"customDataCalc"};

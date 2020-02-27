@@ -1,4 +1,4 @@
-// LINT_TAG 485B1AE49684C455A79D3F78944B3EA658C110B1C1DF523E0E3408BBE1690ECD
+// LINT_TAG D5CC4A52581889B7EB5A2314FDAD632D19B95E99C5A0F5CC1972145AC25FD281
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,8 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
+import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
@@ -139,6 +141,8 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
@@ -146,6 +150,7 @@ import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
@@ -3720,6 +3725,63 @@ public class ShopFloorService {
         List<SfeClock> resList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), null);
         
         response.setSfeClockList(resList);
+        return response;
+    }
+    
+    public GetSfeBatchRecordsResponseDTO getSfeBatchRecords (GetSfeBatchRecordsRequestDTO req) throws SQLException, Exception {
+        GetSfeBatchRecordsResponseDTO response = new GetSfeBatchRecordsResponseDTO();
+        List<SfeBatchRecordsDTO> batchRecordDtos = new ArrayList();
+        List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(req.getSnsn(), req.getBusinessUnit());
+        if(batchRecords == null || batchRecords.size() == 0) {
+            GWorkOrderOperationSteps opSteps = shopFloorDAO.getOperationSteps(req.getSnsn(), req.getBusinessUnit());
+            if(opSteps != null) {
+                GWorkOrders workOrder = workOrderDAO.getGWorkOrder(opSteps.getWorkOrder(), opSteps.getBusinessUnit());
+                if(workOrder != null && workOrder.getOrderQty().compareTo(BigDecimal.ONE) == 0) {
+                    SfeBatchRecords newBatchRecord = new SfeBatchRecords();
+                    newBatchRecord.setBatchNumber("001");
+                    newBatchRecord.setStatus("O");
+                    newBatchRecord.setBusinessUnit(req.getBusinessUnit()); //TODO: opstep bu
+                    newBatchRecord.setQuantity(new Long(1));
+                    newBatchRecord.setSnsn(req.getSnsn());
+                    newBatchRecord.setWhoModified(userInfo.getLoginId());
+                    newBatchRecord.setDateModified(dateUtils.getCurrentDBDate());
+                    newBatchRecord.setRevision(1);
+                    shopFloorDAO.updateOrSaveSfeBatchRecords(newBatchRecord, true);
+                    SfeBatchRecordsDTO dto = new SfeBatchRecordsDTO();
+                    if(req.isWorkOrderSerializable()) {
+                        List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+                        if(gSerialAssignList != null && gSerialAssignList.size() > 0){
+                            List<SfeBatchToSerialNums> serialNums = new ArrayList();
+                            SfeBatchToSerialNums batchSerialNumRel = new SfeBatchToSerialNums();
+                            batchSerialNumRel.setSfeBatchRecordsPk(newBatchRecord.getSfeBatchRecordsPk());
+                            batchSerialNumRel.setgSerialAssignPk(gSerialAssignList.get(0).getGSerialAssignPk());
+                            batchSerialNumRel.setWhoModified(userInfo.getLoginId());
+                            batchSerialNumRel.setDateModified(dateUtils.getCurrentDBDate());
+                            batchSerialNumRel.setrStatus("A");
+                            shopFloorDAO.saveOrUpdate(batchSerialNumRel);
+                            serialNums.add(batchSerialNumRel);
+                            dto.setSerialNumbersAssociatedToBatch(serialNums);
+                        }
+                    }
+                    dto.setBatchReocord(newBatchRecord);
+                    dto.setIsNewBatch(true);
+                    batchRecordDtos.add(dto);
+                }
+            }
+        } else {
+            for(SfeBatchRecords batchRecord : batchRecords) {
+                SfeBatchRecordsDTO dto = new SfeBatchRecordsDTO();
+                if(req.isWorkOrderSerializable()) {
+                    List<SfeBatchToSerialNums> serialNumsPerBatch = shopFloorDAO.getSerialNumbersListPerBatch(batchRecord.getSfeBatchRecordsPk());
+                    dto.setSerialNumbersAssociatedToBatch(serialNumsPerBatch);
+                }
+                dto.setBatchReocord(batchRecord);
+                dto.setIsNewBatch(false);
+                batchRecordDtos.add(dto);
+            }
+        }
+        response.setBatchRecods(batchRecordDtos);
+        response.setWorkOrderSerializable(req.isWorkOrderSerializable());
         return response;
     }
 }

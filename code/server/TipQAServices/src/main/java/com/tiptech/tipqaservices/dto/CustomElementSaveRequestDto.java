@@ -1,4 +1,4 @@
-// LINT_TAG 2CE98D23947DB978913DD5F7E1BFE1AF9FC3B0DACD88C49B50C10BFE2857D6CE
+// LINT_TAG BC15F18F95FC10CB6D991FAB1895E4BC29785FD856FFE4D135CDA49CB98AF97D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 
@@ -28,7 +29,35 @@ public class CustomElementSaveRequestDto extends BaseDTO {
     private long moduleFk;
     private long moduleRev;
     private String screenName;
+    private SfeBatchRecordsDTO batchRecordDTO;
+    private boolean customDataEdited;
+    private boolean workOrderSerializable;
 
+    public boolean isWorkOrderSerializable() {
+        return workOrderSerializable;
+    }
+
+    public void setWorkOrderSerializable(boolean workOrderSerializable) {
+        this.workOrderSerializable = workOrderSerializable;
+    }
+
+
+    public SfeBatchRecordsDTO getBatchRecordDTO() {
+        return batchRecordDTO;
+    }
+
+    public void setBatchRecordDTO(SfeBatchRecordsDTO batchRecordDTO) {
+        this.batchRecordDTO = batchRecordDTO;
+    }
+
+    public boolean isCustomDataEdited() {
+        return customDataEdited;
+    }
+
+    public void setCustomDataEdited(boolean customDataEdited) {
+        this.customDataEdited = customDataEdited;
+    }
+    
     public List<SnCustomElementDataDTO> getCustomElementsData() {
         return customElementsData;
     }
