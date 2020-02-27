@@ -2005,7 +2005,7 @@ public class InterfaceToTipQaDataService {
             // WO Routing
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&  oracleAgentOptions != null && 
-                    oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) ||
+                    oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) ||
                     (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting == true)) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
 
@@ -3171,7 +3171,7 @@ public class InterfaceToTipQaDataService {
                         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
                             configExist =  woInfo.get("DOES_CONFIG_EXIST") != null ? ((BigDecimal)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
                         } else {
-                            configExist =  woInfo.get("DOES_CONFIG_EXIST") != null ? ((Integer)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
+                            configExist =  woInfo.get("DOES_CONFIG_EXIST") != null ? ((Number)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
                         }    
                         if ( configExist > 0 ) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("This serial number <%s> is already part of either an active or inactive Configuration", transTmp.getSerialnum()));
@@ -3183,7 +3183,7 @@ public class InterfaceToTipQaDataService {
                         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
                             bomUpperExist = woInfo.get("DOES_BOM_UPPER_EXIST") != null ? ((BigDecimal)woInfo.get("DOES_BOM_UPPER_EXIST")).intValue() : 0;
                         } else {
-                            bomUpperExist = woInfo.get("DOES_BOM_UPPER_EXIST") != null ? ((Integer)woInfo.get("DOES_BOM_UPPER_EXIST")).intValue() : 0;
+                            bomUpperExist = woInfo.get("DOES_BOM_UPPER_EXIST") != null ? ((Number)woInfo.get("DOES_BOM_UPPER_EXIST")).intValue() : 0;
                         }  
                         if (bomUpperExist < 1) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No BOM with an exact match was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>", transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev));
@@ -3195,7 +3195,7 @@ public class InterfaceToTipQaDataService {
                         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
                             bomLowerExist = woInfo.get("DOES_BOM_LOWER_EXIST") != null ? ((BigDecimal)woInfo.get("DOES_BOM_LOWER_EXIST")).intValue() : 0;
                         } else {
-                            bomLowerExist = woInfo.get("DOES_BOM_LOWER_EXIST") != null ? ((Integer)woInfo.get("DOES_BOM_LOWER_EXIST")).intValue() : 0;
+                            bomLowerExist = woInfo.get("DOES_BOM_LOWER_EXIST") != null ? ((Number)woInfo.get("DOES_BOM_LOWER_EXIST")).intValue() : 0;
                         }  
                         if (bomLowerExist < 1) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No Lower Level BOM was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>", transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev));
@@ -3210,7 +3210,7 @@ public class InterfaceToTipQaDataService {
                             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
                                 orderQty = woInfo.get("ORDER_QTY") != null ? ((BigDecimal)woInfo.get("ORDER_QTY")).intValue() : 0;
                             } else {
-                                orderQty = woInfo.get("ORDER_QTY") != null ? ((Integer)woInfo.get("ORDER_QTY")).intValue() : 0;
+                                orderQty = woInfo.get("ORDER_QTY") != null ? ((Number)woInfo.get("ORDER_QTY")).intValue() : 0;
                             }  
                             if (orderQty > 0) {
                                 lotQty = BigDecimal.valueOf(orderQty);
