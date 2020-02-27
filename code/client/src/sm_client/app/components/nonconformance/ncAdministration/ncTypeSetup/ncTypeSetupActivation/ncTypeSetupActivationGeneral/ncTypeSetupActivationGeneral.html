@@ -123,32 +123,32 @@
             <div>
                 <input type="checkbox" id="notifyPriorSnPnUsage" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.notifyPriorSnPnUsage" ng-change="vm.domain.setEditedNcType('notifyPriorSnPnUsage', vm.domain.ncType.notifyPriorSnPnUsage);"/>
-                <label>{{vm.vari[0].NCTYPE_NOTIFY_PRIOR_SN_PN_USAGE}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Notify_User_Prior_NC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_NOTIFY_PRIOR_SN_PN_USAGE}}</label>
             </div>
             <div>
                 <input type="checkbox" id="autoAllocateSnAtWcl" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.autoAllocateSnAtWcl" ng-change="vm.domain.setEditedNcType('autoAllocateSnAtWcl', vm.domain.ncType.autoAllocateSnAtWcl);"/>
-                <label>{{vm.vari[0].NCTYPE_AUTO_ALLOCATE_SN_AT_WCL}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Auto_Allocate_SN_When', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_AUTO_ALLOCATE_SN_AT_WCL}}</label>
             </div>
             <div>
                 <input type="checkbox" id="bypassStatusWa" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.bypassStatusWa" ng-change="vm.domain.setEditedNcType('bypassStatusWa', vm.domain.ncType.bypassStatusWa);"/>
-                <label>{{vm.vari[0].NCTYPE_BYPASS_STATUS_WA}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Bypass_WA_if_DispCode', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_BYPASS_STATUS_WA}}</label>
             </div>
             <div>
                 <input type="checkbox" id="enableNcHold" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.enableNcHold" ng-change="vm.domain.setEditedNcType('enableNcHold', vm.domain.ncType.enableNcHold);"/>
-                <label>{{vm.vari[0].NCTYPE_ENABLE_NC_HOLD}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Activate_NC_Hold_Workflow', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ENABLE_NC_HOLD}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activateOutboundWorkflow" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateOutboundWorkflow" ng-change="vm.domain.setEditedNcType('activateOutboundWorkflow', vm.domain.ncType.activateOutboundWorkflow);"/>
-                <label>{{vm.vari[0].NCTYPE_ACTIVATE_OUTBOUND_WORKFLOW}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Activate_NC_Hold_Workflow', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ACTIVATE_OUTBOUND_WORKFLOW}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activateDispositionManager" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateDispositionManager" ng-change="vm.domain.setEditedNcType('activateDispositionManager', vm.domain.ncType.activateDispositionManager);"/>
-                <label>{{vm.vari[0].NCTYPE_ACTIVATE_DISPOSITION_MANAGER}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Activate_Disposition_Manager', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ACTIVATE_DISPOSITION_MANAGER}}</label>
             </div>
             <!-- <div> new checkbox that needs to be set
                 <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
@@ -251,31 +251,31 @@
             <div>
                 <input type="checkbox" id="activateTaskPlanningDis" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateTaskPlanningDis" ng-change="vm.domain.setEditedNcType('activateTaskPlanningDis', vm.domain.ncType.activateTaskPlanningDis);"/>
-                <label>{{vm.vari[0].NCTYPE_ACTIVATE_TASK_PLANNING_DIS}}</label>
+                <label  ng-mouseenter="vm.openHelpInfo('Detail_Task_Planning_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ACTIVATE_TASK_PLANNING_DIS}}</label>
             </div>
             <div>
                 <input type="checkbox" id="assignAuthorAfterTaskplan" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
                 ng-disabled="vm.screenIsViewOnly"
                 ng-model="vm.domain.ncType.assignAuthorAfterTaskplan" ng-change="vm.domain.setEditedNcType('assignAuthorAfterTaskplan', vm.domain.ncType.assignAuthorAfterTaskplan);"/>
-                <label>{{vm.vari[0].NCTYPE_ASSIGN_AUTHOR_AFTER_TASKPLAN}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Auto_Assign_NC_Tasks_To_Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ASSIGN_AUTHOR_AFTER_TASKPLAN}}</label>
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}">{{vm.vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}" ng-mouseenter="vm.openHelpInfo('Require_Text_in_Task_Planning', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}</label>
                 <select class="form-control" ng-model="vm.domain.ncType.mustEnterTaskResults" style="max-width:140px" ng-options="x.id as x.name for x in vm.nmpOptions" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('mustEnterTaskResults', vm.domain.ncType.mustEnterTaskResults)"/>
             </div>
             <div>
                 <input type="checkbox" id="autoCloseAfterTaskPlan" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.autoCloseAfterTaskPlan" ng-change="vm.domain.setEditedNcType('autoCloseAfterTaskPlan', vm.domain.ncType.autoCloseAfterTaskPlan);"/>
-                <label>{{vm.vari[0].NCTYPE_AUTO_CLOSE_AFTER_TASK_PLAN}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Auto_Process_NC_to_CLS_when', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_AUTO_CLOSE_AFTER_TASK_PLAN}}</label>
             </div>
             <div>
                 <input type="checkbox" id="restrictTaskComplete" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.restrictTaskComplete" ng-change="vm.domain.setEditedNcType('restrictTaskComplete', vm.domain.ncType.restrictTaskComplete);"/>
-                <label>{{vm.vari[0].NCTYPE_RESTRICT_TASK_COMPLETE}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Restrict_TaskIsnpComp_Editing_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_RESTRICT_TASK_COMPLETE}}</label>
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REQ_ASSIGN_BEFORE_COMPLETE}}">{{vm.vari[0].NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REQ_ASSIGN_BEFORE_COMPLETE}}" ng-mouseenter="vm.openHelpInfo('Require_Task_Codes_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE}}</label>
                 <select class="form-control" ng-model="vm.domain.ncType.reqAssignBeforeComplete" style="max-width:140px" ng-options="x.id as x.name for x in vm.nmpOptions" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('reqAssignBeforeComplete', vm.domain.ncType.reqAssignBeforeComplete)"/>
             </div>
@@ -284,12 +284,12 @@
                 <div>
                     <input type="checkbox" id="applyTaskPlanToEntireNc" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.applyTaskPlanToEntireNc" ng-change="vm.applyTaskPlanToEntireNcEdit(vm.domain.ncType.applyTaskPlanToEntireNc);"/>
-                    <label>{{vm.vari[0].NCTYPE_APPLY_TASK_PLAN_TO_ENTIRE_NC}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Apply_Line_A_Task_Plan_to_entire_NC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_APPLY_TASK_PLAN_TO_ENTIRE_NC}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="consolidateTaskPlan" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.consolidateTaskPlan" ng-change="vm.consolidateTaskPlanEdit(vm.domain.ncType.consolidateTaskPlan);"/>
-                    <label>{{vm.vari[0].NCTYPE_CONSOLIDATE_TASK_PLAN}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Consolidate_TaskPlan_work', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_CONSOLIDATE_TASK_PLAN}}</label>
                 </div>                
             </fieldset>
             <fieldset class="scheduler-border">
@@ -297,15 +297,15 @@
                 <div class="col-xs-12">
                     <div class="col-xs-12">
                         <input type="radio" value="K" ng-model="vm.domain.ncType.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanK" ng-change="vm.domain.setEditedNcType('splitNcWithTaskPlan', vm.domain.ncType.splitNcWithTaskPlan)">
-                        <label class="ng-binding">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K}} - {{vm.domain.ncType.splitNcWithTaskPlan}}</label>
+                        <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('When_Splitting_an_NC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K}} - {{vm.domain.ncType.splitNcWithTaskPlan}}</label>
                     </div>
                     <div class="col-xs-12">
                         <input type="radio" value="P" ng-model="vm.domain.ncType.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanP" ng-change="vm.domain.setEditedNcType('splitNcWithTaskPlan', vm.domain.ncType.splitNcWithTaskPlan)">
-                        <label class="ng-binding">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_P}}</label>
+                        <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('When_Splitting_an_NC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_P}}</label>
                     </div>
                     <div class="col-xs-12">
                         <input type="radio" value="A" ng-model="vm.domain.ncType.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanA" ng-change="vm.domain.setEditedNcType('splitNcWithTaskPlan', vm.domain.ncType.splitNcWithTaskPlan)">
-                        <label class="ng-binding">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_A}}</label>
+                        <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('When_Splitting_an_NC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_A}}</label>
                     </div>
                 </div>
             </fieldset>
