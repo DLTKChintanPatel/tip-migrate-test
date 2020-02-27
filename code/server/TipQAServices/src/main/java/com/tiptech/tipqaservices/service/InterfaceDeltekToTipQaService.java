@@ -1,4 +1,4 @@
-// LINT_TAG 1D43632EC159649705FA9625BDC56AA364E74A8AE20A30FB26E6A6CA56B74D69
+// LINT_TAG 161294A28F9BBE835BF806BF21D2ECE12C9000D65BFB4DFFD26405D8CBA665DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,49 +33,49 @@ import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GClauseCode;
+import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.StgAsl;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgClauseCode;
+import com.tiptech.tipqadatamodel.domain.StgCommCode;
+import com.tiptech.tipqadatamodel.domain.StgCustomer;
+import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
+import com.tiptech.tipqadatamodel.domain.StgDepartment;
+import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgVendor;
+import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWoPickList;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
+import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
-import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
-import com.tiptech.tipqadatamodel.domain.GHostTableDates;
-import com.tiptech.tipqadatamodel.domain.StgBomLower;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
-import com.tiptech.tipqadatamodel.domain.StgCommCode;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.StgAsl;
-import com.tiptech.tipqadatamodel.domain.StgVendor;
-import com.tiptech.tipqadatamodel.domain.StgVendorSites;
-import com.tiptech.tipqadatamodel.domain.StgWoPickList;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.StgProject;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
-import com.tiptech.tipqadatamodel.domain.StgCustomer;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
-import com.tiptech.tipqadatamodel.domain.StgDepartment;
-import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
-import com.tiptech.tipqadatamodel.domain.StgPersonnel;
-import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
-import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
-import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
-import com.tiptech.tipqadatamodel.domain.StgSerialNum;
-import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.GClauseCode;
-import com.tiptech.tipqadatamodel.domain.StgClauseCode;
-import com.tiptech.tipqadatamodel.domain.StgRouting;
-import com.tiptech.tipqadatamodel.domain.StgOperation;
-import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -438,67 +438,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private List<Object[]> getHostItemMasters(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
-                                              String viewName, Date lastRan ) {
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("select PART_TIME_STAMP,\n" +
-                " ITEM_TIME_STAMP,\n" +
-                " ITEM_CST_TIME_STAMP,\n" +
-                " PART_NUMBER,\n" +
-                " PART_PLANNER,\n" +
-                " CLASS_CODE,\n" +
-                " PART_REVISION,\n" +
-                " PART_DESC,\n" +
-                " PART_DESC2,  \n" +
-                " PART_BUYER,\n" +
-                " PROD_GROUP,\n" +
-                " COMM_REF_NUM,\n" +
-                " PART_STD_COST,\n" +
-                " INV_CODE,\n" +
-                " FACTORY_CODE,\n" +
-                " SHELF_LIFE,\n" +
-                " TRACE_BY_SERIAL_NUMBER,\n" +
-                " TRACE_BY_LOT_CODE,\n" +
-                " TRACE_BY_DATE_CODE,\n" +
-                " TRACE_BY_RECEIVER_NUMBER, \n" +
-                " UNIT_OF_MEASURE,\n" +
-                " MODEL_NUMBER,\n" +
-                " ITEM_MAKE,\n" +
-                " ITEM_BUY,\n" +
-                " INSP_REQUIRED, \n" +
-                " RI_PLANNING_REQUIRED,\n" +
-                " PART_REVISION_CTRLD,\n" +
-                " HOST_ORGANIZATION from ");
-        sql.append(viewName);
-        sql.append(" WHERE 1=1 ");
-        if (!agentOptions.companyID.isEmpty()) {
-            sql.append(" AND HOST_ORGANIZATION = :hostOrganizationFilter ");
-        }
-        if (!isNull(lastRan)) {
-            sql.append(" AND (ITEM_TIME_STAMP > :lastRan) ");
-        }
-
-        Session session = null;
-        List<Object[]> hostItemMasters = new ArrayList<>();
-        try {
-            session = sessionFactory.openSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
-            if (!agentOptions.companyID.isEmpty()) {
-                query.setParameter("hostOrganizationFilter", agentOptions.companyID);
-            }
-            if (!isNull(lastRan)) {
-                String lastRanString = lastRunDateFormat.format(lastRan);
-                query.setParameter("lastRan", lastRanString);
-            }
-            hostItemMasters = query.list();
-        } finally {
-            if(session != null) {
-                session.close();
-            }
-        }
-        return  hostItemMasters;
-    }
-
     private void populateDefaultValuesForItemMaster(StgItemMaster stgItemMaster) {
         stgItemMaster.setTransType("A");
         stgItemMaster.setrStatus("A");
@@ -580,15 +519,27 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 return false;
             }
             String viewName =  "TIPQA_ITEM_MASTER_V";
-            String tableName = "ITEM_MASTER";
-
+            String partTableName = "ITEM_MASTER_PART_TIME";
+            String itemTableName = "ITEM_MASTER_ITEM_TIME";
+            String cstTableName = "ITEM_MASTER_CST_TIME";
             Boolean deltekRevisionInControl = agentOptions.revisionControl;
-            Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
-            lastRan = hostDateObj.getDateModified();
 
-            Date hostRecordDate = null;
-            Date currentDate = null;
+            GHostTableDates hostPartDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), partTableName);
+            Date partLastRan = hostPartDateObj.getDateModified();
+
+            GHostTableDates hostItemDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), itemTableName);
+            Date itemLastRan = hostItemDateObj.getDateModified();
+
+            GHostTableDates hostCstDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), cstTableName);
+            Date cstLastRan = hostCstDateObj.getDateModified();
+
+            Date hostPartRecordDate = null;
+            Date hostItemRecordDate = null;
+            Date hostCstRecordDate = null;
+
+            Date currentPartDate = null;
+            Date currentItemDate = null;
+            Date currentCstDate = null;
 
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
@@ -601,40 +552,57 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         return false;
                     }
 
-                    List<Object[]> hostItemMasters = getHostItemMasters(sessionFactoryDel, agentOptions, viewName, lastRan);
-                    if(isNull(lastRan)) {
-                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    List<Object[]> hostItemMasters = interfaceDeltekToTipQaDAO.getHostItemMasters(sessionFactoryDel, agentOptions, viewName,
+                            itemLastRan, partLastRan, cstLastRan);
+                    if(isNull(partLastRan)) {
+                        partLastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                     }
-                    currentDate = lastRan;
+                    if(isNull(itemLastRan)) {
+                        itemLastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
+                    if (isNull(cstLastRan)) {
+                        cstLastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
+                    currentPartDate = partLastRan;
+                    currentItemDate = itemLastRan;
+                    currentCstDate = cstLastRan;
 
                     for (Object[] queryResult : hostItemMasters) {
+                        hostPartRecordDate = (Date) queryResult[0];
+                        hostItemRecordDate = (Date) queryResult[1];
+                        hostCstRecordDate = (Date) queryResult[2];
                         String partNumber = (String) queryResult[3];
-                        hostRecordDate = (Date) queryResult[1];
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "ItemMaster record: " + partNumber, logs);
                         StgItemMaster stgItemMaster = new StgItemMaster();
-                        populateItemMasterFromView(stgItemMaster,queryResult, deltekRevisionInControl);
+                        populateItemMasterFromView(stgItemMaster, queryResult, deltekRevisionInControl);
                         populateDefaultValuesForItemMaster(stgItemMaster);
-                        stgItemMaster.setBusinessUnit(agentInfo.getBusinessUnit());
-
-                        stgItemMaster.setHostLastImportDate(dateUtils.getDateTime());
-                        stgItemMaster.setHostMrpType(agentInfo.getMrpType());
-                        stgItemMaster.setHostLastModifiedDate(hostRecordDate);
+                        stgItemMaster.generateDefaultValues(agentInfo);
+                        stgItemMaster.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                        stgItemMaster.setHostLastModifiedDate(hostItemRecordDate);
 
                         response = stgItemMasterDAO.saveItemMaster(stgItemMaster, true, logId, agentInfo, logs);
-                        if (hostRecordDate.after(currentDate)) {
-                            currentDate = hostRecordDate;
+                        if (hostItemRecordDate.after(currentItemDate)) {
+                            currentItemDate = hostItemRecordDate;
+                        }
+                        if (hostPartRecordDate.after(currentPartDate)) {
+                            currentPartDate = hostPartRecordDate;
+                        }
+                        if(!isNull(hostCstRecordDate) && hostCstRecordDate.after(currentCstDate)) {
+                            currentCstDate = hostCstRecordDate;
                         }
                     }
                 } finally {
-                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    interfaceDAO.setAgentHostTableDate(hostPartDateObj, currentPartDate, partLastRan);
+                    interfaceDAO.setAgentHostTableDate(hostItemDateObj, currentItemDate, itemLastRan);
+                    interfaceDAO.setAgentHostTableDate(hostCstDateObj, currentCstDate, cstLastRan);
                 }
             }
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQaDAO.processAgentItemMaster Exception ", e);
+                    "InterfaceDeltekToTipQaService.processAgentItemMaster Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaService.processAgentItemMaster Exception ", e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
@@ -3145,6 +3113,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             query.setParameterList("hostOrganizationFilter", organizationFilter);
         }
     }
+
+
 
     @Override
     public Boolean processAgentDepartment(AgentInfoDTO agentInfo, long logId) throws Exception {

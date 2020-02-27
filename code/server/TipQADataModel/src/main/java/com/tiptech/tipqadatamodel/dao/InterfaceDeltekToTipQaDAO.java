@@ -1,4 +1,4 @@
-// LINT_TAG D4FFE21402F1499BDB47B81A4AFDFFB6AB1E5F76F641CDF0749C555C5C9F35E
+// LINT_TAG A38049CBA94D7CB2AB83A9531755AB3576A780CB4818E9AC46A8D749C9640015
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
+import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -20,6 +21,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.StringJoiner;
@@ -111,6 +113,121 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
 
         return result;
+    }
+
+    public List<Object[]> getHostItemMasters(SessionFactory sessionFactory, DeltekToQAOptions agentOptions, String viewName,
+                                              Date itemLastRan, Date partLastRan, Date cstLastRan ) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select PART_TIME_STAMP,\n" +
+                " ITEM_TIME_STAMP,\n" +
+                " ITEM_CST_TIME_STAMP,\n" +
+                " PART_NUMBER,\n" +
+                " PART_PLANNER,\n" +
+                " CLASS_CODE,\n" +
+                " PART_REVISION,\n" +
+                " PART_DESC,\n" +
+                " PART_DESC2,  \n" +
+                " PART_BUYER,\n" +
+                " PROD_GROUP,\n" +
+                " COMM_REF_NUM,\n" +
+                " PART_STD_COST,\n" +
+                " INV_CODE,\n" +
+                " FACTORY_CODE,\n" +
+                " SHELF_LIFE,\n" +
+                " TRACE_BY_SERIAL_NUMBER,\n" +
+                " TRACE_BY_LOT_CODE,\n" +
+                " TRACE_BY_DATE_CODE,\n" +
+                " TRACE_BY_RECEIVER_NUMBER, \n" +
+                " UNIT_OF_MEASURE,\n" +
+                " MODEL_NUMBER,\n" +
+                " ITEM_MAKE,\n" +
+                " ITEM_BUY,\n" +
+                " INSP_REQUIRED, \n" +
+                " RI_PLANNING_REQUIRED,\n" +
+                " PART_REVISION_CTRLD,\n" +
+                " HOST_ORGANIZATION from ");
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        if (!agentOptions.companyID.isEmpty()) {
+            sql.append(" AND HOST_ORGANIZATION IN :hostOrganizationFilter ");
+        }
+        List<String> lastRanCondtion = new ArrayList<>();
+        if (!isNull(partLastRan)) {
+            lastRanCondtion.add(" PART_TIME_STAMP > :partTimeStamp ");
+        }
+        if(!isNull(itemLastRan)) {
+            lastRanCondtion.add(" ITEM_TIME_STAMP > :itemTimeStamp ");
+        }
+        if(!isNull(cstLastRan)) {
+            lastRanCondtion.add(" ITEM_CST_TIME_STAMP > :cstTimeStamp ");
+        }
+        if(!lastRanCondtion.isEmpty()) {
+            sql.append(" AND ( ");
+            sql.append(String.join(" OR ", lastRanCondtion));
+            sql.append("  )");
+        }
+
+        Session session = null;
+        List<Object[]> hostItemMasters;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            if (!agentOptions.companyID.isEmpty()) {
+                query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
+            }
+            if (!isNull(partLastRan)) {
+                String partLastRanString = lastRunDateFormat.format(partLastRan);
+                query.setParameter("partTimeStamp", partLastRanString);
+            }
+            if(!isNull(itemLastRan)) {
+                String itemLastRanString = lastRunDateFormat.format(itemLastRan);
+                query.setParameter("itemTimeStamp", itemLastRanString);
+            }
+            if(!isNull(cstLastRan)) {
+                String cstLastRanString = lastRunDateFormat.format(cstLastRan);
+                query.setParameter("cstTimeStamp", cstLastRanString);
+            }
+            hostItemMasters = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostItemMasters;
+    }
+
+    public List<Object[]> getHostDepartmentRecords(SessionFactory sessionFactory, DeltekToQAOptions agentOptions, String viewName, Date lastRan) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select " +
+                " TIME_STAMP,\n" +
+                " DEPT_NUMBER,\n" +
+                " DEPT_CODE,\n" +
+                " DEPT_NAME,\n" +
+                " HOST_ORGANIZATION,\n" +
+                " ORG_ID " +
+                " from ");
+        sql.append(viewName);
+        sql.append(" where HOST_ORGANIZATION IN (:companyIdFilter) ");
+        addOrganizationFilter(agentOptions, sql);
+        sql = appendLastRun(sql, lastRan);
+        Session session = null;
+        List<Object[]> departmentRecords;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
+            setOrganizationFilterParameter(agentOptions, query);
+            if (!isNull(lastRan)) {
+                String lastRanString = lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            departmentRecords = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return departmentRecords;
     }
 
 }
