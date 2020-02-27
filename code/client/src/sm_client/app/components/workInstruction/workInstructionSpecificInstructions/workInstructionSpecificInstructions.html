@@ -18,7 +18,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.workInstructions.recordEdited == true || vm.domain.accessType != 'E' || (vm.domain.workInstructions.selectedOperationStep && vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C')" ng-click="vm.createSpecificInstruction()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.workInstructions.recordEdited == true || vm.domain.accessType != 'E' || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || !vm.domain.canEditCurrentOperationStep))" ng-click="vm.createSpecificInstruction()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.workInstructions.recordEdited == true || vm.domain.accessType != 'E' || !vm.canEditOrDeleteSpecificInstruction() " ng-click="vm.deleteSpecificInstruction()">

@@ -1,4 +1,4 @@
-// LINT_TAG 49CBE31B0B775435F01FCA5FD6F2D4E408A44C41D74B7D8E96B78810BEA812CD
+// LINT_TAG 5497EF41F0B16F17F0AE7870CE4FDE3302DBDCFC7B70B0B866392C1198D0F14E
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -41,7 +41,6 @@ class defectToFactoryRelationListController extends defectToFactoryRelationContr
         this.activate();
     }
 
-
     activate() {
         if (this.domain.defectList) {
             this.defectListGridData = this.domain.defectList;
@@ -61,8 +60,10 @@ class defectToFactoryRelationListController extends defectToFactoryRelationContr
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && self.domain.selectedDefect == null) {
                 e.component.selectRowsByIndexes(0);
@@ -70,12 +71,11 @@ class defectToFactoryRelationListController extends defectToFactoryRelationContr
                 self.domain.selectedDefect = (self.domain.defectList && self.domain.defectList.length > 0) ? self.domain.defectList[0] : {};
                 self.getDefectData(self.domain.selectedDefect, false);
             } else {
-               // if (self.domain.defectList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.defectList.indexOf(self.domain.selectedDefect));
-                    self.domain.selectedDefectIndex = self.domain.defectList.indexOf(self.domain.selectedDefect);
-                    self.domain.selectedDefect = self.domain.defectList[self.domain.defectList.indexOf(self.domain.selectedDefect)];
+                // if (self.domain.defectList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.defectList.indexOf(self.domain.selectedDefect));
+                self.domain.selectedDefectIndex = self.domain.defectList.indexOf(self.domain.selectedDefect);
+                self.domain.selectedDefect = self.domain.defectList[self.domain.defectList.indexOf(self.domain.selectedDefect)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -98,19 +98,19 @@ class defectToFactoryRelationListController extends defectToFactoryRelationContr
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'defectCode',
-                caption: lang.DEFECT_CODE
+                "alignment": 'center',
+                "dataField": 'defectCode',
+                "caption":   lang.DEFECT_CODE
             },
-			{
-                alignment: 'center',
-                dataField: 'defLongDesc',
-                caption: lang.DESCRIPTION
-            }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'defLongDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

@@ -90,7 +90,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-3 col-sm-3">
-                                            <select class="form-control" ng-model="vm.domain.ncType.preventDispUseIfRework" ng-change="vm.dataModified();">
+                                            <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.preventDispUseIfRework" ng-change="vm.dataModified();">
                                                 <option ng-repeat="select in vm.preventDispUseIfReworkArray" value="{{select}}">{{select}}</option>
                                             </select> 
                                         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 3BD75FB0DD82AAA200C7A6BED35D8B8DD727A82D9485BDED662DC798616236D0
+// LINT_TAG FB37DE808844402A621B64A8ED4561428A155156B38DAADCBAC4CD91C8D547FC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -89,7 +89,7 @@ class ReassigneeFindFormController {
         if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") ||
             (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") ||
             (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") ||
-            (fromModuleScreen == "PLANNING_APPROVAL_TYPE") ||
+            (fromModuleScreen == "PLANNING_APPROVAL_TYPE") || (fromModuleScreen == "LOGIN_OR_APPROVAL_GROUP") ||
             (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "NC_TYPE_FIELD") || (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") ||
             (fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "CA_APPROVALS_NO_DEFAULT")) {
             angular.element('#reassignModel').modal('hide');

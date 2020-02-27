@@ -11,7 +11,7 @@
         <div class="col-md-1 col-lg-4">
             <div class="form-group">
                 <label class="control-label">{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
-                <input type="number" class="form-control" ng-model="vm.domain.currentSelectedRecord.rptOrder"
+                <input type="number" class="form-control" ng-model="vm.domain.currentSelectedRecord.rptOrder" ng-disabled="vm.domain.isScreenReadOnly"
                        ng-change="vm.dataModified()" max="9999999999"
                        onkeypress="if(this.value.length == 10){return false;
 }">
@@ -36,7 +36,7 @@
                     </div>
                     <div class="col-sm-2">
                         <input type="number" class="form-control"
-                               ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader" ng-change="vm.dataModified()"
+                               ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;
 }">
                     </div>
@@ -45,7 +45,7 @@
                     </div>
                     <div class="col-sm-2">
                         <input type="number" class="form-control"
-                               ng-model="vm.domain.currentSelectedRecord.dfltLinesBody" ng-change="vm.dataModified()"
+                               ng-model="vm.domain.currentSelectedRecord.dfltLinesBody" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;
 }">
                     </div>
@@ -54,7 +54,7 @@
                     </div>
                     <div class="col-sm-2">
                         <input type="number" class="form-control"
-                               ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter" ng-change="vm.dataModified()"
+                               ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;
 }">
                     </div>
@@ -99,7 +99,7 @@
                     <div class="col-md-8 col-lg-8">
 
                         <label>{{vm.vari[0].TITLE}}</label>
-                        <textarea rows="6" class="form-control"></textarea>
+                        <textarea rows="6" class="form-control" ng-disabled="vm.domain.isScreenReadOnly"></textarea>
                     </div>
                 </div>
             </fieldset>

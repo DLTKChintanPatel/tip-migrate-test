@@ -1,4 +1,4 @@
-// LINT_TAG C2A3D1F53E8DB26D26012F1444C2A8FA5AE5A299D5C31219193C0D60D25171DE
+// LINT_TAG 4E4CD83606300E8CCDA54C5153217A6AF9156994A69D7CA4391C9A562E15A565
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -61,6 +61,9 @@ class TmPersonnelClassController extends TrainingManagementController {
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE_PERSONNEL_CLASS" ) {
                         this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_PERSONNEL_CLASS);
+                        angular.element('#warningMess').modal('show');
+                    } else if ( data.data.message == "INACTIVE_PERSONNEL_CLASS" ) {
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].INACTIVE_PERSONNEL_CLASS);
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);

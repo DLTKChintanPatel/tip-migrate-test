@@ -1,4 +1,4 @@
-// LINT_TAG 25DDB78739B630A65141435E238CA0E841AF8B9F2FD3E803E6DE56B6E7384746
+// LINT_TAG 305AFE379F5E495C7A0DD3EDC306CA78A80D2D513FA83E71A4CF9D6E55133942
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -8,7 +8,7 @@ import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.contr
 class factoryToDefectRelationListController extends factoryToDefectRelationController {
     constructor(factoryToDefectRelationListService, dataService, $state, factorytodefectrelationdomain, $stateParams, $q, $scope, $timeout) {
         super('factoryToDefectRelationList', dataService, factorytodefectrelationdomain, factoryToDefectRelationListService, $state, $stateParams, $q, $scope, $timeout);
-		
+
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = factorytodefectrelationdomain;
@@ -41,7 +41,6 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
         this.activate();
     }
 
-
     activate() {
         if (this.domain.factoryCodeList) {
             this.factoryCodeListGridData = this.domain.factoryCodeList;
@@ -61,8 +60,10 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && self.domain.selectedFactory == null) {
                 e.component.selectRowsByIndexes(0);
@@ -70,12 +71,11 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
                 self.domain.selectedFactory = (self.domain.factoryCodeList && self.domain.factoryCodeList.length > 0) ? self.domain.factoryCodeList[0] : {};
                 self.getFactoryData(self.domain.selectedFactory, false);
             } else {
-               // if (self.domain.factoryCodeList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.factoryCodeList.indexOf(self.domain.selectedFactory));
-                    self.domain.selectedFactoryIndex = self.domain.factoryCodeList.indexOf(self.domain.selectedFactory);
-                    self.domain.selectedFactory = self.domain.factoryCodeList[self.domain.factoryCodeList.indexOf(self.domain.selectedFactory)];
+                // if (self.domain.factoryCodeList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.factoryCodeList.indexOf(self.domain.selectedFactory));
+                self.domain.selectedFactoryIndex = self.domain.factoryCodeList.indexOf(self.domain.selectedFactory);
+                self.domain.selectedFactory = self.domain.factoryCodeList[self.domain.factoryCodeList.indexOf(self.domain.selectedFactory)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -98,19 +98,19 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.FACTORY_CODE
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "caption":   lang.FACTORY_CODE
             },
-			{
-                alignment: 'center',
-                dataField: 'factoryDesc',
-                caption: lang.DESCRIPTION
-            }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'factoryDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

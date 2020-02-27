@@ -1,4 +1,4 @@
-// LINT_TAG 6BE7868CC8B185AE903B6C0FA9BB323CBC86E5AED28FA32752033E7D77984D82
+// LINT_TAG A56C6C0B7AB0A0EC36368FD98E49F695036AFFFD5A2B399645024311FF86C101
 'use strict';
 import $log from 'hlog';
 import businessUnitDpmResults from '../businessUnitDpmResults.controller';
@@ -181,6 +181,23 @@ class scheduleController extends businessUnitDpmResults {
                 this.interfaceServer = [];
             }
         });
+    }
+
+    hourMinuteTimeValidation() {
+        if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes') {
+            if (this.ScheduleIntervalNumber <= 0) {
+                this.ScheduleIntervalNumber = 1;
+            } else if (this.ScheduleIntervalNumber > 2147483647) {
+                this.ScheduleIntervalNumber = 2147483647;
+            }
+        } else if (this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
+            if (this.ScheduleIntervalNumber <= 0) {
+                this.ScheduleIntervalNumber = 1;
+            } else if (this.ScheduleIntervalNumber > 2147483647) {
+                this.ScheduleIntervalNumber = 2147483647;
+            }
+        }
+        this.valueChanged();
     }
 
     refreshDataFields() {

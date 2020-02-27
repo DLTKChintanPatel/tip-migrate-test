@@ -945,6 +945,7 @@ class GTMasterToolStatusController extends GTMasterController {
     criticalityCodeFindFormGridClickOK(selectedRow) {
         this.domain.gtMaster.toolCriticalityCode = selectedRow[0].toolCriticalityCode;
         angular.element('#criticalityCodeQuery').modal('hide');
+        this.dataModified();
     }
 
     openLocationFindForm() {
@@ -957,6 +958,7 @@ class GTMasterToolStatusController extends GTMasterController {
     locationFindFormGridClickOK(selectedRow) {
         this.domain.gtMaster.locationCode = selectedRow[0].locateCode;
         angular.element( '#locationQuery' ).modal( 'hide' );
+        this.dataModified();
     }
 
     assetLimitaionQuery() {
@@ -967,6 +969,7 @@ class GTMasterToolStatusController extends GTMasterController {
     assetLimitaionFindFormGridClickOK(selectedRow) {
         this.domain.gtMaster.toolLimitationCode = selectedRow[0].toolLimitationCode;
         angular.element('#assetLimitaionQuery').modal('hide');
+        this.dataModified();
     }
 
     statusCodeLoginDrillDownOpen() {

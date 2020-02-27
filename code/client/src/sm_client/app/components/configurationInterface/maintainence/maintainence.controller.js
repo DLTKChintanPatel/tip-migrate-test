@@ -1,4 +1,4 @@
-// LINT_TAG 503CAE0561B9CBB0F9E471E5864A159CE5BFE1E84017378BDBAF11FCF79D1CF0
+// LINT_TAG 26BED3E2F496A02934C21A4913FB71B2CF345F17E36D0240A24A5E4C44B31D3E
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -162,6 +162,9 @@ class maintainenceController extends configurationInterface {
                 if (this.queryData.mrpType === "TIPQA") {
                     this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgReceiverDatesData ? agentGridData.stgReceiverDatesData : [];
                 }
+                break;
+            case "ReceiverStock":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverStockData ? agentGridData.stgReceiverStockData : [];
                 break;
             case "RepairOrder":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgRepairOrderData ? agentGridData.stgRepairOrderData : [];
@@ -476,6 +479,15 @@ class maintainenceController extends configurationInterface {
                     this.gridLabel[agent.grid] = this.vari[0].RECEIVER_DATES;
                 }
                 break;
+            case "ReceiverStock":
+                agent = {
+                    "grid": "receiverStock"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].RECEIVER_STOCK;
+                break;
             case "RepairOrder":
                 agent = {
                     "grid": "repairOrder"
@@ -728,6 +740,9 @@ class maintainenceController extends configurationInterface {
                 break;
             case "Operation":
                 saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "ReceiverStock":
+                saveRequest.stgReceiverStockData = toBeSavedOrUpdatedRows[0];
                 break;
             default:
                 break;

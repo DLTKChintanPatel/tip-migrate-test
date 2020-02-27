@@ -1,4 +1,4 @@
-// LINT_TAG F39F9C72BEB4C663CF6C1F36F130846FF868DDC209D5B4DEEE053E354382CC6A
+// LINT_TAG C3A62ACA0C145744CB30C913003E99B249DE74F257EBF030B6965CA636648D1B
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -41,7 +41,6 @@ class processToDefectRelationListController extends processToDefectRelationContr
         this.activate();
     }
 
-
     activate() {
         if (this.domain.processList) {
             this.processListGridData = this.domain.processList;
@@ -61,8 +60,10 @@ class processToDefectRelationListController extends processToDefectRelationContr
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && self.domain.selectedProcess == null) {
                 e.component.selectRowsByIndexes(0);
@@ -70,12 +71,11 @@ class processToDefectRelationListController extends processToDefectRelationContr
                 self.domain.selectedProcess = (self.domain.processList && self.domain.processList.length > 0) ? self.domain.processList[0] : {};
                 self.getProcessData(self.domain.selectedProcess, false);
             } else {
-               // if (self.domain.processList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.processList.indexOf(self.domain.selectedProcess));
-                    self.domain.selectedProcessIndex = self.domain.processList.indexOf(self.domain.selectedProcess);
-                    self.domain.selectedProcess = self.domain.processList[self.domain.processList.indexOf(self.domain.selectedProcess)];
+                // if (self.domain.processList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.processList.indexOf(self.domain.selectedProcess));
+                self.domain.selectedProcessIndex = self.domain.processList.indexOf(self.domain.selectedProcess);
+                self.domain.selectedProcess = self.domain.processList[self.domain.processList.indexOf(self.domain.selectedProcess)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -98,19 +98,19 @@ class processToDefectRelationListController extends processToDefectRelationContr
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'processCode',
-                caption: lang.PROCESS_CODE
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption":   lang.PROCESS_CODE
             },
-			{
-                alignment: 'center',
-                dataField: 'processDesc',
-                caption: lang.DESCRIPTION
-            }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'processDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

@@ -50,7 +50,7 @@
                     ng-if="vm.tRIWarningOptions.ScheduleType == 'Minutes' || vm.tRIWarningOptions.ScheduleType == 'Hours'">
                     <div class="col-md-2" style="padding-left: 0;">
                         <input ng-disabled="vm.screenIsViewOnly" type="number" class="form-control"
-                            ng-change="vm.valueChanged()"
+                            ng-change="vm.hourMinuteTimeValidation()"
                             onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                             ng-model="vm.ScheduleIntervalNumber" style="color: rgb(153, 153, 153);">
                     </div>

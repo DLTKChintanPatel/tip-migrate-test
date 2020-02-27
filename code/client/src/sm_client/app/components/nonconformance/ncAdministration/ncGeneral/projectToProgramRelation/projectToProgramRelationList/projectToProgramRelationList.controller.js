@@ -1,4 +1,4 @@
-// LINT_TAG CEE45FF5FD3494281F0D4B4819045D370178BC26B4DE7521B8EF4228AE16A35D
+// LINT_TAG 6C511D43147C9683B17B23DA724E80414DDF258A2248307FD2437DC0290EEB48
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -41,7 +41,6 @@ class projectToProgramRelationListController extends projectToProgramRelationCon
         this.activate();
     }
 
-
     activate() {
         if (this.domain.projectList) {
             this.projectListGridData = this.domain.projectList;
@@ -61,8 +60,10 @@ class projectToProgramRelationListController extends projectToProgramRelationCon
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && self.domain.selectedProject == null) {
                 e.component.selectRowsByIndexes(0);
@@ -70,12 +71,11 @@ class projectToProgramRelationListController extends projectToProgramRelationCon
                 self.domain.selectedProject = (self.domain.projectList && self.domain.projectList.length > 0) ? self.domain.projectList[0] : {};
                 self.getProjectData(self.domain.selectedProject, false);
             } else {
-               // if (self.domain.projectList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.projectList.indexOf(self.domain.selectedProject));
-                    self.domain.selectedProjectIndex = self.domain.projectList.indexOf(self.domain.selectedProject);
-                    self.domain.selectedProject = self.domain.projectList[self.domain.projectList.indexOf(self.domain.selectedProject)];
+                // if (self.domain.projectList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.projectList.indexOf(self.domain.selectedProject));
+                self.domain.selectedProjectIndex = self.domain.projectList.indexOf(self.domain.selectedProject);
+                self.domain.selectedProject = self.domain.projectList[self.domain.projectList.indexOf(self.domain.selectedProject)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -98,19 +98,19 @@ class projectToProgramRelationListController extends projectToProgramRelationCon
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT
             },
             {
-                alignment: 'center',
-                dataField: 'projectDesc',
-                caption: lang.DESCRIPTION
-            }, 
+                "alignment": 'center',
+                "dataField": 'projectDesc',
+                "caption":   lang.DESCRIPTION
+            },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

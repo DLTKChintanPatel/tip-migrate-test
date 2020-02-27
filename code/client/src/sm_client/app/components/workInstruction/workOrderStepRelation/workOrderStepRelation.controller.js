@@ -1,4 +1,4 @@
-// LINT_TAG 597338F211CC38D8985F39718993F2A57D13D5545B13DF0A29A9217AE5BE1A96
+// LINT_TAG 141D5367CD9358A22F085D51E7DDB665A7129AB27F0A2AE5E5B8B3B2CE27038
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -335,6 +335,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.woOpStepRelGridCanEdit = this.gridCanEdit;
         this.workOrderStepGridContainer = this.enums.WO_OPERATION_STEP_GRID_CONTAINER;
         this.workOrderStepGridGenericName = this.enums.WO_OPERATION_STEP_GRID_GENERIC_NAME;
+        this.domain.canEditCurrentOperationStep = true;
         this.operationCodes = [];
         this.getOperationCodes();
         if (this.userData.businessUnitObj.allowEditRouteFromHost == "F") {
@@ -663,7 +664,13 @@ class WOOpStepRelController extends WorkInstructionController {
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
                 self.domain.workInstructions.selectedOperationStepIndex = self.selectedStepIndex;
                 self.domain.workInstructions.selectedOperationStep = self.selectedStep;
-                self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep && self.domain.workInstructions.selectedOperationStep.operationStatus == 'C');
+                if (self.domain.workInstructions.selectedOperationStep) {
+                    self.domain.canEditCurrentOperationStep = !self.preventPriorCompleteForOperationSteps(self.domain.workInstructions.selectedOperationStep);
+                } else {
+                    self.domain.canEditCurrentOperationStep = true;
+                }
+                self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || !self.domain.canEditCurrentOperationStep));
+
                 if (!self.objectIsEmpty(self.opStepListGridData)) {
                     self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
                     self.getSpecificInstructionList(self.selectedStep, false);

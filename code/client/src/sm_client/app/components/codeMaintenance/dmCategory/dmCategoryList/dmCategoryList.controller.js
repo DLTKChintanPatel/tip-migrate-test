@@ -27,10 +27,7 @@ class DMCategoryListController extends DMCategoryController {
             "lang":                     this.vari[0],
             "securityGroups":           this.securityGroups,
             "savestate":                this.saveGridConfigOkClick,
-            "deletestate":              this.onGridConfigDeleteClick,
-            "selectedgridlayoutconfig":
-                this.selectedGridLayoutConfig[
-                    this.enums.DM_CATEGORY_GRID_CONTAINER]
+            "deletestate":              this.onGridConfigDeleteClick
         };
 
         this.gridParameters.gridConfig = this.getListGridConfig(this);

@@ -32,10 +32,7 @@ class KeywordListController extends KeywordController {
             "lang":                     this.vari[0],
             "securityGroups":           this.securityGroups,
             "savestate":                this.saveGridConfigOkClick,
-            "deletestate":              this.onGridConfigDeleteClick,
-            "selectedgridlayoutconfig":
-                this.selectedGridLayoutConfig[
-                    this.enums.KEYWORD_LIST_GRID_CONTAINER]
+            "deletestate":              this.onGridConfigDeleteClick
         };
 
         this.gridParameters.gridConfig = this.getListGridConfig(this);

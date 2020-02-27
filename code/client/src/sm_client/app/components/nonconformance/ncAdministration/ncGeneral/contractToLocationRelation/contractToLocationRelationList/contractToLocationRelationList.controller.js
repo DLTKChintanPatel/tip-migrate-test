@@ -1,4 +1,4 @@
-// LINT_TAG D5ED40136FFAF1A15264D8A2B09E8F18E88D3CCD699DDAA81B809AD1A405CAC1
+// LINT_TAG 745328C47F07BD7F557DBC1FA4697066D1126C3075DFCBE06240D86304CF880
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -41,7 +41,6 @@ class contractToLocationRelationListController extends contractToLocationRelatio
         this.activate();
     }
 
-
     activate() {
         if (this.domain.contractList) {
             this.contractListGridData = this.domain.contractList;
@@ -61,8 +60,10 @@ class contractToLocationRelationListController extends contractToLocationRelatio
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && self.domain.selectedContract == null) {
                 e.component.selectRowsByIndexes(0);
@@ -70,12 +71,11 @@ class contractToLocationRelationListController extends contractToLocationRelatio
                 self.domain.selectedContract = (self.domain.contractList && self.domain.contractList.length > 0) ? self.domain.contractList[0] : {};
                 self.getContractData(self.domain.selectedContract, false);
             } else {
-               // if (self.domain.contractList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.contractList.indexOf(self.domain.selectedContract));
-                    self.domain.selectedContractIndex = self.domain.contractList.indexOf(self.domain.selectedContract);
-                    self.domain.selectedContract = self.domain.contractList[self.domain.contractList.indexOf(self.domain.selectedContract)];
+                // if (self.domain.contractList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.contractList.indexOf(self.domain.selectedContract));
+                self.domain.selectedContractIndex = self.domain.contractList.indexOf(self.domain.selectedContract);
+                self.domain.selectedContract = self.domain.contractList[self.domain.contractList.indexOf(self.domain.selectedContract)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -98,14 +98,14 @@ class contractToLocationRelationListController extends contractToLocationRelatio
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'contract',
-                caption: lang.CONTRACT
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang.CONTRACT
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
