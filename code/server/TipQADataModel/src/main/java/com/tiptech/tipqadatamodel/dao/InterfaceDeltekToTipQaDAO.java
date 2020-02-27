@@ -1,4 +1,4 @@
-// LINT_TAG C518950078E4E32FFB4581BADC0769CC4B76813F84B966CF84811111EA246D9E
+// LINT_TAG D4FFE21402F1499BDB47B81A4AFDFFB6AB1E5F76F641CDF0749C555C5C9F35E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -21,6 +22,7 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
+import java.util.StringJoiner;
 
 import static java.util.Objects.isNull;
 
@@ -43,6 +45,29 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     private SimpleDateFormat lastRunDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
 
+    private String[] getOrganizationIDFilters(DeltekToQAOptions agentOptions) {
+        String organizationID = agentOptions.companyID;
+        return organizationID.split(";");
+    }
+
+    private void setLastRunFilter(Date lastRan, StringJoiner str) {
+        if (!isNull(lastRan)) {
+            str.add(" AND (TIME_STAMP > :lastRan) ");
+        }
+    }
+
+    private void addHostOrganizationFilter(DeltekToQAOptions agentOptions, StringJoiner str) {
+        if (!StringHelper.isNullorEmpty(agentOptions.companyID)) {
+            str.add("AND HOST_ORGANIZATION IN :hostOrganizationFilter");
+        }
+    }
+
+    private void addOrganizationQueryParamValue(DeltekToQAOptions agentOptions, SQLQuery query, String[] organizationFilter) {
+        if (!StringHelper.isNullorEmpty(agentOptions.companyID)) {
+            query.setParameterList("hostOrganizationFilter", organizationFilter);
+        }
+    }
+
     public StringBuilder appendLastRun(StringBuilder sql, Date lastRan) {
         if (!isNull(lastRan)) {
             sql.append(" AND (TIME_STAMP > :lastRan) ");
@@ -51,21 +76,25 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public List<Object[]> getCommodityData(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("select COMM_REF_NUM, ");
-        sql.append(" COMM_DESC, ");
-        sql.append(" HOST_ORGANIZATION, ");
-        sql.append("TIME_STAMP ");
-        sql.append("FROM ");
-
-        sql.append(viewName);
-        sql.append(" where HOST_ORGANIZATION = :compId ");
-        sql = appendLastRun(sql, lastRan);
-
         Session session = null;
         List<Object[]> result;
 
+        StringJoiner sql = new StringJoiner("");
+        sql.add("select COMM_REF_NUM, ");
+        sql.add(" COMM_DESC, ");
+        sql.add(" HOST_ORGANIZATION, ");
+        sql.add("TIME_STAMP ");
+        sql.add("FROM ");
+
+        sql.add(viewName);
+        sql.add(" WHERE 1=1 ");
+
+        addHostOrganizationFilter(agentOptions, sql);
+        setLastRunFilter(lastRan, sql);
+
         try {
+
+            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
             session = sessionFactoryDeltek.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             if (!isNull(lastRan)) {
@@ -73,7 +102,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 query.setParameter("lastRan", lastRanString);
             }
 
-            query.setParameter("compId", agentOptions.companyID);
+            addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
             result = query.list();
         } finally {
             if (session != null) {
