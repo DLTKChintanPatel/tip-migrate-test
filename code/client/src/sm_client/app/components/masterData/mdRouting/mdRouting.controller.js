@@ -1,4 +1,4 @@
-// LINT_TAG CE6C75628FD83BF684E01FF2BB46E0F94060D94BBF80FB87292884FDD98CCAAA
+// LINT_TAG EB8EE0D58A475DC1EEED24A57808F6B466D820F1D0E9EFD2A1C080C98BBB6431
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -340,6 +340,27 @@ class mdRoutingController extends masterDataController {
         };
         this.dataService.deleteRoutingData(params)
             .then(data => {
+                $log.info('routingList: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#generalRoutingWarningModal').modal('show');
+                } else {
+                    this.domain.routingList.splice(this.domain.selectedRoutingIndex, 1);
+                    this.domain.selectedRouting = null;
+                    this.domain.selectedRoutingIndex = null;
+                    this.domain.routingData = [];
+                    this.navigateToListTab();
+                }
+            });
+    }
+
+    reactivateRouting() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "routeCode":    this.domain.selectedRouting,
+        };
+        this.dataService.reactivateRouting( params )
+            .then( data => {
                 $log.info('routingList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
