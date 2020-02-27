@@ -349,4 +349,10 @@ public class GRouteCode  extends DomainBase {
     public void setAttachGrpAppr(Long attachGrpAppr) {
         this.attachGrpAppr = attachGrpAppr;
     }
+
+    @Override
+    public String toString() {
+        return "GRouteCode{" + "GRouteCodePk=" + GRouteCodePk + ", routeCode=" + routeCode + ", routeDesc=" + routeDesc + ", routeRev=" + routeRev + ", RStatus=" + RStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", businessUnit=" + businessUnit + ", ncsn=" + ncsn + ", ncnumber=" + ncnumber + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", origRouteCode=" + origRouteCode + ", workOrder=" + workOrder + ", mrpRouteRev=" + mrpRouteRev + ", supersedePrev=" + supersedePrev + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", routeType=" + routeType + ", routeReleased=" + routeReleased + ", routeNumber=" + routeNumber + ", routingSequenceId=" + routingSequenceId + ", alternate=" + alternate + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", planApprovalStatus=" + planApprovalStatus + ", approvalMtsn=" + approvalMtsn + ", attachGrpAppr=" + attachGrpAppr + '}';
+    }
+    
 }

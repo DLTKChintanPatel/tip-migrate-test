@@ -196,4 +196,11 @@ public class GItemMasterExt extends DomainBase {
     public void setWarnDaysPastManufacture(Long warnDaysPastManufacture) {
         this.warnDaysPastManufacture = warnDaysPastManufacture;
     }
+
+    @Override
+    public String toString() {
+        return "GItemMasterExt{" + "shelfLifeWarningDays=" + shelfLifeWarningDays + ", shelfLifeDaysWip=" + shelfLifeDaysWip + ", temperatureControlledItem=" + temperatureControlledItem + ", roomLifeMinutes=" + roomLifeMinutes + ", roomLifeWarningMinutes=" + roomLifeWarningMinutes + ", minimumWarmupMinutes=" + minimumWarmupMinutes + ", requalificationLimit=" + requalificationLimit + ", cureType=" + cureType + ", partNumber=" + partNumber + ", businessUnit=" + businessUnit + ", gItemMasterPk=" + gItemMasterPk + ", planningApprovalType=" + planningApprovalType + ", manufacturingPlanRequired=" + manufacturingPlanRequired + ", traceByInventoryItemNumber=" + traceByInventoryItemNumber + ", coolerLifeMinutes=" + coolerLifeMinutes + ", coolerLifeWarningMinutes=" + coolerLifeWarningMinutes + ", tcmOverConsumptionVld=" + tcmOverConsumptionVld + ", sendBuyerMatOverConsNotif=" + sendBuyerMatOverConsNotif + ", requireManufactureDate=" + requireManufactureDate + ", warnDaysPastManufacture=" + warnDaysPastManufacture + ", suppressMatAllocToHost=" + suppressMatAllocToHost + '}';
+    }
+    
+    
 }
