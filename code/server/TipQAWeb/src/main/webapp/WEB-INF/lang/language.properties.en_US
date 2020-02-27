@@ -9701,3 +9701,4 @@ DATE_PERIODIC_REVIEW_DUE_FROM = Date Periodic Review Due From
 DATE_PERIODIC_REVIEW_DUE_TO = Date Periodic Review Due To
 DATE_CREATED_TO_FULL = Date Created To
 RECEIVER_STOCK = Receiver Stock
+INACTIVE_PERSONNEL_CLASS=An inactive Personnel Class record exists. Please re-enter or reactivate the preexisting Personnel Class

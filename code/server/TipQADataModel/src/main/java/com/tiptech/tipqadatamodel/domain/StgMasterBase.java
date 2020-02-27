@@ -1,4 +1,4 @@
-// LINT_TAG B9F0A3C61245CBFFFDE1A94971471265DFFA52ED46D57D72B4536E9E875A1F89
+// LINT_TAG BF322A7293D185DF6B7C8267026A42A2ADAE63EF87EAF796F2CA60F97F0B1F34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,7 +64,6 @@ public class StgMasterBase extends StgBase {
 
     public void generateDefaultValues(AgentInfoDTO agentInfo) {
         super.generateDefaultValues(agentInfo);
-        this.setHostLastImportDate(new Date());
         this.setHostMrpType(agentInfo.getMrpType());
     }
     
