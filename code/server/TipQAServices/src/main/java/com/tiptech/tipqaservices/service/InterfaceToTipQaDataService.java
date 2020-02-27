@@ -2319,12 +2319,16 @@ public class InterfaceToTipQaDataService {
         businessUnitList.add(businessUnitDAO.getGBusinessUnit(gWorkOrders.getBusinessUnit()).getParentBu());
 
         GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrders.getPartNumber(), gWorkOrders.getBusinessUnit());
+        logger.debug("GDOTS =>gItemMasterExt record is "+ gItemMasterExt);
         if (itemMaster != null && gItemMasterExt != null && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
             List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
                     gWorkOrders.getPartNumber(), itemMaster.getPartRevision(),
                     gWorkOrders.getAlternate(), gWorkOrders.getMrpRouteRev(), businessUnitList);
+            logger.debug("GDOTS =>WorkOrderManufacturingDTO records are "+ woManufacturingList);
             if (!woManufacturingList.isEmpty()) {
+                logger.debug("GDOTS =>PLAN LIST FOR THE WO IS NOT EMPTY ");
                 WorkOrderManufacturingDTO planWithMaxRevision = woManufacturingList.get(0);
+                logger.debug("GDOTS =>planWithMaxRevision is "+ planWithMaxRevision);
                 if ("APPROVED".equals(planWithMaxRevision.getPlanApprovalStatus())) {
                     gWorkOrders.setPlanNumber(planWithMaxRevision.getPlanNumber());
                     gWorkOrders.setPlanRevision(planWithMaxRevision.getPlanRevision());
@@ -2332,13 +2336,16 @@ public class InterfaceToTipQaDataService {
                     gWorkOrders.setMrpRouteRev(planWithMaxRevision.getMrpRouteRev());
                     integrateRoutingWithWo(gWorkOrders, businessUnitList);
                 } else {
+                    logger.debug("GDOTS =>BUT THE PLANWithMaxRevision is NOT APPROVED");
                     if (planWithMaxRevision.getPlanRevision() != 1 && !"T".equals(planWithMaxRevision.getPriorPlanOnHold())) {
+                        logger.debug("GDOTS =>THE PLANWithMaxRevision is NOT AT REV 1 and Get Prior Plan On Hold is NOT TRUE");
                         for (WorkOrderManufacturingDTO record : woManufacturingList) {
                             if (record.getPlanRevision() > 1 && "APPROVED".equals(record.getPlanApprovalStatus())) {
                                 gWorkOrders.setPlanNumber(record.getPlanNumber());
                                 gWorkOrders.setPlanRevision(record.getPlanRevision());
                                 gWorkOrders.setAlternate(record.getAlternate());
                                 gWorkOrders.setMrpRouteRev(record.getMrpRouteRev());
+                                logger.debug("GDOTS =>ASSOCIATING A PRIOR PLAN WITH WO "+ record);
                                 integrateRoutingWithWo(gWorkOrders, businessUnitList);
                                 break;
                             }
@@ -2410,6 +2417,7 @@ public class InterfaceToTipQaDataService {
 
     private void integrateRoutingWithWo(GWorkOrders workOrderNew, List<String> businessUnitList) throws SQLException {
         GRouteCode routeListResponse = gRouteCodeDAO.getRouteCodeByManufacturingPlan(workOrderNew.getPlanNumber(), workOrderNew.getPlanRevision(), businessUnitList);
+        logger.debug("GDOTS =>ROUTE CODE RECORD TO ADD WO STEP RELATION IS "+ routeListResponse);
         if(routeListResponse!=null) {
             workOrderNew.setRouteReleased("T");
             workOrderNew.setTemplateRouteCodeUsed(routeListResponse.getRouteCode());
@@ -2426,14 +2434,18 @@ public class InterfaceToTipQaDataService {
     private void addWoOpStepRelation(GWorkOrders workOrder, List<String> businessUnits) throws SQLException {
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
         Date now = dateUtils.getCurrentDBDate();
+        logger.debug("GDOTS =>Adding WO Step Relation for GWorkOrder "+workOrder);
         if(!StringHelper.isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
             GRouteCode routeCode = gRouteCodeDAO.getRouteCode(workOrder.getTemplateRouteCodeUsed(), businessUnits,
                     workOrder.getTemplateRoutingSeqIdUsed(), workOrder.getTemplateRouteNumberUsed(),workOrder.getPlanNumber(),
                     workOrder.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate());
+            logger.debug("GDOTS =>The Route Code retrieved since Template Route Code is available in WO is "+routeCode);
             List<GRouteOperationSteps> gOperationSteps = new ArrayList<>();
             if(routeCode != null) {
+                logger.debug("GDOTS =>About to associate WO Operation Steps ");
                 gOperationSteps.addAll(gRouteCodeDAO.getRouteOperationDetail(workOrder.getTemplateRouteCodeUsed(), routeCode.getRouteRev(), workOrder.getTemplateRoutingSeqIdUsed(), businessUnits, routeCode.getRouteNumber(),routeCode.getPlanNumber(), routeCode.getPlanRevision(),
                         routeCode.getMrpRouteRev(), routeCode.getAlternate()));
+                logger.debug("GDOTS =>Done associating WO Operation Steps "+ gOperationSteps);
             }
             for(GRouteOperationSteps opSp : gOperationSteps) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
@@ -2463,7 +2475,9 @@ public class InterfaceToTipQaDataService {
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
             }
         } else if(!StringHelper.isNullorEmpty(workOrder.getWoRoutingTemplate())) {
+            logger.debug("GDOTS =>The WO did not have Template Route Code SET ");
             List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
+            logger.debug("GDOTS =>Associating these WO Operation Steps to the WO "+ woOpStepRelList);
             for(WoOpStepResultDTO opSp : woOpStepRelList) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                 copyProperties(opSp, gWorkOrderOperationSteps);
