@@ -1,4 +1,4 @@
-// LINT_TAG A38049CBA94D7CB2AB83A9531755AB3576A780CB4818E9AC46A8D749C9640015
+// LINT_TAG 6780C94C3DAE9F56CA42A0581A4374FC293B5121080255C8D065FF20FE056C52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,22 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append(" AND (TIME_STAMP > :lastRan) ");
         }
         return sql;
+    }
+
+    public void addOrganizationFilter(DeltekToQAOptions agentOptions, StringBuilder str) {
+        if (!StringHelper.isNullorEmpty(agentOptions.organizationID)) {
+            str.append(" AND ORG_ID IN :orgIdFilter ");
+        }
+    }
+
+    private void setOrganizationFilterParameter(DeltekToQAOptions agentOptions, SQLQuery query) {
+        if (!agentOptions.organizations.isEmpty()) {
+            List<String> orgList = new ArrayList<>();
+            for(OrganizationFilterItem list : agentOptions.organizations) {
+                orgList.add(list.filterField);
+            }
+            query.setParameterList("orgIdFilter", orgList);
+        }
     }
 
     public List<Object[]> getCommodityData(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
