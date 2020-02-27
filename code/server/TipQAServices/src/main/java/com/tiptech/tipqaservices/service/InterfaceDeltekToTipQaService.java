@@ -1,4 +1,4 @@
-// LINT_TAG 5EFDAB7B5EF579B46C9AAD7969927E8FB1BE1DEA6A19B12F23818E107C64FFBC
+// LINT_TAG 1D43632EC159649705FA9625BDC56AA364E74A8AE20A30FB26E6A6CA56B74D69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -198,18 +198,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     private SimpleDateFormat lastRunDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
 
+    @Autowired
     private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
 
     public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
         return super.processAgent(request);
-    }
-
-    public StringBuilder appendLastRun(StringBuilder sql, Date lastRan) {
-        if (!isNull(lastRan)) {
-            sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");  
-        }
-        return sql;
     }
 
     @Override
@@ -396,7 +390,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         return false;
                     }
 
-                    List<Object[]> hostCommodities = getCommodityData(viewName, lastRan, agentOptions, sessionFactoryDeltek);
+                    List<Object[]> hostCommodities = interfaceDeltekToTipQaDAO.getCommodityData(viewName, lastRan, agentOptions, sessionFactoryDeltek);
 
                     if (isNull(lastRan)) {
                         lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
@@ -442,42 +436,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
         }
         return response;
-    }
-
-    private List<Object[]> getCommodityData(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("select COMM_REF_NUM, ");
-        sql.append(" COMM_DESC, ");
-        sql.append(" HOST_ORGANIZATION, ");
-        sql.append("TIME_STAMP ");
-        sql.append("FROM ");
-
-        sql.append(viewName);
-        sql.append(" where HOST_ORGANIZATION = :compId ");
-        if (!isNull(lastRan)) {
-            sql.append(" AND (TIME_STAMP > :lastRan)");
-        }
-
-        Session session = null;
-        List<Object[]> result;
-
-        try {
-            session = sessionFactoryDeltek.openSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
-            if (!isNull(lastRan)) {
-                String lastRanString =  lastRunDateFormat.format(lastRan);
-                query.setParameter("lastRan", lastRanString);
-            }
-
-            query.setParameter("compId", agentOptions.companyID);
-            result = query.list();
-        } finally {
-            if (session != null) {
-                session.close();
-            }
-        }
-
-        return result;
     }
 
     private List<Object[]> getHostItemMasters(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
