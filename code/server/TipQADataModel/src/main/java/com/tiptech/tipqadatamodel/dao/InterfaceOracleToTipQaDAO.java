@@ -1,4 +1,4 @@
-// LINT_TAG BE22B598DD9A5C2D386F7308E8BA8EA67FC490224A494FF8531C8181E364F78F
+// LINT_TAG A290101E89AB029A095C9C4B2FF211CC5EC1E083DB4B0F4C261F6FF720AF9841
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2574,11 +2574,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                         if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(new Date()) <=0 ) {
-                            stgVendor.setrStatus("I");
+                            stgVendor.setTransType("D");
                         }
-                        else {
-                            stgVendor.setrStatus("A");
-                        }
+                        stgVendor.setrStatus("A");
                         stgVendor.setHostLastModifiedDate(hostRecordDate);
                         stgVendor.setHostLastImportDate(dateUtils.getDateTime());
                         stgVendor.setHostMrpType(agentInfo.getMrpType());
@@ -2666,17 +2664,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         vendorSites.setHostSiteId(vendorSiteId.toString());
 
                         vendorSites.setBusinessUnit(agentInfo.getBusinessUnit());
-                        vendorSites.setTransType("A");
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Vendor Site Record: " + vendorSiteId, logs);
 
                         if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(new Date()) <=0 ) {
-                            vendorSites.setrStatus("I");
+                            vendorSites.setTransType("D");
                         }
-                        else {
-                            vendorSites.setrStatus("A");
-                        }
+                        vendorSites.setrStatus("A");
                         response = stgVendorDAO.saveVendorSites(vendorSites, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
@@ -3416,11 +3411,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String orgId = queryResult[1] == null ? null : queryResult[1].toString();
                         BigDecimal poLine = (BigDecimal) queryResult[5];
 
-                        if ("V".equals(poLineStatus)) {
-                            stgPoLineItem.setrStatus("I");
-                        } else {
-                            stgPoLineItem.setrStatus("A");
-                        }
+                        stgPoLineItem.setrStatus("A");
+                        stgPoLineItem.setTransType("V".equals(poLineStatus) ? "D" : "A");
+                        
                         if (!isNull(agentOptions.activateAttachments) && agentOptions.activateAttachments) {
                             StringBuilder sqlQuery = new StringBuilder(1204);
                             mainViewName = "TIPQA_PO_ATTACHMENTS_V";
@@ -3518,7 +3511,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgPoLineItem.setInspRequired((String) queryResult[19]);
                         stgPoLineItem.setProcessDate((Date) queryResult[20]);
                         stgPoLineItem.setPurchaseType((String) queryResult[21]);
-                        stgPoLineItem.setTransType("A");
 
                         stgPoLineItem.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgPoLineItem.setHostLastImportDate(dateUtils.getDateTime());
@@ -3627,12 +3619,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "Po Line Item Clause record: " + clauseCode, logs);
 
                         StgPoLineItemClause stgPoLineItemClause = new StgPoLineItemClause();
-                        if ("I".equals(transType)) {
-                            stgPoLineItemClause.setrStatus("I");
+                        
+                        if ("I".equals(transType) || "D".equals(transType)) {
+                            stgPoLineItemClause.setTransType("D");
                         } else {
-                            stgPoLineItemClause.setrStatus("A");
+                            stgPoLineItemClause.setTransType(transType);
                         }
-
+                        stgPoLineItemClause.setrStatus("A");
                         BigDecimal poLine = (BigDecimal) queryResults[7];
                         BigDecimal releaseNum = (BigDecimal) queryResults[6];
                         BigDecimal shipmentNum = (BigDecimal) queryResults[8];
@@ -3643,7 +3636,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgPoLineItemClause.setPoLine(poLine == null ? null : poLine.longValue());
                         stgPoLineItemClause.setClauseCode(clauseCode);
                         stgPoLineItemClause.setClauseDesc(clauseDes);
-                        stgPoLineItemClause.setTransType(transType);
                         stgPoLineItemClause.setReleaseNum(releaseNum == null ? null : releaseNum.longValue());
                         stgPoLineItemClause.setShipmentNum(shipmentNum == null ? null : shipmentNum.longValue());
                         stgPoLineItemClause.setHostLastImportDate(dateUtils.getDateTime());
@@ -4492,9 +4484,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgReceiver.setLotNumber((String) queryResult[21] );
                     }
                     stgReceiver.setStepOrder(BigDecimal.ONE.longValue());
-                    if(BigDecimal.ZERO.compareTo(lotQty)==0) {
-                        stgReceiver.setrStatus("I");
-                    }
 
                     stgReceiver.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgReceiver.setHostLastImportDate(dateUtils.getDateTime());
