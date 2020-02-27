@@ -1,4 +1,4 @@
-// LINT_TAG 8DE93740B497EFB6086C995A44E75503320468AEA702D5D1CB05577FB5661309
+// LINT_TAG 626D444B18D2117DB48DBC707570E1C94315F02A9CE19FD5A95FE8A7FAD21525
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
@@ -24,7 +24,7 @@ public class StaleAuditRecordsCleanUpUtility {
         identifyStaleLoginRecordsAndPerformCleanup();
     }
 
-    @Scheduled(fixedDelay = 86400)
+    @Scheduled(fixedDelay = 86400000)
     public void onSchedule() {
         identifyStaleLoginRecordsAndPerformCleanup();
     }
