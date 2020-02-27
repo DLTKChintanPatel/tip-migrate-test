@@ -1,4 +1,4 @@
-// LINT_TAG D7DA84D575FADECC6865816807C30E57814BF8BBDD9FCE7954DCF7898C4A14B8
+// LINT_TAG ABAE1CBDB88BEC15A314189D9377E080929BE287C5D1D4F447BDAA6260956103
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -427,6 +427,9 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#processToDefectRelWarningModal').modal('show');
+                    }
+                    if (!this.multiSelectProgramFindForm) {
+                        this.setParamOnError();
                     }
                 } else {
                     if (this.multiSelectDefectFindForm) {

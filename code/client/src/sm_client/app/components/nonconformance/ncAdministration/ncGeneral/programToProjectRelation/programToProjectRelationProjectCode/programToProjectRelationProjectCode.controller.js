@@ -1,4 +1,4 @@
-// LINT_TAG 6831EA4476D3321F6C07FE3612B1C46BD5B5AD9B75EC544908C0643CD7E7705E
+// LINT_TAG 1C061C04DB58B98A776DBF3C23C00F1EFA3A72D71E1EAA07650C1AF55BCA632F
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -428,6 +428,9 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#programToProjectRelWarningModal').modal('show');
+                    }
+                    if (!this.multiSelectProgramFindForm) {
+                        this.setParamOnError();
                     }
                 } else {
                     if (this.multiSelectLocationFindForm) {
