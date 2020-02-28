@@ -1,4 +1,4 @@
-// LINT_TAG E6448B0946C7341C1A1943A3BAF8ED4B51A282537D6CABBB93CF83E4030770C3
+// LINT_TAG BDD5469A301DB738E255F7D0A3AC9FE1D08053BAC7E12A190F083C0B4B712182
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -413,6 +413,9 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#contractToLocationRelWarningModal').modal('show');
+                    }
+                    if (!this.multiSelectProgramFindForm) {
+                        this.setParamOnError();
                     }
                 } else {
                     if (this.multiSelectLocationFindForm) {

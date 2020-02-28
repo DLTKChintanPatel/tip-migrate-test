@@ -1,4 +1,4 @@
-// LINT_TAG CD90C4BC1249ED1C05103EC727320D5A5BCCDFCEA600EB5137CB59AAE0CCFAD7
+// LINT_TAG F2993C1BEB17A38FF7BA725C1AA6534770595CAE1596D6EB52CC617C286A29A9
 'use strict';
 
 class NonconformanceService {
@@ -34,6 +34,10 @@ class NonconformanceService {
 
     deleteNcSubscriptionRelation ( params ) {
         return this.dataService.deleteNcSubscriptionRelation( params ).then( result => result.data );
+    }
+
+    getNcRecord(request) {
+        return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
     getNcKeyData ( params ) {

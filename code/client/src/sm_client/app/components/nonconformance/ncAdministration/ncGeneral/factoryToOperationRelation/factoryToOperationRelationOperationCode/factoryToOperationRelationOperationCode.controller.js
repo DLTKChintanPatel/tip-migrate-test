@@ -1,4 +1,4 @@
-// LINT_TAG 3009036E23F97843F2F951C295683A963833EA7F5C1FE1EF141D86D4CB3B7798
+// LINT_TAG C05AA8001DABB0A1256451B9B7B903773D8AAE16F0C3271A9B775605B162C436
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -428,6 +428,9 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#factoryToOperationRelWarningModal').modal('show');
+                    }
+                    if (!this.multiSelectProgramFindForm) {
+                        this.setParamOnError();
                     }
                 } else {
                     if (this.multiSelectOperationFindForm) {
