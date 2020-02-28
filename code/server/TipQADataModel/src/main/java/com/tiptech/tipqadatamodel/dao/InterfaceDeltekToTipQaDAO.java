@@ -1,4 +1,4 @@
-// LINT_TAG 6780C94C3DAE9F56CA42A0581A4374FC293B5121080255C8D065FF20FE056C52
+// LINT_TAG E7B1CAEE4B549F03ED990F70BF5360DE77C916F4183C0C60F8E37CA66DD63CCB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,12 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+
 import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -19,14 +23,15 @@ import javax.annotation.PreDestroy;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.StringJoiner;
-
 import static java.util.Objects.isNull;
+
+import java.util.StringJoiner;
 
 
 /**
@@ -60,7 +65,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     private void addHostOrganizationFilter(DeltekToQAOptions agentOptions, StringJoiner str) {
         if (!StringHelper.isNullorEmpty(agentOptions.companyID)) {
-            str.add("AND HOST_ORGANIZATION IN :hostOrganizationFilter");
+            str.add(" AND HOST_ORGANIZATION IN :hostOrganizationFilter ");
         }
     }
 
@@ -91,6 +96,12 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
             query.setParameterList("orgIdFilter", orgList);
         }
+    }
+   public StringJoiner appendLastRun(StringJoiner sql, Date lastRan) {
+        if (!isNull(lastRan)) {
+            sql.add(" AND (TIME_STAMP > :lastRan) ");
+        }
+        return sql;
     }
 
     public List<Object[]> getCommodityData(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
@@ -246,4 +257,64 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         return departmentRecords;
     }
 
+    public List<Object[]> getCustomerData(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
+        List<Object[]> customerData = new ArrayList();
+        Session session = null;
+        
+        try{
+            StringJoiner sql = new StringJoiner(" ");
+            sql.add("SELECT [CUSTOMER_NUMBER], [HOST_CUSTOMER_ID], [CUSTOMER_NAME], [HOST_ORGANIZATION], [TIME_STAMP]")
+                    .add(" FROM ")
+                    .add(viewName)
+                    .add(" WHERE 1=1");
+            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
+            addHostOrganizationFilter(agentOptions, sql);
+            appendLastRun(sql,lastRan);
+            session = sessionFactoryDeltek.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
+            if (!isNull(lastRan)) {
+                String lastRanString =  lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            customerData = query.list();
+            
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return customerData;
+    }
+    public List<Object[]> getCustomerSiteData(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
+        List<Object[]> customerSiteData = new ArrayList();
+        Session session = null;
+
+        try{
+            StringJoiner sql = new StringJoiner(" ");
+            sql.add("SELECT [CUSTOMER_NUMBER], [HOST_ADDRESS_ID], [ADDRESS1], [ADDRESS2], [ADDRESS3], [ADDRESS4], [CITY], [STATE]")
+                        .add(", [COUNTY], [PROVINCE], [COUNTRY], [POSTAL_CODE], [LOCATION], [PHONE_NUMBER], [FAX_NUMBER], [EMAIL_ADDRESS], [INSTITUTION]")
+                        .add(", [USE_FOR_COMPLAINT_REPORT], [HOST_ORGANIZATION], [TIME_STAMP]")
+                        .add(" FROM ")
+                        .add(viewName)
+                        .add(" WHERE 1=1");
+            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
+            addHostOrganizationFilter(agentOptions, sql);
+            appendLastRun(sql,lastRan);
+            session = sessionFactoryDeltek.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
+            if (!isNull(lastRan)) {
+                String lastRanString =  lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            customerSiteData = query.list();
+            
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+         return customerSiteData;
+    }
 }
