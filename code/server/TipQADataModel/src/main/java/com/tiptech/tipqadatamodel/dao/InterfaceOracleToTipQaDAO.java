@@ -1016,6 +1016,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                         processAgentWorkOrder(agentInfo, logId, workOrder); 
                                     }*/
                                     //Confuses me. There is always an extra loop.... What will happen to gWorkOrder when this continues.
+                                    currentDate = null;
                                     continue;
                                 }
                                 if(workOrderExists) {
@@ -1024,6 +1025,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                     if (gItemMasterExt != null && 
                                             !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && 
                                             gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
+                                        currentDate = null;
                                         continue; //Nothing to do incase of manufacturing plan required
                                     }
                                 }
@@ -1031,6 +1033,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 if (!isNull(gWorkOrder) 
                                         && !StringHelper.isNullorEmpty(gWorkOrder.getAlternate()) 
                                         && !gWorkOrder.getAlternate().equals(alternateRoutingDesignator)) {
+                                    currentDate = null;
                                     continue;
                                 }
                                 
@@ -1093,7 +1096,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                                 response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo, logs);
 
-                                if (hostRecordDate.after(currentDate)) {
+                                if (currentDate != null && hostRecordDate.after(currentDate)) {
                                     currentDate = hostRecordDate;
                                 }
                             }
@@ -1239,6 +1242,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (stgWorkOrderDAO.getStgWorkOrder(businessUnit, workOrder) == null) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order", logs);
                             //processAgentWorkOrder(agentInfo, logId, workOrder);
+                            currentDate = null;
                             continue;
                         }
                         
@@ -1276,7 +1280,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (!shouldSkipLower) {
                             response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
                         }
-                        if (hostRecordDate.after(currentDate)) {
+                        if (currentDate != null && hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
                     }
@@ -2069,6 +2073,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (!workOrderExists) {
                             // run work order agent with WorkOrder filter;
                             //processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
+                            currentDate = null;
                             continue;
                         }
                         prevWorkOrder = currentWorkOrder;
@@ -2121,7 +2126,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgWoPickList.setTransactionId(transactionId == null ? null : transactionId.longValue());
 
                     response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo, logs);
-                    if (hostRecordDate.after(currentDate)) {
+                    if (currentDate != null && hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }
                 }
