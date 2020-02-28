@@ -1,4 +1,4 @@
-// LINT_TAG 183D547D49287BABEA7FEAB0D32A75A804E64CBEA5602E41DD0DA649A5791AC8
+// LINT_TAG 5A8C84168A8DBFE0A37B354EBC28A0308ABD6FFD6E2E4B857A88F6034A0B3D9F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,6 +96,7 @@ public class CustomElementDAO extends BaseDAO {
             cr.add(Restrictions.eq("screenName", "shopData"));
         }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("batchNumber", batchNumber));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         SnCustomData result = (SnCustomData) cr.uniqueResult();
         if(!isNull(result)) {
