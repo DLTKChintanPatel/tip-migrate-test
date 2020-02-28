@@ -1,4 +1,4 @@
-// LINT_TAG 99B04C9871FB8973D6088390A166905364B57AF5381FFF764D69A542866BC48D
+// LINT_TAG 9B1848E147E60619BAE2EB76D8BC0F6A9A78B2EEEAEC98D857240D347A874BA7
 'use strict';
 import $log from 'hlog';
 
@@ -974,9 +974,9 @@ class ShopFloorExecutionService {
     getSfeBatchPartialCompletionGridColumns(lang) {
         let columns = [
             {
-                "alignment": "center",
-                "dataField": 'status',
-                "caption":   lang.BATCH_STATUS,
+                "alignment":          "center",
+                "dataField":          'status',
+                "caption":            lang.BATCH_STATUS,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = data.status == 'O' ? "Open" : "Complete";
                     return cellvalue;
@@ -995,6 +995,56 @@ class ShopFloorExecutionService {
         ];
 
         return columns;
+    }
+
+    getTimeLapseNonSerializedBatchSelectGridColumns(lang) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'status',
+                "caption":   lang.BATCH_STATUS
+            },
+            {
+                "alignment": "center",
+                "dataField": 'startDateTime',
+                "caption":   lang.START_DATE_TIME
+            },
+            {
+                "alignment": "center",
+                "dataField": 'quantity',
+                "caption":   lang.QUANTITY
+            },
+            {
+                "alignment": "center",
+                "dataField": 'batchNumber',
+                "caption":   lang.BATCH_NO
+            }
+        ];
+    }
+
+    getTimeLapseSerializedBatchSelectGridColumns(lang) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'status',
+                "caption":   lang.BATCH_STATUS
+            },
+            {
+                "alignment": "center",
+                "dataField": 'startDateTime',
+                "caption":   lang.START_DATE_TIME
+            },
+            {
+                "alignment": "center",
+                "dataField": 'serialNumber',
+                "caption":   lang.SERIAL_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'batchNumber',
+                "caption":   lang.BATCH_NO
+            }
+        ];
     }
 
     static factory(dataService) {

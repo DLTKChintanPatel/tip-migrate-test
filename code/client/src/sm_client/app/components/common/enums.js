@@ -1,4 +1,4 @@
-// LINT_TAG E55FD70AA46DC805D777CC1937EE291AF86B5FEE65BB051C3BA4C5FF23451AF5
+// LINT_TAG CEDD07A16ADC29B1FC34C01B3C9B7844316CAA6A87A55E4E5BFA303B5F1D9D5E
 'use strict';
 
 class Enums {
@@ -1279,6 +1279,14 @@ class Enums {
         this.AUDIT_COUNTRY_CODE_REL_GRID_GENERIC_NAME = "auditCountryCodeRelationGridGenericName";
         this.AUDIT_UPPER_LEVEL_PART_GRID_GENERIC_NAME = "auditUpperLevelPartNumberGridGenericName";
         this.AUDIT_LOWER_LEVEL_PART_GRID_GENERIC_NAME = "auditLowerLevelPartNumberGridGenericName";
+
+        // SFE Time Lapse Non Serialized Batch Select Grid
+        this.TIME_LAPSE_NON_SERIALIZED_BATCH_SELECT_GRID_CONTAINER = "timeLapseNonSerializedBatchSelectGridContainer";
+        this.TIME_LAPSE_NON_SERIALIZED_BATCH_SELECT_GRID_GENERIC_NAME = "timeLapseNonSerializedBatchSelectGenericName";
+
+        // SFE Time Lapse Serialized Batch Select Grid
+        this.TIME_LAPSE_SERIALIZED_BATCH_SELECT_GRID_CONTAINER = "timeLapseSerializedBatchSelectGridContainer";
+        this.TIME_LAPSE_SERIALIZED_BATCH_SELECT_GRID_GENERIC_NAME = "timeLapseSerializedBatchSelectGenericName";
     }
 }
 
