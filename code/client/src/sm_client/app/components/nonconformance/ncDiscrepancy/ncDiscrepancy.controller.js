@@ -686,7 +686,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "id":                      "ncInvestigation",
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "INVESTIGATION",
-                "isVisible":               false,
+                "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "dataSourceName":          "ncLineItem",
