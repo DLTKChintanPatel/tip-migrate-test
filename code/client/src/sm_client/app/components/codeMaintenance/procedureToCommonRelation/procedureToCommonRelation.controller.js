@@ -15,9 +15,9 @@ class ProcedureToCommonRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        // if ( this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType ) {
-        //     this.domain.screenIsViewOnly = true;
-        // }
+        if ( this.userData.menuAccessMap.GTfrmGtCommToCrit477.accessType == "V" || !this.userData.menuAccessMap.GTfrmGtCommToCrit477.accessType ) {
+            this.domain.screenIsViewOnly = true;
+        }
     }
 
     getProgramData(programData, onClick) {
