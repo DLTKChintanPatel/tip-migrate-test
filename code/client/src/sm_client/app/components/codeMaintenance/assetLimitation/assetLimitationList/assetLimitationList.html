@@ -3,8 +3,13 @@
         <div class='col-xs-12'>
             <tipgrid 
             gridcontainer="vm.gridListContainer" 
-            gridconfig="vm.gridListConfig" 
+            gridconfig="vm.gridListConfig"
+            stategenericname="vm.gridListGenericName"
+            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]" 
             results="vm.routingListGridData"
+            securitygroups= "vm.securityGroups"
+            savestate="vm.saveGridConfigOkClick"
+            deletestate="vm.onGridConfigDeleteClick"
             lang= "vm.vari[0]"
             pagescope= "vm"></tipgrid>     
         </div>
