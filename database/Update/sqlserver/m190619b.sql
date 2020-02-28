@@ -24,8 +24,10 @@ Begin
 	PRINT 'execute ' + @filename
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
-	-- ----------------------------------------------------------------------
-	EXEC sp_rename 'G_PROJECT.PROJECT_ID', 'HOST_PROJECT_ID', 'COLUMN';
+	-- ----------------------------------------------------------------------	
+
+	IF COL_LENGTH('G_PROJECT','PROJECT_ID') IS NOT NULL
+	 EXEC sp_rename 'G_PROJECT.PROJECT_ID', 'HOST_PROJECT_ID', 'COLUMN';
 	
 end
 go

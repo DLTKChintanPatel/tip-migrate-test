@@ -25,8 +25,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Insert into Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (870, 'SHELF_LIFE_WIP_EXPIRATION_DATE', 'TCM_INFO_GROUP', 'date', 'TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE');
-    Insert into Q_TYPE_FIELDS (Q_TYPE, Q_ORDER, Q_FIELD_ID, GROUPING_KEY) values('TCM', 24, 870, 'TCM_INFO_GROUP');
+	if Not exists (select * from Q_FIELD where ID = 870)
+	 Insert into Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (870, 'SHELF_LIFE_WIP_EXPIRATION_DATE', 'TCM_INFO_GROUP', 'date', 'TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE');
+    
+	if Not exists (select * from Q_TYPE_FIELDS where Q_TYPE = 'TCM' AND Q_FIELD_ID = 870)
+	  Insert into Q_TYPE_FIELDS (Q_TYPE, Q_ORDER, Q_FIELD_ID, GROUPING_KEY) values('TCM', 24, 870, 'TCM_INFO_GROUP');
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

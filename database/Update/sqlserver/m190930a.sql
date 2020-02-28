@@ -45,42 +45,78 @@ Begin
 	Update SN_SPEC_INSTRUCTIONS_EXT Set PLAN_NUMBER = 0 Where PLAN_NUMBER IS NULL;
 	Update SN_SPEC_INSTRUCTIONS_EXT Set PLAN_REVISION = 0 Where PLAN_REVISION IS NULL;
 
-	Alter Table G_OPERATION alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
-	Alter Table G_OPERATION add default(0) for PLAN_NUMBER;
-	Alter Table G_OPERATION alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
-	Alter Table G_OPERATION add default(0) for PLAN_REVISION;
-	Alter Table G_OPERATION_HIST alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
-    Alter Table G_OPERATION_HIST add default(0) for PLAN_NUMBER;	
-	Alter Table G_OPERATION_HIST alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
-	Alter Table G_OPERATION_HIST add default(0) for PLAN_REVISION;
-	Alter Table G_OPERATION_EXT alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
-    Alter Table G_OPERATION_EXT add default(0) for PLAN_NUMBER;	
-	Alter Table G_OPERATION_EXT alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
-	Alter Table G_OPERATION_EXT add default(0) for PLAN_REVISION;
-	alter table G_WORK_ORDERS alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
-	Alter Table G_WORK_ORDERS add default(0) for PLAN_NUMBER;
-	alter table G_WORK_ORDERS alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
-	Alter Table G_WORK_ORDERS add default(0) for PLAN_REVISION;
-	alter table G_ROUTE_CODE alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
-	Alter Table G_ROUTE_CODE add default(0) for PLAN_NUMBER;
-	alter table G_ROUTE_CODE alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
-	Alter Table G_ROUTE_CODE add default(0) for PLAN_REVISION;
-	alter table G_OPERATION_TO_SN_DEFECT alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
-	Alter Table G_OPERATION_TO_SN_DEFECT add default(0) for PLAN_NUMBER;
-	alter table G_OPERATION_TO_SN_DEFECT alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
-	Alter Table G_OPERATION_TO_SN_DEFECT add default(0) for PLAN_REVISION;
-	alter table G_OPERATION_TO_SKILL alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
-	Alter Table G_OPERATION_TO_SKILL add default(0) for PLAN_NUMBER;
-	alter table G_OPERATION_TO_SKILL alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
-	Alter Table G_OPERATION_TO_SKILL add default(0) for PLAN_REVISION;
-	alter table G_ROUTE_OPERATION_STEPS alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
-	Alter Table G_ROUTE_OPERATION_STEPS add default(0) for PLAN_NUMBER;
-	alter table G_ROUTE_OPERATION_STEPS alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
-	Alter Table G_ROUTE_OPERATION_STEPS add default(0) for PLAN_REVISION;
-	alter table SN_SPEC_INSTRUCTIONS_EXT alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
-	Alter Table SN_SPEC_INSTRUCTIONS_EXT add default(0) for PLAN_NUMBER;
-	alter table SN_SPEC_INSTRUCTIONS_EXT alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
-	Alter Table SN_SPEC_INSTRUCTIONS_EXT add default(0) for PLAN_REVISION;
+	IF COL_LENGTH('G_OPERATION','PLAN_NUMBER') IS NOT NULL Alter Table G_OPERATION alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_OPERATION'
+    AND column_name = 'PLAN_NUMBER' AND column_default is NULL)
+	 Alter Table G_OPERATION add default(0) for PLAN_NUMBER;
+	IF COL_LENGTH('G_OPERATION','PLAN_REVISION') IS NOT NULL Alter Table G_OPERATION alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_OPERATION'
+    AND column_name = 'PLAN_REVISION' AND column_default is NULL)
+	 Alter Table G_OPERATION add default(0) for PLAN_REVISION;
+	IF COL_LENGTH('G_OPERATION_HIST','PLAN_NUMBER') IS NOT NULL Alter Table G_OPERATION_HIST alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_OPERATION_HIST'
+    AND column_name = 'PLAN_NUMBER' AND column_default is NULL)
+	 Alter Table G_OPERATION_HIST add default(0) for PLAN_NUMBER;	
+	IF COL_LENGTH('G_OPERATION_HIST','PLAN_REVISION') IS NOT NULL  Alter Table G_OPERATION_HIST alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_OPERATION_HIST'
+    AND column_name = 'PLAN_REVISION' AND column_default is NULL)
+	 Alter Table G_OPERATION_HIST add default(0) for PLAN_REVISION;
+	IF COL_LENGTH('G_OPERATION_EXT','PLAN_NUMBER') IS NOT NULL Alter Table G_OPERATION_EXT alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
+    IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_OPERATION_EXT'
+    AND column_name = 'PLAN_NUMBER' AND column_default is NULL)
+	 Alter Table G_OPERATION_EXT add default(0) for PLAN_NUMBER;	
+	IF COL_LENGTH('G_OPERATION_EXT','PLAN_REVISION') IS NOT NULL Alter Table G_OPERATION_EXT alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_OPERATION_EXT'
+    AND column_name = 'PLAN_REVISION' AND column_default is NULL)
+	 Alter Table G_OPERATION_EXT add default(0) for PLAN_REVISION;
+	IF COL_LENGTH('G_WORK_ORDERS','PLAN_NUMBER') IS NOT NULL alter table G_WORK_ORDERS alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_WORK_ORDERS'
+    AND column_name = 'PLAN_NUMBER' AND column_default is NULL)
+	 Alter Table G_WORK_ORDERS add default(0) for PLAN_NUMBER;
+	IF COL_LENGTH('G_WORK_ORDERS','PLAN_REVISION') IS NOT NULL alter table G_WORK_ORDERS alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_WORK_ORDERS'
+    AND column_name = 'PLAN_REVISION' AND column_default is NULL)
+	 Alter Table G_WORK_ORDERS add default(0) for PLAN_REVISION;
+	IF COL_LENGTH('G_ROUTE_CODE','PLAN_NUMBER') IS NOT NULL alter table G_ROUTE_CODE alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_ROUTE_CODE'
+    AND column_name = 'PLAN_NUMBER' AND column_default is NULL)
+	 Alter Table G_ROUTE_CODE add default(0) for PLAN_NUMBER;
+	IF COL_LENGTH('G_ROUTE_CODE','PLAN_REVISION') IS NOT NULL alter table G_ROUTE_CODE alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_ROUTE_CODE'
+    AND column_name = 'PLAN_REVISION' AND column_default is NULL)
+	 Alter Table G_ROUTE_CODE add default(0) for PLAN_REVISION;
+	IF COL_LENGTH('G_OPERATION_TO_SN_DEFECT','PLAN_NUMBER') IS NOT NULL alter table G_OPERATION_TO_SN_DEFECT alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_OPERATION_TO_SN_DEFECT'
+    AND column_name = 'PLAN_NUMBER' AND column_default is NULL)
+	 Alter Table G_OPERATION_TO_SN_DEFECT add default(0) for PLAN_NUMBER;
+	IF COL_LENGTH('G_OPERATION_TO_SN_DEFECT','PLAN_REVISION') IS NOT NULL alter table G_OPERATION_TO_SN_DEFECT alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_OPERATION_TO_SN_DEFECT'
+    AND column_name = 'PLAN_REVISION' AND column_default is NULL)
+	 Alter Table G_OPERATION_TO_SN_DEFECT add default(0) for PLAN_REVISION;
+	IF COL_LENGTH('G_OPERATION_TO_SKILL','PLAN_NUMBER') IS NOT NULL alter table G_OPERATION_TO_SKILL alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_OPERATION_TO_SKILL'
+    AND column_name = 'PLAN_NUMBER' AND column_default is NULL)
+	 Alter Table G_OPERATION_TO_SKILL add default(0) for PLAN_NUMBER;
+	IF COL_LENGTH('G_OPERATION_TO_SKILL','PLAN_REVISION') IS NOT NULL alter table G_OPERATION_TO_SKILL alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_OPERATION_TO_SKILL'
+    AND column_name = 'PLAN_REVISION' AND column_default is NULL)
+	 Alter Table G_OPERATION_TO_SKILL add default(0) for PLAN_REVISION;
+	IF COL_LENGTH('G_ROUTE_OPERATION_STEPS','PLAN_NUMBER') IS NOT NULL alter table G_ROUTE_OPERATION_STEPS alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_ROUTE_OPERATION_STEPS'
+    AND column_name = 'PLAN_NUMBER' AND column_default is NULL)
+	 Alter Table G_ROUTE_OPERATION_STEPS add default(0) for PLAN_NUMBER;
+	IF COL_LENGTH('G_ROUTE_OPERATION_STEPS','PLAN_REVISION') IS NOT NULL alter table G_ROUTE_OPERATION_STEPS alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_ROUTE_OPERATION_STEPS'
+    AND column_name = 'PLAN_REVISION' AND column_default is NULL)
+	 Alter Table G_ROUTE_OPERATION_STEPS add default(0) for PLAN_REVISION;
+	IF COL_LENGTH('SN_SPEC_INSTRUCTIONS_EXT','PLAN_NUMBER') IS NOT NULL alter table SN_SPEC_INSTRUCTIONS_EXT alter column PLAN_NUMBER NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'SN_SPEC_INSTRUCTIONS_EXT'
+    AND column_name = 'PLAN_NUMBER' AND column_default is NULL)
+	 Alter Table SN_SPEC_INSTRUCTIONS_EXT add default(0) for PLAN_NUMBER;
+	IF COL_LENGTH('SN_SPEC_INSTRUCTIONS_EXT','PLAN_REVISION') IS NOT NULL alter table SN_SPEC_INSTRUCTIONS_EXT alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'SN_SPEC_INSTRUCTIONS_EXT'
+    AND column_name = 'PLAN_REVISION' AND column_default is NULL)
+	 Alter Table SN_SPEC_INSTRUCTIONS_EXT add default(0) for PLAN_REVISION;
 
   if Not exists (select * from sysindexes where name = 'GOPERATION001')
     create unique index GOPERATION001 on G_OPERATION(OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);

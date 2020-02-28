@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	insert into q_type_fields (q_type, q_order, q_field_id, grouping_key) values('TCM', 23, 748, 'TCM_INFO_GROUP');
+	if Not exists (select * from q_type_fields where q_type = 'TCM' and q_field_id = 748)
+		insert into q_type_fields (q_type, q_order, q_field_id, grouping_key) values('TCM', 23, 748, 'TCM_INFO_GROUP');
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

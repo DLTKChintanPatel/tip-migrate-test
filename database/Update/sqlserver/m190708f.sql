@@ -68,7 +68,8 @@ Begin
 	
   IF COL_LENGTH('G_TRANSACT_LOG','CONNECTION_IP') IS NULL
     alter table G_TRANSACT_LOG add CONNECTION_IP nvarchar(45);
-	
+  
+  IF COL_LENGTH('G_SETUP','ENABLE_TRANSACTION_LOGGING') IS NOT NULL
 	exec sp_rename 'G_SETUP.ENABLE_TRANSACTION_LOGGING', 'ENABLE_EXTERNAL_TRANS_LOGGING', 'COLUMN';
 	
 	-- ----------------------------------------------------------------------
