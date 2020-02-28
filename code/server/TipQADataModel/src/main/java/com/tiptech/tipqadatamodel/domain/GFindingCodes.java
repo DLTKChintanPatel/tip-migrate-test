@@ -3,6 +3,11 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 
@@ -21,6 +26,10 @@ public class GFindingCodes  extends DomainBase {
      private String isDfltReplacementFinding;
      @JsonProperty("RStatus")
      private String RStatus;
+     private String revisedBy;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     private Date dateRevised;
 
     public GFindingCodes() {
     }
@@ -83,6 +92,22 @@ public class GFindingCodes  extends DomainBase {
     
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 
 

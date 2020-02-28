@@ -56,6 +56,7 @@ import com.tiptech.tipqaservices.dto.SpcSfeCommCritValidationDTO;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -142,6 +143,7 @@ public class SpcService {
                 if (!findingCodes.isEmpty() && !request.isIsNew()) {
                     request.getSpcMachine().setSpcMachinesPk(findingCodes.get(0).getSpcMachinesPk());
                 }
+                request.getSpcMachine().setRevisedBy(userInfo.getLoginId());
                 spcMachineDAO.updateSaveSpcMachine(request.getSpcMachine(), request.isIsNew());
                 listRequest = new SpcMachineListRequestDTO();
                 listRequest.setBusinessUnit(request.getSpcMachine().getBusinessUnit());
@@ -157,8 +159,8 @@ public class SpcService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request) {
-        return spcMachineDAO.deleteOrReactivateSpcMachine(request);
+    public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request) throws SQLException {
+        return spcMachineDAO.deleteOrReactivateSpcMachine(request, userInfo.getLoginId());
     }
 
     public SpcPointListResponseDTO listPoints(SpcPointListRequestDTO request) {
