@@ -1,4 +1,4 @@
-// LINT_TAG 9D00826D8A8FA501B9202EDAB1E37F4C99762A374F24839C71480587798F4EF3
+// LINT_TAG 9B5024348C6A5FB4E1BE7026E395A7DC47F8610083C0050DF003C15C443A7CC8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1770,6 +1770,10 @@ class DataService {
 
     findManufacturerList(params) {
         return this.doPut('find/manufacturer', params);
+    }
+
+    getManufacturingPlanList (params) {
+        return this.doPut('gd/getManufacturingPlanList', params);
     }
 
     saveUpdateManufacturingPlan(params) {

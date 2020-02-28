@@ -1,0 +1,128 @@
+<!-- mfgPlan Code Find Form -->
+<script>
+        function openTabSpecific(evt, idName, specificTab, tablinksClass) {
+            console.log(evt, idName);
+            var i, tabcontent, tablinks;
+            if(specificTab) {
+                tabcontent = document.getElementsByClassName(specificTab);
+            } else {
+                tabcontent = document.getElementsByClassName("tabcontent");
+            }
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            if(tablinksClass) {
+                tablinks = document.getElementsByClassName(tablinksClass);
+            } else {
+                tablinks = document.getElementsByClassName("tablinks");
+            }
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+                tablinks[i].className = tablinks[i].className.replace("active", "");
+                tablinks[i].style.height = "";
+            }
+            document.getElementById(idName).style.display = "block";
+    
+            // if(!evt.currentTarget){
+            $("#" + idName + "Tab").css("height", "40px");
+            $("#" + idName + "Tab").addClass("active");
+            // }
+            // else{
+            evt.target.style.height = "40px";
+            evt.currentTarget.className += " active";
+            // }
+
+
+             
+        }
+    
+    </script>
+
+<div class="modal3" id="mfgPlanQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 90px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vm.vari[0].FIND_MANUFACTURING_PLAN}}</h5>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li id="findMfgPlanQueryTab" role="presentation" class="tablinksMfgPlan active" onclick="openTabSpecific(event, 'findMfgPlanQuery', 'tabcontentMfgPlan', 'tablinksMfgPlan')">
+                            <a id="mfgPlanQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                                {{vm.vari[0].QUERY}}
+                            </a>
+                        </li>
+                        <li id="findMfgPlanQueryResultTab" role="presentation" class="tablinksMfgPlan" onclick="openTabSpecific(event, 'findMfgPlanQueryResult', 'tabcontentMfgPlan', 'tablinksMfgPlan')">
+                            <a id="mfgPlanListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                                {{vm.vari[0].LIST}}
+                            </a>
+                        </li>
+                    </ul>
+                    <div id="findMfgPlanQuery" class="tabcontentMfgPlan white-bk" style="display: block;">
+                        <div class="row">
+                            <div class="pull-right">
+                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
+                                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.mfgPlanGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                                <button type="button" class="btn btn-primary" ng-click="vm.findMfgPlan()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
+                            </div>
+                        </div>
+                        </br> 
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="MfgPlan">{{vm.vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="MfgPlan">{{vm.vari[0].PART_REVISION}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="MfgPlan">{{vm.vari[0].MRB_REVISION}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.mrbRevision"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="MfgPlan">{{vm.vari[0].ALTERNATE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.alternate"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="MfgPlan">{{vm.vari[0].PLAN_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.planNumber"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>    
+                    </div>
+                    <div id="findMfgPlanQueryResult" class="tabcontentMfgPlan white-bk">
+                        <div class="row margin-btn-rows">
+                            <div class="pull-right">
+                                <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.mfgPlanGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
+                                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.mfgPlanGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.mfgPlanListGridContainer" gridconfig="vm.mfgPlanListGridConfig" results="vm.mfgPlanListGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    

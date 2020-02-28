@@ -1,4 +1,4 @@
-// LINT_TAG 518907A1F7EA52373817369E3FD18392501F0B4EB45036A89FC68F2B3473C9B7
+// LINT_TAG C438A04C7B55FA87C3479D3D1565D8C2EDBAA842EF79D1CE26C8F633E71ED731
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -875,7 +875,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             this.findFormLoaded.operationFindForm = true;
             this.$timeout(() => {
                 let params = {
-                    "planNumber": this.domain.currentSelectedRecord.planNumber
+                    "planNumber": null, // this.domain.currentSelectedRecord.planNumber
                     // nullPlanNumber: true
                 };
                 openOperationFindForm(this, params, false);
