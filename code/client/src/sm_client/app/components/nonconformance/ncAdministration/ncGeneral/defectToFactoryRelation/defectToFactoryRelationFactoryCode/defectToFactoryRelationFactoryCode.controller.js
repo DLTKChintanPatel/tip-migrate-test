@@ -1,4 +1,4 @@
-// LINT_TAG 14C1F3781F110B43E44D9EAD50B15184B6705133498411B5DCB4E2925F1529A2
+// LINT_TAG F93243E80E4F633A9EC0F84D85831FFD409D2681EE14044DD4EB2D0D24C693ED
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -423,6 +423,9 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#defectToFactoryRelWarningModal').modal('show');
+                    }
+                    if (!this.multiSelectProgramFindForm) {
+                        this.setParamOnError();
                     }
                 } else {
                     if (this.multiSelectFactoryFindForm) {
