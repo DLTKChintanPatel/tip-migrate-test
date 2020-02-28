@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -32,7 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "GFindingDAO")
 @Transactional
-public class GFindingCodeDAO {
+public class GFindingCodeDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;    
     
@@ -83,8 +84,9 @@ public class GFindingCodeDAO {
         }
     }
     
-    public void updateSaveFindingCode(GFindingCodes findingCode, boolean isNew) {
+    public void updateSaveFindingCode(GFindingCodes findingCode, boolean isNew) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
+        findingCode.setDateRevised(dateUtils.getCurrentDBDate());
         if(isNew) {
             findingCode.setRStatus("A");
             session.save(findingCode);
@@ -93,7 +95,7 @@ public class GFindingCodeDAO {
         }
     }
     
-    public BaseDTO deleteOrReactivateFindingCode(FindingCodeDeleteOrReactivateRequestDTO request) {
+    public BaseDTO deleteOrReactivateFindingCode(FindingCodeDeleteOrReactivateRequestDTO request, String loginId) throws SQLException {
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -111,6 +113,8 @@ public class GFindingCodeDAO {
             } else {
                 record.setRStatus("A");
             }
+            record.setRevisedBy(loginId);
+            record.setDateRevised(dateUtils.getCurrentDBDate());
             session.update(record);
         } else {
             response.setMessage("FINDING_CODE_NOT_FOUND");
