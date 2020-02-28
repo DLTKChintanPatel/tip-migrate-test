@@ -9,7 +9,7 @@
             </div>
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" ng-model="vm.critRecord.critDesc" class="form-control"
+                <input type="text" ng-model="vm.critRecord.critDesc" class="form-control" ng-disabled="vm.isScreenReadOnly"
                     ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off" name="none"/>
             </div>
             <div class="col-md-6">
@@ -22,7 +22,7 @@
                         </select>
                     </div>
                     <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                        <input type="text" class="form-control" ng-model="vm.classificationCodeDesc"  name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" ng-model="vm.classificationCodeDesc" ng-disabled="vm.isScreenReadOnly" name="none" autocomplete="off"/>
                     </div>
                 </div>
             </div>
@@ -36,7 +36,7 @@
                         <option value=""></option>
                     </div>
                     <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                        <input type="text" class="form-control" ng-model="vm.skillLevelDesc"  name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" ng-model="vm.skillLevelDesc" ng-disabled="vm.isScreenReadOnly" name="none" autocomplete="off"/>
                     </div>
                 </div>
             </div>

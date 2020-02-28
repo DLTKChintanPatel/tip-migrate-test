@@ -45,7 +45,7 @@
         <div class="col-md-3">
             <div style="margin-top:14px">
                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-model="vm.requireRevision"  ng-change="vm.dataChanged()"></div> {{vm.vari[0].PASS_OR_FAIL_REQUIRED}}</label> -->
-                <label><input type="checkbox" ng-model="vm.critRecord.passFailRequired" ng-true-value="'T'"
+                <label><input type="checkbox" ng-model="vm.critRecord.passFailRequired" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
                         ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].PASS_OR_FAIL_REQUIRED}}</label>
             </div>
         </div>
@@ -58,13 +58,13 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.firstarticle" ></div> {{vm.vari[0].FIRST_ARTICLE}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.newArticle" ng-true-value="'T'"
+                            <label><input type="checkbox" ng-model="vm.critRecord.newArticle" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
                                     ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].NEW_ARTICLE}}</label>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
-                            <label><input type="checkbox" ng-model="vm.critRecord.calArticle" ng-true-value="'T'"
+                            <label><input type="checkbox" ng-model="vm.critRecord.calArticle" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
                                     ng-false-value="'F'" ng-change="vm.dataChanged()">
                                 {{vm.vari[0].INSPECTION_CALIBRATION}}</label>
                         </div>
@@ -100,45 +100,45 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.firstarticle" ></div> {{vm.vari[0].FIRST_ARTICLE}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmNewArticle" ng-true-value="'T'"
+                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmNewArticle" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
                                     ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].NEW_ARTICLE}}</label>
                         </div>
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.rework" ></div> {{vm.vari[0].REWORK}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmWeekly" ng-true-value="'T'"
+                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmWeekly" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
                                     ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].WEEKLY}}</label>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.engineering" ></div> {{vm.vari[0].ENGINEERING}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmSemiAnnual" ng-true-value="'T'"
+                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmSemiAnnual" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
                                     ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].SEMI_ANNUAL}}</label>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.engineering" ></div> {{vm.vari[0].ENGINEERING}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmMonthly" ng-true-value="'T'"
+                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmMonthly" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
                                     ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].MONTHLY}}</label>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.engineering" ></div> {{vm.vari[0].ENGINEERING}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmAnnual" ng-true-value="'T'"
+                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmAnnual" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
                                     ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].ANNUAL}}</label>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.engineering" ></div> {{vm.vari[0].ENGINEERING}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmIntervals" ng-true-value="'T'"
+                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmIntervals" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
                                     ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].INTERVAL}}</label>
                         </div>
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.lotByLot" ></div> {{vm.vari[0].STANDARD_LOT}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmQuarterly" ng-true-value="'T'"
+                            <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmQuarterly" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
                                     ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].QUATERLY}}</label>
                         </div>
                     </div>
@@ -165,7 +165,7 @@
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;display: block;">&nbsp;</label>
-                            <button class="btn btn-primary ng-binding" ng-click="vm.openGTCommonCriteriaHistory()">{{
+                            <button class="btn btn-primary ng-binding" ng-disabled="vm.isScreenReadOnly" ng-click="vm.openGTCommonCriteriaHistory()">{{
                                 vm.vari[0].AUDIT_TRAIL }}</button>
                         </div>
                     </div>
@@ -396,7 +396,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM
                                 }}</label>
-                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="m.isScreenReadOnly || vm.specMaxDisable"
+                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.specMaxDisable"
                                 ng-model="vm.critRecord.specMax" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
@@ -451,7 +451,7 @@
                             <div class="col-sm-6">
                                 <div class="col-sm-12">
                                     <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
-                                    <label><input type="checkbox" ng-model="vm.critRecord.toolNumbersRequired"
+                                    <label><input type="checkbox" ng-model="vm.critRecord.toolNumbersRequired" ng-disabled="vm.isScreenReadOnly"
                                             ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.handleRequiredToolChanged()">
                                         {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                                 </div>

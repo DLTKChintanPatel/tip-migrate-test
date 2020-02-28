@@ -399,7 +399,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.isScreenReadOnly = false;
         this.commoncalibrationdomain.saveDataDisable = this.commoncalibrationdomain.modifiedCritRecord || this.isDataModified ? false : true;
         if (this.commoncalibrationdomain.accessType != "E" || (this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit)) {
-            // this.isScreenReadOnly = true;
+            this.isScreenReadOnly = true;
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
