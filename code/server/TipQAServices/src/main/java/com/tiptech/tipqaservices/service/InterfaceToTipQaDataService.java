@@ -1941,11 +1941,10 @@ public class InterfaceToTipQaDataService {
                         
                     }
 
-                    if(newRecord) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "Work Order Evaluate Manufacture Plan: " + workOrder.toString(), logs);
-                        evaluateManufacture(workOrder, routingInfo);
-                    }
+                    evaluateManufacture(workOrder, routingInfo);
+
 
                     try {
                         /*if(workOrder.getRouteRev() == null) {
@@ -1953,7 +1952,7 @@ public class InterfaceToTipQaDataService {
                         }
                         workOrder.setRouteRev(workOrder.getRouteRev() + 1);*/
                         
-                        if (!newRecord) {
+                        if (!newRecord && shouldRunWoRoutingForMfg(workOrder, routingInfo, agentInfo, logId)) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                 "Work Order Record: " + workOrder.getWorkOrder() + " Updating Route Rev", logs);
                             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
@@ -2028,7 +2027,7 @@ public class InterfaceToTipQaDataService {
                         stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo, logs);
                         stgWorkOrderOperationStepsDAO.updateRStatusForRouteHeader(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), stgWorkOrderRouteHeader.getBusinessUnit());
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                            "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + "SUPPRESSING ROUTING", logs);
+                            "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + " SUPPRESSING ROUTING", logs);
                         continue;
                     }
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -2135,7 +2134,7 @@ public class InterfaceToTipQaDataService {
                             }
 
                             try {
-
+                                logger.debug("GDOTS =>Saving WO Operation Step record : "+ gWoOpSteps +", and is it NEW ? : "+newOpStepsRecord);
                                 saveResult = stgWorkOrderOperationStepsDAO.saveOrUpdateGWOOperationSteps(agentInfo, gWoOpSteps, newOpStepsRecord, logId, logs);
 
                             } catch (Exception e) {
