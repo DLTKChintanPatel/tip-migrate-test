@@ -1,4 +1,4 @@
-// LINT_TAG A290101E89AB029A095C9C4B2FF211CC5EC1E083DB4B0F4C261F6FF720AF9841
+// LINT_TAG 83CDB03EE4AA0566085FB53DD9862B3F65357983A3AF16130C75185FA58C3FF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3507,7 +3507,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         BigDecimal shiptmentQty = (BigDecimal) queryResult[7];
 
                         stgPoLineItem.setPoNumber(poNumber);
-                        stgPoLineItem.setReleaseNum(releaseNum == null ? null : releaseNum.longValue());
+                        stgPoLineItem.setReleaseNum(releaseNum == null ? 0 : releaseNum.longValue());
                         stgPoLineItem.setPoLine(poLine == null ? null : poLine.longValue());
                         stgPoLineItem.setShipmentNum(shipmentNum == null ? null : shipmentNum.longValue());
                         stgPoLineItem.setShipmentQty(isNull(shiptmentQty) ? null : shiptmentQty.longValue());
