@@ -1,4 +1,4 @@
-// LINT_TAG 6883CD866C4B3DF7E40459B3A77111CA4DFC0E9208F093592DD1D7753D96F0D5
+// LINT_TAG A3EE147ACDC647D61F85A8B77A239F7FA31BA473A2068CD170F75F19F4D86D64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2094,11 +2094,11 @@ public class ShopFloorDAO extends BaseDAO {
         return isSuccess;
     }
     
-    public List<SfeBatchRecords> getBatchRecordsBySnsn(long snsn, String businessUnit) {
+    public List<SfeBatchRecords> getBatchRecordsBySnsn(long snsn, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(SfeBatchRecords.class, conditions, session);
     }
     
@@ -2110,7 +2110,7 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SfeBatchToSerialNums.class, conditions, session);
     } 
     
-    public void updateOrSaveSfeBatchRecords(SfeBatchRecords sfeBatchRecord, boolean isNew) throws  Exception {
+    public void updateOrSaveSfeBatchRecords(SfeBatchRecords sfeBatchRecord, boolean isNew, List<SfeBatchToSerialNums> relationsToSave) throws  Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -2124,6 +2124,14 @@ public class ShopFloorDAO extends BaseDAO {
             SfeBatchRecordsHist batchRecordHist = new SfeBatchRecordsHist();
             BeanUtils.copyProperties(sfeBatchRecord, batchRecordHist);
             session.save(batchRecordHist);
+            if(relationsToSave != null && relationsToSave.size() > 0) {
+                for(SfeBatchToSerialNums relation : relationsToSave) {
+                    if(isNew) {
+                        relation.setSfeBatchRecordsPk(sfeBatchRecord.getSfeBatchRecordsPk());
+                    }
+                    session.saveOrUpdate(relation);
+                }
+            }
             tx.commit();
         } catch (Exception e) {
             if(tx != null) {

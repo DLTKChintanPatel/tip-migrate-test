@@ -1,4 +1,4 @@
-// LINT_TAG 8FEBDA31E126769A15BDE8E8BFDC017EBF9E693F264F7CC3AB02E795EEC0315B
+// LINT_TAG 58F2F7863180FE3604D2693B585E888891EA75EF726098F2561E0D3429E0570A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -967,11 +967,11 @@ public class CustomDataCaptureService {
             if(batchRecord.getSfeBatchRecordsPk() != 0) {
                 isNew = false;
                 batchRecord.setRevision(batchRecord.getRevision()+1);
+                List<SfeBatchToSerialNums> relationsToSave = new ArrayList();
                 if(req.isWorkOrderSerializable()) {
                     //Finding mismathes in existing associations and updated associations
                     List<SfeBatchToSerialNums> existingSerialNums = shopFloorDAO.getSerialNumbersListPerBatch(
                             batchRecord.getSfeBatchRecordsPk());
-                    List<SfeBatchToSerialNums> relationsToSave = new ArrayList();
                     if(existingSerialNums != null && existingSerialNums.size() > 0) {
                         if(reqSerialNums != null && reqSerialNums.size() > 0) {
                             List<SfeBatchToSerialNums> updatedSerialNums = new ArrayList<SfeBatchToSerialNums> 
@@ -1024,21 +1024,17 @@ public class CustomDataCaptureService {
                                 }
                         }
                     }
-//                    TODO: Need to save it with batch record
-                    shopFloorDAO.saveOrUpdateObjects(relationsToSave);
                 }
-                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew);
+                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, relationsToSave);
             } else {
                 batchRecord.setRevision(1);
-                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew);
                 if(req.isWorkOrderSerializable() && reqSerialNums != null && reqSerialNums.size() > 0) {
                     for(SfeBatchToSerialNums serial: reqSerialNums) {
                         serial.setWhoModified(userInfo.getLoginId());
                         serial.setDateModified(dateUtils.getCurrentDBDate());
-                        serial.setSfeBatchRecordsPk(batchRecord.getSfeBatchRecordsPk());
                     }
-                    shopFloorDAO.saveOrUpdateObjects(reqSerialNums);
                 }
+                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, reqSerialNums);
             } 
         }
         

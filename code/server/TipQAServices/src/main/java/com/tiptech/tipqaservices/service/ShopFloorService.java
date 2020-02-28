@@ -1,4 +1,4 @@
-// LINT_TAG D5CC4A52581889B7EB5A2314FDAD632D19B95E99C5A0F5CC1972145AC25FD281
+// LINT_TAG 50B1FA86F915D1C9F5CF1F65810CE4E2C05FEC2B0477926FAA9AE31FF79EF8E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3731,7 +3731,8 @@ public class ShopFloorService {
     public GetSfeBatchRecordsResponseDTO getSfeBatchRecords (GetSfeBatchRecordsRequestDTO req) throws SQLException, Exception {
         GetSfeBatchRecordsResponseDTO response = new GetSfeBatchRecordsResponseDTO();
         List<SfeBatchRecordsDTO> batchRecordDtos = new ArrayList();
-        List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(req.getSnsn(), req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(req.getSnsn(), businessUnitList);
         if(batchRecords == null || batchRecords.size() == 0) {
             GWorkOrderOperationSteps opSteps = shopFloorDAO.getOperationSteps(req.getSnsn(), req.getBusinessUnit());
             if(opSteps != null) {
@@ -3746,23 +3747,22 @@ public class ShopFloorService {
                     newBatchRecord.setWhoModified(userInfo.getLoginId());
                     newBatchRecord.setDateModified(dateUtils.getCurrentDBDate());
                     newBatchRecord.setRevision(1);
-                    shopFloorDAO.updateOrSaveSfeBatchRecords(newBatchRecord, true);
                     SfeBatchRecordsDTO dto = new SfeBatchRecordsDTO();
+                    List<SfeBatchToSerialNums> serialNums = new ArrayList();
                     if(req.isWorkOrderSerializable()) {
                         List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
                         if(gSerialAssignList != null && gSerialAssignList.size() > 0){
-                            List<SfeBatchToSerialNums> serialNums = new ArrayList();
                             SfeBatchToSerialNums batchSerialNumRel = new SfeBatchToSerialNums();
                             batchSerialNumRel.setSfeBatchRecordsPk(newBatchRecord.getSfeBatchRecordsPk());
                             batchSerialNumRel.setgSerialAssignPk(gSerialAssignList.get(0).getGSerialAssignPk());
                             batchSerialNumRel.setWhoModified(userInfo.getLoginId());
                             batchSerialNumRel.setDateModified(dateUtils.getCurrentDBDate());
                             batchSerialNumRel.setrStatus("A");
-                            shopFloorDAO.saveOrUpdate(batchSerialNumRel);
                             serialNums.add(batchSerialNumRel);
                             dto.setSerialNumbersAssociatedToBatch(serialNums);
                         }
                     }
+                    shopFloorDAO.updateOrSaveSfeBatchRecords(newBatchRecord, true, serialNums); 
                     dto.setBatchReocord(newBatchRecord);
                     dto.setIsNewBatch(true);
                     batchRecordDtos.add(dto);
