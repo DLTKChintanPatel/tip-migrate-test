@@ -1,8 +1,9 @@
-// LINT_TAG E9AABB8D4E598BC160B2CEDA6F56B9E57545E7FFB36DC9483DD876D48E30FE6F
+// LINT_TAG 403E8081EE0C601CF7F8D7282016FB299769EC88E02D6857A430D69315F2EE39
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
+import { openMfgPlanFindForm } from '../../common/mfgPlanFindForm/mfgPlanFindForm.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
@@ -338,6 +339,16 @@ class OperationFindFormController extends ComponentController {
         $log.info( "clearFields" );
         this.findForm = {};
         this.operationRowData = {};
+    }
+
+    openMfgPlanFindForm () {
+        openMfgPlanFindForm(this);
+    }
+
+    mfgPlanFindFormGridClickOK (rowData) {
+        if (rowData) {
+            this.findForm.planNumber = rowData.planNumber;
+        }
     }
 }
 
