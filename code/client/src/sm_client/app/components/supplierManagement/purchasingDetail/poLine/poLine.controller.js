@@ -363,9 +363,9 @@ class PoLineController extends PurchasingDetailController {
 
             dataGrid.cellValue(0, "shipmentNumber", clauseInfo.shipmentNumber);
             dataGrid.cellValue(0, "clauseDesc", clauseInfo.clauseDesc);
-            dataGrid.cellValue(0, "businessUnit", clauseInfo.businessUnit);
+            dataGrid.cellValue(0, "origBusinessUnit", clauseInfo.businessUnit);
             let userData = self.dataService.getUser().getUserData();
-            dataGrid.cellValue(0, "origBusinessUnit", userData.masterBusinessUnit);
+            dataGrid.cellValue(0, "businessUnit", userData.businessUnit);
             dataGrid.cellValue(0, "clauseMtsn", clauseInfo.clauseMtsn);
             dataGrid.cellValue(0, "attachmentGrp", clauseInfo.attachmentGrp);
             dataGrid.cellValue(0, "gClauseCodePk", clauseInfo.gClauseCodePk);
@@ -398,6 +398,7 @@ class PoLineController extends PurchasingDetailController {
         params.clauseCode = cc;
         params.poLine = pol;
         params.poNumber = po;
+        params.masterBusinessUnit = dataGrid.cellValue(0, "origBusinessUnit");
         params.shipmentNum = dataGrid.cellValue(0, "shipmentNumber");
         self.poLineService.createClause(params).then(response => {
             if (response != null) {
