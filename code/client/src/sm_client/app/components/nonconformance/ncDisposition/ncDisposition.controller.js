@@ -1017,6 +1017,7 @@ class ncDispositionController extends NonconformanceController {
         } else {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessNcType;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;

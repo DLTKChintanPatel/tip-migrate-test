@@ -80,6 +80,7 @@ class NonconformanceController extends ComponentController {
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
+        this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
 
         // this.setReassignButton();
         this.splitGridContainer = 'splitGridContainer';
@@ -107,6 +108,10 @@ class NonconformanceController extends ComponentController {
 
     getUserHasEditAccess(thisScope) {
         return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E');
+    }
+
+    getUserHasViewAccess(thisScope) {
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcType372) && thisScope.userData.menuAccessMap.NCfrmNcType372.accessType == 'V');
     }
 
     savePreviousState() {

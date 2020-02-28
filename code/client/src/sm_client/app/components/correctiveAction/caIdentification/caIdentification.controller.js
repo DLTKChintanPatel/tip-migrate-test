@@ -2102,6 +2102,7 @@ class CaIdentificationController extends CorrectiveActionController {
         uiElement.forceRequired = forceRequired == 'T' ? true : false;
         uiElement.isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         uiElement.isVisible = validateValue == 'D' ? false : true;
+        uiElement.isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
