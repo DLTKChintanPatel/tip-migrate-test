@@ -17,7 +17,6 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         this.domain = proceduretocommonrelationdomain;
         this.procedureToCommonRelationFormViewService = procedureToCommonRelationFormViewService;
         this.userData = this.dataService.getUser().getUserData();
-        this.domain.screenIsViewOnly = false;
         this.procedureToCommonRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
@@ -249,7 +248,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !self.domain.screenIsViewOnly,
         };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -323,7 +322,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridCommonCriteriaFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -340,7 +339,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click= "vm.openGridCommonCriteriaFindForm(${options.rowIndex})">`;
