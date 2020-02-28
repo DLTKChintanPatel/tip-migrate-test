@@ -1,4 +1,4 @@
-// LINT_TAG 26BED3E2F496A02934C21A4913FB71B2CF345F17E36D0240A24A5E4C44B31D3E
+// LINT_TAG 57AD3E99EDA00F0D1774C90900EDDD6E4B93E4E7EE1CEB1217E1B83EA1330FFB
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -266,7 +266,9 @@ class maintainenceController extends configurationInterface {
                 "enabled": false
             };
         }
-
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
         let self = this;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
@@ -290,7 +292,7 @@ class maintainenceController extends configurationInterface {
         };
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
-                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
+                //e.component.selectRowsByIndexes([ e.row.dataIndex ]);
             }
         };
         return gridConfig;
