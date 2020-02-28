@@ -24,23 +24,23 @@
         </RollingFile>
     </Appenders>
     <Loggers>
-        <Logger name="org.hibernate" level="error" additivity="false">
+        <Logger name="org.hibernate" level="debug" additivity="false">
             <AppenderRef ref="HibernateRollingFile" />
         </Logger>
 
         <!-- Log SQL statements -->
-        <Logger name="org.hibernate.SQL" level="error" additivity="false">
+        <Logger name="org.hibernate.SQL" level="debug" additivity="false">
             <AppenderRef ref="HibernateRollingFile" />
         </Logger>
 
         <!-- Log JDBC bind parameters -->
-        <Logger name="org.hibernate.type.descriptor.sql" level="error" additivity="false">
+        <Logger name="org.hibernate.type.descriptor.sql" level="debug" additivity="false">
             <AppenderRef ref="HibernateRollingFile" />
         </Logger>
         <Root level="ALL">
-            <AppenderRef ref="Console" level="debug"/>
-            <AppenderRef ref="RollingFile" level="ERROR"/>
-            <AppenderRef ref="HibernateRollingFile" level="ERROR"/>
+            <AppenderRef ref="Console" level="DEBUG"/>
+            <AppenderRef ref="RollingFile" level="DEBUG"/>
+            <AppenderRef ref="HibernateRollingFile" level="DEBUG"/>
         </Root>
     </Loggers>
 </Configuration>

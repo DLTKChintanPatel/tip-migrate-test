@@ -2135,7 +2135,7 @@ public class InterfaceToTipQaDataService {
                             }
 
                             try {
-
+                                logger.debug("GDOTS =>Saving WO Operation Step record : "+ gWoOpSteps +", and is it NEW ? : "+newOpStepsRecord);
                                 saveResult = stgWorkOrderOperationStepsDAO.saveOrUpdateGWOOperationSteps(agentInfo, gWoOpSteps, newOpStepsRecord, logId, logs);
 
                             } catch (Exception e) {
