@@ -1,4 +1,4 @@
-// LINT_TAG E7B1CAEE4B549F03ED990F70BF5360DE77C916F4183C0C60F8E37CA66DD63CCB
+// LINT_TAG 98274D0E6947B2D1C726F15B3993A64FA17E6F805212DD240DC5353D254DF735
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -257,6 +257,35 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         return departmentRecords;
     }
 
+    public List<Object[]> getASLData(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
+        List<Object[]> aslData = new ArrayList();
+        Session session = null;
+      
+        try{
+            StringJoiner sql = new StringJoiner(" ");
+            sql.add("SELECT [SUPPLIER_NUMBER], [PART_NUMBER], [SUPPLIER_STATUS], [SITE_CODE], [TIME_STAMP], [HOST_ORGANIZATION]")
+                    .add(" FROM ")
+                    .add(viewName)
+                    .add(" WHERE 1=1");
+            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
+            addHostOrganizationFilter(agentOptions, sql);
+            appendLastRun(sql,lastRan);
+            session = sessionFactoryDeltek.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
+            if (!isNull(lastRan)) {
+                String lastRanString =  lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            aslData = query.list();
+            
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+         return aslData;
+    }
     public List<Object[]> getCustomerData(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
         List<Object[]> customerData = new ArrayList();
         Session session = null;

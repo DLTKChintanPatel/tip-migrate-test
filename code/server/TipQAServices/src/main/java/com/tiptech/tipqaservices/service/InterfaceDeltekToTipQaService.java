@@ -1,4 +1,4 @@
-// LINT_TAG D37106A906C22B96561FFCDCE2C9C3239B4B69F4C3254B7D7DB09B52ED2A2FC1
+// LINT_TAG D9340856DA7DEEE4C498F4241A8D8A8BDB15967C514E779CE562CE0E9C7FD831
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1743,70 +1743,51 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
         return response;
     }
+    
 
     @Override
     public Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
         boolean isSuccessful = false;
 
-        Date lastRan;
-        Date hostRecordDate;
-        Date currentDate = null;
-
-        DeltekToQAOptions agentOptions;
-        GHostTableDates hostDate;
-
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Agent", logs);
-
+            Date lastRan;
+            Date hostRecordDate;
+            Date currentDate = null;
+            
+            DeltekToQAOptions agentOptions;
+            GHostTableDates hostDate;
             String viewName = "TIPQA_APPROVED_SUPPLIER_LIST_V";
-            StringJoiner b = new StringJoiner(" ");
-            b.add("SELECT [SUPPLIER_NUMBER], [PART_NUMBER], [SUPPLIER_STATUS], [SITE_CODE], [LAST_UPDATE_DATE], [HOST_ORGANIZATION]")
-                    .add("FROM ")
-                    .add(viewName)
-                    .add("WHERE 1=1");
 
             agentOptions = getDeltekOptions(agentInfo);
-            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
-
-            addHostOrganizationFilter(agentOptions, b);
-
             hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL");
             lastRan = hostDate.getDateModified();
-            setLastUpdateDateFilter(lastRan, b);
-
+            if(agentOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL filter 'companyID' is empty");
+                return false;
+            }
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
+            
             if (!isNull(sessionFactoryDel)) {
-
-                Session session = sessionFactoryDel.openSession();
                 try {
                     Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
 
                     if (!isMainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL View: " + viewName + " is missing");
-                        session.close();
                         return false;
                     }
 
-                    SQLQuery query = session.createSQLQuery(b.toString());
-
-                    addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
-
-                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
-                    currentDate = lastRan;
-
-                    List<Object[]> hostASLs = query.list();
-
-                    if (hostASLs.size() < 1) {
-                        session.close();
-                        return true;
+                    List<Object[]> hostASLs = interfaceDeltekToTipQaDAO.getASLData(viewName, lastRan, agentOptions, sessionFactoryDel);
+                    if (isNull(lastRan)) {
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                     }
+                    currentDate = lastRan;
 
                     for (Object[] queryResult : hostASLs) {
 
-                        hostRecordDate = DateUtils.getDateFromISOString(String.valueOf(queryResult[4]));
-
+                        hostRecordDate = (Date) (queryResult[4]);
+                        
                         StgAsl asl = new StgAsl();
                         asl.setSupplierNumber(StringHelper.getStringValueFromQueryResult(queryResult[0]));
                         asl.setPartNumber(StringHelper.getStringValueFromQueryResult(queryResult[1]));
@@ -1828,16 +1809,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             currentDate = hostRecordDate;
                         }
                     }
-                } catch (Exception e) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "Error in ASL Agent: " + e.getMessage(), logs, stackTrace);
-                } finally {
+                }  finally {
                     interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
-                    session.close();
                 }
             }
         } catch (Exception ex) {
+            logger.error("InterfaceDeltekToTipQaDAO.processAgentASL Exception ", ex);
             String stackTrace =  AgentUtil.getStackTraceMessage(ex);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Agent: " + ex.getMessage(), logs, stackTrace);
         } finally {
