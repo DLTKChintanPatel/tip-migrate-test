@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -1010,12 +1011,22 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), workOrder);
                                 boolean workOrderExists = gWorkOrder.getGWorkOrdersPk() > 0L;
                                 if (!workOrderExists) {
-                                    StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(agentInfo.getBusinessUnit(), workOrder, "A");
+                                    /*StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(agentInfo.getBusinessUnit(), workOrder, "A");
                                     if (isNull(stgWorkOrder)) {
-                                        processAgentWorkOrder(agentInfo, logId, workOrder);
+                                        processAgentWorkOrder(agentInfo, logId, workOrder); 
+                                    }*/
+                                    //Confuses me. There is always an extra loop.... What will happen to gWorkOrder when this continues.
+                                    continue;
+                                }
+                                if(workOrderExists) {
+                                    GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrder.getPartNumber(), gWorkOrder.getBusinessUnit());
+                                    logger.debug("GDOTS =>WO Routing - Checking for If WO is Manufacturing Plan Required.");
+                                    if (gItemMasterExt != null && 
+                                            !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && 
+                                            gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
+                                        continue; //Nothing to do incase of manufacturing plan required
                                     }
                                 }
-                                
                                 //only process WO Routing with a matching WO alternate routing designator if not null
                                 if (!isNull(gWorkOrder) 
                                         && !StringHelper.isNullorEmpty(gWorkOrder.getAlternate()) 
@@ -1227,7 +1238,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         //check if exist in STG  WO table, if yes do the rest, if not call processWorkOrder with the work order number
                         if (stgWorkOrderDAO.getStgWorkOrder(businessUnit, workOrder) == null) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order", logs);
-                            processAgentWorkOrder(agentInfo, logId, workOrder);
+                            //processAgentWorkOrder(agentInfo, logId, workOrder);
+                            continue;
                         }
                         
                         hostRecordDate = (Date) queryResult[0];
@@ -2056,7 +2068,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         
                         if (!workOrderExists) {
                             // run work order agent with WorkOrder filter;
-                            processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
+                            //processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
+                            continue;
                         }
                         prevWorkOrder = currentWorkOrder;
                     }
