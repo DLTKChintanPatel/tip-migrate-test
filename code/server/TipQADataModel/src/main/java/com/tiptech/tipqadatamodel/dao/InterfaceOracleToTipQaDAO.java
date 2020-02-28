@@ -1019,16 +1019,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                     currentDate = null;
                                     continue;
                                 }
-                                if(workOrderExists) {
-                                    GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrder.getPartNumber(), gWorkOrder.getBusinessUnit());
-                                    logger.debug("GDOTS =>WO Routing - Checking for If WO is Manufacturing Plan Required.");
-                                    if (gItemMasterExt != null && 
-                                            !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && 
-                                            gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
-                                        currentDate = null;
-                                        continue; //Nothing to do incase of manufacturing plan required
-                                    }
-                                }
                                 //only process WO Routing with a matching WO alternate routing designator if not null
                                 if (!isNull(gWorkOrder) 
                                         && !StringHelper.isNullorEmpty(gWorkOrder.getAlternate()) 
