@@ -1,4 +1,4 @@
-// LINT_TAG 49C4FA3141CA9BCEF45C8DA1D974C061C46796D80805F7D4EB97E7F273940B40
+// LINT_TAG 99B04C9871FB8973D6088390A166905364B57AF5381FFF764D69A542866BC48D
 'use strict';
 import $log from 'hlog';
 
@@ -965,6 +965,36 @@ class ShopFloorExecutionService {
 
     createOrUpdateGWorkOrdersPickListRecord(params) {
         return this.dataService.createOrUpdateGWorkOrdersPickListRecord(params);
+    }
+
+    getSfeBatchRecords(params) {
+        return this.dataService.getSfeBatchRecords(params).then(result => result.data);
+    }
+
+    getSfeBatchPartialCompletionGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": "center",
+                "dataField": 'status',
+                "caption":   lang.BATCH_STATUS,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = data.status == 'O' ? "Open" : "Complete";
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": "center",
+                "dataField": 'quantity',
+                "caption":   lang.QUANTITY
+            },
+            {
+                "alignment": "center",
+                "dataField": 'batchNumber',
+                "caption":   lang.BATCH_NUMBER
+            },
+        ];
+
+        return columns;
     }
 
     static factory(dataService) {

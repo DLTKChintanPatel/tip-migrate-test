@@ -1,4 +1,4 @@
-// LINT_TAG F1C82D803498D4EFABDFECC9EA3B34DAB344E057EA8CC909C2F9219453601757
+// LINT_TAG BA2A0BE0C3443A9B538268EFBC2E58FFA1EC093E0F94FFBC32E0D10B479151FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2043,10 +2043,13 @@ class ShopFloorExecutionController extends ComponentController {
             this.sfeRequiredToolListingGridConfiguration = this.getSfeRequiredToolListingGridConfig(this);
         }
         this.loadPartNumberRecord();
+        this.customCalcNeedToBeSaved = false;
+        this.currentSelectedBatchIndex = 0;
         //Load custom data capture elements
         let promise1 = this.loadCustomElements();
         let promise2 = this.loadSnTransHist();
-        Promise.all([ promise1, promise2 ]).then(data => {
+        let promise3 = this.getWorkOrderSerialNumbers();
+        Promise.all([ promise1, promise2, promise3 ]).then(data => {
             this.dataCaptureIndex = this.snTransHistSnList.length - 1;
             this.getSavedElementsData();
             this.loadUILayout();
@@ -4089,6 +4092,7 @@ class ShopFloorExecutionController extends ComponentController {
     loadCustomElements() {
         this.customDataCalculationElements = [];
         this.elementIdtoCustomElement = {};
+        this.editedCustomDataCalcId = null;
         this.isCustomElementEdited = false;
         this.sortableOptionsCustomDataCaptureView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
@@ -4554,7 +4558,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let j = 0; j < this.customDataCaptureView.length; j++) {
-                    if (dataFromDb[i].elementId == this.customDataCaptureView[j].elementId && this.customDataCaptureView[j].dataCaptureLevel == 'O') { //Do this only for operation level elements
+                    if (dataFromDb[i].elementId == this.customDataCaptureView[j].elementId && this.customDataCaptureView[j].dataCaptureLevel == 'O' && dataFromDb[i].batchNumber == this.currentSelectedBatch.batchNumber) { //Do this only for operation level elements
                         switch (this.customDataCaptureView[j].elementType) {
                             case 'input':
                             case 'checkbox':
@@ -4727,6 +4731,15 @@ class ShopFloorExecutionController extends ComponentController {
                 return;
             }
         }
+
+        if(this.editedCustomDataCalcId != null && this.editCustomDataRow[this.editedCustomDataCalcId]) {
+            let customCalcElement = this.customDataCaptureView.find(x => x.id == this.editedCustomDataCalcId);
+            this.saveCustomDataChanges(customCalcElement);
+            return;
+        }
+
+        failed = failed || !this.doBatchValidation();
+
         if (!failed) {
             this.saveCustomElementsData(this.dataToSave);
         }
@@ -4740,6 +4753,11 @@ class ShopFloorExecutionController extends ComponentController {
     saveCustomElementsData(dataToSave) {
         this.getMinStepSn().then(minStepSn => {
             if (minStepSn) {
+                let batchRecordsDTO = {};
+                batchRecordsDTO.serialNumbersAssociatedToBatch = this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber];
+                batchRecordsDTO.isNewBatch = this.isNewBatch;
+                this.currentSelectedBatch.snsn = minStepSn;
+                batchRecordsDTO.batchReocord = this.currentSelectedBatch;
                 let params = {
                     "customElementsData": dataToSave,
                     "moduleSn":           minStepSn,
@@ -4749,7 +4767,10 @@ class ShopFloorExecutionController extends ComponentController {
                     "stepOrder":          this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                     "businessUnit":       this.userData.businessUnit,
                     "moduleFk":           this.domain.currentOperationInfo.operation.goperationPk,
-                    "moduleRev":          this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision
+                    "moduleRev":          this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
+                    "customDataEdited":   this.isCustomElementEdited || this.customCalcNeedToBeSaved,
+                    "workOrderSerializable": this.workOrderSerializable,
+                    "batchRecordDTO": batchRecordsDTO
                 };
                 this.shopFloorExecutionService.saveCustomElementDataForSn(params).then(data => {
                     let message = data.message;
@@ -4759,16 +4780,24 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.startOperationIfNotStarted();
                         this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation));
+                        if(this.isNewBatch) {
+                            this.currentSelectedBatchIndex = this.newBatchIndex;
+                        }
+                        let promise2 = this.getBatchInfo();
                         if (!this.preventReload) {
                             let promise1 = this.loadCustomElements();
-                            Promise.all([ promise1 ]).then(data1 => {
+                            Promise.all([ promise1, promise2 ]).then(data1 => {
                                 this.getSavedElementsData();
                                 this.loadUILayout();
                             });
                         } else {
-                            this.getSavedElementsData();
+                            Promise.all([promise2]).then(data2 => {
+                                this.getSavedElementsData();
+                            });
                         }
                         this.isCustomElementEdited = false;
+                        this.customCalcNeedToBeSaved = false;
+                        this.isBatchRecordEdited = false;
                         this.materialExpirSupOverrides = [];
                     }
                 });
@@ -4778,7 +4807,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     cancelCustomElementsData() {
         let promise1 = this.loadCustomElements();
-        Promise.all([ promise1 ]).then(data => {
+        let promise2 = this.getBatchInfo();
+        Promise.all([ promise1, promise2 ]).then(data => {
             this.getSavedElementsData();
             this.loadUILayout();
             this.materialExpirSupOverrides = [];
@@ -7710,6 +7740,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig['onRowUpdated'] = (e) => {
             let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
             self.editCustomDataRow[id] = true;
+            self.editedCustomDataCalcId = id;
             self.evaluateFormula(id);
         };
 
@@ -7739,6 +7770,11 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         }
+
+        if(!this.doBatchValidation()) {
+            return;
+        }
+
         this.saveCustomDataToDb(customCalcElement);
     }
 
@@ -7765,6 +7801,7 @@ class ShopFloorExecutionController extends ComponentController {
                     let customData = data.data.snCustDataCalc.customDataCalc;
                     gridData = JSON.parse(customData).customGrid;
                     this.editCustomDataRow[customCalcElement.id] = false;
+                    this.editedCustomDataCalcId = null;
                     let finalValue = 0;
                     var i = 0;
                     for (; i < this.customDataCalcGridData[customCalcElement.id].length ; i++) {
@@ -7774,6 +7811,8 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     this.savedCustomDataCalcElementId = customCalcElement.id;
                     this.preventReload = true;
+                    //This variable is for saving custom data calculation number value 
+                    this.customCalcNeedToBeSaved = true;
                     this.saveInitCustomElementsData();
                 } else {
                     gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
@@ -7815,6 +7854,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
                 this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
                 this.currentSnCustomData[customCalcElement.id].snsn =  this.elementIdSn;
+                this.currentSnCustomData[customCalcElement.id].batchNumber = this.currentSelectedBatch.batchNumber;
                 this.customDataCalcIndex += 1;
                 this.customDataCalc();
             }
@@ -7829,7 +7869,8 @@ class ShopFloorExecutionController extends ComponentController {
             // "opCodePk":     this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
             "businessUnit":    this.userData.businessUnit,
             "elementId":       customCalcElement.id,
-            "snTransHistSnsn": snTransHistSnsn
+            "snTransHistSnsn": snTransHistSnsn,
+            "batchNumber":     this.currentSelectedBatch ? this.currentSelectedBatch.batchNumber : null
         };
         this.dataService.getCustomDataCalcRunTimeDataForSn(params).then(data => {
             if (data.data.message) {
@@ -7853,7 +7894,8 @@ class ShopFloorExecutionController extends ComponentController {
                         "gUiElementsFk":  customCalcElement.guiElementsPk,
                         "elementId":      customCalcElement.elementId,
                         "snsn":           this.elementIdSn,
-                        "moduleName":     "SN"
+                        "moduleName":     "SN",
+                        "batchNumber":    this.currentSelectedBatch.batchNumber
                     };
                     this.currentSnCustomData[customCalcElement.id] = snCustomDataCalc;
                 }
@@ -8546,6 +8588,267 @@ class ShopFloorExecutionController extends ComponentController {
         this.customElementMaterialAllocation[this.currentElementRecord.id].push(this.tempInventoryGridData);
         this.customeElementDataUpdated();
         this.currentElement.disableStartTime = false;
+    }
+
+    openSelectSerialModal() {
+        this.serialNumbers = [];
+        if(this.workOrderSerialNumbers && this.workOrderSerialNumbers.length > 0) {
+            let serials = angular.copy(this.workOrderSerialNumbers);
+            this.batchList.forEach(batchRecord =>  {
+                if(this.batchToSerialNumsMap[batchRecord.batchNumber] != null) {
+                    let batchSerialRecords = this.batchToSerialNumsMap[batchRecord.batchNumber]
+                    .map(record => record.gSerialAssignPk);
+                    let batchSerials = this.workOrderSerialNumbers.filter(function(x) {
+                        return batchSerialRecords.includes(x.gserialAssignPk);
+                    }).map(x => x.serialnum);
+                    serials  = serials.filter(function (x) {
+                        return !batchSerials.includes(x.serialnum);
+                    });
+                }
+            });
+            //Unassigned serial numbers
+            this.serialNumbers = serials.map(record => record.serialnum);
+        }
+
+        this.assignedSerialNumbers = [];
+        if(this.currentBatchSerialNumbers && this.currentBatchSerialNumbers.length > 0) {
+            this.assignedSerialNumbers = this.currentBatchSerialNumbers.map(record => record.serialnum);
+        }
+        this.serialNumbersClickOK = this.selectSerialModalClickOk;
+        angular.element("#serialCompletionModal").modal("show");
+    }
+
+    selectSerialModalClickOk() {
+        var selectedOpts = $('#assignedSerial option');
+        let serialNumberList = [];
+        if(selectedOpts && selectedOpts.length > 0) {
+            for (let i = 0; i < selectedOpts.length; i++) {
+                serialNumberList.push(selectedOpts[i].value);
+            }
+            this.isBatchRecordEdited = true;
+            if(!this.isNullOrEmpty(this.currentSelectedBatch.batchNumber)) {
+                this.currentSelectedBatch.quantity = serialNumberList.length;
+                this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber] = [];
+                this.formBatchToSerialNumsRelation(serialNumberList);
+                this.setCurrentBatchSerialNumbers();
+            } else {
+                let preventionMsg ="Please create or select a batch before assigning serail numbers";
+                //TODO: Change the message
+                this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then( () => {
+                    this.isBatchRecordEdited = false;
+                })
+            }
+        }
+    }
+
+    formBatchToSerialNumsRelation(assignedSerials) {
+        if(!this.objectIsEmpty(this.currentSelectedBatch)) {
+            this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber] = this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber] 
+                ? this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber] : [];
+            assignedSerials.forEach(serial => {
+                let gSerialAssignPk = this.workOrderSerialNumbers.find(function(x) {
+                    return x.serialnum == serial;
+                }).gserialAssignPk;
+                let relationRecord = {};
+                relationRecord.sfeBatchRecordsPk = this.currentSelectedBatch.sfeBatchRecordsPk;
+                relationRecord.gSerialAssignPk = gSerialAssignPk;
+                relationRecord.rStatus = "A";
+                this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber].push(relationRecord);
+            });
+        } 
+    }
+
+    setCurrentBatchSerialNumbers() {
+        if(this.currentSelectedBatch 
+            && this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber]
+            && this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber].length > 0) {
+            let serialAssignPks = this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber]
+            .map(x => x.gSerialAssignPk);
+            this.currentBatchSerialNumbers = this.workOrderSerialNumbers.filter(x => {
+                return serialAssignPks.includes(x.gserialAssignPk);
+            });
+        }
+    }
+
+    initiateNewBatchRecord() {
+        if(this.orderQty == this.totalBatchQty) {
+            let preventionMsg = this.getVariMessage("NO_REMAINING_WORKING_QUANTITY_AVAILABLE_FOR_THIS_OPERATION");
+            this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        this.isBatchRecordEdited = true;
+        this.isNewBatch = true;
+        this.currentSelectedBatch = {};
+        if (!this.workOrderSerializable) {
+            this.currentSelectedBatch.quantity = this.orderQty - this.totalBatchQty;
+        }
+        let highestBatchNumber = this.batchNumbers.length > 0 
+            ? parseInt(this.batchNumbers[this.batchNumbers.length - 1]) + 1 : 1;
+        if (highestBatchNumber >= 100) {
+            this.currentSelectedBatch.batchNumber = highestBatchNumber.toString();
+        } else if (highestBatchNumber >= 10) {
+            this.currentSelectedBatch.batchNumber = "0" + highestBatchNumber;
+        } else {
+            this.currentSelectedBatch.batchNumber = "00" + highestBatchNumber;
+        }
+        this.currentSelectedBatch.status = "O";
+        this.currentSelectedBatch.businessUnit = this.domain.currentOperationInfo
+        .woOperationStepRecord.businessUnit;
+        this.newBatchIndex = highestBatchNumber - 1;
+        this.batchList.push(this.currentSelectedBatch);
+        this.currentBatchSerialNumbers = [];
+        //Load custom data capture elements
+        //Need to test further
+        let promise1 = this.loadCustomElements();
+        Promise.all([ promise1 ]).then(data => {
+            this.dataCaptureIndex = this.snTransHistSnList.length - 1;
+            this.updateView(this.customElementsDataFromDb);
+            this.loadUILayout();
+            this.loadPieceLevelDataCaptureGrid();
+        });
+    }
+    
+    getSfeBatchPartialCompletionGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.shopFloorExecutionService.getSfeBatchPartialCompletionGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            //TODO: Need to check the whole code with debugger point
+            var selectedRows = e.selectedRowKeys;
+            for(row in selectedRows) {
+                if(row.status == "Complete") {
+                    e.component.deselectRows([row]);
+                } 
+            }
+            this.currentSelectedBatch = e.selectedRowsData[0];
+            if(!e.component.deselectRows.includes(e.selectedRowsData[0])) {
+                this.currentSelectedBatch = e.selectedRowsData[0];
+            }
+        };
+
+        return gridConfig;
+    }
+
+    getWorkOrderSerialNumbers() {
+        this.workOrderSerializable = false;
+        let params = {
+            "workOrder":    this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit": this.userData.businessUnit,
+            "operation":    this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "stepOrder":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "subStepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            "controlMfg":   this.domain.currentOperationInfo.woOperationStepRecord.opControlManufacturing
+        };
+
+        return this.dataService.getGSerialAssignRecords(params).then(data => {
+            if (data.data.message) {
+                this.domain.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.workOrderSerializable = data.data.serializedWorkOrder;
+                //Moved scraptStatusSerial manipulation from completions method without changing the code
+                this.scrapQty = 0;
+                this.hasDestroyedSerial = false;
+                if(this.workOrderSerializable) {
+                    this.workOrderSerialNumbers = data.data.gSerialAssignList;
+                    this.notCompletedSerials = data.data.gSerialUnassigned;
+                    this.scrapStatusBySerial = {};
+                    for (let key in data.data.gSerialAssignList) {
+                        this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
+                    }
+                    for (let key in this.scrapStatusBySerial) {
+                        this.hasDestroyedSerial = this.hasDestroyedSerial ? this.hasDestroyedSerial : this.scrapStatusBySerial[key];
+                    }
+                    for (let key in this.scrapStatusBySerial) {
+                        if (this.scrapStatusBySerial[key]) {
+                            this.scrapQty++;
+                        }
+                    }
+                }
+                return this.getBatchInfo();
+            }
+        });
+    }
+
+    getBatchInfo() {
+        this.isBatchRecordEdited = false;
+        this.batchList = [];
+        this.batchNumbers = [];
+        this.batchToSerialNumsMap = {};
+        this.totalBatchQty = 0;
+        this.workingQuantity = "";
+        this.currentBatchNumber = "";
+        this.currentSelectedBatch = {};
+        this.isNewBatch = false;
+        return this.getMinStepSn().then(minStepSn => {
+            if (minStepSn) {
+                let batchParams = {
+                    "snsn":         minStepSn,
+                    "businessUnit": this.domain.currentOperationInfo
+                        .woOperationStepRecord.businessUnit,
+                    "workOrderSerializable": this.workOrderSerializable
+                };
+                return this.shopFloorExecutionService.getSfeBatchRecords(batchParams).then(data => {
+                    if (data.message) {
+                        this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.batchRecods && data.batchRecods.length > 0) {
+                            let batchRecords = data.batchRecods;
+                            for (let index in batchRecords) {
+                                this.batchList.push(batchRecords[index].batchReocord);
+                                this.totalBatchQty += batchRecords[index].batchReocord.quantity;
+                                let batch = batchRecords[index].batchReocord.batchNumber;
+                                this.batchNumbers.push(batch);
+                                if(batchRecords[index].serialNumbersAssociatedToBatch 
+                                    && batchRecords[index].serialNumbersAssociatedToBatch.length > 0) {
+                                    this.batchToSerialNumsMap[batch] = batchRecords[index].serialNumbersAssociatedToBatch;
+                                }
+                            }
+                            this.batchNumbers = this.batchNumbers.sort();
+                            this.currentSelectedBatchIndex = this.currentSelectedBatchIndex ? this.currentSelectedBatchIndex : 0;
+                            this.currentSelectedBatch = this.batchList[this.currentSelectedBatchIndex];
+                            if(this.workOrderSerializable) {
+                                this.setCurrentBatchSerialNumbers();
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    doBatchValidation() {
+        if(this.isNullOrEmpty(this.currentSelectedBatch.batchNumber)) {
+            let preventionMsg = "Need to create a batch" //TODO: Change the message to an appropriate vari message
+            this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if(this.isNullOrEmpty(this.currentSelectedBatch.quantity)) {
+            let preventionMsg = "The working qunatity can not be zero or empty"; //TODO: Change with appropriate msg PREVENT-UM-0578 (possible case, no requirement statement)
+            this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if(this.currentSelectedBatch.quantity >  (this.orderQty - this.totalBatchQty)) {
+            let preventionMsg = this.getVariMessage("REMAINING_WORKING_QUANTITY_CAN_NOT_BE_GREATER");
+            preventionMsg = preventionMsg.replace("%1%",(this.orderQty - this.totalBatchQty));
+            this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK)
+            .then( () => {
+                this.currentSelectedBatch.quantity = this.orderQty - this.totalBatchQty;
+            });
+            return false;
+        }
+        return true;
     }
 }
 
