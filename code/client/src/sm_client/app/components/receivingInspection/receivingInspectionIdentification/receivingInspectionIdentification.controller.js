@@ -1947,11 +1947,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     canAddOrRemoveTraceability() {
         //nontraceable button should always be avaliable
-        return ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
+        return (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" && ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true));
     }
 
     canAddOrRemoveSerial() {
-        return true;
+        return this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W";
     }
 
     // Change size based on Admin UI Pan open/close

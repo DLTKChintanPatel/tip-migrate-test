@@ -1,4 +1,4 @@
-// LINT_TAG 8F314A2FB92FC1C293277BD5AF4833EE34EAC20A2D71B7EBA36C2D63A73C1654
+// LINT_TAG 2785F6C5B08703986FCAF09DBD963D10495B42F3373CF97D23A737EBBD8687B4
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -412,6 +412,9 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                     } else {
                         this.warningMessage = data_.data.message;
                         angular.element('#defectLocationToDefectRelWarningModal').modal('show');
+                    }
+                    if (!this.multiSelectProgramFindForm) {
+                        this.setParamOnError();
                     }
                 } else {
                     if (this.multiSelectDefectCodeFindForm) {

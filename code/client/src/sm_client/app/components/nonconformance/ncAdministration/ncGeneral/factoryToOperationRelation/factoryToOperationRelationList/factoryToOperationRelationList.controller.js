@@ -1,4 +1,4 @@
-// LINT_TAG 945A6B0046A1B6F1EB841713752CEE941CFF047813827127ACEC3EF5A70FC2C8
+// LINT_TAG 4DEEAC1E985FD7AD8280E565B00D29D71AE0E9BEB3DDC8BF16B1B8A85480B218
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -41,7 +41,6 @@ class factoryToOperationRelationListController extends factoryToOperationRelatio
         this.activate();
     }
 
-
     activate() {
         if (this.domain.factoryList) {
             this.factoryListGridData = this.domain.factoryList;
@@ -61,8 +60,10 @@ class factoryToOperationRelationListController extends factoryToOperationRelatio
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && self.domain.selectedFactory == null) {
                 e.component.selectRowsByIndexes(0);
@@ -70,12 +71,11 @@ class factoryToOperationRelationListController extends factoryToOperationRelatio
                 self.domain.selectedFactory = (self.domain.factoryList && self.domain.factoryList.length > 0) ? self.domain.factoryList[0] : {};
                 self.getFactoryData(self.domain.selectedFactory, false);
             } else {
-               // if (self.domain.factoryList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.factoryList.indexOf(self.domain.selectedFactory));
-                    self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(self.domain.selectedFactory);
-                    self.domain.selectedFactory = self.domain.factoryList[self.domain.factoryList.indexOf(self.domain.selectedFactory)];
+                // if (self.domain.factoryList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.factoryList.indexOf(self.domain.selectedFactory));
+                self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(self.domain.selectedFactory);
+                self.domain.selectedFactory = self.domain.factoryList[self.domain.factoryList.indexOf(self.domain.selectedFactory)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -96,19 +96,19 @@ class factoryToOperationRelationListController extends factoryToOperationRelatio
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.FACTORY_CODE
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "caption":   lang.FACTORY_CODE
             },
-			{
-                alignment: 'center',
-                dataField: 'factoryDesc',
-                caption: lang.DESCRIPTION
-            }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'factoryDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

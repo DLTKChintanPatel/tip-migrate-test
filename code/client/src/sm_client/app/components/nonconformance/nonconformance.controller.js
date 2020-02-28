@@ -1,4 +1,4 @@
-// LINT_TAG C69B61B1E2571B4C2EF8DB4A02844582F0EE09AEFE324767ADB441DBE645774E
+// LINT_TAG 7807526671AA48F555EDC26FF118C8208FA7474D9EC99EC443A94D65F33B18D2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -80,6 +80,7 @@ class NonconformanceController extends ComponentController {
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
+        this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
 
         // this.setReassignButton();
         this.splitGridContainer = 'splitGridContainer';
@@ -107,6 +108,10 @@ class NonconformanceController extends ComponentController {
 
     getUserHasEditAccess(thisScope) {
         return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E');
+    }
+
+    getUserHasViewAccess(thisScope) {
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcType372) && thisScope.userData.menuAccessMap.NCfrmNcType372.accessType == 'V');
     }
 
     savePreviousState() {
@@ -1871,7 +1876,7 @@ class NonconformanceController extends ComponentController {
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
             this.domain.previousState = null;
-        } else if (this.domain.stateToReturn) {
+        } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
             let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
             let stateToGo = this.domain.stateToReturn;
             this.$state.go(stateToGo, params);
@@ -1880,9 +1885,30 @@ class NonconformanceController extends ComponentController {
             this.domain.siState = null;
         } else {
             if (this.domain.getNcData().ncRecord.modLinkFrom == "NC") {
-                let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };
-                let stateToGo = 'app.nonconformance.ncidentification';
-                this.$state.go(stateToGo, params);
+                let request = {
+                    "loginId":        this.userData.loginId,
+                    "businessUnit":   this.userData.businessUnit,
+                    "ncsn":           this.domain.getNcData().ncRecord.modLinkSn,
+                    "isNcViewOnly":   false,
+                    "securityGroups": this.userData.securityGroups,
+                };
+                this.nonconformanceservice.getNcRecord(request)
+                    .then(data => {
+                        if (!data.message || data.messageType === 'INFO') {
+                            this.domain.setNcData(data);
+                            this.domain.setNcType(this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType());
+                            this.domain.ncTypeObject = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
+                            this.setHeaderInfo( this.domain.getNcData().ncRecord, this );
+                            this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
+                            let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };
+                            //let stateToGo = 'app.nonconformance.ncidentification';
+                            let stateToGo = 'app.nonconformance.ncdisposition';
+                            this.$state.go(stateToGo, params, { "reload": stateToGo });
+                            this.domain.stateToReturn = null;
+                            this.domain.previousState = null;
+                            this.domain.siState = null;
+                        }
+                    });
             } else if (this.domain.getNcData().ncRecord.modLinkFrom == "CH") {
                 let params = { 'chsn': this.domain.getNcData().ncRecord.modLinkSn };
                 let stateToGo = 'app.complainthandling.chidentification';

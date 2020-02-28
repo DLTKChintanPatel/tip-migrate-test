@@ -1,4 +1,4 @@
-// LINT_TAG EFDCE0DD570017070E6AFF46464212A2421D8C23933D26FAC1B5854D71B17F9A
+// LINT_TAG 2E011E6840E275106FB23F0E4E406078DED791715C9F439299C3A27605001C75
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -915,6 +915,7 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse) || (element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')));
         }
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessNcType;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
@@ -1198,7 +1199,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     isRequired ( element, value, message ) {
         $log.info( "isValidField" );
-        if ( this.lookUpUIElementById[element].isRequired && this.isNullOrEmpty( value ) ) {
+        if ( this.lookUpUIElementById[element].isRequired && (((typeof value != 'string') && this.isNullOrEmpty( value )) || ((typeof value == 'string') && this.isNullOrEmpty( this.stripTagsAndWhitespaceFromHTML(value) )) )) {
             this.lookUpUIElementById[element].drawRedBorder = true;
             this.warningMessage = message + ": " + this.ncLineItem.ncLetter;
             this.focusId = element;
@@ -1344,7 +1345,7 @@ class ncDiscrepancyController extends NonconformanceController {
             if ( this.isRequired( "ncDesc", this.ncLineItem.ncDesc, this.vari[0].NC_DISC_DESC_NOT_ENTERED ) ) {
                 deferred.reject( "nclines validation failed" );
                 return;
-            } else if ( this.ncType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty( this.ncLineItem.ncDesc ) ) {
+            } else if ( this.ncType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty( this.stripTagsAndWhitespaceFromHTML(this.ncLineItem.ncDesc) ) ) {
                 if ( !this.userClickedOkayForNcDescWarning.includes( index ) ) {
                     this.lookUpUIElementById.ncDesc.drawRedBorder = true;
                     this.warningMessage = this.vari[0].NC_DESC_NOT_ENTERED + ": " + this.ncLineItem.ncLetter;
@@ -1363,7 +1364,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 if ( this.isRequired( "ncInvestigation", this.ncLineItem.ncInvestigation, this.vari[0].NC_INVEST_REQUIRED ) ) {
                     deferred.reject( "nclines validation failed" );
                     return;
-                } else if ( this.ncType.mustEnterInvestigation == "M" && this.isNullOrEmpty( this.ncLineItem.ncInvestigation ) ) {
+                } else if ( this.ncType.mustEnterInvestigation == "M" && this.isNullOrEmpty( this.stripTagsAndWhitespaceFromHTML(this.ncLineItem.ncInvestigation) ) ) {
                     if ( !this.userClickedOkayForNcInvestWarning.includes( index ) ) {
                         this.lookUpUIElementById.ncInvestigation.drawRedBorder = true;
                         this.warningMessage = this.vari[0].NC_INVEST_NOT_ENTERED + ": " + this.ncLineItem.ncLetter;

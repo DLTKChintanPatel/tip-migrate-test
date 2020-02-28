@@ -1,4 +1,4 @@
-// LINT_TAG D399F093EFD80114183CC8C48A0017A73BFA1C102ACC34756D8FD6C3D5B3093
+// LINT_TAG 559FB1268B42CE054A749F0410A860846EF89CAD201C3E53F5766D4BF89FA10A
 /**
  * Base controller class
  */
@@ -1648,6 +1648,14 @@ class ComponentController {
             memoText = wrapped.html();
             $log.info( 'Modified text with Head and Body removed :' + memoText );
             return memoText;
+        } else {
+            return memoText;
+        }
+    }
+
+    stripTagsAndWhitespaceFromHTML ( memoText ) {
+        if (memoText) {
+            return memoText.replace(/<\/?[^>]+(>|$)/g, "").trim();
         } else {
             return memoText;
         }

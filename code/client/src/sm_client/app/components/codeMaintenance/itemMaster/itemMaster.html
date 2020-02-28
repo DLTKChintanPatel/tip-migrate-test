@@ -13,7 +13,7 @@
                 <div class="col-md-5 col-sm-5">
                     <button ng-if="vm.domain.selectedListRow.partIsOnHold == 'F'" ng-disabled="vm.userData.consolidatedSecurityGroup.allowPartHoldRelease == 'F' || vm.domain.accessType != 'E' || !vm.domain.selectedListRow || vm.userData.businessUnit != vm.domain.selectedListRow.businessUnit  || !(vm.domain.selectedListRow.gitemMasterPk > 0) || vm.domain.selectedListRow.RStatus == 'I'" class="btn btn-default"  ng-click="vm.holdPart()">{{vm.vari[0].HOLD_PART}}</button>
                     <button ng-if="vm.domain.selectedListRow.partIsOnHold == 'T'" ng-disabled="vm.userData.consolidatedSecurityGroup.allowPartHoldRelease == 'F' || vm.domain.accessType != 'E' || !vm.domain.selectedListRow || vm.userData.businessUnit != vm.domain.selectedListRow.businessUnit  || !(vm.domain.selectedListRow.gitemMasterPk > 0) || vm.domain.selectedListRow.RStatus == 'I'" class="btn btn-default"  ng-click="vm.saveItemControlData(null, 'RELEASE')">{{vm.vari[0].RELEASE_PART}}</button>
-                    <button ng-disabled="vm.domain.accessType != 'E' || !vm.domain.selectedListRow ||  !(vm.domain.selectedListRow.gitemMasterPk > 0) || vm.domain.selectedListRow.RStatus != 'I' " class="btn btn-default"  ng-click="vm.activateRecord()">{{vm.vari[0].ACTIVATE}}</button>
+                    <button ng-disabled="vm.domain.accessType != 'E' || !vm.domain.selectedListRow ||  !(vm.domain.selectedListRow.gitemMasterPk > 0) || vm.domain.selectedListRow.RStatus != 'I' " ng-hide="vm.domain.selectedListRow.RStatus != 'I'" class="btn btn-default"  ng-click="vm.activateRecord()">{{vm.vari[0].REACTIVATE}}</button>
                 </div>
             </div>
             <div class="row margin-btn-rows">

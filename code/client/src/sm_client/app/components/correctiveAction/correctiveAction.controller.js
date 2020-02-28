@@ -50,6 +50,7 @@ class CorrectiveActionController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.getSubscriptionIdentifiers();
         this.domain.pwadminLoaded = this.getPwadmin();
+        this.domain.userHasViewAccessCaType = this.getUserHasViewAccess(this);
         this.setReassignButton();
 
         if ( !this.vari ) {
@@ -74,6 +75,10 @@ class CorrectiveActionController extends ComponentController {
                 this.springlogout();
             }
         } );
+    }
+
+    getUserHasViewAccess(thisScope) {
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.CAfrmCaType416) && thisScope.userData.menuAccessMap.CAfrmCaType416.accessType == 'V');
     }
 
     /**Load custom element in screen */

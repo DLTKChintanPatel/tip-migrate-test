@@ -31,17 +31,20 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowCreate()" ng-click="vm.createRouting()" >
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.allowCreate()" ng-click="vm.createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.domain.selectedRouting || !vm.allowDelete() || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-click="vm.requestDelete()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.domain.selectedRouting || !vm.allowDelete() || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-click="vm.requestDelete()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.requestSave()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.requestSave()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.cancelRouting()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-hide="vm.domain.routingData.routeCode.rstatus != 'I'" ng-click="vm.reactivateRouting()">
+                    {{vm.vari[0].REACTIVATE}}
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}" ng-disabled="!vm.domain.selectedRouting" ng-click="vm.openAuditHistory()">
                     <i class="glyphicon glyphicon-download-alt noMargin"></i>

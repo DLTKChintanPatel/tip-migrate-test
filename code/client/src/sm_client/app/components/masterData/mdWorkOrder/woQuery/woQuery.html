@@ -159,11 +159,25 @@
                 </span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="taskName">{{vm.vari[0].TASK}}</label>
+                <input type="text" maxlength="60" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.dataObject.taskName">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdBOMConfigID">{{vm.vari[0].BOM_CONF_ID}}</label>
                 <input class="form-control   input-sm" ng-model="vm.dataObject.mdBOMConfigID" capitalize="true">
             </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="planningGroup">{{vm.vari[0].PLANNING_GROUP}}</label>
+                <input type="text" maxlength="30" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.dataObject.planningGroup">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="priority">{{vm.vari[0].PRIORITY}}</label>
+                <select ng-model="vm.dataObject.priority" class="form-control input-sm"
+                    ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"></select>
+            </div>
         </div>
-
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdProductGroup">{{vm.vari[0].PRODUCT_GROUP}}</label>
@@ -233,21 +247,7 @@
                 <input type="number" class="form-control input-sm" ng-model="vm.dataObject.mdTotalIncurCost">
             </div>
         </div>
-        <div class="row">
-                <div class="col-sm-12 col-md-4 col-lg-4">
-                    <label for="taskName">{{vm.vari[0].TASK_NAME}}</label>
-                    <input type="text" maxlength="60" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.dataObject.taskName">
-                </div>
-                <div class="col-sm-12 col-md-4 col-lg-4">
-                    <label for="planningGroup">{{vm.vari[0].PLANNING_GROUP}}</label>
-                    <input type="text" maxlength="30" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.dataObject.planningGroup">
-                </div>
-                <div class="col-sm-12 col-md-4 col-lg-4">
-                    <label for="priority">{{vm.vari[0].PRIORITY}}</label>
-                    <select ng-model="vm.dataObject.priority" class="form-control input-sm"
-                        ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"></select>
-                </div>
-            </div>
+        
         <div class="grooveBorder row" style="margin-top: 10px;">
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">

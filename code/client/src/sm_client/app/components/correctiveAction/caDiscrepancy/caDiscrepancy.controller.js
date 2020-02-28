@@ -1,4 +1,4 @@
-// LINT_TAG 1650BC418495004AE8A0EA142B2A6DD4AEB0B630C1271B56E225B70630453FC7
+// LINT_TAG 2D2FDF2764FEFE48734B7415150494592C45DD87A3B1B1E740058C0DA7CB5376
 
 'use strict';
 import $log from 'hlog';
@@ -722,6 +722,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
     bindDataToScreen () {
         this.caDiscrepancyData = this.domain.getCaData();
+        this.loadContainmentTexts();
         // this.caLineItem = this.caDiscrepancyData.calineD[0];
         this.caLineItem = this.getCALine( 'A' );
         // this.formatDate();
@@ -760,6 +761,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
@@ -921,6 +923,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                                     }
                                     if (!this.caLineItem.riskInitiated) {
                                         this.caDiscrepancyData.calineD = data.caLineDList;
+                                        this.loadContainmentTexts();
                                         this.caLineItem = this.getCALine( this.getLetterFromNumber( this.scope.currentNumber ) );
                                         this.updateViewsSave();
                                     } else {
@@ -1211,6 +1214,35 @@ class caDiscrepancyController extends CorrectiveActionController {
 
         if ( this.caLineItem.isRiskTextRevised == 'T' ) {
             this.domain.setMemoText( this.caLineItem.riskMtsn, this.caLineItem.riskAssessmentText );
+        }
+    }
+
+    loadContainmentTexts () {
+        if (this.caDiscrepancyData.calineD) {
+            for (let item of this.caDiscrepancyData.calineD) {
+                let containmentMemoReqDto = {
+                    "moduleType":   "CA",
+                    "rStatus":      "A",
+                    "mtsn":         item.containMtsn,
+                    "businessUnit": this.userData.businessUnit
+                };
+
+                if (containmentMemoReqDto.mtsn != null && containmentMemoReqDto.mtsn != 0) {
+                    let coMemoText = this.domain.getMemoText(containmentMemoReqDto.mtsn);
+
+                    if (coMemoText != null) {
+                        item.containmentText = coMemoText;
+                    } else {
+                        this.caDiscrepancyService.getMemoText(containmentMemoReqDto)
+                            .then(data => {
+                                item.containmentText = data.text;
+                                this.domain.setMemoText(containmentMemoReqDto.mtsn, data.text);
+                            });
+                    }
+                } else {
+                    this.caLineItem.containmentText = '';
+                }
+            }
         }
     }
 
@@ -1557,7 +1589,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         self.warningYesNoMessage = '';
         let caType = self.caData.caTypes;
         for ( let i = 0; i < self.caDiscrepancyData.calineD.length; i++ ) {
-            if ( self.lookUpUIElementById.containmentText.isRequired && (self.isZeroNullOrEmpty( self.caDiscrepancyData.calineD[i].containMtsn ) && self.isZeroNullOrEmpty(self.caLineItem.containmentText))) {
+            if ( self.lookUpUIElementById.containmentText.isRequired && (self.isZeroNullOrEmpty( this.stripTagsAndWhitespaceFromHTML(self.caDiscrepancyData.calineD[i].containmentText) ) && self.isZeroNullOrEmpty(this.stripTagsAndWhitespaceFromHTML(self.caLineItem.containmentText)))) {
             // if(self.lookUpUIElementById["containmentText"].isRequired && self.isZeroNullOrEmpty(self.caLineItem.containmentText)){
                 self.warningMessage = self.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
             } else if ( self.lookUpUIElementById.riskAssessmentLevel.isRequired && self.isZeroNullOrEmpty( self.caDiscrepancyData.calineD[i].riskAssessmentLevel ) ) {
@@ -1576,9 +1608,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                 self.warningMessage = self.vari[0].PROCESS_CODE_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
             } else if ( !self.caDiscrepancyData.calineD[i].defectLocation && self.lookUpUIElementById.defectLocation.isRequired ) {
                 self.warningMessage = self.vari[0].DEFECT_LOC_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
-            } else if ( !self.caDiscrepancyData.calineD[i].descriptionText && caType.mustEnterDiscrepancyDesc == "P" ) {
+            } else if ( !this.stripTagsAndWhitespaceFromHTML(self.caDiscrepancyData.calineD[i].descriptionText) && caType.mustEnterDiscrepancyDesc == "P" ) {
                 self.warningMessage = self.vari[0].CA_DESC_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
-            } else if ( !self.caDiscrepancyData.calineD[i].descriptionText && caType.mustEnterDiscrepancyDesc == "M" && (!self.acceptedDescFailLetterList || !(self.acceptedDescFailLetterList.indexOf(self.caDiscrepancyData.calineD[i].caLetter) > -1))) {
+            } else if ( !this.stripTagsAndWhitespaceFromHTML(self.caDiscrepancyData.calineD[i].descriptionText) && caType.mustEnterDiscrepancyDesc == "M" && (!self.acceptedDescFailLetterList || !(self.acceptedDescFailLetterList.indexOf(self.caDiscrepancyData.calineD[i].caLetter) > -1))) {
                 self.warningYesNoMessage = self.vari[0].CA_DESC_EMPTY_YES_NO;
                 self.warningYesNoMessage = self.warningYesNoMessage.replace("%1%", self.caDiscrepancyData.calineD[i].caLetter);
                 self.descValidFailedLetter = self.caDiscrepancyData.calineD[i].caLetter;
