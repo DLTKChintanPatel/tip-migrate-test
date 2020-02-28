@@ -1,4 +1,4 @@
-// LINT_TAG D9340856DA7DEEE4C498F4241A8D8A8BDB15967C514E779CE562CE0E9C7FD831
+// LINT_TAG 770F22DBDAFE7AE8C75F5C48C7E31729B510FB441B58AA250925F1A689BD73E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3215,145 +3215,64 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
         return  response;
     }
-
+    
     @Override
     public Boolean processAgentPersonnel(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
-        final String viewName = "TIPQA_PERSONNEL_V";
-        final String tableName = "PERSONNEL";
+        
         List<AgentLogDTO> logs = new ArrayList<>();
-        DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-        if(agentOptions.companyID.isEmpty()) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel filter 'companyID' is empty");
-            return false;
-        }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent Personnel ");
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+        GHostTableDates hostDateObj = null; 
         Date lastRan = null;
-        lastRan = hostDateObj.getDateModified();
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("select * from ");
-        sql.append(viewName);
-        sql.append(" where HOST_ORGANIZATION IN (:companyIdFilter) ");
-        if ( (agentOptions.organizationID != null) && (!agentOptions.organizationID.isEmpty())) {
-            sql.append(" AND ORG_ID IN (:orgIdFilter) ");
-        }
-        if(!isNull(lastRan)) {
-            /*TODO WHAT TIME_STAMP SHOULD BE USED*/
-            sql.append(" and (EMPL_TIME_STAMP > :lastRan)  ");
-        }
         Date hostRecordDate = null;
         Date currentDate = null;
+        
         SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
         if(!isNull(sessionFactoryDeltek)) {
-            Session session = sessionFactoryDeltek.openSession();
             try {
-                SQLQuery query = session.createSQLQuery(sql.toString());
-
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent Personnel ");
+                final String viewName = "TIPQA_PERSONNEL_V";
+                final String tableName = "PERSONNEL";
                 Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
 
                 if (!isMainViewPresent) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel View: " + viewName + " is missing", logs);
                     return false;
                 }
-
-                query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
-                if ( (agentOptions.organizationID != null) && (!agentOptions.organizationID.isEmpty())) {
-                    query.setParameterList("orgIdFilter", agentOptions.organizationID.split(";"));
+ 
+                DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+                if(agentOptions.companyID.isEmpty()) {
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel filter 'companyID' is empty");
+                    return false;
                 }
-                if (!isNull(lastRan)) {
-                    String lastRanString = lastRunDateFormat.format(lastRan);
-                    query.setParameter("lastRan", lastRanString);
-                } else {
+                hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+                lastRan = hostDateObj.getDateModified();
+                
+                List<Object[]> hostPersonnel = interfaceDeltekToTipQaDAO.getPersonnelData(viewName, lastRan, agentOptions, sessionFactoryDeltek);
+                
+                if (isNull(lastRan)) {
                     lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
                 }
                 currentDate = lastRan;
-                List<Object[]> hostPersonnel = query.list();
+                
                 for(Object[] queryResult : hostPersonnel) {
-                    StgPersonnel stgPersonnel = new StgPersonnel();
-                    hostRecordDate = (Date) queryResult[0];
-                    stgPersonnel.generateDefaultValues(agentInfo);
-                    stgPersonnel.setDfltBusinessUnit(agentInfo.getBusinessUnit());
-                    stgPersonnel.setTmAcRecord("T");
-                    stgPersonnel.setShowStatus("F");
-                    stgPersonnel.setReceiveAmEmail("F");
-                    stgPersonnel.setReceiveCaEmail("F");
-                    stgPersonnel.setReceiveChEmail("F");
-                    stgPersonnel.setReceiveDmEmail("F");
-                    stgPersonnel.setReceiveNcEmail("F");
-                    stgPersonnel.setReceiveTmEmail("F");
-                    stgPersonnel.setReceiveSprEmail("F");
-                    stgPersonnel.setReceiveRiEmail("F");
-                    stgPersonnel.setReceiveGtEmail("F");
-
-                    stgPersonnel.setTmAcRecord((String) queryResult[3]);
-                    stgPersonnel.setValidDl("F");
-                    stgPersonnel.setDevPlanCreated("F");
-                    stgPersonnel.setPersonnelId((String) queryResult[4]);
-                    stgPersonnel.setFirstname((String) queryResult[5]);
-                    stgPersonnel.setMiddleInitial((String) queryResult[6]);
-                    stgPersonnel.setLastname((String) queryResult[7]);
-                    stgPersonnel.setEmail((String) queryResult[8]);
-                    stgPersonnel.setDateHired((Date) queryResult[9]);
-                    stgPersonnel.setPhone((String) queryResult[10]);
-                    stgPersonnel.setPhoneExtension((String) queryResult[11]);
-                    stgPersonnel.setPersonnelType((String) queryResult[12]);
-                    stgPersonnel.setPersonnelClass((String) queryResult[13]);
-                    stgPersonnel.setLoginid((String) queryResult[14]);
-
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Personnel Record: Personnel Type: " + stgPersonnel.getPersonnelType(),logs);
-
+                            "Personnel Record: Personnel Id: " + (String) queryResult[4],logs);
+                    hostRecordDate = (Date) queryResult[0];
+                    
+                    StgPersonnel stgPersonnel = interfaceDeltekToTipQaDAO.getStgPersonnelObject(queryResult, agentInfo);
                     response = stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, true, logId, agentInfo, logs);
-                    if(hostRecordDate.after(currentDate)) {
-                        currentDate = hostRecordDate;
-                    }
-                }
-                for(Object[] queryResult: hostPersonnel) {
-                    StgPersonnelBum stgPersonnelBum = new StgPersonnelBum();
-                    hostRecordDate = (Date) queryResult[0];
-                    stgPersonnelBum.setrStatus("A");
-                    stgPersonnelBum.setTransType("A");
-                    stgPersonnelBum.setBusinessUnit(agentInfo.getBusinessUnit());
-                    stgPersonnelBum.setAcAllowBuAccess((queryResult[16].equals("A")) ? "T" : "F");
-                    stgPersonnelBum.setTmAllowBuAccess((queryResult[16].equals("A")) ? "T" : "F");
-                    stgPersonnelBum.setTmSupervisor((String) queryResult[17]);
-                    stgPersonnelBum.setDeptNum((String) queryResult[18]);                   
-                    stgPersonnelBum.setInstructor("F");
-                    stgPersonnelBum.setDeptNum((String) queryResult[18]);
-                    stgPersonnelBum.setLoginid((String) queryResult[14]);
-                    stgPersonnelBum.setInstructor("F");
-                    stgPersonnelBum.setShowPartCost("F");
-                    stgPersonnelBum.setProjectAccess("D");
-                    stgPersonnelBum.setPrintPartCost("F");
-                    stgPersonnelBum.setAcTrace("F");
-                    stgPersonnelBum.setAmTrace("F");
-                    stgPersonnelBum.setCaTrace("F");
-                    stgPersonnelBum.setChTrace("F");
-                    stgPersonnelBum.setDmTrace("F");
-                    stgPersonnelBum.setGtTrace("F");
-                    stgPersonnelBum.setIpTrace("F");
-                    stgPersonnelBum.setNcTrace("F");
-                    stgPersonnelBum.setPsTrace("F");
-                    stgPersonnelBum.setRiTrace("F");
-                    stgPersonnelBum.setSnTrace("F");
-                    stgPersonnelBum.setSpcTrace("F");
-                    stgPersonnelBum.setSrTrace("F");
-                    stgPersonnelBum.setTmTrace("F");
-                    stgPersonnelBum.setSprTrace("F");
-                    stgPersonnelBum.setSfeTrace("F");
-                    stgPersonnelBum.setPersonnelId((String) queryResult[4]);
-
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Personnel Record: Personnel Dept Num: " + stgPersonnelBum.getDeptNum(),logs);
-
+                    
+                    StgPersonnelBum stgPersonnelBum = interfaceDeltekToTipQaDAO.getStgPersonnelBumObject(queryResult, agentInfo);
                     response = stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum, true, logId, agentInfo, logs);
+                    
                     if(hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }
                 }
+            
             } catch (Exception e) {
+                logger.error("InterfaceDeltekToTipQaDAO.processAgentPersonnel Exception ", e);                
                 String stackTrace =  AgentUtil.getStackTraceMessage(e);
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                         "InterfaceDeltekToTipQaDAO.processAgentPersonnel Exception: " + e.getMessage(),logs, stackTrace);
@@ -3361,7 +3280,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 agentLog.pushAgentLog(logs, true);
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Personnel");
-                session.close();
+                
             }
         }
         return  response;

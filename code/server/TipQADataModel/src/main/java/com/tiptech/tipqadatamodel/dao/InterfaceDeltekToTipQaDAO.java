@@ -1,4 +1,4 @@
-// LINT_TAG 98274D0E6947B2D1C726F15B3993A64FA17E6F805212DD240DC5353D254DF735
+// LINT_TAG D96F8067F4DAE8A314DCFE9B7F2CEE2DE99536230D1369EB1F621DE24AE26497
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -257,6 +257,68 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         return departmentRecords;
     }
 
+String getSelectedColumnsForPersonnel() {
+        String columns = " ";
+               columns += "EMPL_TIME_STAMP,";  //0
+               columns += "PHONE_TIME_STAMP,";
+               columns += "LAB_TIME_STAMP,";
+               columns += "TM_AC_RECORD,";
+               columns += "PERSONNEL_ID,";   // 4
+               columns += "FIRSTNAME,";
+               columns += "MIDDLE_INITIAL,";
+               columns += "LASTNAME,";
+               columns += "EMAIL,";         //8
+               columns += "DATE_HIRED,";
+               columns += "PHONE,";
+               columns += "PHONE_EXTENSION,";
+               columns += "PERSONNEL_TYPE,"; //12
+               columns += "PERSONNEL_CLASS,";
+               columns += "LOGINID,";
+               columns += "HOST_ORGANIZATION,";
+               columns += "R_STATUS,";
+               columns += "SUPERVISOR,";
+               columns += "DEPT_NUM,";
+               columns += "ORG_ID";         //19
+        return columns;
+    }
+
+    public List<Object[]> getPersonnelData(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
+        List<Object[]> personnelData = new ArrayList();
+        Session session = null;
+
+        try{
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select ");
+            sql.append(getSelectedColumnsForPersonnel());
+            sql.append( " from ");
+            sql.append(viewName);
+            sql.append(" where HOST_ORGANIZATION IN (:companyIdFilter) ");
+            if ( (agentOptions.organizationID != null) && (!agentOptions.organizationID.isEmpty())) {
+                sql.append(" AND ORG_ID IN (:orgIdFilter) ");
+            }
+            if(!isNull(lastRan)) {
+                sql.append(" and (EMPL_TIME_STAMP > :lastRan)  ");
+            }
+            session = sessionFactoryDeltek.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
+            if (!isNull(lastRan)) {
+                String lastRanString =  lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            if ( (agentOptions.organizationID != null) && (!agentOptions.organizationID.isEmpty())) {
+                    query.setParameterList("orgIdFilter", agentOptions.organizationID.split(";"));
+            }
+            personnelData = query.list();
+            
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+         return personnelData;
+    }
+    
     public List<Object[]> getASLData(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
         List<Object[]> aslData = new ArrayList();
         Session session = null;
@@ -346,4 +408,83 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
          return customerSiteData;
     }
+    public StgPersonnel getStgPersonnelObject(Object[] queryResult, AgentInfoDTO agentInfo) throws Exception {
+        StgPersonnel stgPersonnel = new StgPersonnel();
+        try {
+
+            stgPersonnel.generateDefaultValues(agentInfo);
+            stgPersonnel.setDfltBusinessUnit(agentInfo.getBusinessUnit());
+            stgPersonnel.setTmAcRecord("T");
+            stgPersonnel.setShowStatus("F");
+            stgPersonnel.setReceiveAmEmail("F");
+            stgPersonnel.setReceiveCaEmail("F");
+            stgPersonnel.setReceiveChEmail("F");
+            stgPersonnel.setReceiveDmEmail("F");
+            stgPersonnel.setReceiveNcEmail("F");
+            stgPersonnel.setReceiveTmEmail("F");
+            stgPersonnel.setReceiveSprEmail("F");
+            stgPersonnel.setReceiveRiEmail("F");
+            stgPersonnel.setReceiveGtEmail("F");
+
+            stgPersonnel.setTmAcRecord((String) queryResult[3]);
+            stgPersonnel.setValidDl("F");
+            stgPersonnel.setDevPlanCreated("F");
+            stgPersonnel.setPersonnelId((String) queryResult[4]);
+            stgPersonnel.setFirstname((String) queryResult[5]);
+            stgPersonnel.setMiddleInitial((String) queryResult[6]);
+            stgPersonnel.setLastname((String) queryResult[7]);
+            stgPersonnel.setEmail((String) queryResult[8]);
+            stgPersonnel.setDateHired((Date) queryResult[9]);
+            stgPersonnel.setPhone((String) queryResult[10]);
+            stgPersonnel.setPhoneExtension((String) queryResult[11]);
+            stgPersonnel.setPersonnelType((String) queryResult[12]);
+            stgPersonnel.setPersonnelClass((String) queryResult[13]);
+            stgPersonnel.setLoginid((String) queryResult[14]);
+            
+        } finally {
+            
+        }
+        return stgPersonnel;
+     }
+    public StgPersonnelBum getStgPersonnelBumObject(Object[] queryResult, AgentInfoDTO agentInfo) throws Exception {
+        StgPersonnelBum stgPersonnelBum = new StgPersonnelBum();
+        try {
+
+            stgPersonnelBum.setrStatus("A");
+            stgPersonnelBum.setTransType("A");
+            stgPersonnelBum.setBusinessUnit(agentInfo.getBusinessUnit());
+            stgPersonnelBum.setAcAllowBuAccess((queryResult[16].equals("A")) ? "T" : "F");
+            stgPersonnelBum.setTmAllowBuAccess((queryResult[16].equals("A")) ? "T" : "F");
+            stgPersonnelBum.setTmSupervisor((String) queryResult[17]);
+            stgPersonnelBum.setDeptNum((String) queryResult[18]);                   
+            stgPersonnelBum.setInstructor("F");
+            stgPersonnelBum.setDeptNum((String) queryResult[18]);
+            stgPersonnelBum.setLoginid((String) queryResult[14]);
+            stgPersonnelBum.setInstructor("F");
+            stgPersonnelBum.setShowPartCost("F");
+            stgPersonnelBum.setProjectAccess("D");
+            stgPersonnelBum.setPrintPartCost("F");
+            stgPersonnelBum.setAcTrace("F");
+            stgPersonnelBum.setAmTrace("F");
+            stgPersonnelBum.setCaTrace("F");
+            stgPersonnelBum.setChTrace("F");
+            stgPersonnelBum.setDmTrace("F");
+            stgPersonnelBum.setGtTrace("F");
+            stgPersonnelBum.setIpTrace("F");
+            stgPersonnelBum.setNcTrace("F");
+            stgPersonnelBum.setPsTrace("F");
+            stgPersonnelBum.setRiTrace("F");
+            stgPersonnelBum.setSnTrace("F");
+            stgPersonnelBum.setSpcTrace("F");
+            stgPersonnelBum.setSrTrace("F");
+            stgPersonnelBum.setTmTrace("F");
+            stgPersonnelBum.setSprTrace("F");
+            stgPersonnelBum.setSfeTrace("F");
+            stgPersonnelBum.setPersonnelId((String) queryResult[4]);
+
+        } finally {
+            
+        }
+        return stgPersonnelBum;
+     }
 }
