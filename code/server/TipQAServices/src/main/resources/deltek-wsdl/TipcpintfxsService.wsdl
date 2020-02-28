@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<WL5G3N2:definitions name="TipcpintfxsServiceDefinitions" targetNamespace="http://www.deltek.com/enterprise/integration/ws/tipcpintfxs" xmlns="" xmlns:WL5G3N0="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:WL5G3N1="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:WL5G3N2="http://schemas.xmlsoap.org/wsdl/" xmlns:WL5G3N3="http://www.deltek.com/enterprise/integration/ws/tipcpintfxs" xmlns:WL5G3N4="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy">
+  <WL5G3N0:Policy WL5G3N1:Id="AuthCustom.xml">
+    <sp:SupportingTokens xmlns:sp="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702">
+      <wsp:Policy>
+        <sp:UsernameToken sp:IncludeToken="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702/IncludeToken/AlwaysToRecipient">
+          <wsp:Policy>
+            <sp:WssUsernameToken10/>
+          </wsp:Policy>
+        </sp:UsernameToken>
+      </wsp:Policy>
+    </sp:SupportingTokens>
+  </WL5G3N0:Policy>
+  <wsp:UsingPolicy WL5G3N2:Required="true"/>
+  <WL5G3N2:types>
+    <xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="java:com.deltek.enterprise.system.serverapi.remoteapi.integration" xmlns:WL5G3N0="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:WL5G3N1="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:WL5G3N2="http://schemas.xmlsoap.org/wsdl/" xmlns:WL5G3N3="http://www.deltek.com/enterprise/integration/ws/tipcpintfxs" xmlns:WL5G3N4="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s0="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:s1="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:s2="http://www.deltek.com/enterprise/integration/ws/tipcpintfxs" xmlns:s3="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <!--Message is an individual message inside MethodResponse-->
+      <xs:complexType name="Message">
+        <xs:sequence>
+          <!--application id that generated message -->
+          <xs:element minOccurs="1" name="AppId" nillable="true" type="xs:string"/>
+          <!--system message id -->
+          <xs:element minOccurs="1" name="MsgId" nillable="true" type="xs:string"/>
+          <!--result set id message is asociated with(if applicable) -->
+          <xs:element minOccurs="1" name="RsId" nillable="true" type="xs:string"/>
+          <!--result set column message is asociated with(if applicable) -->
+          <xs:element minOccurs="1" name="ObjectId" nillable="true" type="xs:string"/>
+          <!--currently not used-->
+          <xs:element minOccurs="1" name="MsgType" nillable="false" type="xs:int"/>
+          <!--message severity-->
+          <xs:element minOccurs="1" name="MsgSeverity" nillable="false" type="xs:int"/>
+          <!--message text-->
+          <xs:element minOccurs="1" name="MsgText" nillable="true" type="xs:string"/>
+          <!--system context line number message is asociated with(if applicable) -->
+          <xs:element minOccurs="1" name="ContextLine" nillable="false" type="xs:int"/>
+          <!--for data import methods returns in the XMLPath format result set row a particular message is associated with(if applicable) -->
+          <xs:element minOccurs="1" name="ContextXPath" nillable="false" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <!--MethodResponse is a method return data type defition-->
+      <xs:complexType name="MethodResponse">
+        <xs:sequence>
+          <!--Severity defines a highest severity code in the MethodResponse.Can be 1 - Information; 2 - Warning; 3,4 - Error -->
+          <xs:element minOccurs="1" name="Severity" nillable="false" type="xs:int"/>
+          <!--lest of messages returned by web service method -->
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="Message" nillable="true" type="java:Message" xmlns:java="java:com.deltek.enterprise.system.serverapi.remoteapi.integration"/>
+        </xs:sequence>
+      </xs:complexType>
+      <!--list of data types that define process method return objects-->
+      <xs:complexType name="Image">
+        <xs:sequence>
+          <xs:element maxOccurs="1" minOccurs="1" name="Id" nillable="false" type="xs:string"/>
+          <xs:element maxOccurs="1" minOccurs="1" name="MimeType" nillable="false" type="xs:string"/>
+          <xs:element maxOccurs="1" minOccurs="1" name="Data" nillable="false" type="xs:base64Binary"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="HTMLReportResponse">
+        <xs:sequence>
+          <xs:element minOccurs="1" name="Severity" nillable="false" type="xs:int"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="Message" nillable="true" type="java:Message" xmlns:java="java:com.deltek.enterprise.system.serverapi.remoteapi.integration"/>
+          <xs:element minOccurs="1" name="HtmlReportData" nillable="false" type="xs:string"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="Image" nillable="true" type="java:Image" xmlns:java="java:com.deltek.enterprise.system.serverapi.remoteapi.integration"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="PDFReportResponse">
+        <xs:sequence>
+          <xs:element minOccurs="1" name="Severity" nillable="false" type="xs:int"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="Message" nillable="true" type="java:Message" xmlns:java="java:com.deltek.enterprise.system.serverapi.remoteapi.integration"/>
+          <xs:element minOccurs="1" name="PdfReportData" nillable="false" type="xs:base64Binary"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ExcelReportResponse">
+        <xs:sequence>
+          <xs:element minOccurs="1" name="Severity" nillable="false" type="xs:int"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="Message" nillable="true" type="java:Message" xmlns:java="java:com.deltek.enterprise.system.serverapi.remoteapi.integration"/>
+          <xs:element minOccurs="1" name="ExcelReportData" nillable="false" type="xs:base64Binary"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="XMLReportResponse">
+        <xs:sequence>
+          <xs:element minOccurs="1" name="Severity" nillable="false" type="xs:int"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="Message" nillable="true" type="java:Message" xmlns:java="java:com.deltek.enterprise.system.serverapi.remoteapi.integration"/>
+          <xs:element minOccurs="1" name="XmlReportData" nillable="false" type="xs:base64Binary"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="RTFReportResponse">
+        <xs:sequence>
+          <xs:element minOccurs="1" name="Severity" nillable="false" type="xs:int"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="Message" nillable="true" type="java:Message" xmlns:java="java:com.deltek.enterprise.system.serverapi.remoteapi.integration"/>
+          <xs:element minOccurs="1" name="RtfReportData" nillable="false" type="xs:base64Binary"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.deltek.com/enterprise/integration/ws/tipcpintfxs" xmlns:WL5G3N0="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:WL5G3N1="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:WL5G3N2="http://schemas.xmlsoap.org/wsdl/" xmlns:WL5G3N3="http://www.deltek.com/enterprise/integration/ws/tipcpintfxs" xmlns:WL5G3N4="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:java="java:com.deltek.enterprise.system.serverapi.remoteapi.integration" xmlns:s0="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:s1="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:s2="http://www.deltek.com/enterprise/integration/ws/tipcpintfxs" xmlns:s3="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <!--rcvinspdispinsert method definition-->
+      <xs:element name="rcvinspdispinsert">
+        <xs:complexType>
+          <xs:sequence>
+            <!--systemName has to be the same systemName that was used as part of userName during web service authentication-->
+            <xs:element name="systemName" type="xs:string"/>
+            <xs:element name="companyId" type="xs:string"/>
+            <xs:element name="document" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="rcvinspdispinsertResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="com.deltek.enterprise.system.serverapi.remoteapi.integration.MethodResponse" type="java:MethodResponse"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!--rcvinspdispupdate method definition-->
+      <xs:element name="rcvinspdispupdate">
+        <xs:complexType>
+          <xs:sequence>
+            <!--systemName has to be the same systemName that was used as part of userName during web service authentication-->
+            <xs:element name="systemName" type="xs:string"/>
+            <xs:element name="companyId" type="xs:string"/>
+            <xs:element name="document" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="rcvinspdispupdateResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="com.deltek.enterprise.system.serverapi.remoteapi.integration.MethodResponse" type="java:MethodResponse"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!--tipqaasl method definition-->
+      <xs:element name="tipqaasl">
+        <xs:complexType>
+          <xs:sequence>
+            <!--systemName has to be the same systemName that was used as part of userName during web service authentication-->
+            <xs:element name="systemName" type="xs:string"/>
+            <xs:element name="companyId" type="xs:string"/>
+            <xs:element name="document" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="tipqaaslResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="com.deltek.enterprise.system.serverapi.remoteapi.integration.MethodResponse" type="java:MethodResponse"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!--tipqapcmcomp method definition-->
+      <xs:element name="tipqapcmcomp">
+        <xs:complexType>
+          <xs:sequence>
+            <!--systemName has to be the same systemName that was used as part of userName during web service authentication-->
+            <xs:element name="systemName" type="xs:string"/>
+            <xs:element name="companyId" type="xs:string"/>
+            <xs:element name="document" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="tipqapcmcompResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="com.deltek.enterprise.system.serverapi.remoteapi.integration.MethodResponse" type="java:MethodResponse"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!--tipqapcminsp method definition-->
+      <xs:element name="tipqapcminsp">
+        <xs:complexType>
+          <xs:sequence>
+            <!--systemName has to be the same systemName that was used as part of userName during web service authentication-->
+            <xs:element name="systemName" type="xs:string"/>
+            <xs:element name="companyId" type="xs:string"/>
+            <xs:element name="document" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="tipqapcminspResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="com.deltek.enterprise.system.serverapi.remoteapi.integration.MethodResponse" type="java:MethodResponse"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!--tipqapcmmomnt method definition-->
+      <xs:element name="tipqapcmmomnt">
+        <xs:complexType>
+          <xs:sequence>
+            <!--systemName has to be the same systemName that was used as part of userName during web service authentication-->
+            <xs:element name="systemName" type="xs:string"/>
+            <xs:element name="companyId" type="xs:string"/>
+            <xs:element name="document" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="tipqapcmmomntResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="com.deltek.enterprise.system.serverapi.remoteapi.integration.MethodResponse" type="java:MethodResponse"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!--vendapproval method definition-->
+      <xs:element name="vendapproval">
+        <xs:complexType>
+          <xs:sequence>
+            <!--systemName has to be the same systemName that was used as part of userName during web service authentication-->
+            <xs:element name="systemName" type="xs:string"/>
+            <xs:element name="companyId" type="xs:string"/>
+            <xs:element name="document" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="vendapprovalResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="com.deltek.enterprise.system.serverapi.remoteapi.integration.MethodResponse" type="java:MethodResponse"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+  </WL5G3N2:types>
+  <WL5G3N2:message name="rcvinspdispinsert">
+    <WL5G3N2:part element="WL5G3N3:rcvinspdispinsert" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:message name="rcvinspdispinsertResponse">
+    <WL5G3N2:part element="WL5G3N3:rcvinspdispinsertResponse" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:message name="rcvinspdispupdate">
+    <WL5G3N2:part element="WL5G3N3:rcvinspdispupdate" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:message name="rcvinspdispupdateResponse">
+    <WL5G3N2:part element="WL5G3N3:rcvinspdispupdateResponse" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:message name="tipqaasl">
+    <WL5G3N2:part element="WL5G3N3:tipqaasl" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:message name="tipqaaslResponse">
+    <WL5G3N2:part element="WL5G3N3:tipqaaslResponse" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:message name="tipqapcmcomp">
+    <WL5G3N2:part element="WL5G3N3:tipqapcmcomp" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:message name="tipqapcmcompResponse">
+    <WL5G3N2:part element="WL5G3N3:tipqapcmcompResponse" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:message name="tipqapcminsp">
+    <WL5G3N2:part element="WL5G3N3:tipqapcminsp" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:message name="tipqapcminspResponse">
+    <WL5G3N2:part element="WL5G3N3:tipqapcminspResponse" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:message name="tipqapcmmomnt">
+    <WL5G3N2:part element="WL5G3N3:tipqapcmmomnt" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:message name="tipqapcmmomntResponse">
+    <WL5G3N2:part element="WL5G3N3:tipqapcmmomntResponse" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:message name="vendapproval">
+    <WL5G3N2:part element="WL5G3N3:vendapproval" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:message name="vendapprovalResponse">
+    <WL5G3N2:part element="WL5G3N3:vendapprovalResponse" name="parameters"/>
+  </WL5G3N2:message>
+  <WL5G3N2:portType name="Tipcpintfxsws">
+    <WL5G3N2:operation name="rcvinspdispinsert" parameterOrder="parameters">
+      <WL5G3N2:input message="WL5G3N3:rcvinspdispinsert"/>
+      <WL5G3N2:output message="WL5G3N3:rcvinspdispinsertResponse"/>
+    </WL5G3N2:operation>
+    <WL5G3N2:operation name="rcvinspdispupdate" parameterOrder="parameters">
+      <WL5G3N2:input message="WL5G3N3:rcvinspdispupdate"/>
+      <WL5G3N2:output message="WL5G3N3:rcvinspdispupdateResponse"/>
+    </WL5G3N2:operation>
+    <WL5G3N2:operation name="tipqaasl" parameterOrder="parameters">
+      <WL5G3N2:input message="WL5G3N3:tipqaasl"/>
+      <WL5G3N2:output message="WL5G3N3:tipqaaslResponse"/>
+    </WL5G3N2:operation>
+    <WL5G3N2:operation name="tipqapcmcomp" parameterOrder="parameters">
+      <WL5G3N2:input message="WL5G3N3:tipqapcmcomp"/>
+      <WL5G3N2:output message="WL5G3N3:tipqapcmcompResponse"/>
+    </WL5G3N2:operation>
+    <WL5G3N2:operation name="tipqapcminsp" parameterOrder="parameters">
+      <WL5G3N2:input message="WL5G3N3:tipqapcminsp"/>
+      <WL5G3N2:output message="WL5G3N3:tipqapcminspResponse"/>
+    </WL5G3N2:operation>
+    <WL5G3N2:operation name="tipqapcmmomnt" parameterOrder="parameters">
+      <WL5G3N2:input message="WL5G3N3:tipqapcmmomnt"/>
+      <WL5G3N2:output message="WL5G3N3:tipqapcmmomntResponse"/>
+    </WL5G3N2:operation>
+    <WL5G3N2:operation name="vendapproval" parameterOrder="parameters">
+      <WL5G3N2:input message="WL5G3N3:vendapproval"/>
+      <WL5G3N2:output message="WL5G3N3:vendapprovalResponse"/>
+    </WL5G3N2:operation>
+  </WL5G3N2:portType>
+  <WL5G3N2:binding name="TipcpintfxsServiceSoapBinding" type="WL5G3N3:Tipcpintfxsws">
+    <WL5G3N4:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <WL5G3N2:operation name="rcvinspdispinsert">
+      <WL5G3N4:operation style="document"/>
+      <WL5G3N2:input>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+        <wsp:Policy>
+          <wsp:PolicyReference URI="#AuthCustom.xml"/>
+        </wsp:Policy>
+      </WL5G3N2:input>
+      <WL5G3N2:output>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+      </WL5G3N2:output>
+    </WL5G3N2:operation>
+    <WL5G3N2:operation name="rcvinspdispupdate">
+      <WL5G3N4:operation style="document"/>
+      <WL5G3N2:input>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+        <wsp:Policy>
+          <wsp:PolicyReference URI="#AuthCustom.xml"/>
+        </wsp:Policy>
+      </WL5G3N2:input>
+      <WL5G3N2:output>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+      </WL5G3N2:output>
+    </WL5G3N2:operation>
+    <WL5G3N2:operation name="tipqaasl">
+      <WL5G3N4:operation style="document"/>
+      <WL5G3N2:input>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+        <wsp:Policy>
+          <wsp:PolicyReference URI="#AuthCustom.xml"/>
+        </wsp:Policy>
+      </WL5G3N2:input>
+      <WL5G3N2:output>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+      </WL5G3N2:output>
+    </WL5G3N2:operation>
+    <WL5G3N2:operation name="tipqapcmcomp">
+      <WL5G3N4:operation style="document"/>
+      <WL5G3N2:input>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+        <wsp:Policy>
+          <wsp:PolicyReference URI="#AuthCustom.xml"/>
+        </wsp:Policy>
+      </WL5G3N2:input>
+      <WL5G3N2:output>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+      </WL5G3N2:output>
+    </WL5G3N2:operation>
+    <WL5G3N2:operation name="tipqapcminsp">
+      <WL5G3N4:operation style="document"/>
+      <WL5G3N2:input>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+        <wsp:Policy>
+          <wsp:PolicyReference URI="#AuthCustom.xml"/>
+        </wsp:Policy>
+      </WL5G3N2:input>
+      <WL5G3N2:output>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+      </WL5G3N2:output>
+    </WL5G3N2:operation>
+    <WL5G3N2:operation name="tipqapcmmomnt">
+      <WL5G3N4:operation style="document"/>
+      <WL5G3N2:input>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+        <wsp:Policy>
+          <wsp:PolicyReference URI="#AuthCustom.xml"/>
+        </wsp:Policy>
+      </WL5G3N2:input>
+      <WL5G3N2:output>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+      </WL5G3N2:output>
+    </WL5G3N2:operation>
+    <WL5G3N2:operation name="vendapproval">
+      <WL5G3N4:operation style="document"/>
+      <WL5G3N2:input>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+        <wsp:Policy>
+          <wsp:PolicyReference URI="#AuthCustom.xml"/>
+        </wsp:Policy>
+      </WL5G3N2:input>
+      <WL5G3N2:output>
+        <WL5G3N4:body parts="parameters" use="literal"/>
+      </WL5G3N2:output>
+    </WL5G3N2:operation>
+  </WL5G3N2:binding>
+  <WL5G3N2:service name="TipcpintfxsService">
+    <WL5G3N2:port binding="WL5G3N3:TipcpintfxsServiceSoapBinding" name="TipcpintfxswsSoapPort">
+      <WL5G3N4:address location="http://localhost:7001/webservices/TipcpintfxsWS"/>
+    </WL5G3N2:port>
+  </WL5G3N2:service>
+</WL5G3N2:definitions>

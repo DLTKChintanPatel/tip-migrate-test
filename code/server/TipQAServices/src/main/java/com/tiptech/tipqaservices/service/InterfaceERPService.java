@@ -503,4 +503,8 @@ public class InterfaceERPService extends BaseBackgroundService {
     Boolean processAgentAutoSamp(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
+
+    Boolean processAgentVendorApproval(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
 }
