@@ -1,4 +1,4 @@
-// LINT_TAG 50B1FA86F915D1C9F5CF1F65810CE4E2C05FEC2B0477926FAA9AE31FF79EF8E1
+// LINT_TAG F0170DED2C3F95576FCED0CBCCD928BA413A51A35035701A3E0BB3AC4A47E696
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3431,7 +3431,7 @@ public class ShopFloorService {
     private Date getElementDateValue(String workOrder, String businessUnit, String operationCode, long stepOrder, long subStepOrder, long elementPk) {
         try{
             long stepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
-            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit, null);
+            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit, null, null);
             return customData != null ? customData.getDateValue() : null;
         } catch (NullPointerException e){
             return null;
