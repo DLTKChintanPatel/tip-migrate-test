@@ -1,13 +1,14 @@
-// LINT_TAG BB640141308FC0E9497B996820D1F48465759C7BE41D0670D1377DF9AEA4161F
+// LINT_TAG 650A2389AD7CD4A9593D5B525BD3C6C8B2437FEF4136C15CDE2A897FC53CE9F0
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class UpdateGWorkOrdersPickListRequestDTO extends BaseRequestDTO {
     private boolean sendEmailNotification;
     private String upperLevelWorkOrderPartNumber;
     private Long totalRequiredQuantity;
-    private Long issuedQuantity;
+    private BigDecimal issuedQuantity;
     private String workOrder;
     private String project;
     private String lowerLevelPartNumber;
@@ -56,11 +57,11 @@ public class UpdateGWorkOrdersPickListRequestDTO extends BaseRequestDTO {
         this.totalRequiredQuantity = totalRequiredQuantity;
     }
 
-    public Long getIssuedQuantity() {
+    public BigDecimal getIssuedQuantity() {
         return issuedQuantity;
     }
 
-    public void setIssuedQuantity(Long issuedQuantity) {
+    public void setIssuedQuantity(BigDecimal issuedQuantity) {
         this.issuedQuantity = issuedQuantity;
     }
 
