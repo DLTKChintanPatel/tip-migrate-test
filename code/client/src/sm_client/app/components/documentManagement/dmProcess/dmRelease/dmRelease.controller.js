@@ -34,16 +34,9 @@ class dmReleaseController extends dmProcessController {
         this.investTextLoadedSet = new Set();
         this.hasDependency = true;
         this.currentDate = this.getCurrentDate();
-
         this.loadData(this);
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
-
-        if (this.userData.menuAccessMap.DMtsRelease659.accessType === "E" && this.domain.screenViewOnly == false) {
-            this.isStatusViewOnly = false;
-        } else {
-            this.isStatusViewOnly = true;
-        }
 
         this.notificationEdited = false;
 
@@ -99,12 +92,15 @@ class dmReleaseController extends dmProcessController {
 
     loadData(self) {
         self.dataLoading = true;
+        this.isStatusViewOnly = false;
         if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
             this.isStatusViewOnly = true;
             return;
         }
-        if (this.domain.dmData.dmRecord.dmStatus === 'OBS') {
+        if (!this.userData.menuAccessMap.DMtsRelease659 || this.userData.menuAccessMap.DMtsRelease659.accessType != "E" || this.domain.screenViewOnly == true || this.domain.dmData.dmRecord.dmStatus === 'OBS') {
             this.isStatusViewOnly = true;
+        }
+        if (this.domain.dmData.dmRecord.dmStatus === 'OBS') {
             this.domain.setProcessEnabled(true);
         }
 
