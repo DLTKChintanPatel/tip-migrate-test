@@ -1,4 +1,4 @@
-// LINT_TAG B7CC622C09750A2BC73C0D966B9F8A1E4EB38088217E12595F40F8B3046D6990
+// LINT_TAG FB2F5BBBE777DB361CC13895DB66B5BD1A5A5FA7FE3494B163C127695BF46276
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -632,17 +632,33 @@ public class AttachmentsDAO extends BaseDAO {
         
         sql.append("select * ");
         sql.append(" from DM_REPOSITORY ");
-        if(useDmDocument) {
-            sql.append(" where (DMRSN = (select DMRSN from DM_DOCUMENT where ");
-        } else {
-            sql.append(" where (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
-        }
+        sql.append(" where ((DMRSN = (select DMRSN from DM_DOCUMENT where ");
         sql.append(" DMSN = :DMSN "); 
         if(!StringHelper.isNullorEmpty(docRev)) {
             sql.append(" AND DOC_REV = :DOC_REV ");
         }
         sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT))");
+        sql.append(" or (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
+        sql.append(" DMSN = :DMSN "); 
+        if(!StringHelper.isNullorEmpty(docRev)) {
+            sql.append(" AND DOC_REV = :DOC_REV ");
+        }
+        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT)))");
         sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
+        
+//        sql.append("select * ");
+//        sql.append(" from DM_REPOSITORY ");
+//        if(useDmDocument) {
+//            sql.append(" where (DMRSN = (select DMRSN from DM_DOCUMENT where ");
+//        } else {
+//            sql.append(" where (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
+//        }
+//        sql.append(" DMSN = :DMSN "); 
+//        if(!StringHelper.isNullorEmpty(docRev)) {
+//            sql.append(" AND DOC_REV = :DOC_REV ");
+//        }
+//        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT))");
+//        sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(DmRepository.class);
