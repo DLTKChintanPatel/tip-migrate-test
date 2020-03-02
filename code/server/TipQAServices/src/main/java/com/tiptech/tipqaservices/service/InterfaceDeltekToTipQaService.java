@@ -1,4 +1,4 @@
-// LINT_TAG 97639FF5BDC9CC74DB6B135D26430CBA60DA7F67D39BF4E44B206E039E69898A
+// LINT_TAG 9863759E723ACBE39379FEB63D71EBD38CD6FA79AC0B520738130BA19AD9B206
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2347,23 +2347,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ROUTING");
             lastRan = hostDateObj.getDateModified();
 
-            StringBuilder sql = new StringBuilder(1024);
-
-            sql.append("SELECT R.*, ROP.STEP_ORDER, ROP.OPERATION_CODE ");
-            sql.append(" FROM TIPQA_ROUTINGS_V R ");
-            sql.append(" JOIN TIPQA_ROUTE_OPERATIONS_V ROP ");
-            sql.append(" ON (ROP.ROUTE_CODE = R.ROUTE_CODE ");
-            sql.append(" AND ROP.HOST_ORGANIZATION = R.HOST_ORGANIZATION) ");
-            sql.append(" WHERE (R.HOST_ORGANIZATION in (:orgIds)) ");
-
-            if (!isNull(lastRan)) {
-                sql.append("AND (R.LAST_UPDATE_DATE > :lastRan) ");
-            }
-
-            if (!StringHelper.isNullorEmpty(agentOptions.organizationID)) {
-                sql.append(" AND R.ORG_ID IN :orgIdFilter ");
-            }
-
             Date hostRecordDate = null;
             Date currentDate = null;
 
@@ -2384,18 +2367,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                                 "Routing agent Error: " + operationViewName + " not found");
                         return false;
                     }
-                    
-                    
-                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    List<String> viewNames = new ArrayList<>();
+                    viewNames.add(routeViewName);
+                    viewNames.add(operationViewName);
+                    List<Object[]> hostRouting = interfaceDeltekToTipQaDAO.getRoutingDataFromView(viewNames, lastRan, agentOptions, sessionFactoryDEL);
 
-                    String[] organizationIds = getOrganizationIDFilters(agentOptions);
-                    query.setParameterList("orgIds", organizationIds);
-                    setOrganizationFilterParameter(agentOptions, query);
-
-                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
+                    if(lastRan == null){
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
                     currentDate = lastRan;
-
-                    List<Object[]> hostRouting = query.list();
 
                     for (Object[] queryResult : hostRouting) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -2423,6 +2403,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgRouting.setSupersedePrev("F");
                         stgRouting.setLaunchExternalType("N");
                         stgRouting.setAltOperation("N");
+                        stgRouting.setHostLastImportDate(dateUtils.getCurrentDBDate());
 
                         response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
@@ -2441,7 +2422,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs, stackTrace);
+                    "InterfaceDeltekToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaDAO.processAgentRouting Exception ", e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Routing");
@@ -2462,17 +2444,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION");
             lastRan = hostDateObj.getDateModified();
 
-            StringBuilder sql = new StringBuilder(1024);
             String mainViewName = "TIPQA_OPERATION_V";
-            sql.append("select * from TIPQA_OPERATION_V ");
-            sql.append("WHERE 1=1 ");
-            if (!agentOptions.companyID.isEmpty()) {
-                sql.append("AND HOST_ORGANIZATION IN (:orgIds) ");
-            }
-            if (!isNull(lastRan)) {
-                sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
-            }
-
             Date hostRecordDate = null;
             Date currentDate = null;
 
@@ -2483,22 +2455,18 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             if (!isNull(sessionFactoryDEL)) {
                 Session session = sessionFactoryDEL.openSession();
                 try {
-                    
                     boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDEL, mainViewName, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "SubAgentOperations Error: " + mainViewName + " not found");
                         return false;
                     }
-                    
-                    SQLQuery query = session.createSQLQuery(sql.toString());
-                    orgIds = getOrganizationIDFilters(agentOptions);
-                    query.setParameterList("orgIds", orgIds);
-
-                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
-
+                    if(lastRan == null){
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
                     currentDate = lastRan;
-                    List<Object[]> hostOperations = query.list();
+
+                    List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getOperationsDataFromView(mainViewName, lastRan, agentOptions, sessionFactoryDEL);
                     for (Object[] queryResult : hostOperations) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[2], logs);
 
@@ -2509,7 +2477,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgOperation.setTransType("A");
                         stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgOperation.setHostMrpType(agentInfo.getMrpType());
-                        stgOperation.setHostLastImportDate(dateUtils.getDateTime());
+                        stgOperation.setHostLastImportDate(dateUtils.getCurrentDBDate());
                         stgOperation.setHostLastModifiedDate(hostRecordDate);
                         stgOperation.setHostOrganization(queryResult[1].toString());
                         stgOperation.setOperationCode((String) queryResult[2]);
@@ -2529,6 +2497,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processSubAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaDAO.processSubAgentOperation Exception ", e);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
         }
