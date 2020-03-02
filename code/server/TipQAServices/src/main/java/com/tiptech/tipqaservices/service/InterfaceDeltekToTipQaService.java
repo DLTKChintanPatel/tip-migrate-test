@@ -1,4 +1,4 @@
-// LINT_TAG 9863759E723ACBE39379FEB63D71EBD38CD6FA79AC0B520738130BA19AD9B206
+// LINT_TAG 25BBE17B6EEB71665C2C0DE63098DD66C0688852556348D11CA8ABE71E7CFF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1628,17 +1628,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return isSuccessful;
     }
 
-    private StringBuilder getVendorViewSql(String viewName, Date lastRan) {
-        StringBuilder sql = new StringBuilder(1024);
-
-        sql.append("select * from " );
-        sql.append(viewName);
-        sql.append(" where ( upper(HOST_ORGANIZATION) in :hostOrganizations or  upper(HOST_ORGANIZATION) is NULL ) ");
-        if(!isNull(lastRan)) {
-            sql.append("and (LAST_UPDATE_DATE > :lastRan ) ");
-        }
-        return sql;
-    }
 
     @Override
     public Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId)
@@ -1648,6 +1637,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             response = processVendor(agentInfo, logId);
             response = processSubAgentVendorSites(agentInfo, logId) && response;
         } catch (Exception e) {
+            logger.error("InterfaceDeltekToTipQaDAO.processAgentVendor Exception ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceDeltekToTipQaDAO.processAgentVendor Exception: " + e.getMessage(), stackTrace);
@@ -1659,11 +1649,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean response = false;
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
-        Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
-        lastRan = hostDateObj.getDateModified();
-        Date hostRecordDate = null;
-        Date currentDate = null;
+
         DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
         if(agentOptions.companyID.isEmpty()) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor filter 'companyID' is empty");
@@ -1671,29 +1657,27 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
 
         SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-        final String viewName = "TIPQA_VENDOR_V";
+        
         if(!isNull(sessionFactoryDel)) {
-            Session session = sessionFactoryDel.openSession();
+            
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
+            lastRan = hostDateObj.getDateModified();
+            Date hostRecordDate = null;
+            Date currentDate = null;
             try {
-                StringBuilder sql = getVendorViewSql(viewName, lastRan);
+                final String viewName = "TIPQA_VENDOR_V";
                 Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
                 if(!isMainViewPresent) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor View: " + viewName + " is missing", logs);
                     return false;
                 }
-
-                SQLQuery query = session.createSQLQuery(sql.toString());
-                String[] hostOrganizations = agentOptions.companyID.split(";");
-                query.setParameterList("hostOrganizations" ,hostOrganizations);
-                if (!isNull(lastRan)) {
-                    String lastRanString = lastRunDateFormat.format(lastRan);
-                    query.setParameter("lastRan", lastRanString);
-                } else {
+                List<Object[]> hostVendor = interfaceDeltekToTipQaDAO.getVendorData(viewName, lastRan, agentOptions, sessionFactoryDel);
+                if (isNull(lastRan)){
                     lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                 }
                 currentDate = lastRan;
-                List<Object[]> hostVendor = query.list();
                 for (Object[] queryResult : hostVendor) {
                     hostRecordDate = (Date) queryResult[0];
                     String vNumber = (String) queryResult[1];
@@ -1712,7 +1696,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     stgVendor.setHostLastModifiedDate(hostRecordDate);
                     stgVendor.setHostLastImportDate(dateUtils.getDateTime());
                     stgVendor.setHostMrpType(agentInfo.getMrpType());
-                    stgVendor.setHostOrganization(queryResult[7].toString());
+                    stgVendor.setHostOrganization(queryResult[4].toString());
                     response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logs);
                     if (hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
@@ -1720,7 +1704,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                session.close();
                 agentLog.pushAgentLog(logs, true);
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
 
@@ -1733,40 +1716,36 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean response = false;
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor Sites");
-        Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE");
-        lastRan = hostDateObj.getDateModified();
-        Date hostRecordDate = null;
-        Date currentDate = null;
+        
         DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
         if(agentOptions.companyID.isEmpty()) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor Sites filter 'companyID' is empty");
             return false;
         }
         SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-        String deltekSupplierSiteCode =  agentOptions.siteCodeUFR;
-        final String viewName = "TIPQA_VENDOR_SITES_V";
+  
         if (!isNull(sessionFactoryDel)) {
-            Session session = sessionFactoryDel.openSession();
+            String deltekSupplierSiteCode =  agentOptions.siteCodeUFR;
+      
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE");
+            lastRan = hostDateObj.getDateModified();
+            Date hostRecordDate = null;
+            Date currentDate = null;
             try {
-                StringBuilder sql = getVendorViewSql(viewName, lastRan);
+                final String viewName = "TIPQA_VENDOR_SITES_V";
                 Boolean viewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
                 if (!viewPresent) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor Sites View: " + viewName + " is missing", logs);
                     return false;
                 }
-                SQLQuery query = session.createSQLQuery(sql.toString());
-                String[] hostOrganizations = agentOptions.companyID.split(";");
-                query.setParameterList("hostOrganizations", hostOrganizations);
-                if (!isNull(lastRan)) {
-                    String lastRanString = lastRunDateFormat.format(lastRan);
-                    query.setParameter("lastRan", lastRanString);
-                } else {
+                List<Object[]> hostVendorSites = interfaceDeltekToTipQaDAO.getVendorSiteData(viewName, lastRan, agentOptions, sessionFactoryDel);;
+                if (isNull(lastRan)){
                     lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                 }
                 currentDate = lastRan;
-                List<Object[]> hostVendorSites = query.list();
+                
                 for (Object[] queryResult : hostVendorSites) {
                     hostRecordDate = (Date) queryResult[22];
                     StgVendorSites vendorSites = new StgVendorSites();
@@ -1819,7 +1798,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                session.close();
                 agentLog.pushAgentLog(logs, true);
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor Sites");
             }
