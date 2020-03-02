@@ -4,30 +4,44 @@ import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Vendapproval;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.VendapprovalResponse;
+import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.oxm.jaxb.Jaxb2Marshaller;
+import org.springframework.stereotype.Service;
 
+@Service(value = "TipcpintfxsServiceClient")
+@Scope("singleton")
 public class TipcpintfxsServiceClient extends BaseSOAPClient {
 
     private static final Logger log = LoggerFactory.getLogger(TipcpintfxsServiceClient.class);
 
     private static final String suffixWebserviceUrl = "/webservices/Tipcpintfxsws";
+    
+    @Autowired
+    Jaxb2Marshaller marshaller;
 
-    public VendapprovalResponse updateVendor(String vendorId, String status, AgentInfoDTO agentInfo) {
-        VendapprovalResponse response = new VendapprovalResponse();
+    public TipcpintfxsServiceClientBaseResponseDTO updateVendorApproval(String vendorId, String status, AgentInfoDTO agentInfo) {
+        TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
         Vendapproval request = new Vendapproval();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
         request.setCompanyId(deltekOptions.companyID);
         request.setSystemName(deltekOptions.deltekSystem);
-        request.setDocument(processXMLStringForDocumentOfVendorUpdate(vendorId, status));
-        response = (VendapprovalResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+        request.setDocument(processXMLStringForDocumentOfVendorApprovalUpdate(vendorId, status));
+        VendapprovalResponse vendaResponse = (VendapprovalResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
+                marshaller,
                 deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
+        if(vendaResponse != null) {
+            response = new TipcpintfxsServiceClientBaseResponseDTO(vendaResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        }
         return response;
     }
 
-    private String processXMLStringForDocumentOfVendorUpdate(String vendId, String vendStatus) {
+    private String processXMLStringForDocumentOfVendorApprovalUpdate(String vendId, String vendStatus) {
         String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
                 + "   <vendapproval xmlns=\"http://www.deltek.com/enterprise/integration/vendapproval\">"
                 + "       <CPMVEND_VEND keys=\"VEND_ID\" tranType=\"UPDATE\">"

@@ -25,6 +25,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -279,5 +280,24 @@ public class SupplierStatusCodesDAO extends BaseDAO{
             throw e; 
         } 
         return isSuccess;
+    }
+    
+    public List<GHostVendorStatus> getVendorApprovalRecords(String businessUnit, String hostOrganization) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(" SELECT * \n")
+            .append(" FROM G_HOST_VENDOR_STATUS s, G_VENDOR g\n")
+            .append(" WHERE S.V_NUMBER = g.V_NUMBER AND s.BUSINESS_UNIT = g.BUSINESS_UNIT\n")
+            .append("  AND g.FROM_HOST = 'T' AND s.BUSINESS_UNIT = :businessUnit AND s.TRANSTAT = 'R' AND s.HOST_ORGANIZATION = :hostOrganization\n")
+            .append(" GROUP BY s.TRANS_ID, s.V_NUMBER, s.V_STATUS\n" )
+            .append(" ORDER BY s.TRANS_ID;");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString(), GHostVendorStatus.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("hostOrganization", hostOrganization);
+        List<GHostVendorStatus> response = query.list();
+        for(GHostVendorStatus status: response) {
+            session.detach(status);
+        }
+        return response;
     }
 }

@@ -16,12 +16,4 @@ public class TipcpintfxsServiceConfiguration {
     marshaller.setContextPath("com.tiptech.tipqaservices.deltek.tipcpintfxsservice");
     return marshaller;
   }
-
-  @Bean
-  public TipcpintfxsServiceClient countryClient(Jaxb2Marshaller marshaller) {
-    TipcpintfxsServiceClient client = new TipcpintfxsServiceClient();
-    client.setMarshaller(marshaller);
-    client.setUnmarshaller(marshaller);
-    return client;
-  }
 }
