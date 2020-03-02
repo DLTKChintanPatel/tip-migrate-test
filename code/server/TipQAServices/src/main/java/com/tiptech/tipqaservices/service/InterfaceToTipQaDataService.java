@@ -1,4 +1,4 @@
-// LINT_TAG D289241F43DE134D4963A17B17F64F09B1ED6A8D42B6DBAE75E8713D4205B5BF
+// LINT_TAG E56952E1E30C8F575A598C53F955370AA6BDD099782F1A5798633F1FD70C4185
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -523,6 +523,7 @@ public class InterfaceToTipQaDataService {
         }
         return false;
     }
+
     public Boolean checkIfWoRoutingExists(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String workOrder, String businessUnit) {
         Boolean routingExists = false;
         List<String> businessUnitList = new ArrayList<>();
@@ -1862,6 +1863,73 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
+    private boolean shouldRunPickList(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions, DeltekToQAOptions deltekToQAOptions, HostToQAOptions hostToQaOptions) {
+        return (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
+                && oracleAgentOptions != null
+                && oracleAgentOptions.activateWorkOrderPickList != null
+                && oracleAgentOptions.activateWorkOrderPickList)
+                || (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())
+                && deltekToQAOptions != null
+                && deltekToQAOptions.activateWorkOrderPickList != null
+                && deltekToQAOptions.activateWorkOrderPickList)
+                || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
+                && hostToQaOptions != null
+                && hostToQaOptions.activateWOPickList != null
+                && hostToQaOptions.activateWOPickList);
+    }
+
+    private boolean shouldRunWoCustomer(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions) {
+        return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
+                oracleAgentOptions != null && oracleAgentOptions.activateWOCustomer != null && oracleAgentOptions.activateWOCustomer;
+    }
+
+    private boolean shouldRunWoRouting(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions, HostToQAOptions hostToQaOptions) {
+        return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
+                (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&  oracleAgentOptions != null &&
+                        oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) ||
+                (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting == true);
+    }
+
+    private boolean shouldRunWoBom(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions, HostToQAOptions hostToQaOptions) {
+        return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
+                (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
+                        oracleAgentOptions != null && oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM == true)||
+                (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOBOM == true);
+    }
+
+    private boolean shouldRunWoOperations(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions, HostToQAOptions hostToQaOptions) {
+        return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
+                (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
+                        oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true)||
+                (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting == true);
+    }
+
+
+    public void populateGWorkOrderFromStage(GWorkOrders workOrder, StgWorkOrder stgWorkOrder, Boolean newRecord,
+                                            long logId, AgentInfoDTO agentInfo) throws Exception{
+        if (newRecord) {
+            workOrder.setRoutingFromHost("F");
+            workOrder.setWorkOrderType("P");
+            workOrder.setWorkOrderStatus("REL");
+            workOrder.setRouteType("S");
+            workOrder.setRouteReleased("T");
+            workOrder.setTemplateRouteNumberUsed(0L);
+            workOrder.setAdddate(dateUtils.getDate());
+            workOrder.setOrderQty(stgWorkOrder.getOrderQty());
+            workOrder.setPlanApprovalStatus("APPROVED");
+            workOrder.setRouteRev(1L);
+        }
+
+        applyOverwriteSettings(logId, agentInfo, stgWorkOrder, workOrder, newRecord,
+                new HashMap<>(), null);
+        workOrder.setJobdate(stgWorkOrder.getJobDate());
+        workOrder.setHostOrganization(stgWorkOrder.getWarehouse());
+        workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
+        workOrder.setAlternate(stgWorkOrder.getAlternate());
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+        workOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+    }
+
     public Boolean processAgentWorkOrder(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
@@ -1904,27 +1972,8 @@ public class InterfaceToTipQaDataService {
                             workOrder.setSnPattern(routingInfo.getPatternNumber());
                           //  workOrder.setTemplateRouteRevUsed(routeRev);
                     }
-                    if (newRecord) {
-                        workOrder.setRoutingFromHost("F");
-                        workOrder.setWorkOrderType("P");
-                        workOrder.setWorkOrderStatus("REL");
-                        workOrder.setRouteType("S");
-                        workOrder.setRouteReleased("T");
-                        workOrder.setTemplateRouteNumberUsed(0L);
-                        workOrder.setAdddate(dateUtils.getDate());
-                        workOrder.setOrderQty(stgWorkOrder.getOrderQty());
-                        workOrder.setPlanApprovalStatus("APPROVED");
-                        workOrder.setRouteRev(1L);
-                    }
 
-                    applyOverwriteSettings(logId, agentInfo, stgWorkOrder, workOrder, newRecord,
-                            new HashMap<>(), null);
-                    workOrder.setJobdate(stgWorkOrder.getJobDate());
-                    workOrder.setHostOrganization(stgWorkOrder.getWarehouse());
-                    workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
-                    workOrder.setAlternate(stgWorkOrder.getAlternate());
-                    workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
-                    workOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    populateGWorkOrderFromStage(workOrder, stgWorkOrder, newRecord, logId, agentInfo);
 
                     List<String> busList = new ArrayList();
                     busList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
@@ -1980,194 +2029,34 @@ public class InterfaceToTipQaDataService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders", logs);
 
             // WO Pick List
-            if ((agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
-                    && oracleAgentOptions != null
-                    && oracleAgentOptions.activateWorkOrderPickList != null
-                    && oracleAgentOptions.activateWorkOrderPickList)
-                    || (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())
-                    && deltekToQAOptions != null
-                    && deltekToQAOptions.activateWorkOrderPickList != null
-                    && deltekToQAOptions.activateWorkOrderPickList)
-                    || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
-                    && hostToQaOptions != null
-                    && hostToQaOptions.activateWOPickList != null
-                    && hostToQaOptions.activateWOPickList)) {
+            boolean shouldProcessPickList = shouldRunPickList(agentInfo, oracleAgentOptions, deltekToQAOptions, hostToQaOptions);
+            if (shouldProcessPickList) {
                 response = processSubAgentWOPickList(businessUnitObject, agentInfo, logId, logs);
             }
 
             // WO Customer
-            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions != null && oracleAgentOptions.activateWOCustomer != null && oracleAgentOptions.activateWOCustomer == true) {
+            boolean shouldProcessWoCustomer = shouldRunWoCustomer(agentInfo, oracleAgentOptions);
+            if (shouldProcessWoCustomer) {
                 response = processWorkOrderCustomerAgent(businessUnit, agentInfo, logId, logs);
             }
 
             // WO Routing
-            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
-                    (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&  oracleAgentOptions != null && 
-                    oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) ||
-                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting == true)) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
-
-                List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaders = stgWorkOrderRouteHeaderDAO.getWorkOrderRouteHeader(businessUnit);
-                for (StgWorkOrderRouteHeader stgWorkOrderRouteHeader : stgWorkOrderRouteHeaders) {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), logs);
-
-                    String[] propertiesToSkip = null;
-                    Boolean saveResult = false;
-                    GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                            "Work Order Routing gWorkOrder record(2071): " + gWorkOrder.toString(), logs);
-                    GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                            "Work Order Routing gItemMaster record(2074): " + gItemMaster.toString(), logs);
-                    boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, agentInfo, logId);
-                    if (!shouldAssociateERPRoutingAndSteps) {
-                        stgWorkOrderRouteHeader.setrStatus("C");
-                        stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo, logs);
-                        stgWorkOrderOperationStepsDAO.updateRStatusForRouteHeader(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), stgWorkOrderRouteHeader.getBusinessUnit());
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                            "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + " SUPPRESSING ROUTING", logs);
-                        continue;
-                    }
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                            "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + "associating ERP routing and steps", logs);
-                    Boolean newWorkOrderRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);
-                    String[] nullPropertyNames = null;
-                    if(!newWorkOrderRecord) {
-                        gWorkOrder.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.getTemplateRouteCodeUsed());
-                        gWorkOrder.setTemplateRouteRevUsed(stgWorkOrderRouteHeader.getTemplateRouteRevUsed());
-
-                        gWorkOrder.setRoutingFromHost("T");
-                        gWorkOrder.setRouteReleased("T");
-                        gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
-                        gWorkOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        //String mrpRouteRev = gRouteCodeDAO.getMaxMrpRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit());
-                        //gWorkOrder.setMrpRouteRev(mrpRouteRev);
-                        Long routeRev =  gWorkOrder.getRouteRev();
-                        gWorkOrder.setRouteRev( routeRev == null ? 1L : routeRev +1L);
-                        try {
-                            workOrderDAO.saveGWorkOrders(gWorkOrder);
-                            gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit(), gWorkOrder.getRouteRev());
-                            saveResult = true;
-                        } catch (Exception e) {
-                            saveResult = false;
-                            ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWorkOrderRouteHeader);
-                            logger.error(e);
-                        }
-                    } else {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order : " +
-                                stgWorkOrderRouteHeader.getWorkOrder() + " Not found int TIPQA", logs);
-                    }
-
-
-                    stgWorkOrderRouteHeader.setrStatus(saveResult ? "C" : "E");
-                    stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo, logs);
-
-                    
-                    List<StgWorkOrderOperationSteps> stgWoOperationSteps = stgWorkOrderOperationStepsDAO.getStgWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), businessUnit);
-                    saveResult = true;
-                    
-                        for (StgWorkOrderOperationSteps stgWoOpStep : stgWoOperationSteps) {
-
-                            GWorkOrderOperationSteps gWoOpSteps = stgWorkOrderOperationStepsDAO.getGWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrder(), stgWoOpStep.getStepOrder(), stgWorkOrderRouteHeader.getHostOrganization(), 1L, 0L, businessUnit);
-                            boolean newOpStepsRecord = !(gWoOpSteps.getGWorkOrderOperStepsPk() > 0L);
-
-                            if ("D".equals(stgWoOpStep.getTransType())) {
-                                gWoOpSteps.setRStatus("I");
-                            }
-                            nullPropertyNames = getNullPropertyNames(stgWoOpStep);
-                            if (newOpStepsRecord) {
-                                gWoOpSteps.setWorkOrder(gWorkOrder.getWorkOrder());
-                                gWoOpSteps.setStepSn(0L);
-                                gWoOpSteps.setGroupId(0L);
-                                gWoOpSteps.setRouteRev((gWorkOrder.getRouteRev() != null) ? gWorkOrder.getRouteRev() : 1L);
-                                gWoOpSteps.setOperationStatus("");
-                                gWoOpSteps.setHostItemid(0L);
-                                gWoOpSteps.setStepOrderSub(1L);
-                                gWoOpSteps.setFromHost("T");
-                                gWoOpSteps.setStepOrderMtsn(0L);
-                                gWoOpSteps.setStepOrderAttachmentGrp(0L);
-                                gWoOpSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                                gWoOpSteps.setDateModifiedStep(dateUtils.getCurrentDBDate());
-                                gWoOpSteps.setHostMrpType(agentInfo.getMrpType());
-                                gWoOpSteps.setPlanApprovalStatus("APPROVED");
-
-                                String[] ignoreProperties = {"stepOrderSub", "RStatus"};
-                                propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(ignoreProperties))
-                                        .toArray(String[]::new);
-                                copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
-                            } else {
-                                String[] defaultProperties = {"stepOrderSub", "RStatus"};
-                                propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties)).toArray(String[]::new);
-
-                                if (!woRoutingOperationStepsChanged(stgWoOpStep, gWoOpSteps) && !"D".equals(stgWoOpStep.getTransType())) {
-                                    continue;
-                                }
-
-                                copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
-                                if ("D".equals(stgWoOpStep.getTransType())) {
-                                    gWoOpSteps.setRouteRev(gWoOpSteps.getRouteRev() - 1);
-                                }
-                            }
-
-                            if (null != gWoOpSteps.getAltOperation()) {
-                                gWoOpSteps.setOperationStatus(("Y".equals(gWoOpSteps.getAltOperation())) ? "A" : "W");
-                            }
-
-                            GOperation gOperation = stgOperationDAO.getGOperation(gWoOpSteps.getOperationCode(), businessUnit);
-
-                            if (gOperation != null && gOperation.getGOperationPk() > 0L) {
-                                gWoOpSteps.setLaunchExternalType(gOperation.getLaunchExternalType());
-                                gWoOpSteps.setOpcodeRevision(gOperation.getRevision());
-                                gWoOpSteps.setReworkStep(gOperation.getReworkStep());
-                                gWoOpSteps.setOpControlInspection(gOperation.getOpControlInspection());
-                                gWoOpSteps.setOpControlManufacturing(gOperation.getOpControlManufacturing());
-                                gWoOpSteps.setOpControlOsp(gOperation.getOpControlOsp());
-                            } else {
-                                gWoOpSteps.setLaunchExternalType("N");
-                                gWoOpSteps.setOpcodeRevision(1L);
-                                gWoOpSteps.setReworkStep("F");
-                                gWoOpSteps.setOpControlInspection("F");
-                                gWoOpSteps.setOpControlManufacturing("F");
-                                gWoOpSteps.setOpControlOsp("F");
-                            }
-
-                            try {
-                                logger.debug("GDOTS =>Saving WO Operation Step record : "+ gWoOpSteps +", and is it NEW ? : "+newOpStepsRecord);
-                                saveResult = stgWorkOrderOperationStepsDAO.saveOrUpdateGWOOperationSteps(agentInfo, gWoOpSteps, newOpStepsRecord, logId, logs);
-
-                            } catch (Exception e) {
-                                saveResult = false;
-                                ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWoOpStep);
-                                logger.error(e);
-                            }
-                            stgWoOpStep.setrStatus(saveResult ? "C" : "E");
-                            stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
-                        }
-                    
-
-                }
-                response = true;
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders Routing", logs);
+            boolean shouldProcessWoRouting = shouldRunWoRouting(agentInfo, oracleAgentOptions, hostToQaOptions);
+            if (shouldProcessWoRouting) {
+                response = processSubAgentWoOrderRouting(businessUnit, agentInfo, logId, logs);
             }
 
+            boolean shouldProcessWoBom = shouldRunWoBom(agentInfo, oracleAgentOptions, hostToQaOptions);
             /*Work Order BOM*/
-            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
-                    (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions != null && oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM == true)||
-                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOBOM == true)) {
+            if (shouldProcessWoBom) {
                 response =  processAgentWorkOrderBom(businessUnit, agentInfo, logId, oracleAgentOptions, logs);
             }
 
             // Wo Operations
-            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
-                    (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true)||
-                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting == true)) {
+            boolean shouldProcessWoOperations = shouldRunWoOperations(agentInfo, oracleAgentOptions, hostToQaOptions);
+            if (shouldProcessWoOperations) {
                 processSubAgentOperations(businessUnit, agentInfo, logId, logs);
             }
-            
            // process Work Oder Sn
             if (stgWorkOrdersForSn.size() > 0 && 
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || 
@@ -2190,6 +2079,182 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order");
         }
         return response;
+    }
+
+    private void populateWorkOrderRoutingInfoFromStage(GWorkOrders gWorkOrder, StgWorkOrderRouteHeader stgWorkOrderRouteHeader) throws Exception {
+        gWorkOrder.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.getTemplateRouteCodeUsed());
+        gWorkOrder.setTemplateRouteRevUsed(stgWorkOrderRouteHeader.getTemplateRouteRevUsed());
+        gWorkOrder.setRoutingFromHost("T");
+        gWorkOrder.setRouteReleased("T");
+        gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+        gWorkOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+
+        Long routeRev =  gWorkOrder.getRouteRev();
+        gWorkOrder.setRouteRev( routeRev == null ? 1L : routeRev +1L);
+    }
+
+    private Boolean processSubAgentWoOrderRouting(String businessUnit,  AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        Boolean response = false;
+        try {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
+
+            List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaders = stgWorkOrderRouteHeaderDAO.getWorkOrderRouteHeader(businessUnit);
+            for (StgWorkOrderRouteHeader stgWorkOrderRouteHeader : stgWorkOrderRouteHeaders) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), logs);
+
+                    String[] propertiesToSkip = null;
+                    Boolean saveResult = false;
+                    GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Work Order Routing gWorkOrder record(2071): " + gWorkOrder.toString(), logs);
+                    GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit);
+
+                    if(gItemMaster == null) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "Work Order Routing Error: Item Master record is null", logs);
+                        return false;
+                    }
+
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Work Order Routing gItemMaster record(2074): " + gItemMaster.toString(), logs);
+                    boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, agentInfo, logId);
+                    if (!shouldAssociateERPRoutingAndSteps) {
+                        stgWorkOrderRouteHeader.setrStatus("C");
+                        stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo, logs);
+                        stgWorkOrderOperationStepsDAO.updateRStatusForRouteHeader(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), stgWorkOrderRouteHeader.getBusinessUnit());
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + "SUPPRESSING ROUTING", logs);
+                    continue;
+                }
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + "associating ERP routing and steps", logs);
+                Boolean newWorkOrderRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);
+                if (!newWorkOrderRecord) {
+                    populateWorkOrderRoutingInfoFromStage(gWorkOrder, stgWorkOrderRouteHeader);
+                    //String mrpRouteRev = gRouteCodeDAO.getMaxMrpRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit());
+                    //gWorkOrder.setMrpRouteRev(mrpRouteRev);
+
+                    try {
+                        workOrderDAO.saveGWorkOrders(gWorkOrder);
+                        gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit(), gWorkOrder.getRouteRev());
+                        saveResult = true;
+                    } catch (Exception e) {
+                        saveResult = false;
+                        ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWorkOrderRouteHeader);
+                        logger.error(e);
+                    }
+                } else {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order : " +
+                            stgWorkOrderRouteHeader.getWorkOrder() + " Not found int TIPQA", logs);
+                }
+
+                stgWorkOrderRouteHeader.setrStatus(saveResult ? "C" : "E");
+                stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo, logs);
+                processWorkOrderOperationSteps(gWorkOrder, stgWorkOrderRouteHeader, businessUnit, agentInfo, logId, logs);
+            }
+            response = true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentWorkOrderRouting Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error(e);
+        } finally {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders Routing", logs);
+        }
+
+        return response;
+    }
+
+    private void populateGWorkOrderOperationStepsDefaultValues(GWorkOrderOperationSteps gWoOpSteps) throws SQLException {
+        gWoOpSteps.setStepSn(0L);
+        gWoOpSteps.setGroupId(0L);
+        gWoOpSteps.setOperationStatus("");
+        gWoOpSteps.setHostItemid(0L);
+        gWoOpSteps.setStepOrderSub(1L);
+        gWoOpSteps.setFromHost("T");
+        gWoOpSteps.setStepOrderMtsn(0L);
+        gWoOpSteps.setStepOrderAttachmentGrp(0L);
+        gWoOpSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        gWoOpSteps.setDateModifiedStep(dateUtils.getCurrentDBDate());
+        gWoOpSteps.setPlanApprovalStatus("APPROVED");
+
+    }
+
+    private void populateOperationStepsFromOperation(GWorkOrderOperationSteps gWoOpSteps, GOperation gOperation) {
+        if (gOperation != null && gOperation.getGOperationPk() > 0L) {
+            gWoOpSteps.setLaunchExternalType(gOperation.getLaunchExternalType());
+            gWoOpSteps.setOpcodeRevision(gOperation.getRevision());
+            gWoOpSteps.setReworkStep(gOperation.getReworkStep());
+            gWoOpSteps.setOpControlInspection(gOperation.getOpControlInspection());
+            gWoOpSteps.setOpControlManufacturing(gOperation.getOpControlManufacturing());
+            gWoOpSteps.setOpControlOsp(gOperation.getOpControlOsp());
+        } else {
+            gWoOpSteps.setLaunchExternalType("N");
+            gWoOpSteps.setOpcodeRevision(1L);
+            gWoOpSteps.setReworkStep("F");
+            gWoOpSteps.setOpControlInspection("F");
+            gWoOpSteps.setOpControlManufacturing("F");
+            gWoOpSteps.setOpControlOsp("F");
+        }
+    }
+
+    private void processWorkOrderOperationSteps(GWorkOrders gWorkOrder, StgWorkOrderRouteHeader stgWorkOrderRouteHeader, String businessUnit,
+                                                AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs ) throws Exception {
+        List<StgWorkOrderOperationSteps> stgWoOperationSteps = stgWorkOrderOperationStepsDAO.getStgWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), businessUnit);
+        boolean saveResult = true;
+
+        for (StgWorkOrderOperationSteps stgWoOpStep : stgWoOperationSteps) {
+
+            GWorkOrderOperationSteps gWoOpSteps = stgWorkOrderOperationStepsDAO.getGWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrder(),
+                    stgWoOpStep.getStepOrder(), stgWorkOrderRouteHeader.getHostOrganization(), 1L, 0L, businessUnit);
+            boolean newOpStepsRecord = !(gWoOpSteps.getGWorkOrderOperStepsPk() > 0L);
+
+            if ("D".equals(stgWoOpStep.getTransType())) {
+                gWoOpSteps.setRStatus("I");
+            }
+            String [] nullPropertyNames = getNullPropertyNames(stgWoOpStep);
+            String [] propertiesToSkip = null;
+            if (newOpStepsRecord) {
+                populateGWorkOrderOperationStepsDefaultValues(gWoOpSteps);
+                gWoOpSteps.setWorkOrder(gWorkOrder.getWorkOrder());
+                gWoOpSteps.setHostMrpType(agentInfo.getMrpType());
+                gWoOpSteps.setRouteRev((gWorkOrder.getRouteRev() != null) ? gWorkOrder.getRouteRev() : 1L);
+                String[] ignoreProperties = {"stepOrderSub", "RStatus"};
+                propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(ignoreProperties))
+                        .toArray(String[]::new);
+                copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
+            } else {
+                String[] defaultProperties = {"stepOrderSub", "RStatus"};
+                propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties)).toArray(String[]::new);
+
+                if (!woRoutingOperationStepsChanged(stgWoOpStep, gWoOpSteps) && !"D".equals(stgWoOpStep.getTransType())) {
+                    continue;
+                }
+                copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
+                if ("D".equals(stgWoOpStep.getTransType())) {
+                    gWoOpSteps.setRouteRev(gWoOpSteps.getRouteRev() - 1);
+                }
+            }
+            if (null != gWoOpSteps.getAltOperation()) {
+                gWoOpSteps.setOperationStatus(("Y".equals(gWoOpSteps.getAltOperation())) ? "A" : "W");
+            }
+
+            GOperation gOperation = stgOperationDAO.getGOperation(gWoOpSteps.getOperationCode(), businessUnit);
+            populateOperationStepsFromOperation(gWoOpSteps, gOperation);
+            try {
+                logger.debug("GDOTS =>Saving WO Operation Step record : "+ gWoOpSteps +", and is it NEW ? : "+ newOpStepsRecord);
+                saveResult = stgWorkOrderOperationStepsDAO.saveOrUpdateGWOOperationSteps(agentInfo, gWoOpSteps, newOpStepsRecord, logId, logs);
+
+            } catch (Exception e) {
+                saveResult = false;
+                ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWoOpStep);
+                logger.error(e);
+            }
+            stgWoOpStep.setrStatus(saveResult ? "C" : "E");
+            stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
+        }
     }
 
     private Boolean processSubAgentWOPickList(GBusinessUnit gBusinessUnit,  AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs)

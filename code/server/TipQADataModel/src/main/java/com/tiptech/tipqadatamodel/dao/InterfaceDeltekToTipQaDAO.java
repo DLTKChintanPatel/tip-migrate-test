@@ -1,4 +1,4 @@
-// LINT_TAG D96F8067F4DAE8A314DCFE9B7F2CEE2DE99536230D1369EB1F621DE24AE26497
+// LINT_TAG E715E4A3846C8061552E38F2B8E3623535DF0E87FE03918E72D4E71AE3CB28F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,8 +12,8 @@ import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-
 import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -23,7 +23,6 @@ import javax.annotation.PreDestroy;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -57,15 +56,23 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         return organizationID.split(";");
     }
 
-    private void setLastRunFilter(Date lastRan, StringJoiner str) {
+    private void setLastRunFilter(Date lastRan, StringJoiner str, String tableName) {
         if (!isNull(lastRan)) {
-            str.add(" AND (TIME_STAMP > :lastRan) ");
+            String lastRunConditionSqlString = "";
+            if(!StringHelper.isNullorEmpty(tableName)){
+                lastRunConditionSqlString = tableName + ".";
+            }
+            str.add(" AND (" + lastRunConditionSqlString + "TIME_STAMP > :lastRan) ");
         }
     }
 
-    private void addHostOrganizationFilter(DeltekToQAOptions agentOptions, StringJoiner str) {
+    private void addHostOrganizationFilter(DeltekToQAOptions agentOptions, StringJoiner str, String tableName) {
         if (!StringHelper.isNullorEmpty(agentOptions.companyID)) {
-            str.add(" AND HOST_ORGANIZATION IN :hostOrganizationFilter ");
+            String lastRunConditionSqlString = "";
+            if(!StringHelper.isNullorEmpty(tableName)){
+                lastRunConditionSqlString = tableName + ".";
+            }
+            str.add(" AND " + lastRunConditionSqlString + " HOST_ORGANIZATION IN :hostOrganizationFilter ");
         }
     }
 
@@ -75,6 +82,18 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
     }
 
+    private void addHostOrganizationFilter(DeltekToQAOptions agentOptions, StringBuilder str) {
+        if (!StringHelper.isNullorEmpty(agentOptions.companyID)) {
+            str.append("AND HOST_ORGANIZATION IN :hostOrganizationFilter");
+        }
+    }
+
+    private void addHostOrganizationQueryParamValue(DeltekToQAOptions agentOptions, SQLQuery query ) {
+        if (!StringHelper.isNullorEmpty(agentOptions.companyID)) {
+            query.setParameterList("hostOrganizationFilter", getOrganizationIDFilters(agentOptions));
+        }
+    }
+    
     public StringBuilder appendLastRun(StringBuilder sql, Date lastRan) {
         if (!isNull(lastRan)) {
             sql.append(" AND (TIME_STAMP > :lastRan) ");
@@ -82,13 +101,37 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         return sql;
     }
 
-    public void addOrganizationFilter(DeltekToQAOptions agentOptions, StringBuilder str) {
+    public void addOrganizationIdFilter(DeltekToQAOptions agentOptions, StringBuilder str) {
         if (!StringHelper.isNullorEmpty(agentOptions.organizationID)) {
             str.append(" AND ORG_ID IN :orgIdFilter ");
         }
     }
 
-    private void setOrganizationFilterParameter(DeltekToQAOptions agentOptions, SQLQuery query) {
+
+    private void addWareHouseFilter(DeltekToQAOptions agentOptions, StringBuilder str) {
+        if (!agentOptions.warehouses.isEmpty()) {
+            str.append(" AND WHSE_ID IN :warehouseFilter ");
+        }
+    }
+
+    private void setWareHouseFilterParameter(DeltekToQAOptions agentOptions, SQLQuery query) {
+        if (!agentOptions.warehouses.isEmpty()) {
+            List<String> wareHouseList = new ArrayList<>();
+            for(WarehouseFilterItem item : agentOptions.warehouses) {
+                wareHouseList.add(item.filterField);
+            }
+            query.setParameterList("warehouseFilter", wareHouseList);
+        }
+    }
+
+    private void setLastRanQueryParam(SQLQuery query, Date lastRan) {
+        if (!isNull(lastRan)) {
+            String lastRanString = lastRunDateFormat.format(lastRan);
+            query.setParameter("lastRan", lastRanString);
+        }
+    }
+
+    private void setOrganizationIdFilterParameter(DeltekToQAOptions agentOptions, SQLQuery query) {
         if (!agentOptions.organizations.isEmpty()) {
             List<String> orgList = new ArrayList<>();
             for(OrganizationFilterItem list : agentOptions.organizations) {
@@ -118,8 +161,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.add(viewName);
         sql.add(" WHERE 1=1 ");
 
-        addHostOrganizationFilter(agentOptions, sql);
-        setLastRunFilter(lastRan, sql);
+        addHostOrganizationFilter(agentOptions, sql , "");
+        setLastRunFilter(lastRan, sql, "");
 
         try {
 
@@ -142,8 +185,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         return result;
     }
 
-    public List<Object[]> getHostItemMasters(SessionFactory sessionFactory, DeltekToQAOptions agentOptions, String viewName,
-                                              Date itemLastRan, Date partLastRan, Date cstLastRan ) {
+    public List<Object[]> getHostItemMasters(SessionFactory sessionFactory, DeltekToQAOptions agentOptions, String viewName, Date itemLastRan, Date partLastRan, Date cstLastRan ) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select PART_TIME_STAMP,\n" +
                 " ITEM_TIME_STAMP,\n" +
@@ -235,7 +277,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 " from ");
         sql.append(viewName);
         sql.append(" where HOST_ORGANIZATION IN (:companyIdFilter) ");
-        addOrganizationFilter(agentOptions, sql);
+        addOrganizationIdFilter(agentOptions, sql);
         sql = appendLastRun(sql, lastRan);
         Session session = null;
         List<Object[]> departmentRecords;
@@ -243,7 +285,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactory.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
-            setOrganizationFilterParameter(agentOptions, query);
+            setOrganizationIdFilterParameter(agentOptions, query);
             if (!isNull(lastRan)) {
                 String lastRanString = lastRunDateFormat.format(lastRan);
                 query.setParameter("lastRan", lastRanString);
@@ -256,8 +298,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         return departmentRecords;
     }
-
-String getSelectedColumnsForPersonnel() {
+    String getSelectedColumnsForPersonnel() {
         String columns = " ";
                columns += "EMPL_TIME_STAMP,";  //0
                columns += "PHONE_TIME_STAMP,";
@@ -330,7 +371,7 @@ String getSelectedColumnsForPersonnel() {
                     .add(viewName)
                     .add(" WHERE 1=1");
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
-            addHostOrganizationFilter(agentOptions, sql);
+            addHostOrganizationFilter(agentOptions, sql, "");
             appendLastRun(sql,lastRan);
             session = sessionFactoryDeltek.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
@@ -359,7 +400,7 @@ String getSelectedColumnsForPersonnel() {
                     .add(viewName)
                     .add(" WHERE 1=1");
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
-            addHostOrganizationFilter(agentOptions, sql);
+            addHostOrganizationFilter(agentOptions, sql, "");
             appendLastRun(sql,lastRan);
             session = sessionFactoryDeltek.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
@@ -390,7 +431,7 @@ String getSelectedColumnsForPersonnel() {
                         .add(viewName)
                         .add(" WHERE 1=1");
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
-            addHostOrganizationFilter(agentOptions, sql);
+            addHostOrganizationFilter(agentOptions, sql, "");
             appendLastRun(sql,lastRan);
             session = sessionFactoryDeltek.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
@@ -487,4 +528,443 @@ String getSelectedColumnsForPersonnel() {
         }
         return stgPersonnelBum;
      }
+
+    public List<Object[]> getHostWorkOrder(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                            String viewName, Date lastRan, String workOrder) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT WORK_ORDER, " +
+                "PART_NUMBER, " +
+                "ORDER_QTY, " +
+                "PROJECT, " +
+                "JOB_DATE, " +
+                "SCH_COMPLETE_DATE, " +
+                "PLANNER, " +
+                "PART_REVISION, " +
+                "PART_STD_COST, " +
+                "TIME_STAMP, " +
+                "PART_REVISION_CTRLD, " +
+                "DATE_COMPLETED, " +
+                "CONFIG_EFF_DATE, " +
+                "BOM_CONFIG_ID, " +
+                "HOST_ORGANIZATION, " +
+                "TRANS_TYPE, " +
+                "WORK_SUPERVISOR, " +
+                "WORK_ORDER_STATUS, " +
+                "ROUTE_TYPE, " +
+                "ROUTE_RELEASED, " +
+                "ROUTE_NUMBER, " +
+                "ORG_ID, " +
+                "ORG_ABBRV_CD, " +
+                "WAREHOUSE, " +
+                "WHSE_ID, " +
+                "WORK_ORDER_TYPE FROM ");
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        if (!isNull(workOrder)) {
+            sql.append("AND WORK_ORDER = :workOrder ");
+        }
+
+        if (!agentOptions.companyID.isEmpty()) {
+            sql.append("AND HOST_ORGANIZATION IN (:orgIds) ");
+        }
+        sql = appendLastRun(sql, lastRan);
+        addOrganizationIdFilter(agentOptions, sql);
+        addWareHouseFilter(agentOptions, sql);
+        Session session = null;
+        List<Object[]> hostWorkOrders;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+
+            if (!isNull(workOrder)) {
+                query.setParameter("workOrder", workOrder);
+            }
+            if (!agentOptions.companyID.isEmpty()) {
+                query.setParameterList("orgIds", getOrganizationIDFilters(agentOptions));
+            }
+            if (!isNull(lastRan)) {
+                String lastRanString = lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            setOrganizationIdFilterParameter(agentOptions, query);
+            setWareHouseFilterParameter(agentOptions, query);
+            hostWorkOrders = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return hostWorkOrders;
+    }
+
+    public List<Object[]> getHostWoOperations(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                               String viewName, Date lastRan) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select TIME_STAMP, " +
+                "HOST_ORGANIZATION, " +
+                "MO_ROUT_LN_KEY, " +
+                "ROUT_LN_KEY, " +
+                "PART_KEY, " +
+                "OP_CONTROL_INSPECTION, " +
+                "OP_CONTROL_MANUFACTURING, " +
+                "OP_CONTROL_OSP, " +
+                "WORK_ORDER, " +
+                "OPERATION_CODE, " +
+                "STEP_ORDER, " +
+                "STEP_ORDER_SUB, " +
+                "OPERATION_HOURS, " +
+                "WORK_CENTER, " +
+                "ROUTE_CODE, " +
+                "STEP_ORDER_DESC, " +
+                "MRP_ROUTE_REV, " +
+                "REWORK_STEP, " +
+                "ORG_ID, " +
+                "ORG_ABBRV_CD, " +
+                "WHSE_ID from  ");
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        addHostOrganizationFilter(agentOptions, sql);
+        sql = appendLastRun(sql, lastRan);
+        addOrganizationIdFilter(agentOptions, sql);
+        addWareHouseFilter(agentOptions, sql);
+        Session session = null;
+        List<Object[]> hostWoOperations;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            addHostOrganizationQueryParamValue(agentOptions, query);
+            if (!isNull(lastRan)) {
+                String lastRanString = lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            setOrganizationIdFilterParameter(agentOptions, query);
+            setWareHouseFilterParameter(agentOptions, query);
+            hostWoOperations = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostWoOperations;
+    }
+
+    public List<Object[]> getHostWorkOrderRoutings(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                                   String viewName, Date lastRan) {
+        String dbFields =  "TIME_STAMP, " +
+                " HOST_ORGANIZATION, " +
+                " PART_KEY, " +
+                " WORK_ORDER, " +
+                " ROUTE_CODE, " +
+                " MRP_ROUTE_REV, " +
+                " ROUTE_TYPE, " +
+                " ROUTE_RELEASED, " +
+                " ROUTE_NUMBER, " +
+                " ORG_ID, " +
+                " ORG_ABBRV_CD, " +
+                " WHSE_ID, " +
+                " STEP_ORDER, " +
+                " OPERATION_CODE ";
+
+        StringBuilder woRoutingSql = new StringBuilder(1024);
+        woRoutingSql.append("SELECT ");
+        woRoutingSql.append(dbFields);
+        woRoutingSql.append(" FROM ( ");
+        woRoutingSql.append("select R.*, ROP.STEP_ORDER, ROP.OPERATION_CODE from ");
+        woRoutingSql.append(" TIPQA_ROUTE_OPERATIONS_V ROP, ");
+        woRoutingSql.append(viewName);
+        woRoutingSql.append(" R ");
+        woRoutingSql.append(" WHERE 1=1 ");
+        woRoutingSql.append(" AND ROP.ROUTE_CODE = R.ROUTE_CODE ");
+        woRoutingSql.append(" AND ROP.HOST_ORGANIZATION = R.HOST_ORGANIZATION ");
+        if (!agentOptions.companyID.isEmpty()) {
+            woRoutingSql.append("AND R.HOST_ORGANIZATION IN (:orgIds) ");
+        }
+        if (!isNull(lastRan)) {
+            woRoutingSql.append("AND (R.TIME_STAMP > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
+        }
+
+        addWareHouseFilter(agentOptions, woRoutingSql);
+
+        woRoutingSql.append(") T ");
+        woRoutingSql.append("ORDER BY T.HOST_ORGANIZATION, T.ROUTE_CODE, T.WORK_ORDER ");
+
+        Session session = null;
+        List<Object[]> hostRoutings;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(woRoutingSql.toString());
+            String[] orgIds = getOrganizationIDFilters(agentOptions);
+            if (!agentOptions.companyID.isEmpty()) {
+                query.setParameterList("orgIds", orgIds);
+            }
+            if (!isNull(lastRan)) {
+                String lastRanString = lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            setWareHouseFilterParameter(agentOptions, query);
+            hostRoutings = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return hostRoutings;
+    }
+
+    public List<Object[]> getHostWoBomUppers(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                              String viewName, Date lastRan) {
+        StringBuilder woBomUpperSql = new StringBuilder(1024);
+        woBomUpperSql.append("SELECT UL_PART_NUMBER, " +
+                "UL_PART_REV, " +
+                "WORK_ORDER, " +
+                "UL_BOM_MTSN, " +
+                "ATTACHMENT_GRP, " +
+                "TIME_STAMP, " +
+                "WHO_MODIFIED, " +
+                "HOST_ORGANIZATION, " +
+                "BOM_REVISION, " +
+                "UL_REV, " +
+                "BOM_CONFIG_ID, " +
+                "LINE_REPLACEABLE_UNIT, " +
+                "CUSTOMER_REPORTABLE, " +
+                "UL_PART_PLANNER, " +
+                "BOM_MEMO_TEXT, " +
+                "ORG_ID, " +
+                "ORG_ABBRV_CD, " +
+                "WHSE_ID FROM ( ");
+        woBomUpperSql.append(" SELECT * from ");
+        woBomUpperSql.append(viewName);
+        woBomUpperSql.append(" WHERE HOST_ORGANIZATION IN (:orgIds) ");
+        woBomUpperSql = appendLastRun(woBomUpperSql, lastRan);
+        woBomUpperSql.append(" ) B ORDER BY B.UL_PART_NUMBER, B.UL_PART_REV, B.WORK_ORDER, B.BOM_CONFIG_ID ");
+
+        Session session = null;
+        List<Object[]> hostBomUppers;
+        try {
+            session = sessionFactory.openSession();
+            String[] orgIds = getOrganizationIDFilters(agentOptions);
+            SQLQuery query = session.createSQLQuery(woBomUpperSql.toString());
+            query.setParameterList("orgIds", orgIds);
+            if (!isNull(lastRan)) {
+                String lastRanString = lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            hostBomUppers = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return hostBomUppers;
+    }
+
+    public List<Object[]> getHostWorkOrderBomLowers(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                                     String viewName, String workOrder){
+        StringBuilder woBomLowerSql = new StringBuilder(1024);
+        woBomLowerSql.append("SELECT LL_ORDER, " +
+                "LL_PART_NUMBER, " +
+                "LL_PART_REV, " +
+                "LL_QUANTITY, " +
+                "LL_CUST_CODE ," +
+                "LL_REF_DESIGNATOR ," +
+                "TRACE_BY_SERIAL_NUMBER ," +
+                "TRACE_BY_LOT_CODE ," +
+                "TRACE_BY_DATE_CODE ," +
+                "TRACE_BY_RECEIVER_NUMBER ," +
+                "LL_QTY_TYPE ," +
+                "LL_COMPONENT_FIND_NUMBER, " +
+                "LL_COMPONENT_LN_NUMBER, " +
+                "LL_COMPONENT_TYPE, " +
+                "LL_COMPONENT_RELEASE, " +
+                "LL_COMPONENT_RELEASE_DATE, " +
+                "LL_COMPONENT_BOM_CONFIG_ID, " +
+                "LL_MAKE_BUY, " +
+                "LL_EFFECT_START_DATE, " +
+                "LL_EFFECT_END_DATE, " +
+                "TRACE_BY_UID, " +
+                "TRACE_BY_HEAT_CODE, " +
+                "TRACE_BY_WORK_ORDER, " +
+                "TRACE_BY_SHELF_LIFE, " +
+                "LIFE_CYCLE_DURATION, " +
+                "TIME_CONTROLLED_ITEM, " +
+                "SOFTWARE_REQUIRED, " +
+                "ITEM_TYPE, " +
+                "SOFTWARE_TYPE, " +
+                "PHANTOM_NEXT_ASSEMBLY, " +
+                "ECP_NUMBER, " +
+                "LL_CUST_MTSN, " +
+                "ATTACHMENT_GRP, " +
+                "WORK_ORDER, " +
+                "HOST_ITEMID, " +
+                "CUSTOMER_REPORTABLE, " +
+                "LL_PART_PLANNER, " +
+                "HOST_ORGANIZATION, " +
+                "ORG_ID, " +
+                "ORG_ABBRV_CD, " +
+                "WHSE_ID FROM ( ");
+        woBomLowerSql.append(" SELECT * FROM  ");
+        woBomLowerSql.append(viewName);
+        woBomLowerSql.append(" WHERE HOST_ORGANIZATION IN (:orgIds) ");
+        woBomLowerSql.append(" AND WORK_ORDER = :workOrder ");
+        woBomLowerSql.append(" ) L ");
+
+        Session session = null;
+        List<Object[]>  hostBomLowers;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery woBomLowerQuery = session.createSQLQuery(woBomLowerSql.toString());
+            String[] orgIds = getOrganizationIDFilters(agentOptions);
+            woBomLowerQuery.setParameterList("orgIds", orgIds);
+            woBomLowerQuery.setParameter("workOrder", workOrder);
+            hostBomLowers = woBomLowerQuery.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return hostBomLowers;
+    }
+
+
+    public List<Object[]> getHostPickLists(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                           String viewName, Date lastRan) {
+        StringBuilder woPicklistSql = new StringBuilder(1024);
+        woPicklistSql.append("select WORK_ORDER, " +
+                "PICKLIST_SEQ_NO, " +
+                "COMPONENT, " +
+                "COMPONENT_DESC, " +
+                "COMPONENT_REV, " +
+                "WAREHOUSE, " +
+                "OPERATION, " +
+                "FLOOR_STOCK_CODE, " +
+                "STOCK_LOCATION, " +
+                "QTY_REQUIRED, " +
+                "QTY_ISSUED, " +
+                "BATCH_LOT_CODE, " +
+                "DATE_CODE, " +
+                "RECEIVER_NUMBER, " +
+                "SERIAL_NUMBER, " +
+                "TIME_STAMP, " +
+                "HOST_ORGANIZATION, " +
+                "ORG_ID, " +
+                "ORG_ABBRV_CD, " +
+                "WHSE_ID from "); 
+        woPicklistSql.append(viewName);
+        woPicklistSql.append(" WHERE 1=1 ");
+        woPicklistSql = appendLastRun(woPicklistSql, lastRan);
+        addHostOrganizationFilter(agentOptions, woPicklistSql);
+        addWareHouseFilter(agentOptions, woPicklistSql);
+        addOrganizationIdFilter(agentOptions, woPicklistSql);
+        woPicklistSql.append(" ORDER BY WORK_ORDER ");
+        List<Object[]> pickListRecords;
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(woPicklistSql.toString());
+            setLastRanQueryParam(query, lastRan);
+            addHostOrganizationQueryParamValue(agentOptions, query);
+            setWareHouseFilterParameter(agentOptions, query);
+            setOrganizationIdFilterParameter(agentOptions, query);
+            pickListRecords = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return pickListRecords;
+    }
+
+    public List<Object[]> getRoutingDataFromView(List<String> viewNames, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
+        Session session = null;
+        List<Object[]> result;
+
+        StringJoiner sql = new StringJoiner("");
+
+        String routeViewName = viewNames.get(0);
+        String operationViewName = viewNames.get(1);
+
+        sql.add("Select ");
+        sql.add(routeViewName + ".TIME_STAMP, " );
+        sql.add(routeViewName + ".HOST_ORGANIZATION, " );
+        sql.add(routeViewName + ".PART_KEY, " );
+        sql.add(routeViewName + ".ROUTE_CODE, " );
+        sql.add(routeViewName + ".ROUTE_DESC, " );
+        sql.add(routeViewName + ".MRP_ROUTE_REV, " );
+        sql.add(routeViewName + ".ROUTE_TYPE, " );
+        sql.add(routeViewName + ".ROUTE_RELEASED, " );
+        sql.add(routeViewName + ".ROUTE_NUMBER, " );
+        sql.add(routeViewName + ".ORG_ID, " );
+        sql.add(routeViewName + ".ORG_ABBRV_CD, " );
+        sql.add(operationViewName + ".STEP_ORDER, ");
+        sql.add(operationViewName + ".OPERATION_CODE ");
+        sql.add(" FROM ");
+        sql.add(routeViewName);
+        sql.add(" JOIN ");
+        sql.add(operationViewName);
+        sql.add(" ON ");
+        sql.add(getViewJoinString(routeViewName, operationViewName, "ROUTE_CODE"));
+        sql.add(" AND ");
+        sql.add(getViewJoinString(routeViewName, operationViewName, "HOST_ORGANIZATION"));
+        sql.add(" WHERE 1 = 1 ");
+
+        setLastRunFilter(lastRan, sql, viewNames.get(0));
+        addHostOrganizationFilter(agentOptions, sql, viewNames.get(0));
+
+        try {
+            session = sessionFactoryDeltek.openSession();
+            result = runQueryToRetrieveDataFromView(session, sql.toString(), lastRan, agentOptions);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return result;
+    }
+
+    public List<Object[]> getOperationsDataFromView(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
+        Session session = null;
+        List<Object[]> result;
+
+        StringJoiner sql = new StringJoiner("");
+
+        sql.add("Select ");
+        sql.add(viewName + ".TIME_STAMP, ");
+        sql.add(viewName + ".HOST_ORGANIZATION, ");
+        sql.add(viewName + ".OPERATION_CODE, ");
+        sql.add(viewName + ".OPERATION_DESC, ");
+        sql.add(viewName + ".OP_CONTROL_INSPECTION, ");
+        sql.add(viewName + ".OP_CONTROL_MANUFACTURING, ");
+        sql.add(viewName + ".OP_CONTROL_OSP ");
+        sql.add(" FROM ");
+        sql.add(viewName);
+        sql.add(" WHERE 1 = 1 ");
+
+        setLastRunFilter(lastRan, sql, viewName);
+        addHostOrganizationFilter(agentOptions, sql, viewName);
+
+        try {
+            session = sessionFactoryDeltek.openSession();
+            result = runQueryToRetrieveDataFromView(session, sql.toString(), lastRan, agentOptions);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return result;
+    }
+
+    private List<Object[]> runQueryToRetrieveDataFromView(Session session, String sql, Date lastRan, DeltekToQAOptions agentOptions){
+        String[] organizationFilter = getOrganizationIDFilters(agentOptions);
+        SQLQuery query = session.createSQLQuery(sql);
+        if (!isNull(lastRan)) {
+            String lastRanString = lastRunDateFormat.format(lastRan);
+            query.setParameter("lastRan", lastRanString);
+        }
+        addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
+        return query.list();
+    }
+
+    private String getViewJoinString(String viewName1, String viewName2, String columnName ){
+        return viewName1 + "." + columnName + " = " + viewName2 + "." + columnName;
+    }
 }
