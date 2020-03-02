@@ -5854,7 +5854,8 @@ public class InterfaceToTipQaDataService {
         }
     }
     
-    private void insertNewAcIdAssociation(String loginId, String association, EnumTypes.ASSOCIATION_TYPE associationType, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) {
+    private void insertNewAcIdAssociation(String loginId, String association, EnumTypes.ASSOCIATION_TYPE associationType, 
+            long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException {
         if (!Objects.isNull(association)) {
             AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(association, associationType.getValue());
             if (acIdAssociation == null) {
