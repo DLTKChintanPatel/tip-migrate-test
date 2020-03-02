@@ -23,6 +23,7 @@ import com.tiptech.tipqaservices.dto.TCMWORelationsResponseDTO;
 import com.tiptech.tipqaservices.dto.TCMWOValidateResponseDTO;
 import com.tiptech.tipqaservices.error.ResourceNotFound;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -132,8 +133,11 @@ public class TCMWORelationsService {
         try (Session session = factory.openSession()) {
             transaction = session.beginTransaction();
             transaction.setTimeout(2000);
+             List<TCMWORelation> createList = null;
+             List<TCMWORelation> updateList = null;
+             List<TCMWORelation> deleteList = null;
             try {
-                List<TCMWORelation> createList = patch.stream()
+                createList = patch.stream()
                         .filter(it -> "C".equals(it.getMeta().getIntent()))
                         .map(this::mapToEntity)
                         .map(this::setAuthor)
@@ -142,7 +146,7 @@ public class TCMWORelationsService {
                 
                 tCMWORelationDAO.saveOrUpdateObjects(createList);
 
-                List<TCMWORelation> updateList = patch.stream()
+                updateList = patch.stream()
                         .filter(it -> "U".equals(it.getMeta().getIntent()))
                         .map(this::fetchEffectiveId)
                         .map(this::mapToEntity)
@@ -152,7 +156,7 @@ public class TCMWORelationsService {
                 
                 tCMWORelationDAO.saveOrUpdateObjects(updateList);
 
-                List<TCMWORelation> deleteList = patch.stream()
+                deleteList = patch.stream()
                         .filter(it -> "D".equals(it.getMeta().getIntent()))
                         .map(this::fetchEffectiveId)
                         .map(this::mapToEntity)
@@ -165,7 +169,7 @@ public class TCMWORelationsService {
                 
             } catch (ConstraintViolationException e) {
                 throw new Exception("THE_TARGET_CHILD_ALREADY_EXISTS");
-            }
+            } 
         }
         return response;
     }
@@ -198,8 +202,12 @@ public class TCMWORelationsService {
     }
 
     private TCMWORelation setAuthor(TCMWORelation c) {
-        c.setAuthor(userInfo.getLoginId());
-        c.setAuthoredAt(dateUtils.getDateTime());
+        try {
+                c.setAuthor(userInfo.getLoginId());
+                c.setAuthoredAt(dateUtils.getDateTime());
+        } catch(SQLException sqe) {
+            sqe.printStackTrace();
+        }
         return c;
     }
 
