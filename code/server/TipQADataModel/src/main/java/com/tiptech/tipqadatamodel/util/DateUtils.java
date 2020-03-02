@@ -298,10 +298,8 @@ public class DateUtils {
     }
     
 
-    public Date getDateTime() {
-        Calendar cal = Calendar.getInstance();
-        Date result = cal.getTime();
-        return result;
+    public Date getDateTime() throws SQLException {
+        return getCurrentDBDate();
     };
 
     public Date getTime() {
