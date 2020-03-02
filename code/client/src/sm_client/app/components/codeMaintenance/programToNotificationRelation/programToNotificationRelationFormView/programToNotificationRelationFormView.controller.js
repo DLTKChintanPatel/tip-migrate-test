@@ -263,7 +263,11 @@ class programToNotificationRelationFormViewController extends programToNotificat
             "mode":          'cell',
             "allowUpdating": !self.domain.screenIsViewOnly,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            e.component.beginUpdate();
+            superOnContentReady(e, true);
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
@@ -273,6 +277,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
             }
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
