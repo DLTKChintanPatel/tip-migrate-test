@@ -101,7 +101,7 @@
                         <label style="float: right;">{{vm.vari[0].SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltKeyValue" ng-disabled="!vm.domain.setScreenAccess()" name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" max-length="3" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltKeyValue" ng-disabled="!vm.domain.setScreenAccess()" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

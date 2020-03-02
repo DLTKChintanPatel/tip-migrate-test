@@ -155,7 +155,7 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SUBSTITUTE_VALUE_TO_BE_USED_WHEN_SUPPLIER_MANUFACTURER_PART_NUMBER_OR_PART_FAMILY_IS_NOT_USED_IN_A_RELATION_OR_EITHER_IS_NULL}}</label>
-                        <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
+                        <input type="text" max-length="3" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.dfltKeyRelVal" ng-change="vm.valueChanged()" style="width: 17%;"  name="none" autocomplete="off"/>
                     </div>
                 </div>
@@ -171,7 +171,7 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SUBSTITUTE_VALUE_FOR_PART_REVISION_WHEN_PART_REVISION_IS_NOT_USED_OR_IS_NULL}}</label>
-                        <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
+                        <input type="text" max-length="3" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.substPartRev" ng-change="vm.valueChanged()" style="width: 17%;"  name="none" autocomplete="off"/>
                     </div>
                 </div>
