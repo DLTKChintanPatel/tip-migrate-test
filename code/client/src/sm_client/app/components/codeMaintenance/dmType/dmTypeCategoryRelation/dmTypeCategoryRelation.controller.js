@@ -180,7 +180,7 @@ class dmCategoryController extends dmTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.domain.dmType.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                        if (self.domain.dmType.businessUnit == self.userData.businessUnit && !self.isScreenReadOnlyGrid) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openDmCategoryFormView(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -198,7 +198,7 @@ class dmCategoryController extends dmTypeController {
                                     this.dataChangedInGrid();
                                 }
                             });
-                        if (self.domain.dmType.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                        if (self.domain.dmType.businessUnit == self.userData.businessUnit && !self.isScreenReadOnlyGrid) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openDmCategoryFormView(${options.rowIndex})">`;

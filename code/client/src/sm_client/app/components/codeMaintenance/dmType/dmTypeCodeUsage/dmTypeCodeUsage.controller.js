@@ -13,6 +13,7 @@ class DmTypeCodeUsageController extends DmTypeController {
         this.dmTypeCodeUsageService = dmTypeCodeUsageService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.manageScreenAccess();
         let self = this;
 
         $scope.$on( 'LANGUAGE_READY', function () {
@@ -33,11 +34,9 @@ class DmTypeCodeUsageController extends DmTypeController {
     }
 
     manageScreenAccess() {
-        this.screenIsViewOnly = this.domain.screenIsViewOnly;
-        this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if (this.userData.businessUnit != this.domain.dmType.businessUnit) {
+        this.screenIsViewOnly = false;
+        if (this.isDMTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
-            this.gridCanEdit = !this.screenIsViewOnly;
         }
     }
 

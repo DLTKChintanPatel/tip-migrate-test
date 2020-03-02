@@ -54,7 +54,7 @@ class dmProcessController extends ComponentController {
         } else {
             this.pwAdmin = this.domain.getPwadmin();
         }
-
+        this.domain.userHasViewAccessDmType = this.getUserHasViewAccess(this);
         this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
 
         let self = this;
@@ -85,6 +85,10 @@ class dmProcessController extends ComponentController {
                     this.pwAdmin = this.domain.getPwadmin();
                 }
             } );
+    }
+
+    getUserHasViewAccess(thisScope) {
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.DMfrmDmType651) && thisScope.userData.menuAccessMap.DMfrmDmType651.accessType == 'V');
     }
 
     warningClickOk () {

@@ -14,7 +14,7 @@ class DmTypeIntegrationController extends DmTypeController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.nmpOptions = [ 'O', 'A', 'R', 'P' ];
-        //this.manageScreenAccess();
+        this.manageScreenAccess();
 
         let self = this;
 
@@ -36,11 +36,9 @@ class DmTypeIntegrationController extends DmTypeController {
     }
 
     manageScreenAccess() {
-        this.screenIsViewOnly = this.domain.screenIsViewOnly;
-        this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if (this.userData.businessUnit != this.domain.dmType.businessUnit) {
+        this.screenIsViewOnly = false;
+        if (this.isDMTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
-            this.gridCanEdit = !this.screenIsViewOnly;
         }
     }
 
