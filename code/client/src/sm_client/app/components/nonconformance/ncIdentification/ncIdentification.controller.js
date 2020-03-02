@@ -1,4 +1,4 @@
-// LINT_TAG D11F2F8DE14904248FF05B1D3F9210711676425BF08DA87E564781FA6F10F104
+// LINT_TAG 7D155458288B7AB072C066C0DD4341B4258780C1678D8091CD4881DF6655E297
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -763,9 +763,10 @@ class NcIdentificationController extends NonconformanceController {
             }
             ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             ncRecordParams.serialMaster = this.serialMasterList;
-            if (this.serialMasterList && this.serialMasterList.length > 0) {
-                ncRecordParams.isSerialized = true;
-            }
+            //causes issues with lot controlled and is not needed
+            // if (this.serialMasterList && this.serialMasterList.length > 0) {
+            //     ncRecordParams.isSerialized = true;
+            // }
             if (this.dataService.childNcCreating) {
                 if (this.dataService.priviousState == "app.nonconformance.ncdisposition") {
                     ncRecordParams.createFromDisposition = true;

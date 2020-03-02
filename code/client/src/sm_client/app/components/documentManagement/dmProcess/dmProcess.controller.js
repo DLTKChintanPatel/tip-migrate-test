@@ -1682,6 +1682,10 @@ class dmProcessController extends ComponentController {
         document.execCommand("copy");
         document.body.removeChild(textArea);
     }
+
+    isRecordObsolete() {
+        return this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == 'OBS';
+    }
 }
 
 export default dmProcessController;
