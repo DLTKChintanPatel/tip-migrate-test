@@ -13,7 +13,7 @@ class DmTypeActivationController extends DmTypeController {
         this.dmTypeActivationService = dmTypeActivationService;
         this.frequencyNumberStatus = true;
         this.messageDialogBoxService = messageDialogBoxService;
-        //this.manageScreenAccess();
+        this.manageScreenAccess();
         this.loadHeaderList();
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.allowTypeList = [ {
@@ -115,11 +115,9 @@ class DmTypeActivationController extends DmTypeController {
     }
 
     manageScreenAccess() {
-        this.screenIsViewOnly = this.domain.screenIsViewOnly;
-        this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if (this.userData.businessUnit != this.domain.dmType.businessUnit) {
+        this.screenIsViewOnly = false;
+        if (this.isDMTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
-            this.gridCanEdit = !this.screenIsViewOnly;
         }
     }
 
