@@ -58,7 +58,7 @@
                     </div>
                     <div class="col-md-4">
                         <label for="docReviewDate">{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE}}</label>
-                        <input type="date" class="form-control input-sm" ng-disable="vm.isStatusViewOnly || vm.domain.dmTypeInDM.alwEditPeriodicReview === 'P'"
+                        <input type="date" class="form-control input-sm" ng-disabled="vm.isStatusViewOnly || vm.domain.dmTypeInDM.alwEditPeriodicReview === 'P'"
                             ng-model="vm.domain.dmData.dmRecord.docReviewDate" ng-change="vm.dataUpdated()" min="{{vm.currentDate}}">
                     </div>
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;" ng-click="verifyNoUpdate()">
