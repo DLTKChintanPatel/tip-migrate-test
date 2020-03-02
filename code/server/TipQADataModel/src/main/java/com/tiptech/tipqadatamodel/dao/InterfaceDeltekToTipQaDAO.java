@@ -1,4 +1,4 @@
-// LINT_TAG E715E4A3846C8061552E38F2B8E3623535DF0E87FE03918E72D4E71AE3CB28F9
+// LINT_TAG 1A48BDDBA256A9C02863E4368A5FFFF434D67C491C40C72C86E2C23A3D81599
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -967,4 +967,108 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     private String getViewJoinString(String viewName1, String viewName2, String columnName ){
         return viewName1 + "." + columnName + " = " + viewName2 + "." + columnName;
     }
+    String getColumnListForVendor() {
+        String columns = " ";
+        columns += " TIME_STAMP, ";
+        columns += " V_NUMBER, ";
+        columns += " V_NAME, ";
+        columns += " V_TYPE, ";
+        columns += " HOST_ORGANIZATION ";
+        
+        return columns;
+    }
+   
+    public List<Object[]> getVendorData(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
+        List<Object[]> vendorData = new ArrayList();
+        Session session = null;
+
+        try{
+            StringJoiner sql = new StringJoiner(" ");
+            sql.add("SELECT ")
+                    .add(getColumnListForVendor())
+                    .add(" FROM ")
+                    .add(viewName)
+                    .add(" WHERE 1=1 ");
+                    
+            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
+            sql.add(" AND ( upper(HOST_ORGANIZATION) in :hostOrganizationFilter or  upper(HOST_ORGANIZATION) is NULL )");
+            appendLastRun(sql,lastRan);
+            session = sessionFactoryDeltek.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
+            if (!isNull(lastRan)) {
+                String lastRanString =  lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            vendorData = query.list();
+            
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+         return vendorData;
+    }
+    
+    String getColumnListForVendorSite() {
+        String columns = " ";
+        columns += " V_NUMBER, ";
+        columns += " SITE_CODE, ";
+        columns += " ADD1, ";
+        columns += " ADD2, ";
+        columns += " ADD3, ";
+        columns += " CITY, ";
+        columns += " STATE, ";
+        columns += " ZIP, ";
+        columns += " PROVINCE, ";
+        columns += " COUNTY, ";
+        columns += " COUNTRY, ";
+        columns += " PHONE, ";
+        columns += " FAX, ";
+        columns += " WWW, ";
+        columns += " CONTACT1, ";
+        columns += " CONTACT1_PHONE, ";
+        columns += " CONTACT1_EMAIL, ";
+        columns += " CONTACT2, ";
+        columns += " CONTACT2_PHONE, ";
+        columns += " CONTACT2_EMAIL, ";
+        columns += " USE_FOR_REPORTS, ";
+        columns += " HOST_ORGANIZATION, ";
+        columns += " TIME_STAMP ";
+        
+        return columns;
+    }
+    
+    public List<Object[]> getVendorSiteData(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
+        List<Object[]> vendorSiteData = new ArrayList();
+        Session session = null;
+
+        try{
+            StringJoiner sql = new StringJoiner(" ");
+            sql.add("SELECT ")
+                    .add(getColumnListForVendorSite())
+                    .add(" FROM ")
+                    .add(viewName)
+                    .add(" WHERE 1=1 ");
+                    
+            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
+            sql.add(" AND ( upper(HOST_ORGANIZATION) in :hostOrganizationFilter or  upper(HOST_ORGANIZATION) is NULL )");
+            appendLastRun(sql,lastRan);
+            session = sessionFactoryDeltek.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
+            if (!isNull(lastRan)) {
+                String lastRanString =  lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            vendorSiteData = query.list();
+            
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+         return vendorSiteData;
+    }
+    
 }
