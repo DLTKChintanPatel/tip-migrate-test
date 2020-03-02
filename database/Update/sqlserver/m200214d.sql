@@ -41,12 +41,19 @@ Begin
 
 	UPDATE STG_LOCATION_CODES SET HOST_LAST_IMPORT_DATE = GETDATE();
 	-- alter the table
-	ALTER table STG_LOCATION_CODES alter column HOST_LAST_IMPORT_DATE datetime not null;
+	IF COL_LENGTH('STG_LOCATION_CODES','HOST_LAST_IMPORT_DATE') IS NOT NULL
+	 ALTER table STG_LOCATION_CODES alter column HOST_LAST_IMPORT_DATE datetime not null;
 
 	-- add the default constraints
-	Alter table STG_LOCATION_CODES add default getDate() for HOST_LAST_IMPORT_DATE;
-	ALTER TABLE STG_LOCATION_CODES ADD DEFAULT 'A' FOR TRANS_TYPE;
-	ALTER TABLE STG_LOCATION_CODES ALTER COLUMN HOST_MRP_TYPE NVARCHAR(20) NOT NULL;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'STG_LOCATION_CODES'
+    AND column_name = 'HOST_LAST_IMPORT_DATE' AND column_default is NULL)
+	 Alter table STG_LOCATION_CODES add default getDate() for HOST_LAST_IMPORT_DATE;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'STG_LOCATION_CODES'
+     AND column_name = 'TRANS_TYPE' AND column_default is NULL)
+	 ALTER TABLE STG_LOCATION_CODES ADD DEFAULT 'A' FOR TRANS_TYPE;
+	
+	IF COL_LENGTH('STG_LOCATION_CODES','HOST_MRP_TYPE') IS NOT NULL
+	 ALTER TABLE STG_LOCATION_CODES ALTER COLUMN HOST_MRP_TYPE NVARCHAR(20) NOT NULL;
   
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

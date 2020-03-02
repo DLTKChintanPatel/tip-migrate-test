@@ -28,7 +28,8 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	ALTER TABLE G_STANDARD_TEXT ADD APPLIES_TO_CA_FOLLOWUP NVARCHAR(1) DEFAULT 'F';
+	IF COL_LENGTH('G_STANDARD_TEXT','APPLIES_TO_CA_FOLLOWUP') IS NULL
+	 ALTER TABLE G_STANDARD_TEXT ADD APPLIES_TO_CA_FOLLOWUP NVARCHAR(1) DEFAULT 'F';
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

@@ -24,11 +24,15 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SR_QIC_RANKS ADD REVISED_BY NVARCHAR(20); 
-	ALTER TABLE SR_QIC_RANKS ADD DATE_REVISED DATETIME; 
-	ALTER TABLE SR_QIC_RANKS ADD REVISION NUMERIC(10,0);
+	IF COL_LENGTH('SR_QIC_RANKS','REVISED_BY') IS NULL
+	 ALTER TABLE SR_QIC_RANKS ADD REVISED_BY NVARCHAR(20); 
+	IF COL_LENGTH('SR_QIC_RANKS','DATE_REVISED') IS NULL
+	 ALTER TABLE SR_QIC_RANKS ADD DATE_REVISED DATETIME; 
+	IF COL_LENGTH('SR_QIC_RANKS','REVISION') IS NULL
+	 ALTER TABLE SR_QIC_RANKS ADD REVISION NUMERIC(10,0);
 	
-	CREATE TABLE SR_QIC_RANKS_AUDIT (
+	if Not exists (select * from sysobjects where name = 'SR_QIC_RANKS_AUDIT')
+	 CREATE TABLE SR_QIC_RANKS_AUDIT (
 		SUPPLIER_NUMBER NVARCHAR(30) NOT NULL,
 		QIC_CODE NVARCHAR(10) NOT NULL,
 		QIC_WEIGHT NUMERIC(10,0) NOT NULL,
@@ -41,7 +45,7 @@ Begin
 		REVISED_BY NVARCHAR(10),
 		DATE_REVISED DATETIME,
 		REVISION NUMERIC(10,0) NOT NULL,
-	);
+	 );
 end
 go
 
@@ -57,8 +61,12 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	UPDATE SR_QIC_RANKS SET REVISION = 1 WHERE REVISION IS NULL;
+	
+	IF COL_LENGTH('SR_QIC_RANKS','REVISION') IS NOT NULL
 	ALTER TABLE SR_QIC_RANKS alter column REVISION numeric(10,0) NOT NULL;
-	CREATE UNIQUE INDEX SR_QIC_RANKS_AUDIT_PK ON SR_QIC_RANKS_AUDIT (BUSINESS_UNIT, SR_CATEGORY, SUPPLIER_NUMBER, QIC_CODE, SITE_CODE, REVISION);
+	
+	if Not exists (select * from sys.indexes where name='SR_QIC_RANKS_AUDIT_PK' AND object_id = OBJECT_ID('SR_QIC_RANKS_AUDIT'))
+	 CREATE UNIQUE INDEX SR_QIC_RANKS_AUDIT_PK ON SR_QIC_RANKS_AUDIT (BUSINESS_UNIT, SR_CATEGORY, SUPPLIER_NUMBER, QIC_CODE, SITE_CODE, REVISION);
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
