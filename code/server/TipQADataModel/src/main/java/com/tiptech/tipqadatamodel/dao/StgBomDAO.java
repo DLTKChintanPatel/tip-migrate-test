@@ -206,7 +206,7 @@ public class StgBomDAO {
         }
     }
 
-    public StgBomUpper getStgBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap) {
+    public StgBomUpper getStgBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap) throws SQLException {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
 
@@ -231,7 +231,7 @@ public class StgBomDAO {
         return stgBomUpper;
     }
     
-    public StgBomUpper getStgWoBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap) {
+    public StgBomUpper getStgWoBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap) throws SQLException {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
 
