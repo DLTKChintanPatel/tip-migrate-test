@@ -1,4 +1,4 @@
-// LINT_TAG 3B3983031284EB68249CA737CFDB60A4ECE6615D1D5F5668AC6063AE515DFC92
+// LINT_TAG EDB78F031CAEB7F82EE87B13C49140FF23E20EC4EE6328F7700AA0814FD9D483
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -72,8 +72,13 @@ class DmReleasedDocumentController extends dmProcessController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.dmTreeGridList = data.documentFamilyTreeView;
+                    for (let item of this.dmTreeGridList) {
+                        item.dateReleased = item.dateReleased ? this.frmtDateToDate(item.dateReleased) : null;
+                    }
                     // this.dmNodeView = data.documentFamilyNodeView;
-                    this.treeListOptions = this.getTreeListGridConfig();
+                    if (!this.treeListOptions) {
+                        this.treeListOptions = this.getTreeListGridConfig();
+                    }
                     // let nodeView = new NodeViewController();
                     // nodeView.nodeViewConfig(this.dmNodeView, this.state);
 
@@ -127,6 +132,9 @@ class DmReleasedDocumentController extends dmProcessController {
                 } else {
                     // this.dmTreeGridList = data.documentFamilyTreeView;
                     this.dmNodeView = data.documentFamilyNodeView;
+                    for (let item of this.dmNodeView) {
+                        item.dateReleased = item.dateReleased ? this.frmtDateToDate(item.dateReleased) : null;
+                    }
                     this.treeListOptions = this.getTreeListGridConfig();
                     let nodeView = new NodeViewController();
                     nodeView.nodeViewConfig(this.dmNodeView, this.state);
