@@ -16,7 +16,6 @@ class programToNotificationRelationFormViewController extends programToNotificat
         this.domain = programtonotificationrelationdomain;
         this.programToNotificationRelationFormViewService = programToNotificationRelationFormViewService;
         this.userData = this.dataService.getUser().getUserData();
-        this.domain.screenIsViewOnly = false;
         this.programToNotificationRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
@@ -262,9 +261,13 @@ class programToNotificationRelationFormViewController extends programToNotificat
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !self.domain.screenIsViewOnly,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            e.component.beginUpdate();
+            superOnContentReady(e, true);
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
@@ -274,6 +277,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
             }
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -334,7 +338,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly ) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" style="padding:5px 5px; cursor: pointer " ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -351,7 +355,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})">`;
