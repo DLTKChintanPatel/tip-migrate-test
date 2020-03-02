@@ -48,7 +48,7 @@ class dmProcessController extends ComponentController {
         this.inputElem = null;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        //this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? false : true );
+        this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
         if ( !this.domain.getPwadmin() ) {
             this.getPwadmin();
         } else {
@@ -963,7 +963,7 @@ class dmProcessController extends ComponentController {
                             let warningMessage = data.data.message;
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.domain.screenViewOnly = false;
+                            this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
                         }
                         self.domain.setDmData(data.data);
                         // defer.resolve();
@@ -1684,7 +1684,7 @@ class dmProcessController extends ComponentController {
     }
 
     isRecordObsolete() {
-        return this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == 'OBS';
+        return (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == 'OBS') || this.domain.screenViewOnly;
     }
 }
 
