@@ -805,7 +805,7 @@ class ComponentController {
             angular.element('#' + gridContainer + 'DeletePrompt').modal('show');
             return;
         }
-        if (!self.selectedGridLayoutConfig[gridContainer].canEdit) {
+        if (!self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
             $log.warn('You can not delete this public config.');
             this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
             angular.element('#' + gridContainer + 'Warn').modal('show');
