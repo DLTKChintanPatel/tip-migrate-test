@@ -1,4 +1,4 @@
-// LINT_TAG 3ED55EABC7A2357F5CFA94A2F7530519616953C2F9F2D16E3F504228EABA8876
+// LINT_TAG 32A7891136448DF38093F9F606025936662793F63CCD688D1F896B330A79AF61
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,11 +131,12 @@ public class StgOperationDAO {
         }
         catch (Exception e) {
             stgOperation.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-          
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved Operation: " + "Saved Operation: " + stgOperation.getOperationId() + "; Exception: " + e.getMessage());
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Saved Operation: " + stgOperation.getOperationId() + "; Exception: " + e.getMessage());
             if (tx != null) {
                 tx.rollback();
             }
+            logger.error("StgOperationDAO.saveOperation Exception", e);
             throw e;
         } finally {
             session.close();
