@@ -114,9 +114,9 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
             $log.info('onRowClick', e);
             this.loadHistoryData(e.data);
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.dmTypeListGridContainer, self.dmTypeListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.dmTypeHistoryListGridContainer, self.dmTypeHistoryListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.dmTypeListGridContainer, self.dmTypeListGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.dmTypeHistoryListGridContainer, self.dmTypeHistoryListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }
