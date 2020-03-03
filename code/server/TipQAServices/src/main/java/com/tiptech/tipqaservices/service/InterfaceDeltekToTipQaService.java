@@ -1,4 +1,4 @@
-// LINT_TAG FD0C4EC25D0B1ECB9112EC5F5CA1D5F453992B43908A860DD53E6DF1B4727C42
+// LINT_TAG E0CF4C0BA61DC207F2771F8C3E4A55CDF8862602DD196E0E59BE261FF5BE865A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1599,6 +1599,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         asl.setSiteCode(StringHelper.getStringValueFromQueryResult(queryResult[3], "N/A"));
                         asl.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[5]));
                         asl.generateDefaultValues(agentInfo);
+                        asl.setHostImportedAt(dateUtils.getCurrentDBDate());
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("ASL Record: (%s, %s, %s, %s)",
                                 asl.getSiteCode(),
