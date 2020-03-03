@@ -24,7 +24,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	alter table sn_lower_level alter column issued_quantity numeric(13, 6);
+	alter table sn_lower_level alter column issued_quantity numeric(16, 6);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

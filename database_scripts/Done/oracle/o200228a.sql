@@ -26,7 +26,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 		execute immediate
-		'alter table sn_lower_level modify issued_quantity number(13, 6)';
+		'alter table sn_lower_level modify issued_quantity number(16, 6)';
 
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
