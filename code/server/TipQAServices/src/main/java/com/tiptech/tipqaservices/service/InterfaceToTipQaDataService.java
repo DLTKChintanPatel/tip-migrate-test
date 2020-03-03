@@ -1,4 +1,4 @@
-// LINT_TAG 3048E24C43073CEE8B5A8BBFFF5AF7D283D9F11D9B1B4EA17548527586DD78EC
+// LINT_TAG 6688DE84544B4E10B96884829C938D7E7C0383B9C05065C1DBA676C584279F50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4109,6 +4109,12 @@ public class InterfaceToTipQaDataService {
                         
                         applyOverwriteSettings(logId, agentInfo, stgPoLineItem, riPoLineItem, newRecord,
                             new HashMap<>(), null);
+
+                        riPoLineItem.setRevision(newRecord ? 1L : riPoLineItem.getRevision() + 1);
+                        if(Objects.isNull(riPoLineItem.getReleaseNum())){
+                            riPoLineItem.setReleaseNum(0L);
+                            stgPoLineItem.setReleaseNum(0L);
+                        }
 
                         Boolean saveResult = true;
                         try {
