@@ -1,4 +1,4 @@
-// LINT_TAG B1599698AF7054BA602154F12337338A607CE9EA32BD772453145036FDC9DC39
+// LINT_TAG FD0C4EC25D0B1ECB9112EC5F5CA1D5F453992B43908A860DD53E6DF1B4727C42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2411,7 +2411,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
 
-    public Boolean processSubAgentOperations(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws SQLException, IOException {
+    public Boolean processSubAgentOperations(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
         // OPERATION
         Boolean response = false;
         try {
@@ -2475,7 +2475,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processSubAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
+                    "InterfaceDeltekToTipQaDAO.processSubAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
             logger.error("InterfaceDeltekToTipQaDAO.processSubAgentOperation Exception ", e);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
@@ -2485,7 +2485,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     @Override
-    public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) {
+    public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
@@ -2495,20 +2495,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION");
             lastRan = hostDateObj.getDateModified();
 
-            StringBuilder sql = new StringBuilder(1024);
-            sql.append("SELECT * FROM TIPQA_OPERATION_V ");
-            sql.append(" WHERE 1 = 1 ");
-            if (!agentOptions.companyID.isEmpty()) {
-                sql.append(" AND HOST_ORGANIZATION IN (:orgIds) ");
-            }
-            if (!isNull(lastRan)) {
-                sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
-            }
-
             Date hostRecordDate = null;
             Date currentDate = null;
-
-            String[] orgIds;
             SessionFactory sessionFactoryDEL= HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
             if (!isNull(sessionFactoryDEL)) {
@@ -2521,14 +2509,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     return false;
                 }
                 try {
-                    SQLQuery query = session.createSQLQuery(sql.toString());
-                    orgIds = getOrganizationIDFilters(agentOptions);
-                    query.setParameterList("orgIds", orgIds);
 
-                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
-
+                    if(lastRan == null){
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
                     currentDate = lastRan;
-                    List<Object[]> hostOperations = query.list();
+
+                    List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getOperationsDataFromView(viewName, lastRan, agentOptions, sessionFactoryDEL);
+
                     for (Object[] queryResult: hostOperations) {
                         hostRecordDate = (Date) queryResult[0];
 
@@ -2555,9 +2543,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
+                    "InterfaceDeltekToTipQaDAO.processAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaDAO.processAgentOperation Exception ", e);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
+            agentLog.pushAgentLog(logs, true);
         }
         return response;
     }
