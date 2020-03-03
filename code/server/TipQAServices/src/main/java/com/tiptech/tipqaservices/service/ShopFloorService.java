@@ -1,4 +1,4 @@
-// LINT_TAG 6EFA375A1119D5DCF4196A423DDC7A5B5F2AADB3D06F448F4D9917FE1B4571EB
+// LINT_TAG 7381B24C7D6C4272BDF381BC6D63B9783A109C4DA7A68F6AB1642DAE3C78D75A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2497,7 +2497,7 @@ public class ShopFloorService {
         snTransHistRecord.setNextOperation(request.getNextWoOperationStep().getOperationCode());
         snTransHistRecord.setNextOperationStepOrder(request.getNextWoOperationStep().getStepOrder());
         snTransHistRecord.setNextOperationStepOrderSub(request.getNextWoOperationStep().getStepOrderSub());
-        snTransHistRecord.setOpcodeRevision(0);
+        snTransHistRecord.setOpcodeRevision(request.getCurrentWoOperationStep().getOpcodeRevision());
         snTransHistRecord.setOpdatetime(dateUtils.getCurrentDBDate());
         snTransHistRecord.setOperation(request.getCurrentWoOperationStep().getOperationCode());
         snTransHistRecord.setOperator(userInfo.getLoginId());
