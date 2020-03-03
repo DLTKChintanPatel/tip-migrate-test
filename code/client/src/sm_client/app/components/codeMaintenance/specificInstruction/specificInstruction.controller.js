@@ -1,4 +1,4 @@
-// LINT_TAG C9A2A3092568131D5171BBD1289C8341D849395CE3DD1000117EE307FC9136DE
+// LINT_TAG 3771ADFFCF3CC28C90C42676F87FF8EAAE41A4E9B8B4FF2157B9B65FB8BCCA5F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -25,12 +25,14 @@ class SpecificInstructionController extends ComponentController {
         if (this.displayDetail == null) {
             this.displayDetail = true;
         }
-        if (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218) {
+        if (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.$state.go('error', { "data": this.warningMessage });
         }
 
-        this.domain.accessType = this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 && this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType == 'E' ? false : true;
+        this.domain.accessType =
+            ((!this.userData.menuAccessMap.SNfrmSnSpecInstruct218 || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType != "E") &&
+             (!this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 || this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType != 'E')) ? 'V' : 'E';
 
         this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
         this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
@@ -105,11 +107,10 @@ class SpecificInstructionController extends ComponentController {
 
     canCreateSpecificInstruction() {
         return !(
-            !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType ||
-            this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" ||
+            this.domain.accessType != 'E' ||
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
             (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
-            (this.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 != 'E') ||
+            (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
             (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.latest', false) === false)
         );
     }

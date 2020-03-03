@@ -1,4 +1,4 @@
-// LINT_TAG 72CEEB414D1B161BA85D78FFDDE10BD4698CA65DEA7AB5E790D0048BF71AFD63
+// LINT_TAG 12DB3B44DB7E13CB9AC73CE4CAC23E50A1CAB0B3363E5D6D555964072E5F34F9
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -324,8 +324,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     canCreateSpecificInstruction() {
         return !(
-            !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType ||
-            this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" ||
+            !this.domain.accessType != 'E' ||
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
             (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
             (this.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 && this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E') ||
@@ -335,13 +334,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     checkForEditable () {
         this.screenIsViewOnly = false;
-        if ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 ) {
+        if ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.$state.go( 'error', { "data": this.warningMessage } );
         } else {
             this.screenIsViewOnly = this.specificInstructionRecord.RStatus == "I"
-                || !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType
-                || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V"
+                || this.domain.accessType != 'E'
                 || this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
                 || this.isNullOrEmpty(this.domain.currentSelectedSpecificInstructionRecord.operationCode)
                 || (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null && !this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber > 0)
@@ -350,9 +348,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.latest);
             $('#specificInstructionsText').attr('contenteditable', !this.screenIsViewOnly);
             this.domain.deleteDisable = this.screenIsViewOnly;
-            this.domain.recreateDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" || this.screenIsViewOnly;
+            this.domain.recreateDisable = this.domain.accessType != 'E' || this.screenIsViewOnly;
             this.domain.createNewDisable = !this.canCreateSpecificInstruction();
-            this.domain.isCopyHeaderDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" || !this.specificInstructionRecord.operationCode || this.screenIsViewOnly;
+            this.domain.isCopyHeaderDisable = this.domain.accessType != 'E' || !this.specificInstructionRecord.operationCode || this.screenIsViewOnly;
         }
         if (this.isInMfgPlanSpecificInstruction()) {
             let planApprovalStatus = this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus;
