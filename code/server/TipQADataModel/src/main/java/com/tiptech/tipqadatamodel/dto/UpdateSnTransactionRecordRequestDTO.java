@@ -1,15 +1,16 @@
-// LINT_TAG CD8361B7D917354D62C280C1511BF6951ED743CE5FB2DABE81F21BE841DD2B12
+// LINT_TAG F1E45E421B7EBE4F9649F3B99AF8FCC0918D2A6E47AB3436D098CEDADF3FACE5
 
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
+import java.math.BigDecimal;
 
 public class UpdateSnTransactionRecordRequestDTO extends BaseRequestDTO{
     private GSnTransactions transactionRecord;
     private boolean sendEmailNotification;
     private String upperLevelWorkOrderPartNumber;
     private Long totalRequiredQuantity;
-    private Long issuedQuantity;
+    private BigDecimal issuedQuantity;
     private String workOrder;
     private String project;
     private String lowerLevelPartNumber;
@@ -38,11 +39,11 @@ public class UpdateSnTransactionRecordRequestDTO extends BaseRequestDTO{
         this.totalRequiredQuantity = totalRequiredQuantity;
     }
 
-    public Long getIssuedQuantity() {
+    public BigDecimal getIssuedQuantity() {
         return issuedQuantity;
     }
 
-    public void setIssuedQuantity(Long issuedQuantity) {
+    public void setIssuedQuantity(BigDecimal issuedQuantity) {
         this.issuedQuantity = issuedQuantity;
     }
 

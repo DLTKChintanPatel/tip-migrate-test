@@ -1,4 +1,4 @@
-// LINT_TAG 27A5767DC1A9351D70D3BDCA7F2855B9BD8FCB04EE166B4BD8CCEB76277895B
+// LINT_TAG 10FAA049F93D2B7418EC24257B61666F3030D007A63ED769084144FCE2774A6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -581,13 +581,13 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    private void validateMaterialAllocation(List<ImMaterialAllocation> materialAllocations, long transactionQuantity, boolean continueClicked) throws Exception {
+    private void validateMaterialAllocation(List<ImMaterialAllocation> materialAllocations, BigDecimal transactionQuantity, boolean continueClicked) throws Exception {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         for(ImMaterialAllocation materialAllocation : materialAllocations) {
             TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
             TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
             SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
-            if(allocationStatus.getTransactionType().equals("N") && transactionQuantity > snLowerLevel.getIssuedQuantity()) {
+            if(allocationStatus.getTransactionType().equals("N") && transactionQuantity.compareTo(snLowerLevel.getIssuedQuantity()) > 0) {
                 throw new Exception("CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED");
             }
 
@@ -595,7 +595,7 @@ public class TCMInventoryMasterService {
                 GItemMaster gItemMasterRecord = itemDAO.getItemMaster(snLowerLevel.getLlPartNumber(), businessUnitList);
                 GItemMasterExt gItemMasterExtRecord = itemDAO.getItemMasterExt(gItemMasterRecord.getPartNumber(), gItemMasterRecord.getBusinessUnit());
                 String tcmOverConsumptionVld = gItemMasterExtRecord == null ? "N" : gItemMasterExtRecord.getTcmOverConsumptionVld();
-                if(snLowerLevel.getTotalQuantity() == null || (snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(transactionQuantity)) < 0)) {
+                if(snLowerLevel.getTotalQuantity() == null || (snLowerLevel.getTotalQuantity().compareTo(transactionQuantity) < 0)) {
                     if("M".equals(tcmOverConsumptionVld) && !continueClicked) {
                         StringBuilder sb = new StringBuilder("The Required Quantity for this item is ");
                         sb.append(snLowerLevel.getTotalQuantity());
@@ -673,7 +673,7 @@ public class TCMInventoryMasterService {
             }).collect(Collectors.toList());
             
             tcmInventoryDAO.saveOrUpdateObjects(materialAllocations);
-            long transactionQuantity = request.getTransactionQuantity();
+            BigDecimal transactionQuantity = request.getTransactionQuantity();
             for(ImMaterialAllocation materialAllocation: materialAllocations) {
                 TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
                 List<SnLowerLevel> snLowerLevelList = getSnLowerLevelListForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
@@ -705,14 +705,14 @@ public class TCMInventoryMasterService {
                     insertSnLowerLevel.getSnLowerLevelExt().setInventoryItemNumber(inventory.getInventoryItemNumber());
                     tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, false);
                     
-                    long currentQuantity = transactionQuantity;
+                    BigDecimal currentQuantity = transactionQuantity;
                     for(int i=0; i< snLowerLevelList.size() - 1; i++) {
                         if(snLowerLevelList.get(i).getIssuedQuantity() != null) {
-                            currentQuantity += snLowerLevelList.get(i).getIssuedQuantity();
+                            currentQuantity = currentQuantity.add(snLowerLevelList.get(i).getIssuedQuantity());
                         }
                     }
 
-                    if(snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(currentQuantity)) > 0) {
+                    if(snLowerLevel.getTotalQuantity().compareTo(currentQuantity) > 0) {
                         newSnLowerLevel.setLlsn(0);
                         newSnLowerLevel.setSnLowerLevelPk(0);
                         if(newSnLowerLevel.getSnLowerLevelExt() != null) {
@@ -725,13 +725,13 @@ public class TCMInventoryMasterService {
                     }
                     
                     gLotTransactionsDAO.decrementTransactQuantity(snLowerLevel.getLotCode(),
-                            new BigDecimal(transactionQuantity), "G_LOT_TRANSACTIONS");
+                            transactionQuantity, "G_LOT_TRANSACTIONS");
                     gLotTransactionsDAO.decrementTransactQuantity(snLowerLevel.getLotCode(),
-                            new BigDecimal(transactionQuantity), "G_SN_TRANSACTIONS");
+                            transactionQuantity, "G_SN_TRANSACTIONS");
 
                 }
-                if (allocationStatus.getTransactionType().equals("N") && transactionQuantity <= snLowerLevel.getIssuedQuantity()) {
-                    snLowerLevel.setIssuedQuantity(snLowerLevel.getIssuedQuantity() - transactionQuantity);
+                if (allocationStatus.getTransactionType().equals("N") && transactionQuantity.compareTo(snLowerLevel.getIssuedQuantity()) <= 0) {
+                    snLowerLevel.setIssuedQuantity(snLowerLevel.getIssuedQuantity().subtract(transactionQuantity));
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(snLowerLevel);
                 }
                 if("F".equals(materialAllocation.getSuppressMatAllocToHost()) || materialAllocation.getSuppressMatAllocToHost()==null) {
@@ -739,7 +739,7 @@ public class TCMInventoryMasterService {
                     gHostTrans.setModuleCode("TCM");
                     gHostTrans.setQaOrderNumber(materialAllocation.getWorkOrder());
                     gHostTrans.setQtyAccepted(allocationStatus.getTransactionType().equals("P") ?
-                            new BigDecimal(-transactionQuantity) : new BigDecimal(transactionQuantity));
+                            transactionQuantity.negate() : transactionQuantity);
                     gHostTrans.setHostOrderNumber(allocationStatus.getHostTransactionTypeId());
                     gHostTrans.setInventoryUom(gLotTransResponse.gLotTransactions.getUnitOfMeasure());
                     gHostTrans.setPartRevision(gLotTransResponse.gLotTransactions.getPartRevision());
@@ -759,7 +759,7 @@ public class TCMInventoryMasterService {
                     gHostTransDisp.setModuleCode("TCM");
                     gHostTransDisp.setQaOrderNumber(materialAllocation.getWorkOrder());
                     gHostTransDisp.setQuantity(allocationStatus.getTransactionType().equals("P") ?
-                            new BigDecimal(-transactionQuantity) : new BigDecimal(transactionQuantity));
+                            transactionQuantity.negate() : transactionQuantity);
                     gHostTransDisp.setHostOrderNumber(allocationStatus.getHostTransactionTypeId());
                     gHostTransDisp.setLotCode(gLotTransResponse.gLotTransactions.getLotNumber());
                     gHostTransDisp.setShelfLifeExpire(gLotTransResponse.gLotTransactions.getExpirationDate());

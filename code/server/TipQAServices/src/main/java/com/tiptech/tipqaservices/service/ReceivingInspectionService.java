@@ -4790,6 +4790,15 @@ public class ReceivingInspectionService {
             riRecord.setDateCompleted(now);
             riRecord.setInspStatus("C"); //Completed
             riRecord.setDateModified(now);
+            if("S".equals(riRecord.getInspOrigin())) {
+                riRecord.setSrcRmainQtyAcpt(riRecord.getLotQty());
+                if(riRecord.getOrigLotQty() == null) {
+                    riRecord.setOrigLotQty(BigDecimal.ZERO);
+                }
+                if(riRecord.getSrcTotalQtyRcvd() == null) {
+                    riRecord.setSrcTotalQtyRcvd(BigDecimal.ZERO);
+                }
+            }
             updateInventoryOnInspectionComplete(riRecord, req.getTransactList(), businessUnit);
         }
         riRecord.setWhoModified(userInfo.getLoginId());
@@ -4844,26 +4853,28 @@ public class ReceivingInspectionService {
         boolean resetSkipLot = false;
         RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
 
-        if(req.isCompleteInspection()) {
-            if(!isNull(riMaster.getSkipFrequency()) && !isNull(riMaster.getLotsSkipped()) && riMaster.getSkipFrequency() > 0 && riMaster.getLotsSkipped() >= riMaster.getSkipFrequency()){
-                resetSkipLot = true;
+        if(riMaster != null) {
+            if(req.isCompleteInspection()) {
+                if(!isNull(riMaster.getSkipFrequency()) && !isNull(riMaster.getLotsSkipped()) && riMaster.getSkipFrequency() > 0 && riMaster.getLotsSkipped() >= riMaster.getSkipFrequency()){
+                    resetSkipLot = true;
+                }
+                else if("T".equals(riSetup.getSkipLotReject()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyRejected()) < 0) {
+                    resetSkipLot = true;
+                }
+                else if("T".equals(riSetup.getSkipLotScrap()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyScrap()) < 0) {
+                    resetSkipLot = true;
+                }
             }
-            else if("T".equals(riSetup.getSkipLotReject()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyRejected()) < 0) {
-                resetSkipLot = true;
-            }
-            else if("T".equals(riSetup.getSkipLotScrap()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyScrap()) < 0) {
-                resetSkipLot = true;
-            }
-        }
 
-        if(req.isCompleteInspection() && resetSkipLot) {
-            riMaster.setLotsSkipped(0L);
-            riMaster.setLastInspection(now);
-//            riMaster.setQualLotsCompl(0L);  DDD: Commented per JMW's message "Lots skipped resets for NC as well as a prompted skip. Qual lots only resets via NC"
-            session.save(riMaster);
-        } else if(req.isCompleteInspection()){
-            riMaster.setLastInspection(now);
-            session.save(riMaster);
+            if(req.isCompleteInspection() && resetSkipLot) {
+                riMaster.setLotsSkipped(0L);
+                riMaster.setLastInspection(now);
+    //            riMaster.setQualLotsCompl(0L);  DDD: Commented per JMW's message "Lots skipped resets for NC as well as a prompted skip. Qual lots only resets via NC"
+                session.save(riMaster);
+            } else if(req.isCompleteInspection()){
+                riMaster.setLastInspection(now);
+                session.save(riMaster);
+            }
         }
 
         // first receipt?

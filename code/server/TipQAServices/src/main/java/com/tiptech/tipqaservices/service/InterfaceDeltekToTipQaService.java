@@ -1,4 +1,4 @@
-// LINT_TAG 2A8C4606C5A770C74006F985986D433ADFE46CAD8EC04CAE74E50A67A016EB0E
+// LINT_TAG 32E95CFFC1714BBF7CD7DF5E4D57B2BA78D4C39DAC99D7B9B16DEB8236D2D35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,12 +32,12 @@ import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO;
-import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -72,12 +72,12 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -96,7 +96,6 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -155,8 +154,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     @Autowired
     private StgWorkOrderOperationStepsDAO stgWorkOrderOperationStepsDAO;
 
-    @Autowired
-    private WorkOrderDAO workOrderDAO;
 
     @Autowired
     private StgBomDAO stgBomDAO;
@@ -205,6 +202,16 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         interfaceDeltekToTipQaDAO.getEBSConnection();
         return super.processAgent(request);
     }
+
+    private boolean isWorkOrderExist(String workOrder, String businessUnit) {
+        GWorkOrders gWorkOrders = stgWorkOrderDAO.getWorkOrder(businessUnit, workOrder);
+        if(isNull(gWorkOrders) || gWorkOrders.getGWorkOrdersPk() == 0) {
+            StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, workOrder, "A");
+            return !isNull(stgWorkOrder);
+        }
+        return true;
+    }
+
 
     @Override
     public Boolean processAgentBom(AgentInfoDTO agentInfo, long logId)
@@ -542,7 +549,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date currentCstDate = null;
 
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
             if(!isNull(sessionFactoryDel)) {
                 try{
                     Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
@@ -615,6 +621,28 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return this.processAgentWorkOrder(agentInfo, logId, null);
     }
 
+    private void populateWorkOrderFromView(StgWorkOrder stgWorkOrder, Object[] queryResult) {
+        stgWorkOrder.setWorkOrder((String) queryResult[0]);
+        stgWorkOrder.setPartNumber((String) queryResult[1]);
+        stgWorkOrder.setOrderQty((BigDecimal) queryResult[2]);
+        stgWorkOrder.setProject((String) queryResult[3]);
+        stgWorkOrder.setJobDate((Date) queryResult[4]);
+        stgWorkOrder.setSchCompleteDate((Date) queryResult[5]);
+        stgWorkOrder.setPlanner((String) queryResult[6]);
+        stgWorkOrder.setPartRevision((String) queryResult[7]);
+        stgWorkOrder.setPartStdCost((BigDecimal) queryResult[8]);
+        stgWorkOrder.setConfigEffDate((Date) queryResult[12]);
+        stgWorkOrder.setBomConfigId(StringHelper.getStringValueFromQueryResult(queryResult[13]));
+        stgWorkOrder.setHostOrganization((String) queryResult[14]);
+        stgWorkOrder.setWorkSupervisor(StringHelper.getStringValueFromQueryResult(queryResult[16]));
+        stgWorkOrder.setWorkOrderStatus(StringHelper.getStringValueFromQueryResult(queryResult[17], "REL"));
+        stgWorkOrder.setWarehouse((String) queryResult[23]);
+        stgWorkOrder.setWorkOrderType(StringHelper.getStringValueFromQueryResult(queryResult[25], "P"));
+
+    }
+
+
+
     public Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent
             throws Exception {
         Boolean response = false;
@@ -631,136 +659,50 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
             String[] orgIds = getOrganizationIDFilters(agentOptions);
-
+            String tableName = "WORK_ORDER";
+            String mainViewName = "TIPQA_WORK_ORDER_V";
             Date lastRan = null;
             Date hostRecordDate = null;
             Date currentDate = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
             lastRan = hostDateObj.getDateModified();
-
-            String mainViewName = "TIPQA_WORK_ORDER_V";
-            StringBuilder sql = new StringBuilder(1024);
-            sql.append("select * from ");
-            sql.append(mainViewName);
-            sql.append(" WHERE 1=1 ");
-
-            if (!isNull(subAgentWorkOrder)) {
-                sql.append("AND WORK_ORDER = :subAgentWorkOrder ");
-            }
-            if (!agentOptions.companyID.isEmpty()) {
-                sql.append("AND HOST_ORGANIZATION IN (:orgIds) ");
-            }
-            if (!isNull(lastRan)) {
-                sql.append("AND (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
-            }
-
-            addOrganizationFilter(agentOptions, sql);
-            addWareHouseFilter(agentOptions, sql);
-
-            StringBuilder projectSql = new StringBuilder(1024);
-            projectSql.append("select PROJECT from TIPQA_CONTRACT_V ");
-            projectSql.append("where PROJECT = :projectId ");
-            if (!agentOptions.companyID.isEmpty()) {
-                projectSql.append("and HOST_ORGANIZATION in (:orgIds) ");
-            }
-
-            StringBuilder contractSql = new StringBuilder(1024);
-            contractSql.append("select CONTRACT from G_PROJECT ");
-            contractSql.append("where PROJECT = :project and (BUSINESS_UNIT in (:businessUnit)) ");
-
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(agentInfo.getBusinessUnit());
             if (!isNull(sessionFactoryDeltek)) {
-                Session session = sessionFactoryDeltek.openSession();
                 try {
                     boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Work Order agent Error: " + mainViewName + " not found");
-                        session.close();
                         return false;
                     }
-                    SQLQuery query = session.createSQLQuery(sql.toString());
-//                    SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
-                    SQLQuery contractQuery = session.createSQLQuery(contractSql.toString());
-
-                    if (!isNull(subAgentWorkOrder)) {
-                        query.setParameter("subAgentWorkOrder", subAgentWorkOrder);
-                    }
-
-                    if (!agentOptions.companyID.isEmpty()) {
-                        query.setParameterList("orgIds", orgIds);
-                    }
-
-                    if (!isNull(lastRan)) {
-                        String lastRanString = lastRunDateFormat.format(lastRan);
-                        query.setParameter("lastRan", lastRanString);
-                    } else {
-                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
-                    }
-
-                    setOrganizationFilterParameter(agentOptions, query);
-                    setWareHouseFilterParameter(agentOptions, query);
-
-                    currentDate = lastRan;
-
-                    String project = null;
-                    String contract = null;
 
                     SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
 
-                    List<Object[]> hostWorkOrders = query.list();
+                    List<Object[]> hostWorkOrders = interfaceDeltekToTipQaDAO.getHostWorkOrder(sessionFactoryDeltek, agentOptions, mainViewName,
+                            lastRan, subAgentWorkOrder);
+                    if (isNull(lastRan)) {
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
+                    currentDate = lastRan;
                     for (Object[] queryResult : hostWorkOrders) {
                         hostRecordDate = (Date) queryResult[9];
-                        project = (String) queryResult[3];
-
-                        if (project != null) {
-                            contractQuery.setParameter("project", project);
-                            contractQuery.setParameter("businessUnit", agentInfo.getBusinessUnit());
-                            try {
-                                contract = (String) contractQuery.getSingleResult();
-                            } catch (Exception e) {
-                                contract = null;
-                            }
-                        } else {
-                            contract = null;
-                        }
-
                         StgWorkOrder stgWorkOrder = new StgWorkOrder();
-
+                        populateWorkOrderFromView(stgWorkOrder, queryResult);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "WorkOrder record: " + stgWorkOrder.getWorkOrder(), logs);
+                        stgWorkOrder.generateDefaultValues(agentInfo);
                         stgWorkOrder.setHostLastImportDate(dateUtils.getDateTime());
-                        stgWorkOrder.setHostOrganization((String) queryResult[14]);
                         stgWorkOrder.setHostLastModifiedDate(hostRecordDate);
-                        stgWorkOrder.setHostMrpType(agentInfo.getMrpType());
-                        stgWorkOrder.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgWorkOrder.setrStatus("A");
-                        stgWorkOrder.setTransType("A");
-
-                        stgWorkOrder.setWorkOrder((String) queryResult[0]);
-                        stgWorkOrder.setPartNumber((String) queryResult[1]);
-                        stgWorkOrder.setOrderQty((BigDecimal) queryResult[2]);
-                        stgWorkOrder.setJobDate((Date) queryResult[4]);
-                        stgWorkOrder.setSchCompleteDate((Date) queryResult[5]);
-                        stgWorkOrder.setPlanner((String) queryResult[6]);
-                        stgWorkOrder.setPartRevision((String) queryResult[7]);
-                        stgWorkOrder.setPartStdCost((BigDecimal) queryResult[8]);
-                        stgWorkOrder.setConfigEffDate((Date) queryResult[12]);
-                        stgWorkOrder.setBomConfigId(StringHelper.getStringValueFromQueryResult(queryResult[13]));
-                        stgWorkOrder.setWorkSupervisor(StringHelper.getStringValueFromQueryResult(queryResult[16]));
-                        stgWorkOrder.setWorkOrderStatus(StringHelper.getStringValueFromQueryResult(queryResult[17], "REL"));
-                        stgWorkOrder.setWarehouse((String) queryResult[23]);
-                        stgWorkOrder.setWorkOrderType(StringHelper.getStringValueFromQueryResult(queryResult[25], "P"));
-
-                        stgWorkOrder.setProject(project);
-                        stgWorkOrder.setContract(contract);
-
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "WorkOrder record: " + stgWorkOrder.getWorkOrder(), logs);
+                        GProject gContract = stgProjectDAO.getProject(agentInfo.getBusinessUnit() ,stgWorkOrder.getProject());
+                        stgWorkOrder.setContract(gContract.getContract());
 
                         response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logs);
 
-                        // Process WO as LotCode subagent
                         processSubAgentWoAsLotCode(agentInfo, logId, snSetup, stgWorkOrder, logs);
                         processSubAgentWoSNAssign(agentInfo, logId, snSetup, stgWorkOrder, orgIds, logs);
 
-                        if (hostRecordDate.after(currentDate)) {
+                        if (!isNull(hostRecordDate) && hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
                     }
@@ -769,30 +711,34 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     String stackTrace =  AgentUtil.getStackTraceMessage(ex);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs, stackTrace);
+                    logger.error("InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: ", ex);
                 }  finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                    session.close();
                 }
 
-
                 // WO Pick List
-                if (agentOptions.activateWorkOrderPickList != null && agentOptions.activateWorkOrderPickList == true && isNull(subAgentWorkOrder)) {
+                if (agentOptions.activateWorkOrderPickList != null && agentOptions.activateWorkOrderPickList && isNull(subAgentWorkOrder)) {
                     response = processSubAgentWoPicklist(agentInfo, logId, logs);
                 }
 
                 // WO Routing
-                processSubAgentWoRouting(agentInfo, logId, logs);
-
+                if(isNull(subAgentWorkOrder)) {
+                    processSubAgentWoRouting(agentInfo, logId, logs);
+                }
                 // WO Operations
-                processSubAgentWoOperations(agentInfo, logId, logs);
-
+                if(isNull(subAgentWorkOrder)) {
+                    processSubAgentWoOperations(agentInfo, logId, logs);
+                }
                 /*Work Order BOM*/
-                processAgentWorkOrderBom(agentInfo, logId, agentOptions, logs);
+                if(isNull(subAgentWorkOrder)) {
+                    processAgentWorkOrderBom(agentInfo, logId, agentOptions, logs);
+                }
             }
         } catch (Exception ex) {
             String stackTrace =  AgentUtil.getStackTraceMessage(ex);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceDeltekToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaDAO.processAgentWorkOrder Exception: ", ex);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order");
@@ -800,186 +746,176 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, DeltekToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception {
+
+
+    private boolean populateBomUpperFormView(StgBomUpper stgBomUpper, Object[] upperQueryResult, AgentInfoDTO agentInfo,
+                                             long logId, List<AgentLogDTO> logs) {
+        boolean response = true;
+        stgBomUpper.setUlPartNumber(StringHelper.getStringValueFromQueryResult(upperQueryResult[0]));
+        stgBomUpper.setUlPartRev(StringHelper.getStringValueFromQueryResult(upperQueryResult[1]));
+        stgBomUpper.setWorkOrder(StringHelper.getStringValueFromQueryResult(upperQueryResult[2]));
+        stgBomUpper.setUlBomMtsn((upperQueryResult[3] != null)? Long.valueOf(String.valueOf(upperQueryResult[3])) : null);
+        stgBomUpper.setAttachmentGrp((upperQueryResult[4] != null)? Long.valueOf(String.valueOf(upperQueryResult[4])) : 0L);
+        try {
+            stgBomUpper.setBomConfigId((upperQueryResult[10] != null) ? Long.parseLong((String) upperQueryResult[10]) : null);
+        }catch (Exception e) {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    e.getMessage(), logs);
+            logger.error(e);
+            response = false;
+        }
+        stgBomUpper.setHostLastModifiedDate((Date) upperQueryResult[5]);
+        return response;
+    }
+
+    private Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, DeltekToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         try {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM", logs);
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
-
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM Upper", logs);
+            String mainViewName = "TIPQA_WOBOM_UPPER_V";
+            String lowerViewName = "TIPQA_WOBOM_LOWER_V";
+            String tableName = "WORK_ORDER_BOM";
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
             Date lastRan = hostDateObj.getDateModified();
-
             if (agentOptions.companyID == null || agentOptions.companyID.isEmpty()) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM filter 'Company ID' is empty", logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Work Order BOM filter 'Company ID' is empty", logs);
                 return false;
             }
-
             Date currentDate = null;
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
-            String mainViewName = "TIPQA_WOBOM_UPPER_V";
-
             if (!isNull(sessionFactoryDeltek)) {
-                Session session = sessionFactoryDeltek.openSession();
                 try {
                     Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
-                    Boolean isDeletionViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, "TIPQA_WOBOM_DV", agentInfo);
-
+                    Boolean lowerViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, lowerViewName, agentInfo);
                     if (!isMainViewPresent) {
-                        String viewName = !isMainViewPresent ? "TIPQA_WOBOM_V" : "TIPQA_WOBOM_RDES_V";
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM View: " + viewName + " is missing");
-                        session.close();
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "Work Order BOM Upper View: " + mainViewName + " is missing");
+                        return false;
+                    }
+                    if(!lowerViewPresent) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,  //ERROR RETURN ? OR WARNING AND  PROCESS ONLY UPPER
+                                "Work Order BOM Lower View: " + lowerViewName + " is missing");
                         return false;
                     }
 
-                    if (!isDeletionViewPresent) {
-                        String viewName = "TIPQA_WOBOM_DV";
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order BOM Deletion View: " + viewName + " is missing");
-                    }
-
-                    StringBuilder woBomUpperSql = new StringBuilder(1024);
-                    woBomUpperSql.append("SELECT * FROM ( ");
-                    woBomUpperSql.append(" SELECT * from TIPQA_WOBOM_UPPER_V ");
-                    woBomUpperSql.append(" WHERE HOST_ORGANIZATION IN (:orgIds) ");
-                    woBomUpperSql.append(" AND (TIME_STAMP > :lastRan) ");
-
-                    if (isDeletionViewPresent) {
-                        woBomUpperSql.append(" UNION SELECT * from TIPQA_WOBOM_DV ");
-                        woBomUpperSql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
-                        woBomUpperSql.append(" AND (TIME_STAMP > :lastRan) ");
-
-                    }
-
-                    woBomUpperSql.append(" ) B ORDER BY B.UL_PART_NUMBER, B.UL_PART_REV, B.WORK_ORDER, B.BOM_CONFIG_ID ");
-
-                    StringBuilder woBomLowerSql = new StringBuilder(1024);
-                    woBomLowerSql.append("SELECT * FROM ( ");
-                    woBomLowerSql.append(" SELECT * FROM TIPQA_WOBOM_LOWER_V ");
-                    woBomLowerSql.append(" WHERE HOST_ORGANIZATION IN (:orgIds) ");
-                    woBomLowerSql.append(" AND WORK_ORDER = :workOrder ");
-                    woBomLowerSql.append(" ) L ");
-
-                    Date hostRecordDate = null;
-
-                    agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-                    String[] orgIds = getOrganizationIDFilters(agentOptions);
-
-                    SQLQuery query = session.createSQLQuery(woBomUpperSql.toString());
-                    query.setParameterList("orgIds", orgIds);
-
-                    if (!isNull(lastRan)) {
-                        String lastRanString = lastRunDateFormat.format(lastRan);
-                        query.setParameter("lastRan", lastRanString);
-                    } else {
+                    List<Object[]> hostWoBomUpperList = interfaceDeltekToTipQaDAO.getHostWoBomUppers(sessionFactoryDeltek, agentOptions, mainViewName, lastRan);
+                    if (isNull(lastRan)) {
                         lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                     }
-
                     currentDate = lastRan;
-
-                    List<Object[]> hostWoBomUpperList = query.list();
-                    for (Object[] upperQueryResult: hostWoBomUpperList) {
-                        String workOrder = StringHelper.getStringValueFromQueryResult(upperQueryResult[2]);
-                        String businessUnit = agentInfo.getBusinessUnit();
-
-                        if (workOrderDAO.getGWorkOrder(workOrder, businessUnit) != null) {
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order", logs);
-                            continue;
-                        }
-
-                        hostRecordDate = (Date) upperQueryResult[5];
-
-                        StgBomUpper stgBomUpper = new StgBomUpper();
-
-                        stgBomUpper.setHostLastModifiedDate(hostRecordDate);
-                        stgBomUpper.setHostLastImportDate(dateUtils.getDateTime());
-                        stgBomUpper.setHostMrpType(agentInfo.getMrpType());
-                        stgBomUpper.setHostOrganization(StringHelper.getStringValueFromQueryResult(upperQueryResult[7]));
-                        stgBomUpper.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgBomUpper.setrStatus("A");
-                        stgBomUpper.setTransType("A");
-
-                        stgBomUpper.setUlPartNumber(StringHelper.getStringValueFromQueryResult(upperQueryResult[0]));
-                        stgBomUpper.setAttachmentGrp((upperQueryResult[4] != null)? ((Integer) upperQueryResult[4]).longValue() : 0L);
-                        stgBomUpper.setUlPartRev(StringHelper.getStringValueFromQueryResult(upperQueryResult[1]));
-                        stgBomUpper.setWorkOrder(workOrder);
-                        stgBomUpper.setUlBomMtsn((upperQueryResult[3] != null)? ((Integer) upperQueryResult[3]).longValue() : null);
-                        stgBomUpper.setBomConfigId((upperQueryResult[10] != null)? Long.parseLong((String) upperQueryResult[10]) : null);
-
-                        stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
-
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order Bom record: " + stgBomUpper.getUlPartNumber(), logs);
-
-                        SQLQuery woBomLowerQuery = session.createSQLQuery(woBomLowerSql.toString());
-                        woBomLowerQuery.setParameterList("orgIds", orgIds);
-                        woBomLowerQuery.setParameter("workOrder", workOrder);
-
-                        List<Object[]> hostWoBomLowerList = woBomLowerQuery.list();
-                        for (Object[] lowerQueryResult : hostWoBomLowerList) {
-                            StgBomLower stgBomLower = new StgBomLower();
-
-                            stgBomLower.setBusinessUnit(businessUnit);
-                            stgBomLower.setTransType("A");
-                            stgBomLower.setrStatus("A");
-
-                            stgBomLower.setBomUpperId(stgBomUpper.getBomUpperId());
-
-                            stgBomLower.setLlOrder(BigDecimal.valueOf(((Short) lowerQueryResult[0]).longValue()));
-                            stgBomLower.setLlPartNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[1]));
-                            stgBomLower.setTraceBySerialNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[6]));
-                            stgBomLower.setTraceByLotCode(StringHelper.getStringValueFromQueryResult(lowerQueryResult[7]));
-                            stgBomLower.setTraceByDateCode((lowerQueryResult[8] != null)? String.valueOf(lowerQueryResult[8]) : "F");
-                            stgBomLower.setTraceByReceiverNumber((lowerQueryResult[9] != null)? String.valueOf(lowerQueryResult[9]) : "F");
-                            stgBomLower.setLlComponentRelease(StringHelper.getStringValueFromQueryResult(lowerQueryResult[14]));
-                            stgBomLower.setTraceByUid((lowerQueryResult[20] != null)? String.valueOf(lowerQueryResult[20]) : "F");
-                            stgBomLower.setTraceByHeatCode((lowerQueryResult[21] != null)? String.valueOf(lowerQueryResult[21]) : "F");
-                            stgBomLower.setTraceByWorkOrder((lowerQueryResult[22] != null)? String.valueOf(lowerQueryResult[22]) : "F");
-                            stgBomLower.setTraceByShelfLife(StringHelper.getStringValueFromQueryResult(lowerQueryResult[23]));
-                            stgBomLower.setTimeControlledItem((lowerQueryResult[25] != null)? String.valueOf(lowerQueryResult[25]) : "F");
-                            stgBomLower.setSoftwareRequired((lowerQueryResult[26] != null)? String.valueOf(lowerQueryResult[26]) : "F");
-                            stgBomLower.setItemType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[27]));
-                            stgBomLower.setSoftwareType((lowerQueryResult[28] != null)? String.valueOf(lowerQueryResult[28]) : "F");
-                            stgBomLower.setAttachmentGrp((lowerQueryResult[32] != null)? ((Integer) lowerQueryResult[32]).longValue() : 0L);
-
-                            stgBomLower.setLlPartRev(StringHelper.getStringValueFromQueryResult(lowerQueryResult[2]));
-                            stgBomLower.setLlQuantity((BigDecimal) lowerQueryResult[3]);
-                            stgBomLower.setLlCustCode((lowerQueryResult[4] != null)? String.valueOf(lowerQueryResult[4]) : null);
-                            stgBomLower.setLlRefDesignator(StringHelper.getStringValueFromQueryResult(lowerQueryResult[5]));
-                            stgBomLower.setLlQtyType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[10]));
-                            stgBomLower.setLlComponentFindNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[11]));
-                            stgBomLower.setLlComponentLnNumber(((Short) lowerQueryResult[12]).longValue());
-                            stgBomLower.setLlComponentType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[13]));
-                            stgBomLower.setLlComponentReleaseDate((lowerQueryResult[15] != null)? (Date) lowerQueryResult[15] : null);
-                            stgBomLower.setLlComponentBomConfigId(StringHelper.getStringValueFromQueryResult(lowerQueryResult[16]));
-                            stgBomLower.setLlMakeBuy(StringHelper.getStringValueFromQueryResult(lowerQueryResult[17]));
-                            stgBomLower.setLlEffectStartDate((lowerQueryResult[18] != null)? (Date) lowerQueryResult[18] : null);
-                            stgBomLower.setLlEffectEndDate((lowerQueryResult[19] != null)? (Date) lowerQueryResult[19] : null);
-                            stgBomLower.setLifeCycleDuration((lowerQueryResult[24] != null)? ((Integer) lowerQueryResult[24]).longValue() : null);
-                            stgBomLower.setPhantomNextAssembly(StringHelper.getStringValueFromQueryResult(lowerQueryResult[29]));
-                            stgBomLower.setEcpNumber((lowerQueryResult[30] != null)? String.valueOf(lowerQueryResult[30]) : null);
-                            stgBomLower.setLlCustMtsn((lowerQueryResult[31] != null)? ((Integer) lowerQueryResult[31]).longValue() : null);
-
-                            stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
-                        }
-                        if (hostRecordDate.after(currentDate)) {
-                            currentDate = hostRecordDate;
+                    Date hostRecordDate = null;
+                    for (Object[] upperQueryResult : hostWoBomUpperList) {
+                        StgBomUpper bomUpper = new StgBomUpper();
+                        boolean shouldProcessRecord = populateBomUpperFormView(bomUpper, upperQueryResult, agentInfo, logId, logs);
+                        if(shouldProcessRecord) {
+                            String workOrder = bomUpper.getWorkOrder();
+                            boolean isWorkOrderExist = isWorkOrderExist(agentInfo.getBusinessUnit(), workOrder);
+                            if (!isWorkOrderExist) {
+    //                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+    //                                    "Work Order BOM record coming to the interface before Work Order", logs);
+    //                            continue;
+                                processAgentWorkOrder(agentInfo, logId, workOrder);
+                            }
+                            bomUpper.generateDefaultValues(agentInfo);
+                            bomUpper.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                            hostRecordDate = bomUpper.getHostLastModifiedDate();
+                            stgBomDAO.saveBomUpper(bomUpper, true, logId, agentInfo, logs);
+                            processWorkOrderBomLower(agentInfo, logId, agentOptions, logs, workOrder, lowerViewName, bomUpper.getBomUpperId());
+                            if (!isNull(hostRecordDate) && hostRecordDate.after(currentDate)) {
+                                currentDate = hostRecordDate;
+                            }
                         }
                     }
+                    response = true;
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                    session.close();
+                }
+            }
+        }catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaService.processWorkOrderBomUpper Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaService.processWorkOrderBomUpper Exception: ", e);
+
+        } finally {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Completed Work Order Bom Upper", logs);
+        }
+        return response;
+    }
+
+
+    private void populateBomLowerIdFromView(StgBomLower stgBomLower, Object[] lowerQueryResult) {
+        stgBomLower.setLlOrder(BigDecimal.valueOf(((Short) lowerQueryResult[0]).longValue()));
+        stgBomLower.setLlPartNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[1]));
+        stgBomLower.setTraceBySerialNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[6]));
+        stgBomLower.setTraceByLotCode(StringHelper.getStringValueFromQueryResult(lowerQueryResult[7]));
+        stgBomLower.setTraceByDateCode((lowerQueryResult[8] != null)? String.valueOf(lowerQueryResult[8]) : "F");
+        stgBomLower.setTraceByReceiverNumber((lowerQueryResult[9] != null)? String.valueOf(lowerQueryResult[9]) : "F");
+        stgBomLower.setLlComponentRelease(StringHelper.getStringValueFromQueryResult(lowerQueryResult[14]));
+        stgBomLower.setTraceByUid((lowerQueryResult[20] != null)? String.valueOf(lowerQueryResult[20]) : "F");
+        stgBomLower.setTraceByHeatCode((lowerQueryResult[21] != null)? String.valueOf(lowerQueryResult[21]) : "F");
+        stgBomLower.setTraceByWorkOrder((lowerQueryResult[22] != null)? String.valueOf(lowerQueryResult[22]) : "F");
+        stgBomLower.setTraceByShelfLife(StringHelper.getStringValueFromQueryResult(lowerQueryResult[23]));
+        stgBomLower.setTimeControlledItem((lowerQueryResult[25] != null)? String.valueOf(lowerQueryResult[25]) : "F");
+        stgBomLower.setSoftwareRequired((lowerQueryResult[26] != null)? String.valueOf(lowerQueryResult[26]) : "F");
+        stgBomLower.setItemType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[27]));
+        stgBomLower.setSoftwareType((lowerQueryResult[28] != null)? String.valueOf(lowerQueryResult[28]) : "F");
+        stgBomLower.setAttachmentGrp((lowerQueryResult[32] != null)? Long.valueOf(String.valueOf(lowerQueryResult[32])) : 0L);
+        stgBomLower.setLlPartRev(StringHelper.getStringValueFromQueryResult(lowerQueryResult[2]));
+        stgBomLower.setLlQuantity((BigDecimal) lowerQueryResult[3]);
+        stgBomLower.setLlCustCode((lowerQueryResult[4] != null)? String.valueOf(lowerQueryResult[4]) : null);
+        stgBomLower.setLlRefDesignator(StringHelper.getStringValueFromQueryResult(lowerQueryResult[5]));
+        stgBomLower.setLlQtyType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[10]));
+        stgBomLower.setLlComponentFindNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[11]));
+        stgBomLower.setLlComponentLnNumber(lowerQueryResult[12] == null ? null: Long.valueOf(String.valueOf(lowerQueryResult[12])));
+        stgBomLower.setLlComponentType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[13]));
+        stgBomLower.setLlComponentReleaseDate((lowerQueryResult[15] != null)? (Date) lowerQueryResult[15] : null);
+        stgBomLower.setLlComponentBomConfigId(StringHelper.getStringValueFromQueryResult(lowerQueryResult[16]));
+        stgBomLower.setLlMakeBuy(StringHelper.getStringValueFromQueryResult(lowerQueryResult[17]));
+        stgBomLower.setLlEffectStartDate((lowerQueryResult[18] != null)? (Date) lowerQueryResult[18] : null);
+        stgBomLower.setLlEffectEndDate((lowerQueryResult[19] != null)? (Date) lowerQueryResult[19] : null);
+        stgBomLower.setLifeCycleDuration((lowerQueryResult[24] != null)?  Long.valueOf(String.valueOf(lowerQueryResult[24])) : null);
+        stgBomLower.setPhantomNextAssembly(StringHelper.getStringValueFromQueryResult(lowerQueryResult[29]));
+        stgBomLower.setEcpNumber((lowerQueryResult[30] != null)? String.valueOf(lowerQueryResult[30]) : null);
+        stgBomLower.setLlCustMtsn((lowerQueryResult[31] != null)? Long.valueOf(String.valueOf(lowerQueryResult[31])) : null);
+    }
+
+    public Boolean processWorkOrderBomLower(AgentInfoDTO agentInfo, long logId, DeltekToQAOptions agentOptions, List<AgentLogDTO> logs,
+                                            String workOrder,String viewName, long bomUpperId) {
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "Started Work Order Bom Lower", logs);
+        Boolean response = false;
+        try {
+            SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            if (!isNull(sessionFactoryDeltek)) {
+                List<Object[]> hostWoBomLowerList = interfaceDeltekToTipQaDAO.getHostWorkOrderBomLowers(sessionFactoryDeltek, agentOptions, viewName, workOrder);
+                for (Object[] lowerQueryResult : hostWoBomLowerList) {
+                    StgBomLower stgBomLower = new StgBomLower();
+                    stgBomLower.generateDefaultValues(agentInfo);
+                    stgBomLower.setBomUpperId(bomUpperId);
+                    populateBomLowerIdFromView(stgBomLower, lowerQueryResult);
+                    response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
                 }
             }
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processAgentWorkOrderBom Exception: " + e.getMessage(), logs, stackTrace);
+                    "InterfaceDeltekToTipQaService.processWorkOrderBomLower Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaService.processWorkOrderBomLower Exception: ", e);
+
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Wo Bom", logs);
+                    "Completed Work Order Bom Lower", logs);
         }
         return response;
     }
 
-    public Boolean processSubAgentWoSNAssign(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder, String[] orgIds, List<AgentLogDTO> logs) throws Exception {
+
+    //@TODO need to refactor
+    public Boolean processSubAgentWoSNAssign(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder,
+                                             String[] orgIds, List<AgentLogDTO> logs) throws Exception {
 
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
@@ -1309,130 +1245,107 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
     }
 
+
+    private void populatePickListRecordFromView(StgWoPickList stgWoPickList, Object[] queryResult) {
+        stgWoPickList.setWorkOrder(StringHelper.getStringValueFromQueryResult(queryResult[0]));
+        stgWoPickList.setPicklistSeqNo(((Integer) queryResult[1]).longValue());
+        stgWoPickList.setComponent(StringHelper.getStringValueFromQueryResult(queryResult[2]));
+        stgWoPickList.setComponentDesc(StringHelper.getStringValueFromQueryResult(queryResult[3]));
+        stgWoPickList.setComponentRev(StringHelper.getStringValueFromQueryResult(queryResult[4]));
+        stgWoPickList.setWarehouse(StringHelper.getStringValueFromQueryResult(queryResult[5]));
+        stgWoPickList.setOperation(StringHelper.getStringValueFromQueryResult(queryResult[6]));
+        stgWoPickList.setFloorStockCode((queryResult[7] != null) ? queryResult[7].toString() : null);
+        stgWoPickList.setStockLocation(StringHelper.getStringValueFromQueryResult(queryResult[8]));
+        stgWoPickList.setQtyRequired((BigDecimal) queryResult[9]);
+        stgWoPickList.setQtyIssued((BigDecimal) queryResult[10]);
+        stgWoPickList.setBatchLotCode(StringHelper.getStringValueFromQueryResult(queryResult[11]));
+        stgWoPickList.setDateCode((queryResult[12] != null) ? queryResult[12].toString() : null);
+        stgWoPickList.setReceiverNumber(StringHelper.getStringValueFromQueryResult(queryResult[13]));
+        stgWoPickList.setSerialNumber(StringHelper.getStringValueFromQueryResult(queryResult[14]));
+        stgWoPickList.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[16]));
+    }
+
     public Boolean processSubAgentWoPicklist(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
 
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Picklist", logs);
 
-
             Date lastRan = null;
             Date hostRecordDate = null;
             Date currentDate = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_PICK_LIST");
+            String mainViewName = "TIPQA_WO_PICK_LIST_V";
+            String tableName = "WO_PICK_LIST";
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
             lastRan = hostDateObj.getDateModified();
 
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
 
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
-//        String orgCode = agentOptions.organizationID;
-//        String[] orgCodes = orgCode.split(";");
-            String[] orgIds = getOrganizationIDFilters(agentOptions);
-
-            String mainViewName = "TIPQA_WO_PICK_LIST_V";
-            StringBuilder woPicklistSql = new StringBuilder(1024);
-            woPicklistSql.append("select * from ");
-            woPicklistSql.append(mainViewName);
-            woPicklistSql.append(" WHERE 1=1 ");
-
-            if (!agentOptions.companyID.isEmpty()) {
-                addHostOrganizationFilter(agentOptions, woPicklistSql);
-            }
-            if (!isNull(lastRan)) {
-                woPicklistSql.append("AND (TIME_STAMP > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
-            }
-            woPicklistSql.append(" ORDER BY WORK_ORDER ");      // picklist should be processed on WO break;
-
             if (!isNull(sessionFactoryDeltek)) {
-                Session session = sessionFactoryDeltek.openSession();
                 try {
-                    
                     boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Subagent WoPickList Error: " + mainViewName + " not found");
                         return false;
                     }
-                    SQLQuery query = session.createSQLQuery(woPicklistSql.toString());
-
-                    if (!agentOptions.organizationID.isEmpty()) {
-                        addOrganizationQueryParamValue(agentOptions, query, orgIds);
-                    }
-                    if (!isNull(lastRan)) {
-                        String lastRanString = lastRunDateFormat.format(lastRan);
-                        query.setParameter("lastRan", lastRanString);
-                    } else {
+                    String currentWorkOrder = null;
+                    List<Object[]> hostWoPickLists = interfaceDeltekToTipQaDAO.getHostPickLists(sessionFactoryDeltek, agentOptions, mainViewName, lastRan);
+                    if (isNull(lastRan)) {
                         lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                     }
                     currentDate = lastRan;
-
-                    String prevWorkOrder = null;
-                    String currentWorkOrder = null;
-
-                    List<Object[]> hostWoPickLists = query.list();
                     for (Object[] queryResult : hostWoPickLists) {
                         hostRecordDate = (Date) queryResult[15];
-
                         currentWorkOrder = (String) queryResult[0];
 
-                        if (!Objects.equals(prevWorkOrder, currentWorkOrder)) {
-                            // check for existense of the current work order
-                            GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), currentWorkOrder);
-                            Boolean workOrderExists = gWorkOrder.getGWorkOrdersPk() > 0L;
-
-                            if (!workOrderExists) {
-                                // run work order agent with WorkOrder filter;
-                                processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
-                            }
-                            prevWorkOrder = currentWorkOrder;
+                        boolean workOrderExists = isWorkOrderExist(currentWorkOrder, agentInfo.getBusinessUnit());
+                        if (!workOrderExists) {
+                            processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
                         }
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Picklist record: " + queryResult[3].toString(), logs);
-
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Work Order Picklist record: " + currentWorkOrder, logs);
                         StgWoPickList stgWoPickList = new StgWoPickList();
-
+                        stgWoPickList.generateDefaultValues(agentInfo);
+                        populatePickListRecordFromView(stgWoPickList, queryResult);
                         stgWoPickList.setHostLastImportDate(dateUtils.getDateTime());
-                        stgWoPickList.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[16]));
                         stgWoPickList.setHostLastModifiedDate(hostRecordDate);
-                        stgWoPickList.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgWoPickList.setHostMrpType(agentInfo.getMrpType());
-                        stgWoPickList.setTransType("A");
-                        stgWoPickList.setrStatus("A");
-
-                        stgWoPickList.setWorkOrder(StringHelper.getStringValueFromQueryResult(queryResult[0]));
-                        stgWoPickList.setPicklistSeqNo(((Integer) queryResult[1]).longValue());
-                        stgWoPickList.setComponent(StringHelper.getStringValueFromQueryResult(queryResult[2]));
-                        stgWoPickList.setComponentDesc(StringHelper.getStringValueFromQueryResult(queryResult[3]));
-                        stgWoPickList.setComponentRev(StringHelper.getStringValueFromQueryResult(queryResult[4]));
-                        stgWoPickList.setWarehouse(StringHelper.getStringValueFromQueryResult(queryResult[5]));
-                        stgWoPickList.setOperation(StringHelper.getStringValueFromQueryResult(queryResult[6]));
-                        stgWoPickList.setFloorStockCode((queryResult[7] != null) ? queryResult[7].toString() : null);
-                        stgWoPickList.setStockLocation(StringHelper.getStringValueFromQueryResult(queryResult[8]));
-                        stgWoPickList.setQtyRequired((BigDecimal) queryResult[9]);
-                        stgWoPickList.setQtyIssued((BigDecimal) queryResult[10]);
-                        stgWoPickList.setBatchLotCode(StringHelper.getStringValueFromQueryResult(queryResult[11]));
-                        stgWoPickList.setDateCode((queryResult[12] != null) ? queryResult[12].toString() : null);
-                        stgWoPickList.setReceiverNumber(StringHelper.getStringValueFromQueryResult(queryResult[13]));
-                        stgWoPickList.setSerialNumber(StringHelper.getStringValueFromQueryResult(queryResult[14]));
-
                         response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo, logs);
-                        if (hostRecordDate.after(currentDate)) {
+                        if (!isNull(hostRecordDate) && hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                    session.close();
                 }
             }
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processSubagentWoPickList: " + e.getMessage(), logs, stackTrace);
+                    "InterfaceDeltekToTipQaService.processSubagentWoPickList: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaService.processSubagentWoPickList: ", e);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
         }
         return response;
+    }
+
+    private void populateIntSnTransTmpFieldsFromWorkOrder (IntSnTransTmp intSnTransTmp, StgWorkOrder workOrder) throws SQLException {
+        intSnTransTmp.setPartNumber(workOrder.getPartNumber());
+        intSnTransTmp.setWorkOrder(workOrder.getWorkOrder());
+        intSnTransTmp.setHostOrganization(workOrder.getHostOrganization());
+        intSnTransTmp.setComponent(workOrder.getPartNumber());
+        intSnTransTmp.setPartRev(workOrder.getPartRevision());
+        intSnTransTmp.setLotCode(workOrder.getWorkOrder());
+        intSnTransTmp.setRStatus("P");
+        intSnTransTmp.setSerialnum(null);
+        intSnTransTmp.setOpdatetime(dateUtils.getDateTime());
+        intSnTransTmp.setOperator("system");
+        intSnTransTmp.setFromHost("T");
+        intSnTransTmp.setCreateConfiguration("T");
+        intSnTransTmp.setAttachmentGrp(0L);
     }
 
     public Boolean processSubAgentWoAsLotCode(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder, List<AgentLogDTO> logs) throws Exception {
@@ -1442,47 +1355,35 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
             GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
-
-            if ("T".equals(buObject.getAutoCreateLotConfiguration()) &&
+            boolean shouldRunLotCodeAgent = "T".equals(buObject.getAutoCreateLotConfiguration()) &&
                     "T".equals(buObject.getWorkOrderAsLotCode()) &&
                     "T".equals(snSetup.getActivateTraceItemConfig()) &&
                     (itemMaster != null) && "T".equals(itemMaster.getConfigurationRequired()) &&
                     "T".equals(itemMaster.getTraceByLotCode()) &&
-                    "F".equals(itemMaster.getTraceBySerialNumber())) {
+                    "F".equals(itemMaster.getTraceBySerialNumber());
+
+            if (shouldRunLotCodeAgent) {
                 IntSnTransTmp intSnTransTmp = new IntSnTransTmp();
-
-                intSnTransTmp.setPartNumber(workOrder.getPartNumber());
-                intSnTransTmp.setWorkOrder(workOrder.getWorkOrder());
-                intSnTransTmp.setHostOrganization(workOrder.getHostOrganization());
-                intSnTransTmp.setComponent(workOrder.getPartNumber());
-                intSnTransTmp.setPartRev(workOrder.getPartRevision());
-                intSnTransTmp.setLotCode(workOrder.getWorkOrder());
-
-                intSnTransTmp.setRStatus("P");
-                intSnTransTmp.setSerialnum(null);
-                intSnTransTmp.setOpdatetime(dateUtils.getDateTime());
-                intSnTransTmp.setOperator("system");
-                intSnTransTmp.setFromHost("T");
-                intSnTransTmp.setCreateConfiguration("T");
+                populateIntSnTransTmpFieldsFromWorkOrder(intSnTransTmp, workOrder);
                 intSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
-                intSnTransTmp.setAttachmentGrp(0L);
                 if (snSetup.getDfltLabelOpCode() != null) {
                     intSnTransTmp.setOperation(snSetup.getDfltLabelOpCode());
                 } else {
                     intSnTransTmp.setOperation(EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
                 }
-
                 response = stgWorkOrderDAO.saveIntSnTransTmp(intSnTransTmp, true, logId, agentInfo);
             }
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceDeltekToTipQaDAO.processSubAgentWoAsLotCode Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaDAO.processSubAgentWoAsLotCode Exception: ", e);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order as LotCode", logs);
         }
         return response;
     }
+
 
     public Boolean processSubAgentWoOperations(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws SQLException, IOException {
         // OPERATION
@@ -1495,28 +1396,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date lastRan = null;
             Date hostRecordDate = null;
             Date currentDate = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION");
-            lastRan = hostDateObj.getDateModified();
-
             String mainViewName = "TIPQA_WO_OPERATIONS_V";
-            StringBuilder sql = new StringBuilder(1024);
-            sql.append("select * from  ");
-            sql.append(mainViewName);
-            sql.append(" WHERE 1=1 ");
-            if (!agentOptions.companyID.isEmpty()) {
-                sql.append("AND HOST_ORGANIZATION IN (:orgIds) ");
-            }
-            if (!isNull(lastRan)) {
-                sql.append("and (TIME_STAMP > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
-            }
-
-            addOrganizationFilter(agentOptions, sql);
-            addWareHouseFilter(agentOptions, sql);
-
+            String tableName = "OPERATION";
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+            lastRan = hostDateObj.getDateModified();
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
             if (!isNull(sessionFactoryDeltek)) {
-                Session session = sessionFactoryDeltek.openSession();
                 try {
                     boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
                     if (!mainViewPresent) {
@@ -1524,40 +1409,21 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                                 "SubAgentWoOperation Error: " + mainViewName + " not found");
                         return false;
                     }
-                    
-                    SQLQuery query = session.createSQLQuery(sql.toString());
-                    String[] orgIds = getOrganizationIDFilters(agentOptions);
-                    if (!agentOptions.companyID.isEmpty()) {
-                        query.setParameterList("orgIds", orgIds);
-                    }
-                    if (!isNull(lastRan)) {
-                        String lastRanString = lastRunDateFormat.format(lastRan);
-                        query.setParameter("lastRan", lastRanString);
-                    } else {
+
+                    List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getHostWoOperations(sessionFactoryDeltek, agentOptions, mainViewName, lastRan);
+                    if(isNull(lastRan)) {
                         lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                     }
-
-                    setOrganizationFilterParameter(agentOptions, query);
-                    setWareHouseFilterParameter(agentOptions, query);
-
                     currentDate = lastRan;
-
-                    List<Object[]> hostOperations = query.list();
                     for (Object[] queryResult : hostOperations) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[9], logs);
-
                         hostRecordDate = (Date) queryResult[0];
-
                         StgOperation stgOperation = new StgOperation();
-                        stgOperation.setTransType("A");
-                        stgOperation.setrStatus("A");
-                        stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgOperation.setHostMrpType(agentInfo.getMrpType());
-                        stgOperation.setHostLastImportDate(dateUtils.getDateTime());
+                        stgOperation.generateDefaultValues(agentInfo);
+                        stgOperation.setHostLastImportDate(dateUtils.getCurrentDBDate());
                         stgOperation.setHostLastModifiedDate(hostRecordDate);
                         stgOperation.setHostOrganization(queryResult[1].toString());
                         stgOperation.setOperationCode(StringHelper.getStringValueFromQueryResult(queryResult[9]));
-
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
@@ -1565,17 +1431,37 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                    session.close();
                 }
             }
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processSubAgentWoOperation Exception: " + e.getMessage(), logs, stackTrace);
+                    "InterfaceDeltekToTipQaService.processSubAgentWoOperation Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaService.processSubAgentWoOperation Exception: ", e);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Operation", logs);
         }
         return response;
+    }
+
+
+    private void populateRouteHeaderFromView(StgWorkOrderRouteHeader stgWorkOrderRouteHeader, Object[] queryResult) {
+        stgWorkOrderRouteHeader.setHostLastModifiedDate((Date) queryResult[0]);
+        stgWorkOrderRouteHeader.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[1]));
+        stgWorkOrderRouteHeader.setWorkOrder(StringHelper.getStringValueFromQueryResult(queryResult[3]));
+        stgWorkOrderRouteHeader.setMrpRouteRev(StringHelper.getStringValueFromQueryResult(queryResult[5]));
+        stgWorkOrderRouteHeader.setTemplateRouteNumberUsed(1L);
+        stgWorkOrderRouteHeader.setWorkOrderStatus("REL");
+    }
+
+    private void populateWoOperationStepsFromView(StgWorkOrderOperationSteps stgWorkOrderOperationSteps, Object[] queryResult) {
+        long stepOrder = Long.valueOf(String.valueOf(queryResult[12]));
+        stgWorkOrderOperationSteps.setStepOrder(stepOrder);
+        stgWorkOrderOperationSteps.setLaunchExternalType("N");
+        stgWorkOrderOperationSteps.setAltOperation("N");
+        stgWorkOrderOperationSteps.setOpControlInspection("F");
+        stgWorkOrderOperationSteps.setOpControlManufacturing("F");
+        stgWorkOrderOperationSteps.setOpControlOsp("F");
     }
 
     public boolean processSubAgentWoRouting(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
@@ -1585,228 +1471,127 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date lastRan = null;
             Date hostRecordDate = null;
             Date currentDate = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_ROUTING");
+            String mainViewName = "TIPQA_WO_ROUTINGS_V";
+            String tableName = "WO_ROUTING";
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
             lastRan = hostDateObj.getDateModified();
 
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-
-            String[] orgIds = getOrganizationIDFilters(agentOptions);
-
-            String mainViewName = "TIPQA_WO_ROUTINGS_V";
-            StringBuilder woRoutingSql = new StringBuilder(1024);
-            woRoutingSql.append("SELECT * FROM ( ");
-            woRoutingSql.append("select R.*, ROP.STEP_ORDER, ROP.OPERATION_CODE from ");
-            woRoutingSql.append(" TIPQA_ROUTE_OPERATIONS_V ROP, ");
-            woRoutingSql.append(mainViewName);
-            woRoutingSql.append(" R ");
-            woRoutingSql.append(" WHERE 1=1 ");
-            woRoutingSql.append(" AND ROP.ROUTE_CODE = R.ROUTE_CODE ");
-            woRoutingSql.append(" AND ROP.HOST_ORGANIZATION = R.HOST_ORGANIZATION ");
-            if (!agentOptions.companyID.isEmpty()) {
-                woRoutingSql.append("AND R.HOST_ORGANIZATION IN (:orgIds) ");
-            }
-            if (!isNull(lastRan)) {
-                woRoutingSql.append("AND (R.TIME_STAMP > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
-            }
-
-            if (!StringHelper.isNullorEmpty(agentOptions.organizationID)) {
-                woRoutingSql.append(" AND R.ORG_ID IN :orgIdFilter ");
-            }
-            addWareHouseFilter(agentOptions, woRoutingSql);
-
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
             if (!isNull(sessionFactoryDeltek)) {
-                Session session = sessionFactoryDeltek.openSession();
                 try {
                     boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
+
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "WO Routing subagent Error: " + mainViewName + " not found");
-                        session.close();
                         return false;
                     }
-                    Boolean routingDeletionViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, "TIPQA_WO_ROUTING_DV", agentInfo);
 
-                    if (routingDeletionViewPresent) {
-                        woRoutingSql.append(" union select * from TIPQA_WO_ROUTING_DV ");
-                    }
-                    else{
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                           "Wo Rounting SubAgent Warning: " + "TIPQA_WO_ROUTING_DV" + " not found");
-                    }
-                    
-
-                    woRoutingSql.append(") T ");
-                    woRoutingSql.append("ORDER BY T.HOST_ORGANIZATION, T.ROUTE_CODE, T.WORK_ORDER ");
-
-                    SQLQuery query = session.createSQLQuery(woRoutingSql.toString());
-
-                    if (!agentOptions.companyID.isEmpty()) {
-                        query.setParameterList("orgIds", orgIds);
-                    }
-                    if (!isNull(lastRan)) {
-                        String lastRanString = lastRunDateFormat.format(lastRan);
-                        query.setParameter("lastRan", lastRanString);
-                    } else {
+                    List<Object[]> hostWoRouting = interfaceDeltekToTipQaDAO.getHostWorkOrderRoutings(sessionFactoryDeltek,
+                            agentOptions, mainViewName, lastRan);
+                    if(isNull(lastRan)) {
                         lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                     }
-                    setOrganizationFilterParameter(agentOptions, query);
-                    setWareHouseFilterParameter(agentOptions, query);
-
                     currentDate = lastRan;
-
                     Object[] prevHeader = {null, null, null};
                     Object[] curHeader = new Object[3];
-
                     long routeHeaderId = 0;
 
-                    List<Object[]> hostWoRouting = query.list();
                     for (Object[] queryResult : hostWoRouting) {
-                        hostRecordDate = (Date) queryResult[0];
-
-                        String organizationId = StringHelper.getStringValueFromQueryResult(queryResult[1]);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Work Order Routing record: " + queryResult[3].toString(), logs);
+                        StgWorkOrderRouteHeader stgWoRouteHeader = new StgWorkOrderRouteHeader();
+                        StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
+                        populateRouteHeaderFromView(stgWoRouteHeader, queryResult);
+                        String organizationId = stgWoRouteHeader.getHostOrganization() ;
                         String routeCode = StringHelper.getStringValueFromQueryResult(queryResult[4]);
-                        String workOrder = StringHelper.getStringValueFromQueryResult(queryResult[3]);
+                        String workOrder = stgWoRouteHeader.getWorkOrder();
+                        hostRecordDate = stgWoRouteHeader.getHostLastModifiedDate();
                         curHeader[0] = organizationId;
                         curHeader[1] = routeCode;
                         curHeader[2] = workOrder;
-
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Routing record: " + queryResult[3].toString(), logs);
-
-                        StgWorkOrderRouteHeader stgWoRouteHeader = new StgWorkOrderRouteHeader();
-
                         if (!Arrays.equals(prevHeader, curHeader)) {
-                            stgWoRouteHeader.setHostLastImportDate(dateUtils.getDateTime());
-                            stgWoRouteHeader.setHostOrganization(organizationId);
-                            stgWoRouteHeader.setHostLastModifiedDate(hostRecordDate);
-                            stgWoRouteHeader.setHostMrpType(agentInfo.getMrpType());
-                            stgWoRouteHeader.setBusinessUnit(agentInfo.getBusinessUnit());
-                            stgWoRouteHeader.setrStatus("A");
-                            stgWoRouteHeader.setTransType("A");
-
-                            stgWoRouteHeader.setWorkOrder(workOrder);
-                            stgWoRouteHeader.setMrpRouteRev(StringHelper.getStringValueFromQueryResult(queryResult[5]));
-
-                            stgWoRouteHeader.setTemplateRouteNumberUsed(1L);
-                            stgWoRouteHeader.setWorkOrderStatus("REL");
-
+                            stgWoRouteHeader.generateDefaultValues(agentInfo);
+                            stgWoRouteHeader.setHostLastImportDate(dateUtils.getCurrentDBDate());
                             response = stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWoRouteHeader, true, logId, agentInfo, logs);
-
                             prevHeader = Arrays.copyOf(curHeader, curHeader.length);
-
                             StgWorkOrderRouteHeader savedStgRouteHeader = stgWorkOrderRouteHeaderDAO.getStgRouteHeader(organizationId, workOrder, agentInfo.getBusinessUnit());
                             if (savedStgRouteHeader != null) {
                                 routeHeaderId = savedStgRouteHeader.getWorkOrderRouteHeaderId();
                             }
                         }
-
-                        StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
-
-                        stgWorkOrderOperationSteps.setHostLastImportDate(dateUtils.getDateTime());
-                        stgWorkOrderOperationSteps.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgWorkOrderOperationSteps.setrStatus("A");
-                        stgWorkOrderOperationSteps.setTransType("A");
-
-                        stgWorkOrderOperationSteps.setStepOrder(((Short) queryResult[12]).longValue());
-
-                        stgWorkOrderOperationSteps.setLaunchExternalType("N");
-                        stgWorkOrderOperationSteps.setAltOperation("N");
-                        stgWorkOrderOperationSteps.setOpControlInspection("F");
-                        stgWorkOrderOperationSteps.setOpControlManufacturing("F");
-                        stgWorkOrderOperationSteps.setOpControlOsp("F");
-
-                        // set the header id
+                        stgWorkOrderOperationSteps.generateDefaultValues(agentInfo);
+                        stgWorkOrderOperationSteps.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                        populateWoOperationStepsFromView(stgWorkOrderOperationSteps, queryResult);
                         stgWorkOrderOperationSteps.setWorkOrderRouteHeaderId(routeHeaderId);
-
                         if (null != stgWorkOrderOperationSteps.getAltOperation()) {
                             stgWorkOrderOperationSteps.setOperationStatus(("Y".equals(stgWorkOrderOperationSteps.getAltOperation())) ? "A" : "W");
                         }
-
                         response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo, logs);
-
-                        if (hostRecordDate.after(currentDate)) {
+                        if (!isNull(hostRecordDate) && hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                    session.close();
                 }
             }
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processSubagentWoRouting Exception: " + e.getMessage(), logs, stackTrace);
+                    "InterfaceDeltekToTipQaService.processSubagentWoRouting Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaService.processSubagentWoRouting Exception: ", e);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Wo Routing", logs);
         }
         return response;
     }
+    
 
     @Override
     public Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
         boolean isSuccessful = false;
 
-        Date lastRan;
-        Date hostRecordDate;
-        Date currentDate = null;
-
-        DeltekToQAOptions agentOptions;
-        GHostTableDates hostDate;
-
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Agent", logs);
-
+            Date lastRan;
+            Date hostRecordDate;
+            Date currentDate = null;
+            
+            DeltekToQAOptions agentOptions;
+            GHostTableDates hostDate;
             String viewName = "TIPQA_APPROVED_SUPPLIER_LIST_V";
-            StringJoiner b = new StringJoiner(" ");
-            b.add("SELECT [SUPPLIER_NUMBER], [PART_NUMBER], [SUPPLIER_STATUS], [SITE_CODE], [LAST_UPDATE_DATE], [HOST_ORGANIZATION]")
-                    .add("FROM ")
-                    .add(viewName)
-                    .add("WHERE 1=1");
 
             agentOptions = getDeltekOptions(agentInfo);
-            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
-
-            addHostOrganizationFilter(agentOptions, b);
-
             hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL");
             lastRan = hostDate.getDateModified();
-            setLastUpdateDateFilter(lastRan, b);
-
+            if(agentOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL filter 'companyID' is empty");
+                return false;
+            }
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
+            
             if (!isNull(sessionFactoryDel)) {
-
-                Session session = sessionFactoryDel.openSession();
                 try {
                     Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
 
                     if (!isMainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL View: " + viewName + " is missing");
-                        session.close();
                         return false;
                     }
 
-                    SQLQuery query = session.createSQLQuery(b.toString());
-
-                    addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
-
-                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
-                    currentDate = lastRan;
-
-                    List<Object[]> hostASLs = query.list();
-
-                    if (hostASLs.size() < 1) {
-                        session.close();
-                        return true;
+                    List<Object[]> hostASLs = interfaceDeltekToTipQaDAO.getASLData(viewName, lastRan, agentOptions, sessionFactoryDel);
+                    if (isNull(lastRan)) {
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                     }
+                    currentDate = lastRan;
 
                     for (Object[] queryResult : hostASLs) {
 
-                        hostRecordDate = DateUtils.getDateFromISOString(String.valueOf(queryResult[4]));
-
+                        hostRecordDate = (Date) (queryResult[4]);
+                        
                         StgAsl asl = new StgAsl();
                         asl.setSupplierNumber(StringHelper.getStringValueFromQueryResult(queryResult[0]));
                         asl.setPartNumber(StringHelper.getStringValueFromQueryResult(queryResult[1]));
@@ -1814,6 +1599,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         asl.setSiteCode(StringHelper.getStringValueFromQueryResult(queryResult[3], "N/A"));
                         asl.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[5]));
                         asl.generateDefaultValues(agentInfo);
+                        asl.setHostImportedAt(dateUtils.getCurrentDBDate());
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("ASL Record: (%s, %s, %s, %s)",
                                 asl.getSiteCode(),
@@ -1828,16 +1614,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             currentDate = hostRecordDate;
                         }
                     }
-                } catch (Exception e) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "Error in ASL Agent: " + e.getMessage(), logs, stackTrace);
-                } finally {
+                }  finally {
                     interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
-                    session.close();
                 }
             }
         } catch (Exception ex) {
+            logger.error("InterfaceDeltekToTipQaDAO.processAgentASL Exception ", ex);
             String stackTrace =  AgentUtil.getStackTraceMessage(ex);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Agent: " + ex.getMessage(), logs, stackTrace);
         } finally {
@@ -1847,17 +1629,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return isSuccessful;
     }
 
-    private StringBuilder getVendorViewSql(String viewName, Date lastRan) {
-        StringBuilder sql = new StringBuilder(1024);
-
-        sql.append("select * from " );
-        sql.append(viewName);
-        sql.append(" where ( upper(HOST_ORGANIZATION) in :hostOrganizations or  upper(HOST_ORGANIZATION) is NULL ) ");
-        if(!isNull(lastRan)) {
-            sql.append("and (LAST_UPDATE_DATE > :lastRan ) ");
-        }
-        return sql;
-    }
 
     @Override
     public Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId)
@@ -1867,6 +1638,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             response = processVendor(agentInfo, logId);
             response = processSubAgentVendorSites(agentInfo, logId) && response;
         } catch (Exception e) {
+            logger.error("InterfaceDeltekToTipQaDAO.processAgentVendor Exception ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceDeltekToTipQaDAO.processAgentVendor Exception: " + e.getMessage(), stackTrace);
@@ -1878,11 +1650,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean response = false;
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
-        Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
-        lastRan = hostDateObj.getDateModified();
-        Date hostRecordDate = null;
-        Date currentDate = null;
+
         DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
         if(agentOptions.companyID.isEmpty()) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor filter 'companyID' is empty");
@@ -1890,29 +1658,27 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
 
         SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-        final String viewName = "TIPQA_VENDOR_V";
+        
         if(!isNull(sessionFactoryDel)) {
-            Session session = sessionFactoryDel.openSession();
+            
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
+            lastRan = hostDateObj.getDateModified();
+            Date hostRecordDate = null;
+            Date currentDate = null;
             try {
-                StringBuilder sql = getVendorViewSql(viewName, lastRan);
+                final String viewName = "TIPQA_VENDOR_V";
                 Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
                 if(!isMainViewPresent) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor View: " + viewName + " is missing", logs);
                     return false;
                 }
-
-                SQLQuery query = session.createSQLQuery(sql.toString());
-                String[] hostOrganizations = agentOptions.companyID.split(";");
-                query.setParameterList("hostOrganizations" ,hostOrganizations);
-                if (!isNull(lastRan)) {
-                    String lastRanString = lastRunDateFormat.format(lastRan);
-                    query.setParameter("lastRan", lastRanString);
-                } else {
+                List<Object[]> hostVendor = interfaceDeltekToTipQaDAO.getVendorData(viewName, lastRan, agentOptions, sessionFactoryDel);
+                if (isNull(lastRan)){
                     lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                 }
                 currentDate = lastRan;
-                List<Object[]> hostVendor = query.list();
                 for (Object[] queryResult : hostVendor) {
                     hostRecordDate = (Date) queryResult[0];
                     String vNumber = (String) queryResult[1];
@@ -1929,9 +1695,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     stgVendor.setSubtierType("P");
                     stgVendor.setrStatus("A");
                     stgVendor.setHostLastModifiedDate(hostRecordDate);
-                    stgVendor.setHostLastImportDate(dateUtils.getDateTime());
+                    stgVendor.setHostLastImportDate(dateUtils.getCurrentDBDate());
                     stgVendor.setHostMrpType(agentInfo.getMrpType());
-                    stgVendor.setHostOrganization(queryResult[7].toString());
+                    stgVendor.setHostOrganization(queryResult[4].toString());
                     response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logs);
                     if (hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
@@ -1939,7 +1705,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                session.close();
                 agentLog.pushAgentLog(logs, true);
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
 
@@ -1952,40 +1717,36 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean response = false;
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor Sites");
-        Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE");
-        lastRan = hostDateObj.getDateModified();
-        Date hostRecordDate = null;
-        Date currentDate = null;
+        
         DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
         if(agentOptions.companyID.isEmpty()) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor Sites filter 'companyID' is empty");
             return false;
         }
         SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-        String deltekSupplierSiteCode =  agentOptions.siteCodeUFR;
-        final String viewName = "TIPQA_VENDOR_SITES_V";
+  
         if (!isNull(sessionFactoryDel)) {
-            Session session = sessionFactoryDel.openSession();
+            String deltekSupplierSiteCode =  agentOptions.siteCodeUFR;
+      
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE");
+            lastRan = hostDateObj.getDateModified();
+            Date hostRecordDate = null;
+            Date currentDate = null;
             try {
-                StringBuilder sql = getVendorViewSql(viewName, lastRan);
+                final String viewName = "TIPQA_VENDOR_SITES_V";
                 Boolean viewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
                 if (!viewPresent) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor Sites View: " + viewName + " is missing", logs);
                     return false;
                 }
-                SQLQuery query = session.createSQLQuery(sql.toString());
-                String[] hostOrganizations = agentOptions.companyID.split(";");
-                query.setParameterList("hostOrganizations", hostOrganizations);
-                if (!isNull(lastRan)) {
-                    String lastRanString = lastRunDateFormat.format(lastRan);
-                    query.setParameter("lastRan", lastRanString);
-                } else {
+                List<Object[]> hostVendorSites = interfaceDeltekToTipQaDAO.getVendorSiteData(viewName, lastRan, agentOptions, sessionFactoryDel);;
+                if (isNull(lastRan)){
                     lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                 }
                 currentDate = lastRan;
-                List<Object[]> hostVendorSites = query.list();
+                
                 for (Object[] queryResult : hostVendorSites) {
                     hostRecordDate = (Date) queryResult[22];
                     StgVendorSites vendorSites = new StgVendorSites();
@@ -2038,7 +1799,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                session.close();
                 agentLog.pushAgentLog(logs, true);
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor Sites");
             }
@@ -2147,81 +1907,125 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
         return response;
     }
+    
+    public Boolean processSubAgentCustomerSite(AgentInfoDTO agentInfo, long logId, String customerSiteViewName, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDel, List<AgentLogDTO> logs) throws Exception{
+        Boolean response = true;
+        Date lastRan = null;
+        Date hostRecordDate = null;
+        Date currentDate = null;
+        GHostTableDates hostDate = null;
+        if (!isNull(sessionFactoryDel)) {
+            try {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Sites", logs);
 
-    @Override
+                hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE");
+                lastRan = hostDate.getDateModified();
+                List<Object[]> hostCustomerSites = interfaceDeltekToTipQaDAO.getCustomerSiteData(customerSiteViewName, lastRan, agentOptions, sessionFactoryDel);
+                if (isNull(lastRan)) {
+                    lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                }
+                currentDate = lastRan;
+
+                for (Object[] queryResult : hostCustomerSites) {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + queryResult[0], logs);
+
+                    hostRecordDate = (Date) (queryResult[19]);
+                    
+                    StgCustomerSites stgCustomerSites = new StgCustomerSites();
+                    stgCustomerSites.generateDefaultValues(agentInfo);
+                    stgCustomerSites.setUseForComplaintReport("F");
+
+                    stgCustomerSites.setCustomerNumber(StringHelper.getStringValueFromQueryResult(queryResult[0], ""));
+                    stgCustomerSites.setHostAddressId(StringHelper.getStringValueFromQueryResult(queryResult[1], ""));
+                    stgCustomerSites.setAddress1(StringHelper.getStringValueFromQueryResult(queryResult[2]));
+                    stgCustomerSites.setAddress2(StringHelper.getStringValueFromQueryResult(queryResult[3]));
+                    stgCustomerSites.setAddress3(StringHelper.getStringValueFromQueryResult(queryResult[4]));
+                    stgCustomerSites.setAddress4(StringHelper.getStringValueFromQueryResult(queryResult[5]));
+                    stgCustomerSites.setCity(StringHelper.getStringValueFromQueryResult(queryResult[6]));
+                    stgCustomerSites.setState(StringHelper.getStringValueFromQueryResult(queryResult[7]));
+                    stgCustomerSites.setCounty(StringHelper.getStringValueFromQueryResult(queryResult[8]));
+                    stgCustomerSites.setProvince(StringHelper.getStringValueFromQueryResult(queryResult[9]));
+                    stgCustomerSites.setCountry(StringHelper.getStringValueFromQueryResult(queryResult[10]));
+                    stgCustomerSites.setPostalCode(StringHelper.getStringValueFromQueryResult(queryResult[11]));
+                    stgCustomerSites.setLocation(StringHelper.getStringValueFromQueryResult(queryResult[12]));
+                    stgCustomerSites.setPhoneNumber(StringHelper.getStringValueFromQueryResult(queryResult[13]));
+                    stgCustomerSites.setFaxNumber(StringHelper.getStringValueFromQueryResult(queryResult[14]));
+                    stgCustomerSites.setEmailAddress(StringHelper.getStringValueFromQueryResult(queryResult[15]));
+                    stgCustomerSites.setInstitution(StringHelper.getStringValueFromQueryResult(queryResult[16]));
+
+                    response = stgCustomerDAO.saveCustomerSites(stgCustomerSites, true, logId, agentInfo, logs);
+                    if (hostRecordDate.after(currentDate)) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+            } catch (Exception e) {
+                logger.error("InterfaceDeltekToTipQaDAO.processAgentCustomer Save Exception ", e);
+                String stackTrace =  AgentUtil.getStackTraceMessage(e);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceDeltekToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
+            } finally {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Sites", logs);
+                interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
+            }
+        }
+        return response;
+    }
+
+     @Override
     public Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
 
-        Date lastRan;
-        Date hostRecordDate;
-        Date currentDate = null;
-
-        DeltekToQAOptions agentOptions;
-        GHostTableDates hostDate;
-
+      
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
+            Date lastRan;
+            Date hostRecordDate;
+            Date currentDate = null;
+
+            DeltekToQAOptions agentOptions;
+            GHostTableDates hostDate;
+
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
             String customerViewName = "TIPQA_CUSTOMER_V";
             String customerSiteViewName = "TIPQA_CUSTOMER_SITES_V";
 
-            StringJoiner customerSql = new StringJoiner(" ");
-            customerSql.add("SELECT [CUSTOMER_NUMBER], [HOST_CUSTOMER_ID], [CUSTOMER_NAME], [HOST_ORGANIZATION], [LAST_UPDATE_DATE]")
-                    .add("FROM")
-                    .add(customerViewName)
-                    .add("WHERE 1=1");
-
-
             agentOptions = getDeltekOptions(agentInfo);
-            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
-            addHostOrganizationFilter(agentOptions, customerSql);
-
+            if(agentOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer filter 'companyID' is empty");
+                return false;
+            }
 
             hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER");
             lastRan = hostDate.getDateModified();
-            setLastUpdateDateFilter(lastRan, customerSql);
-
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
             if (!isNull(sessionFactoryDel)) {
-                Session session = sessionFactoryDel.openSession();
+                
                 try {
                     Boolean isCustomerViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, customerViewName, agentInfo);
                     Boolean isCustomerSiteViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, customerSiteViewName, agentInfo);
 
-                    if (!isCustomerViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer View: " + customerViewName + " is missing");
-                        session.close();
+                    if (!isCustomerViewPresent || !isCustomerSiteViewPresent) {
+                        String message = "Customer View : ";
+                        message += isCustomerViewPresent == true ? customerSiteViewName : customerViewName;
+                        message += " is missing";
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, message);
                         return false;
                     }
 
-                    if (!isCustomerSiteViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer Site View: " + customerSiteViewName + " is missing");
-                        session.close();
-                        return false;
+                    List<Object[]> hostCustomers = interfaceDeltekToTipQaDAO.getCustomerData(customerViewName, lastRan, agentOptions, sessionFactoryDel);
+                    if (isNull(lastRan)) {
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                     }
-
-                    SQLQuery query = session.createSQLQuery(customerSql.toString());
-
-                    addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
-
-                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
                     currentDate = lastRan;
-
-                    List<Object[]> hostCustomers = query.list();
-
-                    if (hostCustomers.size() < 1) {
-                        session.close();
-                        return true;
-                    }
 
                     for (Object[] queryResult : hostCustomers) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Customer record: " + queryResult[0], logs);
 
-                        hostRecordDate = DateUtils.getDateFromISOString(String.valueOf(queryResult[4]));
-
+                        hostRecordDate = (Date)queryResult[4];
+                        
                         StgCustomer stgCustomer = new StgCustomer();
                         stgCustomer.generateDefaultValues(agentInfo);
                         stgCustomer.setHostLastModifiedDate(hostRecordDate);
@@ -2229,6 +2033,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgCustomer.setCustomerNumber(StringHelper.getStringValueFromQueryResult(queryResult[0], ""));
                         stgCustomer.setHostCustomerId(StringHelper.getStringValueFromQueryResult(queryResult[1], ""));
                         stgCustomer.setCustomerName(StringHelper.getStringValueFromQueryResult(queryResult[2], ""));
+                        stgCustomer.setHostLastImportDate(dateUtils.getCurrentDBDate());
 
                         response = stgCustomerDAO.saveCustomer(stgCustomer, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
@@ -2236,100 +2041,22 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         }
                     }
                 } catch (Exception e) {
+                    logger.error("InterfaceDeltekToTipQaDAO.processAgentCustomer Save Exception ", e);
                     String stackTrace =  AgentUtil.getStackTraceMessage(e);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
+                            "InterfaceDeltekToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
-                    session.close();
                 }
             }
 
-            // CUSTOMER SITES
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Sites", logs);
-
-            lastRan = null;
-            hostRecordDate = null;
-            currentDate = null;
-
-            StringJoiner customerSiteSql = new StringJoiner(" ");
-            customerSiteSql.add("SELECT [CUSTOMER_NUMBER], [HOST_ADDRESS_ID], [ADDRESS1], [ADDRESS2], [ADDRESS3], [ADDRESS4], [CITY], [STATE]")
-                    .add(", [COUNTY], [PROVINCE], [COUNTRY], [POSTAL_CODE], [LOCATION], [PHONE_NUMBER], [FAX_NUMBER], [EMAIL_ADDRESS], [INSTITUTION]")
-                    .add(", [USE_FOR_COMPLAINT_REPORT], [HOST_ORGANIZATION], [LAST_UPDATE_DATE]")
-                    .add("FROM")
-                    .add(customerSiteViewName)
-                    .add("WHERE 1=1");
-
-            hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE");
-            lastRan = hostDate.getDateModified();
-            addHostOrganizationFilter(agentOptions, customerSiteSql);
-            setLastUpdateDateFilter(lastRan, customerSiteSql);
-
-            if (!isNull(sessionFactoryDel)) {
-                Session session = sessionFactoryDel.openSession();
-                try {
-                    SQLQuery query = session.createSQLQuery(customerSiteSql.toString());
-
-                    addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
-
-                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
-                    currentDate = lastRan;
-
-                    List<Object[]> hostCustomerSites = query.list();
-
-                    if (hostCustomerSites.size() < 1) {
-                        session.close();
-                        return true;
-                    }
-
-                    for (Object[] queryResult : hostCustomerSites) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + queryResult[0], logs);
-
-                        hostRecordDate = DateUtils.getDateFromISOString(String.valueOf(queryResult[19]));
-
-                        StgCustomerSites stgCustomerSites = new StgCustomerSites();
-                        stgCustomerSites.generateDefaultValues(agentInfo);
-                        stgCustomerSites.setUseForComplaintReport("F");
-
-                        stgCustomerSites.setCustomerNumber(StringHelper.getStringValueFromQueryResult(queryResult[0], ""));
-                        stgCustomerSites.setHostAddressId(StringHelper.getStringValueFromQueryResult(queryResult[1], ""));
-                        stgCustomerSites.setAddress1(StringHelper.getStringValueFromQueryResult(queryResult[2]));
-                        stgCustomerSites.setAddress2(StringHelper.getStringValueFromQueryResult(queryResult[3]));
-                        stgCustomerSites.setAddress3(StringHelper.getStringValueFromQueryResult(queryResult[4]));
-                        stgCustomerSites.setAddress4(StringHelper.getStringValueFromQueryResult(queryResult[5]));
-                        stgCustomerSites.setCity(StringHelper.getStringValueFromQueryResult(queryResult[6]));
-                        stgCustomerSites.setState(StringHelper.getStringValueFromQueryResult(queryResult[7]));
-                        stgCustomerSites.setCounty(StringHelper.getStringValueFromQueryResult(queryResult[8]));
-                        stgCustomerSites.setProvince(StringHelper.getStringValueFromQueryResult(queryResult[9]));
-                        stgCustomerSites.setCountry(StringHelper.getStringValueFromQueryResult(queryResult[10]));
-                        stgCustomerSites.setPostalCode(StringHelper.getStringValueFromQueryResult(queryResult[11]));
-                        stgCustomerSites.setLocation(StringHelper.getStringValueFromQueryResult(queryResult[12]));
-                        stgCustomerSites.setPhoneNumber(StringHelper.getStringValueFromQueryResult(queryResult[13]));
-                        stgCustomerSites.setFaxNumber(StringHelper.getStringValueFromQueryResult(queryResult[14]));
-                        stgCustomerSites.setEmailAddress(StringHelper.getStringValueFromQueryResult(queryResult[15]));
-                        stgCustomerSites.setInstitution(StringHelper.getStringValueFromQueryResult(queryResult[16]));
-
-                        response = stgCustomerDAO.saveCustomerSites(stgCustomerSites, true, logId, agentInfo, logs);
-                        if (hostRecordDate.after(currentDate)) {
-                            currentDate = hostRecordDate;
-                        }
-                    }
-                } catch (Exception e) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
-                } finally {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Sites", logs);
-
-                    interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
-                    session.close();
-                }
-            }
-
-        } catch (Exception e) {
+            response = response & processSubAgentCustomerSite(agentInfo, logId, customerSiteViewName, agentOptions, sessionFactoryDel, logs); 
+            
+            } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
+                    "InterfaceDeltekToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaDAO.processAgentCustomer Exception ", e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -2600,23 +2327,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ROUTING");
             lastRan = hostDateObj.getDateModified();
 
-            StringBuilder sql = new StringBuilder(1024);
-
-            sql.append("SELECT R.*, ROP.STEP_ORDER, ROP.OPERATION_CODE ");
-            sql.append(" FROM TIPQA_ROUTINGS_V R ");
-            sql.append(" JOIN TIPQA_ROUTE_OPERATIONS_V ROP ");
-            sql.append(" ON (ROP.ROUTE_CODE = R.ROUTE_CODE ");
-            sql.append(" AND ROP.HOST_ORGANIZATION = R.HOST_ORGANIZATION) ");
-            sql.append(" WHERE (R.HOST_ORGANIZATION in (:orgIds)) ");
-
-            if (!isNull(lastRan)) {
-                sql.append("AND (R.LAST_UPDATE_DATE > :lastRan) ");
-            }
-
-            if (!StringHelper.isNullorEmpty(agentOptions.organizationID)) {
-                sql.append(" AND R.ORG_ID IN :orgIdFilter ");
-            }
-
             Date hostRecordDate = null;
             Date currentDate = null;
 
@@ -2637,18 +2347,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                                 "Routing agent Error: " + operationViewName + " not found");
                         return false;
                     }
-                    
-                    
-                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    List<String> viewNames = new ArrayList<>();
+                    viewNames.add(routeViewName);
+                    viewNames.add(operationViewName);
+                    List<Object[]> hostRouting = interfaceDeltekToTipQaDAO.getRoutingDataFromView(viewNames, lastRan, agentOptions, sessionFactoryDEL);
 
-                    String[] organizationIds = getOrganizationIDFilters(agentOptions);
-                    query.setParameterList("orgIds", organizationIds);
-                    setOrganizationFilterParameter(agentOptions, query);
-
-                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
+                    if(lastRan == null){
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
                     currentDate = lastRan;
-
-                    List<Object[]> hostRouting = query.list();
 
                     for (Object[] queryResult : hostRouting) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -2676,6 +2383,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgRouting.setSupersedePrev("F");
                         stgRouting.setLaunchExternalType("N");
                         stgRouting.setAltOperation("N");
+                        stgRouting.setHostLastImportDate(dateUtils.getCurrentDBDate());
 
                         response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
@@ -2694,7 +2402,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs, stackTrace);
+                    "InterfaceDeltekToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaDAO.processAgentRouting Exception ", e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Routing");
@@ -2703,7 +2412,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
 
-    public Boolean processSubAgentOperations(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws SQLException, IOException {
+    public Boolean processSubAgentOperations(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
         // OPERATION
         Boolean response = false;
         try {
@@ -2715,17 +2424,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION");
             lastRan = hostDateObj.getDateModified();
 
-            StringBuilder sql = new StringBuilder(1024);
             String mainViewName = "TIPQA_OPERATION_V";
-            sql.append("select * from TIPQA_OPERATION_V ");
-            sql.append("WHERE 1=1 ");
-            if (!agentOptions.companyID.isEmpty()) {
-                sql.append("AND HOST_ORGANIZATION IN (:orgIds) ");
-            }
-            if (!isNull(lastRan)) {
-                sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
-            }
-
             Date hostRecordDate = null;
             Date currentDate = null;
 
@@ -2736,22 +2435,18 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             if (!isNull(sessionFactoryDEL)) {
                 Session session = sessionFactoryDEL.openSession();
                 try {
-                    
                     boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDEL, mainViewName, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "SubAgentOperations Error: " + mainViewName + " not found");
                         return false;
                     }
-                    
-                    SQLQuery query = session.createSQLQuery(sql.toString());
-                    orgIds = getOrganizationIDFilters(agentOptions);
-                    query.setParameterList("orgIds", orgIds);
-
-                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
-
+                    if(lastRan == null){
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
                     currentDate = lastRan;
-                    List<Object[]> hostOperations = query.list();
+
+                    List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getOperationsDataFromView(mainViewName, lastRan, agentOptions, sessionFactoryDEL);
                     for (Object[] queryResult : hostOperations) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[2], logs);
 
@@ -2762,7 +2457,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgOperation.setTransType("A");
                         stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgOperation.setHostMrpType(agentInfo.getMrpType());
-                        stgOperation.setHostLastImportDate(dateUtils.getDateTime());
+                        stgOperation.setHostLastImportDate(dateUtils.getCurrentDBDate());
                         stgOperation.setHostLastModifiedDate(hostRecordDate);
                         stgOperation.setHostOrganization(queryResult[1].toString());
                         stgOperation.setOperationCode((String) queryResult[2]);
@@ -2781,7 +2476,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processSubAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
+                    "InterfaceDeltekToTipQaDAO.processSubAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaDAO.processSubAgentOperation Exception ", e);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
         }
@@ -2790,7 +2486,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     @Override
-    public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) {
+    public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
@@ -2800,20 +2496,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION");
             lastRan = hostDateObj.getDateModified();
 
-            StringBuilder sql = new StringBuilder(1024);
-            sql.append("SELECT * FROM TIPQA_OPERATION_V ");
-            sql.append(" WHERE 1 = 1 ");
-            if (!agentOptions.companyID.isEmpty()) {
-                sql.append(" AND HOST_ORGANIZATION IN (:orgIds) ");
-            }
-            if (!isNull(lastRan)) {
-                sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
-            }
-
             Date hostRecordDate = null;
             Date currentDate = null;
-
-            String[] orgIds;
             SessionFactory sessionFactoryDEL= HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
             if (!isNull(sessionFactoryDEL)) {
@@ -2826,14 +2510,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     return false;
                 }
                 try {
-                    SQLQuery query = session.createSQLQuery(sql.toString());
-                    orgIds = getOrganizationIDFilters(agentOptions);
-                    query.setParameterList("orgIds", orgIds);
 
-                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
-
+                    if(lastRan == null){
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
                     currentDate = lastRan;
-                    List<Object[]> hostOperations = query.list();
+
+                    List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getOperationsDataFromView(viewName, lastRan, agentOptions, sessionFactoryDEL);
+
                     for (Object[] queryResult: hostOperations) {
                         hostRecordDate = (Date) queryResult[0];
 
@@ -2860,9 +2544,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
+                    "InterfaceDeltekToTipQaDAO.processAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaDAO.processAgentOperation Exception ", e);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
+            agentLog.pushAgentLog(logs, true);
         }
         return response;
     }
@@ -3272,145 +2958,64 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
         return  response;
     }
-
+    
     @Override
     public Boolean processAgentPersonnel(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
-        final String viewName = "TIPQA_PERSONNEL_V";
-        final String tableName = "PERSONNEL";
+        
         List<AgentLogDTO> logs = new ArrayList<>();
-        DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-        if(agentOptions.companyID.isEmpty()) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel filter 'companyID' is empty");
-            return false;
-        }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent Personnel ");
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+        GHostTableDates hostDateObj = null; 
         Date lastRan = null;
-        lastRan = hostDateObj.getDateModified();
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("select * from ");
-        sql.append(viewName);
-        sql.append(" where HOST_ORGANIZATION IN (:companyIdFilter) ");
-        if ( (agentOptions.organizationID != null) && (!agentOptions.organizationID.isEmpty())) {
-            sql.append(" AND ORG_ID IN (:orgIdFilter) ");
-        }
-        if(!isNull(lastRan)) {
-            /*TODO WHAT TIME_STAMP SHOULD BE USED*/
-            sql.append(" and (EMPL_TIME_STAMP > :lastRan)  ");
-        }
         Date hostRecordDate = null;
         Date currentDate = null;
+        
         SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
         if(!isNull(sessionFactoryDeltek)) {
-            Session session = sessionFactoryDeltek.openSession();
             try {
-                SQLQuery query = session.createSQLQuery(sql.toString());
-
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent Personnel ");
+                final String viewName = "TIPQA_PERSONNEL_V";
+                final String tableName = "PERSONNEL";
                 Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
 
                 if (!isMainViewPresent) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel View: " + viewName + " is missing", logs);
                     return false;
                 }
-
-                query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
-                if ( (agentOptions.organizationID != null) && (!agentOptions.organizationID.isEmpty())) {
-                    query.setParameterList("orgIdFilter", agentOptions.organizationID.split(";"));
+ 
+                DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+                if(agentOptions.companyID.isEmpty()) {
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel filter 'companyID' is empty");
+                    return false;
                 }
-                if (!isNull(lastRan)) {
-                    String lastRanString = lastRunDateFormat.format(lastRan);
-                    query.setParameter("lastRan", lastRanString);
-                } else {
+                hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+                lastRan = hostDateObj.getDateModified();
+                
+                List<Object[]> hostPersonnel = interfaceDeltekToTipQaDAO.getPersonnelData(viewName, lastRan, agentOptions, sessionFactoryDeltek);
+                
+                if (isNull(lastRan)) {
                     lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
                 }
                 currentDate = lastRan;
-                List<Object[]> hostPersonnel = query.list();
+                
                 for(Object[] queryResult : hostPersonnel) {
-                    StgPersonnel stgPersonnel = new StgPersonnel();
-                    hostRecordDate = (Date) queryResult[0];
-                    stgPersonnel.generateDefaultValues(agentInfo);
-                    stgPersonnel.setDfltBusinessUnit(agentInfo.getBusinessUnit());
-                    stgPersonnel.setTmAcRecord("T");
-                    stgPersonnel.setShowStatus("F");
-                    stgPersonnel.setReceiveAmEmail("F");
-                    stgPersonnel.setReceiveCaEmail("F");
-                    stgPersonnel.setReceiveChEmail("F");
-                    stgPersonnel.setReceiveDmEmail("F");
-                    stgPersonnel.setReceiveNcEmail("F");
-                    stgPersonnel.setReceiveTmEmail("F");
-                    stgPersonnel.setReceiveSprEmail("F");
-                    stgPersonnel.setReceiveRiEmail("F");
-                    stgPersonnel.setReceiveGtEmail("F");
-
-                    stgPersonnel.setTmAcRecord((String) queryResult[3]);
-                    stgPersonnel.setValidDl("F");
-                    stgPersonnel.setDevPlanCreated("F");
-                    stgPersonnel.setPersonnelId((String) queryResult[4]);
-                    stgPersonnel.setFirstname((String) queryResult[5]);
-                    stgPersonnel.setMiddleInitial((String) queryResult[6]);
-                    stgPersonnel.setLastname((String) queryResult[7]);
-                    stgPersonnel.setEmail((String) queryResult[8]);
-                    stgPersonnel.setDateHired((Date) queryResult[9]);
-                    stgPersonnel.setPhone((String) queryResult[10]);
-                    stgPersonnel.setPhoneExtension((String) queryResult[11]);
-                    stgPersonnel.setPersonnelType((String) queryResult[12]);
-                    stgPersonnel.setPersonnelClass((String) queryResult[13]);
-                    stgPersonnel.setLoginid((String) queryResult[14]);
-
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Personnel Record: Personnel Type: " + stgPersonnel.getPersonnelType(),logs);
-
+                            "Personnel Record: Personnel Id: " + (String) queryResult[4],logs);
+                    hostRecordDate = (Date) queryResult[0];
+                    
+                    StgPersonnel stgPersonnel = interfaceDeltekToTipQaDAO.getStgPersonnelObject(queryResult, agentInfo);
                     response = stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, true, logId, agentInfo, logs);
-                    if(hostRecordDate.after(currentDate)) {
-                        currentDate = hostRecordDate;
-                    }
-                }
-                for(Object[] queryResult: hostPersonnel) {
-                    StgPersonnelBum stgPersonnelBum = new StgPersonnelBum();
-                    hostRecordDate = (Date) queryResult[0];
-                    stgPersonnelBum.setrStatus("A");
-                    stgPersonnelBum.setTransType("A");
-                    stgPersonnelBum.setBusinessUnit(agentInfo.getBusinessUnit());
-                    stgPersonnelBum.setAcAllowBuAccess((queryResult[16].equals("A")) ? "T" : "F");
-                    stgPersonnelBum.setTmAllowBuAccess((queryResult[16].equals("A")) ? "T" : "F");
-                    stgPersonnelBum.setTmSupervisor((String) queryResult[17]);
-                    stgPersonnelBum.setDeptNum((String) queryResult[18]);                   
-                    stgPersonnelBum.setInstructor("F");
-                    stgPersonnelBum.setDeptNum((String) queryResult[18]);
-                    stgPersonnelBum.setLoginid((String) queryResult[14]);
-                    stgPersonnelBum.setInstructor("F");
-                    stgPersonnelBum.setShowPartCost("F");
-                    stgPersonnelBum.setProjectAccess("D");
-                    stgPersonnelBum.setPrintPartCost("F");
-                    stgPersonnelBum.setAcTrace("F");
-                    stgPersonnelBum.setAmTrace("F");
-                    stgPersonnelBum.setCaTrace("F");
-                    stgPersonnelBum.setChTrace("F");
-                    stgPersonnelBum.setDmTrace("F");
-                    stgPersonnelBum.setGtTrace("F");
-                    stgPersonnelBum.setIpTrace("F");
-                    stgPersonnelBum.setNcTrace("F");
-                    stgPersonnelBum.setPsTrace("F");
-                    stgPersonnelBum.setRiTrace("F");
-                    stgPersonnelBum.setSnTrace("F");
-                    stgPersonnelBum.setSpcTrace("F");
-                    stgPersonnelBum.setSrTrace("F");
-                    stgPersonnelBum.setTmTrace("F");
-                    stgPersonnelBum.setSprTrace("F");
-                    stgPersonnelBum.setSfeTrace("F");
-                    stgPersonnelBum.setPersonnelId((String) queryResult[4]);
-
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Personnel Record: Personnel Dept Num: " + stgPersonnelBum.getDeptNum(),logs);
-
+                    
+                    StgPersonnelBum stgPersonnelBum = interfaceDeltekToTipQaDAO.getStgPersonnelBumObject(queryResult, agentInfo);
                     response = stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum, true, logId, agentInfo, logs);
+                    
                     if(hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }
                 }
+            
             } catch (Exception e) {
+                logger.error("InterfaceDeltekToTipQaDAO.processAgentPersonnel Exception ", e);                
                 String stackTrace =  AgentUtil.getStackTraceMessage(e);
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                         "InterfaceDeltekToTipQaDAO.processAgentPersonnel Exception: " + e.getMessage(),logs, stackTrace);
@@ -3418,7 +3023,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 agentLog.pushAgentLog(logs, true);
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Personnel");
-                session.close();
+                
             }
         }
         return  response;

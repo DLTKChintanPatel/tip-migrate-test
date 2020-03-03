@@ -1536,6 +1536,7 @@ public class CommonCodeMaintService {
                 if(!findingCodes.isEmpty() && !request.isIsNew()) {
                     request.getFindingCode().setGFindingCodesPk(findingCodes.get(0).getGFindingCodesPk());
                 }
+                request.getFindingCode().setRevisedBy(userInfo.getLoginId());
                 gFindingCodeDAO.updateSaveFindingCode(request.getFindingCode(), request.isIsNew());
                 listRequest = new FindingCodeListRequestDTO();
                 listRequest.setBusinessUnit(request.getFindingCode().getBusinessUnit());
@@ -1551,8 +1552,8 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivateFindingCode(FindingCodeDeleteOrReactivateRequestDTO request) {
-        return gFindingCodeDAO.deleteOrReactivateFindingCode(request);
+    public BaseDTO deleteOrReactivateFindingCode(FindingCodeDeleteOrReactivateRequestDTO request) throws SQLException {
+        return gFindingCodeDAO.deleteOrReactivateFindingCode(request, userInfo.getLoginId());
     }
 
     public PartCriticalityListResponseDTO listPartCriticalities(PartCriticalityListRequestDTO req) {

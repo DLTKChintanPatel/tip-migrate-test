@@ -1,4 +1,4 @@
-// LINT_TAG AC83BF5BEECF4D160226FCDF98A648BD0A427EEC1A6604787326BAA303691169
+// LINT_TAG D6B0A9F196B275C5941E0324CB80267EDA794CA752D900A8E1B570647418A305
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,7 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
             if (tx != null) {
                 tx.rollback();
             }
+            logger.error("StgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader", e);
             throw e;
         } finally {
             session.close();

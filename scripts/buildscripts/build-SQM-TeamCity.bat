@@ -34,4 +34,10 @@ cd ..
 cd sqm_installer
 call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.10a"
 cd ..
+REM md .\product\DBscripts
+xcopy /s .\database_scripts\Done .\product\DBscripts
+cd .\product\DBscripts
+for /d %%a in (*) do (zip -r -p "%%~na.zip" ".\%%a\*")
+RMDIR /S /Q .\oracle .\sqlserver
+cd ..\..
 cd TipQABase

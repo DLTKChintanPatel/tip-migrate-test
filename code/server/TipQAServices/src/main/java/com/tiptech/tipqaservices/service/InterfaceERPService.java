@@ -1,4 +1,4 @@
-// LINT_TAG C14E319646E86937EF20A201C0253F96FEAD2D2CC2C2CEB0935E8BC963B0BB20
+// LINT_TAG 837372C0A3A47E39B4A800B1B5105D6E15A0A2F2235A9D9E0BB8C23DDBDC1D92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -397,7 +397,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             String stackTraceMessage = "";
             stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, exceptionMessage + "Exception: " + e.getMessage(), stackTraceMessage);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
 
         return response;
