@@ -1,4 +1,4 @@
-// LINT_TAG 860774D172AE68A07C1DB20B5D5831D9084FF37141DE09495E9E2FF5915FE3C1
+// LINT_TAG 1B3CAEC3146A6FE4B75B6225B1686536A3DA5BA5D69B3B59D84B966A030E85EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,7 +116,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentBom Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
 
         return response;
@@ -135,7 +135,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentCommodity Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
 
         return response;
@@ -154,7 +154,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentItemMaster Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
 
         return response;
@@ -171,7 +171,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Work Order interface staging to TipQa",true);
         }    
         catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e);
         }
 
         return response;
@@ -199,7 +199,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     String.format("InterfaceToTipQaService.processAgentASL Exception: %s", e.getMessage()), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
             return false;
         }
     }
@@ -217,7 +217,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentVendor Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
 
         return response;
@@ -238,7 +238,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentProject Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
 
         return response;
@@ -258,7 +258,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentRepairOrder Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
 
         return response;
@@ -277,7 +277,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentCustomer Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
         return response;
     }
@@ -295,7 +295,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentPoLine Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
         return response;
     }
@@ -313,7 +313,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentRouting Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
         return response;
     }
@@ -329,7 +329,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentOperation Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
         return response;
     }
@@ -346,7 +346,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentReceiver Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
         return response;
 
@@ -364,7 +364,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentDepartment Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
         return response;
 
@@ -382,7 +382,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentWorkCenter Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
         return response;
     }
@@ -397,7 +397,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentPersonnel Exception: " + e.getMessage());
-            logger.error(e.getMessage());
+            logger.error(e);
         }
         return response;
     }
@@ -413,7 +413,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentInventory Exception: " + e.getMessage());
-            logger.error(e.getMessage());
+            logger.error(e);
         }
         return response;
     }
@@ -430,7 +430,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentReceiver Exception: " + e.getMessage(), stackTrace);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
         return response;
     }
