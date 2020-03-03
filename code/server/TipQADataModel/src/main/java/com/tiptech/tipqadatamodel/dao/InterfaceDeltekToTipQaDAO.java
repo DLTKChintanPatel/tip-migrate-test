@@ -1,4 +1,4 @@
-// LINT_TAG 1A48BDDBA256A9C02863E4368A5FFFF434D67C491C40C72C86E2C23A3D81599
+// LINT_TAG 52D5268432D44751E76DFF9F844A87219979145A7A965A5673E0CC46CEA19566
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -481,6 +481,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgPersonnel.setPersonnelType((String) queryResult[12]);
             stgPersonnel.setPersonnelClass((String) queryResult[13]);
             stgPersonnel.setLoginid((String) queryResult[14]);
+            stgPersonnel.setHostLastImportDate(dateUtils.getCurrentDBDate());
             
         } finally {
             
