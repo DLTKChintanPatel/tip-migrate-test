@@ -1,4 +1,4 @@
-// LINT_TAG 852042C16ADB75D25F56895CF66BDE76E592A05FFDEB2F0277CF9E9B763B0297
+// LINT_TAG 3048E24C43073CEE8B5A8BBFFF5AF7D283D9F11D9B1B4EA17548527586DD78EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -796,7 +796,7 @@ public class InterfaceToTipQaDataService {
                     
                     snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
                     snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
-                    snBomUpper.setDateModified(stgBomUpper.getHostLastModifiedDate());
+                    snBomUpper.setDateModified(dateUtils.getCurrentDBDate());
                     snBomUpper.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     applyOverwriteSettings(logId, agentInfo, stgBomUpper, snBomUpper, newRecord,
                             new HashMap<>(), defaultProperties);
@@ -2934,7 +2934,7 @@ public class InterfaceToTipQaDataService {
 
                     snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
                     snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
-                    snBomUpper.setDateModified(stgBomUpper.getHostLastModifiedDate());
+                    snBomUpper.setDateModified(dateUtils.getCurrentDBDate());
                     snBomUpper.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     copyProperties(stgBomUpper, snBomUpper, propertiesToSkip);
                     snBomUpper.setRStatus("P");
@@ -4103,7 +4103,7 @@ public class InterfaceToTipQaDataService {
                         riPoLineItem.setHostMrpType(stgPoLineItem.getHostMrpType());
                         riPoLineItem.setHostOrganization(stgPoLineItem.getHostOrganization());
 
-                        riPoLineItem.setDateModified(stgPoLineItem.getHostLastModifiedDate() != null ? stgPoLineItem.getHostLastModifiedDate() : dateUtils.getCurrentDBDate());
+                        riPoLineItem.setDateModified(dateUtils.getCurrentDBDate());
                         riPoLineItem.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         riPoLineItem.setTranstat(stgPoLineItem.getTransType());
                         
@@ -5531,7 +5531,7 @@ public class InterfaceToTipQaDataService {
                         copyProperties(stgPersonnelBum, tmPersonnelBum);
 
                         tmPersonnelBum.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        tmPersonnelBum.setDateModified(new Date());
+                        tmPersonnelBum.setDateModified(dateUtils.getCurrentDBDate());
                         tmPersonnelBum.setPisn(tmPersonnel.getPisn());
                         tmPersonnelBum.setAllowBuAccess(stgPersonnelBum.getTmAllowBuAccess());
                         if ("D".equals(stgPersonnelBum.getTransType()) || 
