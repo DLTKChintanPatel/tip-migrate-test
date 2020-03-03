@@ -1,9 +1,10 @@
-// LINT_TAG 7C40E9AB0A7D14D3A26B8FC926EE25D0799E58589B9272CAFD4CAFEDFC5D992
+// LINT_TAG 34825851EDA1F3214A600001725759AF0B587DBAEF915769CDC400FB9237DB25
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var multiSelect = false;
 
 class keywordFindFormController {
     constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
@@ -64,6 +65,11 @@ class keywordFindFormController {
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.keywordListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.keywordListGridContainer ).option( 'selection.mode', 'single' );
+            }
             var dataGrid = getGridInstance(this.keywordListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -112,7 +118,11 @@ class keywordFindFormController {
     clickKeywordOkFunction() {
         let dataGrid = getGridInstance(this.keywordListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.keywordFindFormGridClickOK(selectedRows);
+        if (!multiSelect) {
+            parentScope.keywordFindFormGridClickOK(selectedRows);
+        } else {
+            parentScope.keywordFindFormGridMutipleClickOK(selectedRows);
+        }        
     }
 
     keywordGridClickCancel() {
@@ -125,9 +135,18 @@ class keywordFindFormController {
     }
 }
 
-export function openkeywordFindForm(pageScope, type) {
+export function openkeywordFindForm(pageScope, selectionModeMultiple) {
     angular.element('#keywordQuery').trigger('click');
     parentScope = pageScope;
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
 }
 
 export default keywordFindFormController;
