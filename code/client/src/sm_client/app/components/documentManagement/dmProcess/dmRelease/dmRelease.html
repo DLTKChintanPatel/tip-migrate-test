@@ -61,7 +61,7 @@
                         <input type="date" class="form-control input-sm" ng-disable="vm.isStatusViewOnly || vm.domain.dmTypeInDM.alwEditPeriodicReview === 'P'"
                             ng-model="vm.domain.dmData.dmRecord.docReviewDate" ng-change="vm.dataUpdated()" min="{{vm.currentDate}}">
                     </div>
-                    <div class="col-md-4" style="height: 58px; padding-top: 30px;" ng-click="verifyNoUpdate()">
+                    <div class="col-md-4" style="height: 58px; padding-top: 30px;" ng-click="vm.verifyNoUpdate()">
                         <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isStatusViewOnly"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.isVerified"
