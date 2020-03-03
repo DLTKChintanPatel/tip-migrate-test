@@ -1,4 +1,4 @@
-// LINT_TAG E56952E1E30C8F575A598C53F955370AA6BDD099782F1A5798633F1FD70C4185
+// LINT_TAG 852042C16ADB75D25F56895CF66BDE76E592A05FFDEB2F0277CF9E9B763B0297
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1926,8 +1926,6 @@ public class InterfaceToTipQaDataService {
         workOrder.setHostOrganization(stgWorkOrder.getWarehouse());
         workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
         workOrder.setAlternate(stgWorkOrder.getAlternate());
-        workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
-        workOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
     }
 
     public Boolean processAgentWorkOrder(String businessUnit, AgentInfoDTO agentInfo, long logId)
