@@ -280,40 +280,40 @@
       <column length="1" name="SHOW_ONTIME" not-null="true"/>
     </property>
     <property name="showRFinalnc" type="string">
-      <column length="1" name="SHOW_R_FINALNC" not-null="true"/>
+      <column length="1" name="SHOW_R_FINALNC" not-null="true" default="'F'"/>
     </property>
     <property name="showPFinalnc" type="string">
-      <column length="1" name="SHOW_P_FINALNC" not-null="true"/>
+      <column length="1" name="SHOW_P_FINALNC" not-null="true" default="'F'"/>
     </property>
     <property name="showDelivery" type="string">
-      <column length="1" name="SHOW_DELIVERY" not-null="true"/>
+      <column length="1" name="SHOW_DELIVERY" not-null="true" default="'F'"/>
     </property>
     <property name="showQuality" type="string">
-      <column length="1" name="SHOW_QUALITY" not-null="true"/>
+      <column length="1" name="SHOW_QUALITY" not-null="true" default="'F'"/>
     </property>
     <property name="showQ1month" type="string">
-      <column length="1" name="SHOW_Q_1MONTH" not-null="true"/>
+      <column length="1" name="SHOW_Q_1MONTH" not-null="true" default="'F'"/>
     </property>
     <property name="showO1month" type="string">
-      <column length="1" name="SHOW_O_1MONTH" not-null="true"/>
+      <column length="1" name="SHOW_O_1MONTH" not-null="true" default="'F'"/>
     </property>
     <property name="monthCaHist" type="string">
-      <column length="1" name="MONTH_CA_HIST" not-null="true"/>
+      <column length="1" name="MONTH_CA_HIST" not-null="true" default="'F'"/>
     </property>
     <property name="monthsNcHist" type="string">
-      <column length="1" name="MONTHS_NC_HIST" not-null="true"/>
+      <column length="1" name="MONTHS_NC_HIST" not-null="true" default="'F'"/>
     </property>
     <property name="monthsDeliveryHist" type="string">
-      <column length="1" name="MONTHS_DELIVERY_HIST" not-null="true"/>
+      <column length="1" name="MONTHS_DELIVERY_HIST" not-null="true" default="'F'"/>
     </property>
     <property name="monthsChartHist" type="string">
-      <column length="1" name="MONTHS_CHART_HIST" not-null="true"/>
+      <column length="1" name="MONTHS_CHART_HIST" not-null="true" default="'F'"/>
     </property>
     <property name="monthsBlendedHist" type="string">
-      <column length="1" name="MONTHS_BLENDED_HIST" not-null="true"/>
+      <column length="1" name="MONTHS_BLENDED_HIST" not-null="true" default="'F'"/>
     </property>
     <property name="periodsMonthDetail" type="byte">
-      <column name="PERIODS_MONTH_DETAIL" not-null="true" precision="2" scale="0"/>
+      <column name="PERIODS_MONTH_DETAIL" not-null="true" precision="2" scale="0" default="12"/>
     </property>
     <property name="periodsYearMonth" type="byte">
       <column name="PERIODS_YEAR_MONTH" not-null="true" precision="2" scale="0"/>
@@ -325,7 +325,7 @@
       <column name="PERIODS_NC_SUMMARY" not-null="true" precision="2" scale="0"/>
     </property>
     <property name="periodsDelvryWindow" type="byte">
-      <column name="PERIODS_DELVRY_WINDOW" not-null="true" precision="2" scale="0"/>
+      <column name="PERIODS_DELVRY_WINDOW" not-null="true" precision="2" scale="0" default="12"/>
     </property>
     <property name="periodsBlendedRating" type="byte">
       <column name="PERIODS_BLENDED_RATING" not-null="true" precision="2" scale="0"/>

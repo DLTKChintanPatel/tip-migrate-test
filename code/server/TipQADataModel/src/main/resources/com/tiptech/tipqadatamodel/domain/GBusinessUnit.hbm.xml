@@ -655,10 +655,10 @@
             <column length="1" name="IP_CREATE_OUTBOUND_ON_UPDATE" not-null="true"/>
         </property>
         <property name="materialTransaction" type="string">
-            <column length="1" name="MATERIAL_TRANSACTION"/>
+            <column length="1" name="MATERIAL_TRANSACTION" default="'F'"/>
         </property>
         <property name="allowMultiTime" type="string">
-            <column length="1" name="ALLOW_MULTI_TIME"/>
+            <column length="1" name="ALLOW_MULTI_TIME" default="'F'"/>
         </property>
         <property name="serialNum" type="string">
             <column length="40001" name="SERIAL_NUM"></column>

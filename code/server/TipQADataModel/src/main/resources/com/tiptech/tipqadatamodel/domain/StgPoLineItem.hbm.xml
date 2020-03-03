@@ -17,13 +17,13 @@
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="releaseNum" type="long">
-            <column name="RELEASE_NUM" precision="10" scale="0" not-null="true"/>
+            <column name="RELEASE_NUM" precision="10" scale="0" not-null="true" default="0"/>
         </property>
         <property name="poLine" type="long">
             <column name="PO_LINE" precision="10" scale="0" not-null="true"/>
         </property>
         <property name="shipmentNum" type="long">
-            <column name="SHIPMENT_NUM" precision="10" scale="0" not-null="true"/>
+            <column name="SHIPMENT_NUM" precision="10" scale="0" not-null="true" default="1"/>
         </property>
         <property name="shipmentQty" type="java.lang.Long">
             <column name="SHIPMENT_QTY" precision="14" scale="4"/>
@@ -95,7 +95,7 @@
             <column name="HOST_ORGANIZATION" length="10"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">
-            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" default="getdate"/>
         </property>
         <property name="hostLastModifiedDate" type="timestamp">
             <column name="HOST_LAST_MODIFIED_DATE" length="8"/>

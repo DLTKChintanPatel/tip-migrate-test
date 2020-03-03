@@ -7,8 +7,7 @@
 <hibernate-mapping>
 
 <class
-    name="com.tiptech.tipqadatamodel.domain.AmType"
-    table="AM_TYPE"
+    name="com.tiptech.tipqadatamodel.domain.AmType" table="AM_TYPE"
     optimistic-lock="version"
 >
 

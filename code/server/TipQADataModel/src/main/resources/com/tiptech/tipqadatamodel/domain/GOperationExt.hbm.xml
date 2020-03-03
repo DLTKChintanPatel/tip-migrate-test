@@ -28,10 +28,10 @@
             </column>
         </property>
         <property name="planNumber" type="long">
-            <column name="PLAN_NUMBER" precision="10" scale="0" not-null="true"/>
+            <column name="PLAN_NUMBER" precision="10" scale="0" not-null="true" default="0"/>
         </property>
         <property name="planRevision" type="long">
-            <column name="PLAN_REVISION" precision="10" scale="0" not-null="true"/>
+            <column name="PLAN_REVISION" precision="10" scale="0" not-null="true" default="0"/>
         </property>
         <property name="reqSfeWitness" type="string">
           <column length="1" name="REQ_SFE_WITNESS" not-null="true">

@@ -21,10 +21,10 @@
             <column name="TYPE_REV" not-null="true" precision="10" scale="0"/>
         </property>
         <property name="notiTempltWarnUser" type="string">
-            <column name="NOTI_TEMPLT_WARN_USER" length="100"/>
+            <column name="NOTI_TEMPLT_WARN_USER" length="100" default="'Default GT Notification Template'"/>
         </property>
         <property name="notiTempltEscalation" type="string">
-            <column name="NOTI_TEMPLT_ESCALATION" length="100"/>
+            <column name="NOTI_TEMPLT_ESCALATION" length="100" default="'Default GT Escalation Template'"/>
         </property>
 
     </class>

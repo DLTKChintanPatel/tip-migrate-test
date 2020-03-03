@@ -17,7 +17,7 @@
             </column>
         </property>
         <property name="rStatus" type="string">
-            <column length="1" name="R_STATUS" not-null="true" default = "'A'"/>
+            <column length="1" name="R_STATUS" not-null="true" default = "'A'" default="'A'"/>
         </property>
         <property name="personnelId" type="string">
             <column length="20" name="PERSONNEL_ID"/>
@@ -64,10 +64,10 @@
             </column>
         </property>
         <property name="tmAllowBuAccess" type="string">
-            <column length="1" name="TM_ALLOW_BU_ACCESS" not-null="true" default = "'F'"/>
+            <column length="1" name="TM_ALLOW_BU_ACCESS" not-null="true" default = "'F'" default="'F'"/>
         </property>
         <property name="acAllowBuAccess" type="string">
-            <column length="1" name="AC_ALLOW_BU_ACCESS" not-null="true" default = "'F'"/>
+            <column length="1" name="AC_ALLOW_BU_ACCESS" not-null="true" default = "'F'" default="'F'"/>
         </property>
         <property name="instructor" type="string">
             <column length="1" name="INSTRUCTOR" not-null="true" default = "'F'">
@@ -85,7 +85,7 @@
             </column>
         </property>
         <property name="printPartCost" type="string">
-            <column length="1" name="PRINT_PART_COST" not-null="true"  default = "'F'"/>
+            <column length="1" name="PRINT_PART_COST" not-null="true"  default = "'F'" default="'F'"/>
         </property>
         <property name="acTrace" type="string">
             <column length="1" name="AC_TRACE" not-null="true" default = "'F'">
@@ -173,7 +173,7 @@
             <column name="ERROR_MSG"/>
         </property>
         <property name="sfeTrace" type="string">
-            <column length="1" name="SFE_TRACE" not-null="true"/>
+            <column length="1" name="SFE_TRACE" not-null="true" default="'F'"/>
         </property>
     </class>
 

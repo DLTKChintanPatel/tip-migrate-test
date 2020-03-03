@@ -118,13 +118,13 @@
         </property>
         
         <property name="hostLastImportDate" type="timestamp">
-            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" default="getdate"/>
         </property>
         <property name="hostLastModifiedDate" type="timestamp">
             <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
         </property>
         <property name="hostMrpType" type="string">
-            <column name="HOST_MRP_TYPE" length="20" not-null="true"/>
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
         </property>
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>

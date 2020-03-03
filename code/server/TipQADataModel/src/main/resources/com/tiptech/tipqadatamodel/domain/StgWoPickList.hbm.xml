@@ -80,7 +80,7 @@
             <column name="LL_COMPONENT_BOM_CONFIG_ID" length="20"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">
-            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" default="getdate"/>
         </property>
         <property name="hostLastModifiedDate" type="timestamp">
             <column length="7" name="HOST_LAST_MODIFIED_DATE"/>

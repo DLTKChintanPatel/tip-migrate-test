@@ -306,7 +306,7 @@
       </column>
     </property>
     <property name="enableIpCriteriaImport" type="string">
-      <column length="1" name="ENABLE_IP_CRITERIA_IMPORT"/>
+      <column length="1" name="ENABLE_IP_CRITERIA_IMPORT" default="'F'"/>
     </property>
   </class>
 

@@ -128,10 +128,10 @@
       <column length="1" name="ALLOW_CONFIG_CREATE" not-null="true"/>
     </property>
     <property name="allowRiCriteriaImport" type="string">
-      <column length="1" name="ALLOW_RI_CRITERIA_IMPORT"/>
+      <column length="1" name="ALLOW_RI_CRITERIA_IMPORT" default="'F'"/>
     </property>
     <property name="allowRiResultsImport" type="string">
-      <column length="1" name="ALLOW_RI_RESULTS_IMPORT"/>
+      <column length="1" name="ALLOW_RI_RESULTS_IMPORT" default="'F'"/>
     </property>
   </class>
 

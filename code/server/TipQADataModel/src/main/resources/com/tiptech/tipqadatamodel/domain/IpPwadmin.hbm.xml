@@ -111,13 +111,13 @@
       <column length="1" name="ALLOW_INSPECT_REVERSE" not-null="true"/>
     </property>
     <property name="allowIpCriteriaImport" type="string">
-      <column length="1" name="ALLOW_IP_CRITERIA_IMPORT"/>
+      <column length="1" name="ALLOW_IP_CRITERIA_IMPORT" default="'F'"/>
     </property>
     <property name="allowIpResultsImport" type="string">
-      <column length="1" name="ALLOW_IP_RESULTS_IMPORT"/>
+      <column length="1" name="ALLOW_IP_RESULTS_IMPORT" default="'F'"/>
     </property>
     <property name="allowInspDelete" type="string">
-      <column length="1" name="ALLOW_INSP_DELETE"/>
+      <column length="1" name="ALLOW_INSP_DELETE" default="'F'"/>
     </property>
   </class>
 

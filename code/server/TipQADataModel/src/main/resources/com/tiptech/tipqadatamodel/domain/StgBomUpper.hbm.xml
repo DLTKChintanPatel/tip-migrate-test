@@ -20,7 +20,7 @@
       <column name="BUSINESS_UNIT" length="3" not-null="true"/>
     </property>
     <property name="rStatus" type="string">
-      <column name="R_STATUS" length="1" not-null="true" default = "A"/>
+      <column name="R_STATUS" length="1" not-null="true" default = "A" default="'A'"/>
     </property>
     <property name="transType" type="string">
       <column name="TRANS_TYPE" length="1" not-null="true"  default = "A"/>
@@ -32,7 +32,7 @@
       <column name="UL_BOM_MTSN" precision="10" scale="0"/>
     </property>
     <property name="attachmentGrp" type="long">
-      <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true" default = "0"/>
+      <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true" default = "0" default="0"/>
     </property>
     <property name="alternate" type="string">
       <column name="ALTERNATE" length="10"/>
@@ -47,13 +47,13 @@
       <column name="ERROR_MSG"/>
     </property>
     <property name="hostLastImportDate" type="timestamp">
-      <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
+      <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" default="getdate"/>
     </property>
     <property name="hostLastModifiedDate" type="timestamp">
       <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
     </property>
     <property name="hostMrpType" type="string">
-      <column name="HOST_MRP_TYPE" length="20" not-null="true" default = "'TIPQA'"/>
+      <column name="HOST_MRP_TYPE" length="20" not-null="true" default = "'TIPQA'" default="'TIPQA'"/>
     </property>
     <property name="hostOrganization" type="string">
       <column name="HOST_ORGANIZATION" length="10"/>

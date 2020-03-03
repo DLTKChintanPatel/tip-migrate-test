@@ -64,25 +64,25 @@
             <column name="SHIPMENT_NUM" precision="10" scale="0"/>
         </property>
         <property name="quantityDelivered" type="big_decimal">
-            <column name="QUANTITY_DELIVERED" precision="14" scale="4" />
+            <column name="QUANTITY_DELIVERED" precision="14" scale="4"  default="0"/>
         </property>
         <property name="qtyOpen" type="big_decimal">
-            <column name="QTY_OPEN" precision="14" scale="4" />
+            <column name="QTY_OPEN" precision="14" scale="4"  default="0"/>
         </property>
         <property name="qtyAccepted" type="big_decimal">
-            <column name="QTY_ACCEPTED" precision="14" scale="4" />
+            <column name="QTY_ACCEPTED" precision="14" scale="4"  default="0"/>
         </property>
         <property name="qtyRejected" type="big_decimal">
-            <column name="QTY_REJECTED" precision="14" scale="4" />
+            <column name="QTY_REJECTED" precision="14" scale="4"  default="0"/>
         </property>
         <property name="qtyScrap" type="big_decimal">
-            <column name="QTY_SCRAP" precision="14" scale="4" />
+            <column name="QTY_SCRAP" precision="14" scale="4"  default="0"/>
         </property>
         <property name="qtyMrb" type="big_decimal">
-            <column name="QTY_MRB" precision="14" scale="4" />
+            <column name="QTY_MRB" precision="14" scale="4"  default="0"/>
         </property>
         <property name="qtyDestroyed" type="big_decimal">
-            <column name="QTY_DESTROYED" precision="14" scale="4" />
+            <column name="QTY_DESTROYED" precision="14" scale="4"  default="0"/>
         </property>
     </class>
 

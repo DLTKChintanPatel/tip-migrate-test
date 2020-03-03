@@ -35,7 +35,7 @@
         </property>
         <!--rStatus-->
         <property name="rStatus" type="string">
-            <column length="1" name="R_STATUS" not-null="true"/>
+            <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
         </property>
         <!--businessUnit-->
         <property name="businessUnit" type="string">
@@ -53,7 +53,7 @@
 
         <!--hostImportedAt-->
         <property name="hostImportedAt" type="timestamp">
-            <column length="7" name="HOST_LAST_IMPORT_DATE" not-null="true" />
+            <column length="7" name="HOST_LAST_IMPORT_DATE" not-null="true"  default="getdate"/>
         </property>
         <!--hostModifiedAt-->
         <property name="hostModifiedAt" type="timestamp">

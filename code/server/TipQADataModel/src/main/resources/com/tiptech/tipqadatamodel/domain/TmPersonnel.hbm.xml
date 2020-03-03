@@ -136,7 +136,7 @@
       </column>
     </property>
     <property name="hostLastImportDate" type="timestamp">
-        <column name="HOST_LAST_IMPORT_DATE" length="23"/>
+        <column name="HOST_LAST_IMPORT_DATE" length="23" default="getdate"/>
     </property>
     <property name="hostMrpType" type="string">
         <column length="12" name="HOST_MRP_TYPE" />

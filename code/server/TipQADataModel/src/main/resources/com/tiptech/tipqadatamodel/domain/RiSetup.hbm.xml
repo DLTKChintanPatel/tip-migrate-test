@@ -1108,7 +1108,7 @@
       <column length = "1" name="ACTIVATE_SUB_TIER_SUPPLIER" />
     </property>
     <property name="enableRiCriteriaImport" type="string">
-      <column length="1" name="ENABLE_RI_CRITERIA_IMPORT"/>
+      <column length="1" name="ENABLE_RI_CRITERIA_IMPORT" default="'F'"/>
     </property>
   </class>
 

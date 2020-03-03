@@ -59,31 +59,31 @@
             <column length="1" name="FORCE_DEFECT_LOC" not-null="true" />
         </property>
         <property name="notiTempltWarnUser" type="string">
-            <column name="NOTI_TEMPLT_WARN_USER" length="100"/>
+            <column name="NOTI_TEMPLT_WARN_USER" length="100" default="'Default NC Escalation Template'"/>
         </property>
         <property name="notiTempltEscalation" type="string">
-            <column name="NOTI_TEMPLT_ESCALATION" length="100"/>
+            <column name="NOTI_TEMPLT_ESCALATION" length="100" default="'Default NC Escalation Template'"/>
         </property>
         <property name="notiTempltAssigned" type="string">
-            <column name="NOTI_TEMPLT_ASSIGNED" length="100"/>
+            <column name="NOTI_TEMPLT_ASSIGNED" length="100" default="'Default NC Escalation Template'"/>
         </property>
         <property name="notiTempltApproved" type="string">
-            <column name="NOTI_TEMPLT_APPROVED" length="100"/>
+            <column name="NOTI_TEMPLT_APPROVED" length="100" default="'Default NC Escalation Template'"/>
         </property>
         <property name="notiTempltTaskCompleted" type="string">
-            <column name="NOTI_TEMPLT_TASK_COMPLETED" length="100"/>
+            <column name="NOTI_TEMPLT_TASK_COMPLETED" length="100" default="'Default NC Escalation Template'"/>
         </property>
         <property name="notiTempltReassigned" type="string">
-            <column name="NOTI_TEMPLT_REASSIGNED" length="100"/>
+            <column name="NOTI_TEMPLT_REASSIGNED" length="100" default="'Default NC Notification Template'"/>
         </property>
         <property name="useEmailForNc" type="string">
-            <column name="USE_EMAIL_FOR_NC" length="1"/>
+            <column name="USE_EMAIL_FOR_NC" length="1" default="'T'"/>
         </property>
         <property name="useEmailForApproved" type="string">
-            <column name="USE_EMAIL_FOR_APPROVED" length="1"/>
+            <column name="USE_EMAIL_FOR_APPROVED" length="1" default="'T'"/>
         </property>
         <property name="useEmailForTaskCompleted" type="string">
-            <column name="USE_EMAIL_FOR_TASK_COMPLETED" length="1"/>
+            <column name="USE_EMAIL_FOR_TASK_COMPLETED" length="1" default="'T'"/>
         </property>
         <property name="lockPnRevFldGen" type="string">
             <column length="1" name="LOCK_PN_REV_FLD_GEN" not-null="true" />

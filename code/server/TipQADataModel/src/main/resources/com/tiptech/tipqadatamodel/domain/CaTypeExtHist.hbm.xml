@@ -21,16 +21,16 @@
             <column name="TYPE_REV" not-null="true" precision="10" scale="0"/>
         </property>
         <property name="useEmailForCa" type="string">
-            <column name="USE_EMAIL_FOR_CA" length="1"/>
+            <column name="USE_EMAIL_FOR_CA" length="1" default="'T'"/>
         </property>
         <property name="notiTempltWarnUser" type="string">
-            <column name="NOTI_TEMPLT_WARN_USER" length="100"/>
+            <column name="NOTI_TEMPLT_WARN_USER" length="100" default="'Default CA Escalation Template'"/>
         </property>
         <property name="notiTempltReassigned" type="string">
-            <column name="NOTI_TEMPLT_REASSIGNED" length="100"/>
+            <column name="NOTI_TEMPLT_REASSIGNED" length="100" default="'Default CA Notification Template'"/>
         </property>
         <property name="notiTempltEscalation" type="string">
-            <column name="NOTI_TEMPLT_ESCALATION" length="100"/>
+            <column name="NOTI_TEMPLT_ESCALATION" length="100" default="'Default CA Escalation Template'"/>
         </property>
 
     </class>

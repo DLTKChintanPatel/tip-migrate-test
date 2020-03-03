@@ -3,8 +3,7 @@
         "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <!-- Generated Mar 28, 2019 6:13:00 PM -->
 <hibernate-mapping>
-    <class name="com.tiptech.tipqadatamodel.domain.StgSnTransactions" optimistic-lock="version"
-           table="STG_SN_TRANSACTIONS">
+    <class name="com.tiptech.tipqadatamodel.domain.StgSnTransactions" optimistic-lock="version" table="STG_SN_TRANSACTIONS">
         <comment></comment>
         <id name="stgSnTransactionsId" type="long">
             <column name="STG_SN_TRANSACTIONS_ID" precision="10" scale="0" not-null="true"/>
@@ -13,7 +12,7 @@
             </generator>
         </id>
         <property name="hostLastImportDate" type="timestamp">
-            <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+            <column name="HOST_LAST_IMPORT_DATE" length="8" default="getdate"/>
         </property>
         <property name="hostLastModifiedDate" type="timestamp">
             <column name="HOST_LAST_MODIFIED_DATE" length="8"/>

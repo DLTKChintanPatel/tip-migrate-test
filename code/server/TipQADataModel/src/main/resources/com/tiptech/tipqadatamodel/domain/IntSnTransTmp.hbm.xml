@@ -531,7 +531,7 @@
       <column length="40" name="COMPONENT_SN"/>
     </property>
     <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true"/>
+      <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
     </property>
     <property name="nextOperationStepOrder" type="java.lang.Long">
       <column name="NEXT_OPERATION_STEP_ORDER" precision="10" scale="0"/>

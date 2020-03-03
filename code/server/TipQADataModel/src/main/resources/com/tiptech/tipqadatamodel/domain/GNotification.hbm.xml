@@ -31,7 +31,7 @@
             <column name="SENT_DATETIME" length="7" />
         </property>
         <property name="retriedCount" type="long">
-            <column name="RETRIED_COUNT" precision="2" scale="0" not-null="true" />
+            <column name="RETRIED_COUNT" precision="2" scale="0" not-null="true"  default="0"/>
         </property>
         <property name="moduleSn" type="long">
             <column name="MODULE_SN" precision="10" scale="0" not-null="true" />

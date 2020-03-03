@@ -224,7 +224,7 @@
             </column>
         </property>
         <property name="planApprovalStatus" type="string">
-            <column length="8" name="PLAN_APPROVAL_STATUS"/>
+            <column length="8" name="PLAN_APPROVAL_STATUS" default="'APPROVED'"/>
         </property>
         <property name="completionSubinventory" type="string">
             <column name="COMPLETION_SUBINVENTORY" length="10"/>

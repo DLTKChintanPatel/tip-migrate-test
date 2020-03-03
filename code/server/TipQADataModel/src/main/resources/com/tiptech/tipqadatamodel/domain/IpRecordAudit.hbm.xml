@@ -402,7 +402,7 @@
       <column name="IP_RECORD_PK" precision="10" scale="0"/>
     </property>
     <property name="usedIn1916Samp" type="string">
-      <column length="1" name="USED_IN_1916_SAMP" not-null="true"/>
+      <column length="1" name="USED_IN_1916_SAMP" not-null="true" default="'F'"/>
     </property>
   </class>
 
