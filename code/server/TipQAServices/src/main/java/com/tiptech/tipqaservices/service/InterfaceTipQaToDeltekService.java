@@ -1,4 +1,4 @@
-// LINT_TAG 9DB7EB070A83331752B33AF1B0F629D89806736086BF1C4027A2BFBAE6AE7A9F
+// LINT_TAG 4C87E9888BB300ECF1E5D2E361B7C691052F7BC89A554E53E159424DE558AB21
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -60,7 +60,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, 
                         "Processing vendor approval record: (VNumber= " + vendorApproval.getVNumber() +
-                                ", VStatus= " + vendorApproval.getVNumber() + ")", logs);
+                                ", VStatus= " + vendorApproval.getVStatus() + ")", logs);
                 boolean deltekRequestComplete = false;
                 try {
                     TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateVendorApproval(
