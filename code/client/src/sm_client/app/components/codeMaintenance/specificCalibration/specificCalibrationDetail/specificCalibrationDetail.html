@@ -9,7 +9,7 @@
             </div>
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" ng-model="vm.critRecord.critDesc" class="form-control"
+                <input type="text" ng-model="vm.critRecord.critDesc" class="form-control" ng-disabled="vm.isScreenReadOnly"
                     ng-change="vm.dataChanged()" maxlength="30" ng-class="{'required-field': vm.element.drawRedBorder}"  name="none" autocomplete="off"/>
             </div>
             <div class="col-md-6">
@@ -55,7 +55,7 @@
         <div class="row margin-btn-rows">
             <div class="col-md-3">
                 <div style="margin-top:14px">
-                    <label><input type="checkbox" ng-model="vm.critRecord.passFailRequired" ng-true-value="'T'"
+                    <label><input type="checkbox" ng-model="vm.critRecord.passFailRequired" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
                             ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].PASS_OR_FAIL_REQUIRED}}</label>
                 </div>
             </div>
@@ -63,8 +63,8 @@
         <div class="row margin-btn-rows">
         <div class="col-sm-6 form-group has-feedback">
             <label>{{vm.vari[0].COMPONENT_PART_NUMBER}}</label>
-            <input type="text" class="form-control  has-feedback" ng-model="vm.critRecord.componentPartNumber" ng-disabled="" ng-change="vm.dataChanged()" name="none" autocomplete="off"><span
-                ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+            <input type="text" class="form-control  has-feedback" ng-model="vm.critRecord.componentPartNumber" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" name="none" autocomplete="off"><span
+                ng-click="vm.openPartNumberFindForm()" ng-if="!vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                 class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>
@@ -78,14 +78,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" ng-model="vm.critRecord.newArticle" id="newArticle" ng-true-value="'T'"
+                                <label><input type="checkbox" ng-model="vm.critRecord.newArticle" id="newArticle" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
                                         ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].NEW_ARTICLE}}</label>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.lotByLot" ></div> {{vm.vari[0].STANDARD_LOT}}</label> -->
-                                <label><input type="checkbox" ng-model="vm.critRecord.calArticle" ng-true-value="'T'"
+                                <label><input type="checkbox" ng-model="vm.critRecord.calArticle" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
                                         ng-false-value="'F'" ng-change="vm.dataChanged()">
                                     {{vm.vari[0].INSPECTION_CALIBRATION}}</label>
                             </div>
@@ -100,7 +100,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" id="appliesToPmNewArticle" ng-model="vm.critRecord.appliesToPmNewArticle"
+                                <label><input type="checkbox" id="appliesToPmNewArticle" ng-model="vm.critRecord.appliesToPmNewArticle" ng-disabled="vm.isScreenReadOnly"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()">
                                     {{vm.vari[0].NEW_ARTICLE}}</label>
                             </div>
@@ -108,7 +108,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.lotByLot" ></div> {{vm.vari[0].STANDARD_LOT}}</label> -->
-                                <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmQuarterly" id="appliesToPmQuarterly"
+                                <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmQuarterly" id="appliesToPmQuarterly" ng-disabled="vm.isScreenReadOnly"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()">
                                     {{vm.vari[0].QUATERLY}}</label>
                             </div>
@@ -118,7 +118,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.rework" ></div> {{vm.vari[0].REWORK}}</label> -->
-                                <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmWeekly" id="appliesToPmWeekly"
+                                <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmWeekly" id="appliesToPmWeekly" ng-disabled="vm.isScreenReadOnly"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()">
                                     {{vm.vari[0].WEEKLY}}</label>
                             </div>
@@ -126,7 +126,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.engineering" ></div> {{vm.vari[0].ENGINEERING}}</label> -->
-                                <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmSemiAnnual" id="appliesToPmSemiAnnual"
+                                <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmSemiAnnual" id="appliesToPmSemiAnnual" ng-disabled="vm.isScreenReadOnly"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()">
                                     {{vm.vari[0].SEMI_ANNUAL}}</label>
                             </div>
@@ -134,7 +134,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.engineering" ></div> {{vm.vari[0].ENGINEERING}}</label> -->
-                                <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmMonthly" id="appliesToPmMonthly"
+                                <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmMonthly" id="appliesToPmMonthly" ng-disabled="vm.isScreenReadOnly"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()">
                                     {{vm.vari[0].MONTHLY}}</label>
                             </div>
@@ -142,7 +142,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.engineering" ></div> {{vm.vari[0].ENGINEERING}}</label> -->
-                                <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmAnnual" id="appliesToPmAnnual"
+                                <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmAnnual" id="appliesToPmAnnual" ng-disabled="vm.isScreenReadOnly"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()">
                                     {{vm.vari[0].ANNUAL}}</label>
                             </div>
@@ -150,7 +150,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.engineering" ></div> {{vm.vari[0].ENGINEERING}}</label> -->
-                                <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmIntervals" id="appliesToPmIntervals"
+                                <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmIntervals" id="appliesToPmIntervals" ng-disabled="vm.isScreenReadOnly"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()">
                                     {{vm.vari[0].INTERVAL}}</label>
                             </div>
@@ -233,14 +233,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label ng-attr-title="{{vm.vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
-                                <input type="radio" ng-change="vm.dataChanged()" ng-disabled=""
+                                <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
                                     ng-model="vm.critRecord.preloadQtyType" value="1" ng-click="vm.getValue()"> {{
                                 vm.vari[0].ONE_ROW_PER_CRITERIA }}
                             </label>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label ng-attr-title="{{vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
-                                <input type="radio" ng-change="vm.dataChanged()" ng-disabled=""
+                                <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
                                     ng-model="vm.critRecord.preloadQtyType" value="M" ng-click="vm.getValue()"> {{
                                 vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}
                             </label>
@@ -249,7 +249,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label ng-attr-title="{{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
-                                <input type="radio" ng-change="vm.dataChanged()" ng-disabled=""
+                                <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
                                     ng-model="vm.critRecord.preloadQtyType" value="S" ng-click="vm.getValue()"> {{
                                 vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
                             </label>
@@ -272,20 +272,20 @@
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].BI_LATETERAL }}">
-                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
+                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable || vm.isScreenReadOnly"
                                     ng-model="vm.critRecord.toleranceType" value="B"> {{ vm.vari[0].BI_LATETERAL }}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].UNILATERAL }}">
-                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
+                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable || vm.isScreenReadOnly"
                                     ng-model="vm.critRecord.toleranceType" value="U"> {{ vm.vari[0].UNILATERAL }}
                             </label>
 
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].UNILATERAL_MAX_ONLY }}">
-                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
+                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable || vm.isScreenReadOnly"
                                     ng-model="vm.critRecord.toleranceType" value="X"> {{ vm.vari[0].UNILATERAL_MAX_ONLY
                                 }}
                             </label>
@@ -294,27 +294,27 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_ONLY }}">
-                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
+                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable ||vm.isScreenReadOnly"
                                     ng-model="vm.critRecord.toleranceType" value="N"> {{ vm.vari[0].UNILATERAL_MIN_ONLY
                                 }}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_MAX }}">
-                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
+                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable || vm.isScreenReadOnly"
                                     ng-model="vm.critRecord.toleranceType" value="M"> {{ vm.vari[0].UNILATERAL_MIN_MAX
                                 }}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].TARGET_ONLY }}">
-                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
+                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable || vm.isScreenReadOnly"
                                     ng-model="vm.critRecord.toleranceType" value="T"> {{ vm.vari[0].TARGET_ONLY }}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].DATA_COLLECTION }}">
-                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
+                                <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable || vm.isScreenReadOnly"
                                     ng-model="vm.critRecord.toleranceType" value="D"> {{ vm.vari[0].DATA_COLLECTION }}
                             </label>
                         </div>
@@ -329,7 +329,7 @@
                         <div class="col-sm-6">
 
                             <label class="ng-binding"><input type="checkbox" ng-model="vm.critRecord.measurementReq"
-                                    ng-disabled="vm.measurementReqDisable" ng-true-value="'T'"
+                                    ng-disabled="vm.measurementReqDisable || vm.isScreenReadOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-change="vm.changeMeasurementReq()" class="ng-pristine ng-untouched ng-valid ng-empty">
                                     <!-- disabled="disabled"> -->
                                 Measurement Required</label>
@@ -338,7 +338,7 @@
                         <div class="col-sm-6">
 
                             <label class="ng-binding"><input type="checkbox" ng-model="vm.critRecord.allowAttributeSpecs"
-                                    ng-disabled="vm.measurementShowDisable" ng-true-value="'T'"
+                                    ng-disabled="vm.measurementShowDisable || vm.isScreenReadOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-change="vm.changeMeasurementReq()" class="ng-pristine ng-untouched ng-valid ng-empty">
                                     <!-- disabled="disabled"> -->
                                 Show Measurement Limit</label>
@@ -351,20 +351,20 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION}}</label>
-                            <input type="number" ng-change="vm.dataChanged()" id="minimumDecimalPrecision" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T'"
+                            <input type="number" ng-change="vm.dataChanged()" id="minimumDecimalPrecision" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T' || vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.MinDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM}}</label>
-                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.specMinDisable"
+                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.specMinDisable || vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.specMin" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEGATIVE_TOLERANCE}}">{{vm.vari[0].NEGATIVE_TOLERANCE}}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
-                                ng-disabled="vm.negativeToleranceDisable"
+                                ng-disabled="vm.negativeToleranceDisable || vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.negativeTolerance" id="negativeTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="negativeTolerance" autocomplete="off"/>
                         </div>
                     </div>
@@ -372,26 +372,26 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TARGET}}">{{vm.vari[0].TARGET}}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
-                                ng-disabled="vm.targetDisable"
+                                ng-disabled="vm.targetDisable || vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.target" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BILETERAL_TOLERANCE}}">{{vm.vari[0].BILETERAL_TOLERANCE}}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
-                                ng-disabled="vm.bilateralToleranceDisable"
+                                ng-disabled="vm.bilateralToleranceDisable || vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.bilateralTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM}}</label>
-                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.specMaxDisable"
+                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.specMaxDisable || vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.specMax" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POSITIVE_TOLERANCE}}">{{vm.vari[0].POSITIVE_TOLERANCE}}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
-                                ng-disabled="vm.positiveToleranceDisable"
+                                ng-disabled="vm.positiveToleranceDisable || vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.positiveTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                     </div>
@@ -407,20 +407,20 @@
                                 </div>
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
-                                    <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T'"
+                                    <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T' || vm.isScreenReadOnly"
                                         ng-model="vm.critRecord.units2" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T}}</label>
-                                    <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T'">
+                                    <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T' || vm.isScreenReadOnly">
                                         <option ng-repeat="select in vm.gdtPrimaryList" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                                    <input type="text" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtDescription" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T'" class="form-control" 
+                                    <input type="text" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtDescription" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T' || vm.isScreenReadOnly" class="form-control" 
                                     ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                                     <!-- ng-class="{'required-field': vm.drawRedBorder}" readonly /> -->
                                 </div>
@@ -436,7 +436,7 @@
                                 <div class="col-sm-6">
                                     <div class="col-sm-12">
                                         <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
-                                        <label><input type="checkbox" ng-model="vm.critRecord.toolNumbersRequired"
+                                        <label><input type="checkbox" ng-model="vm.critRecord.toolNumbersRequired"  ng-disabled="vm.isScreenReadOnly"
                                                 ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.handleRequiredToolChanged()">
                                             {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                                     </div>
@@ -454,16 +454,16 @@
                                         <div class="row">
                                             <div id="navBar"class="col-sm-12">
                                                 <button class="btn" title="New" ng-click="vm.addNewRequiredTool()"
-                                                    ng-disabled="vm.toolNumberBtnDisable.add"><i class=" glyphicon glyphicon-plus
+                                                    ng-disabled="vm.toolNumberBtnDisable.add || vm.isScreenReadOnly"><i class=" glyphicon glyphicon-plus
                                                     noMargin"></i></button>
                                                 <button class="btn" title="Delete" ng-click="vm.deleteRequiredTool()"
-                                                    ng-disabled="vm.toolNumberBtnDisable.delete"><i
+                                                    ng-disabled="vm.toolNumberBtnDisable.delete || vm.isScreenReadOnly"><i
                                                         class="glyphicon glyphicon-minus noMargin"></i></button>
                                                 <button class="btn" title="Save" ng-click="vm.saveRequiredToolRecord()"
-                                                    ng-disabled="vm.toolNumberBtnDisable.save" ><i class=" glyphicon glyphicon-ok
+                                                    ng-disabled="vm.toolNumberBtnDisable.save || vm.isScreenReadOnly" ><i class=" glyphicon glyphicon-ok
                                                     noMargin"></i></button>
                                                 <button class="btn" title="Cancel" ng-click="vm.cancelEdit()"
-                                                    ng-disabled="vm.toolNumberBtnDisable.cancel" ><i class=" glyphicon glyphicon-remove
+                                                    ng-disabled="vm.toolNumberBtnDisable.cancel || vm.isScreenReadOnly" ><i class=" glyphicon glyphicon-remove
                                                     noMargin"></i></button>
                                             </div>
                                         </div>
@@ -515,7 +515,7 @@
             <div class="row">
                 <div class="col-sm-12" style="height:24px;">
                     <attachmentbar class="dropdown" settings="vm.instructionAttachSettings" save-parent="vm.instAttachmentSaveEvent(attachmentGrp)"
-                        ng-disabled="vm.element.isReadOnly"></attachmentbar>
+                        ng-disabled="vm.element.isReadOnly || vm.isScreenReadOnly"></attachmentbar>
                 </div>
             </div>
         </div>

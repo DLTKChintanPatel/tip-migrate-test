@@ -28,7 +28,7 @@
     </div>
 
     <div class="row">
-        <div class="col-md-7 col-sm-12">
+        <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
                 <input  type="text" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtCronRunDateValue" readonly name="none" autocomplete="off">
@@ -37,7 +37,7 @@
     </div>
 
     <div class="row">
-        <div class="col-md-7 col-sm-12">
+        <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].IN_TOL_CAL}}</label>
                 <input type="number" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtGoodCal" ng-change="vm.valueChanged()" autocomplete="off">
@@ -46,7 +46,7 @@
     </div>
 
     <div class="row">
-        <div class="col-md-7 col-sm-12">
+        <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].OUT_TOL_CAL}}</label>
                 <input type="number" class="form-control" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtBadCal" ng-change="vm.valueChanged()" autocomplete="off">
@@ -55,7 +55,7 @@
     </div>
 
     <div class="row">
-        <div class="col-md-7 col-sm-12">
+        <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].PERCENTAGE_TO_REDUCE}}</label>
                 <input type="number" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.prcntGoodFreq" ng-change="vm.valueChanged()" autocomplete="off">
@@ -64,7 +64,7 @@
     </div>
 
     <div class="row">
-        <div class="col-md-7 col-sm-12">
+        <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].PERCENTAGE_TO_TIGHTEN}}</label>
                 <input type="number" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.prcntBadFreq" ng-change="vm.valueChanged()" autocomplete="off">
@@ -73,7 +73,7 @@
     </div>
     
     <div class="row">
-        <div class="col-md-7 col-sm-12">
+        <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].MAX_FREQUENCY_TOOL_ALLOWED}}</label>
                 <input type="number" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.maxFreq" ng-change="vm.valueChanged()" autocomplete="off">
@@ -82,7 +82,7 @@
     </div>
 
     <div class="row">
-        <div class="col-md-7 col-sm-12">
+        <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].MIN_FREQUENCY_TOOL_ALLOWED}}</label>
                 <input type="number" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.minFreq" ng-change="vm.valueChanged()" autocomplete="off">
@@ -91,16 +91,16 @@
     </div>
 
     <div class="row">
-        <div class="col-md-7 col-sm-12">
+        <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].REQRD_CALIBRATED_WITH_ADJ_FLAG}}</label>
-                <select class="form-control input-sm" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" ng-model="vm.record.reqCalAdjustment"  ng-change="vm.valueChanged()" ng-options="x for x in ['N','M', 'P']"></select>
+                <select class="form-control input-sm" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" ng-model="vm.record.reqCalAdjustment"  ng-change="vm.valueChanged()" ng-options="item.id as item.name for item in vm.nmpOptions"></select>
             </div>
         </div>
     </div>
 
     <div class="row">
-        <div class="col-md-7 col-sm-12">
+        <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">

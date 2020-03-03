@@ -36,7 +36,7 @@
                             <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-xs-3">
-                            <select class="form-control pull-right" ng-model="vm.domain.dmType.pnValidate" ng-change="vm.domain.setEditedDMType('pnValidate', vm.domain.dmType.pnValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.partNumTypes"/>
+                            <select class="form-control pull-right" ng-model="vm.domain.dmType.pnValidate" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedDMType('pnValidate', vm.domain.dmType.pnValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.partNumTypes"/>
                         </div>
                     </div>
                 <div class="row equal-margin">
@@ -44,7 +44,7 @@
                         <label ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
                     </div>
                     <div class="col-xs-3">
-                        <select class="form-control pull-right" ng-model="vm.domain.dmType.contractValidate" ng-change="vm.domain.setEditedDMType('contractValidate', vm.domain.dmType.contractValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.dmType.contractValidate" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedDMType('contractValidate', vm.domain.dmType.contractValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
                     </div>
                     <div class="col-xs-2" style="text-align:center">
                             <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
@@ -56,7 +56,7 @@
                         <label ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
                     </div>
                     <div class="col-xs-3">
-                        <select class="form-control pull-right" ng-model="vm.domain.dmType.projectValidate" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.dmType.projectValidate" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
                     </div>
                     <div class="col-xs-2" style="text-align:center">
                             <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
@@ -68,7 +68,7 @@
                             <label ng-attr-title="{{vm.vari[0].PRIORITY_RATING}}">{{vm.vari[0].PRIORITY_RATING}}</label>
                         </div>
                         <div class="col-xs-3">
-                            <select class="form-control pull-right" ng-model="vm.domain.dmType.priorityValidate"  style="min-width:53px; max-width:60px;" ng-options="x for x in vm.priorityRatingTypes"/>
+                            <select class="form-control pull-right" ng-model="vm.domain.dmType.priorityValidate" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.priorityRatingTypes"/>
                         </div>
                         <div class="col-xs-2" style="text-align:center">
                                 <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
@@ -80,7 +80,7 @@
                         <label ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
                     </div>
                     <div class="col-xs-3">
-                        <select class="form-control pull-right" ng-model="vm.domain.dmType.categoryValidate" ng-change="vm.domain.setEditedDMType('categoryValidate', vm.domain.dmType.categoryValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.codeTypes"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.dmType.categoryValidate" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedDMType('categoryValidate', vm.domain.dmType.categoryValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.codeTypes"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -88,7 +88,7 @@
                             <label ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
                         </div>
                         <div class="col-xs-3">
-                            <select class="form-control pull-right" ng-model="vm.domain.dmType.factoryValidate" ng-change="vm.domain.setEditedDMType('factoryValidate', vm.domain.dmType.factoryValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.codeTypes"/>
+                            <select class="form-control pull-right" ng-model="vm.domain.dmType.factoryValidate" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedDMType('factoryValidate', vm.domain.dmType.factoryValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.codeTypes"/>
                         </div>
                     </div>
             </fieldset>

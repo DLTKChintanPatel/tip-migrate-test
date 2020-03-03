@@ -48,13 +48,13 @@ class dmProcessController extends ComponentController {
         this.inputElem = null;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        //this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? false : true );
+        this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
         if ( !this.domain.getPwadmin() ) {
             this.getPwadmin();
         } else {
             this.pwAdmin = this.domain.getPwadmin();
         }
-
+        this.domain.userHasViewAccessDmType = this.getUserHasViewAccess(this);
         this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
 
         let self = this;
@@ -85,6 +85,10 @@ class dmProcessController extends ComponentController {
                     this.pwAdmin = this.domain.getPwadmin();
                 }
             } );
+    }
+
+    getUserHasViewAccess(thisScope) {
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.DMfrmDmType651) && thisScope.userData.menuAccessMap.DMfrmDmType651.accessType == 'V');
     }
 
     warningClickOk () {
@@ -959,7 +963,7 @@ class dmProcessController extends ComponentController {
                             let warningMessage = data.data.message;
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.domain.screenViewOnly = false;
+                            this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
                         }
                         self.domain.setDmData(data.data);
                         // defer.resolve();
@@ -1680,7 +1684,7 @@ class dmProcessController extends ComponentController {
     }
 
     isRecordObsolete() {
-        return this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == 'OBS';
+        return (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == 'OBS') || this.domain.screenViewOnly;
     }
 }
 
