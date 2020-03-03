@@ -1,4 +1,4 @@
-// LINT_TAG F1C82D803498D4EFABDFECC9EA3B34DAB344E057EA8CC909C2F9219453601757
+// LINT_TAG C8ECEBBC7A3D425007040932C77C026583B98559A40125186E722044422096F0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -348,6 +348,10 @@ class ShopFloorExecutionController extends ComponentController {
             case "stateChange": {
                 const goingToState = super.getGoingToState();
                 if (this.notificationService && !goingToState.startsWith('app.shopfloorexecution')) {
+                    //if leaving shop floor add side bar back in
+                    angular.element("#stickySidebar").show();
+                    angular.element("#shopFloorUiTop").show();
+                    angular.element('#pageContent').removeClass("no-margin");
                     //User going to leave the page, unscubscribe
                     this.notificationService.unsubscribe(this.userData.businessUnit, this);
                 }
