@@ -71,7 +71,6 @@ class dmHeaderPageListService {
                 alignment: 'center',
                 dataField: 'showDateReleased',
                 caption: lang.SHOW_DATE_RELEASED,
-                dataType : 'date'
             },
             {
                 alignment: 'center',

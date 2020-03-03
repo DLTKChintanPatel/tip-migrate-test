@@ -99,7 +99,7 @@
                     <div class="col-md-8 col-lg-8">
 
                         <label>{{vm.vari[0].TITLE}}</label>
-                        <textarea rows="6" class="form-control" ng-disabled="vm.domain.isScreenReadOnly"></textarea>
+                        <textarea rows="6" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.reportTitle" ng-change="vm.dataModified()"></textarea>
                     </div>
                 </div>
             </fieldset>

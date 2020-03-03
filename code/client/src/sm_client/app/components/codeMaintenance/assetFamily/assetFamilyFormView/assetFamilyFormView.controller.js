@@ -15,6 +15,17 @@ class AssetFamilyFormViewController extends AssetFamilyController {
         this.timeout = $timeout;
         let self = this;
 
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE 
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE 
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
+
         this.newAssetFamilyRecord = {
             "whoModified":      this.userData.loginId,
             "businessUnit":     this.userData.businessUnit,
