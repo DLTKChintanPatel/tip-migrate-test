@@ -1,3 +1,4 @@
+// LINT_TAG 537EDD47FE8B2B498B7298D551068D423F0FFA5504A93FA0E19C69DFE440E870
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
@@ -23,13 +24,16 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
     @Autowired
     Jaxb2Marshaller marshaller;
 
-    public TipcpintfxsServiceClientBaseResponseDTO updateVendorApproval(String vendorId, String status, AgentInfoDTO agentInfo) {
+    public TipcpintfxsServiceClientBaseResponseDTO updateVendorApproval(String vendorId, String status, String companyId, AgentInfoDTO agentInfo) {
         TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
         Vendapproval request = new Vendapproval();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
-        request.setCompanyId(deltekOptions.companyID);
+        status = formatTipVendStatusForDeltek(status);
+        request.setCompanyId(companyId);
         request.setSystemName(deltekOptions.deltekSystem);
+
         request.setDocument(processXMLStringForDocumentOfVendorApprovalUpdate(vendorId, status));
+        log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
         VendapprovalResponse vendaResponse = (VendapprovalResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
                 marshaller,
@@ -39,6 +43,17 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
             response = new TipcpintfxsServiceClientBaseResponseDTO(vendaResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
         return response;
+    }
+
+    private String formatTipVendStatusForDeltek(String status) {
+        if("A".equals(status)) {
+            status = "O";
+        } else if( "U".equals(status)) {
+            status = "W";
+        } else if("D".equals(status)) {
+            status = "H";
+        }
+        return status;
     }
 
     private String processXMLStringForDocumentOfVendorApprovalUpdate(String vendId, String vendStatus) {

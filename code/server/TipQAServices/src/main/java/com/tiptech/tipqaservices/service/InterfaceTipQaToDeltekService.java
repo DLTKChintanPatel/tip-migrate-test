@@ -1,3 +1,4 @@
+// LINT_TAG 9DB7EB070A83331752B33AF1B0F629D89806736086BF1C4027A2BFBAE6AE7A9F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -62,7 +63,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                                 ", VStatus= " + vendorApproval.getVNumber() + ")", logs);
                 boolean deltekRequestComplete = false;
                 try {
-                    TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateVendorApproval(vendorApproval.getVNumber(), vendorApproval.getVStatus(), agentInfo);
+                    TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateVendorApproval(
+                            vendorApproval.getVNumber(), vendorApproval.getVStatus(), vendorApproval.getHostOrganization(), agentInfo);
                     switch(soapResponse.getSeverity()) {
                         case WARNING:
                             vendorApproval.setErrorMsg(soapResponse.getMessage());

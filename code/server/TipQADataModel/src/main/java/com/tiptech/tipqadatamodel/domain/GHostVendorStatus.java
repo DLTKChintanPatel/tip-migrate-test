@@ -1,4 +1,4 @@
-// LINT_TAG 9C4744CA8B4E09060A3D86FCA16EF596C350A87001A8587FA112369C71FB9E1D
+// LINT_TAG E743C3D689F2512CD70D7100C6AADBC02081075DFAA84DBA9B7A668A35106A01
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -175,6 +175,9 @@ public class GHostVendorStatus  extends DomainBase {
     }
     
     public void setErrorMsg(String errorMsg) {
+        if(errorMsg != null && errorMsg.length()>100) {
+            errorMsg = errorMsg.substring(0,100);
+        }
         this.errorMsg = errorMsg;
     }
     public String getHostOrganization() {
