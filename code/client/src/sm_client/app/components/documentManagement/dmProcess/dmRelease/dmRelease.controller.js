@@ -124,7 +124,8 @@ class dmReleaseController extends dmProcessController {
     }
 
     setDocumentAsPerDmSetUp() {
-        this.domain.dmData.dmRecord.dateModified = this.dateToFrmtDate(this.todayDate);
+        this.domain.dmData.dmRecord.dateModified = this.dateToFrmtDate(this.domain.dmData.dmRecord.dateModified);
+        this.domain.dmData.dmRecord.docReviewDate = this.frmtDateToDate(this.domain.dmData.dmRecord.docReviewDate);
         if (this.domain.dmTypeInDM) {
             if (this.domain.dmTypeInDM.forcePriorRevSuperseded === "T") {
                 this.domain.dmData.dmRecord.revSupersedesPreRev = 'T';
@@ -556,7 +557,7 @@ class dmReleaseController extends dmProcessController {
             params.createAttach = this.domain.dmData.attachedDocuments[0];
             params.filename = this.domain.dmData.attachedDocuments[0].filename;
         }
-
+        params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
         this.dataService.saveOrUpdateDmDocument(params).then(data => {
             if (data.data.message && data.data.message != "AUTO_PROCESS") {
                 this.warningMessage = this.getVariMessage(data.data.message);

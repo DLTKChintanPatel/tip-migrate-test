@@ -1,10 +1,11 @@
-// LINT_TAG 74F4F167A6B6C737C99B0DF54304184A82D17D2C53E4561E61BAE31C930905C5
+// LINT_TAG F619F3277063C6CEC63D9F0A6B6FA4110C3BFF8F0109BD4A7EEB18128095C6D6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var dmcff;
+var multiSelect = false;
 
 class DMCategoryFindFormController {
     constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
@@ -70,6 +71,11 @@ class DMCategoryFindFormController {
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.dmCategoryListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.dmCategoryListGridContainer ).option( 'selection.mode', 'single' );
+            }
             var dataGrid = getGridInstance(this.dmCategoryListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -114,7 +120,11 @@ class DMCategoryFindFormController {
     clickDMCategoryOkFunction() {
         let dataGrid = getGridInstance(this.dmCategoryListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.dmCategoryFindFormGridClickOK(selectedRows);
+        if (!multiSelect) {
+            parentScope.dmCategoryFindFormGridClickOK(selectedRows);
+        } else {
+            parentScope.dmCategoryFindFormGridMutipleClickOK(selectedRows);
+        }
     }
 
     dmCategoryGridClickCancel() {
@@ -127,10 +137,19 @@ class DMCategoryFindFormController {
     }
 }
 
-export function openDMCategoryFindForm(pageScope, type) {
+export function openDMCategoryFindForm(pageScope, type, selectionModeMultiple) {
     parentScope = pageScope;
     dmcff.type = type;
     angular.element( '#fndDMCategoryQuery' ).trigger( 'click' );
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
 }
 
 export default DMCategoryFindFormController;

@@ -1,4 +1,4 @@
-// LINT_TAG F82FF496C5630B9C4AA38554DD5A09E9FA218F7910802CC01986BF54ECE34CB
+// LINT_TAG 2321B6CC31B2932CB342F3F751EBF9BC7FC6487F0FFA8BE96962D6152015CEA1
 'use strict';
 
 class dmReleasedDocumentService {
@@ -62,9 +62,9 @@ class dmReleasedDocumentService {
             },
             {
                 "alignment": "center",
-                "dataType":  'string',
+                "dataType":  'date',
                 "dataField": 'dateReleased',
-                "caption":   lang.DOCUMENT_RELEASED
+                "caption":   lang.DATE_RELEASED
             },
             {
                 "dataField":          "docSuperseded",
