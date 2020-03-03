@@ -1,4 +1,4 @@
-// LINT_TAG 25BBE17B6EEB71665C2C0DE63098DD66C0688852556348D11CA8ABE71E7CFF6
+// LINT_TAG B1599698AF7054BA602154F12337338A607CE9EA32BD772453145036FDC9DC39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2032,6 +2032,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgCustomer.setCustomerNumber(StringHelper.getStringValueFromQueryResult(queryResult[0], ""));
                         stgCustomer.setHostCustomerId(StringHelper.getStringValueFromQueryResult(queryResult[1], ""));
                         stgCustomer.setCustomerName(StringHelper.getStringValueFromQueryResult(queryResult[2], ""));
+                        stgCustomer.setHostLastImportDate(dateUtils.getCurrentDBDate());
 
                         response = stgCustomerDAO.saveCustomer(stgCustomer, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
