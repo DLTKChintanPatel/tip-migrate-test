@@ -2414,7 +2414,7 @@ public class DMDocumentService {
                 }
             }           
         }
-        if(dmDocument.getDateReleased() != null && ("WE".equals(req.getToState()) || "WA".equals(req.getToState()))) {
+        if(dmDocument.getDateReleased() != null && !"OBS".equals(dmDocument.getDmStatus()) && ("WE".equals(req.getToState()) || "WA".equals(req.getToState()))) {
             valid = "MUST_UPDATE_DM_TO_FOLLOWING_STATE";
             return valid;
         }
