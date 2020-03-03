@@ -1,4 +1,4 @@
-// LINT_TAG A212C1ADA91F6BFCADD2A87F53CC1E5EFC96BBF8E1EAAD2907A3F9C45A72F94A
+// LINT_TAG 5053A392E497AB7679B7A17A72685AF19A44DC03448F32A29D9D57396C8D315A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,7 @@ import com.tiptech.tipqaservices.service.InterfaceCronsService;
 import com.tiptech.tipqaservices.service.InterfaceERPService;
 import com.tiptech.tipqaservices.service.ProcessAgentService;
 import com.tiptech.tipqaservices.service.InterfaceReportsService;
+import com.tiptech.tipqaservices.service.InterfaceTipQaToDeltekService;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -79,6 +80,9 @@ public class InterfaceController {
 
     @Autowired
     private InterfaceTipQaToOracleService interfaceTipQaToOracleService;
+
+    @Autowired
+    private InterfaceTipQaToDeltekService interfaceTipQaToDeltekService;
 
     @Autowired
     private InterfaceDeltekToTipQaService interfaceDeltekToTipQaService;
@@ -441,7 +445,11 @@ public class InterfaceController {
                 } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())
                         && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
                     processHandlerService = interfaceDeltekToTipQaService;
-                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
+                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())
+                        && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATODELTEK.getValue())) {
+                    processHandlerService = interfaceTipQaToDeltekService;
+                }
+                else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
                             && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
                     processHandlerService = interfaceTipQaToOracleService;
                 } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.CRONS.getValue())) {

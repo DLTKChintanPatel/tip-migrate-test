@@ -380,6 +380,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case AUTOSAMP:
                     response = processAgentAutoSamp(agentInfo, logId);
                     break;
+                case VENDOR_APPROVAL:
+                    response = processAgentVendorApproval(agentInfo, logId);
+                    break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                     break;
@@ -501,6 +504,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     } 
 
     Boolean processAgentAutoSamp(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentVendorApproval(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 }

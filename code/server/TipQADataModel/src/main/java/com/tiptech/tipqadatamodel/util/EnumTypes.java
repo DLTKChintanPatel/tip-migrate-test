@@ -446,6 +446,7 @@ public final class EnumTypes {
         INVENTORY("Inventory"),
         MATERIAL_TRANSACTIONS("MaterialTransactions"),
         AUTOSAMP ("AUTOSAMP"),
+        VENDOR_APPROVAL ("VendorApproval"),
         RECEIVER_STOCK ("ReceiverStock");
         private final String value;
 
@@ -674,5 +675,11 @@ public final class EnumTypes {
         CALIBRATION,
         TRANSACTION,
         PREVENTIVE_MAINTENANCE,
+    };
+    
+    public static enum DELTEK_SOAP_RESPONSE_MSG_SEVERITY {
+        ERROR,
+        WARNING,
+        SUCCESS,
     };
 }
