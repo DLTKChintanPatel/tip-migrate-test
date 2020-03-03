@@ -1,4 +1,4 @@
-// LINT_TAG 1C2E038635D461453DDF62B17CAFF121AFF5EA9B9840F7FD0B78F844D97FF02F
+// LINT_TAG 2C1BD001468EEBD5B27F0595CE4EED1612B5EAA085A02B7F4E6D46F60E70053B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -382,12 +382,13 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( " WHERE (dm_status NOT IN ('OBS', 'VD')) AND \n" );
         } else {
             if (!"T".equals(req.getIsForAttachmentBar())) {
-                if("T".equals(req.getIsObsoleteDocument())){
-                    sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') AND (dm_status IN ('OBS'))) AND \n" );
-                }
-                else{
+                // DDD: Commenting cause this openes the rabbit hole. Will create new issue to deal with this bad boy
+//                if("T".equals(req.getIsObsoleteDocument())){
+//                    sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') AND (dm_status IN ('OBS'))) AND \n" );
+//                }
+//                else{
                     sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') OR (dm_status NOT IN ('OBS', 'VD'))) AND \n" );
-                }
+//                }
             } else {
                 sql.append( " WHERE ");
             }
@@ -1051,7 +1052,8 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND REVISION = (SELECT MAX (REVISION) \n" );
         sb.append( "FROM DM_DOCUMENT \n" );
         sb.append( " WHERE DMSN = :DMSN AND \n" );
-        sb.append( "BUSINESS_UNIT = :BUSINESS_UNIT)" );
+        sb.append( "BUSINESS_UNIT = :BUSINESS_UNIT) \n" );
+        sb.append( "ORDER BY DATE_RELEASED DESC, REVISION DESC \n");
 
         if(session == null){
             session = sessionFactory.getCurrentSession();
@@ -1079,7 +1081,8 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         sb.append( "AND DM_STATUS = 'REL' \n" );
         sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DOC_REV = hist.DOC_REV ) \n" );
-
+        sb.append( "ORDER BY hist.DATE_RELEASED DESC, hist.REVISION DESC \n");
+        
         if(session == null){
             session = sessionFactory.getCurrentSession();
         }
@@ -1088,6 +1091,13 @@ public class DMDocumentDAO extends BaseDAO {
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
         List<DmDocumentHist> dmDocument = query.list();
+        
+        for(int i = 0; i < dmDocument.size(); i++) {
+            if ("T".equals(dmDocument.get(i).getRevSupersedesPreRev()) && i < dmDocument.size() - 1) {
+                dmDocument.get(i + 1).setDocSuperseded("T");
+            }
+        }
+        
         return dmDocument;
     }
     
@@ -1197,6 +1207,7 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND (C.DMSN = :DMSN) \n" );
         sb.append( "AND (C.BUSINESS_UNIT = :BUSINESS_UNIT) \n" );
         sb.append( "AND (C.CHILD_USE_GROUP = :DM_CHILD_USE_GROUP) \n" );
+        sb.append(" ORDER BY C.DATE_RELEASED DESC \n");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery( sb.toString() );

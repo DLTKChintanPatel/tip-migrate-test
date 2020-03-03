@@ -4790,6 +4790,15 @@ public class ReceivingInspectionService {
             riRecord.setDateCompleted(now);
             riRecord.setInspStatus("C"); //Completed
             riRecord.setDateModified(now);
+            if("S".equals(riRecord.getInspOrigin())) {
+                riRecord.setSrcRmainQtyAcpt(riRecord.getLotQty());
+                if(riRecord.getOrigLotQty() == null) {
+                    riRecord.setOrigLotQty(BigDecimal.ZERO);
+                }
+                if(riRecord.getSrcTotalQtyRcvd() == null) {
+                    riRecord.setSrcTotalQtyRcvd(BigDecimal.ZERO);
+                }
+            }
             updateInventoryOnInspectionComplete(riRecord, req.getTransactList(), businessUnit);
         }
         riRecord.setWhoModified(userInfo.getLoginId());
@@ -4844,26 +4853,28 @@ public class ReceivingInspectionService {
         boolean resetSkipLot = false;
         RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
 
-        if(req.isCompleteInspection()) {
-            if(!isNull(riMaster.getSkipFrequency()) && !isNull(riMaster.getLotsSkipped()) && riMaster.getSkipFrequency() > 0 && riMaster.getLotsSkipped() >= riMaster.getSkipFrequency()){
-                resetSkipLot = true;
+        if(riMaster != null) {
+            if(req.isCompleteInspection()) {
+                if(!isNull(riMaster.getSkipFrequency()) && !isNull(riMaster.getLotsSkipped()) && riMaster.getSkipFrequency() > 0 && riMaster.getLotsSkipped() >= riMaster.getSkipFrequency()){
+                    resetSkipLot = true;
+                }
+                else if("T".equals(riSetup.getSkipLotReject()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyRejected()) < 0) {
+                    resetSkipLot = true;
+                }
+                else if("T".equals(riSetup.getSkipLotScrap()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyScrap()) < 0) {
+                    resetSkipLot = true;
+                }
             }
-            else if("T".equals(riSetup.getSkipLotReject()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyRejected()) < 0) {
-                resetSkipLot = true;
-            }
-            else if("T".equals(riSetup.getSkipLotScrap()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyScrap()) < 0) {
-                resetSkipLot = true;
-            }
-        }
 
-        if(req.isCompleteInspection() && resetSkipLot) {
-            riMaster.setLotsSkipped(0L);
-            riMaster.setLastInspection(now);
-//            riMaster.setQualLotsCompl(0L);  DDD: Commented per JMW's message "Lots skipped resets for NC as well as a prompted skip. Qual lots only resets via NC"
-            session.save(riMaster);
-        } else if(req.isCompleteInspection()){
-            riMaster.setLastInspection(now);
-            session.save(riMaster);
+            if(req.isCompleteInspection() && resetSkipLot) {
+                riMaster.setLotsSkipped(0L);
+                riMaster.setLastInspection(now);
+    //            riMaster.setQualLotsCompl(0L);  DDD: Commented per JMW's message "Lots skipped resets for NC as well as a prompted skip. Qual lots only resets via NC"
+                session.save(riMaster);
+            } else if(req.isCompleteInspection()){
+                riMaster.setLastInspection(now);
+                session.save(riMaster);
+            }
         }
 
         // first receipt?
@@ -5746,22 +5757,25 @@ public class ReceivingInspectionService {
         BigDecimal riRecordQtyScrap = !isNull(riRecord.getQtyScrap()) ? riRecord.getQtyScrap() : BigDecimal.ZERO;
         BigDecimal riRecordQtyDestroyed = !isNull(riRecord.getQtyDestroyed()) ? riRecord.getQtyDestroyed() : BigDecimal.ZERO;
         
-        if(!isNull(oldRecord.getQtyAccepted())) {
-            riRecordQtyAccepted = riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
+        if("F".equals(bu.getSendOnlyCompletedReceiver())) {
+            //send the difference only
+            if(!isNull(oldRecord.getQtyAccepted())) {
+                riRecordQtyAccepted = riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
+            }
+            if(!isNull(oldRecord.getQtyRejected())) {
+                riRecordQtyRejected = riRecordQtyRejected.subtract(oldRecord.getQtyRejected());
+            } 
+            if(!isNull(oldRecord.getQtyMrb())) {
+                riRecordQtyMrb = riRecordQtyMrb.subtract(oldRecord.getQtyMrb());
+            } 
+            if(!isNull(oldRecord.getQtyScrap())) {
+                riRecordQtyScrap = riRecordQtyScrap.subtract(oldRecord.getQtyScrap());
+            } 
+            if(!isNull(oldRecord.getQtyDestroyed())) {
+                riRecordQtyDestroyed = riRecordQtyDestroyed.subtract(oldRecord.getQtyDestroyed());
+            }
         }
-        if(!isNull(oldRecord.getQtyRejected())) {
-            riRecordQtyRejected = riRecordQtyRejected.subtract(oldRecord.getQtyRejected());
-        } 
-        if(!isNull(oldRecord.getQtyMrb())) {
-            riRecordQtyMrb = riRecordQtyMrb.subtract(oldRecord.getQtyMrb());
-        } 
-        if(!isNull(oldRecord.getQtyScrap())) {
-            riRecordQtyScrap = riRecordQtyScrap.subtract(oldRecord.getQtyScrap());
-        } 
-        if(!isNull(oldRecord.getQtyDestroyed())) {
-            riRecordQtyDestroyed = riRecordQtyDestroyed.subtract(oldRecord.getQtyDestroyed());
-        }
-        
+
         //Insert each disposition into seperate row of G_HOST_TRANS
         if(riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0) {
             saveGHostTables(riRecordQtyAccepted, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu);

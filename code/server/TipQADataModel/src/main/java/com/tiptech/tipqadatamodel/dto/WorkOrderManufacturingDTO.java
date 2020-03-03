@@ -27,4 +27,10 @@ public class WorkOrderManufacturingDTO {
     public WorkOrderManufacturingDTO(String message) {
         this.message = message;
     }
+
+    @Override
+    public String toString() {
+        return "WorkOrderManufacturingDTO{" + "planNumber=" + planNumber + ", planRevision=" + planRevision + ", alternate=" + alternate + ", planApprovalStatus=" + planApprovalStatus + ", priorPlanOnHold=" + priorPlanOnHold + ", mrpRouteRev=" + mrpRouteRev + ", message=" + message + '}';
+    }
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4658F7D7C706298AFE94611BC348EFF2F0E5296146DCE0AFD718529A25C277CE
+// LINT_TAG 3D6EA599A96BB9B8B98F7261D1DBE82C91CFB192BA7B496A86AF31FB77ACD2D6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -92,6 +92,8 @@ import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanListRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanReportApprovalDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanReportRouteDataDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -1278,6 +1280,14 @@ public class ManufacturingPlanService {
         }
         
         return errorMessage;
+    }
+    
+    public ManufacturingPlanListResponseDTO getManufacturingPlanList(ManufacturingPlanListRequestDTO req) throws Exception {
+        ManufacturingPlanListResponseDTO response = new ManufacturingPlanListResponseDTO();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
+        response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlans(req.getPlanNumber(), req.getPlanRevision(), req.getPartNumber(), req.getPartRevision(), req.getMrbRevision(), req.getAlternate(), req.getrStatus(), businessUnitList));
+        return response;
     }
     
     public ManufacturingPlanQueryListResponseDTO getManufacturingPlanQueryList(QueryRequestDTO request) throws Throwable {

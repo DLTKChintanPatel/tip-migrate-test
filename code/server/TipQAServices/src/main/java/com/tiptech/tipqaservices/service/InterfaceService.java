@@ -1,4 +1,4 @@
-// LINT_TAG FC17FC066EEEA2FEDA27EAFCE6953C96148A532D91E6C40415F73D4297D14CCF
+// LINT_TAG F8283E19FAE6B6BADFAA219B205AB647A0EBD0C6C67DAEBB740EC9F878764379
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
+import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
@@ -91,7 +92,6 @@ import java.util.Objects;
 
 import com.tiptech.tipqaservices.util.AgentUtil;
 import java.lang.reflect.Field;
-import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Arrays;
 import org.apache.commons.lang3.StringUtils;
@@ -621,6 +621,10 @@ public class InterfaceService {
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
                 classes.add(columnsSet3);
+                break;
+            case "ReceiverStock":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgReceiverStock.class, "receiverStock");
+                classes.add(columnsSet1);
                 break;
             //OutBound Agents
             case "ASLOut":
@@ -1282,6 +1286,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "receiverStock":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("stgReceiverStockId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
             case "serialNum":
                 nonEditableColumns = new ArrayList() {
                     {
@@ -1749,6 +1762,10 @@ public class InterfaceService {
                     gridResults.setgHostTransData(gHostTransData);
                     gridResults.setgHostTransDispData(gHostTransDispData);
                     break;
+                case "ReceiverStock":
+                    List<StgReceiverStock> stgReceiverStockData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgReceiverStock.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setStgReceiverStockData(stgReceiverStockData);
+                    break;
                 default:
                     break;
             }
@@ -1803,6 +1820,9 @@ public class InterfaceService {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgSerialNumData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverDatesData());
+                    break;
+                case "ReceiverStock":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverStockData());
                     break;
                 case "RepairOrder":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgRepairOrderData());

@@ -1,4 +1,4 @@
-// LINT_TAG 98EAA281EE9FF007050BB0FC212234F113F71F14150A9FE5E6E971F4473FC6B4
+// LINT_TAG 301034CA5A6C799D347C73B41BAF92611D83800DE31EDEE6B6975367491AFEB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,7 +122,11 @@ public class TmCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         TmPersonnelClass personnelClass = tmCodeMaintDAO.getPersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits);
         if (personnelClass != null && request.getIsNew() == true) {
-            response.setMessage("DUPLICATE_PERSONNEL_CLASS");
+            if ("I".equals(personnelClass.getRStatus())) {
+                response.setMessage("INACTIVE_PERSONNEL_CLASS");
+            } else {
+                response.setMessage("DUPLICATE_PERSONNEL_CLASS");
+            }
         } else {
             if(request.getIsNew() == true){
                 request.getPersonnelClassRecord().setRStatus("A");

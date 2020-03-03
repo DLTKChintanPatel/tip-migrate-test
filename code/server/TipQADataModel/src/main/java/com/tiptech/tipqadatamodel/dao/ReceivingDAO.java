@@ -1,4 +1,4 @@
-// LINT_TAG B273E67E0116A7A7B0C9A0853F7E2EC1723148645E929BC8A6D426A2880C863D
+// LINT_TAG C8B49572E7E06EBA32AA6EEB51709D745269EF7F7C37E15261A486E6A676D710
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1524,7 +1524,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setInspBy((String)item[22]);
             String first = (String)item[80];
             String last = (String)item[81];
-            dto.setInspByName(first + (StringUtils.isNotEmpty(first) ? " " : "") + last);
+            dto.setInspByName((StringUtils.isNotEmpty(first) ? first : "") + (StringUtils.isNotEmpty(first) ? " " : "") + (StringUtils.isNotEmpty(last) ? last : ""));
             if(item[23] != null) {
                 dto.setDateInsp((Date)item[23]);
             }

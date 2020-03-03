@@ -770,7 +770,7 @@ public class GRouteCodeDAO extends BaseDAO{
         } else {
             cr.add(Restrictions.isNull("alternate"));
         }
-        List<GRouteOperationSteps> RouteStepList = cr.list();   
+        List<GRouteOperationSteps> RouteStepList = cr.list();
         return RouteStepList;
     }
     

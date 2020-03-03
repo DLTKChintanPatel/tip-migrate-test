@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -75,8 +76,9 @@ public class SpcMachineDAO extends BaseDAO {
         }
     }
 
-    public void updateSaveSpcMachine(SpcMachines machine, boolean isNew) {
+    public void updateSaveSpcMachine(SpcMachines machine, boolean isNew) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
+        machine.setDateRevised(dateUtils.getCurrentDBDate());
         if (isNew) {
             machine.setRStatus("A");
             session.save(machine);
@@ -85,7 +87,7 @@ public class SpcMachineDAO extends BaseDAO {
         }
     }
 
-    public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request) {
+    public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request, String loginId) throws SQLException {
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -103,6 +105,8 @@ public class SpcMachineDAO extends BaseDAO {
             } else {
                 record.setRStatus("A");
             }
+            record.setDateRevised(dateUtils.getCurrentDBDate());
+            record.setRevisedBy(loginId);
             session.update(record);
         } else {
             response.setMessage("MACHINE_CODE_NOT_FOUND");

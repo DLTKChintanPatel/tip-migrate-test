@@ -1,4 +1,4 @@
-// LINT_TAG 1831E4CC3EA126C6B5AA51851C63662F5289223B9BC9920AD36640B48B23E9FC
+// LINT_TAG ABE0A86C9F5992F0028CF9A01B5F73ACD7998D70BD66068DB5B65DA70507F3E3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAudit;
@@ -237,14 +237,19 @@ public class GUserSettingsDAO extends BaseDAO{
     @Transactional
     public boolean unlockStaleRecords() {
         int deleteCount = 0;
+        Date currentDate = utilDao.getDBCurrentDate();
+        LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+        localDateTime = localDateTime.minusDays(1);
+        Date currentDateMinusOneDay = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
         try {
             StringBuilder sb = new StringBuilder(1024);
-            sb.append(" DELETE FROM G_LOCK_FILE \n");
-            sb.append(" WHERE NOT EXISTS \n");
-            sb.append(" (SELECT * FROM G_AUDIT GA WHERE GA.LOGINID = LOCK_BY AND GA.BUSINESS_UNIT = BUSINESS_UNIT)\n");
+            sb.append("DELETE FROM G_LOCK_FILE \n");
+            sb.append(" WHERE (LOCK_BY NOT IN (SELECT GA.LOGINID FROM G_AUDIT GA WHERE GA.BUSINESS_UNIT = BUSINESS_UNIT) AND LOCK_BY != 'system')\n");
+            sb.append(" OR (LOCK_BY = 'system' AND LOCK_DATE <= :lastDayTime)\n");
             
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sb.toString());
+            query.setParameter("lastDayTime", currentDateMinusOneDay);
             deleteCount = query.executeUpdate();
         } catch (Exception ex) {
             logger.error("Unable to delete stale GLockFile Records from the database.", ex);

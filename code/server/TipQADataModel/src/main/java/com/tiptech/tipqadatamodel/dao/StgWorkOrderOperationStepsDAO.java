@@ -1,4 +1,4 @@
-// LINT_TAG A3AB26BB08EBEB3D8EFCF67D5CF6323F566C0B349F720169933AB7215E430A92
+// LINT_TAG A9AEDC591204C859B8EE5DF75C1A739CA12DAC97CE0244D1A1CA30D4456B5D67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,6 +82,7 @@ public class StgWorkOrderOperationStepsDAO {
             if (tx != null) {
                 tx.rollback();
             }
+            logger.error("StgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps", e);
             throw e;
         } finally {
             session.close();

@@ -1,4 +1,4 @@
-// LINT_TAG BE22B598DD9A5C2D386F7308E8BA8EA67FC490224A494FF8531C8181E364F78F
+// LINT_TAG 83CDB03EE4AA0566085FB53DD9862B3F65357983A3AF16130C75185FA58C3FF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -760,7 +761,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     + " PLANNING_GROUP, \n"
                     + " COMPLETION_SUBINVENTORY, \n"
                     + " ROUTING_REVISION, \n"
-                    + " ALTERNATE_ROUTING_DESIGNATOR from TIPQA_WORK_ORDER_V ");
+                    + " ALTERNATE_ROUTING_DESIGNATOR,"
+                    + " LOT_NUMBER from TIPQA_WORK_ORDER_V ");
             sql.append("WHERE 1=1 ");
 
             if (!isNull(subAgentWorkOrder)) {
@@ -886,7 +888,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setCompletionSubinventory(queryResult[19] != null ? String.valueOf(queryResult[19]) : "");
                         stgWorkOrder.setMrpRouteRev((String)queryResult[20]);
                         stgWorkOrder.setAlternate((String)queryResult[21]);
-
+                        stgWorkOrder.setLotCode((String)queryResult[22]);
+                        
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);
 
@@ -1008,16 +1011,19 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), workOrder);
                                 boolean workOrderExists = gWorkOrder.getGWorkOrdersPk() > 0L;
                                 if (!workOrderExists) {
-                                    StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(agentInfo.getBusinessUnit(), workOrder, "A");
+                                    /*StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(agentInfo.getBusinessUnit(), workOrder, "A");
                                     if (isNull(stgWorkOrder)) {
-                                        processAgentWorkOrder(agentInfo, logId, workOrder);
-                                    }
+                                        processAgentWorkOrder(agentInfo, logId, workOrder); 
+                                    }*/
+                                    //Confuses me. There is always an extra loop.... What will happen to gWorkOrder when this continues.
+                                    currentDate = null;
+                                    continue;
                                 }
-                                
                                 //only process WO Routing with a matching WO alternate routing designator if not null
                                 if (!isNull(gWorkOrder) 
                                         && !StringHelper.isNullorEmpty(gWorkOrder.getAlternate()) 
                                         && !gWorkOrder.getAlternate().equals(alternateRoutingDesignator)) {
+                                    currentDate = null;
                                     continue;
                                 }
                                 
@@ -1080,7 +1086,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                                 response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo, logs);
 
-                                if (hostRecordDate.after(currentDate)) {
+                                if (currentDate != null && hostRecordDate.after(currentDate)) {
                                     currentDate = hostRecordDate;
                                 }
                             }
@@ -1225,7 +1231,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         //check if exist in STG  WO table, if yes do the rest, if not call processWorkOrder with the work order number
                         if (stgWorkOrderDAO.getStgWorkOrder(businessUnit, workOrder) == null) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order", logs);
-                            processAgentWorkOrder(agentInfo, logId, workOrder);
+                            //processAgentWorkOrder(agentInfo, logId, workOrder);
+                            currentDate = null;
+                            continue;
                         }
                         
                         hostRecordDate = (Date) queryResult[0];
@@ -1262,7 +1270,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (!shouldSkipLower) {
                             response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
                         }
-                        if (hostRecordDate.after(currentDate)) {
+                        if (currentDate != null && hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
                     }
@@ -2054,7 +2062,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         
                         if (!workOrderExists) {
                             // run work order agent with WorkOrder filter;
-                            processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
+                            //processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
+                            currentDate = null;
+                            continue;
                         }
                         prevWorkOrder = currentWorkOrder;
                     }
@@ -2106,7 +2116,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgWoPickList.setTransactionId(transactionId == null ? null : transactionId.longValue());
 
                     response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo, logs);
-                    if (hostRecordDate.after(currentDate)) {
+                    if (currentDate != null && hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }
                 }
@@ -2131,7 +2141,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
         
         if ( itemMaster != null && "T".equals(buObject.getAutoCreateLotConfiguration()) &&
-                "T".equals(buObject.getWorkOrderAsLotCode()) &&
+                //"T".equals(buObject.getWorkOrderAsLotCode()) &&
                 "T".equals(snSetup.getActivateTraceItemConfig()) &&
                 "T".equals(itemMaster.getConfigurationRequired()) && 
                 "T".equals(itemMaster.getTraceByLotCode()) &&
@@ -2143,8 +2153,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             intSnTransTmp.setHostOrganization(workOrder.getHostOrganization());
             intSnTransTmp.setComponent(workOrder.getPartNumber());
             intSnTransTmp.setPartRev(workOrder.getPartRevision());
-            intSnTransTmp.setLotCode(workOrder.getWorkOrder());
-            
+            intSnTransTmp.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode()); 
             intSnTransTmp.setRStatus("P");
             intSnTransTmp.setSerialnum(null);
             intSnTransTmp.setOpdatetime(dateUtils.getDateTime());
@@ -2573,11 +2582,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                         if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(new Date()) <=0 ) {
-                            stgVendor.setrStatus("I");
+                            stgVendor.setTransType("D");
                         }
-                        else {
-                            stgVendor.setrStatus("A");
-                        }
+                        stgVendor.setrStatus("A");
                         stgVendor.setHostLastModifiedDate(hostRecordDate);
                         stgVendor.setHostLastImportDate(dateUtils.getDateTime());
                         stgVendor.setHostMrpType(agentInfo.getMrpType());
@@ -2665,17 +2672,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         vendorSites.setHostSiteId(vendorSiteId.toString());
 
                         vendorSites.setBusinessUnit(agentInfo.getBusinessUnit());
-                        vendorSites.setTransType("A");
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Vendor Site Record: " + vendorSiteId, logs);
 
                         if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(new Date()) <=0 ) {
-                            vendorSites.setrStatus("I");
+                            vendorSites.setTransType("D");
                         }
-                        else {
-                            vendorSites.setrStatus("A");
-                        }
+                        vendorSites.setrStatus("A");
                         response = stgVendorDAO.saveVendorSites(vendorSites, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
@@ -3415,11 +3419,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String orgId = queryResult[1] == null ? null : queryResult[1].toString();
                         BigDecimal poLine = (BigDecimal) queryResult[5];
 
-                        if ("V".equals(poLineStatus)) {
-                            stgPoLineItem.setrStatus("I");
-                        } else {
-                            stgPoLineItem.setrStatus("A");
-                        }
+                        stgPoLineItem.setrStatus("A");
+                        stgPoLineItem.setTransType("V".equals(poLineStatus) ? "D" : "A");
+                        
                         if (!isNull(agentOptions.activateAttachments) && agentOptions.activateAttachments) {
                             StringBuilder sqlQuery = new StringBuilder(1204);
                             mainViewName = "TIPQA_PO_ATTACHMENTS_V";
@@ -3500,7 +3502,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         BigDecimal shiptmentQty = (BigDecimal) queryResult[7];
 
                         stgPoLineItem.setPoNumber(poNumber);
-                        stgPoLineItem.setReleaseNum(releaseNum == null ? null : releaseNum.longValue());
+                        stgPoLineItem.setReleaseNum(releaseNum == null ? 0 : releaseNum.longValue());
                         stgPoLineItem.setPoLine(poLine == null ? null : poLine.longValue());
                         stgPoLineItem.setShipmentNum(shipmentNum == null ? null : shipmentNum.longValue());
                         stgPoLineItem.setShipmentQty(isNull(shiptmentQty) ? null : shiptmentQty.longValue());
@@ -3517,7 +3519,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgPoLineItem.setInspRequired((String) queryResult[19]);
                         stgPoLineItem.setProcessDate((Date) queryResult[20]);
                         stgPoLineItem.setPurchaseType((String) queryResult[21]);
-                        stgPoLineItem.setTransType("A");
 
                         stgPoLineItem.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgPoLineItem.setHostLastImportDate(dateUtils.getDateTime());
@@ -3626,12 +3627,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "Po Line Item Clause record: " + clauseCode, logs);
 
                         StgPoLineItemClause stgPoLineItemClause = new StgPoLineItemClause();
-                        if ("I".equals(transType)) {
-                            stgPoLineItemClause.setrStatus("I");
+                        
+                        if ("I".equals(transType) || "D".equals(transType)) {
+                            stgPoLineItemClause.setTransType("D");
                         } else {
-                            stgPoLineItemClause.setrStatus("A");
+                            stgPoLineItemClause.setTransType(transType);
                         }
-
+                        stgPoLineItemClause.setrStatus("A");
                         BigDecimal poLine = (BigDecimal) queryResults[7];
                         BigDecimal releaseNum = (BigDecimal) queryResults[6];
                         BigDecimal shipmentNum = (BigDecimal) queryResults[8];
@@ -3642,7 +3644,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgPoLineItemClause.setPoLine(poLine == null ? null : poLine.longValue());
                         stgPoLineItemClause.setClauseCode(clauseCode);
                         stgPoLineItemClause.setClauseDesc(clauseDes);
-                        stgPoLineItemClause.setTransType(transType);
                         stgPoLineItemClause.setReleaseNum(releaseNum == null ? null : releaseNum.longValue());
                         stgPoLineItemClause.setShipmentNum(shipmentNum == null ? null : shipmentNum.longValue());
                         stgPoLineItemClause.setHostLastImportDate(dateUtils.getDateTime());
@@ -4491,9 +4492,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgReceiver.setLotNumber((String) queryResult[21] );
                     }
                     stgReceiver.setStepOrder(BigDecimal.ONE.longValue());
-                    if(BigDecimal.ZERO.compareTo(lotQty)==0) {
-                        stgReceiver.setrStatus("I");
-                    }
 
                     stgReceiver.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgReceiver.setHostLastImportDate(dateUtils.getDateTime());
