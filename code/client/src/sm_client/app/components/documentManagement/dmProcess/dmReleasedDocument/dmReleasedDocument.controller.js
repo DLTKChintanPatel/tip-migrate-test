@@ -72,13 +72,8 @@ class DmReleasedDocumentController extends dmProcessController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.dmTreeGridList = data.documentFamilyTreeView;
-                    for (let item of this.dmTreeGridList) {
-                        item.dateReleased = item.dateReleased ? this.frmtDateToDate(item.dateReleased) : null;
-                    }
                     // this.dmNodeView = data.documentFamilyNodeView;
-                    if (!this.treeListOptions) {
-                        this.treeListOptions = this.getTreeListGridConfig();
-                    }
+                    this.treeListOptions = this.getTreeListGridConfig();
                     // let nodeView = new NodeViewController();
                     // nodeView.nodeViewConfig(this.dmNodeView, this.state);
 
@@ -132,9 +127,6 @@ class DmReleasedDocumentController extends dmProcessController {
                 } else {
                     // this.dmTreeGridList = data.documentFamilyTreeView;
                     this.dmNodeView = data.documentFamilyNodeView;
-                    for (let item of this.dmNodeView) {
-                        item.dateReleased = item.dateReleased ? this.frmtDateToDate(item.dateReleased) : null;
-                    }
                     this.treeListOptions = this.getTreeListGridConfig();
                     let nodeView = new NodeViewController();
                     nodeView.nodeViewConfig(this.dmNodeView, this.state);
