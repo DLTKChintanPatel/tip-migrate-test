@@ -1332,7 +1332,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private void populateIntSnTransTmpFieldsFromWorkOrder (IntSnTransTmp intSnTransTmp, StgWorkOrder workOrder) {
+    private void populateIntSnTransTmpFieldsFromWorkOrder (IntSnTransTmp intSnTransTmp, StgWorkOrder workOrder) throws SQLException {
         intSnTransTmp.setPartNumber(workOrder.getPartNumber());
         intSnTransTmp.setWorkOrder(workOrder.getWorkOrder());
         intSnTransTmp.setHostOrganization(workOrder.getHostOrganization());
