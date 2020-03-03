@@ -1,4 +1,4 @@
-// LINT_TAG E0CF4C0BA61DC207F2771F8C3E4A55CDF8862602DD196E0E59BE261FF5BE865A
+// LINT_TAG 32E95CFFC1714BBF7CD7DF5E4D57B2BA78D4C39DAC99D7B9B16DEB8236D2D35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1695,7 +1695,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     stgVendor.setSubtierType("P");
                     stgVendor.setrStatus("A");
                     stgVendor.setHostLastModifiedDate(hostRecordDate);
-                    stgVendor.setHostLastImportDate(dateUtils.getDateTime());
+                    stgVendor.setHostLastImportDate(dateUtils.getCurrentDBDate());
                     stgVendor.setHostMrpType(agentInfo.getMrpType());
                     stgVendor.setHostOrganization(queryResult[4].toString());
                     response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logs);
