@@ -1,4 +1,4 @@
-// LINT_TAG 34064D2A7337E863170000B5E24500DF51860C1CC3F40D095328187A51EFBEBA
+// LINT_TAG CEA2324A0F7412B71E711998239ABEF7A418849029473ECE04E8B88075B76397
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1122,5 +1122,39 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         return result;
     }
+    
+    public List<Object []> getHostWorkCenters(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                               String viewName, Date lastRan) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select TIME_STAMP, " +
+                "HOST_ORGANIZATION, " +
+                "ORG_ID, " +
+                "ORG_ABBRV_CD, " +
+                "WORK_CENTER, " +
+                "WC_DESC, " +
+                "WC_TYPE_CD from ");
+        sql.append(viewName);
+        sql.append(" where 1=1 ");
+        addHostOrganizationFilter(agentOptions, sql);
+        addOrganizationIdFilter(agentOptions, sql);
+        sql = appendLastRun(sql, lastRan);
+
+        Session session = null;
+        List<Object[]> hostWorkCenters;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            addHostOrganizationQueryParamValue(agentOptions, query);
+            setOrganizationIdFilterParameter(agentOptions, query);
+            setLastRanQueryParam(query, lastRan);
+            hostWorkCenters = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return hostWorkCenters;
+    }
+
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 837372C0A3A47E39B4A800B1B5105D6E15A0A2F2235A9D9E0BB8C23DDBDC1D92
+// LINT_TAG AD69709AB86856DB72D7715F94A5124F839458519671853231BAC3B3DE7B55BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -348,7 +348,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case DEPARTMENT:
                     response = processAgentDepartment(agentInfo, logId);
                     break;
-		case OPERATION:
+		        case OPERATION:
                     response = processAgentOperation(agentInfo, logId);
                     break;
                 case WORK_CENTER:

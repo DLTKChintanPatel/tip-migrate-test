@@ -1,4 +1,4 @@
-// LINT_TAG 2F84EFB8D7D3DA87F0357785D23825F1D40921F7D51564FD7B9876A8E509DCC
+// LINT_TAG 1FF22B22D9A0D243E886A44DEE60A089722AF94BE0307C5240E80515CF0A406E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2837,86 +2837,70 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     public Boolean processAgentWorkCenter(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         final String viewName = "TIPQA_WORK_CENTER_V";
-        final String tableName = "DEPARTMENT";
+        final String tableName = "WORK_CENTER";
         List<AgentLogDTO> logs = new ArrayList<>();
-        DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-        if(agentOptions.companyID.isEmpty()) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Center filter 'companyID' is empty");
-            return false;
-        }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent Work Center ");
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
-        Date lastRan = null;
-        lastRan = hostDateObj.getDateModified();
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("select * from ");
-        sql.append(viewName);
-        sql.append(" where HOST_ORGANIZATION IN (:companyIdFilter) ");
-        addOrganizationFilter(agentOptions, sql);
-        if(!isNull(lastRan)) {
-            sql.append(" and (TIME_STAMP > :lastRan)  ");
-        }
-        Date hostRecordDate = null;
-        Date currentDate = null;
-        SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
-        if(!isNull(sessionFactoryDeltek)) {
-            Session session = sessionFactoryDeltek.openSession();
-            try {
-                SQLQuery query = session.createSQLQuery(sql.toString());
-
-                Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
-
-                if (!isMainViewPresent) {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Center View: " + viewName + " is missing", logs);
-                    return false;
-                }
-
-                query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
-                setOrganizationFilterParameter(agentOptions,query);
-                if (!isNull(lastRan)) {
-                    String lastRanString = lastRunDateFormat.format(lastRan);
-                    query.setParameter("lastRan", lastRanString);
-                } else {
-                    lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
-                }
-                currentDate = lastRan;
-                List<Object[]> hostWorkCenters = query.list();
-                for(Object[] queryResult : hostWorkCenters) {
-                    StgWorkCenter stgWorkCenter = new StgWorkCenter();
-                    hostRecordDate = (Date) queryResult[0];
-
-                    stgWorkCenter.generateDefaultValues(agentInfo);
-
-                    stgWorkCenter.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[1]));
-                    stgWorkCenter.setHostLastModifiedDate(hostRecordDate);
-                    stgWorkCenter.setHostLastImportDate(dateUtils.getCurrentDBDate());
-                    stgWorkCenter.setBusinessUnit(agentInfo.getBusinessUnit());
-                    stgWorkCenter.setrStatus("A");
-                    stgWorkCenter.setTransType("A");
-                    stgWorkCenter.setHostMrpType(agentInfo.getMrpType());
-
-                    stgWorkCenter.setWorkCenter(StringHelper.getStringValueFromQueryResult(queryResult[4]));
-                    stgWorkCenter.setWcDesc(StringHelper.getStringValueFromQueryResult(queryResult[5]));
-
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Work Center Record: Work Center: " + stgWorkCenter.getWorkCenter(),logs);
-
-                    response = stgWorkCenterDAO.saveStgWorkCenter(stgWorkCenter, true, logId, agentInfo, logs);
-                    if(hostRecordDate.after(currentDate)) {
-                        currentDate = hostRecordDate;
-                    }
-                }
-            } catch (Exception e) {
-                String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceDeltekToTipQaDAO.processAgentWorkCenter Exception: " + e.getMessage(),logs, stackTrace);
-            } finally {
-                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                agentLog.pushAgentLog(logs, true);
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Center");
-                session.close();
+        try {
+            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+            if (agentOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Center filter 'companyID' is empty");
+                return false;
             }
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent Work Center ");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+            Date lastRan = null;
+            lastRan = hostDateObj.getDateModified();
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+            SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if (!isNull(sessionFactoryDeltek)) {
+                try {
+
+                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
+
+                    if (!isMainViewPresent) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "Work Center View: " + viewName + " is missing", logs);
+                        return false;
+                    }
+                    List<Object[]> hostWorkCenters = interfaceDeltekToTipQaDAO.getHostWorkCenters(sessionFactoryDeltek, agentOptions, viewName,
+                            lastRan);
+                    if (lastRan == null) {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+                    currentDate = lastRan;
+
+                    for (Object[] queryResult : hostWorkCenters) {
+                        StgWorkCenter stgWorkCenter = new StgWorkCenter();
+                        hostRecordDate = (Date) queryResult[0];
+                        stgWorkCenter.generateDefaultValues(agentInfo);
+                        stgWorkCenter.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[1]));
+                        stgWorkCenter.setHostLastModifiedDate(hostRecordDate);
+                        stgWorkCenter.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                        stgWorkCenter.setWorkCenter(StringHelper.getStringValueFromQueryResult(queryResult[4]));
+                        stgWorkCenter.setWcDesc(StringHelper.getStringValueFromQueryResult(queryResult[5]));
+
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Work Center Record: Work Center: " + stgWorkCenter.getWorkCenter(), logs);
+
+                        response = stgWorkCenterDAO.saveStgWorkCenter(stgWorkCenter, true, logId, agentInfo, logs);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                }
+            }
+        }catch (Exception e) {
+            String stackTrace = AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaService.processAgentWorkCenter Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaService.processAgentWorkCenter Exception: ", e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Center");
         }
         return  response;
     }
