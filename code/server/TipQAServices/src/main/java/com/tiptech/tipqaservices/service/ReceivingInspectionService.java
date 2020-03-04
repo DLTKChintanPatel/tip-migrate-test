@@ -785,7 +785,13 @@ public class ReceivingInspectionService {
         switch(planCode) {
             case "%":
                 pq = new BigDecimal(dto.getPercentQty());
-                sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
+                //allows lotqty of 100% to be decimal place
+                if(pq.equals(BigDecimal.valueOf(100))){
+                    sampleSize = lotQty;
+                } else {
+                    sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
+                }
+                
                 break;
             case "F":
                 sampleSize = new BigDecimal(dto.getPercentQty());
@@ -844,7 +850,7 @@ public class ReceivingInspectionService {
         if(sampleSize.compareTo(BigDecimal.ZERO) < 0) {
             sampleSize = BigDecimal.ZERO;
         }
-        return sampleSize.setScale(0, RoundingMode.CEILING);
+        return sampleSize;
     }
 
     private void altRejDoc(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
