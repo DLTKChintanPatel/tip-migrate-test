@@ -1,4 +1,4 @@
-// LINT_TAG F1C82D803498D4EFABDFECC9EA3B34DAB344E057EA8CC909C2F9219453601757
+// LINT_TAG 829824227A52832C7F4D7BFEF874CD52BD3E5B935E09711F5F3F79D7415DAB06
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -348,6 +348,10 @@ class ShopFloorExecutionController extends ComponentController {
             case "stateChange": {
                 const goingToState = super.getGoingToState();
                 if (this.notificationService && !goingToState.startsWith('app.shopfloorexecution')) {
+                    //if leaving shop floor add side bar back in
+                    angular.element("#stickySidebar").show();
+                    angular.element("#shopFloorUiTop").show();
+                    angular.element('#pageContent').removeClass("no-margin");
                     //User going to leave the page, unscubscribe
                     this.notificationService.unsubscribe(this.userData.businessUnit, this);
                 }
@@ -361,13 +365,17 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     hasViewOnlyAccess() {
-        if (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E') {
+        if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E') {
             if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrderStatus === 'CLS') {
                 return true;
             } else {
                 return false;
             }
+        } else if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'V') {
+            return true;
         } else {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go( 'error', { "data": this.warningMessage } );
             return true;
         }
     }

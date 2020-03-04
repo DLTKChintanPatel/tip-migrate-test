@@ -25,7 +25,7 @@ class ProgramToNotificationRelationController extends ComponentController {
             programData.programCode &&
             programData.businessUnit) {
             let params = {
-                "businessUnit": programData.businessUnit,
+                "businessUnit": this.userData.businessUnit,
                 "programCode":  programData.programCode,
             };
             this.dataService.getProgramToLoginRelList(params)
