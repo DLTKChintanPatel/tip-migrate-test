@@ -17,10 +17,10 @@ class GtTypeActivationController extends GtTypeController {
         this.manageScreenAccess();
         this.alwChkoutLtZeroList = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE 
+            "name": this.vari[0].NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE 
+            "name": this.vari[0].NMP_MESSAGE
         }, {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
@@ -79,6 +79,9 @@ class GtTypeActivationController extends GtTypeController {
     }
 
     convertRadioButtonsNumberToString() {
+        if (this.domain.gtType && !this.domain.gtType.maintScreen) {
+            this.domain.gtType.maintScreen = 0;
+        }
         if (this.domain.gtType && this.domain.gtType.maintScreen >= 0) {
             this.domain.gtType.maintScreen = this.domain.gtType.maintScreen.toString();
         }

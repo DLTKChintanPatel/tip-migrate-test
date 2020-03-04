@@ -24,7 +24,7 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         this.domain = businessUnitSetupDomain;
         this.businessUnitListService = businessUnitListService;
         this.buListTreeViewContainer = this.enums.BUSINESS_UNIT_LIST_GRID_CONTAINER;
-        if ($stateParams && $stateParams.accessType) {
+        if ($stateParams && $stateParams.accessType && this.domain) {
             this.domain.accessType = $stateParams.accessType;
         }
         this.businessUnitListTreeView = [];
