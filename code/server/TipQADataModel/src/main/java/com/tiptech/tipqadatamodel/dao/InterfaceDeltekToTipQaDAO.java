@@ -1,4 +1,4 @@
-// LINT_TAG 52D5268432D44751E76DFF9F844A87219979145A7A965A5673E0CC46CEA19566
+// LINT_TAG 34064D2A7337E863170000B5E24500DF51860C1CC3F40D095328187A51EFBEBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1070,6 +1070,57 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
         }
          return vendorSiteData;
+    }
+
+    public List<Object[]> getBOMDataFromView(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
+        Session session = null;
+        List<Object[]> result;
+
+        StringJoiner sql = new StringJoiner("");
+
+        sql.add("Select ");
+        sql.add("[TIME_STAMP], ");
+        sql.add("[UL_PART_NUMBER], ");
+        sql.add("[UL_PART_REV], ");
+        sql.add("[LL_ORDER], ");
+        sql.add("[LL_PART_NUMBER], ");
+        sql.add("[LL_PART_REV], ");
+        sql.add("[LL_QUANTITY], ");
+        sql.add("[LL_QTY_TYPE], ");
+        sql.add("[LL_CUST_CODE], ");
+        sql.add("[LL_REF_DESIGNATOR], ");
+        sql.add("[TRACE_BY_SERIAL_NUMBER], ");
+        sql.add("[TRACE_BY_LOT_CODE], ");
+        sql.add("[TRACE_BY_DATE_CODE], ");
+        sql.add("[TRACE_BY_RECEIVER_NUMBER], ");
+        sql.add("[LL_COMPONENT_FIND_NUMBER], ");
+        sql.add("[LL_COMPONENT_LN_NUMBER], ");
+        sql.add("[LL_COMPONENT_TYPE], ");
+        sql.add("[LL_COMPONENT_RELEASE], ");
+        sql.add("[LL_COMPONENT_RELEASE_DATE], ");
+        sql.add("[LL_COMPONENT_BOM_CONFIG_ID], ");
+        sql.add("[LL_MAKE_BUY], ");
+        sql.add("[LL_EFFECT_START_DATE], ");
+        sql.add("[LL_EFFECT_END_DATE], ");
+        sql.add("[WORK_ORDER], ");
+        sql.add("[HOST_ORGANIZATION], ");
+        sql.add("[BOM_MEMO_TEXT] ");
+        sql.add(" FROM ");
+        sql.add(viewName);
+        sql.add(" WHERE 1 = 1 ");
+
+        setLastRunFilter(lastRan, sql, viewName);
+        addHostOrganizationFilter(agentOptions, sql, viewName);
+
+        try {
+            session = sessionFactoryDeltek.openSession();
+            result = runQueryToRetrieveDataFromView(session, sql.toString(), lastRan, agentOptions);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return result;
     }
     
 }

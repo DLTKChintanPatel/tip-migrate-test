@@ -1,4 +1,4 @@
-// LINT_TAG 32E95CFFC1714BBF7CD7DF5E4D57B2BA78D4C39DAC99D7B9B16DEB8236D2D35
+// LINT_TAG 2F84EFB8D7D3DA87F0357785D23825F1D40921F7D51564FD7B9876A8E509DCC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,7 +96,6 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.ArrayList;
-import java.util.StringJoiner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -237,24 +236,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 return false;
             }
 
-            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
-
-            String BOMViewName = "TIPQA_BOM_V";
-            StringJoiner sql = new StringJoiner(" ");
-            sql.add("SELECT [LAST_UPDATE_DATE], [UL_PART_NUMBER], [UL_PART_REV], [LL_ORDER], [LL_PART_NUMBER], [LL_PART_REV], [LL_QUANTITY]")
-                    .add(", [LL_QTY_TYPE], [LL_CUST_CODE], [LL_REF_DESIGNATOR], [TRACE_BY_SERIAL_NUMBER], [TRACE_BY_LOT_CODE]")
-                    .add(", [TRACE_BY_DATE_CODE], [TRACE_BY_RECEIVER_NUMBER], [LL_COMPONENT_FIND_NUMBER]")
-                    .add(", [LL_COMPONENT_LN_NUMBER], [LL_COMPONENT_TYPE], [LL_COMPONENT_RELEASE], [LL_COMPONENT_RELEASE_DATE], [LL_COMPONENT_BOM_CONFIG_ID]")
-                    .add(", [LL_MAKE_BUY], [LL_EFFECT_START_DATE], [LL_EFFECT_END_DATE], [WORK_ORDER], [HOST_ORGANIZATION], [BOM_MEMO_TEXT]")
-                    .add("FROM ")
-                    .add(BOMViewName)
-                    .add("WHERE 1=1");
-
-            addHostOrganizationFilter(agentOptions, sql);
+            String mainViewName = "TIPQA_BOM_V";
 
             hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "Bom");
             lastRan = hostDate.getDateModified();
-            setLastUpdateDateFilter(lastRan, sql);
 
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
@@ -262,22 +247,21 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 Session session = sessionFactoryDel.openSession();
                 try {
 
-                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, BOMViewName, agentInfo);
+
+                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, mainViewName, agentInfo);
 
                     if (!isMainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View: " + BOMViewName + " is missing");
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View: " + mainViewName + " is missing");
                         session.close();
                         return false;
                     }
 
-                    SQLQuery query = session.createSQLQuery(sql.toString());
-
-                    addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
-
-                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
+                    if(isNull(lastRan)){
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
                     currentDate = lastRan;
 
-                    List<Object[]> hostBomList = query.list();
+                    List<Object[]> hostBomList = interfaceDeltekToTipQaDAO.getBOMDataFromView(mainViewName, lastRan, agentOptions, sessionFactoryDel);
 
                     if (hostBomList.size() < 1) {
                         session.close();
@@ -286,7 +270,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     for (Object[] queryResult : hostBomList) {
 
-                        hostRecordDate = DateUtils.getDateFromISOString(String.valueOf(queryResult[0]));
+                        hostRecordDate = ((Date)(queryResult[0]));
 
                         StgBomUpper stgBomUpper = new StgBomUpper();
                         stgBomUpper.generateDefaultValues(agentInfo);
@@ -295,6 +279,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgBomUpper.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[24], ""));
                         stgBomUpper.setUlPartNumber(StringHelper.getStringValueFromQueryResult(queryResult[1]));
                         stgBomUpper.setUlPartRev(StringHelper.getStringValueFromQueryResult(queryResult[2], "N/A"));
+                        stgBomUpper.setHostLastImportDate(dateUtils.getCurrentDBDate());
                         stgBomUpper.setAttachmentGrp(0);
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
@@ -356,7 +341,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs, stackTrace);
+                    "InterfaceDeltekToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaDAO.processAgentBom Exception ", e);;
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom", logs);
             agentLog.pushAgentLog(logs, true);
@@ -2774,30 +2760,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     private DeltekToQAOptions getDeltekOptions(AgentInfoDTO agentInfo) {
         return agentInfo.getInterfaceOptions().deltekToQAOptions;
-    }
-
-    private void setLastUpdateDateFilter(Date lastRan, StringJoiner str) {
-        if (!isNull(lastRan)) {
-            str.add("AND (LAST_UPDATE_DATE > :lastRan)");
-        }
-    }
-
-    private void addHostOrganizationFilter(DeltekToQAOptions agentOptions, StringJoiner str) {
-        if (!StringHelper.isNullorEmpty(agentOptions.companyID)) {
-            str.add("AND HOST_ORGANIZATION IN :hostOrganizationFilter");
-        }
-    }
-
-    private void addHostOrganizationFilter(DeltekToQAOptions agentOptions, StringBuilder str) {
-        if (!StringHelper.isNullorEmpty(agentOptions.companyID)) {
-            str.append(" AND HOST_ORGANIZATION IN (:hostOrganizationFilter) ");
-        }
-    }
-
-    private void addOrganizationQueryParamValue(DeltekToQAOptions agentOptions, SQLQuery query, String[] organizationFilter) {
-        if (!StringHelper.isNullorEmpty(agentOptions.companyID)) {
-            query.setParameterList("hostOrganizationFilter", organizationFilter);
-        }
     }
 
 
