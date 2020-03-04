@@ -20,7 +20,7 @@
       <column name="BUSINESS_UNIT" length="3" not-null="true"/>
     </property>
     <property name="rStatus" type="string">
-      <column name="R_STATUS" length="1" not-null="true" default = "'A'" default="'A'"/>
+      <column name="R_STATUS" length="1" not-null="true" default = "'A'"/>
     </property>
     <property name="transType" type="string">
       <column name="TRANS_TYPE" length="1" not-null="true" default = "'A'"/>
@@ -41,16 +41,16 @@
       <column name="LL_REF_DESIGNATOR" length="255"/>
     </property>
     <property name="traceBySerialNumber" type="string">
-      <column name="TRACE_BY_SERIAL_NUMBER" length="1" not-null="true" default = "'F'" default="'F'"/>
+      <column name="TRACE_BY_SERIAL_NUMBER" length="1" not-null="true" default = "'F'"/>
     </property>
     <property name="traceByLotCode" type="string">
-      <column name="TRACE_BY_LOT_CODE" length="1" not-null="true" default = "'F'" default="'F'"/>
+      <column name="TRACE_BY_LOT_CODE" length="1" not-null="true" default = "'F'"/>
     </property>
     <property name="traceByDateCode" type="string">
-      <column name="TRACE_BY_DATE_CODE" length="1" not-null="true" default = "'F'" default="'F'"/>
+      <column name="TRACE_BY_DATE_CODE" length="1" not-null="true" default = "'F'"/>
     </property>
     <property name="traceByReceiverNumber" type="string">
-      <column name="TRACE_BY_RECEIVER_NUMBER" length="1" not-null="true" default = "'F'" default="'F'"/>
+      <column name="TRACE_BY_RECEIVER_NUMBER" length="1" not-null="true" default = "'F'"/>
     </property>
     <property name="llQtyType" type="string">
       <column name="LL_QTY_TYPE" length="1"/>
@@ -65,7 +65,7 @@
       <column name="LL_COMPONENT_TYPE" length="1"/>
     </property>
     <property name="llComponentRelease" type="string">
-      <column name="LL_COMPONENT_RELEASE" length="1" not-null="true" default = "'T'" default="'T'"/>
+      <column name="LL_COMPONENT_RELEASE" length="1" not-null="true" default = "'T'"/>
     </property>
     <property name="llComponentReleaseDate" type="timestamp">
       <column name="LL_COMPONENT_RELEASE_DATE" length="8"/>
@@ -83,16 +83,16 @@
       <column name="LL_EFFECT_END_DATE" length="8"/>
     </property>
     <property name="traceByUid" type="string">
-      <column name="TRACE_BY_UID" length="1" not-null="true" default = "'F'" default="'F'"/>
+      <column name="TRACE_BY_UID" length="1" not-null="true" default = "'F'"/>
     </property>
     <property name="traceByHeatCode" type="string">
-      <column name="TRACE_BY_HEAT_CODE" length="1" not-null="true" default = "'F'" default="'F'"/>
+      <column name="TRACE_BY_HEAT_CODE" length="1" not-null="true" default = "'F'"/>
     </property>
     <property name="traceByWorkOrder" type="string">
-      <column name="TRACE_BY_WORK_ORDER" length="1" not-null="true" default = "'F'" default="'F'"/>
+      <column name="TRACE_BY_WORK_ORDER" length="1" not-null="true" default = "'F'"/>
     </property>
     <property name="traceByShelfLife" type="string">
-      <column name="TRACE_BY_SHELF_LIFE" length="1" not-null="true" default = "'F'" default="'F'"/>
+      <column name="TRACE_BY_SHELF_LIFE" length="1" not-null="true" default = "'F'"/>
     </property>
     <property name="lifeCycleDuration" type="java.lang.Long">
       <column name="LIFE_CYCLE_DURATION" precision="10" scale="0"/>
@@ -104,7 +104,7 @@
       <column name="SOFTWARE_REQUIRED" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="itemType" type="string">
-      <column name="ITEM_TYPE" length="1" not-null="true" default = "'F'" default="'F'"/>
+      <column name="ITEM_TYPE" length="1" not-null="true" default = "'F'"/>
     </property>
     <property name="softwareType" type="string">
       <column name="SOFTWARE_TYPE" length="1" not-null="true" default="'F'"/>
@@ -119,7 +119,7 @@
       <column name="LL_CUST_MTSN" precision="10" scale="0"/>
     </property>
     <property name="attachmentGrp" type="long">
-      <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true" default = "0" default="0"/>
+      <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true" default = "0"/>
     </property>
     <property name="stepOrder" type="java.lang.Long">
       <column name="STEP_ORDER" precision="10" scale="0"/>

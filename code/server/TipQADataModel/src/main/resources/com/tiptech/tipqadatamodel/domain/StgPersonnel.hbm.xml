@@ -145,7 +145,7 @@
             </column>
         </property>
         <property name="receiveTmEmail" type="string">
-            <column length="1" name="RECEIVE_TM_EMAIL" not-null="true" default = "'F'" default="'F'"/>
+            <column length="1" name="RECEIVE_TM_EMAIL" not-null="true" default = "'F'"/>
         </property>
         <property name="receiveSprEmail" type="string">
             <column length="1" name="RECEIVE_SPR_EMAIL" not-null="true" default = "'F'">
