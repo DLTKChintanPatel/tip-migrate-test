@@ -348,7 +348,7 @@ class dmProcessController extends ComponentController {
                 this.createDm.dmTypeCode = sessionVar.dmType;
                 this.createDm.type = sessionVar.type;
                 if (sessionVar.enableRev === "T") {
-                    this.createDm.docRev = sessionVar.enableRev;
+                    this.createDm.docRev = sessionVar.initalRev;
                     this.yesAction = () => {
                         angular.element('#warningMessYesNoDm').modal('hide');
                         this.selectFiles();
