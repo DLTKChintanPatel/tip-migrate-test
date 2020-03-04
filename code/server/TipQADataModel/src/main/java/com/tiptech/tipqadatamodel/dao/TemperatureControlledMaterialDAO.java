@@ -1,4 +1,4 @@
-// LINT_TAG F481FAB9CEC4228A5CE2038FB53FDA41953B6BE2C4FB5FD68530E65905A02A6
+// LINT_TAG 7F7101761EF1E1A5DDA8AAD573A928997030F997D4FCB7E5B433A470A7E74C79
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -159,7 +159,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return result;
     }
     
-    public List<TcmFilteredWorkOrderBomDTO> getTcmFilteredWorkOrderBomList(List<String> businessUnitList, String workOrder) {
+    public List<TcmFilteredWorkOrderBomDTO> getTcmFilteredWorkOrderBomList(List<String> businessUnitList, String workOrder, String commonPlanningGroup) {
         StringBuilder sql = new StringBuilder();
 
         sql.append("SELECT          SN_BOM_LOWER.TRACE_BY_LOT_CODE, ");
@@ -182,15 +182,23 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                SN_BOM_LOWER.SN_BOM_LOWER_PK, ");
         sql.append("                (SELECT SUM(TRANSACTION_QUANTITY) FROM G_LOT_TRANSACTIONS");
         sql.append("                        WHERE (G_WORK_ORDERS.WAREHOUSE is null or G_WORK_ORDERS.WAREHOUSE = '' or WAREHOUSE = G_WORK_ORDERS.WAREHOUSE)");
-        sql.append("                            AND (G_WORK_ORDERS.PLANNING_GROUP is null or G_WORK_ORDERS.PLANNING_GROUP = '' or PLANNING_GROUP = G_WORK_ORDERS.PLANNING_GROUP)");
-        sql.append("                            AND (G_WORK_ORDERS.TASK_ID is null or TASK_ID = G_WORK_ORDERS.TASK_ID)");
-        sql.append("                            AND (G_WORK_ORDERS.PROJECT_ID is null or PROJECT_ID = G_WORK_ORDERS.PROJECT_ID)");
+        sql.append("                            AND (PLANNING_GROUP = G_WORK_ORDERS.PLANNING_GROUP");
+        if(!StringHelper.isNullorEmpty(commonPlanningGroup)) {
+            sql.append("                            OR PLANNING_GROUP = :commonPlanningGroup");
+        }
+        sql.append("                             OR ((PLANNING_GROUP is null or PLANNING_GROUP = '' )");
+        sql.append("                            AND (TASK_ID is null or TASK_ID = G_WORK_ORDERS.TASK_ID)");
+        sql.append("                            AND (PROJECT_ID is null or PROJECT_ID = G_WORK_ORDERS.PROJECT_ID)))");
         sql.append("                            AND BUSINESS_UNIT = SN_BOM_LOWER.BUSINESS_UNIT) LOT_AVAILABLE_QUANTITY, ") ;
         sql.append("                (SELECT SUM(TRANSACTION_QUANTITY) FROM G_SN_TRANSACTIONS");
         sql.append("                        WHERE (G_WORK_ORDERS.WAREHOUSE is null or G_WORK_ORDERS.WAREHOUSE = '' or WAREHOUSE = G_WORK_ORDERS.WAREHOUSE)");
-        sql.append("                            AND (G_WORK_ORDERS.PLANNING_GROUP is null or G_WORK_ORDERS.PLANNING_GROUP = '' or PLANNING_GROUP = G_WORK_ORDERS.PLANNING_GROUP)");
-        sql.append("                            AND (G_WORK_ORDERS.TASK_ID is null or TASK_ID = G_WORK_ORDERS.TASK_ID)");
-        sql.append("                            AND (G_WORK_ORDERS.PROJECT_ID is null or PROJECT_ID = G_WORK_ORDERS.PROJECT_ID)");
+        sql.append("                            AND (PLANNING_GROUP = G_WORK_ORDERS.PLANNING_GROUP");
+        if(!StringHelper.isNullorEmpty(commonPlanningGroup)) {
+            sql.append("                            OR PLANNING_GROUP = :commonPlanningGroup");
+        }
+        sql.append("                             OR ((PLANNING_GROUP is null or PLANNING_GROUP = '' )");
+        sql.append("                            AND (TASK_ID is null or TASK_ID = G_WORK_ORDERS.TASK_ID)");
+        sql.append("                            AND (PROJECT_ID is null or PROJECT_ID = G_WORK_ORDERS.PROJECT_ID)))");
         sql.append("                            AND BUSINESS_UNIT = SN_BOM_LOWER.BUSINESS_UNIT) SN_AVAILABLE_QUANTITY ") ;
         sql.append("FROM            SN_BOM_LOWER ");
         sql.append("                LEFT JOIN G_ITEM_MASTER ");
@@ -207,15 +215,18 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("	   			 AND G_PROJECT_TASK.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append("WHERE          G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM = 'T' ");
         sql.append("               AND SN_BOM_LOWER.BUSINESS_UNIT IN (:businessUnitList)");
-        if (workOrder != null && !workOrder.equals("")) {
+        if (!StringHelper.isNullorEmpty(workOrder)) {
             sql.append("               AND SN_BOM_LOWER.WORK_ORDER LIKE :workOrder");
         }
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
-        if (workOrder != null && !workOrder.equals("")) {
+        if (!StringHelper.isNullorEmpty(workOrder)) {
             query.setParameter("workOrder", workOrder);
+        }
+        if(!StringHelper.isNullorEmpty(commonPlanningGroup)) {
+            query.setParameter("commonPlanningGroup", commonPlanningGroup);
         }
         List<Object[]> records = query.list();
         

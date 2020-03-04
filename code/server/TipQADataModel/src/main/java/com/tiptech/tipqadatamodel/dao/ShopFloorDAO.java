@@ -1,4 +1,4 @@
-// LINT_TAG 8EC3EED2433564A9E3DD68607E997C6F554D4D94A90F252AF832054059741A6C
+// LINT_TAG 330FD87B4F04E3653A5D78F79FB6DEF5B820B526BAD50A067175CAA271BD5555
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1824,67 +1824,87 @@ public class ShopFloorDAO extends BaseDAO {
         return responseList;
     }
     
-    public List<GSnTransactions> getSnTransactionRecords(SFELowerLevelTransactMaterialGridDataRequestDTO requestObject) {
+    public List<GSnTransactions> getSnTransactionRecords(SFELowerLevelTransactMaterialGridDataRequestDTO requestObject,
+                                                         String commonPlanningGroup) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSnTransactions.class);
-        cr.add(Restrictions.eq("businessUnit", requestObject.getBusinessUnit()));
-        cr.add(Restrictions.eq("warehouse", requestObject.getWarehouse()));
-        cr.add(Restrictions.eq("partNumber", requestObject.getPartNumber()));
 
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GSnTransactions> query = builder.createQuery(GSnTransactions.class);
+        Root<GSnTransactions> root = query.from(GSnTransactions.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), requestObject.getBusinessUnit()));
+        predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
+        predicates.add(builder.equal(root.get("partNumber"), requestObject.getPartNumber()));
+
+        List<Predicate> conditions = new ArrayList<>();
+        if (!isNullorEmpty(requestObject.getPlanningGroup())) {
+            conditions.add(builder.equal(root.get("planningGroup"), requestObject.getPlanningGroup()));
+        }
+
+        if(!isNullorEmpty(commonPlanningGroup)) {
+            conditions.add(builder.equal(root.get("planningGroup"), commonPlanningGroup));
+        }
+
+        Predicate andPred = builder.isNull(root.get("planningGroup"));
         if (requestObject.getProjectId() != null) {
-            cr.add(Restrictions.eq("projectId", requestObject.getProjectId()));
+            andPred = builder.and(andPred, builder.or(builder.equal(root.get("projectId"), requestObject.getProjectId()),
+                    builder.isNull(root.get("projectId"))));
         }
 
         if (requestObject.getTaskId() != null) {
-            cr.add(Restrictions.eq("taskId", requestObject.getTaskId()));
+            andPred = builder.and(andPred, builder.or(builder.equal(root.get("taskId"), requestObject.getTaskId()),
+                    builder.isNull(root.get("taskId"))));
         }
-        if (requestObject.getWarehouse() != null) {
-            cr.add(Restrictions.eq("warehouse", requestObject.getWarehouse()));
-        }
-        if (requestObject.getPlanningGroup() != null) {
-            cr.add(Restrictions.eq("planningGroup", requestObject.getPlanningGroup()));
-        }
-        List<GSnTransactions> results = cr.list();
+
+        conditions.add(andPred);
+        predicates.add(builder.or(conditions.toArray(new Predicate[conditions.size()])));
+
+        query.select(root).where(predicates.toArray(new Predicate[predicates.size()]));
+        List<GSnTransactions> results = session.createQuery(query).list();
         return results;
     }
 
-    public List<GLotTransactions> getLotTransactionRecords(SFELowerLevelTransactMaterialGridDataRequestDTO requestObject) {
+    public List<GLotTransactions> getLotTransactionRecords(SFELowerLevelTransactMaterialGridDataRequestDTO requestObject,
+                                                           String commonPlanningGroup) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GLotTransactions.class);
-        cr.add(Restrictions.eq("businessUnit", requestObject.getBusinessUnit()));
-        cr.add(Restrictions.eq("partNumber", requestObject.getPartNumber()));
-        
-        if (requestObject.getProjectId() != null && ((requestObject.getProjectId().compareTo(0L)) > 0)) {
-            if (requestObject.getPlanningGroup() != null && requestObject.getPlanningGroup().length() > 0) {
-                cr.add(Restrictions.eq("projectId", requestObject.getProjectId()));
-            } 
-            else {
-                cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("projectId", requestObject.getProjectId()))
-                    .add(Restrictions.isNull("projectId"))
-                );
-            }
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GLotTransactions> query = builder.createQuery(GLotTransactions.class);
+        Root<GLotTransactions> root = query.from(GLotTransactions.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), requestObject.getBusinessUnit()));
+        predicates.add(builder.equal(root.get("partNumber"), requestObject.getPartNumber()));
+
+        if(!isNullorEmpty(requestObject.getWarehouse())) {
+            predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
         }
 
-        if (requestObject.getTaskId() != null && ((requestObject.getTaskId().compareTo(0L)) > 0)) {
-            if (requestObject.getPlanningGroup() != null && requestObject.getPlanningGroup().length() > 0) {
-                cr.add(Restrictions.eq("taskId", requestObject.getTaskId()));
-            }
-            else {
-               cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("taskId", requestObject.getTaskId()))
-                    .add(Restrictions.isNull("taskId")) 
-               );
-            }
-        }
-        if (requestObject.getWarehouse() != null && requestObject.getWarehouse().length() > 0) {
-            cr.add(Restrictions.eq("warehouse", requestObject.getWarehouse()));
-        }
-        if (requestObject.getPlanningGroup() != null && requestObject.getPlanningGroup().length() > 0) {
-            cr.add(Restrictions.eq("planningGroup", requestObject.getPlanningGroup()));
+        List<Predicate> conditions = new ArrayList<>();
+
+        if (!isNullorEmpty(requestObject.getPlanningGroup())) {
+            conditions.add(builder.equal(root.get("planningGroup"), requestObject.getPlanningGroup()));
         }
 
-        List<GLotTransactions> results = cr.list();
+        if(!isNullorEmpty(commonPlanningGroup)) {
+            conditions.add(builder.equal(root.get("planningGroup"), commonPlanningGroup));
+        }
+
+        Predicate andPred = builder.isNull(root.get("planningGroup"));
+        if (requestObject.getProjectId() != null) {
+            andPred = builder.and(andPred, builder.or(builder.equal(root.get("projectId"), requestObject.getProjectId()),
+                    builder.isNull(root.get("projectId"))));
+        }
+
+        if (requestObject.getTaskId() != null) {
+            andPred = builder.and(andPred, builder.or(builder.equal(root.get("taskId"), requestObject.getTaskId()),
+                    builder.isNull(root.get("taskId"))));
+        }
+
+        conditions.add(andPred);
+        predicates.add(builder.or(conditions.toArray(new Predicate[conditions.size()])));
+
+        query.select(root).where(predicates.toArray(new Predicate[predicates.size()]));
+        List<GLotTransactions> results = session.createQuery(query).list();
         return results;
     }
     

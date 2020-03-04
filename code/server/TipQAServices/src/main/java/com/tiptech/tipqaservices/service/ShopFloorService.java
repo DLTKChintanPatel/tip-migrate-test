@@ -1,4 +1,4 @@
-// LINT_TAG 7381B24C7D6C4272BDF381BC6D63B9783A109C4DA7A68F6AB1642DAE3C78D75A
+// LINT_TAG 40BA9C9BCD3CB06167875CA550CAB31C0E443159DB6E02A45BB9A98C74925AB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
@@ -377,6 +378,9 @@ public class ShopFloorService {
 
     @Autowired
     private StgWoPickListDAO stgWoPickListDAO;
+
+    @Autowired
+    private InterfaceDAO interfaceDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -3621,8 +3625,9 @@ public class ShopFloorService {
 
     public SFELowerLevelTransactMaterialGridDataResponseDTO getLowerLevelTransactMaterialGridData(SFELowerLevelTransactMaterialGridDataRequestDTO request) {
         SFELowerLevelTransactMaterialGridDataResponseDTO response = new SFELowerLevelTransactMaterialGridDataResponseDTO();
-        response.setSnTransactMaterialList(shopFloorDAO.getSnTransactionRecords(request));
-        response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request));
+        String commonStockPlanningGroup = interfaceDAO.getCommonStockPlanningGroup(request.getBusinessUnit());
+        response.setSnTransactMaterialList(shopFloorDAO.getSnTransactionRecords(request, commonStockPlanningGroup));
+        response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request, commonStockPlanningGroup));
         response.setgWorkOrdersPickLists(shopFloorDAO.getGWorkOrdersPickListRecords(request));
         return response;
     } 

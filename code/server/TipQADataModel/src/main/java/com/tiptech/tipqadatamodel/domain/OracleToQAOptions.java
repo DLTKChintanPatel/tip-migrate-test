@@ -1,4 +1,4 @@
-// LINT_TAG 2B77E5976785A7471357298DC87A47C5D2132723DF2525D970930A594260127C
+// LINT_TAG 73FC8463F46ABECE8183F932693C5AC5CCFCA7FCC5B465FE6AC6B18045AEC38E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -145,6 +145,9 @@ public class OracleToQAOptions {
 
     @JsonProperty("SubInventories")
     public String subInventories;
+
+    @JsonProperty("CommonStockPlanningGrp")
+    public String commonStockPlanningGrp;
     
     @JsonProperty("ActivateWoRouteEmail")
     public String activateWoRouteEmail;
@@ -171,7 +174,8 @@ public class OracleToQAOptions {
                 + activateWOCustomer + ", masterItemOrganization=" + masterItemOrganization + ", hostProfileName="
                 + hostProfileName + ", commCode=" + commCode + ", organizationID=" + organizationID
                 + ", CombineReceivers=" + CombineReceivers + ", subInventories="+ subInventories 
-                + ", ActivateWoRouteEmail=" + activateWoRouteEmail + ", EmailTemplateWoRoute=" + emailTemplateWoRoute + '}';
+                + ", ActivateWoRouteEmail=" + activateWoRouteEmail + ", EmailTemplateWoRoute=" + emailTemplateWoRoute
+                + ", commonStockPlanningGrp=" + commonStockPlanningGrp + '}';
     }
 
 }
