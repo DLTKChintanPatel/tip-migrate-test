@@ -916,7 +916,7 @@ public class UserService {
                 //may be here we should use new password
                 strPwErrorMessage = "PASSWORD_SAME_AS_ALIAS";
             }
-            if(strPwErrorMessage == null && gSetup.getPasswdMinAge() > 0) {
+            if(strPwErrorMessage == null && acIds.getPasswordChgDate() != null && gSetup.getPasswdMinAge() > 0) {
                 Date dateNeeded = dateUtils.addDay(acIds.getPasswordChgDate(), gSetup.getPasswdMinAge());
                 try {
                     Date today = dateUtils.getCurrentDBDate();
