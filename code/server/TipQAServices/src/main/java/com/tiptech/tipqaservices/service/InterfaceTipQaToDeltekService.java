@@ -1,4 +1,4 @@
-// LINT_TAG 4C87E9888BB300ECF1E5D2E361B7C691052F7BC89A554E53E159424DE558AB21
+// LINT_TAG 6B410256BB7BA46FB5F1E633ACBFDB185DAA477F0B699FBB4E5F00FF0E1AA483
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -52,57 +52,71 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         try {
             QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
 
-            List<GHostVendorStatus> vendorApporvalList = supplierStatusCodesDAO.getVendorApprovalRecords(agentInfo.getBusinessUnit(), deltekOptions.companyID);
+            if(deltekOptions.companyID == null || deltekOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor Approval filter 'companyID' is empty");
+                return false;
+            }
 
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found "+vendorApporvalList.size()+" records.", logs);
+            List<GHostVendorStatus> vendorApprovalList = supplierStatusCodesDAO
+                    .getVendorApprovalRecords(agentInfo.getBusinessUnit(), deltekOptions.companyID);
 
-            for(GHostVendorStatus vendorApproval: vendorApporvalList) {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found "+vendorApprovalList.size()+" records.", logs);
+
+            for(GHostVendorStatus vendorApproval: vendorApprovalList) {
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, 
                         "Processing vendor approval record: (VNumber= " + vendorApproval.getVNumber() +
                                 ", VStatus= " + vendorApproval.getVStatus() + ")", logs);
-                boolean deltekRequestComplete = false;
-                try {
-                    TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateVendorApproval(
-                            vendorApproval.getVNumber(), vendorApproval.getVStatus(), vendorApproval.getHostOrganization(), agentInfo);
-                    switch(soapResponse.getSeverity()) {
-                        case WARNING:
-                            vendorApproval.setErrorMsg(soapResponse.getMessage());
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Info/Warning message: " + soapResponse.getMessage(), logs);
-                        case SUCCESS:
-                            vendorApproval.setTranstat("C");
-                            break;
-                        case ERROR:
-                            vendorApproval.setTranstat("E");
-                            vendorApproval.setErrorMsg(soapResponse.getMessage());
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
-                            break;
-                        default:
-                            break;
-                    }
-                    deltekRequestComplete = true;
-                    supplierStatusCodesDAO.updateGHostVendorStatus(vendorApproval);
-                } catch (Exception ex) {
-                    if(deltekRequestComplete == false) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                "InterfaceTipQaToDeltekService.processAgentVendorApproval Exception(while making soap request): " + ex.getMessage(), logs,
-                                AgentUtil.getStackTraceMessage(ex));
-                    } else {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                "InterfaceTipQaToDeltekService.processAgentVendorApproval Exception(while saving data in TIPQA): " + ex.getMessage(), logs,
-                                AgentUtil.getStackTraceMessage(ex));
-                    }
-                    logger.error(ex);
-                }
+                processSingleVendorApprovalRecord(vendorApproval, agentInfo, logId, logs);
             }
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceTipQaToDeltekService.processAgentVendorApproval Exception: " + e.getMessage(), logs,
                                 AgentUtil.getStackTraceMessage(e));
-            logger.error(e);
+            logger.error("InterfaceTipQaToDeltekService.processAgentVendorApproval Exception ", e);
         } finally {
             agentLog.pushAgentLog(logs, true);
         }
         return response;
+    }
+
+    private void processSingleVendorApprovalRecord(GHostVendorStatus vendorApproval,
+                                                   AgentInfoDTO agentInfo,
+                                                   long logId,
+                                                   List<AgentLogDTO> logs) {
+        boolean deltekRequestComplete = false;
+        try {
+            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateVendorApproval(
+                    vendorApproval.getVNumber(), vendorApproval.getVStatus(), vendorApproval.getHostOrganization(), agentInfo);
+            switch(soapResponse.getSeverity()) {
+                case WARNING:
+                    vendorApproval.setErrorMsg(soapResponse.getMessage());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Info/Warning message: " + soapResponse.getMessage(), logs);
+                case SUCCESS:
+                    vendorApproval.setTranstat("C");
+                    break;
+                case ERROR:
+                    vendorApproval.setTranstat("E");
+                    vendorApproval.setErrorMsg(soapResponse.getMessage());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
+                    break;
+                default:
+                    break;
+            }
+            deltekRequestComplete = true;
+            supplierStatusCodesDAO.updateGHostVendorStatus(vendorApproval);
+        } catch (Exception ex) {
+            if(deltekRequestComplete == false) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceTipQaToDeltekService.processSingleVendorApprovalRecord Exception(while making soap request): " + ex.getMessage(), logs,
+                        AgentUtil.getStackTraceMessage(ex));
+            } else {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceTipQaToDeltekService.processSingleVendorApprovalRecord Exception(while saving data in TIPQA): " + ex.getMessage(), logs,
+                        AgentUtil.getStackTraceMessage(ex));
+            }
+            logger.error("InterfaceTipQaToDeltekService.processSingleVendorApprovalRecord Exception "
+                    + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
+        }
     }
 }

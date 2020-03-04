@@ -1,4 +1,4 @@
-// LINT_TAG 9FDA4FF41BDF1CF4396A65E2BED3FA307F37482C1819FB2F3B4593FE64C1C9A7
+// LINT_TAG 426C1981E20A740AF9260A3BB335D933AC36C16D97AA396750D33C871C466593
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,7 +42,10 @@ public class AgentScheduleExecutor implements Runnable {
 
     @Autowired
     private InterfaceDeltekToTipQaService interfaceDeltekToTipQaService;
-    
+
+    @Autowired
+    private InterfaceTipQaToDeltekService interfaceTipQaToDeltekService;
+
     @Autowired
     private InterfaceCronsService interfaceCronsService;
     
@@ -169,6 +172,9 @@ public class AgentScheduleExecutor implements Runnable {
                 } else if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agent.getMrpType())
                         && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
                     processAgent = new AgentETLScheduler(interfaceTipQaToOracleService, agent, c);
+                } else if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agent.getMrpType())
+                        && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATODELTEK.getValue())) {
+                    processAgent = new AgentETLScheduler(interfaceTipQaToDeltekService, agent, c);
                 } else if(EnumTypes.MRP_TYPE.CRONS.getValue().equals(agent.getMrpType())) {
                     processAgent = new AgentETLScheduler(interfaceCronsService, agent, c);
                 } else if (EnumTypes.MRP_TYPE.REPORTS.getValue().equals(agent.getMrpType())) {
