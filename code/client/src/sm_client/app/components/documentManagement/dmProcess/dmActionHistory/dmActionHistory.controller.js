@@ -1,4 +1,4 @@
-// LINT_TAG FDC79D028E5D986642E871D1C4C7057FE586342FA0165979AF649885C323CC70
+// LINT_TAG 85DD94E3CE94821D1E4D46E6A0E55EFFF886508D633AE9F226BC938669DA4157
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -171,7 +171,7 @@ class dmActionHistoryController extends dmProcessController {
             "businessUnit": this.userData.businessUnit
         };
         this.currentActionHistoryComments = '';
-        this.ncActionHistoryService.getComments( params )
+        this.dmActionHistoryService.getComments( params )
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {

@@ -1,4 +1,4 @@
-// LINT_TAG ACCB651353DBC55522B5CEA0A13D4740C2FED1F18171592746F694463B6E77C0
+// LINT_TAG 40895ED06699BEB32607487A857FBAB8399AA8DA174AA06AA7DFFB9EE65DF9E7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -51,8 +51,10 @@ class SampleAdjustListController extends SampleAdjustController {
         gridConfig.searchPanel = {
             "visible": false
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.autoLevelListData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentRecord == null) {
