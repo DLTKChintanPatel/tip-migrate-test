@@ -427,7 +427,11 @@ public class DMDocumentDAO extends BaseDAO {
             }
         }
         if ( !StringHelper.isNullorEmpty( req.getDocTitle() ) ) {
-            sql.append( " AND (UPPER (D.DOC_TITLE) = :docTitle) \n" );
+            if (req.getDocTitle().contains("%") || req.getDocTitle().contains("_")) {
+                sql.append( " AND (UPPER (D.DOC_TITLE) LIKE :docTitle) \n" );
+            } else {
+                sql.append( " AND (UPPER (D.DOC_TITLE) = :docTitle) \n" );
+            }
         }
         if ( !StringHelper.isNullorEmpty( req.getDmTypeCode() ) ) {
             sql.append( " AND (D.DM_TYPE_CODE = :dmTypeCode) \n" );
