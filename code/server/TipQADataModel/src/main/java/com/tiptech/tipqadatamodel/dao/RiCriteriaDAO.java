@@ -1,4 +1,4 @@
-// LINT_TAG D38897B0AEEC452FDC317411BB2683E4F62D07DCB29B2BFE454C69A26011836E
+// LINT_TAG C352DDDD6C249CD74EC262F1026A182B1D19436E6C0C3AACE988EE56080FD14C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -684,6 +684,45 @@ public class RiCriteriaDAO extends BaseDAO{
         RiCriteria riCriteria = (RiCriteria) query.uniqueResult();
        
         return riCriteria;
+    }
+    
+    public List<RiCriteria> getRiCriteriaForGenericIntf (String critCode, String businessUnit, String partNumber,
+            String partRevision, String supplier, String siteCode, String manufacturer, String poNumber, Long poLine) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        
+        if(!isNullorEmpty(partNumber)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        }
+        
+        if(!isNullorEmpty(partRevision)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
+        }
+        
+        if(!isNullorEmpty(supplier)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplier));
+        }
+        
+        if(!isNullorEmpty(siteCode)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        }
+        
+        if(!isNullorEmpty(manufacturer)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "manufacturer", manufacturer));
+        }
+        
+        if(!isNullorEmpty(poNumber)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        }
+        
+        if(poLine != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
+        }
+        
+        List<RiCriteria> recordList = queryList(RiCriteria.class, conditions);
+        return recordList;
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 2E3D7164375A1703584D9C839FC8EE44BD7F36C37425937DA53B3A4A0F66BA15
+// LINT_TAG F42CC7FA57D88336AC94EA7063668833AF0F4D84FB39618D3F90A229CA9A1A52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,11 +22,13 @@ import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
@@ -805,6 +807,13 @@ public class InterfaceDAO {
                 return GDepartments.class;
             case "Personnel":
                 return TmPersonnel.class;
+            case "SpecificCriteria":
+                // Overwrite setting columns are needed to be populated from IpCriteria and RiCriteria tables.
+                // But current implementation doesn't take columns from 2 tables, so we are taking 
+                // columns from StgSpecificCriteria table. Because Stg table contains columns from both base table
+                return StgSpecificCriteria.class; 
+            case "GtCalibration":
+                return GtCalRecord.class;
             default:
                 return null;
         }
@@ -840,6 +849,10 @@ public class InterfaceDAO {
                 return "DEPT_NUMBER";
             case "Personnel":
                 return "PERSONNEL_ID";
+            case "SpecificCriteria":
+                return "CRIT_SN";
+            case "GtCalibration":
+                return "TOOL_NUM";
             default:
                 return null;
         }
@@ -868,6 +881,24 @@ public class InterfaceDAO {
             switch(agentType){
                 case "Department":
                     ignoredColumns.add("DEPT_NUMBER");
+                    break;
+                    
+                // We need to ignore these fields for Specific Criteria because
+                // we are using STG table for overwrite settings
+                case "SpecificCriteria":
+                    ignoredColumns.add("APPLIES_TO_IP");
+                    ignoredColumns.add("APPLIES_TO_RI");
+                    ignoredColumns.add("ERROR_CODE");
+                    ignoredColumns.add("ERROR_MSG");
+                    ignoredColumns.add("REQUIRE_REVISION");
+                    ignoredColumns.add("STG_SPECIFIC_CRITERIA_ID");
+                    break;
+                case "GtCalibration":
+                    ignoredColumns.add("GTSN");
+                    ignoredColumns.add("TOOL_NUM");
+                    ignoredColumns.add("CALIBRATION_COST");
+                    ignoredColumns.add("GT_CAL_RECORD_PK");
+                    ignoredColumns.add("COMM_REF_NUM");
                     break;
                 default:
                     break;

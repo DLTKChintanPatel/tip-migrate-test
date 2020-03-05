@@ -1,4 +1,4 @@
-// LINT_TAG CAE36E9A52CA7BA30D209ECB1CE251213FE7ECB9065DDD7FCB81E252D6A789A1
+// LINT_TAG 3D6AE398CFD303B1D38914A205B9958FA67532A8120D13BF2BCA228340DC0958
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -211,7 +211,7 @@ public class ReceivingInspectionCodeMaintenanceController {
         SaveDeleteRiSpecCritRequestDTO response = null;
         try {
             if(request.validate()){
-                response = riCodeMaintenanceService.saveUpdateDeleteRiSpecCriteria(request);
+                response = riCodeMaintenanceService.saveUpdateDeleteRiSpecCriteria(request, false);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);

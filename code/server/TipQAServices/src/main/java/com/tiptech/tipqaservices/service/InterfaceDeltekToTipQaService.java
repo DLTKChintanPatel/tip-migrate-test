@@ -1,4 +1,4 @@
-// LINT_TAG 4B42425639827B39AC9B0F75F790CB3176A7A1368E6D4CFBFFC303349905FD0F
+// LINT_TAG 180E2929391D559AB0C9CF259BE21E7801E8968D776D6525DD49DE3F3808376C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1799,15 +1799,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
 
-            Date lastRan = null;
-            Date hostRecordDate = null;
-            Date currentDate = null;
-
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT");
-            lastRan = hostDateObj.getDateModified();
-
-            SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
             if(agentOptions.companyID.isEmpty()) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor filter 'companyID' is empty");
@@ -1815,69 +1806,76 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
 
             String mainViewName = "TIPQA_PROJECT_V";
-            StringBuilder sql = new StringBuilder(1024);
-            sql.append("select * from ");
-            sql.append(mainViewName);
-            sql.append(" WHERE HOST_ORGANIZATION = :hostOrganization ");
-            addOrganizationFilter(agentOptions, sql);
-            if (!isNull(lastRan)) {
-                sql.append(" AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
-            }
+            String projTimeStampName = "PROJECT_PROJ_TIME_STAMP";
+            String abbrvTimeStampName = "PROJECT_ABBRV_TIME_STAMP";
 
+            GHostTableDates hostLastProjTimeStampObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), projTimeStampName);
+            Date lastProjTimeStamp = hostLastProjTimeStampObj.getDateModified();
+            
+            GHostTableDates hostLastAbbrvTimeStampObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), abbrvTimeStampName);
+            Date lastAbbrvTimeStamp = hostLastAbbrvTimeStampObj.getDateModified();
 
-
+            SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            
             if (!isNull(sessionFactoryDeltek)) {
-                Session session = sessionFactoryDeltek.openSession();
+                Date currentProjTimeStamp = null;
+                Date currentAbbrvTimeStamp = null;
+                
                 try {
                     boolean mainViewExists = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
                     if (!mainViewExists) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Project View:" + mainViewName + " is missing");
-                        session.close();
                         return false;
                     }
-                    String lastRanString =  lastRunDateFormat.format(lastRan);
-                    SQLQuery query = session.createSQLQuery(sql.toString());
-                    query.setParameter("hostOrganization", agentOptions.companyID);
-                    setOrganizationFilterParameter(agentOptions,query);
-                    if (!isNull(lastRan)) {
-                        query.setParameter("lastRan", lastRanString);
-                    } else {
-                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    
+                    List<Object[]> hostProjects = interfaceDeltekToTipQaDAO.getHostProject(sessionFactoryDeltek, agentOptions, mainViewName, lastProjTimeStamp, lastAbbrvTimeStamp);
+                    
+                    if (isNull(lastProjTimeStamp)) {
+                        lastProjTimeStamp = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
+                    
+                    if (isNull(lastAbbrvTimeStamp)) {
+                        lastAbbrvTimeStamp = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                     }
 
-                    currentDate = lastRan;
-
-                    List<Object[]> hostProjects = query.list();
+                    currentProjTimeStamp = lastProjTimeStamp;
+                    currentAbbrvTimeStamp = lastAbbrvTimeStamp;
+                    
                     for (Object[] queryResult : hostProjects) {
-                        hostRecordDate = (Date) queryResult[0];
-                        String project = (String) queryResult[3];
+                        Date hostAbbrvTimeStamp = (Date) queryResult[0];
+                        Date hostProjTimeStamp = (Date) queryResult[1];
+                        String project = (String) queryResult[2];
+                        
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Project record: " + project, logs);
+                        
                         StgProject stgProject = new StgProject();
                         stgProject.setTransType("A");
                         stgProject.setrStatus("A");
                         stgProject.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgProject.setHostOrganization(queryResult[7].toString());
+                        stgProject.setHostOrganization(queryResult[5].toString());
                         stgProject.setHostLastImportDate(dateUtils.getDateTime());
                         stgProject.setHostMrpType(agentInfo.getMrpType());
-                        stgProject.setHostLastModifiedDate(hostRecordDate);
-
+                        stgProject.setHostLastModifiedDate(hostProjTimeStamp);
                         stgProject.setProject(project);
-                        stgProject.setContract((String) queryResult[4]);
-                        stgProject.setPriorityRating((String) queryResult[5]);
-                        stgProject.setProjectDesc((String) queryResult[8]);
-
+                        stgProject.setContract((String) queryResult[3]);
+                        stgProject.setPriorityRating((String) queryResult[4]);
+                        stgProject.setProjectDesc((String) queryResult[6]);
                         stgProject.setUseProjMrbAppr("F");
 
                         response = stgProjectDAO.saveProject(stgProject, true, logId, agentInfo, logs);
-                        if (hostRecordDate.after(currentDate)) {
-                            currentDate = hostRecordDate;
+                        
+                        if (hostProjTimeStamp.after(currentProjTimeStamp)) {
+                            currentProjTimeStamp = hostProjTimeStamp;
                         }
-
+                        
+                        if (hostAbbrvTimeStamp.after(currentAbbrvTimeStamp)) {
+                            currentAbbrvTimeStamp = hostAbbrvTimeStamp;
+                        }
                     }
                 } finally {
-                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                    session.close();
+                    interfaceDAO.setAgentHostTableDate(hostLastProjTimeStampObj, currentProjTimeStamp, lastProjTimeStamp);
+                    interfaceDAO.setAgentHostTableDate(hostLastAbbrvTimeStampObj, currentAbbrvTimeStamp, lastAbbrvTimeStamp);
                 }
             }
         }

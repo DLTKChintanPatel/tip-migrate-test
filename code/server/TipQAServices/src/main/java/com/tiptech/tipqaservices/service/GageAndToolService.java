@@ -1,4 +1,4 @@
-// LINT_TAG B2EBF293FFB7D2152BDD46D8D4FAA1CB730159639A862A00BBD4E45C69AAA49
+// LINT_TAG F0A8851A0FDEAE59226EE557F7C4C24A9215A3F86DC5785C8CC4CF3666EA11C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3100,7 +3100,15 @@ public class GageAndToolService {
     public GtProcessResponseDTO saveUpdateGtProcess(SaveUpdateGtProcessRequestDTO req) throws Exception {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getAssetNumber());
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
+        boolean isFromInterface = req.getProcessInit().isFromInterface();
+        List<String> businessUnitList = new ArrayList<>();
+        if(isFromInterface){
+            // UserInfo not available in agent
+            businessUnitList = businessUnitService.getBusinessUnitList(gtMaster.getBusinessUnit());
+        }
+        else{
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
+        }
         logger.info("saveUpdateGtProcess: Get GT Master and BU");
         //generate toolCriteria a num results - on init find criteria else check for newly created
         GtCalRecord calRecord = new GtCalRecord();
@@ -3130,7 +3138,7 @@ public class GageAndToolService {
         if(!isNull(req.getGtCalRecord()) && req.getGtCalRecord().getGtsn() > 0){
             GtCalRecord reqCal = req.getGtCalRecord();
             reqCal.setDateModified(dateUtils.getCurrentDBDate());
-            reqCal.setWhoModified(userInfo.getLoginId());
+            reqCal.setWhoModified(req.getProcessInit().isFromInterface() ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
             logger.info("saveUpdateGtProcess: saveUpdateGtCalRecord start");
             gtCalRecordDAO.saveUpdateGtCalRecord(reqCal);
             logger.info("saveUpdateGtProcess: saveUpdateGtCalRecord end");
@@ -3296,7 +3304,7 @@ public class GageAndToolService {
     
     private GtCalRecord generateGtCalRecord(GtMaster gtMaster, GtProcessInitDTO initObject) throws Exception {
         GtCalRecord gtCalRecord = new GtCalRecord();
-        
+        String loginId = initObject.isFromInterface() ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId();
         logger.info("saveUpdateGtProcess: CalType: "+initObject.getCalType());
         //pmToolCriteria
         if(("P").equals(initObject.getCalType())){
@@ -3307,7 +3315,7 @@ public class GageAndToolService {
                 logger.info("saveUpdateGtProcess: Create GtCalRecord");
                 String supplier = "E".equalsIgnoreCase(gtMaster.getCalIntOrExt()) ? gtMaster.getVNumber() : "";
                 String siteCode = "E".equalsIgnoreCase(gtMaster.getCalIntOrExt()) ? gtMaster.getSiteCode() : "";
-                gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum(), siteCode, supplier);
+                gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), loginId, loginId, dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum(), siteCode, supplier);
                 //preview criteria
                 List<GtCriteriaDTO> calList = initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, true);
                 if(calList.size() <= 0){
@@ -3327,26 +3335,26 @@ public class GageAndToolService {
             logger.info("saveUpdateGtProcess: CalType: "+initObject.getCalType());
             String supplier = "E".equalsIgnoreCase(gtMaster.getCalIntOrExt()) ? gtMaster.getVNumber() : "";
             String siteCode = "E".equalsIgnoreCase(gtMaster.getCalIntOrExt()) ? gtMaster.getSiteCode() : "";
-            gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum(), siteCode, supplier);
+            gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), loginId, loginId, dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum(), siteCode, supplier);
             gtCalRecord.setCalDueDate(gtMaster.getCalDueDate());
             logger.info("saveUpdateGtProcess: Create GtCalRecord");
-            List<GtCriteriaDTO> calList =  initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), true);
+            List<GtCriteriaDTO> calList =  initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), true, initObject.isFromInterface());
             if(calList.size() <= 0){
                 gtCalRecord = null;
                 return gtCalRecord;
             }
             
             gtCalRecord.setDateModified(dateUtils.getCurrentDBDate());
-            gtCalRecord.setWhoModified(userInfo.getLoginId());
+            gtCalRecord.setWhoModified(loginId);
             
             gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
             logger.info("saveUpdateGtProcess: initiateGtCalToolCriteria starts");
-            initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), false);
+            initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), false, initObject.isFromInterface());
             logger.info("saveUpdateGtProcess: initiateGtCalToolCriteria ends");
             //update GtMaster.CalStatus
             gtMaster.setCalStatus("S");
             gtMaster.setDateModified(dateUtils.getCurrentDBDate());
-            gtMaster.setWhoModified(userInfo.getLoginId());
+            gtMaster.setWhoModified(loginId);
             gtProcessDAO.saveOrUpdate(gtMaster);
             
         }
@@ -3489,9 +3497,16 @@ public class GageAndToolService {
         
     }
     
-    private List<GtCriteriaDTO> initiateGtCalToolCriteria(GtCalRecord gtCalRecord, GtMaster gtMaster, String toolsType, boolean isPreviewCrit) throws Exception {
+    private List<GtCriteriaDTO> initiateGtCalToolCriteria(GtCalRecord gtCalRecord, GtMaster gtMaster, String toolsType, boolean isPreviewCrit, boolean isFromInterface) throws Exception {
         List<GtCriteriaDTO> criteriaList = new ArrayList<>();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        if(isFromInterface){
+            // UserInfo not available in agent
+            businessUnitList = businessUnitService.getBusinessUnitList(gtMaster.getBusinessUnit());
+        }
+        else{
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
+        }
         //get common criteria list
         List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(businessUnitList, gtMaster.getCommRefNum());
         logger.info("saveUpdateGtProcess: comCritList size: "+ comCritList.size());
@@ -4446,7 +4461,7 @@ public class GageAndToolService {
         //calibration
         if(("C").equals(req.getCalType())){
             gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum(), gtMaster.getSiteCode(), gtMaster.getVNumber());        
-            criteriaList = initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), true);
+            criteriaList = initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), true, false);
         }
         resp.setGtPreviewCriteria(criteriaList);
         return resp;

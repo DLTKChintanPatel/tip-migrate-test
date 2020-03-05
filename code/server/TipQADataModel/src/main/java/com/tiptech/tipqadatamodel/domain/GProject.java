@@ -1,4 +1,4 @@
-// LINT_TAG 397A1475B4ECFA8FBAD0EF04F5528AE4746B95C73F91C7993E3A9CA064B73AF8
+// LINT_TAG B37F5A0FBC8B11093741E4442A66EDF77993238C048E5132BCACC8EC60764951
 package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -28,9 +28,9 @@ public class GProject extends StgMasterBase {
     private Date dateModified;
     
     
-    public GProject(long gProjectPK, long hostProjectId, String project, String projectDesc, long taskId, String taskNumber, String taskName, String contract, String contractType, String priorityRating, String appliesToFracas, String whoModified, Date dateModified, String businessUnit, String transType, String rStatus, int errorCode, String errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType) throws SQLException {
+    public GProject(long gProjectPK, Long hostProjectId, String project, String projectDesc, long taskId, String taskNumber, String taskName, String contract, String contractType, String priorityRating, String appliesToFracas, String whoModified, Date dateModified, String businessUnit, String transType, String rStatus, int errorCode, String errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType) throws SQLException {
         this.gProjectPK = gProjectPK;
-        this.hostProjectId = hostProjectId;
+        this.hostProjectId = hostProjectId == null ? 0 : hostProjectId;
         this.project = project;
         this.projectDesc = projectDesc;
         this.taskId = taskId;
@@ -56,6 +56,7 @@ public class GProject extends StgMasterBase {
     
     public GProject(){
         super();
+        this.hostProjectId = 0;
     }
     
     
@@ -71,8 +72,8 @@ public class GProject extends StgMasterBase {
         return hostProjectId;
     }
 
-    public void setHostProjectId(long hostProjectId) {
-        this.hostProjectId = hostProjectId;
+    public void setHostProjectId(Long hostProjectId) {
+        this.hostProjectId = hostProjectId == null ? 0 : hostProjectId;
     }
 
     public String getProject() {

@@ -9705,3 +9705,7 @@ INACTIVE_PERSONNEL_CLASS=An inactive Personnel Class record exists. Please re-en
 MRB_REVISION = MRB Revision
 FIND_MANUFACTURING_PLAN = Find Manufacturing Plan
 COMMON_STOCK_PLANNING_GROUP = Common Stock Planning Group
+GT_CAL_RECORD = GT Calibration Record
+GT_MASTER_MISSING_GT_CAL_AGENT = GT Master missing for Calibration Tool Number
+GT_CALIBRATION_ALREADY_INITIATED = Calibration is already started for this Tool Number (TOOL NUMBER: %s ). Cannot insert record.
+

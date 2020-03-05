@@ -1,4 +1,4 @@
-// LINT_TAG F4FD79EA313FE05D9F03D085E374EA147034BA4EBF76C59A006EFF115B7D5EF1
+// LINT_TAG 9A9A442206805232041E927E393330448B6DDFBB6A4F551B5363BD02BB42FF6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
+import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
@@ -44,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
+import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
@@ -640,6 +642,14 @@ public class InterfaceService {
                 columnsSet1 = getAgentMaintenanceGridColumns(StgReceiverStock.class, "receiverStock");
                 classes.add(columnsSet1);
                 break;
+            case "SpecificCriteria":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgSpecificCriteria.class, "specificCriteria");
+                classes.add(columnsSet1);
+                break;
+            case "GtCalibration":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgGtCalRecord.class, "gtCalibration");
+                classes.add(columnsSet1);
+                break;
             //OutBound Agents
             case "ASLOut":
                 columnsSet1 = getAgentMaintenanceGridColumns(GHostVendorPartStatus.class,"vendorPartStatus");
@@ -1159,7 +1169,16 @@ public class InterfaceService {
                     }
                 };
                 break;
-
+            case "specificCriteria":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
 
             default:
                 ignoredColumns = new ArrayList();
@@ -1465,6 +1484,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "specificCriteria":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("stgSpecificCriteriaId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
             case "lotTransactions":
                 nonEditableColumns = new ArrayList() {
                     {
@@ -1508,7 +1536,16 @@ public class InterfaceService {
                     }
                 };
                 break;
-
+            case "gtCalibration":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("stgGtCalRecordPk");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+                
             default:
                 nonEditableColumns = new ArrayList();
                 break;
@@ -1818,6 +1855,14 @@ public class InterfaceService {
                     List<StgReceiverStock> stgReceiverStockData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgReceiverStock.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setStgReceiverStockData(stgReceiverStockData);
                     break;
+                case "SpecificCriteria": 
+                    List<StgSpecificCriteria> stgSpecificCriteriaData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSpecificCriteria.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setStgSpecificCriteriaData(stgSpecificCriteriaData);
+                    break;
+                case "GtCalibration":
+                    List<StgGtCalRecord> stgGtCalRecordData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGtCalRecord.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setStgGtCalRecordData(stgGtCalRecordData);
+                    break;
                 default:
                     break;
             }
@@ -1919,6 +1964,12 @@ public class InterfaceService {
                 case "MaterialTransactions":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransDispData());
+                    break;
+                case "SpecificCriteria":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgSpecificCriteriaData());
+                    break;
+                case "GtCalibration":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgGtCalRecordData());
                     break;
                 default:
                     break;

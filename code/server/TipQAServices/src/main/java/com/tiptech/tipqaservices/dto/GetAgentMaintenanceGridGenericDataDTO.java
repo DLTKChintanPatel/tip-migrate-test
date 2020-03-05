@@ -1,4 +1,4 @@
-// LINT_TAG D60B78B4F46792823E1D2EF098408F1D6E81154B9860B14F2C3FB300652BBA70
+// LINT_TAG 2711F81385B1EC9F59C712406D3355570EC03059AD43636A4A13C99DED688E16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
+import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
@@ -34,6 +35,7 @@ import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
+import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
@@ -77,7 +79,9 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgReceiverDates> stgReceiverDatesData;
     private List<StgReceiverStock> stgReceiverStockData;
     private List<StgWorkCenter> stgWorkCenterData;
+    private List<StgGtCalRecord> stgGtCalRecordData;
     
+    private List<StgSpecificCriteria> stgSpecificCriteriaData;
     
     //Outbound agent data
     private List<GHostVendorPartStatus> gHostVendorPartStatusData;
@@ -358,4 +362,20 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     public void setStgWorkCenterData(List<StgWorkCenter> stgWorkCenterData) {
         this.stgWorkCenterData = stgWorkCenterData;
     }
+
+    public List<StgSpecificCriteria> getStgSpecificCriteriaData() {
+        return stgSpecificCriteriaData;
+    }
+
+    public void setStgSpecificCriteriaData(List<StgSpecificCriteria> stgSpecificCriteriaData) {
+        this.stgSpecificCriteriaData = stgSpecificCriteriaData;
+    }     
+
+    public List<StgGtCalRecord> getStgGtCalRecordData() {
+        return stgGtCalRecordData;
+    }
+
+    public void setStgGtCalRecordData(List<StgGtCalRecord> stgGtCalRecordData) {
+        this.stgGtCalRecordData = stgGtCalRecordData;
+    }  
 }
