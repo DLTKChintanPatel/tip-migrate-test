@@ -1003,7 +1003,8 @@ public class GageAndToolService {
                     response.setMessage("GT_MASTER_RECORD_NOT_FOUND");
                     return response;
                 } else {
-                    Set<String> names = PropertyHelper.getNullPropertyNamesSet(req);
+//                    Set<String> names = PropertyHelper.getNullPropertyNamesSet(req);
+                    Set<String> names = new HashSet<>();
                     names.add("gtMasterPk");
                     names.add("toolNum");
                     names.add("businessUnit");
