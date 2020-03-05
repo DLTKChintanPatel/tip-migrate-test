@@ -1,4 +1,4 @@
-// LINT_TAG A6B73EB35C7C675A6968F3C35C0D86C26389EF93DCFE3D0BC13FB54FD05A1111
+// LINT_TAG 583B02246DB188CDFE96A88B34AD51293B6D20B504418A473773BDB40E03648A
 'use strict';
 import $log from 'hlog';
 import ProcessCodeController from '../processCode.controller';
@@ -48,8 +48,10 @@ class ProcessCodeListController extends ProcessCodeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {

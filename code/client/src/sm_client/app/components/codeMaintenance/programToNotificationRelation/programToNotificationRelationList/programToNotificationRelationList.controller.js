@@ -1,4 +1,4 @@
-// LINT_TAG 28F5034B095C76545777EE4EF512F8CAD1B377E9898F3213862E44D5B747D0C2
+// LINT_TAG 8C13BF2D47CC115D6711940706294527851BA40D87B29F448E914EFC7E4B7852
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -60,7 +60,11 @@ class programToNotificationRelationListController extends programToNotificationR
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            e.component.beginUpdate();
+            superOnContentReady(e, true);
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && self.domain.selectedProgram == null) {
@@ -75,6 +79,7 @@ class programToNotificationRelationListController extends programToNotificationR
                 self.domain.selectedProgram = self.domain.programCodeList[self.domain.programCodeList.indexOf(self.domain.selectedProgram)];
                 //}
             }
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);

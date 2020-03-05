@@ -1,4 +1,4 @@
-// LINT_TAG 66E44AA186188D42E2A1484669A8A73E7676D78D4138068E5BF3DA5EFD9DE01
+// LINT_TAG 1D4205A546ABBCE36C8C7D98AFFD8CE9120FBBF583C475823C5CB68B98E7FF28
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -180,7 +180,7 @@ class dmCategoryController extends dmTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.domain.dmType.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                        if (self.domain.dmType.businessUnit == self.userData.businessUnit && !self.isScreenReadOnlyGrid) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openDmCategoryFormView(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -198,7 +198,7 @@ class dmCategoryController extends dmTypeController {
                                     this.dataChangedInGrid();
                                 }
                             });
-                        if (self.domain.dmType.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                        if (self.domain.dmType.businessUnit == self.userData.businessUnit && !self.isScreenReadOnlyGrid) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openDmCategoryFormView(${options.rowIndex})">`;

@@ -1,4 +1,4 @@
-// LINT_TAG 9EBC998D39CCD8A35398BADBD0FA859DD926D2CA760DBD532D1B20E866449D25
+// LINT_TAG 65AC38EC22358F4CB6E92167549DE13C7942D6AC37179F4EA184D4FB01556C6
 'use strict';
 import $log from 'hlog';
 import ProgramCodeController from '../programCode.controller';
@@ -48,8 +48,10 @@ class ProgramCodeListController extends ProgramCodeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {

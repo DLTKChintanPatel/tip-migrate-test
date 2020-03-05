@@ -1,4 +1,4 @@
-// LINT_TAG 11FCD88C52A0DD2F3CD7F9949A2E67C9C06A0DFECE3715D6A25DC4DB0F2EF833
+// LINT_TAG D19332D2CF3313545DDFF046134E2F8983DAABC9B7A7058E485D305C4301D21B
 'use strict';
 import $log from 'hlog';
 import ProductSubgroupController from '../productSubgroup.controller';
@@ -48,8 +48,10 @@ class ProductSubgroupListController extends ProductSubgroupController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {

@@ -1,4 +1,4 @@
-// LINT_TAG 67AD4265A6D81D8A2FFD037D0097900895AF6BE24DB8A7FCE1567FA8F9DD3F2
+// LINT_TAG 1988F9E5AB6B9CCE2BBFF762C601834F1472169A5A3FCF6752F61F90A3C9ABA5
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -658,6 +658,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {

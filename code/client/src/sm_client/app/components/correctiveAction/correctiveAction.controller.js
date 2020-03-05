@@ -1,4 +1,4 @@
-// LINT_TAG 931FB50B6C8BD7922F3B649E4A620AF1B244A2F6360FE100950B678ED71F2CC2
+// LINT_TAG 3AD0C92CE688C1220529FE5AE51F6D20570F10593CB4D607597DE25E04448654
 import * as dx from 'DevExpress';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -50,6 +50,7 @@ class CorrectiveActionController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.getSubscriptionIdentifiers();
         this.domain.pwadminLoaded = this.getPwadmin();
+        this.domain.userHasViewAccessCaType = this.getUserHasViewAccess(this);
         this.setReassignButton();
 
         if ( !this.vari ) {
@@ -74,6 +75,10 @@ class CorrectiveActionController extends ComponentController {
                 this.springlogout();
             }
         } );
+    }
+
+    getUserHasViewAccess(thisScope) {
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.CAfrmCaType416) && thisScope.userData.menuAccessMap.CAfrmCaType416.accessType == 'V');
     }
 
     /**Load custom element in screen */

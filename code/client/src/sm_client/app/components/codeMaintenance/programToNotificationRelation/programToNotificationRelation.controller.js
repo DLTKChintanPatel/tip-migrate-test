@@ -1,4 +1,4 @@
-// LINT_TAG 5CA5A5E21EE231424DC4E4DB8E6E21484B6AD8982BE38ABA279DCEEBF73C0A8C
+// LINT_TAG A63A111686770147836F0F8F51F0E78C081BF0FA846F22321DCCAACA1EF1686E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,9 +15,9 @@ class ProgramToNotificationRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        // if ( this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType ) {
-        //     this.domain.screenIsViewOnly = true;
-        // }
+        if ( this.userData.menuAccessMap.GTfrmGtProgramToLogin476.accessType == "V" || !this.userData.menuAccessMap.GTfrmGtProgramToLogin476.accessType ) {
+            this.domain.screenIsViewOnly = true;
+        }
     }
 
     getProgramData(programData, onClick) {
@@ -25,7 +25,7 @@ class ProgramToNotificationRelationController extends ComponentController {
             programData.programCode &&
             programData.businessUnit) {
             let params = {
-                "businessUnit": programData.businessUnit,
+                "businessUnit": this.userData.businessUnit,
                 "programCode":  programData.programCode,
             };
             this.dataService.getProgramToLoginRelList(params)

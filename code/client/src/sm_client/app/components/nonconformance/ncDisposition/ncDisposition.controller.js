@@ -1,4 +1,4 @@
-// LINT_TAG FF23C40519145DE3EC3B7F1B564073D685921B5309B76747F795C8A2226D69F3
+// LINT_TAG E0432D45A9ABAAF2AC63B8FA1FE8CE484132CED4E4E384384165B5E8345DEC51
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -68,6 +68,7 @@ class ncDispositionController extends NonconformanceController {
         this.fromNCList = $stateParams.linkFromNCList;
         this.ipStateData = $stateParams.ipStateData;
         this.currentNumber = $stateParams.currentNumber;
+        this.ncsn = $stateParams.ncsn;
         this.dispositionManagerIsIncomplete = true;
         this.ncDescriptionMemoIsReadOnly = true;
         this.actionNeededMemoIsReadOnly = true;
@@ -177,6 +178,29 @@ class ncDispositionController extends NonconformanceController {
     }
 
     loadData ( self ) {
+        if (this.ncsn) {
+            let request = {
+                "loginId":        this.userData.loginId,
+                "businessUnit":   this.userData.businessUnit,
+                "ncsn":           this.ncsn,
+                "isNcViewOnly":   false,
+                "securityGroups": this.userData.securityGroups,
+            };
+            this.ncDispositionService.getNcRecord(request)
+                .then(data => {
+                    if (!data.message || data.messageType === 'INFO') {
+                        this.domain.setNcData(data);
+                        this.ncData = this.domain.getNcData();
+                        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                        this.domain.setNcType(this.ncType);
+                        this.domain.ncTypeObject = this.ncType;
+                        this.ncRecord = this.ncData.ncRecord;
+                        super.setHeaderInfo( this.ncRecord, this.parentScope );
+                        this.updateWithNcRecord(self.ncRecord); // TESTING THIS
+                    }
+                });
+        }
+
         // No need to check where it came from, ncList always loads current record
         self.dataLoading = true;
         // if(this.dataService.childNcCreating != undefined && !this.dataService.childNcCreating){
@@ -993,6 +1017,7 @@ class ncDispositionController extends NonconformanceController {
         } else {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessNcType;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;

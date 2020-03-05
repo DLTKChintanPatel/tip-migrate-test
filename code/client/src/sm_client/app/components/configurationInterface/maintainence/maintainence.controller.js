@@ -1,4 +1,4 @@
-// LINT_TAG 26BED3E2F496A02934C21A4913FB71B2CF345F17E36D0240A24A5E4C44B31D3E
+// LINT_TAG 848CE36BCCECC0B4A436E16016E123B4DCD2FA339C452C245F1B78BD898C20CF
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -117,10 +117,13 @@ class maintainenceController extends configurationInterface {
     distributeAgentGridData(agentGridData) {
         this.agentMaintenanceGrid = {};
         let agentType = this.queryData.agentType;
+        let boundType = this.getBoundType();
         switch (agentType) {
             case "ASL":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgAslStatusData ? agentGridData.stgAslStatusData : [];
-                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgAslData ? agentGridData.stgAslData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgAslData ? agentGridData.stgAslData : [];
+                if (this.queryData.mrpType === "ORACLE") {
+                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgAslStatusData ? agentGridData.stgAslStatusData : [];
+                }
                 break;
             case "BOM":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgBomUpperData ? agentGridData.stgBomUpperData : [];
@@ -136,7 +139,9 @@ class maintainenceController extends configurationInterface {
             case "Customer":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgCustomerData ? agentGridData.stgCustomerData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgCustomerSitesData ? agentGridData.stgCustomerSitesData : [];
-                this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgCustomerSiteContactsData ? agentGridData.stgCustomerSiteContactsData : [];
+                if (this.queryData.mrpType === "ORACLE" || this.queryData.mrpType === "TIPQA") {
+                    this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgCustomerSiteContactsData ? agentGridData.stgCustomerSiteContactsData : [];
+                }
                 break;
             case "Department":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgDepartmentsData ? agentGridData.stgDepartmentsData : [];
@@ -177,6 +182,9 @@ class maintainenceController extends configurationInterface {
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgVendorData ? agentGridData.stgVendorData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgVendorSitesData ? agentGridData.stgVendorSitesData : [];
                 break;
+            case "WorkCenter":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgWorkCenterData ? agentGridData.stgWorkCenterData : [];
+                break;
             case "WorkOrder":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgWorkOrderData ? agentGridData.stgWorkOrderData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgWorkOrderRouteHeaderData ? agentGridData.stgWorkOrderRouteHeaderData : [];
@@ -198,16 +206,18 @@ class maintainenceController extends configurationInterface {
                     : [];
                 this.agentMaintenanceGrid[
                     this.agentGrids[1].grid
-                ] = agentGridData.gHostTransDispData
-                    ? agentGridData.gHostTransDispData
-                    : [];
+                ] = agentGridData.gHostTransDispData ||  [];
                 break;
             case "Operation":
-                this.agentMaintenanceGrid[
-                    this.agentGrids[0].grid
-                ] = agentGridData.gHostTransData
-                    ? agentGridData.gHostTransData
-                    : [];
+                if (boundType === "out") {
+                    this.agentMaintenanceGrid[
+                        this.agentGrids[0].grid
+                    ] = agentGridData.gHostTransData
+                        ? agentGridData.gHostTransData
+                        : [];
+                } else {
+                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
+                }
                 break;
 
             default:
@@ -222,7 +232,9 @@ class maintainenceController extends configurationInterface {
         }
         let params = {
             "agentType":    this.queryData.agentType,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "hostMrpType":  this.queryData.mrpType,
+            "boundType":    this.getBoundType(),
         };
         this.dataService.getAgentMaintenanceGridColumns(params).then(data => {
             let message = data.data.message;
@@ -266,7 +278,9 @@ class maintainenceController extends configurationInterface {
                 "enabled": false
             };
         }
-
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
         let self = this;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
@@ -290,39 +304,33 @@ class maintainenceController extends configurationInterface {
         };
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
-                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
+                //e.component.selectRowsByIndexes([ e.row.dataIndex ]);
             }
         };
         return gridConfig;
     }
 
+    getBoundType() {
+        let interfaceType = this.queryData.interfaceType ? this.queryData.interfaceType : "";
+        if (interfaceType.includes("QATO")) {
+            return "out";
+        } else if (interfaceType.includes("TOQA")) {
+            return "in";
+        }
+    }
+
     getAgentGridComponents() {
         let agentType = this.queryData ? this.queryData.agentType : "";
+
         this.agentGrids = [];
         this.gridAgentMaintenanceContainer = {};
         this.gridAgentMaintenanceConfig = {};
         this.arrayOfGridColumns = {};
         this.agentGridDataBackup = {};
-        if (
-            agentType == "ASLOut" ||
-            agentType == "ReceiverOut" ||
-            agentType == "MaterialTransactions" ||
-            agentType == "Operation"
-        ) {
-            this.boundType = "out";
-        } else {
-            this.boundType = "in";
-        }
+        this.boundType = this.getBoundType();
         let agent;
         switch (agentType) {
             case "ASL":
-                agent = {
-                    "grid": "aslStatus"
-                };
-                this.agentGrids.push(agent);
-                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
-                this.arrayOfGridColumns[agent.grid] = [];
-                this.gridLabel[agent.grid] = this.vari[0].ASL_STATUS;
                 agent = {
                     "grid": "asl"
                 };
@@ -330,6 +338,15 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].ASL;
+                if (this.queryData.mrpType === "ORACLE") {
+                    agent = {
+                        "grid": "aslStatus"
+                    };
+                    this.agentGrids.push(agent);
+                    this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                    this.arrayOfGridColumns[agent.grid] = [];
+                    this.gridLabel[agent.grid] = this.vari[0].ASL_STATUS;
+                }
                 break;
             case "BOM":
                 agent = {
@@ -380,13 +397,15 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].CUSTOMER_SITES;
-                agent = {
-                    "grid": "customerSiteContacts"
-                };
-                this.agentGrids.push(agent);
-                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
-                this.arrayOfGridColumns[agent.grid] = [];
-                this.gridLabel[agent.grid] = this.vari[0].CUSTOMER_SITE_CONTACTS;
+                if (this.queryData.mrpType === "ORACLE" || this.queryData.mrpType === "TIPQA") {
+                    agent = {
+                        "grid": "customerSiteContacts"
+                    };
+                    this.agentGrids.push(agent);
+                    this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                    this.arrayOfGridColumns[agent.grid] = [];
+                    this.gridLabel[agent.grid] = this.vari[0].CUSTOMER_SITE_CONTACTS;
+                }
                 break;
             case "Department":
                 agent = {
@@ -529,6 +548,15 @@ class maintainenceController extends configurationInterface {
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].VENDOR_SITES;
                 break;
+            case "WorkCenter":
+                agent = {
+                    "grid": "workCenter"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].WORK_CENTER;
+                break;
             case "WorkOrder":
                 agent = {
                     "grid": "workOrder"
@@ -601,14 +629,25 @@ class maintainenceController extends configurationInterface {
                 this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION_DISPLAY;
                 break;
             case "Operation":
-                agent = {
-                    "grid": "gHostTrans"
-                };
-                this.agentGrids.push(agent);
-                this.gridAgentMaintenanceContainer[agent.grid] =
-                    this.basicGridContainerName + agent.grid;
-                this.arrayOfGridColumns[agent.grid] = [];
-                this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION;
+                if (this.boundType === "out") {
+                    agent = {
+                        "grid": "gHostTrans"
+                    };
+                    this.agentGrids.push(agent);
+                    this.gridAgentMaintenanceContainer[agent.grid] =
+                        this.basicGridContainerName + agent.grid;
+                    this.arrayOfGridColumns[agent.grid] = [];
+                    this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION;
+                } else {
+                    agent = {
+                        "grid": "operation"
+                    };
+                    this.agentGrids.push(agent);
+                    this.gridAgentMaintenanceContainer[agent.grid] =
+                        this.basicGridContainerName + agent.grid;
+                    this.arrayOfGridColumns[agent.grid] = [];
+                    this.gridLabel[agent.grid] = this.vari[0].OPERATION;
+                }
                 break;
             default:
                 break;
@@ -666,10 +705,13 @@ class maintainenceController extends configurationInterface {
             }
             toBeSavedOrUpdatedRows.push(rows);
         }
+        let boundType = this.getBoundType();
         switch (this.queryData.agentType) {
             case "ASL":
-                saveRequest.stgAslStatusData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgAslData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgAslData = toBeSavedOrUpdatedRows[0];
+                if (this.queryData.mrpType === "ORACLE") {
+                    saveRequest.stgAslStatusData = toBeSavedOrUpdatedRows[1];
+                }
                 break;
             case "BOM":
                 saveRequest.stgBomUpperData = toBeSavedOrUpdatedRows[0];
@@ -684,7 +726,9 @@ class maintainenceController extends configurationInterface {
             case "Customer":
                 saveRequest.stgCustomerData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgCustomerSitesData = toBeSavedOrUpdatedRows[1];
-                saveRequest.stgCustomerSiteContactsData = toBeSavedOrUpdatedRows[2];
+                if (this.queryData.mrpType === "ORACLE" || this.queryData.mrpType === "TIPQA" ) {
+                    saveRequest.stgCustomerSiteContactsData = toBeSavedOrUpdatedRows[2];
+                }
                 break;
             case "Department":
                 saveRequest.stgDepartmentsData = toBeSavedOrUpdatedRows[0];
@@ -722,6 +766,9 @@ class maintainenceController extends configurationInterface {
                 saveRequest.stgVendorData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgVendorSitesData = toBeSavedOrUpdatedRows[1];
                 break;
+            case "WorkCenter":
+                saveRequest.stgWorkCenterData = toBeSavedOrUpdatedRows[0];
+                break;
             case "WorkOrder":
                 saveRequest.stgWorkOrderData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgWorkOrderOperationSteps = toBeSavedOrUpdatedRows[1];
@@ -739,7 +786,11 @@ class maintainenceController extends configurationInterface {
                 saveRequest.gHostTransDispData = toBeSavedOrUpdatedRows[1];
                 break;
             case "Operation":
-                saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
+                if (boundType === "out") {
+                    saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
+                } else {
+                    saveRequest.stgOperationData = toBeSavedOrUpdatedRows[0];
+                }
                 break;
             case "ReceiverStock":
                 saveRequest.stgReceiverStockData = toBeSavedOrUpdatedRows[0];

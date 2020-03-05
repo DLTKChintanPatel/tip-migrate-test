@@ -1,4 +1,4 @@
-// LINT_TAG 56AB6D1864913418139390696F16083CB2162211AD3D36DB15D1839E905083F4
+// LINT_TAG E55D75402169B864A260E85672B9BEEEA8C6CAA477A6622B1D871303402640B5
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -48,13 +48,13 @@ class dmProcessController extends ComponentController {
         this.inputElem = null;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        //this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? false : true );
+        this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
         if ( !this.domain.getPwadmin() ) {
             this.getPwadmin();
         } else {
             this.pwAdmin = this.domain.getPwadmin();
         }
-
+        this.domain.userHasViewAccessDmType = this.getUserHasViewAccess(this);
         this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
 
         let self = this;
@@ -85,6 +85,10 @@ class dmProcessController extends ComponentController {
                     this.pwAdmin = this.domain.getPwadmin();
                 }
             } );
+    }
+
+    getUserHasViewAccess(thisScope) {
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.DMfrmDmType651) && thisScope.userData.menuAccessMap.DMfrmDmType651.accessType == 'V');
     }
 
     warningClickOk () {
@@ -344,7 +348,7 @@ class dmProcessController extends ComponentController {
                 this.createDm.dmTypeCode = sessionVar.dmType;
                 this.createDm.type = sessionVar.type;
                 if (sessionVar.enableRev === "T") {
-                    this.createDm.docRev = sessionVar.enableRev;
+                    this.createDm.docRev = sessionVar.initalRev;
                     this.yesAction = () => {
                         angular.element('#warningMessYesNoDm').modal('hide');
                         this.selectFiles();
@@ -959,7 +963,7 @@ class dmProcessController extends ComponentController {
                             let warningMessage = data.data.message;
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.domain.screenViewOnly = false;
+                            this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
                         }
                         self.domain.setDmData(data.data);
                         // defer.resolve();
@@ -1677,6 +1681,10 @@ class dmProcessController extends ComponentController {
         textArea.select();
         document.execCommand("copy");
         document.body.removeChild(textArea);
+    }
+
+    isRecordObsolete() {
+        return (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == 'OBS') || this.domain.screenViewOnly;
     }
 }
 

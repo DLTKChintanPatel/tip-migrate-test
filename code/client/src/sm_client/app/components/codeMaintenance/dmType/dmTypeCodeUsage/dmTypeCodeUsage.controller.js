@@ -1,4 +1,4 @@
-// LINT_TAG 60960F8243CEBADFCFC13C7BA9858BE69C45CB328B91A71E1C6C22FADC1BDD2
+// LINT_TAG 9CEE788B41394D8A5DF3F15F0522747D6C6B88357DD4A13EAEF3B7F5312593B1
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
@@ -13,6 +13,7 @@ class DmTypeCodeUsageController extends DmTypeController {
         this.dmTypeCodeUsageService = dmTypeCodeUsageService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.manageScreenAccess();
         let self = this;
 
         $scope.$on( 'LANGUAGE_READY', function () {
@@ -33,11 +34,9 @@ class DmTypeCodeUsageController extends DmTypeController {
     }
 
     manageScreenAccess() {
-        this.screenIsViewOnly = this.domain.screenIsViewOnly;
-        this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if (this.userData.businessUnit != this.domain.dmType.businessUnit) {
+        this.screenIsViewOnly = false;
+        if (this.isDMTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
-            this.gridCanEdit = !this.screenIsViewOnly;
         }
     }
 

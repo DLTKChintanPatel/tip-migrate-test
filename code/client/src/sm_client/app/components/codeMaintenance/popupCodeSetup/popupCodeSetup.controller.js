@@ -1,4 +1,4 @@
-// LINT_TAG B8757E007367BD568E5676E6482A5E6B698DCE3B83A82498E5E1A053A80F3DB
+// LINT_TAG A66941964F069142477DDBC71430A66207A1243F7B4B90AD9CD9373214F5E9C4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -49,8 +49,10 @@ class PopupCodeSetupController extends CodeMaintenanceController {
             "mode":          'cell',
             "allowUpdating": true
         };
+        let superOnContentReady = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && this.newPopupCode == false) {
                 e.component.selectRowsByIndexes(0);

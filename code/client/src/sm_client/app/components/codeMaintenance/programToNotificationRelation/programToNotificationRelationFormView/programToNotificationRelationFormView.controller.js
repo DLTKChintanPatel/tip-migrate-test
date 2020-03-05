@@ -1,4 +1,4 @@
-// LINT_TAG 6179144DD2A442442B96CA9020830FCD01FD09608E6DB2C3652008CB0D6FC022
+// LINT_TAG CCA9A0D18B335D1401461EC8D4C97ECC137766595448C789911F918620717D60
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -16,7 +16,6 @@ class programToNotificationRelationFormViewController extends programToNotificat
         this.domain = programtonotificationrelationdomain;
         this.programToNotificationRelationFormViewService = programToNotificationRelationFormViewService;
         this.userData = this.dataService.getUser().getUserData();
-        this.domain.screenIsViewOnly = false;
         this.programToNotificationRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
@@ -124,7 +123,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
         this.relationNewRecord = true;
         let params = {
             "origBusinessUnit": this.domain.selectedProgram.businessUnit,
-            "businessUnit":     this.domain.selectedProgram.businessUnit,
+            "businessUnit":     this.userData.businessUnit,
             "programCode":      this.domain.selectedProgram.programCode,
             "isNew":            true,
             "loginid":          ""
@@ -186,7 +185,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
         let param = {
             "programCode":             this.domain.selectedProgram.programCode,
             "gtProgramToLoginRequest": angular.copy(resp),
-            "businessUnit":            this.domain.selectedProgram.businessUnit
+            "businessUnit":            this.userData.businessUnit
         };
 
         return this.dataService.saveUpdateProgramToLoginRelList(param).then(data => {
@@ -262,9 +261,13 @@ class programToNotificationRelationFormViewController extends programToNotificat
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !self.domain.screenIsViewOnly,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            e.component.beginUpdate();
+            superOnContentReady(e, true);
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
@@ -274,6 +277,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
             }
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -334,7 +338,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly ) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" style="padding:5px 5px; cursor: pointer " ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -351,7 +355,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})">`;
@@ -420,7 +424,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
             }
             if (!exist) {
                 this.programToNotificationRelationGridData[this.selectedRelationIndex].loginid = data[0].loginId;
-                this.programToNotificationRelationGridData[this.selectedRelationIndex].businessUnit = this.domain.selectedProgram.businessUnit;
+                this.programToNotificationRelationGridData[this.selectedRelationIndex].businessUnit = this.userData.businessUnit;
                 this.programToNotificationRelationGridData[this.selectedRelationIndex].programCode = this.domain.selectedProgram.programCode;
                 this.programToNotificationRelationGridData[this.selectedRelationIndex].origBusinessUnit =  data[0].businessUnit;
                 this.programToNotificationRelationGridData[this.selectedRelationIndex].firstname =  data[0].firstName;
@@ -462,7 +466,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
                     "lastname":         data[i].lastName,
                     "firstname":        data[i].firstName,
                     "programCode":      this.domain.selectedProgram.programCode,
-                    "businessUnit":     this.domain.selectedProgram.businessUnit,
+                    "businessUnit":     this.userData.businessUnit,
                     "origBusinessUnit": data[i].businessUnit,
                     "isNew":            true
                 };

@@ -1,4 +1,4 @@
-// LINT_TAG 2D2FDF2764FEFE48734B7415150494592C45DD87A3B1B1E740058C0DA7CB5376
+// LINT_TAG 127D77C0C3DF1189D1A4798A1C5AA49F9C346E8C53F9C5BEB22A32B344A6CCD0
 
 'use strict';
 import $log from 'hlog';
@@ -761,6 +761,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {

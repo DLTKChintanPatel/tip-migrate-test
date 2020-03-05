@@ -1,4 +1,4 @@
-// LINT_TAG 70AFFEBD565E4647212A585610E2317021ED6ACFE8BF5461742F9D37DCBBC652
+// LINT_TAG D2CB6148DA4E7E7F6FD237FD55D9868924803554976EECA1844D1EEEC7534E65
 'use strict';
 import $log from 'hlog';
 import GtTypeController from '../gtType.controller';
@@ -17,10 +17,10 @@ class GtTypeActivationController extends GtTypeController {
         this.manageScreenAccess();
         this.alwChkoutLtZeroList = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE 
+            "name": this.vari[0].NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE 
+            "name": this.vari[0].NMP_MESSAGE
         }, {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
@@ -79,6 +79,9 @@ class GtTypeActivationController extends GtTypeController {
     }
 
     convertRadioButtonsNumberToString() {
+        if (this.domain.gtType && !this.domain.gtType.maintScreen) {
+            this.domain.gtType.maintScreen = 0;
+        }
         if (this.domain.gtType && this.domain.gtType.maintScreen >= 0) {
             this.domain.gtType.maintScreen = this.domain.gtType.maintScreen.toString();
         }

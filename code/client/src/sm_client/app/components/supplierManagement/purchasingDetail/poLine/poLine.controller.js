@@ -1,4 +1,4 @@
-// LINT_TAG 63C8E886CC7E1CDD00645B55C00A9EFA8E300668D5A85E152C8EA1BB9A4001A8
+// LINT_TAG 383DF0FBB7161F723F8FD59941772789AD978182E00953AB07ADDF30976E0769
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -363,9 +363,9 @@ class PoLineController extends PurchasingDetailController {
 
             dataGrid.cellValue(0, "shipmentNumber", clauseInfo.shipmentNumber);
             dataGrid.cellValue(0, "clauseDesc", clauseInfo.clauseDesc);
-            dataGrid.cellValue(0, "businessUnit", clauseInfo.businessUnit);
+            dataGrid.cellValue(0, "origBusinessUnit", clauseInfo.businessUnit);
             let userData = self.dataService.getUser().getUserData();
-            dataGrid.cellValue(0, "origBusinessUnit", userData.masterBusinessUnit);
+            dataGrid.cellValue(0, "businessUnit", userData.businessUnit);
             dataGrid.cellValue(0, "clauseMtsn", clauseInfo.clauseMtsn);
             dataGrid.cellValue(0, "attachmentGrp", clauseInfo.attachmentGrp);
             dataGrid.cellValue(0, "gClauseCodePk", clauseInfo.gClauseCodePk);
@@ -398,6 +398,7 @@ class PoLineController extends PurchasingDetailController {
         params.clauseCode = cc;
         params.poLine = pol;
         params.poNumber = po;
+        params.masterBusinessUnit = dataGrid.cellValue(0, "origBusinessUnit");
         params.shipmentNum = dataGrid.cellValue(0, "shipmentNumber");
         self.poLineService.createClause(params).then(response => {
             if (response != null) {

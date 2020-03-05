@@ -1,4 +1,4 @@
-// LINT_TAG 559FB1268B42CE054A749F0410A860846EF89CAD201C3E53F5766D4BF89FA10A
+// LINT_TAG 52A41D296E68159EBC07DB6C4360781D98ADA1E4460792ABE65DFCA0A9AB8B0
 /**
  * Base controller class
  */
@@ -805,7 +805,7 @@ class ComponentController {
             angular.element('#' + gridContainer + 'DeletePrompt').modal('show');
             return;
         }
-        if (!self.selectedGridLayoutConfig[gridContainer].canEdit) {
+        if (!self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
             $log.warn('You can not delete this public config.');
             this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
             angular.element('#' + gridContainer + 'Warn').modal('show');

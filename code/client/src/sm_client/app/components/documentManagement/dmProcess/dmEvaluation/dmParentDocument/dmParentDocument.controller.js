@@ -1,4 +1,4 @@
-// LINT_TAG C453CCFA183A6C956391EB5DBE5A03348873D35BB47D3DD9E59D8A6A7C083ADC
+// LINT_TAG 38913A1D6205E7C4B30890536EB8FB56ED71B4EC6D26201F1AA363AF443087CE
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1693,11 +1693,22 @@ class DmParentDocumentController extends dmEvaluationController {
     updateDMType(scope) {
         let self = scope;
         //self.dmType.partNumber = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
-        self.dmtypedomain.dmType.contractValidate = self.lookUpUIElementById[19].validationType;
-        self.dmtypedomain.dmType.projectValidate = self.lookUpUIElementById[18].validationType;
-        self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById[25].validationType;
-        self.dmtypedomain.dmType.priorityValidate = self.lookUpUIElementById[20].validationType;
-        self.dmtypedomain.dmType.factoryValidate = self.lookUpUIElementById[8].validationType;
+        if (self.lookUpUIElementById[19]) {
+            self.dmtypedomain.dmType.contractValidate = self.lookUpUIElementById[19].validationType;
+        }
+        if (self.lookUpUIElementById[18]) {
+            self.dmtypedomain.dmType.projectValidate = self.lookUpUIElementById[18].validationType;
+        }
+        if (self.lookUpUIElementById[25]) {
+            self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById[25].validationType;
+        }
+        if (self.lookUpUIElementById[20]) {
+            self.dmtypedomain.dmType.priorityValidate = self.lookUpUIElementById[20].validationType;
+        }
+        if (self.lookUpUIElementById[8]) {
+            self.dmtypedomain.dmType.factoryValidate = self.lookUpUIElementById[8].validationType;
+        }
+
         self.dmtypedomain.createNewDisable = true;
         self.dmtypedomain.deleteDisable = true;
         self.dmtypedomain.saveDataDisable = false;
@@ -1716,6 +1727,7 @@ class DmParentDocumentController extends dmEvaluationController {
             this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
             this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
             this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+            this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessDmType;
 
             //If field is disabled then move that field to side drawer instead of hiding it completely
             if (validateValue == 'D') {

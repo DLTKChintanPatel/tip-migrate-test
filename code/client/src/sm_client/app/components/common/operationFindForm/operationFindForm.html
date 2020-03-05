@@ -53,8 +53,12 @@
                             <div class="col-sm-2">
                                 <label>{{vm.vari[0].PLAN_NUMBER}}</label>
                             </div>
-                            <div class="col-sm-3">
-                                <input type="number" class="form-control input-sm " ng-disabled="vm.fixedPlanNumber" ng-model="vm.findForm.planNumber" autocomplete="off" name="none" />
+                            <div class="col-sm-3 has-feedback">
+                                <input type="number" class="form-control input-sm " ng-disabled="vm.fixedPlanNumber" ng-model="vm.findForm.planNumber" autocomplete="off" name="none" /><span
+                                    ng-click="vm.openMfgPlanFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
+                                    class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                         </div>
                         <div class="row">
@@ -135,3 +139,5 @@
     </div>
 </div>
 </div>
+
+<tipmfgplanfindform lang="vm.vari[0]" pagescope="vm"></tipmfgplanfindform>

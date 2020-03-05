@@ -20,7 +20,7 @@
                 <button class="btn btn-default" ng-disabled="vm.cannotDelete || !vm.canEditThisStatus || vm.hasDependency"  ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.hasDependency || (vm.userData.menuAccessMap.NCfrmNcProcess65 = 'V')"  ng-click="vm.clickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.hasDependency || (vm.userData.menuAccessMap.NCfrmNcProcess65 == 'V')"  ng-click="vm.clickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -29,7 +29,7 @@
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openNcLetterModal()" >{{vm.vari[0].LINE_LETTER_DETAILS}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig" ng-disabled = "vm.isStatusViewOnly" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || vm.isMultiWorkWithZeroSplit">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()"  ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F'" ng-disabled="!vm.taskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>

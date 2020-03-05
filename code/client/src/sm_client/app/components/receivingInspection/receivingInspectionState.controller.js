@@ -1,4 +1,4 @@
-// LINT_TAG DEF25749382F96583CC8030D078216A712910352C318749DF2DB2E7FC7DCA402
+// LINT_TAG CDBE2CF11AF47E0371773EF37848BD3E2D3152E45AB8494C967690ECBBA62258
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -1210,7 +1210,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     clickReverseButton() {
         if (this.getInspStatus() == 'C') {
             this.messageDialogBoxService.show(this.getVariMessage('REVERSE_STARTED_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if (this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reverseInspection();
                 }
             });
@@ -1221,7 +1221,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                    if (this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.reverseInspection();
                     }
                 });

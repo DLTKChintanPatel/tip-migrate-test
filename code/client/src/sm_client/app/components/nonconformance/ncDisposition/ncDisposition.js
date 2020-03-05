@@ -1,4 +1,4 @@
-// LINT_TAG 9B4649E66E83AE85E158E3811E8592F7CB5DEDF8DC60A3D9468A28FD88FFD210
+// LINT_TAG 11E7E13E38D64463AD49F07F05B215A386C14383C649E75A14A6D6258720B19A
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -22,7 +22,8 @@ let ncDisposition = angular.module('ncdisposition', [
                 "template": '<ncdisposition></ncdisposition>',
                 "params":   {
                     "reverse":       false,
-                    "currentNumber": null
+                    "currentNumber": null,
+                    "ncsn":          null,
                 },
             });
     })

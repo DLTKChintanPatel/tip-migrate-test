@@ -1,4 +1,4 @@
-// LINT_TAG BB5332E3C512996D4C8569330BF598ADF63790B8CC483A3E429159C5E0FEDF8D
+// LINT_TAG 42E05842D117FD839AE9B919EEB57D6556A0C7624DE8CB67DDBDA694056672DF
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller';
@@ -48,8 +48,10 @@ class BinLocationListController extends BinLocationController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {

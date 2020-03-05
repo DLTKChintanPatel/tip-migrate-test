@@ -1,4 +1,4 @@
-// LINT_TAG 72833183B1124A83D75CC36CADBD282862F56FA7456D826BD344DCA9E00F69B3
+// LINT_TAG 4024ADA856652EB6932A173E94D6CD66E6E8BF54EC90E237DAAF5384101A3E6
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -399,7 +399,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.isScreenReadOnly = false;
         this.commoncalibrationdomain.saveDataDisable = this.commoncalibrationdomain.modifiedCritRecord || this.isDataModified ? false : true;
         if (this.commoncalibrationdomain.accessType != "E" || (this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit)) {
-            // this.isScreenReadOnly = true;
+            this.isScreenReadOnly = true;
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;

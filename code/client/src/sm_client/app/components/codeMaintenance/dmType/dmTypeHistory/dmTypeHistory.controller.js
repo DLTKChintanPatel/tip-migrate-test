@@ -1,4 +1,4 @@
-// LINT_TAG 17BD3A175C3ACB73E47BEBB705F30547CCC8F32C2A671EBAB2F320886BBDEA2
+// LINT_TAG 4BF7D84D31E5C49F740772F1E97272AD68B3B45E54717F8818EFBF7562973524
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../dmType.controller';
@@ -114,9 +114,9 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
             $log.info('onRowClick', e);
             this.loadHistoryData(e.data);
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.dmTypeListGridContainer, self.dmTypeListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.dmTypeHistoryListGridContainer, self.dmTypeHistoryListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.dmTypeListGridContainer, self.dmTypeListGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.dmTypeHistoryListGridContainer, self.dmTypeHistoryListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

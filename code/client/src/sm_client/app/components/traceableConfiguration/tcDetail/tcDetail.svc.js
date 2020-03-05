@@ -1,4 +1,4 @@
-// LINT_TAG D347470E2B41F7E4E56DFA3C8CB3057626A7DB1067C0EE090B27DBB32C7558A0
+// LINT_TAG 3A7B09E365780778231571BA1699B6FE436AE69D24CD4E314EB508E36B2BB0F3
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1647,8 +1647,10 @@ class tcDetailService {
         this.nextId = 0;
         thisScope.tcLowerLevelList.forEach( function ( element ) {
             element.id = this.nextId++;
-            if (!element.ulSerialNumber && element.ulLotCode && thisScope.domain.selectedWorkOrderData && thisScope.domain.selectedWorkOrderData.orderQty > 1 && element.llQtyType === 'I') {
+            if (!element.llSerialNumber && thisScope.domain.selectedWorkOrderData && thisScope.domain.selectedWorkOrderData.orderQty > 0 && element.llQtyType === 'I') {
                 element.totalRequiredQuantity = thisScope.domain.selectedWorkOrderData.orderQty * element.llQuantity;
+            } else if (thisScope.domain.selectedWorkOrderData && thisScope.domain.selectedWorkOrderData.orderQty > 0 && element.llQtyType === 'I') {
+                element.totalRequiredQuantity = thisScope.domain.selectedWorkOrderData.orderQty;
             } else {
                 element.totalRequiredQuantity = element.llQuantity;
             }

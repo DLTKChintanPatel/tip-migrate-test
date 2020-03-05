@@ -1,4 +1,4 @@
-// LINT_TAG D11F2F8DE14904248FF05B1D3F9210711676425BF08DA87E564781FA6F10F104
+// LINT_TAG C74F93016F7F6777FE1CC79D8A6B7003CE744AAE4E91417EA957F05F706B1F70
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -763,9 +763,10 @@ class NcIdentificationController extends NonconformanceController {
             }
             ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             ncRecordParams.serialMaster = this.serialMasterList;
-            if (this.serialMasterList && this.serialMasterList.length > 0) {
-                ncRecordParams.isSerialized = true;
-            }
+            //causes issues with lot controlled and is not needed
+            // if (this.serialMasterList && this.serialMasterList.length > 0) {
+            //     ncRecordParams.isSerialized = true;
+            // }
             if (this.dataService.childNcCreating) {
                 if (this.dataService.priviousState == "app.nonconformance.ncdisposition") {
                     ncRecordParams.createFromDisposition = true;
@@ -2155,6 +2156,7 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessNcType;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {

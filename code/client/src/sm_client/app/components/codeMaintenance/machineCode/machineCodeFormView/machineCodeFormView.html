@@ -12,9 +12,21 @@
         </div>
     </div>
     <div class="row equal-margin">
-        <div class="col-md-6 col-sm-12">
+        <div class="col-md-2 col-sm-12">
             <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
             <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()" name="none" autocomplete="off"/>
+        </div>
+    </div>
+    <div class="row equal-margin">
+        <div class="col-md-3 col-sm-12">
+            <label>{{vm.vari[0].DATE_REVISED}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.dateRevised" ng-disabled='true'  name="none" autocomplete="off"/>
+        </div>
+    </div>
+    <div class="row equal-margin">
+        <div class="col-md-2 col-sm-12">
+            <label>{{vm.vari[0].REVISED_BY}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.revisedBy" ng-disabled='true'  name="none" autocomplete="off"/>
         </div>
     </div>
 </div>

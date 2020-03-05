@@ -1,4 +1,4 @@
-// LINT_TAG 5673BAC6601B65430AE6F5A85E1D071F6FCB6046A6D9CD095B01BDA9458BDC37
+// LINT_TAG 14B2E209062F914FF4AD44F735E9F286949791D95595E47194B51FB96A35B91F
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -52,8 +52,10 @@ class CommodityCodeListController extends CommodityCodeController {
         gridConfig.scrolling = {
             'mode': 'virtual'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             let grid = getGridInstance(self.gridListContainer);
             // grid.getDataSource().paginate(false);

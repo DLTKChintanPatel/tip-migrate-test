@@ -3785,6 +3785,11 @@ div[dx-chart] {
   cursor: pointer;
  }
 
+.div-not-active {
+  pointer-events: none;
+  cursor: pointer;
+}
+
  .tip-light-blue-background{
   background-color: $tipweb-light-blue-clr !important;
   border-bottom: 1px solid $tipweb-light-blue-clr !important;

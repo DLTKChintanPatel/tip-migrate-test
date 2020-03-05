@@ -1,4 +1,4 @@
-// LINT_TAG 5F2C9BA91F2196010385C9984C22BAA5378ED23AB48E1BAEE79249945D915028
+// LINT_TAG 65BAC322C473BB3D479955EC62FB9C48405850AA747159C33E73B8BC0274F8E6
 'use strict';
 
 import $log from 'hlog';
@@ -14,6 +14,17 @@ class AssetFamilyFormViewController extends AssetFamilyController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.timeout = $timeout;
         let self = this;
+
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
 
         this.newAssetFamilyRecord = {
             "whoModified":      this.userData.loginId,

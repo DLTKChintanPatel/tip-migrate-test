@@ -1,4 +1,4 @@
-// LINT_TAG 448284AA4B977260B2FC7030A8529A32C4CD83294A3E534C6F8AA6694F927DFE
+// LINT_TAG 62FC6B9F41B994BDC44E4069D26BE2239D143961002625E95999E943D36A7373
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1122,6 +1122,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         } else {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessNcType;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;

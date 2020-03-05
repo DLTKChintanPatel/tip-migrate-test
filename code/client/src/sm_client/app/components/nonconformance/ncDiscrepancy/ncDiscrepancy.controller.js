@@ -1,4 +1,4 @@
-// LINT_TAG 2E011E6840E275106FB23F0E4E406078DED791715C9F439299C3A27605001C75
+// LINT_TAG E5E8C477572824A389CED66AD1B2639CD3E73B5F7BBE3F8777F5D018C410EF0C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -686,7 +686,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "id":                      "ncInvestigation",
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "INVESTIGATION",
-                "isVisible":               false,
+                "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "dataSourceName":          "ncLineItem",
@@ -915,6 +915,7 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse) || (element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')));
         }
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessNcType;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;

@@ -1,4 +1,4 @@
-// LINT_TAG F1C7C79C54102C7AA4C15DA316D23B8847875DBC1CD5531A9EAD2D7A782AA356
+// LINT_TAG 5384DBBF742308DE9E294FA47CEFE31978CA068A1FD2D890E37E8E52DFCB9C10
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2102,6 +2102,7 @@ class CaIdentificationController extends CorrectiveActionController {
         uiElement.forceRequired = forceRequired == 'T' ? true : false;
         uiElement.isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         uiElement.isVisible = validateValue == 'D' ? false : true;
+        uiElement.isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {

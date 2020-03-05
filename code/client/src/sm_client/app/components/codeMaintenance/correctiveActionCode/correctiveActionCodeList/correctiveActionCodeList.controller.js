@@ -1,4 +1,4 @@
-// LINT_TAG 14A5831B383FAAEB9D341EF69D77F11AE6127BBDEECD3411699F872C14AE5288
+// LINT_TAG 604DC313CDC6C60EE629D5BB88AF24759ECAC15D1F9ED598983F8914D8827A27
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionCodeController from '../correctiveActionCode.controller';
@@ -48,8 +48,10 @@ class CorrectiveActionCodeListController extends CorrectiveActionCodeController 
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {

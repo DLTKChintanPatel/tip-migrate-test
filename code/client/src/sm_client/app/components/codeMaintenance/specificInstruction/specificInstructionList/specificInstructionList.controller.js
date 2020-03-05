@@ -1,4 +1,4 @@
-// LINT_TAG 9BBDB41B425EA166EFA2C2F982A7F5C8CCBE51EA9034468715486A3C3B0D9B52
+// LINT_TAG F02588E4D5D5A550F0325E8B4A33EF6F440D7FA9DDF9D713BAC902C0C70E8796
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -89,8 +89,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
 
     canCreateSpecificInstruction() {
         return !(
-            !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType ||
-            this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" ||
+            this.domain.accessType != 'E' ||
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
             (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW')
         );
@@ -98,8 +97,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
 
     canEditSpecificInstruction() {
         return !(
-            !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType ||
-            this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" ||
+            this.domain.accessType != 'E' ||
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
             (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
             (!this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planNumber', null) != null) ||

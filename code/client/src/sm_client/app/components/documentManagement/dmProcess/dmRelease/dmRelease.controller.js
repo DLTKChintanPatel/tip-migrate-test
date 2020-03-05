@@ -1,4 +1,4 @@
-// LINT_TAG C280729B7E858B2EDC1C36018956E4A3D06BD7D3E410CCDF8EEE335280A8920F
+// LINT_TAG E2D21BF760491D88B2FED9BE642A47000634099F7C1DBC79BAE726F20460A2DA
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -34,16 +34,9 @@ class dmReleaseController extends dmProcessController {
         this.investTextLoadedSet = new Set();
         this.hasDependency = true;
         this.currentDate = this.getCurrentDate();
-
         this.loadData(this);
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
-
-        if (this.userData.menuAccessMap.DMtsRelease659.accessType === "E" && this.domain.screenViewOnly == false) {
-            this.isStatusViewOnly = false;
-        } else {
-            this.isStatusViewOnly = true;
-        }
 
         this.notificationEdited = false;
 
@@ -99,12 +92,15 @@ class dmReleaseController extends dmProcessController {
 
     loadData(self) {
         self.dataLoading = true;
+        this.isStatusViewOnly = false;
         if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
             this.isStatusViewOnly = true;
             return;
         }
-        if (this.domain.dmData.dmRecord.dmStatus === 'OBS') {
+        if (!this.userData.menuAccessMap.DMtsRelease659 || this.userData.menuAccessMap.DMtsRelease659.accessType != "E" || this.domain.screenViewOnly == true || this.domain.dmData.dmRecord.dmStatus === 'OBS') {
             this.isStatusViewOnly = true;
+        }
+        if (this.domain.dmData.dmRecord.dmStatus === 'OBS') {
             this.domain.setProcessEnabled(true);
         }
 
@@ -128,7 +124,8 @@ class dmReleaseController extends dmProcessController {
     }
 
     setDocumentAsPerDmSetUp() {
-        this.domain.dmData.dmRecord.dateModified = this.dateToFrmtDate(this.todayDate);
+        this.domain.dmData.dmRecord.dateModified = this.dateToFrmtDate(this.domain.dmData.dmRecord.dateModified);
+        this.domain.dmData.dmRecord.docReviewDate = this.frmtDateToDate(this.domain.dmData.dmRecord.docReviewDate);
         if (this.domain.dmTypeInDM) {
             if (this.domain.dmTypeInDM.forcePriorRevSuperseded === "T") {
                 this.domain.dmData.dmRecord.revSupersedesPreRev = 'T';
@@ -560,7 +557,7 @@ class dmReleaseController extends dmProcessController {
             params.createAttach = this.domain.dmData.attachedDocuments[0];
             params.filename = this.domain.dmData.attachedDocuments[0].filename;
         }
-
+        params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
         this.dataService.saveOrUpdateDmDocument(params).then(data => {
             if (data.data.message && data.data.message != "AUTO_PROCESS") {
                 this.warningMessage = this.getVariMessage(data.data.message);

@@ -1,4 +1,4 @@
-// LINT_TAG F15B55692C3631F1C1BFBA6CC7CCB39D05293EE79F870F9EF6D8F4FA3A520068
+// LINT_TAG DCCC8C22318F9D0AEC64516174C915D94338522AAF5FB2AD3EA76DFA5120D54
 'use strict';
 import $log from 'hlog';
 import DesignAuthorityController from '../designAuthority.controller';
@@ -48,8 +48,10 @@ class DesignAuthorityListController extends DesignAuthorityController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {

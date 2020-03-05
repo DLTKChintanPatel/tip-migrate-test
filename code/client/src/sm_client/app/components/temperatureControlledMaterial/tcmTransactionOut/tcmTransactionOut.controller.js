@@ -1,4 +1,4 @@
-// LINT_TAG 720B9C692D3403E74F0AE36DBCB5026EAEB624A4C54D91C75B5F2A79D24F31A4
+// LINT_TAG 772895BD2034969A1C42CC3B456FC9CC62206598A15953A35CA78C65D623E731
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -186,9 +186,9 @@ class TcmTransactionOutController extends ComponentController {
             } else {
                 if (data.data.availableMaterialList) {
                     if (data.data.availableMaterialList.length > 0) {
-                        this.currentSelectedAvailableMaterialRecord = {};
-                    } else {
                         this.currentSelectedAvailableMaterialRecord = data.data.availableMaterialList[0];
+                    } else {
+                        this.currentSelectedAvailableMaterialRecord = {};
                     }
                     this.availableMaterialAvailableQty = data.data.availableMaterialList.reduce((total, elem) => total + Number(elem.transactionQty), 0);
                     this.availableMaterialList = angular.copy(data.data.availableMaterialList);

@@ -1,4 +1,4 @@
-// LINT_TAG 48480ECE1685281B501EB37B309CEBF2B921C21935E65393F7D25B24B7A34CDD
+// LINT_TAG 5F3160BC56E12597E5675687F19AB6D6E99D0F9C63D75D416F34C9371C1D134
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
@@ -14,7 +14,7 @@ class DmTypeIntegrationController extends DmTypeController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.nmpOptions = [ 'O', 'A', 'R', 'P' ];
-        //this.manageScreenAccess();
+        this.manageScreenAccess();
 
         let self = this;
 
@@ -36,11 +36,9 @@ class DmTypeIntegrationController extends DmTypeController {
     }
 
     manageScreenAccess() {
-        this.screenIsViewOnly = this.domain.screenIsViewOnly;
-        this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if (this.userData.businessUnit != this.domain.dmType.businessUnit) {
+        this.screenIsViewOnly = false;
+        if (this.isDMTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
-            this.gridCanEdit = !this.screenIsViewOnly;
         }
     }
 

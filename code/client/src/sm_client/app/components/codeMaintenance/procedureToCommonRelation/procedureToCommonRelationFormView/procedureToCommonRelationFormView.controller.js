@@ -1,4 +1,4 @@
-// LINT_TAG 7D747E737B08FB5867AAA232777785E906EE89364EB5F850DC47D34AFC4384BF
+// LINT_TAG C41A3EF75B864FAD76844F35EE261F2BFBB9B089B199E04C2C08F171A24EB67D
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -17,7 +17,6 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         this.domain = proceduretocommonrelationdomain;
         this.procedureToCommonRelationFormViewService = procedureToCommonRelationFormViewService;
         this.userData = this.dataService.getUser().getUserData();
-        this.domain.screenIsViewOnly = false;
         this.procedureToCommonRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
@@ -249,9 +248,13 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !self.domain.screenIsViewOnly,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            e.component.beginUpdate();
+            superOnContentReady(e, true);
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
@@ -261,6 +264,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
             }
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -323,7 +327,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridCommonCriteriaFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -340,7 +344,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click= "vm.openGridCommonCriteriaFindForm(${options.rowIndex})">`;

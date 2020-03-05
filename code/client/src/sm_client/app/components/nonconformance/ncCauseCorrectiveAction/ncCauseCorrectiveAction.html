@@ -14,14 +14,14 @@
                 <button class="btn btn-default" ng-click="vm.clickLast()" ng-attr-title="{{vm.vari[0].LAST_LETTER}}">
                 <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isStatusViewOnly || vm.hasDependency || (vm.userData.menuAccessMap.NCfrmNcProcess65 = 'V')" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isStatusViewOnly || vm.hasDependency || (vm.userData.menuAccessMap.NCfrmNcProcess65 == 'V')" ng-attr-title="{{vm.vari[0].CANCEL}}">
                 <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
 
             <div class="pull-right">
                 <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig" ng-disabled = "vm.isStatusViewOnly" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>

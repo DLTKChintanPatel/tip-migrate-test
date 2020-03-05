@@ -1,4 +1,4 @@
-// LINT_TAG 642293EFACBFA7D7FD8C4E113F1E7DA1E0782A109FBC4A5C42CFBC3B6B2F6B8C
+// LINT_TAG 262696C8004AB37EC3B3AED4D45CB11694D55DAC444936E148E26C5BDB582CFC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -25,6 +25,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openDMCategoryFindForm } from '../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
+import { openkeywordFindForm } from '../../common/keywordFindForm/keywordFindForm.controller';
 
 // var qbContext;
 var qbc;
@@ -1841,6 +1843,64 @@ class QueryBuilderController extends ComponentController {
         qbc.$timeout( () => {
             angular.element( '#caCategoryQuery' ).modal( 'show' );
             openCaCategoryFindForm(qbc, multi);
+        });
+    }
+
+    dmCategoryFindFormGridClickOK(rows) {
+        let res = rows[0].dmCategory;
+        angular.element( '#dmCategoryQuery' ).modal( 'hide' );
+        qbc.setFindValue(res);
+    }
+
+    dmCategoryFindFormGridMutipleClickOK(rows) {
+        let res = rows.map(item => {
+            return item.dmCategory;
+        }).join();
+        angular.element( '#dmCategoryQuery' ).modal( 'hide' );
+        qbc.setFindValue(res);
+    }
+
+    dmCategoryFindFormGridClickCancel() {
+        angular.element( '#dmCategoryQuery' ).modal( 'hide' );
+        qbc.landCancel();
+    }
+
+    dmCategoryFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.dmCategory = true;
+        qbc.$timeout( () => {
+            angular.element( '#dmCategoryQuery' ).modal( 'show' );
+            openDMCategoryFindForm(qbc, null, multi);
+        });
+    }
+
+    keywordFindFormGridClickOK(rows) {
+        let res = rows[0].keyword;
+        angular.element( '#keywordQueryDm' ).modal( 'hide' );
+        qbc.setFindValue(res);
+    }
+
+    keywordFindFormGridMutipleClickOK(rows) {
+        let res = rows.map(item => {
+            return item.keyword;
+        }).join();
+        angular.element( '#keywordQueryDm' ).modal( 'hide' );
+        qbc.setFindValue(res);
+    }
+
+    keywordGridClickCancel() {
+        angular.element( '#keywordQueryDm' ).modal( 'hide' );
+        qbc.landCancel();
+    }
+
+    keywordFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.keyword = true;
+        qbc.$timeout( () => {
+            angular.element( '#keywordQueryDm' ).modal( 'show' );
+            openkeywordFindForm(qbc, multi);
         });
     }
 

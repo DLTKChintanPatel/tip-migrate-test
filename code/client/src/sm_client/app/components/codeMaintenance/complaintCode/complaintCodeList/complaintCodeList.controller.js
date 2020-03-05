@@ -1,4 +1,4 @@
-// LINT_TAG 76AB64E784392E017BD7C37EB0F91692AFC8CDBF5CA9FD29AA061120733AAEF0
+// LINT_TAG EEDCEB01B80CF302E2F9E1D2AD6D0A53DCB427F71EAD4678FD658949B260F46F
 'use strict';
 import $log from 'hlog';
 import ComplaintCodeController from '../complaintCode.controller';
@@ -48,8 +48,10 @@ class ComplaintCodeListController extends ComplaintCodeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
