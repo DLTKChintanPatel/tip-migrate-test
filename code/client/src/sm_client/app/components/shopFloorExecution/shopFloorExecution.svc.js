@@ -1,4 +1,4 @@
-// LINT_TAG 9B1848E147E60619BAE2EB76D8BC0F6A9A78B2EEEAEC98D857240D347A874BA7
+// LINT_TAG D645052EDCBEA2BEFD6DB854AD8DFF4256A78EBF4305B679237AED0EF75D7F53
 'use strict';
 import $log from 'hlog';
 
@@ -1007,6 +1007,7 @@ class ShopFloorExecutionService {
             {
                 "alignment": "center",
                 "dataField": 'startDateTime',
+                "dataType":  'datetime',
                 "caption":   lang.START_DATE_TIME
             },
             {
@@ -1032,6 +1033,7 @@ class ShopFloorExecutionService {
             {
                 "alignment": "center",
                 "dataField": 'startDateTime',
+                "dataType":  'datetime',
                 "caption":   lang.START_DATE_TIME
             },
             {

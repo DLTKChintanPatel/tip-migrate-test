@@ -610,7 +610,7 @@
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-click="vm.initiateNewBatchRecord()" ng-diasbled="vm.orderQty == 1"
+                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-diasbled="vm.orderQty == 1"
                              ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly || (!vm.isCustomElementEdited 
                             && !vm.isBatchRecordEdited)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -620,7 +620,7 @@
                     </div>
                     <div class = "row">
                         <div class="col-md-2">
-                            <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.workOrderSerializable" ng-disabled = "vm.domain.sfeViewOnly" ng-click="vm.openSelectSerialModal()"> {{ vm.vari[0].SELECT_SERIAL_NUMBERS }}</button>
+                            <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.workOrderSerializable" ng-disabled = "vm.domain.sfeViewOnly" ng-click="vm.selectSerialClicked()"> {{ vm.vari[0].SELECT_SERIAL_NUMBERS }}</button>
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}">{{vm.vari[0].WO_QUANTITY}}</label>
@@ -770,7 +770,7 @@
                                                     <label>{{vm.vari[0].BATCH_NUMBER}}</label>
                                                 </div>
                                                 <div class="row">
-                                                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.batchNumberCollection" />
+                                                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.opCollectionBatchNumber" />
                                                 </div>
                                             </div>
                                         </div>
@@ -1852,6 +1852,26 @@
             </div>
             <div class="modal-body">
                 <div class="row">
+                    <div class="col-sm-4 pull-right">
+                        <button class="btn" title="Beginning" ng-disabled="!vm.allowPrevTimeLapseWarn()" ng-click="vm.firstTimeLapseWarnRecord()">
+                            <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                        </button>
+                        <button class="btn" title="Back" ng-disabled="!vm.allowPrevTimeLapseWarn()" ng-click="vm.prevTimeLapseWarnRecord()">
+                            <i class="glyphicon glyphicon-backward noMargin"></i>
+                        </button>
+                        <button class="btn" title="Forward" ng-disabled="!vm.allowNextTimeLapseWarn()" ng-click="vm.nextTimeLapseWarnRecord()">
+                            <i class="glyphicon glyphicon-forward noMargin"></i>
+                        </button>
+                        <button class="btn" title="End" ng-disabled="!vm.allowNextTimeLapseWarn()" ng-click="vm.lastTimeLapseWarnRecord()">
+                            <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                        </button>
+                    </div>
+                    <div class="col-sm-2 pull-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
+                        <input type="text" id="label" class="form-control" ng-model="vm.timeLapseCommencementGridData[0].batchNumber" readonly>
+                    </div>
+                </div>
+                <div class="row">
                     <h5 class="col-sm-12"><strong>{{vm.vari[0].COMMENCEMENT_OPERATION}}</strong></h5>
                 </div>
                 <div class="row">
@@ -1866,8 +1886,8 @@
                         </tipgrid>
                     </div>
                     <div class='col-sm-3 margin-btn-rows'>
-                        <button type="button" class="btn btn-sm btn-primary" ng-if="!vm.isSerialized" ng-click="vm.openTransactMaterialModal()">{{vm.vari[0].VIEW_BATCHS}}</button>
-                        <button type="button" class="btn btn-sm btn-primary" ng-if="vm.isSerialized" ng-click="vm.openTransactMaterialModal()">{{vm.vari[0].VIEW_SERIAL_NUMBER}}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-if="!vm.isSerialized" ng-click="vm.openTimeLapseWarningBatchSelectPrompt(false)">{{vm.vari[0].VIEW_BATCHS}}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-if="vm.isSerialized" ng-click="vm.openTimeLapseWarningBatchSelectPrompt(true)">{{vm.vari[0].VIEW_SERIAL_NUMBER}}</button>
                     </div>
                 </div>
                 <div class="row">
@@ -2045,7 +2065,7 @@
 
 <!-- Time Lapse Non Serialized Batch Select Prompt -->
 <div class="modal" id="timeLapseNonSerializedBatchSelectPrompt" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:40%;">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:50%;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].TIME_LAPSE_BATCHS}}</h5>    
@@ -2097,7 +2117,7 @@
 
 <!-- Time Lapse Serialized Batch Select Prompt -->
 <div class="modal" id="timeLapseSerializedBatchSelectPrompt" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:40%;">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:50%;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].SELECT_TIME_LAPSE_MANAGED_SERIAL_NUMBERS}}</h5>    
@@ -2135,12 +2155,12 @@
                 </div>
                 <div class="row">  
                     <div class="col-md-12">   
-                        <span style="color: red">{{ vm.vari[0].NOTE_PLEASE_SELECT_ONE_BATCH_ROW_TO_COMPLETE }}</span>
+                        <span style="color: red">{{ vm.vari[0].NOTE_PLEASE_SELECT_ONE_OR_MORE_SERIAL_NUMBER_TO_COMPLETE }}</span>
                     </div>
                 </div> 
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.timeLapseSerializedBatchSelectPromptClickOk()" ng-disabled="!vm.currentSelectedTimeBatchRecords || vm.currentSelectedTimeLapseBatchRecords.length == 0">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.timeLapseSerializedBatchSelectPromptClickOk()" ng-disabled="!vm.currentSelectedTimeLapseBatchRecords || vm.currentSelectedTimeLapseBatchRecords.length == 0">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.timeLapseSerializedBatchSelectPromptClickCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
