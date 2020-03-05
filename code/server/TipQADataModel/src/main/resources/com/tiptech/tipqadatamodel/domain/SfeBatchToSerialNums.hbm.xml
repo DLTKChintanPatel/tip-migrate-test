@@ -24,4 +24,29 @@
             <column name="G_SERIAL_ASSIGN_PK" precision="10" scale="0" not-null="true" />
         </property>
   </class>
+  
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SFE_BATCH_TO_SERIAL_NUMS_PK" ON "SFE_BATCH_TO_SERIAL_NUMS" ("SFE_BATCH_TO_SERIAL_NUMS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SFE_BATCH_TO_SERIAL_NUMS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE TRIGGER "SFE_BATCH_TO_SERIAL_NUMS_TRG" BEFORE INSERT ON SFE_BATCH_TO_SERIAL_NUMS FOR EACH ROW  WHEN ((NEW.SFE_BATCH_TO_SERIAL_NUMS_PK IS NULL) OR (NEW.SFE_BATCH_TO_SERIAL_NUMS_PK = 0)) BEGIN :NEW.SFE_BATCH_TO_SERIAL_NUMS_PK := SFE_BATCH_TO_SERIAL_NUMS_SEQ.NEXTVAL; END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+  
 </hibernate-mapping>

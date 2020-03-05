@@ -358,6 +358,9 @@
     <property name="commentsMtsn" type="long">
       <column name="COMMENTS_MTSN" precision="10" scale="0"/>
     </property>
+    <property name="batchNumber" type="string">
+      <column length="3" name="BATCH_NUMBER"/>
+    </property>
   </class>
 
   <database-object>

@@ -33,4 +33,36 @@
             <column name="SNSN" precision="10" scale="0" not-null="true" />
         </property>
   </class>
+  
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SFE_BATCH_RECORDS_PK" ON "SFE_BATCH_RECORDS" ("SFE_BATCH_RECORDS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+  
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SFEBATCHRECORDS001" ON "SFE_BATCH_RECORDS" ("SNSN" , "BUSINESS_UNIT", "BATCH_NUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SFE_BATCH_RECORDS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE TRIGGER "SFE_BATCH_RECORDS_TRG" BEFORE INSERT ON SFE_BATCH_RECORDS FOR EACH ROW  WHEN ((NEW.SFE_BATCH_RECORDS_PK IS NULL) OR (NEW.SFE_BATCH_RECORDS_PK = 0)) BEGIN :NEW.SFE_BATCH_RECORDS_PK := SFE_BATCH_RECORDS_SEQ.NEXTVAL; END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+  
 </hibernate-mapping>
