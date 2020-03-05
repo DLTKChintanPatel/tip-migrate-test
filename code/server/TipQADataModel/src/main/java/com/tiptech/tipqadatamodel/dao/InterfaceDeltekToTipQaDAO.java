@@ -1,4 +1,4 @@
-// LINT_TAG 8202449479B06B70C86E7C7BAAC6B6F4395725069898919D009BC1E475998F94
+// LINT_TAG 66B9CCAE3D1974DC88738BFEBC620136AA99C0EECAAAB9C85C29A837DDE0AEAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import java.util.List;
 import static java.util.Objects.isNull;
 
 import java.util.StringJoiner;
+import org.hibernate.query.NativeQuery;
 
 
 /**
@@ -1342,6 +1343,57 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         if (!agentOptions.warehouses.isEmpty()) {
             str.add(" AND WHSE_ID IN :warehouseFilter ");
         }
+    }
+    
+    public List<Object[]> getHostProject(SessionFactory sessionFactory, DeltekToQAOptions agentOptions, String viewName, Date lastProjTimeStamp, Date lastAbbrvTimeStamp) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT ABBRV_TIME_STAMP, \n");
+        sql.append("    PROJ_TIME_STAMP, \n");
+        sql.append("    PROJECT, \n");
+        sql.append("    CONTRACT, \n");
+        sql.append("    PRIORITY_RATING, \n");
+        sql.append("    HOST_ORGANIZATION, \n");
+        sql.append("    PROJECT_DESC \n");
+        sql.append("FROM ").append(viewName).append(" \n");
+        sql.append("WHERE HOST_ORGANIZATION IN (:hostOrganizationFilter) \n");
+
+        List<String> lastRanCondtion = new ArrayList<>();
+        if (!isNull(lastProjTimeStamp)) {
+            lastRanCondtion.add(" PROJ_TIME_STAMP > :lastProjTimeStamp \n");
+        }
+        if (!isNull(lastAbbrvTimeStamp)) {
+            lastRanCondtion.add(" ABBRV_TIME_STAMP > :lastAbbrvTimeStamp \n");
+        }
+        if (!lastRanCondtion.isEmpty()) {
+            sql.append("    AND ( \n");
+            sql.append(String.join(" OR ", lastRanCondtion));
+            sql.append("\n    )");
+        }
+
+        Session session = null;
+        List<Object[]> hostProjects;
+        try {
+            session = sessionFactory.openSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            
+            query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
+
+            if (!isNull(lastProjTimeStamp)) {
+                String lastProjTimeStampStr = lastRunDateFormat.format(lastProjTimeStamp);
+                query.setParameter("lastProjTimeStamp", lastProjTimeStampStr);
+            }
+            if (!isNull(lastAbbrvTimeStamp)) {
+                String lastAbbrvTimeStampStr = lastRunDateFormat.format(lastAbbrvTimeStamp);
+                query.setParameter("lastAbbrvTimeStamp", lastAbbrvTimeStampStr);
+            }
+
+            hostProjects = query.list();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return hostProjects;
     }
 
 }
