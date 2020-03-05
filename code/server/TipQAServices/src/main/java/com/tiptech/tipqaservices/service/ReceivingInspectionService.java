@@ -2566,7 +2566,7 @@ public class ReceivingInspectionService {
                 resultPair = new ResultAndMessage();
                 resultPair.setIsSuccessful(true);
                 String temp = riSetup.getRequireSerialMeasurements();
-                if("T".equals(temp)) {
+                if("T".equals(temp) && "V".equals(rec.getMeasurementType())) {
                     validationType = ValidationType.Validation;
                     resultPair.setIsSuccessful(false);
                     resultPair.setMessage("ENTER_SERIAL_FOR_VARIABLE_CRITERIA");
