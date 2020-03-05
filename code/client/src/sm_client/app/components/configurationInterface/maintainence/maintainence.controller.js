@@ -1,4 +1,4 @@
-// LINT_TAG B5BE2F589D059AF19348969ABF56587741DC3D18E828427C2F41FA63363C492
+// LINT_TAG CBBED977B4D788A2B26F3869AD4D6AC2638869E3B2C26F2C4A7A2FAED4A9DC5B
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -225,6 +225,9 @@ class maintainenceController extends configurationInterface {
 
             case "GtCalibration":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGtCalRecordData ? agentGridData.stgGtCalRecordData : [];
+                break;
+            case "SNConfig":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnConfigData ? agentGridData.stgSnConfigData : [];
                 break;
             default:
                 break;
@@ -673,6 +676,16 @@ class maintainenceController extends configurationInterface {
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GT_CAL_RECORD;
                 break;
+                 break;
+            case "SNConfig":
+                agent = {
+                    "grid": "snConfig"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].SN_CONFIG;
+                break;
             default:
                 break;
         }
@@ -824,6 +837,9 @@ class maintainenceController extends configurationInterface {
                 break;
             case "GtCalibration":
                 saveRequest.stgGtCalRecordData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "SNConfig":
+                saveRequest.stgSnConfigData = toBeSavedOrUpdatedRows[0];
                 break;
             default:
                 break;
