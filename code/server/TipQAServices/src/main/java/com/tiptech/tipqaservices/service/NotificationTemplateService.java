@@ -1,5 +1,5 @@
 
-// LINT_TAG 6AA9995E57ADBA56AB9BD7851E22A16AF818E7E2992C4C4574EFD2D07B2CDF8
+// LINT_TAG 56EA03DCB2427B415D243B524EC28C94709C95FC320CC914352670D6ED26857F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -632,7 +632,7 @@ public class NotificationTemplateService {
                     subscriberNotificationTemplate.setDescription("Template Not Found");
                 }
                 String sep = System.lineSeparator();
-                subscriberNotificationTemplate.setContentText(subscriberNotificationTemplate.getContentText() + sep + sep + "Sent for subscription.");
+                subscriberNotificationTemplate.setContentText(subscriberNotificationTemplate.getContentText() + sep + sep + "Note: You are receiving this message as part of the subscription.");
                 Set<String> subscriberLogins = new HashSet<>();
                 Map<String, String> subscriberEmailByLogin = new HashMap<>();
                 Map<String, String> subscriberNameByLogin = new HashMap<>();
@@ -1012,7 +1012,7 @@ public class NotificationTemplateService {
                     subscriberNotificationTemplate = null;
                 }
                 String sep = System.lineSeparator();
-                subscriberNotificationTemplate.setContentText(subscriberNotificationTemplate.getContentText() + sep + sep + "Sent for subscription.");
+                subscriberNotificationTemplate.setContentText(subscriberNotificationTemplate.getContentText() + sep + sep + "Note: You are receiving this message as part of the subscription.");
                 Set<String> subscriberLogins = new HashSet<>();
                 Map<String, String> subscriberEmailByLogin = new HashMap<>();
                 Map<String, String> subscriberNameByLogin = new HashMap<>();
