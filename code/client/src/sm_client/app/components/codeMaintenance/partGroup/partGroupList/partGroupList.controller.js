@@ -1,4 +1,4 @@
-// LINT_TAG F8280EB3AECF50157BFC23A1FA0EFB637F48BA072C6338BF07282633E76B900D
+// LINT_TAG 985423A467EC23AEA20E22360F9EB3D1D51F9D3FEA8AC1A09657BDFC16BB7940
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -49,8 +49,10 @@ class PartGroupListController extends PartGroupController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {

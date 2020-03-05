@@ -1,4 +1,4 @@
-// LINT_TAG 5BE8E5160ED154C494044E0899B06F99173F23B81FCBE201ECC8A703469FE595
+// LINT_TAG FF32D4ED3A5652B835B16C50382BF2D9E5C6A68BD7310FC64DB1D722D746F302
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller';
@@ -48,8 +48,10 @@ class DefectCodeListController extends DefectCodeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {

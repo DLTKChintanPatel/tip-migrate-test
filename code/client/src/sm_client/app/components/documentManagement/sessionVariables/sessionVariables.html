@@ -18,7 +18,7 @@
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
                             <input type="text" ng-disabled="!vm.canEdit" class="form-control" ng-model="vm.sessionVar.dmType" name="none" autocomplete="off">
-                            <span ng-click="vm.openDmTypeFindForm()" ng-disabled="!vm.canEdit" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <span ng-click="vm.openDmTypeFindForm()" ng-if="vm.canEdit" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
