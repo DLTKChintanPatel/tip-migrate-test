@@ -59,7 +59,7 @@
 
         <!--hostImportedAt-->
         <property name="hostImportedAt" type="timestamp">
-            <column length="7" name="HOST_LAST_IMPORT_DATE" not-null="true"  default="getdate"/>
+            <column length="7" name="HOST_LAST_IMPORT_DATE" not-null="true"  />
         </property>
         <!--hostModifiedAt-->
         <property name="hostModifiedAt" type="timestamp">

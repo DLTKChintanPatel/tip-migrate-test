@@ -15,7 +15,7 @@
             <column name="HOST_LAST_IMPORT_DATE" length="8"/>
         </property>
         <property name="hostLastModifiedDate" type="timestamp">
-            <column name="HOST_LAST_MODIFIED_DATE" length="8" default="getdate"/>
+            <column name="HOST_LAST_MODIFIED_DATE" length="8" />
         </property>
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="20" />

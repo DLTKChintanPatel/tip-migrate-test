@@ -38,7 +38,7 @@
           <column name="QUANTITY_ORDERED" precision="14" scale="4" not-null="true"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">
-          <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"  default="getdate"/>
+          <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"  />
         </property>
         <property name="hostOrganization" type="string">
           <column name="HOST_ORGANIZATION" length="10"/>

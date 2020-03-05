@@ -12,7 +12,7 @@
             </generator>
         </id>
         <property name="hostLastImportDate" type="timestamp">
-            <column name="HOST_LAST_IMPORT_DATE" length="8" default="getdate"/>
+            <column name="HOST_LAST_IMPORT_DATE" length="8" />
         </property>
         <property name="hostLastModifiedDate" type="timestamp">
             <column name="HOST_LAST_MODIFIED_DATE" length="8"/>

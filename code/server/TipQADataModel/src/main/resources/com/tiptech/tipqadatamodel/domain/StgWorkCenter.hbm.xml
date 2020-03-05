@@ -34,7 +34,7 @@
             <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">
-            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" default="getdate"/>
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" />
         </property>
         <property name="hostMrpType" type="string">
             <column length="20" name="HOST_MRP_TYPE" not-null="true" default="'TIPQA'"/>

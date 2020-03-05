@@ -80,7 +80,7 @@
             <column name="ERROR_MSG"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">
-            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" default="getdate"/>
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" />
         </property>
         <property name="hostMrpType" type="string">
             <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>

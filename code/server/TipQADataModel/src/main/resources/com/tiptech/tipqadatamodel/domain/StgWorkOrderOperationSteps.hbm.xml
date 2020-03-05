@@ -83,7 +83,7 @@
             <column name="OP_CONTROL_OSP" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">
-            <column name="HOST_LAST_IMPORT_DATE" length="8" default="getdate"/>
+            <column name="HOST_LAST_IMPORT_DATE" length="8" />
         </property>
         
         <property name="stepOrderSub" type="java.lang.Long">
