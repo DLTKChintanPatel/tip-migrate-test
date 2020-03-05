@@ -1,4 +1,4 @@
-// LINT_TAG AD69709AB86856DB72D7715F94A5124F839458519671853231BAC3B3DE7B55BE
+// LINT_TAG 5E8E4AA9B1740853D80D9578287C5D02CA136957D0E3575705A6A9951D1117A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -223,6 +223,7 @@ public class InterfaceERPService extends BaseBackgroundService {
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
         Boolean response = false;
         GAgentStatus status = null;
+        //NOTE: This method can be invoked via runOnce or scheduler(from AgentScheduleExecutor)
 
         try {
 
