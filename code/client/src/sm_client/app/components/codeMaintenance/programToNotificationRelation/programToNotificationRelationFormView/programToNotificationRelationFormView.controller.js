@@ -123,7 +123,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
         this.relationNewRecord = true;
         let params = {
             "origBusinessUnit": this.domain.selectedProgram.businessUnit,
-            "businessUnit":     this.domain.selectedProgram.businessUnit,
+            "businessUnit":     this.userData.businessUnit,
             "programCode":      this.domain.selectedProgram.programCode,
             "isNew":            true,
             "loginid":          ""
@@ -185,7 +185,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
         let param = {
             "programCode":             this.domain.selectedProgram.programCode,
             "gtProgramToLoginRequest": angular.copy(resp),
-            "businessUnit":            this.domain.selectedProgram.businessUnit
+            "businessUnit":            this.userData.businessUnit
         };
 
         return this.dataService.saveUpdateProgramToLoginRelList(param).then(data => {
@@ -424,7 +424,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
             }
             if (!exist) {
                 this.programToNotificationRelationGridData[this.selectedRelationIndex].loginid = data[0].loginId;
-                this.programToNotificationRelationGridData[this.selectedRelationIndex].businessUnit = this.domain.selectedProgram.businessUnit;
+                this.programToNotificationRelationGridData[this.selectedRelationIndex].businessUnit = this.userData.businessUnit;
                 this.programToNotificationRelationGridData[this.selectedRelationIndex].programCode = this.domain.selectedProgram.programCode;
                 this.programToNotificationRelationGridData[this.selectedRelationIndex].origBusinessUnit =  data[0].businessUnit;
                 this.programToNotificationRelationGridData[this.selectedRelationIndex].firstname =  data[0].firstName;
@@ -466,7 +466,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
                     "lastname":         data[i].lastName,
                     "firstname":        data[i].firstName,
                     "programCode":      this.domain.selectedProgram.programCode,
-                    "businessUnit":     this.domain.selectedProgram.businessUnit,
+                    "businessUnit":     this.userData.businessUnit,
                     "origBusinessUnit": data[i].businessUnit,
                     "isNew":            true
                 };

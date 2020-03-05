@@ -64,7 +64,7 @@ class dmReleasedDocumentService {
                 "alignment": "center",
                 "dataType":  'date',
                 "dataField": 'dateReleased',
-                "caption":   lang.DOCUMENT_RELEASED
+                "caption":   lang.DATE_RELEASED
             },
             {
                 "dataField":          "docSuperseded",

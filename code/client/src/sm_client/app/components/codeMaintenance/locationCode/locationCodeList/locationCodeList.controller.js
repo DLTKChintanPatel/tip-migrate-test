@@ -1,4 +1,4 @@
-// LINT_TAG F2F4FBB799C04B187CBB209BC7C25C8DB74821B359702D046E89B95689CB6849
+// LINT_TAG D6185ACC4909D5D3E405535614C72815C0D3C31C2CD1D8783D46C062B5649C84
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -49,8 +49,10 @@ class LocationCodeListController extends LocationCodeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {

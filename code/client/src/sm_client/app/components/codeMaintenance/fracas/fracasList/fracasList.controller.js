@@ -1,4 +1,4 @@
-// LINT_TAG B40438B1EE79D79AD1FD8E0DD5372C89D9A89A65FECAAA7A8730BD694EB8AE4D
+// LINT_TAG 875B529281096744CCD234563D818C89EC139FEB85AC074FA99AF81077C5DF27
 'use strict';
 import $log from 'hlog';
 import FracasController from '../fracas.controller';
@@ -48,8 +48,10 @@ class FracasListController extends FracasController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {

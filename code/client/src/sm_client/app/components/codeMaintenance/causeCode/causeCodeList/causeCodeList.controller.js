@@ -1,4 +1,4 @@
-// LINT_TAG CEEF6E17FAC7D5CD1AA397048260903F232F64845D53C7BE9F5425407F2DDA91
+// LINT_TAG 7E8D1278B526B050E0C3B8043CAE641CE05EF911C8A47365566DEAECB1C5FA71
 'use strict';
 import $log from 'hlog';
 import CauseCodeController from '../causeCode.controller';
@@ -48,8 +48,10 @@ class CauseCodeListController extends CauseCodeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
