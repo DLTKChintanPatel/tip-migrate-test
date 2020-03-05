@@ -1,4 +1,4 @@
-// LINT_TAG 1605F212326113487B1171051E5EF34785527B0031ED551E52AB4233B8C2DD43
+// LINT_TAG 1FAC54D0D5CADA686994FCAC9D17F2B3AB1F16CA848B36F5F84A207B0C107637
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
@@ -20,7 +20,7 @@ public class FindFormAssetNumberRequestDTO extends BaseRequestDTO {
     private String toolFamily;
     private List<String> statusList;
     private String requestingEmployee;
-    
+
     private Boolean isForTransfer;
 
     public FindFormAssetNumberRequestDTO() {
@@ -153,7 +153,5 @@ public class FindFormAssetNumberRequestDTO extends BaseRequestDTO {
     public void setRequestingEmployee(String requestingEmployee) {
         this.requestingEmployee = requestingEmployee;
     }
-    
-    
 
 }
