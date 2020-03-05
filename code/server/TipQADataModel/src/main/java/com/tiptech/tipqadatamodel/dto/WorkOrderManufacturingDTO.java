@@ -1,4 +1,4 @@
-// LINT_TAG DF5A5893C82D25FFD32118E33F02D796FA351E0F850FC49009F4B10D5B3F0D5B
+// LINT_TAG 2064918F8712AB4DE1B3338BD0CFB814582647D1830A36CD45D49ACBF06E38C8
 package com.tiptech.tipqadatamodel.dto;
 
 
@@ -27,4 +27,10 @@ public class WorkOrderManufacturingDTO {
     public WorkOrderManufacturingDTO(String message) {
         this.message = message;
     }
+
+    @Override
+    public String toString() {
+        return "WorkOrderManufacturingDTO{" + "planNumber=" + planNumber + ", planRevision=" + planRevision + ", alternate=" + alternate + ", planApprovalStatus=" + planApprovalStatus + ", priorPlanOnHold=" + priorPlanOnHold + ", mrpRouteRev=" + mrpRouteRev + ", message=" + message + '}';
+    }
+    
 }

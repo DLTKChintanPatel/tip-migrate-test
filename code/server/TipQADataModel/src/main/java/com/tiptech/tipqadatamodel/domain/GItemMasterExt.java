@@ -1,4 +1,4 @@
-// LINT_TAG 8B1CE6B738E24D29F02949E514DDD7C8FF5131C65E37974B22EFFD5D417ADC6B
+// LINT_TAG C00FC33628257AF82B0EEEA0BE154FA211A7ED8C58F31BA5EFCD8BF6838CD9BF
 package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
@@ -196,4 +196,11 @@ public class GItemMasterExt extends DomainBase {
     public void setWarnDaysPastManufacture(Long warnDaysPastManufacture) {
         this.warnDaysPastManufacture = warnDaysPastManufacture;
     }
+
+    @Override
+    public String toString() {
+        return "GItemMasterExt{" + "shelfLifeWarningDays=" + shelfLifeWarningDays + ", shelfLifeDaysWip=" + shelfLifeDaysWip + ", temperatureControlledItem=" + temperatureControlledItem + ", roomLifeMinutes=" + roomLifeMinutes + ", roomLifeWarningMinutes=" + roomLifeWarningMinutes + ", minimumWarmupMinutes=" + minimumWarmupMinutes + ", requalificationLimit=" + requalificationLimit + ", cureType=" + cureType + ", partNumber=" + partNumber + ", businessUnit=" + businessUnit + ", gItemMasterPk=" + gItemMasterPk + ", planningApprovalType=" + planningApprovalType + ", manufacturingPlanRequired=" + manufacturingPlanRequired + ", traceByInventoryItemNumber=" + traceByInventoryItemNumber + ", coolerLifeMinutes=" + coolerLifeMinutes + ", coolerLifeWarningMinutes=" + coolerLifeWarningMinutes + ", tcmOverConsumptionVld=" + tcmOverConsumptionVld + ", sendBuyerMatOverConsNotif=" + sendBuyerMatOverConsNotif + ", requireManufactureDate=" + requireManufactureDate + ", warnDaysPastManufacture=" + warnDaysPastManufacture + ", suppressMatAllocToHost=" + suppressMatAllocToHost + '}';
+    }
+    
+    
 }

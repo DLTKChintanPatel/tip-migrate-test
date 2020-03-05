@@ -1,4 +1,4 @@
-// LINT_TAG C14E319646E86937EF20A201C0253F96FEAD2D2CC2C2CEB0935E8BC963B0BB20
+// LINT_TAG AC05A8CBB11BC83ACE6D66B2D46A974AD83C2189C281B0947DA9E75470A15BB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -348,7 +348,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case DEPARTMENT:
                     response = processAgentDepartment(agentInfo, logId);
                     break;
-		case OPERATION:
+		        case OPERATION:
                     response = processAgentOperation(agentInfo, logId);
                     break;
                 case WORK_CENTER:
@@ -380,6 +380,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case AUTOSAMP:
                     response = processAgentAutoSamp(agentInfo, logId);
                     break;
+                case VENDOR_APPROVAL:
+                    response = processAgentVendorApproval(agentInfo, logId);
+                    break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                     break;
@@ -394,7 +397,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             String stackTraceMessage = "";
             stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, exceptionMessage + "Exception: " + e.getMessage(), stackTraceMessage);
-            logger.error(e.getMessage());
+            logger.error(e);
         }
 
         return response;
@@ -501,6 +504,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     } 
 
     Boolean processAgentAutoSamp(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentVendorApproval(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 }

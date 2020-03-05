@@ -1,4 +1,4 @@
-// LINT_TAG 90B262C6C81B8FDE73D3CCEFAE9B75627DC5C99D05DDA89D508D02183F71EF64
+// LINT_TAG 65C0F41875D8DD6C36593F141D625EEFF49211338CE73B200351503F1DD6DFAE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -349,4 +349,10 @@ public class GRouteCode  extends DomainBase {
     public void setAttachGrpAppr(Long attachGrpAppr) {
         this.attachGrpAppr = attachGrpAppr;
     }
+
+    @Override
+    public String toString() {
+        return "GRouteCode{" + "GRouteCodePk=" + GRouteCodePk + ", routeCode=" + routeCode + ", routeDesc=" + routeDesc + ", routeRev=" + routeRev + ", RStatus=" + RStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", businessUnit=" + businessUnit + ", ncsn=" + ncsn + ", ncnumber=" + ncnumber + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", origRouteCode=" + origRouteCode + ", workOrder=" + workOrder + ", mrpRouteRev=" + mrpRouteRev + ", supersedePrev=" + supersedePrev + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", routeType=" + routeType + ", routeReleased=" + routeReleased + ", routeNumber=" + routeNumber + ", routingSequenceId=" + routingSequenceId + ", alternate=" + alternate + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", planApprovalStatus=" + planApprovalStatus + ", approvalMtsn=" + approvalMtsn + ", attachGrpAppr=" + attachGrpAppr + '}';
+    }
+    
 }

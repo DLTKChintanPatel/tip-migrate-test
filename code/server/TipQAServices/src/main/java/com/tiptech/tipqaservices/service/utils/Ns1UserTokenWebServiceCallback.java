@@ -1,0 +1,70 @@
+// LINT_TAG CE3F4990CA32B92E4A36ECF9BEDE350CC4F7FC6508B1F6CD7518CE2E6B1FC606
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.service.utils;
+
+import java.io.IOException;
+import javax.xml.soap.Name;
+import javax.xml.soap.SOAPElement;
+import javax.xml.soap.SOAPEnvelope;
+import javax.xml.soap.SOAPException;
+import javax.xml.soap.SOAPHeader;
+import javax.xml.soap.SOAPHeaderElement;
+import javax.xml.soap.SOAPMessage;
+import javax.xml.soap.SOAPPart;
+import javax.xml.transform.TransformerException;
+import org.springframework.ws.WebServiceMessage;
+import org.springframework.ws.client.core.WebServiceMessageCallback;
+import org.springframework.ws.soap.saaj.SaajSoapMessage;
+
+public class Ns1UserTokenWebServiceCallback implements WebServiceMessageCallback {
+    
+    private String username;
+    private String password;
+
+    public Ns1UserTokenWebServiceCallback(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+
+    @Override
+    public void doWithMessage(WebServiceMessage message) throws IOException, TransformerException {
+        try {
+
+            SaajSoapMessage saajSoapMessage = (SaajSoapMessage) message;
+
+            SOAPMessage soapMessage = saajSoapMessage.getSaajMessage();
+
+            SOAPPart soapPart = soapMessage.getSOAPPart();
+
+            SOAPEnvelope soapEnvelope = soapPart.getEnvelope();
+
+            SOAPHeader soapHeader = soapEnvelope.getHeader();
+
+            Name headerElementName = soapEnvelope.createName(
+                    "Security",
+                    "NS1",
+                    "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+            );
+            SOAPHeaderElement soapHeaderElement = soapHeader.addHeaderElement(headerElementName);
+
+            SOAPElement usernameTokenSOAPElement = soapHeaderElement.addChildElement("UsernameToken", "NS1");
+
+            SOAPElement userNameSOAPElement = usernameTokenSOAPElement.addChildElement("Username", "NS1");
+            userNameSOAPElement.addTextNode(this.username);
+
+            SOAPElement passwordSOAPElement = usernameTokenSOAPElement.addChildElement("Password", "NS1");
+
+            passwordSOAPElement.addTextNode(this.password);
+
+            soapMessage.saveChanges();
+//            soapMessage.writeTo(System.out);
+        } catch (SOAPException soapException) {
+            throw new RuntimeException("Ns1UserTokenWebServiceCallback", soapException);
+        }
+    }
+    
+}

@@ -1,4 +1,4 @@
-// LINT_TAG EFBC5FFB9C0B68A076F481046946AC240A7584CEB28271D9BA3E674EE4E9F27D
+// LINT_TAG D51F269559A56D766079D02F60AC373B0411025875B1B4F23185857751EFF050
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -298,10 +298,8 @@ public class DateUtils {
     }
     
 
-    public Date getDateTime() {
-        Calendar cal = Calendar.getInstance();
-        Date result = cal.getTime();
-        return result;
+    public Date getDateTime() throws SQLException {
+        return getCurrentDBDate();
     };
 
     public Date getTime() {

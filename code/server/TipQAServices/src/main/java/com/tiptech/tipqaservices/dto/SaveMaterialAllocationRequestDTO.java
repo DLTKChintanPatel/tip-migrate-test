@@ -1,16 +1,17 @@
-// LINT_TAG C93CBAB3A2B54AADD1EA579A214AF7F7D08771B5BE72A584057CB6091724C04
+// LINT_TAG A97033005A5BCB60CB18AF703AC1415488F66EECF0A2B613293CF98BB6362642
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import java.math.BigDecimal;
 import java.util.List;
 
 
 public class SaveMaterialAllocationRequestDTO extends BaseRequestDTO{
     private List<ImMaterialAllocation> materialAllocationList;
     private List<MaterialExpirSupOverride> materialExpirSupOverrides;
-    private long transactionQuantity;
+    private BigDecimal transactionQuantity;
     private boolean continueClicked;
 
     public void setMaterialAllocationList(List<ImMaterialAllocation> materialAllocationList) {
@@ -29,11 +30,11 @@ public class SaveMaterialAllocationRequestDTO extends BaseRequestDTO{
         this.materialExpirSupOverrides = materialExpirSupOverrides;
     }
 
-    public void setTransactionQuantity(long transactionQuantity) {
+    public void setTransactionQuantity(BigDecimal transactionQuantity) {
         this.transactionQuantity = transactionQuantity;
     }
 
-    public long getTransactionQuantity() {
+    public BigDecimal getTransactionQuantity() {
         return transactionQuantity;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 3EA9026C73AD9C107574A33344AE58809498C8A9C7FA3A1750D411CC9FC5A22F
+// LINT_TAG 27EB5B3ADE42BD28436BCB69F1A0C5B9C7083FB58236D36EE1A211FFF466420D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -342,6 +342,7 @@ public class SourceInspectionService {
         if(((siConfig.getSrStatusNotify() == null ? supplierStatus != null : !siConfig.getSrStatusNotify().equals(supplierStatus)) && (siConfig.getSrStatusNotify2() == null ? supplierStatus != null : !siConfig.getSrStatusNotify2().equals(supplierStatus)) && (siConfig.getSrStatusNotify3() == null ? supplierStatus != null : !siConfig.getSrStatusNotify3().equals(supplierStatus))) || notNotify){
             RiRecord siRecord = new RiRecord();
             BeanUtils.copyProperties(request, siRecord);
+            Date now = dateUtils.getCurrentDBDate();
             siRecord.setRStatus("A");
             siRecord.setFromHost("F");
             siRecord.setInspStatus("W");
@@ -368,10 +369,11 @@ public class SourceInspectionService {
             siRecord.setQtyMrb(BigDecimal.ZERO);
             siRecord.setIitype("O");
             siRecord.setTimeSpent(0L);
-            siRecord.setSrcDateInserted(dateUtils.getCurrentDBDate());
+            siRecord.setSrcDateInserted(now);
             siRecord.setSrcTotalQtyRcvd(BigDecimal.ZERO);
             siRecord.setSrcFullyReceived("F");
-            siRecord.setDateModified(dateUtils.getCurrentDBDate());
+            siRecord.setDateModified(now);
+            siRecord.setDateCreated(now);
             siRecord.setQtyDestroyed(BigDecimal.ZERO);
             siRecord.setOrigLotQty(BigDecimal.ZERO);
             if ( siRecord.getIsSerialized() == null ) {

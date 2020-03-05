@@ -1,4 +1,4 @@
-// LINT_TAG 7CF418C69FE15237634C7A1E1439CF0BAD48E23C41CCD9ECF072384B69912D3F
+// LINT_TAG 50062653598377EA588CC718BD67AAAAFED7677C09867ED0EC4BC4D756FADFBD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -25,6 +26,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -279,5 +281,28 @@ public class SupplierStatusCodesDAO extends BaseDAO{
             throw e; 
         } 
         return isSuccess;
+    }
+    
+    public List<GHostVendorStatus> getVendorApprovalRecords(String businessUnit, String hostOrganization) {
+        List<String> hostOrganizationList = new ArrayList<>();
+        if(hostOrganization != null) {
+            hostOrganizationList = Arrays.asList(hostOrganization.split(";"));
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(" SELECT * \n")
+            .append(" FROM G_HOST_VENDOR_STATUS s, G_VENDOR g\n")
+            .append(" WHERE S.V_NUMBER = g.V_NUMBER AND s.BUSINESS_UNIT = g.BUSINESS_UNIT\n")
+            .append("  AND g.FROM_HOST = 'T' AND s.BUSINESS_UNIT = :businessUnit AND s.TRANSTAT = 'R' AND s.HOST_ORGANIZATION in :hostOrganization\n")
+//            .append(" GROUP BY s.TRANS_ID, s.V_NUMBER, s.V_STATUS\n" )
+            .append(" ORDER BY s.TRANS_ID;");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString(), GHostVendorStatus.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("hostOrganization", hostOrganizationList);
+        List<GHostVendorStatus> response = query.list();
+        for(GHostVendorStatus status: response) {
+            session.detach(status);
+        }
+        return response;
     }
 }

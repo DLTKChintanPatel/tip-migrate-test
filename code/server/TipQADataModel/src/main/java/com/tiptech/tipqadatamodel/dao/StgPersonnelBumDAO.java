@@ -1,4 +1,4 @@
-// LINT_TAG BC55F827DE925DE456648ACE1D0ADCC9578D89BB533B57CAB36064C7A1001AA5
+// LINT_TAG 319B755D73AABC667A6C34B4FFF1136384B5DB85808B6770F8C77089B945A5E9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
@@ -57,7 +57,7 @@ public class StgPersonnelBumDAO {
                 tx.rollback();
             }
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved PersonnelBum record Dept Num: " + personnelBum.getDeptNum() + "; Exception: " + e.getMessage(), logs, stackTrace);
+                    "Failed Saving PersonnelBum record Dept Num: " + personnelBum.getDeptNum() + "; Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             session.close();
         }
@@ -122,7 +122,7 @@ public class StgPersonnelBumDAO {
         stgPersonnelBum.setSrTrace(stgPersonnelBum.validate("SR_TRACE", stgPersonnelBum.getSrTrace(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgPersonnelBum.setTmTrace(stgPersonnelBum.validate("TM_TRACE", stgPersonnelBum.getTmTrace(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgPersonnelBum.setSprTrace(stgPersonnelBum.validate("SPR_TRACE", stgPersonnelBum.getSprTrace(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnelBum.setErrorMsg(stgPersonnelBum.validate("ERROR_MSG", stgPersonnelBum.getErrorMsg(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgPersonnelBum.setErrorMsg(stgPersonnelBum.validate("ERROR_MSG", stgPersonnelBum.getErrorMsg(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
         stgPersonnelBum.setPersonnelId(stgPersonnelBum.validate("PERSONNEL_ID", stgPersonnelBum.getPersonnelId(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 

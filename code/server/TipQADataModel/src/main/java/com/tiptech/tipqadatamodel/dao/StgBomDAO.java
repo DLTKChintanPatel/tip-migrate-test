@@ -1,4 +1,4 @@
-// LINT_TAG 15325CAAF22EA3E826FD60D7054D517B98974ACABEB93A0B3B4B28711073BD32
+// LINT_TAG A9C9D22CC6F0B34ADC3D24AA48A50545C5DF20F8777EE07B4FBD1901C1FD018D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,6 +99,7 @@ public class StgBomDAO {
             if (tx != null) {
                 tx.rollback();
             }
+            logger.error("StgBomDAO.saveBomUpper Exception", e);
             throw e;
         } finally {
             session.close();
@@ -205,7 +206,7 @@ public class StgBomDAO {
         }
     }
 
-    public StgBomUpper getStgBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap) {
+    public StgBomUpper getStgBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap) throws SQLException {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
 
@@ -230,7 +231,7 @@ public class StgBomDAO {
         return stgBomUpper;
     }
     
-    public StgBomUpper getStgWoBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap) {
+    public StgBomUpper getStgWoBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap) throws SQLException {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
 

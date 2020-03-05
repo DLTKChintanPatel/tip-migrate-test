@@ -1,4 +1,4 @@
-// LINT_TAG 22D2D5ABEC0ED1B10F6AF3F7EA2A54F8EF6087C6E3D0B5B16AC0C63FE6860DF3
+// LINT_TAG FDD90F5C981150BA72F6F0716C09EF1DEE394FADD828BDD2205B03A7854A8F6C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
@@ -75,6 +76,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderData;
     private List<StgReceiverDates> stgReceiverDatesData;
     private List<StgReceiverStock> stgReceiverStockData;
+    private List<StgWorkCenter> stgWorkCenterData;
     
     
     //Outbound agent data
@@ -347,5 +349,13 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgReceiverStockData(List<StgReceiverStock> stgReceiverStockData) {
         this.stgReceiverStockData = stgReceiverStockData;
-    }    
+    }
+
+    public List<StgWorkCenter> getStgWorkCenterData() {
+        return stgWorkCenterData;
+    }
+
+    public void setStgWorkCenterData(List<StgWorkCenter> stgWorkCenterData) {
+        this.stgWorkCenterData = stgWorkCenterData;
+    }
 }

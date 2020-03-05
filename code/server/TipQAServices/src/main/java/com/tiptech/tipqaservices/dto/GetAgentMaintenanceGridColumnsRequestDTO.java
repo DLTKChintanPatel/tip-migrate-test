@@ -1,4 +1,4 @@
-// LINT_TAG 29F3F5812E263AC513459D3FF1DBBB222EF4F5D110A6D91442724C878A952E53
+// LINT_TAG C340F03B5C8A618A55F98AA37F797D0F8C9B05F5E6C869B4DC6E02515DEDB734
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class GetAgentMaintenanceGridColumnsRequestDTO extends BaseRequestDTO{
     
     private String agentType;
+    private String hostMrpType;
+    private String boundType;
 
     public String getAgentType() {
         return agentType;
@@ -20,5 +22,20 @@ public class GetAgentMaintenanceGridColumnsRequestDTO extends BaseRequestDTO{
     public void setAgentType(String agentType) {
         this.agentType = agentType;
     }
-    
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getBoundType() {
+        return boundType;
+    }
+
+    public void setBoundType(String boundType) {
+        this.boundType = boundType;
+    }
 }

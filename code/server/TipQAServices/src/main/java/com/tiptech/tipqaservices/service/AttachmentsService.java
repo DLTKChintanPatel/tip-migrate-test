@@ -1,4 +1,4 @@
-// LINT_TAG 80F9687CB2124BC68B3490E2A030AE79B8F85C83C9999F6B6E8E190C0CDD4A57
+// LINT_TAG E3D72A700B368201FE5417F5F8045807F96FBD505A39279BB0617B0CCEBF96F8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -151,7 +151,7 @@ public class AttachmentsService {
     
     public AttachmentResponseDTO getDMDocumentFile(long dmsn, String docRev, String fileName, String businessUnit, boolean useDmDocument) throws SQLException {
         String newFileName = "Rev" + docRev + fileName;
-        AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFile(dmsn, businessUnit, useDmDocument);
+        AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFileByRev(dmsn, docRev, businessUnit, useDmDocument);
         
         //TODO lgh: we also need to updateRelation DM_NOTIFICATIONS?
         

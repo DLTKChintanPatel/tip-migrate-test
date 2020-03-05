@@ -1,4 +1,4 @@
-// LINT_TAG 3A19FD9C2BD99B823FD2835BDBCAFD519AF879CBFD8652718E68E10DC48AD783
+// LINT_TAG 13CCDD43323A08DB37ABDD6C5FD35862C78CE6EB5B453F96A65E87259D1C2180
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -35,6 +35,8 @@ import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanListRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
@@ -82,6 +84,22 @@ public class ManufacturingPlanController {
     
     @Autowired
     private WorkOrderService workOrderService;
+    
+    @RequestMapping(value = "gd/getManufacturingPlanList", method = RequestMethod.PUT)
+    public ManufacturingPlanListResponseDTO getManufacturingPlanList(@RequestBody ManufacturingPlanListRequestDTO request) {
+        ManufacturingPlanListResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.getManufacturingPlanList(request);
+            }
+        } catch (Exception e) {
+            response = new ManufacturingPlanListResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        
+        return response;
+    }
     
     @RequestMapping(value = "gd/getGdProgramToLoginList", method = RequestMethod.PUT)
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(@RequestBody GdProgramToLoginListRequestDTO request) {

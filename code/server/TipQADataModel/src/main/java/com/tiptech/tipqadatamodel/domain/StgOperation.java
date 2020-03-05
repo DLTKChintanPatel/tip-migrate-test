@@ -1,4 +1,4 @@
-// LINT_TAG 3192AF599A31922CF12A6D74BE212CF7F0AAF6961416717EF8F31142B72DB392
+// LINT_TAG 680DD184E1999E948A6861149C54393F0E92DF7B6BA1920BC581544172F9FB38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.util.Date;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,15 +15,11 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class StgOperation extends StgBase {
+public class StgOperation extends StgMasterBase {
     private long operationId;
     private String operationCode;
     private String departmentCode;
     private String operationDesc;
     private long departmentId;
     private long standardOperationId;
-    private String hostMrpType;
-    private Date hostLastModifiedDate;
-    private Date hostLastImportDate;
-    private String hostOrganization;
 }

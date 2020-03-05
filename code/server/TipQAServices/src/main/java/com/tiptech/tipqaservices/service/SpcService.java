@@ -1,4 +1,4 @@
-// LINT_TAG 604ADA8113219CCB91C1FD7C0F25ADA90D2B1276894F8D1B9D970D5743CD8D06
+// LINT_TAG 56258262D72BFBE6DF382288C1B6C00E34C1EFB9C8D0CD6101B4B86B4F5CA6D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,7 @@ import com.tiptech.tipqaservices.dto.SpcSfeCommCritValidationDTO;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -142,6 +143,7 @@ public class SpcService {
                 if (!findingCodes.isEmpty() && !request.isIsNew()) {
                     request.getSpcMachine().setSpcMachinesPk(findingCodes.get(0).getSpcMachinesPk());
                 }
+                request.getSpcMachine().setRevisedBy(userInfo.getLoginId());
                 spcMachineDAO.updateSaveSpcMachine(request.getSpcMachine(), request.isIsNew());
                 listRequest = new SpcMachineListRequestDTO();
                 listRequest.setBusinessUnit(request.getSpcMachine().getBusinessUnit());
@@ -157,8 +159,8 @@ public class SpcService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request) {
-        return spcMachineDAO.deleteOrReactivateSpcMachine(request);
+    public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request) throws SQLException {
+        return spcMachineDAO.deleteOrReactivateSpcMachine(request, userInfo.getLoginId());
     }
 
     public SpcPointListResponseDTO listPoints(SpcPointListRequestDTO request) {

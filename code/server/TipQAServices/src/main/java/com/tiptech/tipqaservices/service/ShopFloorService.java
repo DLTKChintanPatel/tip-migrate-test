@@ -1,4 +1,4 @@
-// LINT_TAG F0170DED2C3F95576FCED0CBCCD928BA413A51A35035701A3E0BB3AC4A47E696
+// LINT_TAG FD6C15EAB6C53977F881B8B5D250060D3F04C91F735FBC0815F2EB8043C9698B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
@@ -382,6 +383,9 @@ public class ShopFloorService {
 
     @Autowired
     private StgWoPickListDAO stgWoPickListDAO;
+
+    @Autowired
+    private InterfaceDAO interfaceDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -2502,7 +2506,7 @@ public class ShopFloorService {
         snTransHistRecord.setNextOperation(request.getNextWoOperationStep().getOperationCode());
         snTransHistRecord.setNextOperationStepOrder(request.getNextWoOperationStep().getStepOrder());
         snTransHistRecord.setNextOperationStepOrderSub(request.getNextWoOperationStep().getStepOrderSub());
-        snTransHistRecord.setOpcodeRevision(0);
+        snTransHistRecord.setOpcodeRevision(request.getCurrentWoOperationStep().getOpcodeRevision());
         snTransHistRecord.setOpdatetime(dateUtils.getCurrentDBDate());
         snTransHistRecord.setOperation(request.getCurrentWoOperationStep().getOperationCode());
         snTransHistRecord.setOperator(userInfo.getLoginId());
@@ -3626,8 +3630,9 @@ public class ShopFloorService {
 
     public SFELowerLevelTransactMaterialGridDataResponseDTO getLowerLevelTransactMaterialGridData(SFELowerLevelTransactMaterialGridDataRequestDTO request) {
         SFELowerLevelTransactMaterialGridDataResponseDTO response = new SFELowerLevelTransactMaterialGridDataResponseDTO();
-        response.setSnTransactMaterialList(shopFloorDAO.getSnTransactionRecords(request));
-        response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request));
+        String commonStockPlanningGroup = interfaceDAO.getCommonStockPlanningGroup(request.getBusinessUnit());
+        response.setSnTransactMaterialList(shopFloorDAO.getSnTransactionRecords(request, commonStockPlanningGroup));
+        response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request, commonStockPlanningGroup));
         response.setgWorkOrdersPickLists(shopFloorDAO.getGWorkOrdersPickListRecords(request));
         return response;
     } 
@@ -3654,7 +3659,7 @@ public class ShopFloorService {
         gWorkOrdersPickList.setBatchLotCode(req.getLotNumber());
         BigDecimal sequenceNo = stgWoPickListDAO.getPickListSequenceNo(req.getWorkOrder(), req.getHostOrganization(), req.getBusinessUnit());
         gWorkOrdersPickList.setPicklistSeqNo(sequenceNo);
-        gWorkOrdersPickList.setQtyIssued(BigDecimal.valueOf(req.getIssuedQuantity()));
+        gWorkOrdersPickList.setQtyIssued(req.getIssuedQuantity());
         gWorkOrdersPickList.setQtyRequired(BigDecimal.valueOf(req.getTotalRequiredQuantity()));
         shopFloorDAO.saveOrUpdate(gWorkOrdersPickList);
         return response;

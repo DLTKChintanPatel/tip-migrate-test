@@ -1,7 +1,12 @@
-// LINT_TAG E44B822EBF39FD6986BAC931745F8D65A9AB200328C1A10394FCC8547BC8B8FE
+// LINT_TAG E77836E644C46AFB801D7DC19C5DDFD61EF2487089839B1F8158532FF33F2D1A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 /**
@@ -15,6 +20,10 @@ public class SpcMachines  extends DomainBase {
      private String machineDesc;
      private String RStatus;
      private String businessUnit;
+     private String revisedBy;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     private Date dateRevised;
 
     public SpcMachines() {
     }
@@ -70,9 +79,21 @@ public class SpcMachines  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
 
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
 
+    public Date getDateRevised() {
+        return dateRevised;
+    }
 
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 }
 
 

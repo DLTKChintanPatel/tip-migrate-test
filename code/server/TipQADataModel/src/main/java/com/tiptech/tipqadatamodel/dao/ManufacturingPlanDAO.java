@@ -1,4 +1,4 @@
-// LINT_TAG 3A56CDBAE96951DEA10A8ACFF25D6120D53CED49FF625064093DA51B5DEAE58A
+// LINT_TAG 5D417B6EFE0A7F4FCA6C508A38420C9CEA19D767A270D8BCEEAED4B298002E66
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -215,6 +215,52 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
         if(!isNullorEmpty(partNumber)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        }
+        if(!isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
+
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        
+        return queryList(GManufacturingPlan.class, conditions);
+    }
+    
+    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String rStatus, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        if(planNumber != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        }
+        
+        if(planRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        }
+        if(!isNullorEmpty(partNumber)) {
+            if(partNumber.contains("%") || partNumber.contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "partNumber", partNumber));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+            }
+        }
+        if(!isNullorEmpty(partRevision)) {
+            if(partRevision.contains("%") || partRevision.contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "partRevision", partRevision));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
+            }
+        }
+        if(!isNullorEmpty(mrbRevision)) {
+            if(mrbRevision.contains("%") || mrbRevision.contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "mrbRevision", mrbRevision));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "mrbRevision", mrbRevision));
+            }
+        }
+        if(!isNullorEmpty(alternate)) {
+            if(alternate.contains("%") || alternate.contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "alternate", alternate));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "alternate", alternate));
+            }
         }
         if(!isNullorEmpty(rStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));

@@ -344,8 +344,8 @@
               <comment>A numerical value used to reference the Sub Step Order field.</comment>
             </column>
         </property>
-        <property name="issuedQuantity" type="java.lang.Long">
-            <column name="ISSUED_QUANTITY" precision="10" scale="0">
+        <property name="issuedQuantity" type="big_decimal">
+            <column name="ISSUED_QUANTITY" precision="16" scale="6">
               <comment>A numerical value used to reference issuedQuantity field.</comment>
             </column>
         </property>

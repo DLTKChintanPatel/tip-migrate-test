@@ -785,7 +785,13 @@ public class ReceivingInspectionService {
         switch(planCode) {
             case "%":
                 pq = new BigDecimal(dto.getPercentQty());
-                sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
+                //allows lotqty of 100% to be decimal place
+                if(pq.equals(BigDecimal.valueOf(100))){
+                    sampleSize = lotQty;
+                } else {
+                    sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
+                }
+                
                 break;
             case "F":
                 sampleSize = new BigDecimal(dto.getPercentQty());
@@ -844,7 +850,7 @@ public class ReceivingInspectionService {
         if(sampleSize.compareTo(BigDecimal.ZERO) < 0) {
             sampleSize = BigDecimal.ZERO;
         }
-        return sampleSize.setScale(0, RoundingMode.CEILING);
+        return sampleSize;
     }
 
     private void altRejDoc(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
@@ -1747,7 +1753,7 @@ public class ReceivingInspectionService {
 
         if(!"O".equals(riRecord.getIitype()) || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiFac()))) {
             validationType = ValidationType.fromString(riSetup.getFactoryValidate());
-            resultPair = validationService.validateFactory(session, riRecord.getFactoryCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI);
+            resultPair = validationService.validateFactory(session, req.getFactoryCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI);
             addThisFailure(fails, resultPair, validationType, "factoryCode", warningsAccepted);
         }
         
@@ -2098,10 +2104,7 @@ public class ReceivingInspectionService {
                 }
                 if (StringUtils.isNotEmpty(req.getCustomerNumber()) && !StringUtils.equals(riRecord.getCustomerNumber(), req.getCustomerNumber())) {
                     riRecord.setCustomerNumber(req.getCustomerNumber());
-                }
-                if (StringUtils.isNotEmpty(req.getWarehouse()) && !StringUtils.equals(riRecord.getWarehouse(), req.getWarehouse())) {
-                    riRecord.setWarehouse(req.getWarehouse());
-                }
+                }                
             }
             
             if(req.isInitialize()) {
@@ -4790,6 +4793,15 @@ public class ReceivingInspectionService {
             riRecord.setDateCompleted(now);
             riRecord.setInspStatus("C"); //Completed
             riRecord.setDateModified(now);
+            if("S".equals(riRecord.getInspOrigin())) {
+                riRecord.setSrcRmainQtyAcpt(riRecord.getLotQty());
+                if(riRecord.getOrigLotQty() == null) {
+                    riRecord.setOrigLotQty(BigDecimal.ZERO);
+                }
+                if(riRecord.getSrcTotalQtyRcvd() == null) {
+                    riRecord.setSrcTotalQtyRcvd(BigDecimal.ZERO);
+                }
+            }
             updateInventoryOnInspectionComplete(riRecord, req.getTransactList(), businessUnit);
         }
         riRecord.setWhoModified(userInfo.getLoginId());
@@ -4844,26 +4856,28 @@ public class ReceivingInspectionService {
         boolean resetSkipLot = false;
         RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
 
-        if(req.isCompleteInspection()) {
-            if(!isNull(riMaster.getSkipFrequency()) && !isNull(riMaster.getLotsSkipped()) && riMaster.getSkipFrequency() > 0 && riMaster.getLotsSkipped() >= riMaster.getSkipFrequency()){
-                resetSkipLot = true;
+        if(riMaster != null) {
+            if(req.isCompleteInspection()) {
+                if(!isNull(riMaster.getSkipFrequency()) && !isNull(riMaster.getLotsSkipped()) && riMaster.getSkipFrequency() > 0 && riMaster.getLotsSkipped() >= riMaster.getSkipFrequency()){
+                    resetSkipLot = true;
+                }
+                else if("T".equals(riSetup.getSkipLotReject()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyRejected()) < 0) {
+                    resetSkipLot = true;
+                }
+                else if("T".equals(riSetup.getSkipLotScrap()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyScrap()) < 0) {
+                    resetSkipLot = true;
+                }
             }
-            else if("T".equals(riSetup.getSkipLotReject()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyRejected()) < 0) {
-                resetSkipLot = true;
-            }
-            else if("T".equals(riSetup.getSkipLotScrap()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyScrap()) < 0) {
-                resetSkipLot = true;
-            }
-        }
 
-        if(req.isCompleteInspection() && resetSkipLot) {
-            riMaster.setLotsSkipped(0L);
-            riMaster.setLastInspection(now);
-//            riMaster.setQualLotsCompl(0L);  DDD: Commented per JMW's message "Lots skipped resets for NC as well as a prompted skip. Qual lots only resets via NC"
-            session.save(riMaster);
-        } else if(req.isCompleteInspection()){
-            riMaster.setLastInspection(now);
-            session.save(riMaster);
+            if(req.isCompleteInspection() && resetSkipLot) {
+                riMaster.setLotsSkipped(0L);
+                riMaster.setLastInspection(now);
+    //            riMaster.setQualLotsCompl(0L);  DDD: Commented per JMW's message "Lots skipped resets for NC as well as a prompted skip. Qual lots only resets via NC"
+                session.save(riMaster);
+            } else if(req.isCompleteInspection()){
+                riMaster.setLastInspection(now);
+                session.save(riMaster);
+            }
         }
 
         // first receipt?

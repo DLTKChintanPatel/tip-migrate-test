@@ -1,4 +1,4 @@
-// LINT_TAG 982156B4D32A986B3E051811865B5C337DDE91B272ADFC9C7BA89434097194FE
+// LINT_TAG 58A56940A69075F5C7C43FF6DCB09C4871D1CCAEFD143FABD2B4E72690B21092
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -95,7 +95,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String ecpNumber;
     private Long stepOrder;
     private Long stepOrderSub;
-    private Long issuedQuantity;
+    private BigDecimal issuedQuantity;
     // from sn_trans_curr
 //    private String operationCode;
 //    private Long stepOrder;
@@ -219,7 +219,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.tcmOverConsumptionValid = (String) queryResult[84];
         this.temperatureControlledItem = (String) queryResult[85];
         this.totalIssuedQuantity = queryResult[86] != null ? ((BigDecimal) queryResult[86]).longValue() : null;
-        this.issuedQuantity = queryResult[87] != null ? ((BigDecimal) queryResult[87]).longValue() : null;
+        this.issuedQuantity = queryResult[87] != null ? (BigDecimal) queryResult[87] : null;
         this.isDeleted = false;
         this.isModified = false;
         this.isInserted = false;
@@ -977,11 +977,11 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.temperatureControlledItem = temperatureControlledItem;
     }
 
-    public Long getIssuedQuantity() {
+    public BigDecimal getIssuedQuantity() {
         return issuedQuantity;
     }
 
-    public void setIssuedQuantity(Long issuedQuantity) {
+    public void setIssuedQuantity(BigDecimal issuedQuantity) {
         this.issuedQuantity = issuedQuantity;
     }
     

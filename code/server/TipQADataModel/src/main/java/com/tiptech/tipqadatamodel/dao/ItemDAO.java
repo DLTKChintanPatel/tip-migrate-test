@@ -1,4 +1,4 @@
-// LINT_TAG F22F7043BC1F3250D5568BECF80DA451556AD58CCAF8A6E36B7D12C2550C67AB
+// LINT_TAG BD6F871E785AF75C499254060E46D448B88ED1401801EB02FBF9A9B5ED4E5762
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3465,7 +3465,12 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("ulPartNumber", ulPartNumber));
         cr.add(Restrictions.eq("ulPartRev", ulPartRev));
         cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("bomConfigId", bomConfigId));
+        if(bomConfigId == null){
+            cr.add(Restrictions.isNull("bomConfigId"));
+        }
+        else{
+            cr.add(Restrictions.eq("bomConfigId", bomConfigId));
+        }
         cr.add(Restrictions.eq("RStatus", "A"));
 
         SnBomUpper snBomUpper = (SnBomUpper) cr.uniqueResult();

@@ -1,4 +1,4 @@
-// LINT_TAG 98A8BC3D083C250F6DFEA0EF9558BDF307FF7628B7A1E87185FC8C3DA8F95F03
+// LINT_TAG 204D59AA0EE14EBE502D7CF54E481A21CF57D683E3FDCC792F156DA0E5827CD9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -916,7 +916,7 @@ public class UserService {
                 //may be here we should use new password
                 strPwErrorMessage = "PASSWORD_SAME_AS_ALIAS";
             }
-            if(strPwErrorMessage == null && gSetup.getPasswdMinAge() > 0) {
+            if(strPwErrorMessage == null && acIds.getPasswordChgDate() != null && gSetup.getPasswdMinAge() > 0) {
                 Date dateNeeded = dateUtils.addDay(acIds.getPasswordChgDate(), gSetup.getPasswdMinAge());
                 try {
                     Date today = dateUtils.getCurrentDBDate();

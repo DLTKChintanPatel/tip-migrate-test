@@ -1,4 +1,4 @@
-// LINT_TAG C2C3C9C6E91EC5DE5B59380C25A9F44CCD6CE78220A77F29029CE1B3C0BF0F9D
+// LINT_TAG A57F4A150E314237AEA4C22731DB5D2DBB4E6D2DB711B427F8CF4EBAEA6D02AD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -22,8 +22,10 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import org.hibernate.Transaction;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgWorkCenterDAO")
+@Transactional
 public class StgWorkCenterDAO {
     final static Logger logger = LogManager.getLogger(StgWorkCenterDAO.class);
 

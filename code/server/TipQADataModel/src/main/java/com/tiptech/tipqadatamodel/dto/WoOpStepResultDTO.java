@@ -1,4 +1,4 @@
-// LINT_TAG ED220649F569766969A73A5B6E114140C1EAB713B18365D747EEF51B72307F59
+// LINT_TAG E6ED1759E140A268C789EABB56329B4A10519DAFD6CCE0BBD9EAF80CE6A2142D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -486,4 +486,11 @@ public class WoOpStepResultDTO {
     public void setPlanApprovalStatus(String planApprovalStatus) {
         this.planApprovalStatus = planApprovalStatus;
     }
+
+    @Override
+    public String toString() {
+        return "WoOpStepResultDTO{" + "workOrder=" + workOrder + ", stepSn=" + stepSn + ", groupId=" + groupId + ", routeRev=" + routeRev + ", operationCode=" + operationCode + ", stepOrder=" + stepOrder + ", altOperation=" + altOperation + ", operationHours=" + operationHours + ", businessUnit=" + businessUnit + ", workCenter=" + workCenter + ", operationStatus=" + operationStatus + ", deptCode=" + deptCode + ", reworkType=" + reworkType + ", processCode=" + processCode + ", toolNum=" + toolNum + ", priorityOverrideType=" + priorityOverrideType + ", skillLevel=" + skillLevel + ", launchExternalType=" + launchExternalType + ", stepOrderDesc=" + stepOrderDesc + ", RStatus=" + RStatus + ", whoModifiedStep=" + whoModifiedStep + ", dateModifiedStep=" + dateModifiedStep + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", hostItemid=" + hostItemid + ", stepOrderSub=" + stepOrderSub + ", fromHost=" + fromHost + ", reworkStep=" + reworkStep + ", stepOrderMtsn=" + stepOrderMtsn + ", stepOrderAttachmentGrp=" + stepOrderAttachmentGrp + ", opControlInspection=" + opControlInspection + ", opControlManufacturing=" + opControlManufacturing + ", opControlOsp=" + opControlOsp + ", qtyAccepted=" + qtyAccepted + ", qtyScrap=" + qtyScrap + ", qtyNcr=" + qtyNcr + ", qtyMfg=" + qtyMfg + ", GWorkOrderOperStepsPk=" + GWorkOrderOperStepsPk + ", opcodeRevision=" + opcodeRevision + ", preventIfPriorIncomplete=" + preventIfPriorIncomplete + ", operationDesc=" + operationDesc + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", planApprovalStatus=" + planApprovalStatus + '}';
+    }
+    
+    
 }

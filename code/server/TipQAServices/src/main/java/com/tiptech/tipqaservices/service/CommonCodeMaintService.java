@@ -1,4 +1,4 @@
-// LINT_TAG 8B3F008BB99908A497A5AC7A68CDEB89B1D833E5D6D5BA476AA5F43E2C3A8E8A
+// LINT_TAG 37C73A064BD326BBEC74BB7D359569BE467182BBC7731006F49136F64A02C293
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1536,6 +1536,7 @@ public class CommonCodeMaintService {
                 if(!findingCodes.isEmpty() && !request.isIsNew()) {
                     request.getFindingCode().setGFindingCodesPk(findingCodes.get(0).getGFindingCodesPk());
                 }
+                request.getFindingCode().setRevisedBy(userInfo.getLoginId());
                 gFindingCodeDAO.updateSaveFindingCode(request.getFindingCode(), request.isIsNew());
                 listRequest = new FindingCodeListRequestDTO();
                 listRequest.setBusinessUnit(request.getFindingCode().getBusinessUnit());
@@ -1551,8 +1552,8 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivateFindingCode(FindingCodeDeleteOrReactivateRequestDTO request) {
-        return gFindingCodeDAO.deleteOrReactivateFindingCode(request);
+    public BaseDTO deleteOrReactivateFindingCode(FindingCodeDeleteOrReactivateRequestDTO request) throws SQLException {
+        return gFindingCodeDAO.deleteOrReactivateFindingCode(request, userInfo.getLoginId());
     }
 
     public PartCriticalityListResponseDTO listPartCriticalities(PartCriticalityListRequestDTO req) {

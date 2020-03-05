@@ -1,4 +1,4 @@
-// LINT_TAG F0930838812508409334AE17ABB62E82766E643A7EC3CF630B5DBCA911A04D51
+// LINT_TAG 1D33EA7D3835FCABBECED141462F1EAAE5FB1A03483DF37C336D6BDC70D39CC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -587,4 +587,10 @@ public class GWorkOrders  extends DomainBase {
     public void setAlternate(String alternate) {
         this.alternate = alternate;
     }
+
+    @Override
+    public String toString() {
+        return "GWorkOrders{" + "GWorkOrdersPk=" + GWorkOrdersPk + ", workOrder=" + workOrder + ", partNumber=" + partNumber + ", subjobNum=" + subjobNum + ", adddate=" + adddate + ", jobdate=" + jobdate + ", project=" + project + ", orderQty=" + orderQty + ", partRevision=" + partRevision + ", planner=" + planner + ", RStatus=" + RStatus + ", schCompleteDate=" + schCompleteDate + ", templateRouteCodeUsed=" + templateRouteCodeUsed + ", templateRouteRevUsed=" + templateRouteRevUsed + ", customerId=" + customerId + ", woPriority=" + woPriority + ", woOffset=" + woOffset + ", snPattern=" + snPattern + ", businessUnit=" + businessUnit + ", partStdCost=" + partStdCost + ", workOrderType=" + workOrderType + ", configEffDate=" + configEffDate + ", bomConfigId=" + bomConfigId + ", productGroup=" + productGroup + ", productSubgroup=" + productSubgroup + ", fracasIdentifier=" + fracasIdentifier + ", actualCost=" + actualCost + ", workSupervisor=" + workSupervisor + ", mrpRouteRev=" + mrpRouteRev + ", woRoutingTemplate=" + woRoutingTemplate + ", woRoutingTemplateRev=" + woRoutingTemplateRev + ", whoModifiedRouting=" + whoModifiedRouting + ", dateModifiedRouting=" + dateModifiedRouting + ", routeRev=" + routeRev + ", routingFromHost=" + routingFromHost + ", acctClassCode=" + acctClassCode + ", totalIncurredCost=" + totalIncurredCost + ", repairNumber=" + repairNumber + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", workOrderNoteMtsn=" + workOrderNoteMtsn + ", attachmentGrp=" + attachmentGrp + ", workOrderStatus=" + workOrderStatus + ", routeType=" + routeType + ", routeReleased=" + routeReleased + ", templateRouteNumberUsed=" + templateRouteNumberUsed + ", contract=" + contract + ", factoryCode=" + factoryCode + ", templateRoutingSeqIdUsed=" + templateRoutingSeqIdUsed + ", warehouse=" + warehouse + ", completionSubinventory=" + completionSubinventory + ", projectId=" + projectId + ", taskId=" + taskId + ", planningGroup=" + planningGroup + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", alternate=" + alternate + ", planApprovalStatus=" + planApprovalStatus + ", planningApprovalType=" + planningApprovalType + '}';
+    }
+    
 }

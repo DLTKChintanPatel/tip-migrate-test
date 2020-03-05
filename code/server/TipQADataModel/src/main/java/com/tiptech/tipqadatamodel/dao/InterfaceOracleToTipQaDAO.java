@@ -1,4 +1,4 @@
-// LINT_TAG A290101E89AB029A095C9C4B2FF211CC5EC1E083DB4B0F4C261F6FF720AF9841
+// LINT_TAG 83CDB03EE4AA0566085FB53DD9862B3F65357983A3AF16130C75185FA58C3FF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -1010,16 +1011,19 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), workOrder);
                                 boolean workOrderExists = gWorkOrder.getGWorkOrdersPk() > 0L;
                                 if (!workOrderExists) {
-                                    StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(agentInfo.getBusinessUnit(), workOrder, "A");
+                                    /*StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(agentInfo.getBusinessUnit(), workOrder, "A");
                                     if (isNull(stgWorkOrder)) {
-                                        processAgentWorkOrder(agentInfo, logId, workOrder);
-                                    }
+                                        processAgentWorkOrder(agentInfo, logId, workOrder); 
+                                    }*/
+                                    //Confuses me. There is always an extra loop.... What will happen to gWorkOrder when this continues.
+                                    currentDate = null;
+                                    continue;
                                 }
-                                
                                 //only process WO Routing with a matching WO alternate routing designator if not null
                                 if (!isNull(gWorkOrder) 
                                         && !StringHelper.isNullorEmpty(gWorkOrder.getAlternate()) 
                                         && !gWorkOrder.getAlternate().equals(alternateRoutingDesignator)) {
+                                    currentDate = null;
                                     continue;
                                 }
                                 
@@ -1082,7 +1086,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                                 response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo, logs);
 
-                                if (hostRecordDate.after(currentDate)) {
+                                if (currentDate != null && hostRecordDate.after(currentDate)) {
                                     currentDate = hostRecordDate;
                                 }
                             }
@@ -1227,7 +1231,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         //check if exist in STG  WO table, if yes do the rest, if not call processWorkOrder with the work order number
                         if (stgWorkOrderDAO.getStgWorkOrder(businessUnit, workOrder) == null) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order", logs);
-                            processAgentWorkOrder(agentInfo, logId, workOrder);
+                            //processAgentWorkOrder(agentInfo, logId, workOrder);
+                            currentDate = null;
+                            continue;
                         }
                         
                         hostRecordDate = (Date) queryResult[0];
@@ -1264,7 +1270,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (!shouldSkipLower) {
                             response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
                         }
-                        if (hostRecordDate.after(currentDate)) {
+                        if (currentDate != null && hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
                     }
@@ -2056,7 +2062,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         
                         if (!workOrderExists) {
                             // run work order agent with WorkOrder filter;
-                            processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
+                            //processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
+                            currentDate = null;
+                            continue;
                         }
                         prevWorkOrder = currentWorkOrder;
                     }
@@ -2108,7 +2116,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgWoPickList.setTransactionId(transactionId == null ? null : transactionId.longValue());
 
                     response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo, logs);
-                    if (hostRecordDate.after(currentDate)) {
+                    if (currentDate != null && hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }
                 }
@@ -3494,7 +3502,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         BigDecimal shiptmentQty = (BigDecimal) queryResult[7];
 
                         stgPoLineItem.setPoNumber(poNumber);
-                        stgPoLineItem.setReleaseNum(releaseNum == null ? null : releaseNum.longValue());
+                        stgPoLineItem.setReleaseNum(releaseNum == null ? 0 : releaseNum.longValue());
                         stgPoLineItem.setPoLine(poLine == null ? null : poLine.longValue());
                         stgPoLineItem.setShipmentNum(shipmentNum == null ? null : shipmentNum.longValue());
                         stgPoLineItem.setShipmentQty(isNull(shiptmentQty) ? null : shiptmentQty.longValue());

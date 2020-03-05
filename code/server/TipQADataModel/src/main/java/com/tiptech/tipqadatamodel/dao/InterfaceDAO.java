@@ -1,4 +1,4 @@
-// LINT_TAG 919188894036FC6DD7BF99E5D5350093C70443885C62CDFB09AC23CDF0370EEF
+// LINT_TAG AE8BCD7B3FEF9FF7363EBC2EF8A69EF9623D9C9ECAAA5B17C3AF1791B5E5E8FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -922,4 +922,13 @@ public class InterfaceDAO {
         return response;
     }
 
+    public String getCommonStockPlanningGroup(String businessUnit) {
+        try {
+            AgentInfoDTO agentDetail = getAgentDetail(businessUnit, EnumTypes.BACKGROUND_AGENT.INVENTORY.getValue(),
+                    EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue(), EnumTypes.MRP_TYPE.ORACLE.getValue()).get(0);
+            return agentDetail.getInterfaceOptions().oracleToQAOptions.commonStockPlanningGrp;
+        } catch (Exception e) {
+            return null;
+        }
+    }
 }

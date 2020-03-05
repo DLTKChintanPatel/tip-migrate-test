@@ -1,4 +1,4 @@
-// LINT_TAG 1C2E038635D461453DDF62B17CAFF121AFF5EA9B9840F7FD0B78F844D97FF02F
+// LINT_TAG 7809A02267A0613E6DE601A8FC5189BB96F13AFD65E7DC410BBC4BCC73BB231
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -427,7 +427,11 @@ public class DMDocumentDAO extends BaseDAO {
             }
         }
         if ( !StringHelper.isNullorEmpty( req.getDocTitle() ) ) {
-            sql.append( " AND (UPPER (D.DOC_TITLE) = :docTitle) \n" );
+            if (req.getDocTitle().contains("%") || req.getDocTitle().contains("_")) {
+                sql.append( " AND (UPPER (D.DOC_TITLE) LIKE :docTitle) \n" );
+            } else {
+                sql.append( " AND (UPPER (D.DOC_TITLE) = :docTitle) \n" );
+            }
         }
         if ( !StringHelper.isNullorEmpty( req.getDmTypeCode() ) ) {
             sql.append( " AND (D.DM_TYPE_CODE = :dmTypeCode) \n" );
@@ -1052,7 +1056,8 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND REVISION = (SELECT MAX (REVISION) \n" );
         sb.append( "FROM DM_DOCUMENT \n" );
         sb.append( " WHERE DMSN = :DMSN AND \n" );
-        sb.append( "BUSINESS_UNIT = :BUSINESS_UNIT)" );
+        sb.append( "BUSINESS_UNIT = :BUSINESS_UNIT) \n" );
+        sb.append( "ORDER BY DATE_RELEASED DESC, REVISION DESC \n");
 
         if(session == null){
             session = sessionFactory.getCurrentSession();
@@ -1080,7 +1085,8 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         sb.append( "AND DM_STATUS = 'REL' \n" );
         sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DOC_REV = hist.DOC_REV ) \n" );
-
+        sb.append( "ORDER BY hist.DATE_RELEASED DESC, hist.REVISION DESC \n");
+        
         if(session == null){
             session = sessionFactory.getCurrentSession();
         }
@@ -1089,6 +1095,13 @@ public class DMDocumentDAO extends BaseDAO {
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
         List<DmDocumentHist> dmDocument = query.list();
+        
+        for(int i = 0; i < dmDocument.size(); i++) {
+            if ("T".equals(dmDocument.get(i).getRevSupersedesPreRev()) && i < dmDocument.size() - 1) {
+                dmDocument.get(i + 1).setDocSuperseded("T");
+            }
+        }
+        
         return dmDocument;
     }
     
@@ -1198,6 +1211,7 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND (C.DMSN = :DMSN) \n" );
         sb.append( "AND (C.BUSINESS_UNIT = :BUSINESS_UNIT) \n" );
         sb.append( "AND (C.CHILD_USE_GROUP = :DM_CHILD_USE_GROUP) \n" );
+        sb.append(" ORDER BY C.DATE_RELEASED DESC \n");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery( sb.toString() );
@@ -1659,9 +1673,9 @@ public class DMDocumentDAO extends BaseDAO {
 
         if (!StringHelper.isNullorEmpty(request.getKeyword())) {
             if (request.getKeyword().contains("%") || request.getKeyword().contains("_")) {
-                sql.append("AND ( DM_DOCUMENT_TO_KEYWORD.KEYWORD like :keyword)");
+                sql.append("AND ( UPPER(DM_DOCUMENT_TO_KEYWORD.KEYWORD) like :keyword)");
             } else {
-                sql.append("AND ( DM_DOCUMENT_TO_KEYWORD.KEYWORD = :keyword)");
+                sql.append("AND ( UPPER(DM_DOCUMENT_TO_KEYWORD.KEYWORD) = :keyword)");
             }
         }
         sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN (SELECT DISTINCT DM_TYPE_CODE FROM DM_TYPE_HIST WHERE BUSINESS_UNIT in (:businessUnitListWithMBU)) ");
