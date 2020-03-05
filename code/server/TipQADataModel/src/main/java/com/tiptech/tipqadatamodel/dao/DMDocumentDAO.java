@@ -1673,9 +1673,9 @@ public class DMDocumentDAO extends BaseDAO {
 
         if (!StringHelper.isNullorEmpty(request.getKeyword())) {
             if (request.getKeyword().contains("%") || request.getKeyword().contains("_")) {
-                sql.append("AND ( DM_DOCUMENT_TO_KEYWORD.KEYWORD like :keyword)");
+                sql.append("AND ( UPPER(DM_DOCUMENT_TO_KEYWORD.KEYWORD) like :keyword)");
             } else {
-                sql.append("AND ( DM_DOCUMENT_TO_KEYWORD.KEYWORD = :keyword)");
+                sql.append("AND ( UPPER(DM_DOCUMENT_TO_KEYWORD.KEYWORD) = :keyword)");
             }
         }
         sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN (SELECT DISTINCT DM_TYPE_CODE FROM DM_TYPE_HIST WHERE BUSINESS_UNIT in (:businessUnitListWithMBU)) ");
