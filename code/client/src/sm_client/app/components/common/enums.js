@@ -1,4 +1,4 @@
-// LINT_TAG CEDD07A16ADC29B1FC34C01B3C9B7844316CAA6A87A55E4E5BFA303B5F1D9D5E
+// LINT_TAG A633093B4AF2863931D05159A3105B9BEB8E4ACF3EDD1FBC5671B43B9E816444
 'use strict';
 
 class Enums {
@@ -1287,6 +1287,10 @@ class Enums {
         // SFE Time Lapse Serialized Batch Select Grid
         this.TIME_LAPSE_SERIALIZED_BATCH_SELECT_GRID_CONTAINER = "timeLapseSerializedBatchSelectGridContainer";
         this.TIME_LAPSE_SERIALIZED_BATCH_SELECT_GRID_GENERIC_NAME = "timeLapseSerializedBatchSelectGenericName";
+
+        //SFE_BATCH_PARTIAL_COMPLETE
+        this.SFE_BATCH_PARTIAL_COMPLETION_GRID_CONTAINER = "sfeBatchPartialCompletionGridContainer";
+        this.SFE_BATCH_PARTIAL_COMPLETION_GRID_GENERIC_NAME = "sfeBatchPartialCompletionGridGenericName";
     }
 }
 

@@ -610,17 +610,15 @@
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-diasbled="vm.orderQty == 1"
+                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-disabled="vm.orderQty == 1 || vm.isBatchRecordEdited"
                              ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly || (!vm.isCustomElementEdited 
-                            && !vm.isBatchRecordEdited)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly ||(!vm.isCustomElementEdited 
-                            && !vm.isBatchRecordEdited)"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                     </div>
                     <div class = "row">
                         <div class="col-md-2">
-                            <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.workOrderSerializable" ng-disabled = "vm.domain.sfeViewOnly" ng-click="vm.selectSerialClicked()"> {{ vm.vari[0].SELECT_SERIAL_NUMBERS }}</button>
+                            <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.workOrderSerializable" ng-disabled = "vm.disableSelectSerialButton()" ng-click="vm.selectSerialClicked()"> {{ vm.vari[0].SELECT_SERIAL_NUMBERS }}</button>
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}">{{vm.vari[0].WO_QUANTITY}}</label>
@@ -628,30 +626,32 @@
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
-                            <input type="text" id="label" class="form-control" ng-model="vm.currentSelectedBatch.quantity " ng-disabled="vm.workOrderSerializable || vm.domain.sfeViewOnly"/>
+                            <input type="text" id="label" class="form-control" ng-model="vm.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
                             <input type="text" id="label" class="form-control" ng-model="vm.currentSelectedBatch.batchNumber" readonly/> <!--TODO: Replace varaiable name-->
                         </div>
-                        <div class="col-md-4">
-                            <label class="ng-binding"> <strong>{{vm.vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
-                            <input type="text" ng-model="" ng-disabled="!vm.workOrderSerializable || vm.domain.sfeViewOnly"
-                                class="form-control"
-                                capitalize = "true"
-                                ng-keydown="vm.keypressOnWorkOrder($event)" name=""/>
-                            <span ng-click=""
-                                style="z-index: -1070; pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
-                                class="form-control-feedback">
-                                <i class="fa fa-refresh">
-                                </i>
-                            </span>
+                        <div class="col-md-3">
+                            <div class = "row">
+                                <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
+                                    <label class="ng-binding wrap-lablel"> <strong>{{vm.vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
+                                    <input type="text" ng-model="vm.viewSerialValue" ng-disabled="!vm.workOrderSerializable || vm.domain.sfeViewOnly"
+                                        class="form-control"
+                                        capitalize = "true">
+                                </div>
+                                <div class="col-sm-1" style="margin-left: -10px; margin-top: 20px">
+                                    <button class="btn btn-md btn-default " ng-disabled="!vm.workOrderSerializable || vm.domain.sfeViewOnly"  ng-attr-title="{{vm.vari[0].REFRESH_SCREEN}}" ng-click="vm.viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].OPERATION_LEVEL_DATA}}">{{vm.vari[0].OPERATION_LEVEL_DATA}}</label>
                     <hr style="margin-top: 0px;"/>
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.elementType != 'customDataCalculation', 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation'}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
+                            <!--Making data segments readonly based on selected batch-->
+                            <a ng-hide = "true">{{vm.setElementReadOnly(element)}}</a>
                             <div>
                                 <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'customDataCalculation'" >
                                         <div class='col-sm-3 text-left'>
@@ -682,8 +682,8 @@
                                             <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goLastCustom(element)">
                                                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
                                             </button>
-                                            <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow[element.id]" ng-click="vm.saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                            <button class="btn" title="Cancel" ng-disabled="!vm.editCustomDataRow[element.id]" ng-click="vm.cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                            <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow[element.id] ||vm.objectIsEmpty(vm.currentSelectedBatch)" ng-click="vm.saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                            <button class="btn" title="Cancel" ng-disabled="!vm.editCustomDataRow[element.id] ||vm.objectIsEmpty(vm.currentSelectedBatch)" ng-click="vm.cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                                             <!-- <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button> -->
                                         </div>
                                 </div>
@@ -1023,16 +1023,16 @@
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.objectIsEmpty(vm.currentSelectedBatch) || vm.currentSelectedBatch.status == 'C'" ng-click="vm.snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.objectIsEmpty(vm.currentSelectedBatch) || vm.currentSelectedBatch.status == 'C'" ng-click="vm.snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionRight()"> <i class="fa fa-angle-right"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.objectIsEmpty(vm.currentSelectedBatch) || vm.currentSelectedBatch.status == 'C'" ng-click="vm.snCompletionRight()"> <i class="fa fa-angle-right"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.objectIsEmpty(vm.currentSelectedBatch) || vm.currentSelectedBatch.status == 'C'" ng-click="vm.snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
                         </div>
                     </div>
                     <div class="col-sm-5">
@@ -2061,6 +2061,51 @@
         </div>
     </div>
 </div>
+
+<!-- Complete Partial Batch Selection Prompt -->
+<div class="modal3" id="sfeCompletePartialBatchSelctionPrompt" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:60%;">
+            <div class="modal-content">
+                <div class = "modal-header">
+                    <h5 class = "modal-title text-center">{{vm.vari[0].SHOP_DATA_BATCH_RECORDS}}</h5>
+                    <div class = "row">
+                        <div class = "col-md-6">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}">{{vm.vari[0].WO_QUANTITY}}</label>
+                            <input type="text" id="label" class="form-control" ng-model="vm.orderQty" readonly/>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-body" >
+                    <div class = "row">
+                        <div class='col-xs-12 margin-btn-rows'>
+                            <tipgrid 
+                                    gridcontainer="vm.sfeBatchPartialCompletionGridContainer" 
+                                    gridconfig="vm.sfeBatchPartialCompletionGridConfig" 
+                                    results="vm.batchList"
+                                    lang= "vm.vari[0]"
+                                    stategenericname= "vm.sfeBatchPartialCompletionGridGenericName"
+                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.sfeBatchPartialCompletionGridContainer]" 
+                                    lang="vm.vari[0]" 
+                                    securitygroups= "vm.securityGroups"
+                                    savestate= "vm.saveGridConfigOkClick"
+                                    deletestate= "vm.onGridConfigDeleteClick"
+                                    pagescope= "vm">
+                            </tipgrid>
+                        </div>
+                    </div>
+                    <div class="row">  
+                        <div class="col-md-12">   
+                            <span style="color: red">{{ vm.vari[0].NOTE_PLEASE_SELECT_ONE_OPEN_BATCH_ROW_TO_COMPLETE }}</span>
+                        </div>
+                    </div> 
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-primary" ng-disabled = "vm.isNullOrEmpty(vm.currentSelectedBatch.batchNumber)" ng-click="vm.completePartialModalClickOK(false)" >{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
 
 <!-- Time Lapse Non Serialized Batch Select Prompt -->
