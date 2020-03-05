@@ -20,13 +20,13 @@
         </key-property>
     </composite-id>
     <property name="MdAccess" type="string">
-      <column length="1" name="MD_ACCESS" not-null="true">
+      <column length="1" name="MD_ACCESS" not-null="true" default="'F'">
         <comment>This field holds T or F indicating whether the user has access to Master Data menu items for the Business Unit. 
             If T, the user has access and if not T, the user does not have access.</comment>
       </column>
     </property>
     <property name="tcmAccess" type="string">
-      <column length="1" name="TCM_ACCESS" not-null="true">
+      <column length="1" name="TCM_ACCESS" not-null="true" default="'F'">
         <comment>This field holds T or F indicating whether the user has access to Temperature Controlled Material menu items for the Business Unit. 
             If T, the user has access and if not T, the user does not have access.</comment>
       </column>

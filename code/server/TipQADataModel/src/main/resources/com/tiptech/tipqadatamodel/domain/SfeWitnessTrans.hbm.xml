@@ -62,7 +62,7 @@
           </column>
         </property>
         <property name="attachmentGrp" type="long">
-          <column name="ATTTACHMENT_GRP" not-null="true" precision="10" scale="0">
+          <column name="ATTTACHMENT_GRP" not-null="true" precision="10" scale="0" default="0">
             <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
           </column>
         </property>

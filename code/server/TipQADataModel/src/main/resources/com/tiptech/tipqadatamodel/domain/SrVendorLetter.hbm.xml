@@ -88,7 +88,7 @@
       </column>
     </property>
     <property name="showMonthlyRange" type="string">
-      <column length="1" name="SHOW_MONTHLY_RANGE" not-null="true">
+      <column length="1" name="SHOW_MONTHLY_RANGE" not-null="true" default="'F'">
         <comment>Show Monthly Range: If box is checked (true), the monthly range from the report filter screen will display on the report.</comment>
       </column>
     </property>
@@ -157,12 +157,12 @@
       </column>
     </property>
     <property name="showNewCa" type="string">
-      <column length="1" name="SHOW_NEW_CA" not-null="true">
+      <column length="1" name="SHOW_NEW_CA" not-null="true" default="'F'">
         <comment>No Longer Used</comment>
       </column>
     </property>
     <property name="showLateResponse" type="string">
-      <column length="1" name="SHOW_LATE_RESPONSE" not-null="true">
+      <column length="1" name="SHOW_LATE_RESPONSE" not-null="true" default="'F'">
         <comment>No Longer Used</comment>
       </column>
     </property>
@@ -177,7 +177,7 @@
       </column>
     </property>
     <property name="showGoalSummary" type="string">
-      <column length="1" name="SHOW_GOAL_SUMMARY" not-null="true">
+      <column length="1" name="SHOW_GOAL_SUMMARY" not-null="true" default="'F'">
         <comment>Show Twelve Month Average Goal: If box is checked (true), the 12 Month Goal section from the original Monthly Supplier Letter report will display on the
                 report.</comment>
       </column>

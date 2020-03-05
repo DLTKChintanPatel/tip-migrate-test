@@ -175,7 +175,7 @@
       </column>
     </property>
     <property name="attachmentGrp" type="long">
-      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0" default="0">
         <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
       </column>
     </property>
@@ -501,7 +501,7 @@
       <column length="60" name="LOCATE_CODE"/>
     </property>
     <property name="fromHost" type="string">
-      <column length="1" name="FROM_HOST" not-null="true">
+      <column length="1" name="FROM_HOST" not-null="true" default="'T'">
         <comment>From Host</comment>
       </column>
     </property>
