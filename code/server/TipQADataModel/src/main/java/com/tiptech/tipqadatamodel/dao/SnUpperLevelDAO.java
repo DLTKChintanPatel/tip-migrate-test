@@ -9,19 +9,21 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.LowerLevelAuditTrailDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelAuditTrailDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
+import org.hibernate.*;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 @Repository(value = "SnUpperLevelDAO")
 @Transactional
@@ -154,6 +156,46 @@ public class SnUpperLevelDAO extends BaseDAO {
             cr.add(Restrictions.eq("ulPartNumber", partNumber));
         }
         List<SnUpperLevel> snUpperLevelList = cr.list();
+        return snUpperLevelList;
+    }
+     
+    public List<SnUpperLevel> getSnUpperLevelByTraceability(String workOrder, String receiverNumber, String lotCode, String heatCode, String dateCode, 
+            String traceCode, String businessUnit, String partNumber, String serialNumber, String rStatus) {
+        
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnUpperLevel> criteria = builder.createQuery(SnUpperLevel.class);
+        Root<SnUpperLevel> root = criteria.from(SnUpperLevel.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("workOrder"),  workOrder));
+        if (!isNullorEmpty(receiverNumber)) {
+            predicates.add(builder.equal(root.get("ulReceiverNumber"), receiverNumber));
+        }
+        if (!isNullorEmpty(lotCode)) {
+            predicates.add(builder.equal(root.get("ulLotCode"), lotCode));
+        }
+        if (!isNullorEmpty(heatCode)) {
+            predicates.add(builder.equal(root.get("ulHeatCode"), heatCode));
+        }
+        if (!isNullorEmpty(dateCode)) {
+            predicates.add(builder.equal(root.get("ulDateCode"), dateCode));
+        }
+        if (!isNullorEmpty(traceCode)) {
+             predicates.add(builder.equal(root.get("ulTraceCode"), traceCode));
+        }
+        if (!isNullorEmpty(serialNumber)) {
+            predicates.add(builder.equal(root.get("ulSerialNumber"), serialNumber));
+        }
+        if (!isNullorEmpty(partNumber)) {
+            predicates.add(builder.equal(root.get("ulPartNumber"), partNumber));
+        }
+        if (!isNullorEmpty(rStatus)) {
+            predicates.add(builder.equal(root.get("RStatus"), rStatus));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.select(root).orderBy(builder.desc(root.get("ulsn")));
+        List<SnUpperLevel> snUpperLevelList = session.createQuery(criteria).getResultList();
         return snUpperLevelList;
     }
      
