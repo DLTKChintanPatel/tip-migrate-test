@@ -8,21 +8,21 @@
                         <div>
                             <input type="checkbox" id="useSerialFromSn" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.useSerialFromSn" ng-change="vm.useSerialFromSnEdit(vm.domain.ncType.useSerialFromSn);"/>
-                            <label>{{vm.vari[0].NCTYPE_USE_SERIAL_FROM_SN}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Use_Serial_Numbers_from_SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_USE_SERIAL_FROM_SN}}</label>
                             <!-- set default: useSerialFromSn: 'T' -->
                         </div>
                         <div>
                             <input type="checkbox" id="forceSerialUse" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
                             ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.useSerialFromSn != 'T'"
                             ng-model="vm.domain.ncType.forceSerialUse" ng-change="vm.domain.setEditedNcType('forceSerialUse', vm.domain.ncType.forceSerialUse);"/>
-                            <label>{{vm.vari[0].NCTYPE_FORCE_SERIAL_USE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Force_Use', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_FORCE_SERIAL_USE}}</label>
                             <!-- set default: forceSerialUse: 'T' -->
                         </div>
                     </fieldset>
                 </div>
                 <div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_CHILD_DOC_TYPE}}">{{vm.vari[0].NCTYPE_CHILD_DOC_TYPE}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_CHILD_DOC_TYPE}}" ng-mouseenter="vm.openHelpInfo('Child_Document_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_CHILD_DOC_TYPE}}</label>
                         <select class="form-control" ng-model="vm.domain.ncType.childDocType" style="max-width:80px" ng-options="x for x in vm.domain.ncTypeNameList" ng-disabled="vm.screenIsViewOnly"
                         ng-change="vm.domain.setEditedNcType('childDocType', vm.domain.ncType.childDocType);" />
                     </div>
@@ -31,22 +31,22 @@
                 <div>
                     <input type="checkbox" id="unlockWoFromSn" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.unlockWoFromSn" ng-change="vm.domain.setEditedNcType('unlockWoFromSn', vm.domain.ncType.unlockWoFromSn);"/>
-                    <label>{{vm.vari[0].NCTYPE_UNLOCK_WO_FROM_SN}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Unlock_Work_Order_when', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_UNLOCK_WO_FROM_SN}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="autoProcessCls" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.autoProcessCls" ng-change="vm.domain.setEditedNcType('autoProcessCls', vm.domain.ncType.autoProcessCls);"/>
-                    <label>{{vm.vari[0].NCTYPE_AUTO_PROCESS_CLS}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Auto_Process_Document', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_AUTO_PROCESS_CLS}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="classKNcType" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.classKNcType" ng-change="vm.domain.setEditedNcType('classKNcType', vm.domain.ncType.classKNcType);"/>
-                    <label>{{vm.vari[0].NCTYPE_CLASS_K_NC_TYPE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('This_NC_type_available', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_CLASS_K_NC_TYPE}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="allowPortalViewWoCause" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.allowPortalViewWoCause" ng-change="vm.domain.setEditedNcType('allowPortalViewWoCause', vm.domain.ncType.allowPortalViewWoCause);"/>
-                    <label>{{vm.vari[0].NCTYPE_ALLOW_PORTAL_VIEW_WO_CAUSE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Allow_Record_View_from_Portal', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ALLOW_PORTAL_VIEW_WO_CAUSE}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="excessiveReworkNcType" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
@@ -61,12 +61,12 @@
                 <div>
                     <input type="checkbox" id="promptForTraceability" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.promptForTraceability" ng-change="vm.domain.setEditedNcType('promptForTraceability', vm.domain.ncType.promptForTraceability);"/>
-                    <label>{{vm.vari[0].NCTYPE_PROMPT_FOR_TRACEABILITY}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Prompt_User_To_Assign', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_PROMPT_FOR_TRACEABILITY}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="suppressMrpDispUpdates" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.suppressMrpDispUpdates" ng-change="vm.domain.setEditedNcType('suppressMrpDispUpdates', vm.domain.ncType.suppressMrpDispUpdates);"/>
-                    <label>{{vm.vari[0].NCTYPE_SUPPRESS_MRP_DISP_UPDATES}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Suppress_NC_Disposition_Updates', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_SUPPRESS_MRP_DISP_UPDATES}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="appliesToSampling" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
@@ -83,17 +83,17 @@
                 <div>
                     <input type="checkbox" id="typeSrRate" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.typeSrRate" ng-change="vm.domain.setEditedNcType('typeSrRate', vm.domain.ncType.typeSrRate);"/>
-                    <label>{{vm.vari[0].NCTYPE_TYPE_SR_RATE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Supplier_Rating_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_TYPE_SR_RATE}}</label>
                 </div>
                 <div>
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].NCTYPE_SR_USE_NC_TYPE_STATUS}}">{{vm.vari[0].NCTYPE_SR_USE_NC_TYPE_STATUS}}</legend>            
                         <div class="col-xs-12"> 
-                            <label class="ng-binding">WA</label>
+                            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Supplier_Rating_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">WA</label>
                             <input type="radio" value="WA" ng-model="vm.domain.ncType.srUseNcTypeStatus" id="WA" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrRate != 'T'">
-                            <label class="ng-binding">WCL</label>
+                            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Supplier_Rating_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">WCL</label>
                             <input type="radio" value="WCL" ng-model="vm.domain.ncType.srUseNcTypeStatus" id="WCL" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrRate != 'T'">
-                            <label class="ng-binding">CLS</label>
+                            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Supplier_Rating_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">CLS</label>
                             <input type="radio" value="CLS" ng-model="vm.domain.ncType.srUseNcTypeStatus" id="CLS" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrRate != 'T'">
                         </div>
                     </fieldset>
@@ -102,9 +102,9 @@
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB}}">{{vm.vari[0].NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB}}</legend>                    
                         <div class="col-xs-12">
-                            <label class="ng-binding">{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
+                            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Supplier_Rating_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
                             <input type="radio" value="C" ng-model="vm.domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabC" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrRate != 'T'">
-                            <label class="ng-binding">{{vm.vari[0].DISPOSITION}}</label>
+                            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Supplier_Rating_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPOSITION}}</label>
                             <input type="radio" value="D" ng-model="vm.domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabD" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrRate != 'T'">
                         </div>
                     </fieldset>
@@ -113,7 +113,7 @@
                     <input type="checkbox" id="alwChargeSupplierCauseCode" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
                     ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrRate != 'T'"
                     ng-model="vm.domain.ncType.alwChargeSupplierCauseCode" ng-change="vm.domain.setEditedNcType('alwChargeSupplierCauseCode', vm.domain.ncType.alwChargeSupplierCauseCode);"/>
-                    <label>{{vm.vari[0].NCTYPE_ALW_CHARGE_SUPPLIER_CAUSE_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Supplier_Rating_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ALW_CHARGE_SUPPLIER_CAUSE_CODE}}</label>
                 </div>
             </fieldset>
         </div>
@@ -141,7 +141,7 @@
                                 <input type="checkbox" id="allowConfigUpdateWd" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.domain.ncType.allowConfigUpdateWd" ng-change="vm.domain.setEditedNcType('allowConfigUpdateWd', vm.domain.ncType.allowConfigUpdateWd);"
                                 ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T' || vm.domain.ncType.allowConfigUpdateRr != 'T'"/>
-                                <label>{{vm.vari[0].DISPOSITION}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Supplier_Rating_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPOSITION}}</label>
                             </div>
                             <div>
                                 <input type="checkbox" id="allowConfigUpdateWcl" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
@@ -158,22 +158,22 @@
                             <div>
                                 <input type="checkbox" id="useRefdesigCompFromBom" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.domain.ncType.useRefdesigCompFromBom" ng-change="vm.domain.setEditedNcType('useRefdesigCompFromBom', vm.domain.ncType.useRefdesigCompFromBom);"/>
-                                <label>{{vm.vari[0].NCTYPE_USE_REFDESIG_COMP_FROM_BOM}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Validate_Obtain_CompPN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_USE_REFDESIG_COMP_FROM_BOM}}</label>
                             </div>
                             <div>
-                                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}">{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}</label>
+                                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}" ng-mouseenter="vm.openHelpInfo('replace', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}</label>
                                 <select class="form-control" ng-model="vm.domain.ncType.invokeTraceControl" ng-disabled="vm.screenIsViewOnly" style="max-width:140px" ng-options="x.id as x.name for x in vm.nmpOptions"
                                     ng-change="vm.domain.setEditedNcType('invokeTraceControl', vm.domain.ncType.invokeTraceControl);" />
                             </div>
                             <div>
                                 <input type="checkbox" id="allowMultiIpPopulate" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.domain.ncType.allowMultiIpPopulate" ng-change="vm.domain.setEditedNcType('allowMultiIpPopulate', vm.domain.ncType.allowMultiIpPopulate);"/>
-                                <label>{{vm.vari[0].NCTYPE_ALLOW_MULTI_IP_POPULATE}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Allow_Multiple_IP_Insps', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ALLOW_MULTI_IP_POPULATE}}</label>
                             </div>
                             <div>
                                 <input type="checkbox" id="manageNcApprovedDevice" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.domain.ncType.manageNcApprovedDevice" ng-change="vm.domain.setEditedNcType('manageNcApprovedDevice', vm.domain.ncType.manageNcApprovedDevice);"/>
-                                <label>{{vm.vari[0].NCTYPE_MANAGE_NC_APPROVED_DEVICE}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Manage_NC_Generation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_MANAGE_NC_APPROVED_DEVICE}}</label>
                             </div>
                         </fieldset>
                     </div>
@@ -188,12 +188,12 @@
                 <div>
                     <input type="checkbox" id="useTypeToCaTypeRel" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.useTypeToCaTypeRel" ng-disabled="!vm.userData.licenseInfo.ca" ng-change="vm.domain.setEditedNcType('useTypeToCaTypeRel', vm.domain.ncType.useTypeToCaTypeRel);"/>
-                    <label>{{vm.vari[0].NCTYPE_USE_TYPE_TO_CA_TYPE_REL}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Use_NC_to_CA_Type_Rel', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_USE_TYPE_TO_CA_TYPE_REL}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="allowCaAssociation" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.allowCaAssociation" ng-disabled="!vm.userData.licenseInfo.ca" ng-change="vm.domain.setEditedNcType('allowCaAssociation', vm.domain.ncType.allowCaAssociation);"/>
-                    <label>{{vm.vari[0].NCTYPE_ALLOW_CA_ASSOCIATION}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Allow_Association_of_Existing_CA', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ALLOW_CA_ASSOCIATION}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="usingCaTrace" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
@@ -213,15 +213,15 @@
                             <input type="checkbox" id="enablePartCostEvaluation" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
                             ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.usingCaTrace != 'T'"
                             ng-model="vm.domain.ncType.enablePartCostEvaluation" ng-change="vm.enablePartCostEvaluationEdit(vm.domain.ncType.enablePartCostEvaluation)"/>
-                            <label>{{vm.vari[0].NCTYPE_ENABLE_PART_COST_EVALUATION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Part_Cost_Evaluation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ENABLE_PART_COST_EVALUATION}}</label>
                         <div>
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}">{{vm.vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}" ng-mouseenter="vm.openHelpInfo('replace', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" >{{vm.vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}</label>
                             <select class="form-control" ng-model="vm.domain.ncType.requireScrapCaAtStatus" style="max-width:80px" ng-options="x for x in vm.statusOptions"
                             ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.enablePartCostEvaluation != 'T'"
                             ng-change="vm.domain.setEditedNcType('requireScrapCaAtStatus', vm.domain.ncType.requireScrapCaAtStatus)"/>
                         </div>
                         <div class="equal-margin">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].ASSOCIATED_PART_COST}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}" ng-mouseenter="vm.openHelpInfo('Part_Cost_Evaluation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSOCIATED_PART_COST}}</label>
                             <input type="number" step=".01" class="form-control" style="max-width:10em"                     
                             ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.enablePartCostEvaluation != 'T'"
                             ng-model="vm.domain.ncType.partCost" ng-change="vm.domain.setEditedNcType('partCost', vm.domain.ncType.partCost)">
@@ -231,10 +231,10 @@
                                 <div class="col-xs-12"> 
                                     <input type="radio" value="PP" ng-model="vm.domain.ncType.pieceCostUsed" id="WA" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.enablePartCostEvaluation != 'T'"
                                     ng-change="vm.domain.setEditedNcType('pieceCostUsed', vm.domain.ncType.pieceCostUsed)">
-                                    <label class="ng-binding">{{vm.vari[0].NCTYPE_PIECE_COST_USED_PP}}</label>
+                                    <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Part_Cost_Evaluation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_PIECE_COST_USED_PP}}</label>
                                     <input type="radio" value="TP" ng-model="vm.domain.ncType.pieceCostUsed" id="WCL" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.enablePartCostEvaluation != 'T'"
                                     ng-change="vm.domain.setEditedNcType('pieceCostUsed', vm.domain.ncType.pieceCostUsed)">
-                                    <label class="ng-binding">{{vm.vari[0].NCTYPE_PIECE_COST_USED_TP}}</label>
+                                    <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Part_Cost_Evaluation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_PIECE_COST_USED_TP}}</label>
                                 </div>
                             </fieldset>
                         </div>
