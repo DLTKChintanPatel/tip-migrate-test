@@ -1,4 +1,4 @@
-// LINT_TAG C9AE51EBC2BDE5622FE5C82E6D3DAE29ADE9A3184A184246815A40C02FEB2B7A
+// LINT_TAG 2711F81385B1EC9F59C712406D3355570EC03059AD43636A4A13C99DED688E16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
+import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
@@ -78,6 +79,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgReceiverDates> stgReceiverDatesData;
     private List<StgReceiverStock> stgReceiverStockData;
     private List<StgWorkCenter> stgWorkCenterData;
+    private List<StgGtCalRecord> stgGtCalRecordData;
     
     private List<StgSpecificCriteria> stgSpecificCriteriaData;
     
@@ -367,5 +369,13 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgSpecificCriteriaData(List<StgSpecificCriteria> stgSpecificCriteriaData) {
         this.stgSpecificCriteriaData = stgSpecificCriteriaData;
+    }     
+
+    public List<StgGtCalRecord> getStgGtCalRecordData() {
+        return stgGtCalRecordData;
     }
+
+    public void setStgGtCalRecordData(List<StgGtCalRecord> stgGtCalRecordData) {
+        this.stgGtCalRecordData = stgGtCalRecordData;
+    }  
 }

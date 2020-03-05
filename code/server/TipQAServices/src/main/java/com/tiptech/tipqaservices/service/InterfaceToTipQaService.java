@@ -1,4 +1,4 @@
-// LINT_TAG 4D2B24766E1B12083F85E0263D3F46AFE6A75F23230393AAB908A60913EFB509
+// LINT_TAG E58371366CC41B03687741996385CEC9133FDD3A7B8EFF422452E22396554CE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,7 +55,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 break;
             case ITEM_MASTER:
                 response = processAgentItemMaster(agentInfo.getBusinessUnit(), agentInfo);
-		        break;
+                break;
             case ROUTING:
                 response = processAgentRouting(agentInfo.getBusinessUnit(), agentInfo);
                 break;
@@ -98,6 +98,9 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 break;
             case SPECIFIC_CRITERIA:
                 response = processAgentSpecificCriteria(agentInfo.getBusinessUnit(), agentInfo);
+                break;
+            case GT_CALIBRATION:
+                response = processAgentGTCalibration(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             default:
                 logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -451,6 +454,22 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                     "InterfaceToTipQaService.processAgentReceiver Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         } 
+        return response;
+    }
+
+    private Boolean processAgentGTCalibration(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started GT Calibration interface staging to TipQa", true);
+            response = interfaceToTipQaDAO.processAgentGTCalibration(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed GT Calibration interface staging to TipQa", true);
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentGTCalibration Exception: " + e.getMessage(), stackTrace);
+            logger.error("InterfaceToTipQaService.processAgentGTCalibration Exception ", e);
+        }
         return response;
     }
 }

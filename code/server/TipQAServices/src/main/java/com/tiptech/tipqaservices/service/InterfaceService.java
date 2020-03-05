@@ -1,4 +1,4 @@
-// LINT_TAG A0FE1AA89321865009E4671F7B0160D675B9428685BDC04BFDC185580106DF5F
+// LINT_TAG 9A9A442206805232041E927E393330448B6DDFBB6A4F551B5363BD02BB42FF6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
+import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
@@ -643,6 +644,10 @@ public class InterfaceService {
                 break;
             case "SpecificCriteria":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgSpecificCriteria.class, "specificCriteria");
+                classes.add(columnsSet1);
+                break;
+            case "GtCalibration":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgGtCalRecord.class, "gtCalibration");
                 classes.add(columnsSet1);
                 break;
             //OutBound Agents
@@ -1531,7 +1536,16 @@ public class InterfaceService {
                     }
                 };
                 break;
-
+            case "gtCalibration":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("stgGtCalRecordPk");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+                
             default:
                 nonEditableColumns = new ArrayList();
                 break;
@@ -1845,6 +1859,10 @@ public class InterfaceService {
                     List<StgSpecificCriteria> stgSpecificCriteriaData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSpecificCriteria.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setStgSpecificCriteriaData(stgSpecificCriteriaData);
                     break;
+                case "GtCalibration":
+                    List<StgGtCalRecord> stgGtCalRecordData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGtCalRecord.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setStgGtCalRecordData(stgGtCalRecordData);
+                    break;
                 default:
                     break;
             }
@@ -1949,6 +1967,9 @@ public class InterfaceService {
                     break;
                 case "SpecificCriteria":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgSpecificCriteriaData());
+                    break;
+                case "GtCalibration":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgGtCalRecordData());
                     break;
                 default:
                     break;

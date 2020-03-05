@@ -1,4 +1,4 @@
-// LINT_TAG 7CA305E22F07D29FDF0024A06BD1E3BE764AD5FC66B9BEB5C7CC06352441D8CA
+// LINT_TAG F42CC7FA57D88336AC94EA7063668833AF0F4D84FB39618D3F90A229CA9A1A52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
@@ -811,6 +812,8 @@ public class InterfaceDAO {
                 // But current implementation doesn't take columns from 2 tables, so we are taking 
                 // columns from StgSpecificCriteria table. Because Stg table contains columns from both base table
                 return StgSpecificCriteria.class; 
+            case "GtCalibration":
+                return GtCalRecord.class;
             default:
                 return null;
         }
@@ -848,6 +851,8 @@ public class InterfaceDAO {
                 return "PERSONNEL_ID";
             case "SpecificCriteria":
                 return "CRIT_SN";
+            case "GtCalibration":
+                return "TOOL_NUM";
             default:
                 return null;
         }
@@ -887,6 +892,13 @@ public class InterfaceDAO {
                     ignoredColumns.add("ERROR_MSG");
                     ignoredColumns.add("REQUIRE_REVISION");
                     ignoredColumns.add("STG_SPECIFIC_CRITERIA_ID");
+                    break;
+                case "GtCalibration":
+                    ignoredColumns.add("GTSN");
+                    ignoredColumns.add("TOOL_NUM");
+                    ignoredColumns.add("CALIBRATION_COST");
+                    ignoredColumns.add("GT_CAL_RECORD_PK");
+                    ignoredColumns.add("COMM_REF_NUM");
                     break;
                 default:
                     break;
