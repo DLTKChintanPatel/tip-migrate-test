@@ -1,4 +1,4 @@
-// LINT_TAG BF24F0E9E3748BB1268B995D908848F04D7044E1D59283502BEBA95E4B7A1055
+// LINT_TAG CBBED977B4D788A2B26F3869AD4D6AC2638869E3B2C26F2C4A7A2FAED4A9DC5B
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -218,6 +218,9 @@ class maintainenceController extends configurationInterface {
                 } else {
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
                 }
+                break;
+            case "SpecificCriteria":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSpecificCriteriaData ? agentGridData.stgSpecificCriteriaData : [];
                 break;
 
             default:
@@ -532,6 +535,15 @@ class maintainenceController extends configurationInterface {
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].ROUTING;
                 break;
+            case "SpecificCriteria":
+                agent = {
+                    "grid": "specificCriteria"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].SPECIFIC_CRITERIA;
+                break;
             case "Vendor":
                 agent = {
                     "grid": "vendor"
@@ -794,6 +806,9 @@ class maintainenceController extends configurationInterface {
                 break;
             case "ReceiverStock":
                 saveRequest.stgReceiverStockData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "SpecificCriteria":
+                saveRequest.stgSpecificCriteriaData = toBeSavedOrUpdatedRows[0];
                 break;
             default:
                 break;
