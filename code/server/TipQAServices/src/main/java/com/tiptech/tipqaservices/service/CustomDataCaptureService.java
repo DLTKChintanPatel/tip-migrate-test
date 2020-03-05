@@ -1,4 +1,4 @@
-// LINT_TAG 58F2F7863180FE3604D2693B585E888891EA75EF726098F2561E0D3429E0570A
+// LINT_TAG 5055E713F1400781562A3A7658DA9F80E0E891FF0C89CEF4FBB453079B6A7E9B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import com.tiptech.tipqadatamodel.domain.GtCustomData;
 import com.tiptech.tipqadatamodel.domain.IpCustomData;
+import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.RiCustomData;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
@@ -1025,7 +1026,22 @@ public class CustomDataCaptureService {
                         }
                     }
                 }
-                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, relationsToSave);
+                OpTimeLapseBatchRel newTimeLapseBatchRel = null;
+                if (!StringHelper.isNullorEmpty(batchRecordDTO.getOpCollectionBatchNumber())) {
+                    OpTimeLapseBatchRel existingTimeLapseBatchRel = shopFloorDAO.getOpTimeLapseBatchRelByTimeLapseBatch(batchRecordDTO.getOperationTimeLapseDataPk(), batchRecord.getBatchNumber(), batchRecord.getSnsn());
+                    newTimeLapseBatchRel = new OpTimeLapseBatchRel();
+                    if(!isNull(existingTimeLapseBatchRel)) {
+                        newTimeLapseBatchRel.setOpTimeLapseBatchRelPk(existingTimeLapseBatchRel.getOpTimeLapseBatchRelPk());
+                    }
+                    newTimeLapseBatchRel.setOperationTimeLapseDataPk(batchRecordDTO.getOperationTimeLapseDataPk());
+                    newTimeLapseBatchRel.setBatchNumber(batchRecord.getBatchNumber());
+                    newTimeLapseBatchRel.setOpCollectionBatchNumber(batchRecordDTO.getOpCollectionBatchNumber());
+                    newTimeLapseBatchRel.setSnsn(batchRecord.getSnsn());
+                    newTimeLapseBatchRel.setrStatus("A");
+                    newTimeLapseBatchRel.setWhoModified(userInfo.getLoginId());
+                    newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentDBDate());
+                }
+                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, relationsToSave, newTimeLapseBatchRel);
             } else {
                 batchRecord.setRevision(1);
                 if(req.isWorkOrderSerializable() && reqSerialNums != null && reqSerialNums.size() > 0) {
@@ -1034,7 +1050,18 @@ public class CustomDataCaptureService {
                         serial.setDateModified(dateUtils.getCurrentDBDate());
                     }
                 }
-                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, reqSerialNums);
+                OpTimeLapseBatchRel newTimeLapseBatchRel = null;
+                if (!StringHelper.isNullorEmpty(batchRecordDTO.getOpCollectionBatchNumber())) {
+                    newTimeLapseBatchRel = new OpTimeLapseBatchRel();
+                    newTimeLapseBatchRel.setOperationTimeLapseDataPk(batchRecordDTO.getOperationTimeLapseDataPk());
+                    newTimeLapseBatchRel.setBatchNumber(batchRecord.getBatchNumber());
+                    newTimeLapseBatchRel.setOpCollectionBatchNumber(batchRecordDTO.getOpCollectionBatchNumber());
+                    newTimeLapseBatchRel.setSnsn(batchRecord.getSnsn());
+                    newTimeLapseBatchRel.setrStatus("A");
+                    newTimeLapseBatchRel.setWhoModified(userInfo.getLoginId());
+                    newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentDBDate());
+                }
+                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, reqSerialNums, newTimeLapseBatchRel);
             } 
         }
         

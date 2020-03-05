@@ -1,4 +1,4 @@
-// LINT_TAG E921CF8A119FF800DDD6DA265C96641338FAA3E2E7CA44BFFD3E0D4CB2703B6A
+// LINT_TAG 7C0F93AD33CEACCCE9CF7C0285A4206B54DE23932A2B1DD04AB7A9E1B20E9487
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,8 @@ public class SfeBatchRecordsDTO {
     private SfeBatchRecords batchReocord;
     private List<SfeBatchToSerialNums> serialNumbersAssociatedToBatch;
     private boolean isNewBatch;
+    private long operationTimeLapseDataPk;
+    private String opCollectionBatchNumber;
     
     public SfeBatchRecords getBatchReocord() {
         return batchReocord;
@@ -38,5 +40,21 @@ public class SfeBatchRecordsDTO {
 
     public void setIsNewBatch(boolean isNewBatch) {
         this.isNewBatch = isNewBatch;
+    }
+
+    public long getOperationTimeLapseDataPk() {
+        return operationTimeLapseDataPk;
+    }
+
+    public void setOperationTimeLapseDataPk(long operationTimeLapseDataPk) {
+        this.operationTimeLapseDataPk = operationTimeLapseDataPk;
+    }
+
+    public String getOpCollectionBatchNumber() {
+        return opCollectionBatchNumber;
+    }
+
+    public void setOpCollectionBatchNumber(String opCollectionBatchNumber) {
+        this.opCollectionBatchNumber = opCollectionBatchNumber;
     }
 }

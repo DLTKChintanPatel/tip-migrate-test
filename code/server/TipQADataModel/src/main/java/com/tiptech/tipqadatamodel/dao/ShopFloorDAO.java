@@ -1,4 +1,4 @@
-// LINT_TAG 5F3526D80A2553E480BBD933C09E3596E4EBC30B0FFB92F3F3240E282A7AD1C2
+// LINT_TAG 92403EAEDE9C4520EDC0241E350F94891E77C6E2B1E29F956C032E47B68EABAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist;
 import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
@@ -2130,7 +2131,7 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SfeBatchToSerialNums.class, conditions, session);
     } 
     
-    public void updateOrSaveSfeBatchRecords(SfeBatchRecords sfeBatchRecord, boolean isNew, List<SfeBatchToSerialNums> relationsToSave) throws  Exception {
+    public void updateOrSaveSfeBatchRecords(SfeBatchRecords sfeBatchRecord, boolean isNew, List<SfeBatchToSerialNums> relationsToSave, OpTimeLapseBatchRel timeLapsebatchRelToSave) throws  Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -2152,6 +2153,9 @@ public class ShopFloorDAO extends BaseDAO {
                     session.saveOrUpdate(relation);
                 }
             }
+            if (timeLapsebatchRelToSave != null) {
+                session.saveOrUpdate(timeLapsebatchRelToSave);
+            }
             tx.commit();
         } catch (Exception e) {
             if(tx != null) {
@@ -2163,5 +2167,15 @@ public class ShopFloorDAO extends BaseDAO {
                 session.close();
             }
         }
+    }
+
+    public OpTimeLapseBatchRel getOpTimeLapseBatchRelByTimeLapseBatch(long operationTimeLapseDataPk, String batchNumber, long snsn) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationTimeLapseDataPk", operationTimeLapseDataPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        return querySingle(session, OpTimeLapseBatchRel.class, conditions);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C8F1F17A1C25B00F0A177F66693417FA7E4EEA1DB4A588DBABC2BF205760C066
+// LINT_TAG 60FA06435CA622A1B0E1141D50818BCFC3FC146C525D78BE8DA7663964026427
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -10,7 +10,7 @@ import java.util.Date;
 import java.util.List;
 
 public class TimeLapseWarningDataResponseDTO extends BaseDTO{
-    private List<TimeLapseOperationDataResponseDTO> timeLapseEventsData;
+    private List<TimeLapseOperationDataForAllBatchesResponseDTO> timeLapseEventsData;
     @JsonSerialize( using = JsonDateDetailedSerializer.class )
     @JsonDeserialize( using = JsonDateDetailedDeserializer.class )
     private Date currentDate;
@@ -42,11 +42,11 @@ public class TimeLapseWarningDataResponseDTO extends BaseDTO{
         this.currentDate = currentDate;
     }
     
-    public List<TimeLapseOperationDataResponseDTO> getTimeLapseEventsData() {
+    public List<TimeLapseOperationDataForAllBatchesResponseDTO> getTimeLapseEventsData() {
         return timeLapseEventsData;
     }
 
-    public void setTimeLapseEventsData(List<TimeLapseOperationDataResponseDTO> timeLapseEventsData) {
+    public void setTimeLapseEventsData(List<TimeLapseOperationDataForAllBatchesResponseDTO> timeLapseEventsData) {
         this.timeLapseEventsData = timeLapseEventsData;
     }
 }

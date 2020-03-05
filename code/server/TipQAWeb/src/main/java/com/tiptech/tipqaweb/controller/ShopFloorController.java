@@ -1,4 +1,4 @@
-// LINT_TAG D39A9BA818701A6FCC0B3A2F7883428D6F4E462C75563ACE4531FC1B93AD8E74
+// LINT_TAG 86B2D089CC19909F7DDA0E8CEEA176F4BB0C829FA69FA1CBA0B44C89B1FBF45D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,8 +86,8 @@ import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataForAllBatchesResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
-import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
@@ -957,14 +957,14 @@ public class ShopFloorController {
     }
     
     @RequestMapping(value = "sf/getTimeLapseOperationData", method = RequestMethod.PUT)
-    public @ResponseBody TimeLapseOperationDataResponseDTO getTimeLapseOperationData(@RequestBody TimeLapseOperationDataRequestDTO request) {
-        TimeLapseOperationDataResponseDTO response = null;
+    public @ResponseBody TimeLapseOperationDataForAllBatchesResponseDTO getTimeLapseOperationData(@RequestBody TimeLapseOperationDataRequestDTO request) {
+        TimeLapseOperationDataForAllBatchesResponseDTO response = null;
         try {
             if(request != null && request.validate()){
-                response = shopFloorService.getTimeLapseOperationData(request);
+                response = shopFloorService.getTimeLapseOperationDataForAllBatches(request, false);
             }
         } catch (Throwable e) {
-            response = new TimeLapseOperationDataResponseDTO();
+            response = new TimeLapseOperationDataForAllBatchesResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

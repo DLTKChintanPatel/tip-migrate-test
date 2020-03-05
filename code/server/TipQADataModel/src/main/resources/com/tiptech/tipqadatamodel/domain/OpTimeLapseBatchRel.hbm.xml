@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel" table = "OP_TIME_LAPSE_BATCH_REL"  optimistic-lock="version">
+      <id name="OpTimeLapseBatchRelPk" type="long">
+            <column name="OP_TIME_LAPSE_BATCH_REL_PK" precision="10" scale="0" />
+            <generator class="native">
+                <param name="sequence">OP_TIME_LAPSE_BATCH_REL_SEQ</param>
+            </generator>
+        </id>
+        <property name="whoModified" type="string">
+            <column name="WHO_MODIFIED" length="8" not-null="true" />
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column name="DATE_MODIFIED" length="7" not-null="true" />
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true" />
+        </property>
+        <property name="operationTimeLapseDataPk" type="long">
+            <column name="OPERATION_TIME_LAPSE_DATA_PK" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="batchNumber" type="string">
+            <column name="BATCH_NUMBER" length="20" not-null="true"/>
+        </property>
+        <property name="OpCollectionBatchNumber" type="string">
+            <column name="OP_COLLECTION_BATCH_NUMBER" length="20" not-null="true"/>
+        </property>
+        <property name="snsn" type="long">
+            <column name="SNSN" precision="10" scale="0" not-null="true" />
+        </property>
+  </class>
+
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "OP_TIME_LAPSE_BATCH_REL_PK" ON "OP_TIME_LAPSE_BATCH_REL" ("OP_TIME_LAPSE_BATCH_REL_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "OP_TIME_LAPSE_BATCH_REL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "OP_TIME_LAPSE_BATCH_REL_TRG" BEFORE INSERT ON OP_TIME_LAPSE_BATCH_REL FOR EACH ROW  WHEN ((NEW.OP_TIME_LAPSE_BATCH_REL_PK IS NULL) OR (NEW.OP_TIME_LAPSE_BATCH_REL_PK = 0)) BEGIN :NEW.OP_TIME_LAPSE_BATCH_REL_PK := OP_TIME_LAPSE_BATCH_REL_SEQ.NEXTVAL; END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+</hibernate-mapping>
