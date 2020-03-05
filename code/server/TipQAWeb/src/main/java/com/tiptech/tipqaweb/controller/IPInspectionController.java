@@ -1,4 +1,4 @@
-// LINT_TAG 5FA15A3233944FCF9B11B4C4C2C16840588141F5E20B0951EA002A7BFEB62477
+// LINT_TAG 725CDD3C846D93B7466ED74658FF14C3445E2E65CA6BF546F5B060A5661DDC4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -669,7 +669,7 @@ public class IPInspectionController {
         SaveIpCriteriaRequestDTO response = null;
         try {
             if ( request != null && request.validate() ) {
-                response = inspectionService.saveIpCriteriaForMaintenanceScreen(request);
+                response = inspectionService.saveIpCriteriaForMaintenanceScreen(request, false);
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
