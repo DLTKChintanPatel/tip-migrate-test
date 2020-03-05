@@ -1,3 +1,4 @@
+// LINT_TAG 7313758891ED850538B70A8589DDF1025336446BCCC8617A987427750E030688
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -20,10 +21,11 @@ import DepartmentFindForm from '../../common/departmentFindForm/departmentFindFo
 import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 import DMCategoryFindForm  from '../../common/dmCategoryFindForm/dmCategoryFindForm';
 import DmTypeFindForm  from '../../common/dmTypeFindForm/dmTypeFindForm';
+import openkeywordFindForm from '../../common/keywordFindForm/keywordFindForm';
 
 let documentViewerQuery = angular.module('documentViewerQuery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'partnumberfindform', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
-    'locationfindform', 'factoryfindform', 'departmentfindform', 'loginidfindform', DMCategoryFindForm.name, DmTypeFindForm.name
+    'locationfindform', 'factoryfindform', 'departmentfindform', 'loginidfindform', DMCategoryFindForm.name, DmTypeFindForm.name, openkeywordFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

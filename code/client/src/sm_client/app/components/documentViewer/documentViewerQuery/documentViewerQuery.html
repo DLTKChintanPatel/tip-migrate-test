@@ -73,8 +73,10 @@
                     <label for="programCode">{{vm.vari[0].PROGRAM_CODE}}</label>
                     <input class="form-control   input-sm" ng-model="vm.dataObject.programCode" capitalize="true"><span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
-                <label for="keyword">{{vm.vari[0].KEYWORD}}</label>
-                <input class="form-control   input-sm" ng-model="vm.dataObject.keyword" capitalize="true">
+                <div class="has-feedback">
+                    <label for="keyword">{{vm.vari[0].KEYWORD}}</label>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.keyword" capitalize="true"><span ng-click="vm.openKeywordFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
                 <div class="has-feedback">
                     <label for="contract">{{vm.vari[0].CONTRACT}}</label>
                     <input class="form-control   input-sm" ng-model="vm.dataObject.contract" capitalize="true"><span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -156,3 +158,4 @@
 <tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
 <tipdmtypefindform lang="vm.vari[0]" pagescope="vm"></tipdmtypefindform>
 <tipdmcategoryfindform lang="vm.vari[0]" pagescope="vm"></tipdmcategoryfindform>
+<tipkeywordfindform lang="vm.vari[0]" pagescope="vm"></tipkeywordfindform>

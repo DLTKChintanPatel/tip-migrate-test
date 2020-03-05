@@ -1,4 +1,4 @@
-// LINT_TAG ABACE4355F4C69CA1BFB78193B7EF3E2599D826DA591A165E87589885B31C9F7
+// LINT_TAG 1DE8914F5510C92C1F87368F3F23F8C3B42B82DB8C64786021BC93E3A1128FDE
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -17,6 +17,7 @@ import { openDepartmentFindForm } from '../../common/departmentFindForm/departme
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openDMCategoryFindForm } from '../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
 import { openDmTypeFindForm } from '../../common/dmTypeFindForm/dmTypeFindForm.controller';
+import { openkeywordFindForm } from '../../common/keywordFindForm/keywordFindForm.controller';
 
 class DocumentViewerQueryController extends DocumentViewerController {
     constructor(documentViewerQueryService, dataService, $state, documentviewerdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -152,6 +153,16 @@ class DocumentViewerQueryController extends DocumentViewerController {
         angular.element( '#programQuery' ).modal( 'hide' );
         this.dataObject.programCode = selectedRow[0].programCode;
         this.dataModified();
+    }
+
+    openKeywordFindForm() {
+        angular.element('#keywordQueryDm').modal('show');
+        openkeywordFindForm(this);
+    }
+
+    keywordFindFormGridClickOK(selectedRows) {
+        this.dataObject.keyword = selectedRows[0].keyword;
+        angular.element('#keywordQueryDm').modal('hide');
     }
 
     openLocationForm () {
@@ -307,7 +318,7 @@ class DocumentViewerQueryController extends DocumentViewerController {
             "factoryCode":        this.dataObject.factoryCode ? this.dataObject.factoryCode : null,
             "location":           this.dataObject.locationCode ? this.dataObject.locationCode : null,
             "programCode":        this.dataObject.programCode ? this.dataObject.programCode : null,
-            "Keyword":            this.dataObject.keyword ? this.dataObject.keyword : null,
+            "keyword":            this.dataObject.keyword ? this.dataObject.keyword : null,
             "contract":           this.dataObject.contract ? this.dataObject.contract : null,
             "project":            this.dataObject.project ? this.dataObject.project : null,
             "priorityRating":     this.dataObject.priorityRating ? this.dataObject.priorityRating : null,
