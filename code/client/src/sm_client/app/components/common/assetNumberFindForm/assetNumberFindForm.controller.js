@@ -1,5 +1,5 @@
 
-// LINT_TAG 16A11EB1FC5AF957C726B65A057B3D1AF678DD25837767D40148084692CB3164
+// LINT_TAG 40E7E52EEFF15261C0384DB82D22BF466B08A516161290BE79668C61BD415087
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -107,7 +107,8 @@ class AssetNumberFindFormController {
 
     getAssetStatusList() {
         let params = {
-            "businessUnit": this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit,
+            "toolRecording": this.isToolRecording
         };
         this.dataService.getAssetStatusList(params).then(data => {
             if (data.data.message) {
@@ -124,6 +125,7 @@ class AssetNumberFindFormController {
                 }
                 getGridInstance(this.statusCodeGridContainer).refresh();
                 getGridInstance(this.statusCodeGridContainer).repaint();
+                getGridInstance(this.statusCodeGridContainer).selectAll();
             }
         });
     }
@@ -536,7 +538,7 @@ class AssetNumberFindFormController {
     }
 }
 
-export function openAssetNumberFindForm(pageScope, selectionModeMultiple, gtData, statusObj) {
+export function openAssetNumberFindForm(pageScope, selectionModeMultiple, gtData, statusObj, toolRecording) {
     angular.element('#findAssetQuery').trigger('click');
     parentScope = pageScope;
 
@@ -562,8 +564,13 @@ export function openAssetNumberFindForm(pageScope, selectionModeMultiple, gtData
     if (statusObj) {
         fixedStatusList = statusObj.statusList;
     }
+    let isToolRecording = false;
+    if (toolRecording) {
+        isToolRecording = true;
+    }
     childScope.clearObject = clearObject;
     childScope.fixedStatusList = fixedStatusList;
+    childScope.isToolRecording = isToolRecording;
     childScope.initialize();
 }
 

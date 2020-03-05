@@ -5,7 +5,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].KEY_FIELDS}}">{{vm.vari[0].KEY_FIELDS}}</legend>
                 <div class="row equal-margin">
                     <div class="col-xs-4 col-md-4">
-                        <label ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                        <label ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Receiver_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                     </div>
                     <div class="col-xs-8 col-md-8">
                     <select class="form-control pull-right" ng-model="vm.domain.ncType.rNmbrValidate" ng-change="vm.domain.setEditedNcType('rNmbrValidate', vm.domain.ncType.rNmbrValidate);" ng-disabled="true" style="min-width:53px; max-width:160px;" ng-options="x.id as x.name for x in vm.validationTypes"/>
@@ -13,7 +13,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-xs-4 col-md-4">
-                        <label ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                        <label ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                     </div>
                     <div class="col-xs-8 col-md-8">
                         <select class="form-control pull-right" ng-model="vm.domain.ncType.woValidate" ng-change="vm.domain.setEditedNcType('woValidate', vm.domain.ncType.woValidate);" ng-disabled="true" style="min-width:53px; max-width:160px;" ng-options="x.id as x.name for x in vm.validationTypes"/>
@@ -21,7 +21,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-xs-4 col-md-4">
-                        <label ng-attr-title="{{vm.vari[0].REQUIRE_MATCHING_PART}}">{{vm.vari[0].REQUIRE_MATCHING_PART}}</label>
+                        <label ng-attr-title="{{vm.vari[0].REQUIRE_MATCHING_PART}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_MATCHING_PART}}</label>
                     </div>
                     <div class="col-xs-8 col-md-8">
                         <select class="form-control pull-right" ng-model="vm.domain.ncType.forceMatchingPart" ng-change="vm.domain.setEditedNcType('forceMatchingPart', vm.domain.ncType.forceMatchingPart);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:160px;" ng-options="x.id as x.name for x in vm.nmpOptions"/>
@@ -55,7 +55,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CLOSURE_COMMENTS}}">{{vm.vari[0].CLOSURE_COMMENTS}}</legend>
                 <div class="row equal-margin">
                     <div class="col-xs-6 col-md-6 col-sm-6">
-                        <label ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REQUIRED_CLOSURE_COMMENTS}}</label>
+                        <label ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Required_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRED_CLOSURE_COMMENTS}}</label>
                     </div>
                     <div class="col-xs-6 col-md-6 col-sm-6">
                         <select class="form-control pull-right" ng-model="vm.domain.ncType.mustEnterClosureComment" ng-change="vm.domain.setEditedNcType('mustEnterClosureComment', vm.domain.ncType.mustEnterClosureComment);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:160px;" ng-options="x.id as x.name for x in vm.nmpOptions"/>
@@ -63,7 +63,7 @@
                 </div>
                 <div class="equal-margin">
                     <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.applyWclComntToEntireNc" ng-change="vm.domain.setEditedNcType('applyWclComntToEntireNc', vm.domain.ncType.applyWclComntToEntireNc);"/>
-                    <label class="ng-binding">{{vm.vari[0].APPLY_CLOSURE_COMMENTS_TO_ALL}}</label>
+                    <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Required_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLY_CLOSURE_COMMENTS_TO_ALL}}</label>
                 </div>
             </fieldset>
         </div>
@@ -74,7 +74,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REQUIRED_FIELDS}}">{{vm.vari[0].REQUIRED_FIELDS}}</legend>            
                 <div class="row equal-margin">
                     <div class="col-xs-8">
-                        <label ng-attr-title="{{vm.vari[0].REQUIRED_NONCONFORMANCE_DESCRIPTION}}">{{vm.vari[0].REQUIRED_NONCONFORMANCE_DESCRIPTION}}</label>
+                        <label ng-attr-title="{{vm.vari[0].REQUIRED_NONCONFORMANCE_DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Required_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRED_NONCONFORMANCE_DESCRIPTION}}</label>
                     </div>
                     <div class="col-xs-4">
                         <select class="form-control pull-right" ng-model="vm.domain.ncType.mustEnterNonconformDesc" ng-change="vm.domain.setEditedNcType('mustEnterNonconformDesc', vm.domain.ncType.mustEnterClosureComment);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:160px;" ng-options="x.id as x.name for x in vm.nmpOptions"/>
@@ -82,7 +82,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-xs-8">
-                        <label ng-attr-title="{{vm.vari[0].MUST_ENTER_INVESTIGATION}}">{{vm.vari[0].MUST_ENTER_INVESTIGATION}}</label>
+                        <label ng-attr-title="{{vm.vari[0].MUST_ENTER_INVESTIGATION}}" ng-mouseenter="vm.openHelpInfo('Required_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MUST_ENTER_INVESTIGATION}}</label>
                     </div>
                     <div class="col-xs-4">
                         <select class="form-control pull-right" ng-model="vm.domain.ncType.mustEnterInvestigation" ng-change="vm.domain.setEditedNcType('mustEnterInvestigation', vm.domain.ncType.mustEnterInvestigation);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:160px;" ng-options="x.id as x.name for x in vm.nmpOptions"/>
@@ -97,14 +97,14 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SUBASSEMBLY_COMPONENT_FIELDS}}">{{vm.vari[0].SUBASSEMBLY_COMPONENT_FIELDS}}</legend>            
                 <div class="row equal-margin">
                     <div class="col-xs-12">
-                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</label>
+                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO}}" ng-mouseenter="vm.openHelpInfo('Applies_to_Create_Disposition_or_Both', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO}}</label>
                         <select class="form-control pull-right" ng-model="vm.domain.ncType.validateOnSubassyAppliesTo" ng-change="vm.domain.setEditedNcType('validateOnSubassyAppliesTo', vm.domain.ncType.validateOnSubassyAppliesTo);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:160px;" ng-options="x for x in vm.cdbOptions"/>
-                        <label ng-attr-title="{{vm.vari[0].CREATE_DISPOSITION_BOTH}}">{{vm.vari[0].CREATE_DISPOSITION_BOTH}}</label>
+                        <label ng-attr-title="{{vm.vari[0].CREATE_DISPOSITION_BOTH}}" ng-mouseenter="vm.openHelpInfo('Applies_to_Create_Disposition_or_Both', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CREATE_DISPOSITION_BOTH}}</label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-xs-7 col-md-7">
-                        <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-xs-5 col-md-5">
                         <select class="form-control pull-right" ng-model="vm.domain.ncType.dispPnValidate" ng-disabled="true" style="min-width:53px; max-width:160px;" ng-options="x.id as x.name for x in vm.validationTypes"/>
@@ -112,7 +112,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-xs-7 col-md-7">
-                        <label ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                        <label ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-xs-5 col-md-5">
                         <select class="form-control pull-right" ng-model="vm.domain.ncType.dispSnValidate" ng-disabled="true" style="min-width:53px; max-width:160px;" ng-options="x.id as x.name for x in vm.validationTypes"/>
@@ -120,7 +120,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-xs-7 col-md-7">
-                        <label ng-attr-title="{{vm.vari[0].REFERENCE_DESIGNATOR}}">{{vm.vari[0].REFERENCE_DESIGNATOR}}</label>
+                        <label ng-attr-title="{{vm.vari[0].REFERENCE_DESIGNATOR}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REFERENCE_DESIGNATOR}}</label>
                     </div>
                     <div class="col-xs-5 col-md-5">
                         <select class="form-control pull-right" ng-model="vm.domain.ncType.dispRefDesigValidate" ng-disabled="true" style="min-width:53px; max-width:160px;" ng-options="x.id as x.name for x in vm.validationTypes"/>

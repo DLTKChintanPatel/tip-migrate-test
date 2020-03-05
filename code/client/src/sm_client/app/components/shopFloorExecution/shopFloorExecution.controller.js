@@ -1,4 +1,4 @@
-// LINT_TAG 829824227A52832C7F4D7BFEF874CD52BD3E5B935E09711F5F3F79D7415DAB06
+// LINT_TAG CAF0E2C87D63B37D2B542B11264D8AA5779A2DF46D4D79502FB7998828FC88AA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -6384,7 +6384,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     openAssetNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
-        openAssetNumberFindForm(this);
+        openAssetNumberFindForm(this, null, null, null, true);
     }
 
     assetNumberFindFormGridClickOK(data) {
