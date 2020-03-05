@@ -1,10 +1,16 @@
-// LINT_TAG 702719A0149741FD5EB8EB5535D8776F48EBC83D26287E7F67BFAA5F0A7CDB4
+// LINT_TAG 36F5DA1986DB482554B4616FF4C454F230FE9E9BD2BCF33E9282F3ED473F1FB4
 
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.math.BigDecimal;
 import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 
 public class StgSpecificCriteria extends StgMasterBase{
     private long stgSpecificCriteriaId;
@@ -28,7 +34,11 @@ public class StgSpecificCriteria extends StgMasterBase{
     private Long frequency;
     private String frequencyType;
     private String inspectionLevel;
-    private Clob instructionText;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "ERROR_MSG", columnDefinition = "CLOB", nullable = true)
+    private Clob instructionTextClob;
     private String lotByLot;
     private String manufacturer;
     private String measurementReq;
@@ -66,6 +76,10 @@ public class StgSpecificCriteria extends StgMasterBase{
     private String units2;
     private String prvntIfPriorCritIncmp;
     private String requireRevision;
+    
+    //Non-db Field
+    
+    private String instructionText;
 
     public long getStgSpecificCriteriaId() {
         return stgSpecificCriteriaId;
@@ -235,12 +249,13 @@ public class StgSpecificCriteria extends StgMasterBase{
         this.inspectionLevel = inspectionLevel;
     }
 
-    public Clob getInstructionText() {
-        return instructionText;
+    public Clob getInstructionTextClob() {
+        return instructionTextClob;
     }
 
-    public void setInstructionText(Clob instructionText) {
-        this.instructionText = instructionText;
+    public void setInstructionTextClob(Clob instructionTextClob) throws SQLException {
+        this.instructionTextClob = instructionTextClob;
+        this.instructionText = clobToString(instructionTextClob);
     }
 
     public String getLotByLot() {
@@ -537,5 +552,14 @@ public class StgSpecificCriteria extends StgMasterBase{
 
     public void setRequireRevision(String requireRevision) {
         this.requireRevision = requireRevision;
+    }
+
+    public String getInstructionText() {
+        return instructionText;
+    }
+
+    public void setInstructionText(String instructionText) throws SQLException {
+        this.instructionText = instructionText;
+        this.instructionTextClob = stringToClob(instructionText);
     }
 }

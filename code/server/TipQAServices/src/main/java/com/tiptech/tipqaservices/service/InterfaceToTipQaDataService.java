@@ -1,4 +1,4 @@
-// LINT_TAG 6054248B7634764466BB1D9934900AFC52D2BCA8C24135FB104F0B5AA6FED1DA
+// LINT_TAG 5E78F70B9930652FA9454E3EF235BD9AA888922F338A12EEB2C2E5C5ABBFA426
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6273,7 +6273,7 @@ public class InterfaceToTipQaDataService {
             applyOverwriteSettings(logId, agentInfo, stgSpecificCriteria, ipCriteria, isNew,
                     new HashMap<>(), propertiesToSkip);
             
-            String instructionText = stgSpecificCriteria.clobToString(stgSpecificCriteria.getInstructionText());
+            String instructionText = stgSpecificCriteria.getInstructionText();
             if(!StringHelper.isNullorEmpty(instructionText)) {
                 ipCriteria.setIsInstTextRevised("T");
                 ipCriteria.setInstText(instructionText);
@@ -6327,7 +6327,7 @@ public class InterfaceToTipQaDataService {
             applyOverwriteSettings(logId, agentInfo, stgSpecificCriteria, riCriteria, isNew,
                     new HashMap<>(), propertiesToSkip);
             
-            String instructionText = stgSpecificCriteria.clobToString(stgSpecificCriteria.getInstructionText());
+            String instructionText = stgSpecificCriteria.getInstructionText();
             if(!StringHelper.isNullorEmpty(instructionText)) {
                 riCriteria.setIsInstTextRevised("T");
                 riCriteria.setInstText(instructionText);
