@@ -1,4 +1,4 @@
-// LINT_TAG 6054248B7634764466BB1D9934900AFC52D2BCA8C24135FB104F0B5AA6FED1DA
+// LINT_TAG 5E78F70B9930652FA9454E3EF235BD9AA888922F338A12EEB2C2E5C5ABBFA426
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.dao.RiPoLineShipmentDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
 import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
@@ -72,6 +73,7 @@ import com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO;
 import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
 import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
+import com.tiptech.tipqadatamodel.dao.StgSnConfigDAO;
 import com.tiptech.tipqadatamodel.dao.StgSnTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.StgSpecificCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
@@ -149,6 +151,7 @@ import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
@@ -185,6 +188,7 @@ import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgSnConfig;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
@@ -208,8 +212,10 @@ import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessInitDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -246,9 +252,17 @@ import java.util.Objects;
 import java.util.stream.Stream;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
@@ -550,6 +564,18 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private GtMasterDAO gtMasterDAO;
     
+    @Autowired
+    private StgSnConfigDAO stgSnConfigDAO;
+    
+    @Autowired
+    private TraceableConfigurationListService traceableConfigListService;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private SnUpperLevelDAO snUpperLevelDAO;
+
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
             return false;
@@ -6273,7 +6299,7 @@ public class InterfaceToTipQaDataService {
             applyOverwriteSettings(logId, agentInfo, stgSpecificCriteria, ipCriteria, isNew,
                     new HashMap<>(), propertiesToSkip);
             
-            String instructionText = stgSpecificCriteria.clobToString(stgSpecificCriteria.getInstructionText());
+            String instructionText = stgSpecificCriteria.getInstructionText();
             if(!StringHelper.isNullorEmpty(instructionText)) {
                 ipCriteria.setIsInstTextRevised("T");
                 ipCriteria.setInstText(instructionText);
@@ -6327,7 +6353,7 @@ public class InterfaceToTipQaDataService {
             applyOverwriteSettings(logId, agentInfo, stgSpecificCriteria, riCriteria, isNew,
                     new HashMap<>(), propertiesToSkip);
             
-            String instructionText = stgSpecificCriteria.clobToString(stgSpecificCriteria.getInstructionText());
+            String instructionText = stgSpecificCriteria.getInstructionText();
             if(!StringHelper.isNullorEmpty(instructionText)) {
                 riCriteria.setIsInstTextRevised("T");
                 riCriteria.setInstText(instructionText);
@@ -6453,5 +6479,248 @@ public class InterfaceToTipQaDataService {
         processedStgRecord.setrStatus(success ? "C" : "E");
         processedStgRecord.setErrorCode(success ? EnumTypes.AGENT_STAT.SUCCESS.getValue() : EnumTypes.AGENT_STAT.FAILURE.getValue());
         processedStgRecord.setErrorMsg(success ?  null : errorMessage);
+    }
+    
+    public Boolean processAgentSnConfig(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started SN Config");
+            List<StgSnConfig> stgSnConfigList = stgSnConfigDAO.getStgSnConfigList(businessUnit, "A");
+            for (StgSnConfig stgSnConfig : stgSnConfigList) {
+                
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Sn Config Record: " + stgSnConfig.getStgSnConfigId(), logs);
+                
+                SnUpperLevel snUpperLevel = null;
+                List<SnUpperLevel> snUpperLevelList = snUpperLevelDAO.getSnUpperLevelByTraceability(stgSnConfig.getUlWorkOrder(), stgSnConfig.getUlReceiverNumber(), 
+                        stgSnConfig.getUlLotCode(), stgSnConfig.getUlHeatCode(), stgSnConfig.getUlDateCode(), stgSnConfig.getUlTraceCode(), stgSnConfig.getBusinessUnit(),
+                        stgSnConfig.getUlPartNumber(), stgSnConfig.getUlSerialNumber(), "A");
+                
+                BigDecimal oldUlRev = null;
+                // Create new SN Upper Level
+                if (snUpperLevelList.isEmpty()) {
+                    StandaloneTcCreateRequestDTO requestDTO = createSnUpperLevelCreateDTO(stgSnConfig, logId, agentInfo); 
+                    TcCreateResponseDTO resp = traceableConfigListService.createTraceableStandAloneConfiguration(requestDTO);
+                    if (resp.getMessage() != null) {
+                        String errorMessage = PropertyUtil.getString(resp.getMessage());
+                        if (resp.getMessage().equals("SINGLE_TC_BOM_FOUND")) {
+                            errorMessage = errorMessage.replace("%1%", requestDTO.getTraceBomPartRev());
+                        } else if (resp.getMessage().equals("YES_NO_NO_TRACEABLE_BOM_FOR_PN")) {
+                            errorMessage = errorMessage.replace("%1%", requestDTO.getUlPartNumber());
+                            errorMessage = errorMessage.replace("%2%", requestDTO.getWorkOrder());
+                            errorMessage = errorMessage.replace("%3%", requestDTO.getTraceBomPartRev());
+                        } else if (resp.getMessage().contains("%1%")) {
+                            errorMessage = errorMessage.replace("%1%", requestDTO.getUlPartNumber());
+                        }
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, 
+                                "Sn Upper Level Insertion Failed: " + errorMessage, logs);
+                        saveStgSnConfig(stgSnConfig, false, false, errorMessage, agentInfo, logId, logs);
+                    } else {
+                        snUpperLevel = resp.getSnUpperLevelList().get(0);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Sn Upper level Added. Ulsn: " + snUpperLevel.getUlsn(), logs);
+                    }
+                } else { // Update SN Upper Level
+                    snUpperLevel = snUpperLevelList.get(0);
+                    oldUlRev = snUpperLevel.getUlRev();
+                    UpdateSnUpperLevelRequestDTO requestDTO = createSnUpperLevelUpdateDTO(stgSnConfig, snUpperLevel, logId, agentInfo);
+                    UpdateSnUpperLevelResponseDTO resp = traceableConfigListService.updateSnUpperLevel(requestDTO);
+                    snUpperLevel = resp.getSnUpperLevel();
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Sn Upper level Updated. Ulsn: " + snUpperLevel.getUlsn(), logs);
+                }
+                
+                if (snUpperLevel == null) {
+                    continue;
+                }
+
+                TraceableConfigurationUpdateLowerLevelRequestDTO reqLowerLevel = createSnLowerLevelCreateDTO(stgSnConfig, snUpperLevel, oldUlRev);
+                TraceableConfigurationUpdateLowerLevelResponseDTO respLowerLevel = traceableConfigListService.updateLowerLevel(reqLowerLevel);
+                if (respLowerLevel.getErrorMessage() != null) {
+                    String errorMessage = "Lower Level Update Failed: " + respLowerLevel.getErrorMessage();
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
+                    saveStgSnConfig(stgSnConfig, false, false, errorMessage, agentInfo, logId, logs);
+                } else {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Sn Lower level Updated.", logs);
+                    saveStgSnConfig(stgSnConfig, false, true, null, agentInfo, logId, logs);
+                }
+            }
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                "InterfaceToTipQaDAO.processAgentSnConfig Exception: " + e.getMessage(), stackTrace);
+            logger.error(e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+        }
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed SN Config");
+        return response;
+    }
+    
+    private void saveStgSnConfig(StgSnConfig stgSnConfig, boolean newRecord, boolean saveResult, String errorMessage, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        try {
+            stgSnConfig.setrStatus(saveResult ? "C" : "E");
+            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSnConfig);
+            stgSnConfigDAO.saveStgSnConfig(stgSnConfig, newRecord, logId, agentInfo, logs);
+        } catch(Exception e) {
+            logger.error(e);
+        }
+    }
+
+    StandaloneTcCreateRequestDTO createSnUpperLevelCreateDTO(StgSnConfig stgSnConfig, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {     
+        StandaloneTcCreateRequestDTO requestDTO = new StandaloneTcCreateRequestDTO();
+        SnUpperLevel snUpperLevel = new SnUpperLevel();
+        snUpperLevel.setLineReplaceableUnit(stgSnConfig.getUlLineReplaceableUnit());
+        snUpperLevel.setCustomerReportable(stgSnConfig.getUlCustomerReportable());
+        snUpperLevel.setWorkOrder(stgSnConfig.getUlWorkOrder());
+        snUpperLevel.setSystemRevision(stgSnConfig.getUlSystemRevision());
+        snUpperLevel.setSystemVersion(stgSnConfig.getUlSystemVersion());
+        applyOverwriteSettings(logId, agentInfo, stgSnConfig, snUpperLevel, true, new HashMap<>(), getNullPropertyNames(stgSnConfig));
+        
+        // Making DTO for creating SN Upper Level
+        copyProperties(snUpperLevel, requestDTO);
+        requestDTO.setQuantity(snUpperLevel.getUlQuantity());
+        
+        // Defaults of DTO from web application
+        requestDTO.setIsPnAccepted(false);
+        requestDTO.setUseTraceBom("F");
+        requestDTO.setIsPnAccepted(false);
+        requestDTO.setIsLotCodePnCombAccepted(false);
+        requestDTO.setIsLotCodeAccepted(false);
+        requestDTO.setIsTraceCodePnCombAccepted(false);
+        requestDTO.setIsTraceCodeAccepted(false);
+        requestDTO.setIsHeatCodePnCombAccepted(false);
+        requestDTO.setIsHeatCodeAccepted(false);
+        requestDTO.setIsDateCodePnCombAccepted(false);
+        requestDTO.setIsDateCodeAccepted(false);
+        requestDTO.setIsPnSnCombAccepted(false);
+        requestDTO.setSkipBomUpperLevelValidation(false);
+        requestDTO.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        return requestDTO;
+    }
+    
+    UpdateSnUpperLevelRequestDTO createSnUpperLevelUpdateDTO(StgSnConfig stgSnConfig, SnUpperLevel snUpperLevel, 
+            long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+        
+        String[] skipProperties = {"ulRev, llCustMtsn"};
+        UpdateSnUpperLevelRequestDTO requestDTO = new UpdateSnUpperLevelRequestDTO();
+        applyOverwriteSettings(logId, agentInfo, stgSnConfig, snUpperLevel, false, new HashMap<>(), skipProperties);
+
+        List<GAgentOverwriteSettings> overwriteSettings = interfaceDAO.getAgentOverwriteSettings(
+                    agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit());
+        
+        List<String> targetObjectProperties = getObjectProperties(snUpperLevel);
+        Map<String, String> mapDbColToClassProp = getDbColToClassProp(snUpperLevel, targetObjectProperties);
+        
+        Long allowType = getAllowTypeForSnUpperLevel(overwriteSettings, "lineReplaceableUnit", targetObjectProperties, mapDbColToClassProp);
+        if (allowType == 0L || (allowType == 1L && stgSnConfig.getUlLineReplaceableUnit() != null)) {
+            snUpperLevel.setLineReplaceableUnit(stgSnConfig.getUlLineReplaceableUnit());
+        }
+        
+        allowType = getAllowTypeForSnUpperLevel(overwriteSettings, "customerReportable", targetObjectProperties, mapDbColToClassProp);
+        if (allowType == 0L || (allowType == 1L && stgSnConfig.getUlCustomerReportable() != null)) {
+            snUpperLevel.setCustomerReportable(stgSnConfig.getUlCustomerReportable());
+        }
+        
+        allowType = getAllowTypeForSnUpperLevel(overwriteSettings, "workOrder", targetObjectProperties, mapDbColToClassProp);
+        if (allowType == 0L || (allowType == 1L && stgSnConfig.getUlWorkOrder() != null)) {
+            snUpperLevel.setWorkOrder(stgSnConfig.getUlWorkOrder());
+        }
+        
+        allowType = getAllowTypeForSnUpperLevel(overwriteSettings, "systemRevision", targetObjectProperties, mapDbColToClassProp);
+        if (allowType == 0L || (allowType == 1L && stgSnConfig.getUlSystemRevision() != null)) {
+            snUpperLevel.setSystemRevision(stgSnConfig.getUlSystemRevision());
+        }
+        
+        allowType = getAllowTypeForSnUpperLevel(overwriteSettings, "systemVersion", targetObjectProperties, mapDbColToClassProp);
+        if (allowType == 0L || (allowType == 1L && stgSnConfig.getUlSystemRevision() != null)) {
+            snUpperLevel.setSystemVersion(stgSnConfig.getUlSystemVersion());
+        }
+        
+        copyProperties(snUpperLevel, requestDTO);
+        snUpperLevel.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        return requestDTO;
+    }
+    
+    Long getAllowTypeForSnUpperLevel(List<GAgentOverwriteSettings> overwriteSettings, String targetProp,
+            List<String> targetObjectProperties, Map<String, String> mapDbColToClassProp) {
+        Long allowType = 0L;
+        for (GAgentOverwriteSettings settings: overwriteSettings) {
+            String overwriteField = settings.getOverwriteField();
+            String propertyName = mapDbColToClassProp.get(overwriteField);
+            if (targetProp.equals(propertyName)) {
+                allowType = settings.getOverwriteSetting();;
+                break;
+            }
+        }
+        return allowType;
+    }
+    
+    TraceableConfigurationUpdateLowerLevelRequestDTO createSnLowerLevelCreateDTO(StgSnConfig stgSnConfig, SnUpperLevel snUpperLevel, BigDecimal oldUlRev) {
+        TraceableConfigurationUpdateLowerLevelRequestDTO reqLowerLevel = new TraceableConfigurationUpdateLowerLevelRequestDTO();
+        reqLowerLevel.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        reqLowerLevel.setUlRev(snUpperLevel.getUlRev());
+        reqLowerLevel.setUlsn(snUpperLevel.getUlsn());
+        reqLowerLevel.setBusinessUnit(stgSnConfig.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(snUpperLevel.getBusinessUnit());
+        List<LowerLevelResponseDTO> lowerLevelConfigurations = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(), snUpperLevel.getUlsn(), 
+                oldUlRev == null ? snUpperLevel.getUlRev() : oldUlRev, businessUnits, null);
+        List<LowerConfigurationDTO> lowerLevelConfigForReq = new ArrayList<>();
+        boolean sameLowerFound = false;
+        for (LowerLevelResponseDTO lowLevel : lowerLevelConfigurations) {
+            LowerConfigurationDTO addLowlevel = new LowerConfigurationDTO();
+            copyProperties(lowLevel, addLowlevel);
+            
+            if (checkIfSameLowerLevel(addLowlevel, stgSnConfig)) {
+                sameLowerFound = true;
+                copyProperties(stgSnConfig, addLowlevel);
+                addLowlevel.setIsInserted(false);
+                addLowlevel.setIsModified(true);
+                addLowlevel.setIsDeleted(false);
+                addLowlevel.setWorkOrder(stgSnConfig.getLlWorkOrder());
+                addLowlevel.setCustomerReportable(stgSnConfig.getLlCustomerReportable());
+                addLowlevel.setLineReplaceableUnit(stgSnConfig.getLlLineReplaceableUnit());
+            } else {
+                addLowlevel.setIsInserted(false);
+                addLowlevel.setIsModified(false);
+                addLowlevel.setIsDeleted(false);
+            }
+            
+            lowerLevelConfigForReq.add(addLowlevel);
+        }
+        
+        if (!sameLowerFound) {
+            LowerConfigurationDTO newSnLowerLevel = new LowerConfigurationDTO();
+            copyProperties(stgSnConfig, newSnLowerLevel);
+            newSnLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
+            newSnLowerLevel.setIsInserted(true);
+            newSnLowerLevel.setIsModified(false);
+            newSnLowerLevel.setIsDeleted(false);
+            newSnLowerLevel.setWorkOrder(stgSnConfig.getLlWorkOrder());
+            newSnLowerLevel.setCustomerReportable(stgSnConfig.getLlCustomerReportable());
+            newSnLowerLevel.setLineReplaceableUnit(stgSnConfig.getLlLineReplaceableUnit());
+            lowerLevelConfigForReq.add(newSnLowerLevel);
+        }
+        
+        reqLowerLevel.setLowerConfigurationList(lowerLevelConfigForReq);
+        return reqLowerLevel;
+    }
+    
+    boolean checkIfSameLowerLevel(LowerConfigurationDTO snLowerLevel, StgSnConfig stgSnConfig) {
+        if (snLowerLevel.getWorkOrder().equals(stgSnConfig.getLlWorkOrder()) && 
+            snLowerLevel.getReceiverNumber().equals(stgSnConfig.getReceiverNumber()) &&
+            snLowerLevel.getLotCode().equals(stgSnConfig.getLotCode()) &&
+            snLowerLevel.getHeatCode().equals(stgSnConfig.getHeatCode()) &&
+            snLowerLevel.getDateCode().equals(stgSnConfig.getDateCode()) && 
+            snLowerLevel.getTraceCode().equals(stgSnConfig.getTraceCode()) && 
+            snLowerLevel.getBusinessUnit().equals(stgSnConfig.getBusinessUnit()) && 
+            snLowerLevel.getLlPartNumber().equals(stgSnConfig.getLlPartNumber()) && 
+            snLowerLevel.getLlSerialNumber().equals(stgSnConfig.getLlSerialNumber())) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }

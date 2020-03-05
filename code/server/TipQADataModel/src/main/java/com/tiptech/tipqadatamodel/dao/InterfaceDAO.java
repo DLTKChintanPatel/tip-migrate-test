@@ -1,4 +1,4 @@
-// LINT_TAG F42CC7FA57D88336AC94EA7063668833AF0F4D84FB39618D3F90A229CA9A1A52
+// LINT_TAG 8D92522C09CFCB7A77414C9D94CA873C0C3284BFE4D63664603C801CD91F39FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
@@ -814,6 +815,8 @@ public class InterfaceDAO {
                 return StgSpecificCriteria.class; 
             case "GtCalibration":
                 return GtCalRecord.class;
+            case "SNConfig":
+                return SnUpperLevel.class;
             default:
                 return null;
         }
@@ -853,6 +856,8 @@ public class InterfaceDAO {
                 return "CRIT_SN";
             case "GtCalibration":
                 return "TOOL_NUM";
+            case "SNConfig":
+                return "ULSN";
             default:
                 return null;
         }

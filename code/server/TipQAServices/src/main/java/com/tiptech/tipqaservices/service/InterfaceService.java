@@ -1,4 +1,4 @@
-// LINT_TAG 9A9A442206805232041E927E393330448B6DDFBB6A4F551B5363BD02BB42FF6B
+// LINT_TAG 687A83ADBE2F076F6A72D9D89AA5A66501F4B4AD69A886CF6D4B90F8B18B0B03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgSnConfig;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
@@ -650,6 +651,10 @@ public class InterfaceService {
                 columnsSet1 = getAgentMaintenanceGridColumns(StgGtCalRecord.class, "gtCalibration");
                 classes.add(columnsSet1);
                 break;
+            case "SNConfig":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgSnConfig.class, "stgSnConfig");
+                classes.add(columnsSet1);
+                break;
             //OutBound Agents
             case "ASLOut":
                 columnsSet1 = getAgentMaintenanceGridColumns(GHostVendorPartStatus.class,"vendorPartStatus");
@@ -1179,7 +1184,16 @@ public class InterfaceService {
                     }
                 };
                 break;
-
+            case "stgSnConfig":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1337,6 +1351,15 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("stgReceiverStockId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "stgSnConfig":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("stgSnConfigId");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1863,6 +1886,10 @@ public class InterfaceService {
                     List<StgGtCalRecord> stgGtCalRecordData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGtCalRecord.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setStgGtCalRecordData(stgGtCalRecordData);
                     break;
+                 case "SNConfig":
+                    List<StgSnConfig> stgSnConfigData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSnConfig.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setStgSnConfigData(stgSnConfigData);
+                    break;
                 default:
                     break;
             }
@@ -1970,6 +1997,9 @@ public class InterfaceService {
                     break;
                 case "GtCalibration":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgGtCalRecordData());
+                    break;
+                 case "SNConfig":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgSnConfigData());
                     break;
                 default:
                     break;
