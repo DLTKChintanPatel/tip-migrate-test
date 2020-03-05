@@ -85,8 +85,10 @@
                 </div>
                 <label for="priorityRating">{{vm.vari[0].PRIORITY_RATING}}</label>
                 <input class="form-control   input-sm" ng-model="vm.dataObject.priorityRating" capitalize="true">
-                <label for="assignedTo">{{vm.vari[0].ASSIGNED_TO}}</label>
-                <input class="form-control   input-sm" ng-model="vm.dataObject.assignedTo">
+                <div class="has-feedback">
+                    <label for="assignedTo">{{vm.vari[0].ASSIGNED_TO}}</label>
+                    <input class="form-control   input-sm" id="assignedTo" ng-model="vm.dataObject.assignedTo" capitalize="true"><span ng-click="vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
                 <div style="margin-top: 10px;">
                     <div id="docSuperseded" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: { disabled: 'vm.dmPwadmin.alwSupersededDocPrint == \'F\''}}" ng-model="vm.dataObject.docSuperseded"></div><label style="margin-left:5px;">{{vm.vari[0].SHOW_SUPERSEDED_DOC}}</label>
                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 82C6ED4E2753F5BC623A030053B195717C690094AC446DC224C7FA370FDCFE1
+// LINT_TAG ABACE4355F4C69CA1BFB78193B7EF3E2599D826DA591A165E87589885B31C9F7
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -190,6 +190,12 @@ class DocumentViewerQueryController extends DocumentViewerController {
         angular.element('#loginIdQuery').modal('show');
     }
 
+    openAssignedToFindForm() {
+        this.idSwitch = 'assignedTo';
+        openLoginIdFindForm(this);
+        angular.element('#loginIdQuery').modal('show');
+    }
+
     openOwnerFindForm() {
         this.idSwitch = 'owner';
         openLoginIdFindForm(this);
@@ -204,6 +210,9 @@ class DocumentViewerQueryController extends DocumentViewerController {
                 break;
             case 'owner':
                 this.dataObject.owner = rowData[0].loginId;
+                break;
+            case 'assignedTo':
+                this.dataObject.assignedTo = rowData[0].loginId;
                 break;
             default:
         }
