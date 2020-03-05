@@ -1,4 +1,4 @@
-// LINT_TAG 5055E713F1400781562A3A7658DA9F80E0E891FF0C89CEF4FBB453079B6A7E9B
+// LINT_TAG AAC142FB854209083FD4030E40D61129626E07D022D0928A56FCA45C6FD95461
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,8 +79,6 @@ import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
-import com.tiptech.tipqadatamodel.dto.SnCustDataCalcHistDataMapper;
-import com.tiptech.tipqadatamodel.dto.SnCustDataCalcHistMapper;
 import com.tiptech.tipqaservices.dto.CustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.SnCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
@@ -1603,12 +1601,13 @@ public class CustomDataCaptureService {
         return success;
     }
     
-    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, boolean clearData, String serialnum) throws IOException, SQLException {
+    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber) throws IOException, SQLException {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
-                if(StringHelper.isNullorEmpty(elementData.getSerialNum())) {
-                    //TODO: Need to send bathcNumber
-                    SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName(), null);
+                if(StringHelper.isNullorEmpty(elementData.getSerialNum()) && elementData.getBatchNumber().equals(batchNumber)) {
+                    SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), 
+                            elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName(), 
+                            elementData.getBatchNumber());
                     if(snCustomDataOld != null) {
                         //Create transaction record
                         SnCustomData snCustomDataTrans = new SnCustomData();
@@ -1619,26 +1618,9 @@ public class CustomDataCaptureService {
                         snCustomDataTrans.setSnTransHistSnsn(snTransHistSn);
                         snCustomDataTrans.setSerialNum(serialnum);
                         customElementDao.saveOrUpdateCustomData(snCustomDataTrans);
-                        
-                        if(clearData) {
-                            //Clear all value to prepare for next transaction
-                            snCustomDataOld.setSnCustomDataPk(0);
-                            snCustomDataOld.setRevision(snCustomDataOld.getRevision() + 1);
-                            snCustomDataOld.setTextMtsn(0);
-                            snCustomDataOld.setTextValue(null);
-                            snCustomDataOld.setNumberValue(null);
-                            snCustomDataOld.setDateValue(null);
-                            snCustomDataOld.setAttachmentGrp(0);
-                            snCustomDataOld.setStartTime(null);
-                            snCustomDataOld.setEndTime(null);
-                            snCustomDataOld.setElapsedTime(null);
-                            snCustomDataOld.setWhoModified(loginId);
-                            snCustomDataOld.setDateModified(now);
-                            customElementDao.saveOrUpdateCustomData(snCustomDataOld);
-                        }
-                        
+
                         //Create transaction record for custom data calculation element
-                        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(elementData.getSnsn(), snCustomDataOld.getElementId(), snCustomDataOld.getBusinessUnit(), 0, null); //for the time being
+                        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(elementData.getSnsn(), snCustomDataOld.getElementId(), snCustomDataOld.getBusinessUnit(), 0, snCustomDataOld.getBatchNumber()); //for the time being
                         if(customData != null && customData.getCustomDataCalc() != null) {
                             try {
                                 String jsonString = customData.getCustomDataCalc().getSubString(1, (int) customData.getCustomDataCalc().length());
@@ -1653,31 +1635,6 @@ public class CustomDataCaptureService {
                                 newSnCustDataCalcRecord.setSerialNum(serialnum);
                                 newSnCustDataCalcRecord.setSnCustDataCalcHistPk(0);
                                 customElementDao.saveSnCustDataCalcHist(newSnCustDataCalcRecord, jsonString);
-                                if(clearData) {
-                                    //Clear all value to prepare for next transaction
-                                    ObjectMapper mapper = new ObjectMapper();
-                                    SnCustDataCalcHistMapper customGrid = mapper.readValue(jsonString,  SnCustDataCalcHistMapper.class);
-                                    List<SnCustDataCalcHistDataMapper> customGridRows = new ArrayList<>();
-                                    if(customGrid.getCustomGrid() != null && !customGrid.getCustomGrid().isEmpty()) {
-                                        for(int i = 0; i < customGrid.getCustomGrid().size(); i++) {
-                                            SnCustDataCalcHistDataMapper rowItem = customGrid.getCustomGrid().get(i);
-                                            rowItem.setMeasure("");
-                                            customGridRows.add(rowItem);
-                                        }
-                                        customGrid.setCustomGrid(customGridRows);                                            
-                                    }
-                                    String jsonStringToSave = mapper.writeValueAsString(customGrid);
-                                    SnCustDataCalcHist emptySnCustDataCalcRecord = new SnCustDataCalcHist();
-                                    PropertyHelper.copyProperties(customData, emptySnCustDataCalcRecord, propertiesToIgnore);
-                                    newSnCustDataCalcRecord.setWhoModified(userInfo.getLoginId());
-                                    newSnCustDataCalcRecord.setDateModified(dateUtils.getCurrentDBDate());
-                                    newSnCustDataCalcRecord.setRevision(customData.getRevision()+1);
-                                    newSnCustDataCalcRecord.setSnsn(customData.getSnsn());
-                                    newSnCustDataCalcRecord.setSnTransHistSnsn(0);
-                                    newSnCustDataCalcRecord.setSerialNum(null);
-                                    newSnCustDataCalcRecord.setSnCustDataCalcHistPk(0);
-                                    customElementDao.saveSnCustDataCalcHist(newSnCustDataCalcRecord, jsonStringToSave);
-                                }
                             } catch (SQLException ex) {
                                 java.util.logging.Logger.getLogger(CustomDataCaptureService.class.getName()).log(Level.SEVERE, null, ex);
                                 throw ex;

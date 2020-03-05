@@ -9720,3 +9720,6 @@ NOTE_PLEASE_SELECT_ONE_OR_MORE_SERIAL_NUMBER_TO_COMPLETE = Note\: Please select 
 SELECT_TIME_LAPSE_MANAGED_SERIAL_NUMBERS = Select Time Lapse Managed Serial Numbers
 VIEW_BATCHS = View Batch(s)
 TIME_LAPSE_BATCHS = Time Lapse Batch(s)
+A_COMPLETE_TRANSACTION_CANNOT_BE_PERFORMED_WITH_NO_OPEN_DATA_COLLECTION_BATCH_RECORD = A completion transaction cannot be performed with no open Data Collection Batch records
+NOTE_PLEASE_SELECT_ONE_OPEN_BATCH_ROW_TO_COMPLETE = Note: Please select one open batch row to complete
+NO_INFORMATION_IS_AVAILABLE_FOR_SERIAL_NUMBER_ENTERED = No Information is available for the Serial Number Entered

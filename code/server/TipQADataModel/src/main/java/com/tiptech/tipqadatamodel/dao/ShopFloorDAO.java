@@ -1,4 +1,4 @@
-// LINT_TAG 92403EAEDE9C4520EDC0241E350F94891E77C6E2B1E29F956C032E47B68EABAE
+// LINT_TAG 2D9700F697F5DEBA3059C7E4EBD760394EE868907A25A82F52B4466B3FE1CD97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2177,5 +2177,36 @@ public class ShopFloorDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         return querySingle(session, OpTimeLapseBatchRel.class, conditions);
+    }
+    
+    public SfeBatchRecords getBatchRecordBySerialPkAndSnsn (long gSerialAssignPk, long snsn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("Select A.*\n");
+        sql.append("FROM SFE_BATCH_RECORDS A\n");
+        sql.append("JOIN SFE_BATCH_TO_SERIAL_NUMS B \n");
+        sql.append("ON A.SFE_BATCH_RECORDS_PK = B.SFE_BATCH_RECORDS_PK\n");
+        sql.append("Where B.G_SERIAL_ASSIGN_PK = :gSerialAssignPk \n");
+        sql.append("AND A.SNSN = :snsn\n");
+        sql.append("AND A.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND B.R_STATUS = 'A' \n");
+        
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("gSerialAssignPk", gSerialAssignPk);
+        query.setParameter("snsn", snsn);
+        query.setParameter("businessUnit", businessUnit);
+        
+        query.addEntity(SfeBatchRecords.class);
+        return (SfeBatchRecords) query.uniqueResult();
+    }
+    
+    public SfeBatchRecords getBatchRecordByBatchNumberAndSnsn (String batchNumber, long snsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(session, SfeBatchRecords.class, conditions);
     }
 }

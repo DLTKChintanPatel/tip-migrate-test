@@ -1,4 +1,4 @@
-// LINT_TAG D7F0B5856FE9B1315579604126650D7ADC5453AC23D330D48F564AEF16D3CD7C
+// LINT_TAG 3B8FD1DA648FCED35DB508573FAA525677BFAC87A58B26F8A38CB043D089352B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -346,7 +346,8 @@ public class CustomElementDAO extends BaseDAO {
                         "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
-                        "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n");
+                        "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
+                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                        // "AND A.ELEMENT_ID IN (:elementIdList)\n" +
