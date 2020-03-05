@@ -1,4 +1,4 @@
-// LINT_TAG DA24A68D56A408B2C6ED08B73838F4B40C5FB2A977B95A973CA8141FCA91363
+// LINT_TAG F422D050352953297D8E5036699DBA307454A428DA0182D804025521C699FB0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -471,7 +471,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     reqSerialMeasurement() {
         var canContinue = true;
         if (this.inspectionData.riRecord.isLotControlled != 'T' && this.inspectionData.riRecord.isSerialized == 'T' && this.domain.riSetup.requireSerialMeasurements == 'T') {
-            if (this.domain.currentSelectedRICriteria.serialNum === 'undefined' || this.domain.currentSelectedRICriteria.serialNum == null) {
+            if (this.domain.currentSelectedRICriteria.measurementType == 'V' && (this.domain.currentSelectedRICriteria.serialNum === 'undefined' || this.domain.currentSelectedRICriteria.serialNum == null)) {
                 if (this.domain.currentSelectedRICriteria.measure) {
                     canContinue = false;
                     this.messageDialogBoxService.show(this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA, this.enums.MESSAGE_DIALOG_BOX.OK);
