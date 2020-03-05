@@ -1,4 +1,4 @@
-// LINT_TAG FFF6BDE306A0472EB080163F13E07FA758770CAB78E926C4B3162D6A1E6CA59
+// LINT_TAG 6054248B7634764466BB1D9934900AFC52D2BCA8C24135FB104F0B5AA6FED1DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5230,7 +5230,7 @@ public class InterfaceToTipQaDataService {
             throws Exception {
         List<StgSerialNum> stgSerialNums = stgSerialNumDAO.getSerialNumList(receiver.getReceiverNum(), businessUnit);
         for (StgSerialNum stgSerialNum : stgSerialNums) {
-            RiSerial riSerial = stgSerialNumDAO.getRiSerial(stgSerialNum.getReceiverNum(), businessUnit);
+            RiSerial riSerial = stgSerialNumDAO.getRiSerial(stgSerialNum.getReceiverNum(), stgSerialNum.getSerialNumber(), businessUnit);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Serial Number Record. Receiver Num: " + stgSerialNum.getReceiverNum(),logs);
             Boolean isNewRecord = false;
