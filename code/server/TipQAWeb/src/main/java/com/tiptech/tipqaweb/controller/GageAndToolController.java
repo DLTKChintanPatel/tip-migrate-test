@@ -9,12 +9,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CopyWizardGtmasterRecordsSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListRequestDTO;
@@ -42,35 +37,7 @@ import com.tiptech.tipqaservices.dto.SaveGtTransactionInTransferInResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.service.GageAndToolService;
 import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
-import com.tiptech.tipqadatamodel.dto.GetCalRecordRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GetCalRecordResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtAssetHistoryDTO;
-import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
-import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
-import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
-import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtResultToolUsageResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.GtToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
-import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
-import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.CopyWizardGtmasterRecordsSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
@@ -320,7 +287,7 @@ public class GageAndToolController {
     }
     
     @RequestMapping(value = "/gt/getAssetStatusList", method = RequestMethod.PUT)
-    public GetAssetStatusListResponseDTO getAssetStatusList(@RequestBody BaseRequestDTO request) {
+    public GetAssetStatusListResponseDTO getAssetStatusList(@RequestBody GetAssetStatusListRequestDTO request) {
         GetAssetStatusListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
