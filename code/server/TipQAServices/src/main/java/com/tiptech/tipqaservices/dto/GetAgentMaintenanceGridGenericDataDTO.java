@@ -1,4 +1,4 @@
-// LINT_TAG 22D2D5ABEC0ED1B10F6AF3F7EA2A54F8EF6087C6E3D0B5B16AC0C63FE6860DF3
+// LINT_TAG C9AE51EBC2BDE5622FE5C82E6D3DAE29ADE9A3184A184246815A40C02FEB2B7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,8 +34,10 @@ import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
+import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
@@ -75,7 +77,9 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderData;
     private List<StgReceiverDates> stgReceiverDatesData;
     private List<StgReceiverStock> stgReceiverStockData;
+    private List<StgWorkCenter> stgWorkCenterData;
     
+    private List<StgSpecificCriteria> stgSpecificCriteriaData;
     
     //Outbound agent data
     private List<GHostVendorPartStatus> gHostVendorPartStatusData;
@@ -347,5 +351,21 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgReceiverStockData(List<StgReceiverStock> stgReceiverStockData) {
         this.stgReceiverStockData = stgReceiverStockData;
-    }    
+    }
+
+    public List<StgWorkCenter> getStgWorkCenterData() {
+        return stgWorkCenterData;
+    }
+
+    public void setStgWorkCenterData(List<StgWorkCenter> stgWorkCenterData) {
+        this.stgWorkCenterData = stgWorkCenterData;
+    }
+
+    public List<StgSpecificCriteria> getStgSpecificCriteriaData() {
+        return stgSpecificCriteriaData;
+    }
+
+    public void setStgSpecificCriteriaData(List<StgSpecificCriteria> stgSpecificCriteriaData) {
+        this.stgSpecificCriteriaData = stgSpecificCriteriaData;
+    }
 }

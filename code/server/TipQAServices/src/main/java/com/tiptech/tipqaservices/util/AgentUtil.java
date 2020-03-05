@@ -1,4 +1,4 @@
-// LINT_TAG 5268DD5CC7EAB047546BEF3F19D796A9DEB994656DB6E1B81A451F3C54EB7B5B
+// LINT_TAG 4203F17C41481E22B914A713E325DB54284130242CE227D9EE252230B5C987D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -299,9 +299,11 @@ public class AgentUtil {
         if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue())) {
             message =  "Started " + agentType + " Interface to Staging " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
-            message =  "Started " + agentType + " Interface to Staging " ;       
+            message =  "Started " + agentType + " Interface to Staging " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
-            message =  "Started " + agentType + " TipQa to Interface " ;       
+            message =  "Started " + agentType + " TipQa to Interface " ;
+        } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATODELTEK.getValue())) {
+            message =  "Started " + agentType + " TipQa to Deltek Interface " ;
         } else if(EnumTypes.MRP_TYPE.CRONS.getValue().equals(agent.getMrpType())) {
             message = "Started " + agentType + " ";
         } else if (EnumTypes.MRP_TYPE.REPORTS.getValue().equals(agent.getMrpType())) {
@@ -319,7 +321,9 @@ public class AgentUtil {
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
             message =  "Completed " + agentType + " Interface to Staging " ;       
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
-            message =  "Completed " + agentType + " TipQa to Interface " ;       
+            message =  "Completed " + agentType + " TipQa to Interface " ;
+        } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATODELTEK.getValue())) {
+            message =  "Completed " + agentType + " TipQa to Deltek Interface " ;
         } else if(EnumTypes.MRP_TYPE.CRONS.getValue().equals(agent.getMrpType())) {
             message = "Completed " + agentType + " ";
         } else if (EnumTypes.MRP_TYPE.REPORTS.getValue().equals(agent.getMrpType())) {

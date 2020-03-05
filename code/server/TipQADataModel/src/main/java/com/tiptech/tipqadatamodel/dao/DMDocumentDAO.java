@@ -427,7 +427,11 @@ public class DMDocumentDAO extends BaseDAO {
             }
         }
         if ( !StringHelper.isNullorEmpty( req.getDocTitle() ) ) {
-            sql.append( " AND (UPPER (D.DOC_TITLE) = :docTitle) \n" );
+            if (req.getDocTitle().contains("%") || req.getDocTitle().contains("_")) {
+                sql.append( " AND (UPPER (D.DOC_TITLE) LIKE :docTitle) \n" );
+            } else {
+                sql.append( " AND (UPPER (D.DOC_TITLE) = :docTitle) \n" );
+            }
         }
         if ( !StringHelper.isNullorEmpty( req.getDmTypeCode() ) ) {
             sql.append( " AND (D.DM_TYPE_CODE = :dmTypeCode) \n" );
@@ -1669,9 +1673,9 @@ public class DMDocumentDAO extends BaseDAO {
 
         if (!StringHelper.isNullorEmpty(request.getKeyword())) {
             if (request.getKeyword().contains("%") || request.getKeyword().contains("_")) {
-                sql.append("AND ( DM_DOCUMENT_TO_KEYWORD.KEYWORD like :keyword)");
+                sql.append("AND ( UPPER(DM_DOCUMENT_TO_KEYWORD.KEYWORD) like :keyword)");
             } else {
-                sql.append("AND ( DM_DOCUMENT_TO_KEYWORD.KEYWORD = :keyword)");
+                sql.append("AND ( UPPER(DM_DOCUMENT_TO_KEYWORD.KEYWORD) = :keyword)");
             }
         }
         sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN (SELECT DISTINCT DM_TYPE_CODE FROM DM_TYPE_HIST WHERE BUSINESS_UNIT in (:businessUnitListWithMBU)) ");

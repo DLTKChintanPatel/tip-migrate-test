@@ -1,4 +1,4 @@
-// LINT_TAG 919188894036FC6DD7BF99E5D5350093C70443885C62CDFB09AC23CDF0370EEF
+// LINT_TAG 7CA305E22F07D29FDF0024A06BD1E3BE764AD5FC66B9BEB5C7CC06352441D8CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
@@ -805,6 +806,11 @@ public class InterfaceDAO {
                 return GDepartments.class;
             case "Personnel":
                 return TmPersonnel.class;
+            case "SpecificCriteria":
+                // Overwrite setting columns are needed to be populated from IpCriteria and RiCriteria tables.
+                // But current implementation doesn't take columns from 2 tables, so we are taking 
+                // columns from StgSpecificCriteria table. Because Stg table contains columns from both base table
+                return StgSpecificCriteria.class; 
             default:
                 return null;
         }
@@ -840,6 +846,8 @@ public class InterfaceDAO {
                 return "DEPT_NUMBER";
             case "Personnel":
                 return "PERSONNEL_ID";
+            case "SpecificCriteria":
+                return "CRIT_SN";
             default:
                 return null;
         }
@@ -868,6 +876,17 @@ public class InterfaceDAO {
             switch(agentType){
                 case "Department":
                     ignoredColumns.add("DEPT_NUMBER");
+                    break;
+                    
+                // We need to ignore these fields for Specific Criteria because
+                // we are using STG table for overwrite settings
+                case "SpecificCriteria":
+                    ignoredColumns.add("APPLIES_TO_IP");
+                    ignoredColumns.add("APPLIES_TO_RI");
+                    ignoredColumns.add("ERROR_CODE");
+                    ignoredColumns.add("ERROR_MSG");
+                    ignoredColumns.add("REQUIRE_REVISION");
+                    ignoredColumns.add("STG_SPECIFIC_CRITERIA_ID");
                     break;
                 default:
                     break;
@@ -922,4 +941,13 @@ public class InterfaceDAO {
         return response;
     }
 
+    public String getCommonStockPlanningGroup(String businessUnit) {
+        try {
+            AgentInfoDTO agentDetail = getAgentDetail(businessUnit, EnumTypes.BACKGROUND_AGENT.INVENTORY.getValue(),
+                    EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue(), EnumTypes.MRP_TYPE.ORACLE.getValue()).get(0);
+            return agentDetail.getInterfaceOptions().oracleToQAOptions.commonStockPlanningGrp;
+        } catch (Exception e) {
+            return null;
+        }
+    }
 }

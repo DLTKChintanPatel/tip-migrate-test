@@ -1,4 +1,4 @@
-// LINT_TAG 837372C0A3A47E39B4A800B1B5105D6E15A0A2F2235A9D9E0BB8C23DDBDC1D92
+// LINT_TAG 5E8E4AA9B1740853D80D9578287C5D02CA136957D0E3575705A6A9951D1117A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -223,6 +223,7 @@ public class InterfaceERPService extends BaseBackgroundService {
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
         Boolean response = false;
         GAgentStatus status = null;
+        //NOTE: This method can be invoked via runOnce or scheduler(from AgentScheduleExecutor)
 
         try {
 
@@ -348,7 +349,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case DEPARTMENT:
                     response = processAgentDepartment(agentInfo, logId);
                     break;
-		case OPERATION:
+		        case OPERATION:
                     response = processAgentOperation(agentInfo, logId);
                     break;
                 case WORK_CENTER:
@@ -379,6 +380,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                     break;
                 case AUTOSAMP:
                     response = processAgentAutoSamp(agentInfo, logId);
+                    break;
+                case VENDOR_APPROVAL:
+                    response = processAgentVendorApproval(agentInfo, logId);
                     break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -501,6 +505,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     } 
 
     Boolean processAgentAutoSamp(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentVendorApproval(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 }

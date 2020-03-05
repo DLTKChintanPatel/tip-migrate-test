@@ -1,4 +1,4 @@
-// LINT_TAG 98C7D556951F250F41ADDC4467B7A55FF951B6548EEFE881E1F9782358483C32
+// LINT_TAG 8F401F0D8F8500A3DCF68BC17A92D0318A45FB8F3C34802EE129E487F5B1F25A
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -446,7 +446,9 @@ public final class EnumTypes {
         INVENTORY("Inventory"),
         MATERIAL_TRANSACTIONS("MaterialTransactions"),
         AUTOSAMP ("AUTOSAMP"),
-        RECEIVER_STOCK ("ReceiverStock");
+        VENDOR_APPROVAL ("VendorApproval"),
+        RECEIVER_STOCK ("ReceiverStock"),
+        SPECIFIC_CRITERIA("SpecificCriteria");
         private final String value;
 
         private static final Map<String, BACKGROUND_AGENT> ENUM_MAP;
@@ -674,5 +676,11 @@ public final class EnumTypes {
         CALIBRATION,
         TRANSACTION,
         PREVENTIVE_MAINTENANCE,
+    };
+    
+    public static enum DELTEK_SOAP_RESPONSE_MSG_SEVERITY {
+        ERROR,
+        WARNING,
+        SUCCESS,
     };
 }

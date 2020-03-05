@@ -1,4 +1,4 @@
-// LINT_TAG 52D5268432D44751E76DFF9F844A87219979145A7A965A5673E0CC46CEA19566
+// LINT_TAG 8202449479B06B70C86E7C7BAAC6B6F4395725069898919D009BC1E475998F94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1071,5 +1071,277 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
          return vendorSiteData;
     }
+
+    public List<Object[]> getBOMDataFromView(String viewName, Date lastRan, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
+        Session session = null;
+        List<Object[]> result;
+
+        StringJoiner sql = new StringJoiner("");
+
+        sql.add("Select ");
+        sql.add("[TIME_STAMP], ");
+        sql.add("[UL_PART_NUMBER], ");
+        sql.add("[UL_PART_REV], ");
+        sql.add("[LL_ORDER], ");
+        sql.add("[LL_PART_NUMBER], ");
+        sql.add("[LL_PART_REV], ");
+        sql.add("[LL_QUANTITY], ");
+        sql.add("[LL_QTY_TYPE], ");
+        sql.add("[LL_CUST_CODE], ");
+        sql.add("[LL_REF_DESIGNATOR], ");
+        sql.add("[TRACE_BY_SERIAL_NUMBER], ");
+        sql.add("[TRACE_BY_LOT_CODE], ");
+        sql.add("[TRACE_BY_DATE_CODE], ");
+        sql.add("[TRACE_BY_RECEIVER_NUMBER], ");
+        sql.add("[LL_COMPONENT_FIND_NUMBER], ");
+        sql.add("[LL_COMPONENT_LN_NUMBER], ");
+        sql.add("[LL_COMPONENT_TYPE], ");
+        sql.add("[LL_COMPONENT_RELEASE], ");
+        sql.add("[LL_COMPONENT_RELEASE_DATE], ");
+        sql.add("[LL_COMPONENT_BOM_CONFIG_ID], ");
+        sql.add("[LL_MAKE_BUY], ");
+        sql.add("[LL_EFFECT_START_DATE], ");
+        sql.add("[LL_EFFECT_END_DATE], ");
+        sql.add("[WORK_ORDER], ");
+        sql.add("[HOST_ORGANIZATION], ");
+        sql.add("[BOM_MEMO_TEXT] ");
+        sql.add(" FROM ");
+        sql.add(viewName);
+        sql.add(" WHERE 1 = 1 ");
+
+        setLastRunFilter(lastRan, sql, viewName);
+        addHostOrganizationFilter(agentOptions, sql, viewName);
+
+        try {
+            session = sessionFactoryDeltek.openSession();
+            result = runQueryToRetrieveDataFromView(session, sql.toString(), lastRan, agentOptions);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return result;
+    }
     
+    public List<Object []> getHostWorkCenters(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                               String viewName, Date lastRan) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select TIME_STAMP, " +
+                "HOST_ORGANIZATION, " +
+                "ORG_ID, " +
+                "ORG_ABBRV_CD, " +
+                "WORK_CENTER, " +
+                "WC_DESC, " +
+                "WC_TYPE_CD from ");
+        sql.append(viewName);
+        sql.append(" where 1=1 ");
+        addHostOrganizationFilter(agentOptions, sql);
+        addOrganizationIdFilter(agentOptions, sql);
+        sql = appendLastRun(sql, lastRan);
+
+        Session session = null;
+        List<Object[]> hostWorkCenters;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            addHostOrganizationQueryParamValue(agentOptions, query);
+            setOrganizationIdFilterParameter(agentOptions, query);
+            setLastRanQueryParam(query, lastRan);
+            hostWorkCenters = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return hostWorkCenters;
+    }
+
+    
+String appendLastRunForPoLineItem(Date poLineTimeStamp, Date hrdNoteTimeStamp, Date lnNoteTimeStamp){
+        String sqlString = " ";
+        Boolean add = false;
+        if(!isNull(poLineTimeStamp)) {
+            sqlString += "  PO_LN_TIME_STAMP > :poLineTimeStamp OR";
+            add = true;
+        }
+        if(!isNull(hrdNoteTimeStamp)) {
+            sqlString += "  PO_HDR_NOTES_TIME_STAMP > :hrdNoteTimeStamp OR";
+            add = true;
+        }
+        if(!isNull(lnNoteTimeStamp)) {
+            sqlString += "  PO_LN_NOTES_TIME_STAMP > :lnNoteTimeStamp OR";
+            add = true;
+        }
+        if(add) {
+            sqlString = "AND ( " + sqlString;
+            sqlString += " 1=0 ) ";
+        } else {
+            sqlString = " ";
+        }
+
+        return sqlString;
+    }
+    String columnListForPoLineItem() {
+        String columns = "";
+        columns += " PO_LN_TIME_STAMP, ";
+        columns += " PO_HDR_NOTES_TIME_STAMP, ";
+        columns += " PO_LN_NOTES_TIME_STAMP, ";
+        columns += " PO_NUMBER, ";
+        columns += " RELEASE_NUM, ";
+        columns += " PO_LINE, ";
+        columns += " SHIPMENT_NUM, ";
+        columns += " SHIPMENT_QTY, ";
+        columns += " SCHEDULE_DATE, ";
+        columns += " DATE_MRP_NEEDED, ";
+        columns += " DATE_ORG_PROMISED, ";
+        columns += " PART_NUMBER, ";
+        columns += " PART_REVISION, ";
+        columns += " SUPPLIER, ";
+        columns += " PO_LINE_STATUS, ";
+        columns += " INSP_REQUIRED, ";
+        columns += " PURCHASE_HEADER_TEXT, ";
+        columns += " PURCHASE_TEXT, ";
+        columns += " PURCHASE_TYPE, ";
+        columns += " CONTRACT_HEADER, ";
+        columns += " CONTRACT_LINE_ITEM, ";
+        columns += " PRIORITY_RATING, ";
+        columns += " PO_LINE_TYPE, ";
+        columns += " HOST_ORGANIZATION, ";
+        columns += " MFG_PART_NUMBER, ";
+        columns += " SUPPLIER_PART_NUMBER, ";
+        columns += " WHSE_ID, ";
+        columns += " SITE_CODE ";
+        return columns;
+    }
+public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, Date hrdNoteTimeStamp, Date lnNoteTimeStamp, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
+        List<Object[]> poLineItemData = new ArrayList();
+        Session session = null;
+      
+        try{
+            StringJoiner sql = new StringJoiner(" ");
+            sql.add(" select ");
+            sql.add(columnListForPoLineItem());
+            sql.add(" from ");
+            sql.add(viewName);
+            sql.add(" where PO_LINE_TYPE in :poLineTypes ");
+            
+           
+            addWareHouseFilter(agentOptions, sql);
+            addHostOrganizationFilter(agentOptions, sql,"");
+            sql.add(appendLastRunForPoLineItem(poLineTimeStamp,hrdNoteTimeStamp,lnNoteTimeStamp));
+            
+            session = sessionFactoryDeltek.openSession();
+            
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            
+            String[] poLineTypes = agentOptions.pOLineTypes.split(";");
+            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
+            addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
+            setWareHouseFilterParameter(agentOptions, query);
+            query.setParameterList("poLineTypes", poLineTypes);
+            if (!isNull(poLineTimeStamp)) {
+                String lastRanString =  lastRunDateFormat.format(poLineTimeStamp);
+                query.setParameter("poLineTimeStamp", lastRanString);
+            }
+            if (!isNull(hrdNoteTimeStamp)) {
+                String lastRanString =  lastRunDateFormat.format(hrdNoteTimeStamp);
+                query.setParameter("hrdNoteTimeStamp", lastRanString);
+            }
+            if (!isNull(lnNoteTimeStamp)) {
+                String lastRanString =  lastRunDateFormat.format(lnNoteTimeStamp);
+                query.setParameter("lnNoteTimeStamp", lastRanString);
+            }
+            poLineItemData = query.list();
+            
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+         return poLineItemData;
+    }
+    String appendLastRunForPoLineClause(Date poLineClauseTimeStamp, Date stdTxtTimeStamp){
+        String sqlString = " ";
+        Boolean add = false;
+        if(!isNull(poLineClauseTimeStamp)) {
+            sqlString += " PO_LN_CLAUSE_TIME_STAMP > :poLineClauseTimeStamp OR ";
+            add = true;
+        }
+        if(!isNull(stdTxtTimeStamp)) {
+            sqlString += " STD_TEXT_TIME_STAMP > :stdTxtTimeStamp OR ";
+            add = true;
+        }
+        if(add) {
+            sqlString = " AND ( " + sqlString;
+            sqlString += " 1=0 ) ";
+        } else {
+            sqlString = " ";
+        }
+
+        return sqlString;
+    }
+    String getColumnListForPoLineClause() {
+        String columns = "";
+        columns += " PO_LN_CLAUSE_TIME_STAMP, ";
+        columns += " STD_TEXT_TIME_STAMP, ";
+        columns += " PO_NUMBER, ";
+        columns += " PO_LINE, ";
+        columns += " CLAUSE_CODE, ";
+        columns += " CLAUSE_DESC, ";
+        columns += " CLAUSE_TEXT, ";
+        columns += " PO_LINE_TYPE, ";
+        columns += " HOST_ORGANIZATION, ";
+        columns += " WHSE_ID ";
+
+        return columns;
+    }
+    public List<Object[]> getPOLineClauseData(String viewName, Date poLineClauseTimeStamp,Date stdTxtTimeStamp, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek) {
+        List<Object[]> poLineClauseData = new ArrayList();
+        Session session = null;
+      
+        try{
+            StringJoiner sql = new StringJoiner(" ");
+            sql.add(" select ");
+            sql.add(getColumnListForPoLineClause());
+            sql.add(" from ");
+            sql.add(viewName);
+            sql.add(" where PO_LINE_TYPE in :poLineTypes ");
+            
+           
+            addWareHouseFilter(agentOptions, sql);
+            addHostOrganizationFilter(agentOptions, sql, "");
+            sql.add(appendLastRunForPoLineClause(poLineClauseTimeStamp,stdTxtTimeStamp));
+            
+            session = sessionFactoryDeltek.openSession();
+            
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            
+            String[] poLineTypes = agentOptions.pOLineTypes.split(";");
+            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
+            addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
+            setWareHouseFilterParameter(agentOptions, query);
+            query.setParameterList("poLineTypes", poLineTypes);
+            if (!isNull(poLineClauseTimeStamp)) {
+                String lastRanString =  lastRunDateFormat.format(poLineClauseTimeStamp);
+                query.setParameter("poLineClauseTimeStamp", lastRanString);
+            }
+            if (!isNull(stdTxtTimeStamp)) {
+                String lastRanString =  lastRunDateFormat.format(stdTxtTimeStamp);
+                query.setParameter("stdTxtTimeStamp", lastRanString);
+            }
+            poLineClauseData = query.list();
+            
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+         return poLineClauseData;
+    }
+    private void addWareHouseFilter(DeltekToQAOptions agentOptions, StringJoiner str) {
+        if (!agentOptions.warehouses.isEmpty()) {
+            str.add(" AND WHSE_ID IN :warehouseFilter ");
+        }
+    }
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F8283E19FAE6B6BADFAA219B205AB647A0EBD0C6C67DAEBB740EC9F878764379
+// LINT_TAG A0FE1AA89321865009E4671F7B0160D675B9428685BDC04BFDC185580106DF5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,8 +44,10 @@ import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
+import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
@@ -524,23 +526,28 @@ public class InterfaceService {
     public GetAgentMaintenanceGridColumnsresponseDTO getAgentMaintenanceGridColumns(GetAgentMaintenanceGridColumnsRequestDTO req){
         GetAgentMaintenanceGridColumnsresponseDTO response = new GetAgentMaintenanceGridColumnsresponseDTO();
         if(req.getAgentType() != null) {
-            List<List<AgnetMaintenanceGridDynamicColumnDTO>> columns = getAgentClasses(req.getAgentType());
+            List<List<AgnetMaintenanceGridDynamicColumnDTO>> columns = getAgentClasses(req);
             response.setColumns(columns);
         }
         return response;
     }
     
-    public List<List<AgnetMaintenanceGridDynamicColumnDTO>> getAgentClasses(String agentType) {
+    public List<List<AgnetMaintenanceGridDynamicColumnDTO>> getAgentClasses(GetAgentMaintenanceGridColumnsRequestDTO req) {
         List<List<AgnetMaintenanceGridDynamicColumnDTO>> classes = new ArrayList();
         List<AgnetMaintenanceGridDynamicColumnDTO> columnsSet1;
         List<AgnetMaintenanceGridDynamicColumnDTO> columnsSet2;
         List<AgnetMaintenanceGridDynamicColumnDTO> columnsSet3;
+        String agentType = req.getAgentType();
+        String hostMrpType = req.getHostMrpType();
+        String boundType = req.getBoundType();
         switch(agentType) {
             case "ASL":
-                columnsSet1 = getAgentMaintenanceGridColumns(StgAslStatus.class,"aslStatus");
-                columnsSet2 = getAgentMaintenanceGridColumns(StgAsl.class,"asl");
+                columnsSet1 = getAgentMaintenanceGridColumns(StgAsl.class,"asl");
                 classes.add(columnsSet1);
-                classes.add(columnsSet2);
+                if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType)) {
+                    columnsSet2 = getAgentMaintenanceGridColumns(StgAslStatus.class, "aslStatus");
+                    classes.add(columnsSet2);
+                }
                 break;
             case "BOM":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgBomUpper.class,"bomUpperLevel");
@@ -559,10 +566,12 @@ public class InterfaceService {
             case "Customer":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgCustomer.class,"customer");
                 columnsSet2 = getAgentMaintenanceGridColumns(StgCustomerSites.class,"customerSites");
-                columnsSet3 = getAgentMaintenanceGridColumns(StgCustomerSiteContacts.class,"customerSiteContacts");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
-                classes.add(columnsSet3);
+                if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.equals(hostMrpType)) {
+                    columnsSet3 = getAgentMaintenanceGridColumns(StgCustomerSiteContacts.class, "customerSiteContacts");
+                    classes.add(columnsSet3);
+                }
                 break;
             case "Department":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgDepartment.class, "department");
@@ -593,10 +602,12 @@ public class InterfaceService {
             case "Receiver":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgReceiver.class,"receiver");
                 columnsSet2 = getAgentMaintenanceGridColumns(StgSerialNum.class,"serialNum");
-                columnsSet3 = getAgentMaintenanceGridColumns(StgReceiverDates.class, "receiverDates");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
-                classes.add(columnsSet3);
+                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                    columnsSet3 = getAgentMaintenanceGridColumns(StgReceiverDates.class, "receiverDates");
+                    classes.add(columnsSet3);
+                }
                 break;
             case "RepairOrder":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgRepairOrder.class,"repairOrder");
@@ -622,8 +633,16 @@ public class InterfaceService {
                 classes.add(columnsSet2);
                 classes.add(columnsSet3);
                 break;
+            case "WorkCenter":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgWorkCenter.class, "workCenter");
+                classes.add(columnsSet1);
+                break;
             case "ReceiverStock":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgReceiverStock.class, "receiverStock");
+                classes.add(columnsSet1);
+                break;
+            case "SpecificCriteria":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgSpecificCriteria.class, "specificCriteria");
                 classes.add(columnsSet1);
                 break;
             //OutBound Agents
@@ -646,7 +665,11 @@ public class InterfaceService {
                 classes.add(columnsSet2);
                 break;
             case "Operation":
-                columnsSet1 = getAgentMaintenanceGridColumns(GHostTrans.class,"gHostTransOperation");
+                if("out".equals(boundType)) {
+                    columnsSet1 = getAgentMaintenanceGridColumns(GHostTrans.class,"gHostTransOperation");
+                } else {
+                    columnsSet1 = getAgentMaintenanceGridColumns(StgOperation.class,"operaion");
+                }
                 classes.add(columnsSet1);
                 break;
             default:
@@ -917,6 +940,16 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "workCenter":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
             case "workOrder":
                 ignoredColumns = new ArrayList() {
                     {
@@ -1131,7 +1164,16 @@ public class InterfaceService {
                     }
                 };
                 break;
-
+            case "specificCriteria":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
 
             default:
                 ignoredColumns = new ArrayList();
@@ -1358,6 +1400,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "wokrCenter":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("workCenterId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
             case "workOrder":
                 nonEditableColumns = new ArrayList() {
                     {
@@ -1423,6 +1474,15 @@ public class InterfaceService {
                         add("hostLastModifiedDate");
                         add("businessUnit");
                         add("rStatus");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "specificCriteria":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("stgSpecificCriteriaId");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1647,10 +1707,12 @@ public class InterfaceService {
             GetAgentMaintenanceGridGenericDataDTO gridResults = new GetAgentMaintenanceGridGenericDataDTO();
             switch(agentType) {
                 case "ASL":
-                    List<StgAslStatus> stgAslStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgAslStatus.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     List<StgAsl> stgAslData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgAsl.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     gridResults.setStgAslData(stgAslData);
-                    gridResults.setStgAslStatusData(stgAslStatusData);
+                    if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType)) {
+                        List<StgAslStatus> stgAslStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgAslStatus.class, businessUnit, hostMrpType, statuses, boundType, null);
+                        gridResults.setStgAslStatusData(stgAslStatusData);
+                    }
                     break;
                 case "BOM":
                     List<StgBomUpper> stgBomUpperData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgBomUpper.class, businessUnit, hostMrpType ,statuses, boundType, null);
@@ -1676,9 +1738,11 @@ public class InterfaceService {
                     List<StgCustomerSites> stgCustomerSitesData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCustomerSites.class, businessUnit, null ,statuses, boundType, null);
                     List<StgCustomerSites> stgCustomerSitesDataByHostMrpType = filterCustomerDataByHostMrpType(stgCustomerSitesData, stgCustomerData);
                     gridResults.setStgCustomerSitesData(stgCustomerSitesDataByHostMrpType);
-                    List<StgCustomerSiteContacts> stgCustomerSiteContactsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCustomerSiteContacts.class, businessUnit, null ,statuses, boundType, null);
-                    List<StgCustomerSiteContacts> stgCustomerSiteContactsDataByHostMrpType = filterCustomerSiteDataByHostMrpType(stgCustomerSiteContactsData, stgCustomerSitesDataByHostMrpType);
-                    gridResults.setStgCustomerSiteContactsData(stgCustomerSiteContactsDataByHostMrpType);
+                    if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                        List<StgCustomerSiteContacts> stgCustomerSiteContactsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCustomerSiteContacts.class, businessUnit, null, statuses, boundType, null);
+                        List<StgCustomerSiteContacts> stgCustomerSiteContactsDataByHostMrpType = filterCustomerSiteDataByHostMrpType(stgCustomerSiteContactsData, stgCustomerSitesDataByHostMrpType);
+                        gridResults.setStgCustomerSiteContactsData(stgCustomerSiteContactsDataByHostMrpType);
+                    }
                     break;
                 case "ItemMaster":
                     List<StgItemMaster> stgItemMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgItemMaster.class, businessUnit, hostMrpType ,statuses, boundType, null);
@@ -1709,9 +1773,11 @@ public class InterfaceService {
                     List<StgSerialNum> stgSerialNumData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSerialNum.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     List<StgSerialNum> stgSerialNumDataByHostMrptype = filterStgReceiverByHostMrpType(stgSerialNumData, stgReceiverData);
                     gridResults.setStgSerialNumData(stgSerialNumDataByHostMrptype);
-                    List<StgReceiverDates> stgReceiverDatesData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgReceiverDates.class, businessUnit, null, statuses, boundType, null);
-                    stgReceiverDatesData = filterStgReceiverDatesDataByHostMrp(stgReceiverDatesData, stgReceiverData);
-                    gridResults.setStgReceiverDatesData(stgReceiverDatesData);
+                    if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                        List<StgReceiverDates> stgReceiverDatesData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgReceiverDates.class, businessUnit, null, statuses, boundType, null);
+                        stgReceiverDatesData = filterStgReceiverDatesDataByHostMrp(stgReceiverDatesData, stgReceiverData);
+                        gridResults.setStgReceiverDatesData(stgReceiverDatesData);
+                    }
                     break;
                 case "RepairOrder":
                     List<StgRepairOrder> stgRepairOrderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgRepairOrder.class, businessUnit, hostMrpType ,statuses, boundType, null);
@@ -1729,6 +1795,10 @@ public class InterfaceService {
                     List<StgVendorSites> stgVendorSitesData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgVendorSites.class, businessUnit, null ,statuses, boundType, null);
                     List<StgVendorSites> stgVendorSitesDataByHostMrpType = filterStgVendorSitesDataByHostMrpType(stgVendorSitesData, stgVendorData);
                     gridResults.setStgVendorSitesData(stgVendorSitesDataByHostMrpType);
+                    break;
+                case "WorkCenter":
+                    List<StgWorkCenter> stgWorkCenterdata = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWorkCenter.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setStgWorkCenterData(stgWorkCenterdata);
                     break;
                 case "WorkOrder":
                     List<StgWorkOrder> stgWorkOrderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWorkOrder.class, businessUnit, hostMrpType ,statuses, boundType, null);
@@ -1753,8 +1823,13 @@ public class InterfaceService {
                     gridResults.setgHostTransDispData(gHostTransDispData);
                     break;
                 case "Operation":
-                    gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE");
-                    gridResults.setgHostTransData(gHostTransData);
+                    if ("out".equals(boundType)) {
+                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE");
+                        gridResults.setgHostTransData(gHostTransData);
+                    } else {
+                        stgOperationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgOperation.class, businessUnit, hostMrpType, statuses, boundType, null);
+                        gridResults.setStgOperationData(stgOperationData);
+                    }
                     break;
                 case "MaterialTransactions":
                     gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "TCM");
@@ -1765,6 +1840,10 @@ public class InterfaceService {
                 case "ReceiverStock":
                     List<StgReceiverStock> stgReceiverStockData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgReceiverStock.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setStgReceiverStockData(stgReceiverStockData);
+                    break;
+                case "SpecificCriteria": 
+                    List<StgSpecificCriteria> stgSpecificCriteriaData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSpecificCriteria.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setStgSpecificCriteriaData(stgSpecificCriteriaData);
                     break;
                 default:
                     break;
@@ -1781,7 +1860,9 @@ public class InterfaceService {
             switch(req.getAgentType()) {
                 case "ASL":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgAslData());
-                    objects.addAll(req.getSavedOrUpdatedObj().getStgAslData());
+                    if(req.getSavedOrUpdatedObj().getStgAslStatusData() != null) {
+                        objects.addAll(req.getSavedOrUpdatedObj().getStgAslStatusData());
+                    }
                     break;
                 case "BOM":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgBomUpperData());
@@ -1796,7 +1877,9 @@ public class InterfaceService {
                 case "Customer":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerSitesData());
-                    objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerSiteContactsData());
+                    if(req.getSavedOrUpdatedObj().getStgReceiverDatesData() != null) {
+                        objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerSiteContactsData());
+                    }
                     break;
                 case "Department":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgDepartmentsData());
@@ -1819,7 +1902,9 @@ public class InterfaceService {
                 case "Receiver":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgSerialNumData());
-                    objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverDatesData());
+                    if(req.getSavedOrUpdatedObj().getStgReceiverDatesData() != null) {
+                        objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverDatesData());
+                    }
                     break;
                 case "ReceiverStock":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverStockData());
@@ -1835,6 +1920,9 @@ public class InterfaceService {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgVendorData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgVendorSitesData());
                     break;
+                case "WorkCenter":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgWorkCenterData());
+                    break;
                 case "WorkOrder":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgWorkOrderData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgWorkOrderOperationSteps());
@@ -1848,11 +1936,19 @@ public class InterfaceService {
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransDispData());
                     break;
                 case "Operation":
-                    objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
+                    if(req.getSavedOrUpdatedObj().getgHostTransData() != null) {
+                        objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
+                    }
+                    if(req.getSavedOrUpdatedObj().getStgOperationData() != null) {
+                        objects.addAll(req.getSavedOrUpdatedObj().getStgOperationData());
+                    }
                     break;
                 case "MaterialTransactions":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransDispData());
+                    break;
+                case "SpecificCriteria":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgSpecificCriteriaData());
                     break;
                 default:
                     break;

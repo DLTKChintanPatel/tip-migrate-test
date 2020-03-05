@@ -1,4 +1,4 @@
-// LINT_TAG 320B35B222E1825147624896816E0BDD9F05837A6F354784A5200F91B5074AFA
+// LINT_TAG 51F9C49226AD172C8B104132B166224B2C23544E9BB5368E345D40B18DA47E97
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4048,7 +4048,7 @@ public class InspectionService {
         
     }
     
-    public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request) throws Exception, Throwable {
+    public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request, boolean fromGenericIntf) throws Exception, Throwable {
 //        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
         IpCriteria requestData = request.getCritRecord();
@@ -4140,14 +4140,23 @@ public class InspectionService {
             } else if(!isNull(ipCriteria.getIsApprovedByModified()) && ipCriteria.getIsApprovedByModified().equals("T")) {
                 ipCriteria.setDateApproved(now);
                 ipCriteria.setCritStatus("A");
-                ipCriteria.setApprovedBy(userInfo.getLoginId());
+                if(fromGenericIntf) {
+                    ipCriteria.setApprovedBy("system");
+                } else {
+                    ipCriteria.setApprovedBy(userInfo.getLoginId());
+                    
+                }
                 ipCriteria.setIsApprovedByModified("F");
             } else {
                 if("T".equals(ipSetup.getReqNewCritReadyAppr())) {
                     if(!isNull(requestData.getIsCompletedByModified()) && requestData.getIsCompletedByModified().equals("T")) {
                         ipCriteria.setDateCompleted(now);
                         if (ipCriteria.getCompletedBy() == null) {
-                            ipCriteria.setCompletedBy(userInfo.getLoginId());
+                            if(fromGenericIntf) {
+                                ipCriteria.setCompletedBy("system");
+                            } else {
+                                ipCriteria.setCompletedBy(userInfo.getLoginId());
+                            }
                         }
                         ipCriteria.setCritStatus("W");     
                         ipCriteria.setIsCompletedByModified("F");
@@ -4199,7 +4208,11 @@ public class InspectionService {
             }
 
             ipCriteria.setCritDate(now);
-            ipCriteria.setWhoModified(userInfo.getLoginId());
+            if(fromGenericIntf) {
+                ipCriteria.setWhoModified("system");
+            } else {
+                ipCriteria.setWhoModified(userInfo.getLoginId());
+            }
             if(request.isIsCreating()){
                 inspectionDAO.saveIpCriteriaAndHist(ipCriteria, true);
             }
@@ -5201,7 +5214,7 @@ public class InspectionService {
             saveIpCriteriaRequest.setIsCreating(true);
             saveIpCriteriaRequest.setIsUpdating(false);
         
-            saveCriteriaResult = saveIpCriteriaForMaintenanceScreen(saveIpCriteriaRequest);
+            saveCriteriaResult = saveIpCriteriaForMaintenanceScreen(saveIpCriteriaRequest, false);
             savedCriteriaList.add(saveCriteriaResult);
         }
         response.setIpCriteriaList(savedCriteriaList);
