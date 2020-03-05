@@ -1,4 +1,4 @@
-// LINT_TAG E58371366CC41B03687741996385CEC9133FDD3A7B8EFF422452E22396554CE7
+// LINT_TAG D7DD9437978D103F374D96D98866AD82308BD6917635A033CD707CDF55CD238
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,9 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 break;
             case GT_CALIBRATION:
                 response = processAgentGTCalibration(agentInfo.getBusinessUnit(), agentInfo);
+                break;
+            case SN_CONFIG:
+                response = processAgentSnConfig(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             default:
                 logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -469,6 +472,22 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentGTCalibration Exception: " + e.getMessage(), stackTrace);
             logger.error("InterfaceToTipQaService.processAgentGTCalibration Exception ", e);
+        }
+        return response;
+    }
+    
+    private Boolean processAgentSnConfig(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started SN Config staging to TipQa", true);
+            response = interfaceToTipQaDAO.processAgentSnConfig(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed SN Config staging to TipQa", true);
+        } catch (Exception e) {
+            String stackTrace = AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                "InterfaceToTipQaService.processAgentSnConfig Exception: " + e.getMessage(),stackTrace);
+            logger.error(e);
         }
         return response;
     }

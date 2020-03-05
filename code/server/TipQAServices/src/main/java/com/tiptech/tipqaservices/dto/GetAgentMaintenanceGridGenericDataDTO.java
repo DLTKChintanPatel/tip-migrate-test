@@ -1,4 +1,4 @@
-// LINT_TAG 2711F81385B1EC9F59C712406D3355570EC03059AD43636A4A13C99DED688E16
+// LINT_TAG BB91611D83A3D9F844F83329D700042DD02B3E50084506C96D548FFAE1CFED0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgSnConfig;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
@@ -80,7 +81,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgReceiverStock> stgReceiverStockData;
     private List<StgWorkCenter> stgWorkCenterData;
     private List<StgGtCalRecord> stgGtCalRecordData;
-    
+    private List<StgSnConfig> stgSnConfigData;
     private List<StgSpecificCriteria> stgSpecificCriteriaData;
     
     //Outbound agent data
@@ -377,5 +378,13 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgGtCalRecordData(List<StgGtCalRecord> stgGtCalRecordData) {
         this.stgGtCalRecordData = stgGtCalRecordData;
-    }  
+    }
+    
+    public List<StgSnConfig> getStgSnConfigData() {
+        return stgSnConfigData;
+    }
+
+    public void setStgSnConfigData(List<StgSnConfig> stgSnConfigData) {
+        this.stgSnConfigData = stgSnConfigData;
+    }
 }
