@@ -1,4 +1,4 @@
-// LINT_TAG B6D7216090404BED642B02F7E7781CB0C6BAA4DB789FCC1D2EB390B14C4F7977
+// LINT_TAG 1560E576CDE56D4739EA24D07D37F74BF2784CFBA4B05479084670BC335C68CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.dao.StgNonconformDAO;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -34,6 +35,9 @@ import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
+import com.tiptech.tipqadatamodel.domain.StgNcDetail;
+import com.tiptech.tipqadatamodel.domain.StgNcHeader;
+import com.tiptech.tipqadatamodel.domain.StgNcSerial;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
@@ -100,6 +104,8 @@ import com.tiptech.tipqaservices.util.AgentUtil;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.stream.Collectors;
+
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -138,6 +144,9 @@ public class InterfaceService {
     
     @Autowired
     private EmailMsgWebDAO emailMsgWebDAO;
+
+    @Autowired
+    private StgNonconformDAO stgNonconformDAO;
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
@@ -692,6 +701,14 @@ public class InterfaceService {
                 }
                 classes.add(columnsSet1);
                 break;
+            case "NC":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgNcHeader.class, "ncHeader");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgNcDetail.class,"ncDetail");
+                columnsSet3 = getAgentMaintenanceGridColumns(StgNcSerial.class,"ncSerial");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                classes.add(columnsSet3);
+                break;
             default:
                 break;
         }
@@ -1193,6 +1210,40 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "ncHeader":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "ncDetail":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("rStatus");
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                    }
+                };
+                break;
+            case "ncSerial":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("rStatus");
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                    }
+                };
+                break;
             case "specificCriteria":
                 ignoredColumns = new ArrayList() {
                     {
@@ -1595,6 +1646,29 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "ncHeader":
+                nonEditableColumns = new ArrayList(){
+                    {
+                        add("headerId");
+                    }
+                };
+                break;
+            case "ncDetail":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("headerId");
+                        add("detailId");
+                    }
+                };
+                break;
+            case "ncSerial":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("detailId");
+                        add("detailSnId");
+                    }
+                };
+                break;
             case "gage":
                 nonEditableColumns = new ArrayList() {
                     {
@@ -1604,7 +1678,6 @@ public class InterfaceService {
                     }
                 };
                 break;
-                
             default:
                 nonEditableColumns = new ArrayList();
                 break;
@@ -1930,6 +2003,15 @@ public class InterfaceService {
                     List<StgSnConfig> stgSnConfigData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSnConfig.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setStgSnConfigData(stgSnConfigData);
                     break;
+                case "NC":
+                    List<StgNcHeader> stgNcHeaderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgNcHeader.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    List<Long> headerIds = stgNcHeaderData.stream().map(StgNcHeader::getHeaderId).collect(Collectors.toList());
+                    List<StgNcDetail> stgNcDetailData = stgNonconformDAO.getStgDetails(headerIds);
+                    List<StgNcSerial> stgNcSerialData = stgNonconformDAO.getStgSerials(headerIds);
+                    gridResults.setStgNcHeaderData(stgNcHeaderData);
+                    gridResults.setStgNcDetailData(stgNcDetailData);
+                    gridResults.setStgNcSerialData(stgNcSerialData);
+                    break;
                 case "Gage":
                     List<StgGageMaster> stgGageMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGageMaster.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setStgGageMasterData(stgGageMasterData);
@@ -2047,6 +2129,11 @@ public class InterfaceService {
                     break;
                  case "SNConfig":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgSnConfigData());
+                    break;
+                case "NC":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgNcHeaderData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgNcDetailData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgNcSerialData());
                     break;
                 case "Gage":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgGageMasterData());

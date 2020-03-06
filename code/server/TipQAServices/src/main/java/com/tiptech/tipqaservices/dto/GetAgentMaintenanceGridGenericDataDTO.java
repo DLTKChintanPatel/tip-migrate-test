@@ -1,4 +1,4 @@
-// LINT_TAG 6CF8B9F468570E7D96A88DF67CB6EE9F0F7BABCFAC52B4904A3A7AC5DBEF85ED
+// LINT_TAG 29A92037771AA505821D2AC89E919DEDDF3095C170B7881D3BD17FE137A65741
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,9 @@ import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
+import com.tiptech.tipqadatamodel.domain.StgNcDetail;
+import com.tiptech.tipqadatamodel.domain.StgNcHeader;
+import com.tiptech.tipqadatamodel.domain.StgNcSerial;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
@@ -87,7 +90,35 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<IntSnTransTmp> intSnTransStampData;
     
     private List<StgSpecificCriteria> stgSpecificCriteriaData;
+    private List<StgNcHeader> stgNcHeaderData;
+    private List<StgNcDetail> stgNcDetailData;
+    private List<StgNcSerial> stgNcSerialData;
     private List<StgGageMaster> stgGageMasterData;
+
+    public List<StgNcHeader> getStgNcHeaderData() {
+        return stgNcHeaderData;
+    }
+
+    public void setStgNcHeaderData(List<StgNcHeader> stgNcHeaderData) {
+        this.stgNcHeaderData = stgNcHeaderData;
+    }
+
+    public List<StgNcDetail> getStgNcDetailData() {
+        return stgNcDetailData;
+    }
+
+    public void setStgNcDetailData(List<StgNcDetail> stgNcDetailData) {
+        this.stgNcDetailData = stgNcDetailData;
+    }
+
+    public List<StgNcSerial> getStgNcSerialData() {
+        return stgNcSerialData;
+    }
+
+    public void setStgNcSerialData(List<StgNcSerial> stgNcSerialData) {
+        this.stgNcSerialData = stgNcSerialData;
+    }
+    
     
     //Outbound agent data
     private List<GHostVendorPartStatus> gHostVendorPartStatusData;

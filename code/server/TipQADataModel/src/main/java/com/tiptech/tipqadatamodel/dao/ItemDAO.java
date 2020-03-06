@@ -1,4 +1,4 @@
-// LINT_TAG 2EC9D46A51A93F84E6BD6FF049FE78D30CBA24296F6E3A93E5C1B16FF40A26B7
+// LINT_TAG D8EF2C3786DDDF6EE089644F4A55EE2A557DB1A4BAB4A237DD64E2CD1F6DEDC9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3472,17 +3472,18 @@ public class ItemDAO extends BaseDAO {
             cr.add(Restrictions.eq("bomConfigId", bomConfigId));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.desc("ulsn"));
 
-        SnBomUpper snBomUpper = (SnBomUpper) cr.uniqueResult();
-
-        if (isNull(snBomUpper)) {
+        List<SnBomUpper> snBomUpperList = (List<SnBomUpper>) cr.list();
+        SnBomUpper snBomUpper = null;
+        if (isNull(snBomUpperList) || snBomUpperList.isEmpty()) {
             snBomUpper = new SnBomUpper();
             snBomUpper.setBusinessUnit(businessUnit);
-
             //defaults for new record
             snBomUpper.setRStatus("A");
+        } else {
+            snBomUpper = snBomUpperList.get(0);
         }
-
         return snBomUpper;
     }
 
