@@ -9729,4 +9729,6 @@ SN_CONFIG = SNConfig
 SN_TRANS_STAMP = SN TRANS STAMP
 THE_WORKING_QUANTITY_CAN_NOT_BE_ZERO = The Working Quantity cannot be zero
 APPLY_CHANGES_AS_REVISION = Apply changes as revision.
+CONNECTION_SUCCESS_TO_SOAP = Connection Success to Soap
+UNABLE_TO_CONNECT_TO_SOAP = Unable to connect to soap
 
