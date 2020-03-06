@@ -5766,7 +5766,7 @@ public class ReceivingInspectionService {
         List<Long> riTransToUpdate = new ArrayList<>();
         //Non-serialized
         if(transactList == null || transactList.isEmpty()) {
-            if("T".equals(bu.getSendOnlyCompletedReceiver())) { 
+            if("F".equals(bu.getSendOnlyCompletedReceiver())) {
                 //send the difference only
                 if(!isNull(oldRecord.getQtyAccepted())) {
                     riRecordQtyAccepted = riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
