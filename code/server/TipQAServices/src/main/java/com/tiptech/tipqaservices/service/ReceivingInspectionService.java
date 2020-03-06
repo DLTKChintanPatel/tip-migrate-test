@@ -5993,7 +5993,7 @@ public class ReceivingInspectionService {
                 gHostTransDisp.setArdNumber(riTransact.getArdNumber());
                 gHostTransDisp.setHostOrderNumber(riTransact.getHostOrderNumber());
                 //gHostTransDisp.setInspId(riRecord.getRisn());
-                gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
+                //gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
                 if(isDeltekInterface) {
                 if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
                         gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
