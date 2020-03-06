@@ -40,12 +40,16 @@
 
 		<div class="row">
             <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-                <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PRINT_LABEL}}" ng-disabled="!vm.allowPrintLabel()" ng-click="vm.downloadReport('Label')">{{vm.vari[0].PRINT_LABEL}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.createCa()" ng-disabled="!vm.domain.isCreateCAEnabled() || vm.ncStatus == 'VD'" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].CREATE_CA}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PRINT_LABEL}}" ng-disabled="!vm.allowPrintLabel() || vm.ncStatus == 'VD'" ng-click="vm.downloadReport('Label')">{{vm.vari[0].PRINT_LABEL}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled() " ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.splitNcPrompt()" ng-disabled="!vm.isSplitEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].SPLIT_NC}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PURCH_DETAIL}}" ng-click="vm.getPurchasingDetailInfo() || vm.ncStatus == 'VD'" ng-disabled="!vm.isPurchasingDetailEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PURCH_DETAIL}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription() || !vm.domain.userHasEditAccess || vm.ncStatus == 'VD'" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].MODIFY_KEY_DATA}}" ng-disabled="!vm.allowModifyKeyData()" ng-click="vm.showModifyKeyData()">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PROCESS}}" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.workFlowActive()" ng-click="vm.openWorkflowModal() || vm.ncStatus == 'VD'">{{vm.vari[0].WORKFLOW}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onDoneClick()" ng-disabled="vm.domain.isNcUpdating" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
             </div>
 		</div>
@@ -386,6 +390,143 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- workflow data modal -->
+<div class="modal" id="workflowModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].NC_WORKFLOW}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="tipitem margin-betn-divs">
+                    <div class="row">
+                        <label style="font-weight: bold; margin-top:20px; margin-left:10px">{{vm.vari[0].FOUND}}</label>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.operationCode"
+                                    ng-disabled="true"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.stepOrder"
+                                    ng-disabled="true"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class=" col-sm-4">
+                            <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.stepOrderSub"
+                                    ng-disabled="true"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div>
+                            <label style="font-weight: bold; margin-top:20px; margin-left:10px;">{{vm.vari[0].HOLD}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input id="holdOperationCode" class="no-padding form-control input-sm uppercase" type="text"
+                                    ng-model="vm.currentWorkflow.holdOperationCode" ng-disabled="vm.isWorkflowReadOnly"  name="holdOperationCode" autocomplete="off"/>
+                                <span ng-click="!vm.isWorkflowReadOnly && vm.stepOrderFindHold()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px)" class="form-control-feedback icon-position-1">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class=" col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding has-feedback">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrder"
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                                <span ng-click="!vm.isWorkflowReadOnly && vm.stepOrderFindHold()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px)" class="form-control-feedback icon-position-1">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrderSub"
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                                <span ng-click="!vm.isWorkflowReadOnly && vm.stepOrderFindHold()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px)" class="form-control-feedback icon-position-1">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label style="font-weight: bold; margin-top:20px; margin-left:10px">{{vm.vari[0].REWORK_OR_REPAIR_BEFORE}}</label>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input id="reworkOperationCode" class="no-padding form-control input-sm uppercase" type="text"
+                                    ng-model="vm.currentWorkflow.reworkOperationCode" ng-disabled="vm.isWorkflowReadOnly"  name="reworkOperationCode" autocomplete="off"/>
+                                <span ng-click="!vm.isWorkflowReadOnly && vm.stepOrderFindRework()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px)" class="form-control-feedback icon-position-1">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkStepOrder"
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                                <span ng-click="!vm.isWorkflowReadOnly && vm.stepOrderFindRework()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px)" class="form-control-feedback icon-position-1">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkStepOrderSub"
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                                <span ng-click="!vm.isWorkflowReadOnly && vm.stepOrderFindRework()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px)" class="form-control-feedback icon-position-1">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.cancelWorkflow()">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.saveWorkflow()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="workflowWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.workflowWarningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
             </div>
         </div>
     </div>

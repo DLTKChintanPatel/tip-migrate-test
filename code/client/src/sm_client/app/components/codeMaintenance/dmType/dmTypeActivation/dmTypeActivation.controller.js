@@ -1,4 +1,4 @@
-// LINT_TAG C0CC43A89EA7C154F7D4267D1A35384B1E79F3291BF87CBAF7DBD884209B128A
+// LINT_TAG 76BDD4719A4DFD33C650EB101F9DECE9A4FBDF780D3611D6B43E65971D4867B0
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
@@ -19,12 +19,12 @@ class DmTypeActivationController extends DmTypeController {
         this.allowTypeList = [ {
             "id":   '',
             "name": ''
-        },{
+        }, {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE 
+            "name": this.vari[0].NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE 
+            "name": this.vari[0].NMP_MESSAGE
         }, {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
