@@ -1,0 +1,20 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2017
+    mods by: Dhaivat
+       date: 03/06/2020
+   versions: 7.10
+      issue: 38940
+       desc: Add new columns in G_ITEM_MASTER_EXT, TCM_INVENTORY, TCM_INVENTORY_HIST tables.
+       
+*/
+
+--MSSQL
+ALTER TABLE G_ITEM_MASTER_EXT ADD LIFE_LIMIT_DAYS numeric(10,0) DEFAULT 0;
+
+ALTER TABLE TCM_INVENTORY ADD LIFE_LIMIT_DAYS numeric(10,0) DEFAULT 0;
+ALTER TABLE TCM_INVENTORY ADD LIFE_LIMIT_EXP_DATE datetime;
+
+ALTER TABLE TCM_INVENTORY_HIST ADD LIFE_LIMIT_DAYS numeric(10,0) DEFAULT 0;
+ALTER TABLE TCM_INVENTORY_HIST ADD LIFE_LIMIT_EXP_DATE datetime;
+
