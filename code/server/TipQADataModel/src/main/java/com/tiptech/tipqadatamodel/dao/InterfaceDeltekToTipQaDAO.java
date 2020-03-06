@@ -1,4 +1,4 @@
-// LINT_TAG A8B84BE7D9A93B3FE291BE0EABF66B4EAE22148FF516C04F122ACA5FB7B49D9A
+// LINT_TAG 1C15886AA57B79FD010B61D6A20F24F01BD03ECD194F67DBE319C61A63AB4F8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1513,6 +1513,50 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             }
         }
         return  hostSerialNums;
+    }
+
+    public List<Object[]> getHostOperationSteps(SessionFactory sessionFactory, String viewName,
+                                                String workOrder, String hostOrganization) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT TIME_STAMP, " +
+                "HOST_ORGANIZATION, " +
+                "MO_ROUT_LN_KEY, " +
+                "ROUT_LN_KEY, " +
+                "PART_KEY, " +
+                "OP_CONTROL_INSPECTION, " +
+                "OP_CONTROL_MANUFACTURING, " +
+                "OP_CONTROL_OSP, " +
+                "WORK_ORDER, " +
+                "OPERATION_CODE, " +
+                "STEP_ORDER, " +
+                "STEP_ORDER_SUB, " +
+                "OPERATION_HOURS, " +
+                "WORK_CENTER, " +
+                "ROUTE_CODE, " +
+                "STEP_ORDER_DESC, " +
+                "MRP_ROUTE_REV, " +
+                "REWORK_STEP, " +
+                "ORG_ID, " +
+                "ORG_ABBRV_CD, " +
+                "WHSE_ID FROM ");
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        sql.append(" AND WORK_ORDER = :workOrder ");
+        sql.append(" AND HOST_ORGANIZATION = :hostOrganization");
+        Session session = null;
+        List<Object[]> hostOperationSteps;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("workOrder", workOrder);
+            query.setParameter("hostOrganization", hostOrganization);
+            hostOperationSteps = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostOperationSteps;
     }
 
 }
