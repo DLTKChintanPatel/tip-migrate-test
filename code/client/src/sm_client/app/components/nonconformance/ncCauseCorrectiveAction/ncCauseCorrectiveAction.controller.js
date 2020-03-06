@@ -1408,6 +1408,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.warningMessage = message;
         angular.element( '#warningMessNcCause' ).modal( 'show' );
     }
+
+    cancleDisable() {
+        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' ; 
+        return isDisable;
+    }
 }
 
 export default ncCauseCorrectiveActionController;

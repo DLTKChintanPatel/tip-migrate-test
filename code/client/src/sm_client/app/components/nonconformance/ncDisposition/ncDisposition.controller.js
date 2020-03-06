@@ -4672,6 +4672,11 @@ class ncDispositionController extends NonconformanceController {
         };
         return editorConfig;
     }
+
+    cancleDisable() {
+        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V'; 
+        return isDisable;
+    }
 }
 
 export default ncDispositionController;
