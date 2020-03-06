@@ -1,4 +1,4 @@
-// LINT_TAG F6DE087680CFE5EEE00CD4270A8D21EBEC11AAAE19CEE4C4D7F50AAC721FABF9
+// LINT_TAG 84B2DEAB581133903257B89423D2A058A0D7468C702FA54A233F1E008FE39F3C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -4707,7 +4707,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.customElementData = {};
                         this.updateView(this.customElementsDataFromDb, null, batchRecord, true);
                         if (this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue])) {
-                            this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureView[i].label);
+                            this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureView[i].label + " in batch " + batchRecord.batchNumber);
                             isValid = false;
                         }
                     });
@@ -4721,7 +4721,7 @@ class ShopFloorExecutionController extends ComponentController {
                         //Validation for serialized work order
                         this.pieceLevelElementsGridData.forEach((rowData) => {
                             if (serialNumberList.includes(rowData.serialNum) && this.elementMap[elementId].isRequired && (this.isNullOrEmpty(rowData[elementId]) && rowData[elementId] != 0)) {
-                                this.warningMessage = this.warningMessage.concat("\n" + this.elementMap[elementId].label + "(" + rowData.serialNum + ")");
+                                this.warningMessage = this.warningMessage.concat("\n" + this.elementMap[elementId].label + "(" + rowData.serialNum + " in batch" + batchRecord.batchNumber + ")");
                                 isValid = false;
                             }
                         });
@@ -4729,7 +4729,7 @@ class ShopFloorExecutionController extends ComponentController {
                         //If qtyCompleting = 2, qtyCompleted = 4, then only validate the row data at position 4 and 5.
                         for (let i = qtyCompleted; i < (qtyCompleted + qtyCompleting); i++) {
                             if (this.elementMap[elementId].isRequired && (this.isNullOrEmpty(this.pieceLevelElementsGridData[i][elementId]) && this.pieceLevelElementsGridData[i][elementId] != 0)) {
-                                this.warningMessage = this.warningMessage.concat("\n" + this.elementMap[elementId].label + "(" + this.pieceLevelElementsGridData[i].serialNum + ")");
+                                this.warningMessage = this.warningMessage.concat("\n" + this.elementMap[elementId].label + "(" + this.pieceLevelElementsGridData[i].serialNum + " in batch" + batchRecord.batchNumber + ")");
                                 isValid = false;
                             }
                         }
@@ -8124,7 +8124,6 @@ class ShopFloorExecutionController extends ComponentController {
                     this.updateView(this.customElementsDataFromDb, null, batchRecord, true);
                     if (!this.customElementData[this.customDataCaptureView[i].elementId]) {
                         let warningMessage = this.getVariMessage("THE_CUSTOM_DATA_CALCULATION_FORM_ASSOCIATED_HAVE_NOT_BEEN_COMPLETED");
-                        //TODO: Changes may need in warning mesasge to include batch information
                         warningMessage = warningMessage.replace("%1%", this.customDataCaptureView[i].label);
                         warningMessage += "in " + batchRecord.batchNumber;
                         this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -8715,13 +8714,6 @@ class ShopFloorExecutionController extends ComponentController {
                 this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber] = [];
                 this.formBatchToSerialNumsRelation(serialNumberList);
                 this.setCurrentBatchSerialNumbers();
-            } else {
-                let preventionMsg = "Please create or select a batch before assigning serail numbers";
-                //TODO: Change the message
-                this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK)
-                    .then( () => {
-                        this.isBatchRecordEdited = false;
-                    });
             }
         }
     }
@@ -8802,7 +8794,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
-        gridConfig.height = 200;
+        gridConfig.height = 350;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
@@ -8917,11 +8909,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     doBatchValidation() {
-        if (this.isNullOrEmpty(this.currentSelectedBatch.batchNumber)) {
-            let preventionMsg = "Need to create a batch"; //TODO: Change the message to an appropriate vari message
-            this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return false;
-        } else if (this.isNullOrEmpty(this.currentSelectedBatch.quantity)) {
+        if (this.isNullOrEmpty(this.currentSelectedBatch.quantity)) {
             let preventionMsg = "The working qunatity can not be zero or empty"; //TODO: Change with appropriate msg PREVENT-UM-0578 (possible case, no requirement statement)
             this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;

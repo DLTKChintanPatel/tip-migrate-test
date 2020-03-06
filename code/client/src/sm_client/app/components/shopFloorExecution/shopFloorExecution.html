@@ -622,15 +622,15 @@
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}">{{vm.vari[0].WO_QUANTITY}}</label>
-                            <input type="text" id="label" class="form-control" ng-model="vm.orderQty" readonly/>
+                            <input type="text" id="woQty" class="form-control" ng-model="vm.orderQty" readonly/>
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
-                            <input type="text" id="label" class="form-control" ng-model="vm.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
+                            <input type="number" id="workingQty" class="form-control" ng-model="vm.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
-                            <input type="text" id="label" class="form-control" ng-model="vm.currentSelectedBatch.batchNumber" readonly/> <!--TODO: Replace varaiable name-->
+                            <input type="text" id="batchNumber" class="form-control" ng-model="vm.currentSelectedBatch.batchNumber" readonly/>
                         </div>
                         <div class="col-md-3">
                             <div class = "row">
