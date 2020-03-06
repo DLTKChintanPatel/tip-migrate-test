@@ -9709,4 +9709,5 @@ GT_MASTER_MISSING_GT_CAL_AGENT = GT Master missing for Calibration Tool Number
 GT_CALIBRATION_ALREADY_INITIATED = Calibration is already started for this Tool Number (TOOL NUMBER: %s ). Cannot insert record.
 SN_CONFIG = SNConfig
 SN_TRANS_STAMP = SN TRANS STAMP
-
+VALIDATION_ERROR_FOR_AGENT = Validation error for Columns: %columnNames% for Data: %identifier%
+G_TYPE_MISSING_GAGE_MASTER_AGENT = G Type missing for Gage Tool Number

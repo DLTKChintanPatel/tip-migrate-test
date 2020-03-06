@@ -1,4 +1,4 @@
-// LINT_TAG 6E9786FA7C42FE42A8D9386F9B176A57CA5F530B93284EA35BB6021F2388F747
+// LINT_TAG 8FB6939AE61F93E4FA588D557FC45ED879B42517D15C555D29A619E836EB9CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
+import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
@@ -818,6 +819,8 @@ public class InterfaceDAO {
                 return GtCalRecord.class;
             case "SNConfig":
                 return SnUpperLevel.class;
+            case "Gage":
+                return StgGageMaster.class;
             default:
                 return null;
         }
@@ -859,6 +862,8 @@ public class InterfaceDAO {
                 return "TOOL_NUM";
             case "SNConfig":
                 return "ULSN";
+            case "Gage":
+                return "TOOL_NUM";
             default:
                 return null;
         }
@@ -904,6 +909,10 @@ public class InterfaceDAO {
                     ignoredColumns.add("TOOL_NUM");
                     ignoredColumns.add("CALIBRATION_COST");
                     ignoredColumns.add("GT_CAL_RECORD_PK");
+                    ignoredColumns.add("COMM_REF_NUM");
+                    break;
+                case "Gage":
+                    ignoredColumns.add("STG_GAGE_MASTER_PK");
                     ignoredColumns.add("COMM_REF_NUM");
                     break;
                 default:

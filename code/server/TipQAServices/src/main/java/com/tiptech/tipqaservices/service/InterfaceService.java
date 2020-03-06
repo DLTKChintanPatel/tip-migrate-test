@@ -1,4 +1,4 @@
-// LINT_TAG 92519E1FD821839297BFD0B20A9455C3899E748A6E09076AEC4DDEA191DE4C10
+// LINT_TAG B6D7216090404BED642B02F7E7781CB0C6BAA4DB789FCC1D2EB390B14C4F7977
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
+import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
@@ -658,6 +659,10 @@ public class InterfaceService {
                 break;
             case "SNConfig":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgSnConfig.class, "stgSnConfig");
+                classes.add(columnsSet1);
+                break;
+            case "Gage":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgGageMaster.class, "stgGageMaster");
                 classes.add(columnsSet1);
                 break;
             //OutBound Agents
@@ -1590,6 +1595,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "gage":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("stgGageMasterPk");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
                 
             default:
                 nonEditableColumns = new ArrayList();
@@ -1916,6 +1930,10 @@ public class InterfaceService {
                     List<StgSnConfig> stgSnConfigData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSnConfig.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setStgSnConfigData(stgSnConfigData);
                     break;
+                case "Gage":
+                    List<StgGageMaster> stgGageMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGageMaster.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setStgGageMasterData(stgGageMasterData);
+                    break;
                 default:
                     break;
             }
@@ -2029,6 +2047,9 @@ public class InterfaceService {
                     break;
                  case "SNConfig":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgSnConfigData());
+                    break;
+                case "Gage":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgGageMasterData());
                     break;
                 default:
                     break;

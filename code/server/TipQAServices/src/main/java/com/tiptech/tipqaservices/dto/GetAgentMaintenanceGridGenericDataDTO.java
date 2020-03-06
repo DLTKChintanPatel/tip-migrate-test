@@ -1,4 +1,4 @@
-// LINT_TAG FA2C84B025DAB92E443D4F7C208E4E37590625837464A60EF7D2613C61C7EB9E
+// LINT_TAG 6CF8B9F468570E7D96A88DF67CB6EE9F0F7BABCFAC52B4904A3A7AC5DBEF85ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
+import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
@@ -86,6 +87,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<IntSnTransTmp> intSnTransStampData;
     
     private List<StgSpecificCriteria> stgSpecificCriteriaData;
+    private List<StgGageMaster> stgGageMasterData;
     
     //Outbound agent data
     private List<GHostVendorPartStatus> gHostVendorPartStatusData;
@@ -399,4 +401,11 @@ public class GetAgentMaintenanceGridGenericDataDTO {
         this.intSnTransStampData = intSnTransStampData;
     }
 
+    public List<StgGageMaster> getStgGageMasterData() {
+        return stgGageMasterData;
+    }
+
+    public void setStgGageMasterData(List<StgGageMaster> stgGageMasterData) {
+        this.stgGageMasterData = stgGageMasterData;
+    }
 }

@@ -2,7 +2,7 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 
 <hibernate-mapping>
-<class name="com.tiptech.tipqadatamodel.domain.StgGageMaster" optimistic-lock="version" table="DM_TYPE_EXT_HIST">
+<class name="com.tiptech.tipqadatamodel.domain.StgGageMaster" optimistic-lock="version" table="STG_GAGE_MASTER">
     <comment>STG_GAGE_MASTER</comment>
     <id name="stgGageMasterPk" type="long">
         <column name="STG_GAGE_MASTER_PK" precision="10" scale="0" not-null="true"/>
@@ -212,10 +212,10 @@
         <column name="GT_MASTER_MTSN" precision="10" scale="0"/>
     </property>
     <property name="hostLastImportDate" type="timestamp">
-        <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+        <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
     </property>
     <property name="hostMrpType" type="string">
-        <column name="HOST_MRP_TYPE" length="20" default="'TIPQA'"/>
+        <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
     </property>
     <property name="hostLastModifiedDate" type="timestamp">
         <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
