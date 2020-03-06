@@ -1,4 +1,4 @@
-// LINT_TAG C8312F0476484B485B1BDE08C7BE75036461AA396C77338FFD444A9208BE9569
+// LINT_TAG B4970E4888EA4EE6A848F57E88ADE265C6B46D8E2087F3CA76F7708F0DB815BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,10 +131,13 @@ public class GtStatusDAO extends BaseDAO {
         }
     }
     
-    public List<GtStatus> getAssetStatusList(List<String> businessUnitList, String RStatus) {
+    public List<GtStatus> getAssetStatusList(List<String> businessUnitList, String RStatus, List<QueryCondition> query) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
+        if(!query.isEmpty() && query.size() > 0){
+            conditions.addAll(query);
+        }
         return queryList(GtStatus.class, conditions);
     }
 }

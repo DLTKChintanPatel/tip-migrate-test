@@ -1,4 +1,4 @@
-// LINT_TAG 638AA1AAFD8397D791080EBD8A1C7373F224671562B1D39E61843E5434734C79
+// LINT_TAG 2EE54836C2B64A7ADCBE878822A9964359DB292221B1771EAE7B78A588BE41E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1052,7 +1052,7 @@ public class GtMasterDAO extends BaseDAO {
         return response;
     }
     
-    public List<GtMaster> findAssetNumberList(FindFormAssetNumberRequestDTO req, String RStatus) {
+    public List<GtMaster> findAssetNumberList(FindFormAssetNumberRequestDTO req, String RStatus, List<String> assetFamilyList) {
         List<GtMaster> response= new ArrayList<>();
         List<QueryCondition> conditions = new ArrayList<>();
         if (!StringHelper.isNullorEmpty(req.getToolNum())) {
@@ -1139,12 +1139,15 @@ public class GtMasterDAO extends BaseDAO {
                 conditions.add(new QueryCondition(ConditionType.EQ, "owningOrganization", req.getOwningOrganization()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getToolFamily())) {
+        if (!StringHelper.isNullorEmpty(req.getToolFamily()) && (assetFamilyList.isEmpty() || assetFamilyList.size() == 1)) {
             if (req.getToolFamily().contains("%") || req.getToolFamily().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "toolFamily", req.getToolFamily()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "toolFamily", req.getToolFamily()));
             }
+        }
+        if(!assetFamilyList.isEmpty() && assetFamilyList.size() > 1) {
+            conditions.add(new QueryCondition(ConditionType.IN, "toolFamily", assetFamilyList));
         }
         conditions.add(new QueryCondition(ConditionType.IN, "gtStatusCode", req.getStatusList()));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));

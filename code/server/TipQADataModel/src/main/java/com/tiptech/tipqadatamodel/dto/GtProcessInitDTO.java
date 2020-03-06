@@ -1,4 +1,4 @@
-// LINT_TAG 9D54E13DF99F519BB8A4854D5A86DE3044E86EEC46F19B32887897129329D20B
+// LINT_TAG 334131B4B09393BDFD5B949A74C7C7524378E2081F49EB288DF0017C71BC6AB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,8 @@ import java.util.List;
  * @author rs
  */
 public class GtProcessInitDTO {
+    //is call from Interface - Agent variable
+    private boolean fromInterface = false;
     // cal type (P) or (C)
     private String calType;
     
@@ -43,6 +45,14 @@ public class GtProcessInitDTO {
 
     public void setPrevMaintenanceList(List<GtPreventMaintenance> prevMaintenanceList) {
         this.prevMaintenanceList = prevMaintenanceList;
+    }
+
+    public boolean isFromInterface() {
+        return fromInterface;
+    }
+
+    public void setFromInterface(boolean fromInterface) {
+        this.fromInterface = fromInterface;
     }
 
     public String getCalType() {

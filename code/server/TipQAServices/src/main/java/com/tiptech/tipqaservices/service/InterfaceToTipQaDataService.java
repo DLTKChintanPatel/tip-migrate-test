@@ -1,4 +1,4 @@
-// LINT_TAG C611A6073FB3B90E4B6BEEDB65B8E25E7D3531660822B711033F541F4767C07B
+// LINT_TAG 2FC93545DE7DD76340630785676C6DF4E27932E1F8306961834554CDBD48BD43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,9 @@ import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.GWarehouseToItemRelDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -36,6 +39,7 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RepairOrderDAO;
+import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoDistributionsDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineItemClauseDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
@@ -43,6 +47,7 @@ import com.tiptech.tipqadatamodel.dao.RiPoLineShipmentDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
 import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
@@ -54,6 +59,7 @@ import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
 import com.tiptech.tipqadatamodel.dao.StgDao;
 import com.tiptech.tipqadatamodel.dao.StgDepartmentDAO;
+import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
 import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.StgLotTransactionsDAO;
@@ -68,7 +74,9 @@ import com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO;
 import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
 import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
+import com.tiptech.tipqadatamodel.dao.StgSnConfigDAO;
 import com.tiptech.tipqadatamodel.dao.StgSnTransactionsDAO;
+import com.tiptech.tipqadatamodel.dao.StgSpecificCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoCustomerDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
@@ -125,10 +133,14 @@ import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.GtCalRecord;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.HostToQAOptions;
 import com.tiptech.tipqadatamodel.domain.Identifiable;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
+import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiPoDistributions;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
@@ -140,6 +152,7 @@ import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
@@ -158,9 +171,11 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
+import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
+import com.tiptech.tipqadatamodel.domain.StgMasterBase;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
@@ -174,7 +189,9 @@ import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgSnConfig;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
+import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWoCustomer;
@@ -192,14 +209,21 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessInitDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.SerializationUtils;
 import org.apache.logging.log4j.LogManager;
@@ -215,13 +239,10 @@ import org.springframework.stereotype.Repository;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-
 import java.io.IOException;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
-
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.Arrays;
@@ -230,10 +251,17 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
-
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
+import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
@@ -507,6 +535,45 @@ public class InterfaceToTipQaDataService {
     
     @Autowired
     private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private StgSpecificCriteriaDAO stgSpecificCriteriaDAO;
+    
+    @Autowired
+    private InspectionDAO inspectionDAO;
+    
+    @Autowired
+    private InspectionService inspectionService;
+    
+    @Autowired
+    private RiCriteriaDAO riCriteriaDAO;
+    
+    @Autowired
+    private ReceivingInspectionCodeMaintenanceService receivingInspectionCodeMaintenanceService;
+    
+    @Autowired
+    private StgGtCalRecordDAO stgGtCalRecordDAO;
+    
+    @Autowired
+    private GageAndToolService gageAndToolService;
+
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
+    
+    @Autowired
+    private StgSnConfigDAO stgSnConfigDAO;
+    
+    @Autowired
+    private TraceableConfigurationListService traceableConfigListService;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private SnUpperLevelDAO snUpperLevelDAO;
+
+    @Autowired
+    private GtCalRecordDAO gtCalRecordDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -5188,7 +5255,7 @@ public class InterfaceToTipQaDataService {
             throws Exception {
         List<StgSerialNum> stgSerialNums = stgSerialNumDAO.getSerialNumList(receiver.getReceiverNum(), businessUnit);
         for (StgSerialNum stgSerialNum : stgSerialNums) {
-            RiSerial riSerial = stgSerialNumDAO.getRiSerial(stgSerialNum.getReceiverNum(), businessUnit);
+            RiSerial riSerial = stgSerialNumDAO.getRiSerial(stgSerialNum.getReceiverNum(), stgSerialNum.getSerialNumber(), businessUnit);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Serial Number Record. Receiver Num: " + stgSerialNum.getReceiverNum(),logs);
             Boolean isNewRecord = false;
@@ -6046,6 +6113,623 @@ public class InterfaceToTipQaDataService {
             recordLockingService.unLockRecord(riRecord.getRisn(), "RI", EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), businessUnit);
         } catch (Exception e){
             logger.error(e);
+        }
+    }
+    
+    public Boolean processAgentSpecificCriteria(String buisnessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        try {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Specific Criteria1", logs);
+            List<StgSpecificCriteria> stgSpecificCriteriaList = stgSpecificCriteriaDAO.getStgSpecificCriteriaList(buisnessUnit, "A");
+            GBusinessUnit gbusinessUnit = businessUnitDAO.getGBusinessUnit(buisnessUnit);
+            for(StgSpecificCriteria stgSpecificCriteria : stgSpecificCriteriaList) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Specific Criteria record: " + stgSpecificCriteria.getCritCode(), logs);
+                String errorMessage = null;
+                Boolean saveResult = true;
+                ResponseDTO<Boolean> responseDTO = new ResponseDTO<>();
+                boolean createOrUpdate = false;
+                IpCriteria ipCriteria = new IpCriteria();
+                RiCriteria riCriteria = new RiCriteria();
+                
+                // Setting default values for new record which is populate when we create new record from UI
+                ipCriteria.setPreloadQtyType("1");
+                ipCriteria.setIsReviewTextRevised("F");
+                riCriteria.setPreloadQtyType("1");
+                
+                if (stgSpecificCriteria.getAppliesToIp().equals("T")) {
+                    List<IpCriteria> ipCriteriaList = inspectionDAO.getIpCriteriaForGenericIntf(stgSpecificCriteria.getCritCode(),
+                            stgSpecificCriteria.getBusinessUnit(),
+                            stgSpecificCriteria.getPartNumber(),
+                            stgSpecificCriteria.getPartRevision());
+                    
+                    if(ipCriteriaList.isEmpty()) {
+                        if(!StringHelper.isNullorEmpty(gbusinessUnit.getParentBu())) {
+                            List<IpCriteria> ipCriterias = inspectionDAO.getIpCriteriaForGenericIntf(stgSpecificCriteria.getCritCode(), 
+                                    gbusinessUnit.getParentBu(),
+                                    stgSpecificCriteria.getPartNumber(), 
+                                    stgSpecificCriteria.getPartRevision());
+                            
+                            if(!ipCriterias.isEmpty()) {
+                                errorMessage = "Record exist into MBU for Specific Criteria: " + stgSpecificCriteria.getCritCode();
+                                saveResult = false;
+                            } else {
+                                createOrUpdate = true;
+                            }
+                        } else {
+                            createOrUpdate = true;
+                        }
+                    } else if(ipCriteriaList.size() > 1) {
+                        errorMessage = "Multiple Record found for Specific Criteria: " + stgSpecificCriteria.getCritCode();
+                        saveResult = false;
+                    } else {
+                        createOrUpdate = true;
+                        ipCriteria = ipCriteriaList.get(0);
+                    }
+                    
+                    if(createOrUpdate) {
+                        responseDTO = updateOrCreateStgToIpCriteria(ipCriteria.getIpCriteriaPk() == 0, ipCriteria, stgSpecificCriteria, logId, agentInfo);
+                        saveResult = responseDTO.getData();
+                        errorMessage = responseDTO.getMessage();
+                    }
+                    if(!StringHelper.isNullorEmpty(errorMessage)) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
+                    }
+                } else if (stgSpecificCriteria.getAppliesToRi().equals("T")) {
+                    List<RiCriteria> riCriteriaList = riCriteriaDAO.getRiCriteriaForGenericIntf(stgSpecificCriteria.getCritCode(),
+                            stgSpecificCriteria.getBusinessUnit(),
+                            stgSpecificCriteria.getPartNumber(),
+                            stgSpecificCriteria.getPartRevision(),
+                            stgSpecificCriteria.getSupplier(),
+                            (gbusinessUnit != null && ("T").equals(gbusinessUnit.getActivateSupplierBySiteCode())) ? stgSpecificCriteria.getSiteCode() : null,
+                            stgSpecificCriteria.getManufacturer(),
+                            stgSpecificCriteria.getPoNumber(),
+                            stgSpecificCriteria.getPoLine());
+                    
+                    if(riCriteriaList.isEmpty()) {
+                        if(!StringHelper.isNullorEmpty(gbusinessUnit.getParentBu())) {
+                            List<RiCriteria> riCriterias = riCriteriaDAO.getRiCriteriaForGenericIntf(stgSpecificCriteria.getCritCode(),
+                                    gbusinessUnit.getParentBu(),
+                                    stgSpecificCriteria.getPartNumber(),
+                                    stgSpecificCriteria.getPartRevision(),
+                                    stgSpecificCriteria.getSupplier(),
+                                    (gbusinessUnit != null && ("T").equals(gbusinessUnit.getActivateSupplierBySiteCode())) ? stgSpecificCriteria.getSiteCode() : null,
+                                    stgSpecificCriteria.getManufacturer(),
+                                    stgSpecificCriteria.getPoNumber(),
+                                    stgSpecificCriteria.getPoLine());
+                            
+                            if(!riCriterias.isEmpty()) {
+                                errorMessage = "Record exist into MBU For Specific Criteria: " + stgSpecificCriteria.getCritCode();
+                                saveResult = false;
+                            } else {
+                                createOrUpdate = true;
+                            }
+                        } else {
+                            createOrUpdate = true;
+                        }
+                        
+                    } else if(riCriteriaList.size() > 1) {
+                        errorMessage = "Multiple Record found for Specific Criteria: " + stgSpecificCriteria.getCritCode();
+                        saveResult = false;
+                    } else {
+                        createOrUpdate = true;
+                        riCriteria = riCriteriaList.get(0);
+                    }
+                    
+                    if(createOrUpdate) {
+                        responseDTO = updateOrCreateStgToRiCriteria(riCriteria.getRiCriteriaPk() == 0, riCriteria, stgSpecificCriteria, logId, agentInfo);
+                        saveResult = responseDTO.getData();
+                        errorMessage = responseDTO.getMessage();
+                    }
+                    if(!StringHelper.isNullorEmpty(errorMessage)) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
+                    }
+                }
+                stgSpecificCriteria.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                stgSpecificCriteria.setrStatus(saveResult ? "C" : "E");
+                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSpecificCriteria);
+                stgSpecificCriteriaDAO.saveStgSpecificCriteria(stgSpecificCriteria, false, logId, agentInfo, logs);
+            }
+        } catch (Exception e) {
+            String stackTrace = AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "InterfaceToTipQaDAO.processAgentSpecificCriteria Exception: " + e.getMessage(), stackTrace);
+            logger.error(e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+        }
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Specific Criteria");
+        return response;
+    }
+    
+    private SaveIpCriteriaRequestDTO prepareSaveIpCriteriaRequestDTO (boolean isNew, IpCriteria ipCriteria) {
+        SaveIpCriteriaRequestDTO requestDTO = new SaveIpCriteriaRequestDTO();
+        requestDTO.setCritRecord(ipCriteria);
+        requestDTO.setBusinessUnit(ipCriteria.getBusinessUnit());
+        requestDTO.setIsCreating(isNew);
+        requestDTO.setIsUpdating(!isNew);
+        return requestDTO;
+    }
+    
+    private SaveDeleteRiSpecCritRequestDTO prepareSaveDeleteRiSpecCritRequestDTO (boolean isNew, RiCriteria riCriteria) {
+        SaveDeleteRiSpecCritRequestDTO requestDTO = new SaveDeleteRiSpecCritRequestDTO();
+        requestDTO.setCritRecord(riCriteria);
+        requestDTO.setBusinessUnit(riCriteria.getBusinessUnit());
+        requestDTO.setIsCreating(isNew);
+        requestDTO.setIsUpdating(!isNew);
+        return requestDTO;
+    }
+    
+    private ResponseDTO<Boolean> updateOrCreateStgToIpCriteria(boolean isNew, IpCriteria ipCriteria, StgSpecificCriteria stgSpecificCriteria, long logId, AgentInfoDTO agentInfo) {
+        ResponseDTO<Boolean> response = new ResponseDTO<>();
+        response.setData(true);
+        try {
+            if(stgSpecificCriteria.getTransType().equals("D") && !isNew) {
+                inspectionDAO.deleteIpCriteria(ipCriteria);
+                return response;
+            }
+            
+            List<String> propertiesToSkipList = new ArrayList();
+            propertiesToSkipList.add("ipCriteriaPk");
+            propertiesToSkipList.add("critSn");
+            propertiesToSkipList.add("critRev");
+            
+            //Ignoring these fields because in base table these fields are not nullable
+            //For existing item this could be overwrite by null value.
+            //For new item these fields default value is setting from inspectionService.saveIpCriteriaForMaintenanceScreen(...) method
+            if(StringHelper.isNullorEmpty(stgSpecificCriteria.getPartNumber())) {
+                propertiesToSkipList.add("partNumber");
+            }
+            
+            if(StringHelper.isNullorEmpty(stgSpecificCriteria.getOperationCode())) {
+                propertiesToSkipList.add("operationCode");
+            }
+            
+            if(StringHelper.isNullorEmpty(stgSpecificCriteria.getProcessCode())) {
+                propertiesToSkipList.add("processCode");
+            }
+            
+            if(StringHelper.isNullorEmpty(stgSpecificCriteria.getPreloadQtyType())) {
+                propertiesToSkipList.add("preloadQtyType");
+            }
+            
+            String[] propertiesToSkip = propertiesToSkipList.toArray(new String[0]);
+            applyOverwriteSettings(logId, agentInfo, stgSpecificCriteria, ipCriteria, isNew,
+                    new HashMap<>(), propertiesToSkip);
+            
+            String instructionText = stgSpecificCriteria.getInstructionText();
+            if(!StringHelper.isNullorEmpty(instructionText)) {
+                ipCriteria.setIsInstTextRevised("T");
+                ipCriteria.setInstText(instructionText);
+            }
+            
+            SaveIpCriteriaRequestDTO requestDTO = prepareSaveIpCriteriaRequestDTO(isNew, ipCriteria);
+            try {
+                SaveIpCriteriaRequestDTO responseDTO = inspectionService.saveIpCriteriaForMaintenanceScreen(requestDTO, true);
+                if(!StringHelper.isNullorEmpty(responseDTO.getMessage())) {
+                    response.setMessage(PropertyUtil.getString(responseDTO.getMessage()));
+                    response.setData(false);
+                    logger.error(responseDTO.getMessage());
+                }
+            } catch (Exception e) {
+                response.setMessage(e.getMessage());
+                response.setData(false);
+            } catch (Throwable th) {
+                response.setMessage(th.getMessage());
+                response.setData(false);
+            }
+        } catch (IOException | SQLException ex) {
+            response.setMessage(ex.getMessage());
+            response.setData(false);
+        } catch (Exception ex) {
+            response.setMessage(ex.getMessage());
+            response.setData(false);
+        }
+        return response;
+    }
+    
+    private ResponseDTO<Boolean> updateOrCreateStgToRiCriteria(boolean isNew, RiCriteria riCriteria, StgSpecificCriteria stgSpecificCriteria, long logId, AgentInfoDTO agentInfo) {
+        ResponseDTO<Boolean> response = new ResponseDTO<>();
+        response.setData(true);
+        try {
+            if(stgSpecificCriteria.getTransType().equals("D")) {
+                riCriteria.setRStatus("I");
+            } else {
+                riCriteria.setRStatus("A");
+            }
+            
+            List<String> propertiesToSkipList = new ArrayList();
+            propertiesToSkipList.add("riCriteriaPk");
+            propertiesToSkipList.add("critSn");
+            propertiesToSkipList.add("critRev");
+            propertiesToSkipList.add("rStatus");
+            if(StringHelper.isNullorEmpty(stgSpecificCriteria.getPreloadQtyType())) {
+                propertiesToSkipList.add("preloadQtyType");
+            }
+            
+            String[] propertiesToSkip = propertiesToSkipList.toArray(new String[0]);
+            applyOverwriteSettings(logId, agentInfo, stgSpecificCriteria, riCriteria, isNew,
+                    new HashMap<>(), propertiesToSkip);
+            
+            String instructionText = stgSpecificCriteria.getInstructionText();
+            if(!StringHelper.isNullorEmpty(instructionText)) {
+                riCriteria.setIsInstTextRevised("T");
+                riCriteria.setInstText(instructionText);
+            }
+            SaveDeleteRiSpecCritRequestDTO requestDTO = prepareSaveDeleteRiSpecCritRequestDTO(isNew, riCriteria);
+            try {
+                SaveDeleteRiSpecCritRequestDTO responseDTO = receivingInspectionCodeMaintenanceService.saveUpdateDeleteRiSpecCriteria(requestDTO, true);
+                if(!StringHelper.isNullorEmpty(responseDTO.getMessage())) {
+                    response.setMessage(PropertyUtil.getString(responseDTO.getMessage()));
+                    response.setData(false);
+                    logger.error(responseDTO.getMessage());
+                }
+            } catch (Exception e) {
+                response.setMessage(e.getMessage());
+                response.setData(false);
+            } catch (Throwable th) {
+                response.setMessage(th.getMessage());
+                response.setData(false);
+            }
+            return response;
+        } catch (IOException | SQLException ex) {
+            response.setMessage(ex.getMessage());
+            response.setData(false);
+        }
+        return response;
+    }
+    
+    public Boolean processAgentGTCalibration(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started GTCalibration");
+            List<StgGtCalRecord> stgCalibrationToBeProcessedList = stgGtCalRecordDAO.getStgCalRecord(businessUnit);
+            for (StgGtCalRecord stgCalRecord : stgCalibrationToBeProcessedList) {
+                processStgCalItem(stgCalRecord, businessUnit, agentInfo, logId, logs);
+            }
+            response = true;
+
+        } catch (Exception e) {
+            processErrorInAgentOperation(e.getMessage(), e, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed GTCalibration");
+        }
+        return response;
+    }
+    
+    private GtCalRecord prepCalRecordData(StgGtCalRecord stgCalRecord, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
+        GtCalRecord gtCalRecord = new GtCalRecord();
+        applyOverwriteSettings(logId, agentInfo, stgCalRecord, gtCalRecord, true, new HashMap<>(), null);
+        gtCalRecord.setGtsn(0L);
+        return gtCalRecord;
+    }
+
+    private GtProcessInitDTO prepGtCalInit(){
+        GtProcessInitDTO gtProcessInitDTO = new GtProcessInitDTO();
+        gtProcessInitDTO.setCalType("C");
+        gtProcessInitDTO.setToolsType("I");
+        gtProcessInitDTO.setFromInterface(true);
+        return gtProcessInitDTO;
+    }
+    
+    private SaveUpdateGtProcessRequestDTO initializeCalRecordProcessDTO(StgGtCalRecord stgCalRecord, String businessUnit, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
+        SaveUpdateGtProcessRequestDTO agentCalItem = new SaveUpdateGtProcessRequestDTO();
+        agentCalItem.setProcessInit(prepGtCalInit());
+        agentCalItem.setGtCalRecord(prepCalRecordData(stgCalRecord, agentInfo, logId));
+        agentCalItem.setAssetNumber(stgCalRecord.getToolNum());
+        agentCalItem.setBusinessUnit(businessUnit);
+        agentCalItem.setIsInit(true);
+        return agentCalItem;
+    }
+
+    private void processStgCalItem(StgGtCalRecord stgCalRecord, String businessUnit, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws IOException, SQLException {
+        String errorMessage = "";
+        SaveUpdateGtProcessRequestDTO agentCalItem = initializeCalRecordProcessDTO(stgCalRecord, businessUnit, agentInfo, logId);
+        try {
+            String validationResult = validateStgCalRecord(stgCalRecord, businessUnit);
+            if(!"Success".equals(validationResult)){
+                errorMessage = processErrorInAgentOperation(validationResult, null, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+                return;
+            }
+            GtProcessResponseDTO saveUpdateResponse = gageAndToolService.saveUpdateGtProcess(agentCalItem);
+            if(StringHelper.isNullorEmpty(saveUpdateResponse.getMessage())){
+                setAgentFieldsInGtCal(stgCalRecord, saveUpdateResponse.getGtCalRecord());
+            }
+            else{
+                errorMessage = processErrorInAgentOperation(PropertyUtil.getString(saveUpdateResponse.getMessage()), null, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+            }
+        }
+        catch(Exception e){
+            errorMessage = processErrorInAgentOperation(e.getMessage(), e, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+        }
+        finally{
+            setAgentProcessedRecordStatus(stgCalRecord, StringHelper.isNullorEmpty(errorMessage), errorMessage);
+            stgGtCalRecordDAO.saveOrUpdate(stgCalRecord);
+        }
+    }
+
+    private String validateStgCalRecord(StgGtCalRecord stgCalRecord, String businessUnit){
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(businessUnit, stgCalRecord.getToolNum());
+        if(gtMaster == null){
+            return PropertyUtil.getString("GT_MASTER_MISSING_GT_CAL_AGENT") + ": " + stgCalRecord.getToolNum();
+        }
+        if(!"N".equals(gtMaster.getCalStatus()) && !"C".equals(gtMaster.getCalStatus())){
+            return PropertyUtil.getString("GT_CALIBRATION_ALREADY_INITIATED").replace("%s", stgCalRecord.getToolNum());
+        }
+        return "Success";
+    }
+
+    private void setAgentFieldsInGtCal(StgGtCalRecord stgCalRecord, GtCalRecord gtCalRecord){
+        gtCalRecord.setHostLastImportDate(stgCalRecord.getHostLastImportDate());
+        gtCalRecord.setHostMrpType(stgCalRecord.getHostMrpType());
+        gtCalRecord.setHostOrganization(StringHelper.isNullorEmpty(stgCalRecord.getHostOrganization()) ? null : stgCalRecord.getHostOrganization());
+        gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord);
+    }
+    
+    private String processErrorInAgentOperation(String errorMessage, Exception e, String fileName, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId) {
+        if(e != null){
+            String stackTrace = AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDataService." + fileName + " Exception: " + errorMessage, logs, stackTrace);
+            logger.error("InterfaceToTipQaDataService.processAgentGTCalibration Exception ", e);
+        }
+        else{
+            EnumTypes.BACKGROUND_AGENT agentName = EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType());
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentName.getValue() + " Agent Error: " + errorMessage, logs);
+        }
+        return errorMessage;
+    }
+    
+    private void setAgentProcessedRecordStatus(StgMasterBase processedStgRecord, boolean success, String errorMessage) throws SQLException{
+        processedStgRecord.setrStatus(success ? "C" : "E");
+        processedStgRecord.setErrorCode(success ? EnumTypes.AGENT_STAT.SUCCESS.getValue() : EnumTypes.AGENT_STAT.FAILURE.getValue());
+        processedStgRecord.setErrorMsg(success ?  null : errorMessage);
+    }
+    
+    public Boolean processAgentSnConfig(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started SN Config");
+            List<StgSnConfig> stgSnConfigList = stgSnConfigDAO.getStgSnConfigList(businessUnit, "A");
+            for (StgSnConfig stgSnConfig : stgSnConfigList) {
+                
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Sn Config Record: " + stgSnConfig.getStgSnConfigId(), logs);
+                
+                SnUpperLevel snUpperLevel = null;
+                List<SnUpperLevel> snUpperLevelList = snUpperLevelDAO.getSnUpperLevelByTraceability(stgSnConfig.getUlWorkOrder(), stgSnConfig.getUlReceiverNumber(), 
+                        stgSnConfig.getUlLotCode(), stgSnConfig.getUlHeatCode(), stgSnConfig.getUlDateCode(), stgSnConfig.getUlTraceCode(), stgSnConfig.getBusinessUnit(),
+                        stgSnConfig.getUlPartNumber(), stgSnConfig.getUlSerialNumber(), "A");
+                
+                BigDecimal oldUlRev = null;
+                // Create new SN Upper Level
+                if (snUpperLevelList.isEmpty()) {
+                    StandaloneTcCreateRequestDTO requestDTO = createSnUpperLevelCreateDTO(stgSnConfig, logId, agentInfo); 
+                    TcCreateResponseDTO resp = traceableConfigListService.createTraceableStandAloneConfiguration(requestDTO);
+                    if (resp.getMessage() != null) {
+                        String errorMessage = PropertyUtil.getString(resp.getMessage());
+                        if (resp.getMessage().equals("SINGLE_TC_BOM_FOUND")) {
+                            errorMessage = errorMessage.replace("%1%", requestDTO.getTraceBomPartRev());
+                        } else if (resp.getMessage().equals("YES_NO_NO_TRACEABLE_BOM_FOR_PN")) {
+                            errorMessage = errorMessage.replace("%1%", requestDTO.getUlPartNumber());
+                            errorMessage = errorMessage.replace("%2%", requestDTO.getWorkOrder());
+                            errorMessage = errorMessage.replace("%3%", requestDTO.getTraceBomPartRev());
+                        } else if (resp.getMessage().contains("%1%")) {
+                            errorMessage = errorMessage.replace("%1%", requestDTO.getUlPartNumber());
+                        }
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, 
+                                "Sn Upper Level Insertion Failed: " + errorMessage, logs);
+                        saveStgSnConfig(stgSnConfig, false, false, errorMessage, agentInfo, logId, logs);
+                    } else {
+                        snUpperLevel = resp.getSnUpperLevelList().get(0);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Sn Upper level Added. Ulsn: " + snUpperLevel.getUlsn(), logs);
+                    }
+                } else { // Update SN Upper Level
+                    snUpperLevel = snUpperLevelList.get(0);
+                    oldUlRev = snUpperLevel.getUlRev();
+                    UpdateSnUpperLevelRequestDTO requestDTO = createSnUpperLevelUpdateDTO(stgSnConfig, snUpperLevel, logId, agentInfo);
+                    UpdateSnUpperLevelResponseDTO resp = traceableConfigListService.updateSnUpperLevel(requestDTO);
+                    snUpperLevel = resp.getSnUpperLevel();
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Sn Upper level Updated. Ulsn: " + snUpperLevel.getUlsn(), logs);
+                }
+                
+                if (snUpperLevel == null) {
+                    continue;
+                }
+
+                TraceableConfigurationUpdateLowerLevelRequestDTO reqLowerLevel = createSnLowerLevelCreateDTO(stgSnConfig, snUpperLevel, oldUlRev);
+                TraceableConfigurationUpdateLowerLevelResponseDTO respLowerLevel = traceableConfigListService.updateLowerLevel(reqLowerLevel);
+                if (respLowerLevel.getErrorMessage() != null) {
+                    String errorMessage = "Lower Level Update Failed: " + respLowerLevel.getErrorMessage();
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
+                    saveStgSnConfig(stgSnConfig, false, false, errorMessage, agentInfo, logId, logs);
+                } else {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Sn Lower level Updated.", logs);
+                    saveStgSnConfig(stgSnConfig, false, true, null, agentInfo, logId, logs);
+                }
+            }
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                "InterfaceToTipQaDAO.processAgentSnConfig Exception: " + e.getMessage(), stackTrace);
+            logger.error(e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+        }
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed SN Config");
+        return response;
+    }
+    
+    private void saveStgSnConfig(StgSnConfig stgSnConfig, boolean newRecord, boolean saveResult, String errorMessage, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        try {
+            stgSnConfig.setrStatus(saveResult ? "C" : "E");
+            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSnConfig);
+            stgSnConfigDAO.saveStgSnConfig(stgSnConfig, newRecord, logId, agentInfo, logs);
+        } catch(Exception e) {
+            logger.error(e);
+        }
+    }
+
+    StandaloneTcCreateRequestDTO createSnUpperLevelCreateDTO(StgSnConfig stgSnConfig, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {     
+        StandaloneTcCreateRequestDTO requestDTO = new StandaloneTcCreateRequestDTO();
+        SnUpperLevel snUpperLevel = new SnUpperLevel();
+        snUpperLevel.setLineReplaceableUnit(stgSnConfig.getUlLineReplaceableUnit());
+        snUpperLevel.setCustomerReportable(stgSnConfig.getUlCustomerReportable());
+        snUpperLevel.setWorkOrder(stgSnConfig.getUlWorkOrder());
+        snUpperLevel.setSystemRevision(stgSnConfig.getUlSystemRevision());
+        snUpperLevel.setSystemVersion(stgSnConfig.getUlSystemVersion());
+        applyOverwriteSettings(logId, agentInfo, stgSnConfig, snUpperLevel, true, new HashMap<>(), getNullPropertyNames(stgSnConfig));
+        
+        // Making DTO for creating SN Upper Level
+        copyProperties(snUpperLevel, requestDTO);
+        requestDTO.setQuantity(snUpperLevel.getUlQuantity());
+        
+        // Defaults of DTO from web application
+        requestDTO.setIsPnAccepted(false);
+        requestDTO.setUseTraceBom("F");
+        requestDTO.setIsPnAccepted(false);
+        requestDTO.setIsLotCodePnCombAccepted(false);
+        requestDTO.setIsLotCodeAccepted(false);
+        requestDTO.setIsTraceCodePnCombAccepted(false);
+        requestDTO.setIsTraceCodeAccepted(false);
+        requestDTO.setIsHeatCodePnCombAccepted(false);
+        requestDTO.setIsHeatCodeAccepted(false);
+        requestDTO.setIsDateCodePnCombAccepted(false);
+        requestDTO.setIsDateCodeAccepted(false);
+        requestDTO.setIsPnSnCombAccepted(false);
+        requestDTO.setSkipBomUpperLevelValidation(false);
+        requestDTO.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        return requestDTO;
+    }
+    
+    UpdateSnUpperLevelRequestDTO createSnUpperLevelUpdateDTO(StgSnConfig stgSnConfig, SnUpperLevel snUpperLevel, 
+            long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+        
+        String[] skipProperties = {"ulRev, llCustMtsn"};
+        UpdateSnUpperLevelRequestDTO requestDTO = new UpdateSnUpperLevelRequestDTO();
+        applyOverwriteSettings(logId, agentInfo, stgSnConfig, snUpperLevel, false, new HashMap<>(), skipProperties);
+
+        List<GAgentOverwriteSettings> overwriteSettings = interfaceDAO.getAgentOverwriteSettings(
+                    agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit());
+        
+        List<String> targetObjectProperties = getObjectProperties(snUpperLevel);
+        Map<String, String> mapDbColToClassProp = getDbColToClassProp(snUpperLevel, targetObjectProperties);
+        
+        Long allowType = getAllowTypeForSnUpperLevel(overwriteSettings, "lineReplaceableUnit", targetObjectProperties, mapDbColToClassProp);
+        if (allowType == 0L || (allowType == 1L && stgSnConfig.getUlLineReplaceableUnit() != null)) {
+            snUpperLevel.setLineReplaceableUnit(stgSnConfig.getUlLineReplaceableUnit());
+        }
+        
+        allowType = getAllowTypeForSnUpperLevel(overwriteSettings, "customerReportable", targetObjectProperties, mapDbColToClassProp);
+        if (allowType == 0L || (allowType == 1L && stgSnConfig.getUlCustomerReportable() != null)) {
+            snUpperLevel.setCustomerReportable(stgSnConfig.getUlCustomerReportable());
+        }
+        
+        allowType = getAllowTypeForSnUpperLevel(overwriteSettings, "workOrder", targetObjectProperties, mapDbColToClassProp);
+        if (allowType == 0L || (allowType == 1L && stgSnConfig.getUlWorkOrder() != null)) {
+            snUpperLevel.setWorkOrder(stgSnConfig.getUlWorkOrder());
+        }
+        
+        allowType = getAllowTypeForSnUpperLevel(overwriteSettings, "systemRevision", targetObjectProperties, mapDbColToClassProp);
+        if (allowType == 0L || (allowType == 1L && stgSnConfig.getUlSystemRevision() != null)) {
+            snUpperLevel.setSystemRevision(stgSnConfig.getUlSystemRevision());
+        }
+        
+        allowType = getAllowTypeForSnUpperLevel(overwriteSettings, "systemVersion", targetObjectProperties, mapDbColToClassProp);
+        if (allowType == 0L || (allowType == 1L && stgSnConfig.getUlSystemRevision() != null)) {
+            snUpperLevel.setSystemVersion(stgSnConfig.getUlSystemVersion());
+        }
+        
+        copyProperties(snUpperLevel, requestDTO);
+        snUpperLevel.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        return requestDTO;
+    }
+    
+    Long getAllowTypeForSnUpperLevel(List<GAgentOverwriteSettings> overwriteSettings, String targetProp,
+            List<String> targetObjectProperties, Map<String, String> mapDbColToClassProp) {
+        Long allowType = 0L;
+        for (GAgentOverwriteSettings settings: overwriteSettings) {
+            String overwriteField = settings.getOverwriteField();
+            String propertyName = mapDbColToClassProp.get(overwriteField);
+            if (targetProp.equals(propertyName)) {
+                allowType = settings.getOverwriteSetting();;
+                break;
+            }
+        }
+        return allowType;
+    }
+    
+    TraceableConfigurationUpdateLowerLevelRequestDTO createSnLowerLevelCreateDTO(StgSnConfig stgSnConfig, SnUpperLevel snUpperLevel, BigDecimal oldUlRev) {
+        TraceableConfigurationUpdateLowerLevelRequestDTO reqLowerLevel = new TraceableConfigurationUpdateLowerLevelRequestDTO();
+        reqLowerLevel.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        reqLowerLevel.setUlRev(snUpperLevel.getUlRev());
+        reqLowerLevel.setUlsn(snUpperLevel.getUlsn());
+        reqLowerLevel.setBusinessUnit(stgSnConfig.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(snUpperLevel.getBusinessUnit());
+        List<LowerLevelResponseDTO> lowerLevelConfigurations = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(), snUpperLevel.getUlsn(), 
+                oldUlRev == null ? snUpperLevel.getUlRev() : oldUlRev, businessUnits, null);
+        List<LowerConfigurationDTO> lowerLevelConfigForReq = new ArrayList<>();
+        boolean sameLowerFound = false;
+        for (LowerLevelResponseDTO lowLevel : lowerLevelConfigurations) {
+            LowerConfigurationDTO addLowlevel = new LowerConfigurationDTO();
+            copyProperties(lowLevel, addLowlevel);
+            
+            if (checkIfSameLowerLevel(addLowlevel, stgSnConfig)) {
+                sameLowerFound = true;
+                copyProperties(stgSnConfig, addLowlevel);
+                addLowlevel.setIsInserted(false);
+                addLowlevel.setIsModified(true);
+                addLowlevel.setIsDeleted(false);
+                addLowlevel.setWorkOrder(stgSnConfig.getLlWorkOrder());
+                addLowlevel.setCustomerReportable(stgSnConfig.getLlCustomerReportable());
+                addLowlevel.setLineReplaceableUnit(stgSnConfig.getLlLineReplaceableUnit());
+            } else {
+                addLowlevel.setIsInserted(false);
+                addLowlevel.setIsModified(false);
+                addLowlevel.setIsDeleted(false);
+            }
+            
+            lowerLevelConfigForReq.add(addLowlevel);
+        }
+        
+        if (!sameLowerFound) {
+            LowerConfigurationDTO newSnLowerLevel = new LowerConfigurationDTO();
+            copyProperties(stgSnConfig, newSnLowerLevel);
+            newSnLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
+            newSnLowerLevel.setIsInserted(true);
+            newSnLowerLevel.setIsModified(false);
+            newSnLowerLevel.setIsDeleted(false);
+            newSnLowerLevel.setWorkOrder(stgSnConfig.getLlWorkOrder());
+            newSnLowerLevel.setCustomerReportable(stgSnConfig.getLlCustomerReportable());
+            newSnLowerLevel.setLineReplaceableUnit(stgSnConfig.getLlLineReplaceableUnit());
+            lowerLevelConfigForReq.add(newSnLowerLevel);
+        }
+        
+        reqLowerLevel.setLowerConfigurationList(lowerLevelConfigForReq);
+        return reqLowerLevel;
+    }
+    
+    boolean checkIfSameLowerLevel(LowerConfigurationDTO snLowerLevel, StgSnConfig stgSnConfig) {
+        if (snLowerLevel.getWorkOrder().equals(stgSnConfig.getLlWorkOrder()) && 
+            snLowerLevel.getReceiverNumber().equals(stgSnConfig.getReceiverNumber()) &&
+            snLowerLevel.getLotCode().equals(stgSnConfig.getLotCode()) &&
+            snLowerLevel.getHeatCode().equals(stgSnConfig.getHeatCode()) &&
+            snLowerLevel.getDateCode().equals(stgSnConfig.getDateCode()) && 
+            snLowerLevel.getTraceCode().equals(stgSnConfig.getTraceCode()) && 
+            snLowerLevel.getBusinessUnit().equals(stgSnConfig.getBusinessUnit()) && 
+            snLowerLevel.getLlPartNumber().equals(stgSnConfig.getLlPartNumber()) && 
+            snLowerLevel.getLlSerialNumber().equals(stgSnConfig.getLlSerialNumber())) {
+            return true;
+        } else {
+            return false;
         }
     }
 }

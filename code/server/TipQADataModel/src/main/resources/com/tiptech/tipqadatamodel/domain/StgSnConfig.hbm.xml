@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgSnConfig" optimistic-lock="version" table="STG_SN_CONFIG">
+        <id name="stgSnConfigId" type="long">
+            <column name="STG_SN_CONFIG_ID" precision="10" scale="0" not-null="true"/>
+            <generator class="native">
+                <param name="sequence">STG_SN_CONFIG_SEQ</param>
+            </generator>
+        </id>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+        <property name="ecpNumber" type="string">
+            <column length="30" name="ECP_NUMBER"/>
+        </property>
+        <property name="errorCode" type="java.lang.Integer">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsgClob" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+        <property name="buildComment" type="string">
+            <column length="40" name="BUILD_COMMENT"/>
+        </property>
+        <property name="llComponentBomConfigId" type="string">
+            <column length="20" name="LL_COMPONENT_BOM_CONFIG_ID"/>
+        </property>
+        <property name="llComponentFindNumber" type="string">
+            <column length="4" name="LL_COMPONENT_FIND_NUMBER"/>
+        </property>
+        <property name="componentId" type="long">
+            <column name="COMPONENT_ID" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="llComponentLnNumber" type="java.lang.Long">
+            <column name="LL_COMPONENT_LN_NUMBER" precision="10" scale="0"/>
+        </property>
+        <property name="llComponentRelease" type="string">
+            <column length="1" name="LL_COMPONENT_RELEASE" not-null="true"/>
+        </property>
+        <property name="llComponentReleaseDate" type="timestamp">
+            <column length="7" name="LL_COMPONENT_RELEASE_DATE"/>
+        </property>
+        <property name="componentRev" type="long">
+            <column name="COMPONENT_REV" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="llComponentType" type="string">
+            <column length="1" name="LL_COMPONENT_TYPE"/>
+        </property>
+        <property name="llCustCode" type="string">
+            <column length="10" name="LL_CUST_CODE"/>
+        </property>
+        <property name="llCustMtsn" type="java.lang.Long">
+            <column name="LL_CUST_MTSN" precision="10" scale="0"/>
+        </property>
+        <property name="llCustomerReportable" type="string">
+            <column length="1" name="LL_CUSTOMER_REPORTABLE" not-null="true"/>
+        </property>
+        <property name="dateCode" type="string">
+            <column length="20" name="DATE_CODE"/>
+        </property>
+        <property name="llDrawingNumber" type="string">
+            <column length="30" name="LL_DRAWING_NUMBER"/>
+        </property>
+        <property name="llDrawingRev" type="string">
+            <column length="10" name="LL_DRAWING_REV"/>
+        </property>
+        <property name="llEffectEndDate" type="timestamp">
+            <column length="7" name="LL_EFFECT_END_DATE"/>
+        </property>
+        <property name="llEffectStartDate" type="timestamp">
+            <column length="7" name="LL_EFFECT_START_DATE"/>
+        </property>
+        <property name="heatCode" type="string">
+            <column length="20" name="HEAT_CODE"/>
+        </property>
+        <property name="itemType" type="string">
+            <column length="1" name="ITEM_TYPE" not-null="true"/>
+        </property>
+        <property name="lifeCycleDuration" type="java.lang.Long">
+            <column name="LIFE_CYCLE_DURATION" precision="10" scale="0"/>
+        </property>
+        <property name="llLineReplaceableUnit" type="string">
+            <column length="1" name="LL_LINE_REPLACEABLE_UNIT" not-null="true"/>
+        </property>
+        <property name="lotCode" type="string">
+            <column length="50" name="LOT_CODE"/>
+        </property>
+        <property name="llMakeBuy" type="string">
+            <column length="1" name="LL_MAKE_BUY"/>
+        </property>
+        <property name="llOrder" type="long">
+            <column name="LL_ORDER" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="phantomNextAssembly" type="string">
+            <column length="50" name="PHANTOM_NEXT_ASSEMBLY"/>
+        </property>
+        <property name="llPartNumber" type="string">
+            <column length="50" name="LL_PART_NUMBER"/>
+        </property>
+        <property name="llQtyType" type="string">
+            <column length="1" name="LL_QTY_TYPE"/>
+        </property>
+        <property name="llQuantity" type="big_decimal">
+            <column name="LL_QUANTITY" precision="14" scale="4"/>
+        </property>
+        <property name="receiverNumber" type="string">
+            <column length="50" name="RECEIVER_NUMBER"/>
+        </property>
+        <property name="llRefDesignator" type="string">
+            <column length="255" name="LL_REF_DESIGNATOR"/>
+        </property>
+        <property name="llRev" type="string">
+            <column length="10" name="LL_REV"/>
+        </property>
+        <property name="llSerialNumber" type="string">
+            <column length="10" name="LL_SERIAL_NUMBER"/>
+        </property>
+        <property name="softwareCscName" type="string">
+            <column length="20" name="SOFTWARE_CSC_NAME"/>
+        </property>
+         <property name="softwareRequired" type="string">
+            <column length="1" name="SOFTWARE_REQUIRED" not-null="true"/>
+        </property>
+        <property name="softwareType" type="string">
+            <column length="1" name="SOFTWARE_TYPE" not-null="true"/>
+        </property>
+        <property name="softwareVersion" type="string">
+            <column length="20" name="SOFTWARE_VERSION"/>
+        </property>
+        <property name="timeControlledItem" type="string">
+            <column length="1" name="TIME_CONTROLLED_ITEM" not-null="true"/>
+        </property>
+        <property name="traceCode" type="string">
+            <column length="60" name="TRACE_CODE"/>
+        </property>
+        <property name="llWorkOrder" type="string">
+            <column length="50" name="LL_WORK_ORDER"/>
+        </property>
+        <property name="ulOperation" type="string">
+            <column length="15" name="UL_OPERATION"/>
+        </property>
+        <property name="programCode" type="string">
+            <column length="10" name="PROGRAM_CODE"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true" default="'A'" />
+        </property>
+        <property name="traceByHeatCode" type="string">
+            <column length="1" name="TRACE_BY_HEAT_CODE" not-null="true"/>
+        </property>
+        <property name="traceByTraceCode" type="string">
+            <column length="1" name="TRACE_BY_TRACE_CODE" not-null="true"/>
+        </property>
+        <property name="traceBySerialNumber" type="string">
+            <column length="1" name="TRACE_BY_SERIAL_NUMBER" not-null="true"/>
+        </property>
+        <property name="traceByLotCode" type="string">
+            <column length="1" name="TRACE_BY_LOT_CODE" not-null="true"/>
+        </property>
+        <property name="traceByDateCode" type="string">
+            <column length="1" name="TRACE_BY_DATE_CODE" not-null="true"/>
+        </property>
+        <property name="traceByReceiverNumber" type="string">
+            <column length="1" name="TRACE_BY_RECEIVER_NUMBER" not-null="true"/>
+        </property>
+        <property name="traceByShelfLife" type="string">
+            <column length="1" name="TRACE_BY_SHELF_LIFE" not-null="true"/>
+        </property>
+        <property name="traceByUid" type="string">
+            <column length="1" name="TRACE_BY_UID" not-null="true"/>
+        </property>
+        <property name="traceByWorkOrder" type="string">
+            <column length="1" name="TRACE_BY_WORK_ORDER" not-null="true"/>
+        </property>
+        <property name="transType" type="string">
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'" />
+        </property>
+        <property name="configEffDate" type="timestamp">
+            <column length="7" name="CONFIG_EFF_DATE"/>
+        </property>
+        <property name="ulConfigMtsn" type="java.lang.Long">
+            <column name="UL_CONFIG_MTSN" precision="10" scale="0"/>
+        </property>
+        <property name="ulCustomerReportable" type="string">
+            <column length="1" name="UL_CUSTOMER_REPORTABLE" not-null="true"/>
+        </property>
+        <property name="ulDateCode" type="string">
+            <column length="20" name="UL_DATE_CODE"/>
+        </property>
+        <property name="ulDrawingNumber" type="string">
+            <column length="30" name="UL_DRAWING_NUMBER"/>
+        </property>
+        <property name="ulDrawingRev" type="string">
+            <column length="10" name="UL_DRAWING_REV"/>
+        </property>
+        <property name="ulHeatCode" type="string">
+            <column length="20" name="UL_HEAT_CODE"/>
+        </property>
+        <property name="ulLineReplaceableUnit" type="string">
+            <column length="1" name="UL_LINE_REPLACEABLE_UNIT" not-null="true"/>
+        </property>
+        <property name="ulLotCode" type="string">
+            <column length="50" name="UL_LOT_CODE"/>
+        </property>
+        <property name="ulPartNumber" type="string">
+            <column length="50" name="UL_PART_NUMBER" not-null="true"/>
+        </property>
+        <property name="ulQuantity" type="big_decimal">
+            <column name="UL_QUANTITY" precision="14" scale="4"/>
+        </property>
+        <property name="ulReceiverNumber" type="string">
+            <column length="50" name="UL_RECEIVER_NUMBER"/>
+        </property>
+        <property name="ulRev" type="big_decimal">
+            <column name="UL_REV" not-null="true" precision="10" scale="4"/>
+        </property>
+        <property name="ulSerialNumber" type="string">
+            <column length="40" name="UL_SERIAL_NUMBER"/>
+        </property>
+        <property name="ulSystemVersion" type="string">
+            <column length="10" name="UL_SYSTEM_VERSION"/>
+        </property>
+        <property name="ulSystemRevision" type="string">
+            <column length="2" name="UL_SYSTEM_REVISION"/>
+        </property>
+        <property name="ulTraceCode" type="string">
+            <column length="60" name="UL_TRACE_CODE"/>
+        </property>
+        <property name="ulWorkOrder" type="string">
+            <column length="50" name="UL_WORK_ORDER" not-null="true"/>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
+        </property>
+        <property name="hostLastModifiedDate" type="timestamp">
+            <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
+        </property>
+        <property name="hostMrpType" type="string">
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'" />
+        </property>
+        <property name="hostOrganization" type="string">
+            <column name="HOST_ORGANIZATION" length="10"/>
+        </property>
+    </class>
+    
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "STG_SN_CONFIG_PK" ON "STG_SN_CONFIG" ("STG_SN_CONFIG_ID") 
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE "STG_SN_CONFIG_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "STG_SN_CONFIG_TRG" 
+            BEFORE INSERT ON STG_SN_CONFIG
+            FOR EACH ROW 
+            WHEN ((NEW.STG_SN_CONFIG_ID IS NULL) OR (NEW.STG_SN_CONFIG_ID &lt; 1)) BEGIN
+            :NEW.STG_SN_CONFIG_ID := STG_SN_CONFIG_SEQ.NEXTVAL; 
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+    
+</hibernate-mapping>

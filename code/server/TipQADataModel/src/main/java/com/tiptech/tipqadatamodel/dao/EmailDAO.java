@@ -1,4 +1,4 @@
-// LINT_TAG BFA78E0298D20217F98C0926032E6147A911DB5B9AAE21A22FF211C03CCBC964
+// LINT_TAG E4AA805A07CD189C4454FE00B69A578B572BC14AB0FB64BC080473EE9A9A61C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GEmailMsg;
+import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -17,6 +15,9 @@ import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -32,7 +33,7 @@ public class EmailDAO extends BaseDAO {
     public void updateEmailMsg(Session session, long docSn, String msgType, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         
-        sql.append("UPDATE G_EMAIL_MSG SET R_STATUS = 'D' ");
+        sql.append("UPDATE G_EMAIL_MSG_WEB SET R_STATUS = 'D' ");
         sql.append(" WHERE DOCUMENT_SN = :DOCUMENT_SN ");
         sql.append(" AND MESSAGE_TYPE = :MESSAGE_TYPE ");
         sql.append(" AND BUSINESS_UNIT = :BUSINESS_UNIT ");
@@ -51,23 +52,23 @@ public class EmailDAO extends BaseDAO {
         query.executeUpdate();
     }
     
-    public void insertEmailMsg(GEmailMsg anEmail, Session session ) throws Exception {
+    public void insertEmailMsg(GEmailMsgWeb anEmail, Session session ) throws Exception {
         ZNextId zNextIdGEmailMsg = null;
         
         if (anEmail.getMsgId() == 0) {
-            zNextIdGEmailMsg = getNext("G_EMAIL_MSG", anEmail.getBusinessUnit(), "MSG_ID");
+            zNextIdGEmailMsg = getNext("G_EMAIL_MSG_WEB", anEmail.getBusinessUnit(), "MSG_ID");
             anEmail.setMsgId(zNextIdGEmailMsg.getNextId());
         }
         
         session.saveOrUpdate(anEmail);
     }
     
-    public void insertEmailMsg(GEmailMsg anEmail) throws Exception {
+    public void insertEmailMsg(GEmailMsgWeb anEmail) throws Exception {
         Transaction tx = null;
         ZNextId zNextIdGEmailMsg = null;
         
         if (anEmail.getMsgId() == 0) {
-            zNextIdGEmailMsg = getNext("G_EMAIL_MSG", anEmail.getBusinessUnit(), "MSG_ID");
+            zNextIdGEmailMsg = getNext("G_EMAIL_MSG_WEB", anEmail.getBusinessUnit(), "MSG_ID");
             anEmail.setMsgId(zNextIdGEmailMsg.getNextId());
         }
         Session session = sessionFactory.openSession();
@@ -87,11 +88,11 @@ public class EmailDAO extends BaseDAO {
         }
     }
     
-    public void insertEmailMsg(Session session, GEmailMsg anEmail) throws Exception {
+    public void insertEmailMsg(Session session, GEmailMsgWeb anEmail) throws Exception {
         ZNextId zNextIdGEmailMsg = null;
         
         if (anEmail.getMsgId() == 0) {
-            zNextIdGEmailMsg = getNext("G_EMAIL_MSG", anEmail.getBusinessUnit(), "MSG_ID");
+            zNextIdGEmailMsg = getNext("G_EMAIL_MSG_WEB", anEmail.getBusinessUnit(), "MSG_ID");
             anEmail.setMsgId(zNextIdGEmailMsg.getNextId());
         }
         
@@ -102,10 +103,10 @@ public class EmailDAO extends BaseDAO {
         session.saveOrUpdate(anEmail);
     }
     
-    public List<GEmailMsg> getEmailMsg(String businessUnit) {
+    public List<GEmailMsgWeb> getEmailMsg(String businessUnit) {
        List<QueryCondition> conditions = new ArrayList<>();
        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-       List<GEmailMsg> response =  queryList(GEmailMsg.class, conditions);
+       List<GEmailMsgWeb> response =  queryList(GEmailMsgWeb.class, conditions);
        return response;
     }
 

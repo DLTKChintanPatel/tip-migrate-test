@@ -1,4 +1,4 @@
-// LINT_TAG AE8BCD7B3FEF9FF7363EBC2EF8A69EF9623D9C9ECAAA5B17C3AF1791B5E5E8FF
+// LINT_TAG 33F87AB5F72A1F0CF554530F3658FD044BE849C4951CC02981F892ACB43C8D3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,11 +22,15 @@ import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtCalRecord;
+import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
@@ -805,6 +809,15 @@ public class InterfaceDAO {
                 return GDepartments.class;
             case "Personnel":
                 return TmPersonnel.class;
+            case "SpecificCriteria":
+                // Overwrite setting columns are needed to be populated from IpCriteria and RiCriteria tables.
+                // But current implementation doesn't take columns from 2 tables, so we are taking 
+                // columns from StgSpecificCriteria table. Because Stg table contains columns from both base table
+                return StgSpecificCriteria.class; 
+            case "GtCalibration":
+                return GtCalRecord.class;
+            case "SNConfig":
+                return SnUpperLevel.class;
             default:
                 return null;
         }
@@ -840,6 +853,12 @@ public class InterfaceDAO {
                 return "DEPT_NUMBER";
             case "Personnel":
                 return "PERSONNEL_ID";
+            case "SpecificCriteria":
+                return "CRIT_SN";
+            case "GtCalibration":
+                return "TOOL_NUM";
+            case "SNConfig":
+                return "ULSN";
             default:
                 return null;
         }
@@ -869,6 +888,24 @@ public class InterfaceDAO {
                 case "Department":
                     ignoredColumns.add("DEPT_NUMBER");
                     break;
+                    
+                // We need to ignore these fields for Specific Criteria because
+                // we are using STG table for overwrite settings
+                case "SpecificCriteria":
+                    ignoredColumns.add("APPLIES_TO_IP");
+                    ignoredColumns.add("APPLIES_TO_RI");
+                    ignoredColumns.add("ERROR_CODE");
+                    ignoredColumns.add("ERROR_MSG");
+                    ignoredColumns.add("REQUIRE_REVISION");
+                    ignoredColumns.add("STG_SPECIFIC_CRITERIA_ID");
+                    break;
+                case "GtCalibration":
+                    ignoredColumns.add("GTSN");
+                    ignoredColumns.add("TOOL_NUM");
+                    ignoredColumns.add("CALIBRATION_COST");
+                    ignoredColumns.add("GT_CAL_RECORD_PK");
+                    ignoredColumns.add("COMM_REF_NUM");
+                    break;
                 default:
                     break;
             }
@@ -885,12 +922,20 @@ public class InterfaceDAO {
         CriteriaQuery<T> criteria = builder.createQuery(domain);
         Root<T> root = criteria.from(domain);
         List<Predicate> predicates = new ArrayList<>();
+        String rStatusField = "rStatus";
+        if(domain == IntSnTransTmp.class) {
+            rStatusField = "RStatus";
+        }
+        String businessUnitField = "businessUnit";
+        if(domain == StgPersonnel.class) {
+            businessUnitField = "dfltBusinessUnit";
+        }
         if(hostMrpType != null) {
             predicates.add(builder.in(root.get("hostMrpType")).value(hostMrpType));
         }
         if(statuses != null && statuses.size() > 0){
             if(boundType.equalsIgnoreCase("in")) {
-                predicates.add(builder.in(root.get("rStatus")).value(statuses));
+                predicates.add(builder.in(root.get(rStatusField)).value(statuses));
             } else if(boundType.equalsIgnoreCase("out")) {
                 predicates.add(builder.in(root.get("transtat")).value(statuses));
             }
@@ -911,10 +956,6 @@ public class InterfaceDAO {
         }
         if(moduleCode != null) {
             predicates.add(builder.in(root.get("moduleCode")).value(moduleCode));
-        }
-        String businessUnitField = "businessUnit";
-        if(domain == StgPersonnel.class) {
-            businessUnitField = "dfltBusinessUnit";
         }
         predicates.add(builder.in(root.get(businessUnitField)).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));

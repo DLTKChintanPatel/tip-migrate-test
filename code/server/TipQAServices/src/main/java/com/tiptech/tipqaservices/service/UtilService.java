@@ -1,4 +1,4 @@
-// LINT_TAG 2E749D0A29F006012FBCCA3DDBA8F240EE382ECD6164330803966E9A9E37B05D
+// LINT_TAG D7AD4988C2AF0A8F3499A4D737A815B2FD7AA1B8E11954B311FB258F81453943
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,7 @@ public class UtilService {
     
     @Autowired
     private DateUtils dateUtils;
-    
+       
     public String loginOrGroup(String name, String bu) {
         if ( name == null ) {
             return "";

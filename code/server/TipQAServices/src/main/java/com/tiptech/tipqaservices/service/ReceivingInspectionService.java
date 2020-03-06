@@ -262,6 +262,7 @@ import java.time.ZoneId;
 import java.util.Iterator;
 import java.util.SortedSet;
 import java.util.TreeSet;
+import java.util.function.Function;
 import org.apache.logging.log4j.Level;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -2566,7 +2567,7 @@ public class ReceivingInspectionService {
                 resultPair = new ResultAndMessage();
                 resultPair.setIsSuccessful(true);
                 String temp = riSetup.getRequireSerialMeasurements();
-                if("T".equals(temp)) {
+                if("T".equals(temp) && "V".equals(rec.getMeasurementType())) {
                     validationType = ValidationType.Validation;
                     resultPair.setIsSuccessful(false);
                     resultPair.setMessage("ENTER_SERIAL_FOR_VARIABLE_CRITERIA");
@@ -4814,6 +4815,13 @@ public class ReceivingInspectionService {
 
         // save riTransacts
         List<RiTransact> tlist = req.getTransactList();
+        List<RiTransact> oldRiTransactList = null;
+        if(tlist == null || tlist.isEmpty()) {
+            oldRiTransactList = new ArrayList<>();
+        } else {
+            oldRiTransactList = new ArrayList<>(tlist);
+        }
+        
         if(tlist != null && !tlist.isEmpty()) {
             saveRiTransactList(session, riRecord, req.getTransactList());
         }
@@ -4939,7 +4947,7 @@ public class ReceivingInspectionService {
             }
             riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
         }
-        saveGHostTrans(req.getRiRecord(), req.getTransactList(), existRecord);
+        saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
 
         return response;
     }
@@ -5220,7 +5228,7 @@ public class ReceivingInspectionService {
             riRecord.setInspStatus("S");
             riRecord.setWhoModified(userInfo.getLoginId());
             receivingDAO.saveRiRecord(session, riRecord);
-            saveGHostTrans(riRecord, riTransactList, origRiRecord);
+            saveGHostTrans(riRecord, riTransactList, new ArrayList<>(), origRiRecord);
         } else if("S".equals(riRecord.getInspStatus())) {
             logger.debug("Moving from started to waiting.");
             int cnt = 0;
@@ -5737,7 +5745,7 @@ public class ReceivingInspectionService {
         return new BaseDTO();
     }
     
-    private void saveGHostTrans ( RiRecord riRecord, List<RiTransact> transactList, RiRecord oldRecord ) throws IllegalAccessException, InvocationTargetException, Exception {
+    private void saveGHostTrans ( RiRecord riRecord, List<RiTransact> transactList, List<RiTransact> olRiTransactList, RiRecord oldRecord ) throws IllegalAccessException, InvocationTargetException, Exception {
         GBusinessUnit bu = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit());
         List<InterfaceProfileToBuDTO> webInterfaceProfiles = interfaceDAO.getInterfaceProfilesForList(MRP_TYPE.getAllMRPTypes());
         
@@ -5760,44 +5768,212 @@ public class ReceivingInspectionService {
         BigDecimal riRecordQtyScrap = !isNull(riRecord.getQtyScrap()) ? riRecord.getQtyScrap() : BigDecimal.ZERO;
         BigDecimal riRecordQtyDestroyed = !isNull(riRecord.getQtyDestroyed()) ? riRecord.getQtyDestroyed() : BigDecimal.ZERO;
         
-        if("F".equals(bu.getSendOnlyCompletedReceiver())) {
-            //send the difference only
-            if(!isNull(oldRecord.getQtyAccepted())) {
-                riRecordQtyAccepted = riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
+        //Non-serialized
+        if(transactList == null || transactList.isEmpty()) {
+            if("T".equals(bu.getSendOnlyCompletedReceiver())) { 
+                //send the difference only
+                if(!isNull(oldRecord.getQtyAccepted())) {
+                    riRecordQtyAccepted = riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
+                }
+                if(!isNull(oldRecord.getQtyRejected())) {
+                    riRecordQtyRejected = riRecordQtyRejected.subtract(oldRecord.getQtyRejected());
+                } 
+                if(!isNull(oldRecord.getQtyMrb())) {
+                    riRecordQtyMrb = riRecordQtyMrb.subtract(oldRecord.getQtyMrb());
+                } 
+                if(!isNull(oldRecord.getQtyScrap())) {
+                    riRecordQtyScrap = riRecordQtyScrap.subtract(oldRecord.getQtyScrap());
+                } 
+                if(!isNull(oldRecord.getQtyDestroyed())) {
+                    riRecordQtyDestroyed = riRecordQtyDestroyed.subtract(oldRecord.getQtyDestroyed());
+                }
             }
-            if(!isNull(oldRecord.getQtyRejected())) {
-                riRecordQtyRejected = riRecordQtyRejected.subtract(oldRecord.getQtyRejected());
-            } 
-            if(!isNull(oldRecord.getQtyMrb())) {
-                riRecordQtyMrb = riRecordQtyMrb.subtract(oldRecord.getQtyMrb());
-            } 
-            if(!isNull(oldRecord.getQtyScrap())) {
-                riRecordQtyScrap = riRecordQtyScrap.subtract(oldRecord.getQtyScrap());
-            } 
-            if(!isNull(oldRecord.getQtyDestroyed())) {
-                riRecordQtyDestroyed = riRecordQtyDestroyed.subtract(oldRecord.getQtyDestroyed());
-            }
-        }
 
-        //Insert each disposition into seperate row of G_HOST_TRANS
-        if(riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0) {
-            saveGHostTables(riRecordQtyAccepted, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu);
+            //Insert each disposition into seperate row of G_HOST_TRANS
+            if(riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0) {
+                saveGHostTables(riRecordQtyAccepted, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
+            }
+            if(riRecordQtyRejected.compareTo(BigDecimal.ZERO) != 0) {
+                saveGHostTables(BigDecimal.ZERO, riRecordQtyRejected, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
+            }
+            if(riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
+                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyMrb, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);            
+            }
+            if(riRecordQtyScrap.compareTo(BigDecimal.ZERO) != 0) {
+                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyScrap, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);            
+            }
+            if(riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) != 0) {
+                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyDestroyed, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);            
+            }    
+        } else {
+            //Handle LOT, SERIAL, etc... 
+            if("T".equals(bu.getSendOnlyCompletedReceiver())) { 
+                // 1 record in G_HOST_TRAN for each RI_TRANSACT
+                for (RiTransact riTransact : transactList) {
+                    BigDecimal qtySn = !isNull(riTransact.getQtySn()) ? riTransact.getQtySn() : BigDecimal.ZERO;
+                    switch (riTransact.getAction()) {
+                        case "A":
+                            saveGHostTables(qtySn, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
+                            break;
+                        case "R":
+                            saveGHostTables(BigDecimal.ZERO, qtySn, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
+                            break;
+                        case "N":
+                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qtySn, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
+                            break;
+                        case "S":
+                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qtySn, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());                        
+                            break;
+                        case "D":
+                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qtySn, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());                        
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            } else {
+                 Map<Long, RiTransact> olRiTransactByPk = olRiTransactList.stream().collect(Collectors.toMap(RiTransact::getRiTransactPk, Function.identity()));
+                 for (RiTransact riTransact : transactList) {
+                    BigDecimal qtySn = !isNull(riTransact.getQtySn()) ? riTransact.getQtySn() : BigDecimal.ZERO;
+                    BigDecimal oldQtySn = null;
+                    if(olRiTransactByPk.get(riTransact.getRiTransactPk()) != null) {
+                        oldQtySn = olRiTransactByPk.get(riTransact.getRiTransactPk()).getQtySn();
+                    }
+                    oldQtySn = !isNull(oldQtySn) ? oldQtySn : BigDecimal.ZERO;
+                    //send the difference only
+                    if(!isNull(oldQtySn)) {
+                        qtySn = qtySn.subtract(oldQtySn);
+                    }
+                    switch (riTransact.getAction()) {
+                        case "A":
+                            saveGHostTables(qtySn, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
+                            break;
+                        case "R":
+                            saveGHostTables(BigDecimal.ZERO, qtySn, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
+                            break;
+                        case "N":
+                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qtySn, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
+                            break;
+                        case "S":
+                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qtySn, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());                        
+                            break;
+                        case "D":
+                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qtySn, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());                        
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
         }
-        if(riRecordQtyRejected.compareTo(BigDecimal.ZERO) != 0) {
-            saveGHostTables(BigDecimal.ZERO, riRecordQtyRejected, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu);
+        
+        //If we are not inserting record in G_HOST_TRANS then do not need to insert in G_HOST_TRANS_DISP (SendOnlyCompletedReceiver is only applicable for oracle)
+        if (isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu)) {
+            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
+                return;
+            } 
         }
-        if(riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
-            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyMrb, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu);            
-        }
-        if(riRecordQtyScrap.compareTo(BigDecimal.ZERO) != 0) {
-            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyScrap, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu);            
-        }
-        if(riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) != 0) {
-            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyDestroyed, riRecord, transactList, oldRecord, webInterfaceProfiles, bu);            
+        
+        GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
+        boolean isDeltekInterface = isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu);
+        if(!(isDeltekInterface && 
+                "Receipt".equals(bu.getSerialLotAssignmentAt()))) {
+            boolean isOracleInterface = isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu);
+            for (RiTransact riTransact : transactList) {
+                GHostTransDisp gHostTransDisp = null;
+                //gHostTransDisp = inspectionDAO.getGHostTransDisp(gHostTrans.getBusinessUnit(), gHostTrans.getTransId(), serialDTO.getSerialNum());
+                //if (gHostTransDisp == null) {
+                gHostTransDisp = new GHostTransDisp();
+                //}
+                logger.log(Level.DEBUG, "set gHostTransDisp data");
+                if(isOracleInterface) {
+                    if("T".equals(bu.getOraMaterialLotTransaction())) {
+                        if(!(!isNullorEmpty(riTransact.getLotCode()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceByLotCode())) &&
+                                !(!isNullorEmpty(riTransact.getBeginningSn()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceBySerialNumber()))) {
+                            continue;
+                        }
+                    } else {
+                        continue;
+                    }
+                }
+                if(!isDeltekInterface || "Receipt".equals(bu.getSerialLotAssignmentAt()) || "Accept".equals(bu.getSerialLotAssignmentAt())) {
+                    if(!isNullorEmpty(riRecord.getTraceFromHost())) {
+                        if(riRecord.getTraceFromHost().contains("SERIAL")) {
+                            gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
+                        }
+                        if(riRecord.getTraceFromHost().contains("LOT")) {
+                            gHostTransDisp.setLotCode(riTransact.getLotCode());
+                        }
+                        if(riRecord.getTraceFromHost().contains("DATE")) {
+                            gHostTransDisp.setDateCode(riTransact.getDateCode());
+                        }
+                        if(riRecord.getTraceFromHost().contains("HEAT")) {
+                            gHostTransDisp.setHeatCode(riTransact.getHeatCode());
+                        }
+                        if(riRecord.getTraceFromHost().contains("TRACE")) {
+                            gHostTransDisp.setTraceCode(riTransact.getTraceCode());
+                        }
+                    } else {
+                        if("T".equals(gItemMaster.getTraceBySerialNumber())) {
+                            gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
+                        }
+                        if("T".equals(gItemMaster.getTraceByLotCode())) {
+                            gHostTransDisp.setLotCode(riTransact.getLotCode());
+                        }
+                        if("T".equals(gItemMaster.getTraceByDateCode())) {
+                            gHostTransDisp.setDateCode(riTransact.getDateCode());
+                        }
+                        if("T".equals(gItemMaster.getTraceByHeatCode())) {
+                            gHostTransDisp.setHeatCode(riTransact.getHeatCode());
+                        }
+                        if("T".equals(gItemMaster.getTraceByTraceCode())) {
+                            gHostTransDisp.setTraceCode(riTransact.getTraceCode());
+                        }
+                        if("T".equals(gItemMaster.getTraceByShelfLife())) {
+                            gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
+                        }
+                    }
+                } else {
+                    if("T".equals(gItemMaster.getTraceBySerialNumber())) {
+                        gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
+                    }
+                    if("T".equals(gItemMaster.getTraceByLotCode())) {
+                        gHostTransDisp.setLotCode(riTransact.getLotCode());
+                    }
+                }
+                gHostTransDisp.setTranstat("R");
+                gHostTransDisp.setModuleCode("RI");
+                gHostTransDisp.setinspId(riRecord.getRisn());
+                gHostTransDisp.setDisposition(riTransact.getAction());
+                gHostTransDisp.setQuantity(riTransact.getQtySn());
+                gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
+                gHostTransDisp.setQaOrderNumber(riRecord.getReceiverNum());
+                gHostTransDisp.setHostInspId(riRecord.getHostInspId());
+                gHostTransDisp.setHostSerialLotSubKey(riTransact.getHostSerialLotSubKey());
+                gHostTransDisp.setHostTransQty(riTransact.getHostTransQty());
+                gHostTransDisp.setSystemLot(riTransact.getSystemLot());
+                gHostTransDisp.setArdNumber(riTransact.getArdNumber());
+                gHostTransDisp.setHostOrderNumber(riTransact.getHostOrderNumber());
+                //gHostTransDisp.setInspId(riRecord.getRisn());
+                gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
+                if(isDeltekInterface) {
+                if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
+                        gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
+                    } else {
+                        gHostTransDisp.setPaymentDisp(getRiTransactPaymentDisp(riTransact, riRecord.getBusinessUnit()));
+                    }
+                }
+                gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
+                gHostTransDisp.setDateModified(dateUtils.getCurrentSQLDate());
+                //gHostTransDisp.setgHostTransPk(gHostTransPk);
+                gHostTransDisp.setNcsn(gHostTransDisp.getNcsn() != null ? gHostTransDisp.getNcsn() : null);
+                logger.log(Level.DEBUG, "save gHostTransDisp data");
+                inspectionDAO.saveGHostTransDisp(gHostTransDisp);
+            }
         }
     }
     
-    public void saveGHostTables (BigDecimal riRecordQtyAccepted, BigDecimal riRecordQtyRejected, BigDecimal riRecordQtyMrb, BigDecimal riRecordQtyScrap, BigDecimal riRecordQtyDestroyed, RiRecord riRecord, List<RiTransact> transactList, RiRecord oldRecord, List<InterfaceProfileToBuDTO> webInterfaceProfiles, GBusinessUnit bu) throws IllegalAccessException, InvocationTargetException, Exception {
+    public void saveGHostTables (BigDecimal riRecordQtyAccepted, BigDecimal riRecordQtyRejected, BigDecimal riRecordQtyMrb, BigDecimal riRecordQtyScrap, BigDecimal riRecordQtyDestroyed, RiRecord riRecord, List<RiTransact> transactList, RiRecord oldRecord, List<InterfaceProfileToBuDTO> webInterfaceProfiles, GBusinessUnit bu, String hostOrderNumber) throws IllegalAccessException, InvocationTargetException, Exception {
         List<String> buList = new ArrayList<String>();
         long gHostTransPk = 0;
         buList.add(riRecord.getBusinessUnit());
@@ -5806,6 +5982,9 @@ public class ReceivingInspectionService {
         String[] propertiesToIgnore = new String[] { "hostPoKey", "lineNumber", "useInvtAbbrv", "origLotQty" };
         copyProperties( riRecord, gHostTrans, propertiesToIgnore );
         logger.log( Level.DEBUG, "set gHostTrans data" );
+        if(!StringHelper.isNullorEmpty(hostOrderNumber)) {
+            gHostTrans.setHostOrderNumber(hostOrderNumber);
+        }
         gHostTrans.setTranstat( "R" );
         gHostTrans.setModuleCode( "RI" );
         gHostTrans.setQaOrderNumber( riRecord.getReceiverNum() );
@@ -5919,103 +6098,6 @@ public class ReceivingInspectionService {
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
         }
         
-        GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
-        boolean isDeltekInterface = isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu);
-        if(!(isDeltekInterface && 
-                "Receipt".equals(bu.getSerialLotAssignmentAt()))) {
-            boolean isOracleInterface = isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu);
-            for (RiTransact riTransact : transactList) {
-                GHostTransDisp gHostTransDisp = null;
-                //gHostTransDisp = inspectionDAO.getGHostTransDisp(gHostTrans.getBusinessUnit(), gHostTrans.getTransId(), serialDTO.getSerialNum());
-                //if (gHostTransDisp == null) {
-                gHostTransDisp = new GHostTransDisp();
-                //}
-                logger.log(Level.DEBUG, "set gHostTransDisp data");
-                if(isOracleInterface) {
-                    if("T".equals(bu.getOraMaterialLotTransaction())) {
-                        if(!(!isNullorEmpty(riTransact.getLotCode()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceByLotCode())) &&
-                                !(!isNullorEmpty(riTransact.getBeginningSn()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceBySerialNumber()))) {
-                            continue;
-                        }
-                    } else {
-                        continue;
-                    }
-                }
-                if(!isDeltekInterface || "Receipt".equals(bu.getSerialLotAssignmentAt()) || "Accept".equals(bu.getSerialLotAssignmentAt())) {
-                    if(!isNullorEmpty(riRecord.getTraceFromHost())) {
-                        if(riRecord.getTraceFromHost().contains("SERIAL")) {
-                            gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
-                        }
-                        if(riRecord.getTraceFromHost().contains("LOT")) {
-                            gHostTransDisp.setLotCode(riTransact.getLotCode());
-                        }
-                        if(riRecord.getTraceFromHost().contains("DATE")) {
-                            gHostTransDisp.setDateCode(riTransact.getDateCode());
-                        }
-                        if(riRecord.getTraceFromHost().contains("HEAT")) {
-                            gHostTransDisp.setHeatCode(riTransact.getHeatCode());
-                        }
-                        if(riRecord.getTraceFromHost().contains("TRACE")) {
-                            gHostTransDisp.setTraceCode(riTransact.getTraceCode());
-                        }
-                    } else {
-                        if("T".equals(gItemMaster.getTraceBySerialNumber())) {
-                            gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
-                        }
-                        if("T".equals(gItemMaster.getTraceByLotCode())) {
-                            gHostTransDisp.setLotCode(riTransact.getLotCode());
-                        }
-                        if("T".equals(gItemMaster.getTraceByDateCode())) {
-                            gHostTransDisp.setDateCode(riTransact.getDateCode());
-                        }
-                        if("T".equals(gItemMaster.getTraceByHeatCode())) {
-                            gHostTransDisp.setHeatCode(riTransact.getHeatCode());
-                        }
-                        if("T".equals(gItemMaster.getTraceByTraceCode())) {
-                            gHostTransDisp.setTraceCode(riTransact.getTraceCode());
-                        }
-                        if("T".equals(gItemMaster.getTraceByShelfLife())) {
-                            gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
-                        }
-                    }
-                } else {
-                    if("T".equals(gItemMaster.getTraceBySerialNumber())) {
-                        gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
-                    }
-                    if("T".equals(gItemMaster.getTraceByLotCode())) {
-                        gHostTransDisp.setLotCode(riTransact.getLotCode());
-                    }
-                }
-                gHostTransDisp.setTranstat("R");
-                gHostTransDisp.setModuleCode("RI");
-                gHostTransDisp.setinspId(riRecord.getRisn());
-                gHostTransDisp.setDisposition(riTransact.getAction());
-                gHostTransDisp.setQuantity(riTransact.getQtySn());
-                gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
-                gHostTransDisp.setQaOrderNumber(riRecord.getReceiverNum());
-                gHostTransDisp.setHostInspId(riRecord.getHostInspId());
-                gHostTransDisp.setHostSerialLotSubKey(riTransact.getHostSerialLotSubKey());
-                gHostTransDisp.setHostTransQty(riTransact.getHostTransQty());
-                gHostTransDisp.setSystemLot(riTransact.getSystemLot());
-                gHostTransDisp.setArdNumber(riTransact.getArdNumber());
-                gHostTransDisp.setHostOrderNumber(riTransact.getHostOrderNumber());
-                //gHostTransDisp.setInspId(riRecord.getRisn());
-                gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
-                if(isDeltekInterface) {
-                if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
-                        gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
-                    } else {
-                        gHostTransDisp.setPaymentDisp(getRiTransactPaymentDisp(riTransact, riRecord.getBusinessUnit()));
-                    }
-                }
-                gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
-                gHostTransDisp.setDateModified(dateUtils.getCurrentSQLDate());
-                gHostTransDisp.setgHostTransPk(gHostTransPk);
-                gHostTransDisp.setNcsn(gHostTransDisp.getNcsn() != null ? gHostTransDisp.getNcsn() : null);
-                logger.log(Level.DEBUG, "save gHostTransDisp data");
-                inspectionDAO.saveGHostTransDisp(gHostTransDisp);
-            }
-        }
     }
 
     public RiCriteriaReqToolListResponseDTO getRiCriteriaReqToolList(RiCriteriaReqToolListRequestDTO request){
@@ -6577,7 +6659,7 @@ public class ReceivingInspectionService {
     
     private void peformOpearionsToSkipRI(RiRecord riRecord, String businessUnit, RiRecord oldRiRecord) throws Exception{
         List<RiTransact> riTransList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), businessUnit);
-        saveGHostTrans ( riRecord, riTransList, oldRiRecord );
+        saveGHostTrans ( riRecord, riTransList, new ArrayList<>(), oldRiRecord );
     }
         
 }

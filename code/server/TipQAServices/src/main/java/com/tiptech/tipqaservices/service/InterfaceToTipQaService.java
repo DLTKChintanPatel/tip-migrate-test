@@ -1,4 +1,4 @@
-// LINT_TAG B322FD338F956ED8FF0636A6B9DDD044995295BE1A5D5A091F4E0DA19AF17369
+// LINT_TAG 8BB088297014D7B3EE8DA6B67B856FA02EA9197640D838D3723D2344E25EB300
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,7 +55,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 break;
             case ITEM_MASTER:
                 response = processAgentItemMaster(agentInfo.getBusinessUnit(), agentInfo);
-		        break;
+                break;
             case ROUTING:
                 response = processAgentRouting(agentInfo.getBusinessUnit(), agentInfo);
                 break;
@@ -95,6 +95,15 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 break;
             case RECEIVER_STOCK:
                 response = processAgentReceiverStock(agentInfo.getBusinessUnit(), agentInfo);
+                break;
+            case SPECIFIC_CRITERIA:
+                response = processAgentSpecificCriteria(agentInfo.getBusinessUnit(), agentInfo);
+                break;
+            case GT_CALIBRATION:
+                response = processAgentGTCalibration(agentInfo.getBusinessUnit(), agentInfo);
+                break;
+            case SN_CONFIG:
+                response = processAgentSnConfig(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             default:
                 logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -434,5 +443,52 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         }
         return response;
     }
+    
+    private Boolean processAgentSpecificCriteria(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Specific Criteria staging to TipQa", true);
+            response = interfaceToTipQaDAO.processAgentSpecificCriteria(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Specific Criteria staging to TipQa", true);
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentReceiver Exception: " + e.getMessage(), stackTrace);
+            logger.error(e.getMessage());
+        } 
+        return response;
+    }
 
+    private Boolean processAgentGTCalibration(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started GT Calibration interface staging to TipQa", true);
+            response = interfaceToTipQaDAO.processAgentGTCalibration(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed GT Calibration interface staging to TipQa", true);
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentGTCalibration Exception: " + e.getMessage(), stackTrace);
+            logger.error("InterfaceToTipQaService.processAgentGTCalibration Exception ", e);
+        }
+        return response;
+    }
+    
+    private Boolean processAgentSnConfig(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started SN Config staging to TipQa", true);
+            response = interfaceToTipQaDAO.processAgentSnConfig(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed SN Config staging to TipQa", true);
+        } catch (Exception e) {
+            String stackTrace = AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                "InterfaceToTipQaService.processAgentSnConfig Exception: " + e.getMessage(),stackTrace);
+            logger.error(e);
+        }
+        return response;
+    }
 }

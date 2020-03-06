@@ -1,4 +1,4 @@
-// LINT_TAG 6D388282EDA77894725E352B4674E8ED8C4F9292A89ACA2E6AADEFC855C29ED8
+// LINT_TAG 4CE2C4F2736E4696512C8579B729C09912DD8DA63E329B3C4B1164611ECC45A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -234,10 +234,9 @@ import com.tiptech.tipqaservices.dto.TmCourseTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.TmCourseTemplateListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+
+import java.util.*;
+
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
@@ -1265,8 +1264,9 @@ public class LookupService {
     
     public FindFormAssetNumberResponseDTO findAssetNumberList(FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
+        List<String> assetFamilyList = Arrays.asList(request.getToolFamily().split(";"));
         if(isNull(request.getIsForTransfer()) || !request.getIsForTransfer()){
-        response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A"));
+            response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A", assetFamilyList));
         }
         else{
             List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());

@@ -1,5 +1,5 @@
 
-// LINT_TAG 73CB10339AB2E263C364DA370D2FD38AE6A7F6A9C6AB2A89BF14771CCEF460FD
+// LINT_TAG E5E087C04D2F2B61C35A63043A0FB080670C761476D4B4BC43E97E025109E34C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -599,11 +599,7 @@ public class NotificationTemplateService {
                     }
                 }
             }
-            
-            if (!escalation) {
-                getNcSubscriptions(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), ccLogins, emailByLogin, nameByLogin);
-            }
-            
+
             if (StringUtils.isNotEmpty(ccLoginId)) {
                 if (TipUtils.isApprovalGroup(ccLoginId)) {
                     approvalGroupLogins(session, ccLoginId, ncRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, true);
@@ -619,53 +615,82 @@ public class NotificationTemplateService {
             }
             
             ccLogins.removeAll(primaryLogins);
-            
-            if (!primaryLogins.isEmpty()) {
-                
-                String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
-                populateTemplateFieldsForNC(notificationTemplate, ncRecord, comments, emailOptions, formattedWhoResp);
 
+            result = sendNcEmail(session, notificationTemplate, templateDescription, escalation, ncRecord, emailOptions, rtype, ncTaskPlanAssignTo, comments, primaryLogins, ccLogins, emailByLogin, nameByLogin);
+
+            if (!escalation) {
+                GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
+                if(notificationTemplateDb != null) {
+                    BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
+                } else {
+                    subscriberNotificationTemplate.setBusinessUnit(ncRecord.getBusinessUnit());
+                    subscriberNotificationTemplate.setContent("");
+                    subscriberNotificationTemplate.setContentText("");
+                    subscriberNotificationTemplate.setFromEmail("SMTP_USERNAME");
+                    subscriberNotificationTemplate.setModuleType("NC");
+                    subscriberNotificationTemplate.setSubject(escalation ? "NC Escalation" : "NC Notification");
+                    subscriberNotificationTemplate.setDescription("Template Not Found");
+                }
                 String sep = System.lineSeparator();
-                String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
-                if (primlog.length() > 200) {
-                    primlog = primlog.substring(0, 197) + "...";
-                }
-                String cclog = StringHelper.getConcatenatedString(new ArrayList<String>(ccLogins), sep);
-                if (cclog.length() > 1000) {
-                    cclog = cclog.substring(0, 997) + "...";
-                }
-            
-                List<String> toEmails = primaryLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
-                List<String> ccEmails = ccLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
-                final int limit = 255;
-                StringBuilder sb1 = new StringBuilder(limit);
-                StringBuilder sb2 = new StringBuilder(limit);
-                boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
-                
-                String toEmails1 = sb1.toString();
-                String toEmails2 = sb2.toString();
-                
-                sb1.setLength(0);
-                sb2.setLength(0);
-                boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
-                
-                String ccEmails1 = sb1.toString();
-                String ccEmails2 = sb2.toString();
-                
-                Date today = dateUtils.getCurrentDBDate();
-                
-                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, ncTaskPlanAssignTo == null ? ncRecord.getNcWhoResp() : ncTaskPlanAssignTo, rtype, primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
-                
-                sendEmailAndInsertLogEmail(session, emailMsg,
-                        today,
-                        getNCEmailErrorTextHeader(ncRecord, templateDescription),
-                        getNCEmailSuccessfulMessage(ncRecord, templateDescription),
-                        emailOptions);
-                
-                result = allFit && allFitCc;
+                subscriberNotificationTemplate.setContentText(subscriberNotificationTemplate.getContentText() + sep + sep + "Note: You are receiving this message as part of the subscription.");
+                Set<String> subscriberLogins = new HashSet<>();
+                Map<String, String> subscriberEmailByLogin = new HashMap<>();
+                Map<String, String> subscriberNameByLogin = new HashMap<>();
+                getNcSubscriptions(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), subscriberLogins, subscriberEmailByLogin, subscriberNameByLogin);
+                subscriberLogins.removeAll(primaryLogins);
+                result &= sendNcEmail(session, subscriberNotificationTemplate, templateDescription, escalation, ncRecord, emailOptions, rtype, ncTaskPlanAssignTo, comments, subscriberLogins, new HashSet<>(), subscriberEmailByLogin, subscriberNameByLogin);
             }
         }
         return result;
+    }
+
+    private boolean sendNcEmail(org.hibernate.Session session, GNotificationTemplate notificationTemplate, String templateDescription, boolean escalation, Nonconform ncRecord, TEmailOptions emailOptions, String rtype, String ncTaskPlanAssignTo, String comments, Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin, Map<String, String> nameByLogin) throws SQLException {
+        if (!primaryLogins.isEmpty()) {
+
+            String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
+            populateTemplateFieldsForNC(notificationTemplate, ncRecord, comments, emailOptions, formattedWhoResp);
+
+            String sep = System.lineSeparator();
+            String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
+            if (primlog.length() > 200) {
+                primlog = primlog.substring(0, 197) + "...";
+            }
+            String cclog = StringHelper.getConcatenatedString(new ArrayList<String>(ccLogins), sep);
+            if (cclog.length() > 1000) {
+                cclog = cclog.substring(0, 997) + "...";
+            }
+
+            List<String> toEmails = primaryLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
+            List<String> ccEmails = ccLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
+            final int limit = 255;
+            StringBuilder sb1 = new StringBuilder(limit);
+            StringBuilder sb2 = new StringBuilder(limit);
+            boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+
+            String toEmails1 = sb1.toString();
+            String toEmails2 = sb2.toString();
+
+            sb1.setLength(0);
+            sb2.setLength(0);
+            boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+
+            String ccEmails1 = sb1.toString();
+            String ccEmails2 = sb2.toString();
+
+            Date today = dateUtils.getCurrentDBDate();
+
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, ncTaskPlanAssignTo == null ? ncRecord.getNcWhoResp() : ncTaskPlanAssignTo, rtype, primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
+
+            sendEmailAndInsertLogEmail(session, emailMsg,
+                    today,
+                    getNCEmailErrorTextHeader(ncRecord, templateDescription),
+                    getNCEmailSuccessfulMessage(ncRecord, templateDescription),
+                    emailOptions);
+
+            return allFit && allFitCc;
+        } else {
+            return true;
+        }
     }
     
     private void populateTemplateFieldsForNC(GNotificationTemplate template, Nonconform ncRecord, String comments, TEmailOptions emailOptions, String whoRespFormatted) {
@@ -960,10 +985,7 @@ public class NotificationTemplateService {
                     }
                 }
             }
-                    if(!escalation) {
-			getCaSubscriptions(caRecord.getCasn(), caRecord.getBusinessUnit(), ccLogins, emailByLogin, nameByLogin);
-                    }
-            
+
             if (StringUtils.isNotEmpty(ccLoginId)) {
                 if (TipUtils.isApprovalGroup(ccLoginId)) {
                     approvalGroupLogins(session, ccLoginId, caRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, true, MODULE_NAME.CA);
@@ -979,56 +1001,79 @@ public class NotificationTemplateService {
             }
             
             ccLogins.removeAll(primaryLogins);
-            
-            if (!primaryLogins.isEmpty()) {
-                String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
-                populateTemplateFieldsForCA(notificationTemplate, caRecord, comments, emailOptions, formattedWhoResp);
-                
+
+            result = sendCaEmail(notificationTemplate, templateDescription, escalation, caRecord, emailOptions, rtype, comments, primaryLogins, ccLogins, emailByLogin, nameByLogin);
+
+            if (!escalation) {
+                GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
+                if(notificationTemplateDb != null) {
+                    BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
+                } else {
+                    subscriberNotificationTemplate = null;
+                }
                 String sep = System.lineSeparator();
-                String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
-                if (primlog.length() > 200) {
-                    primlog = primlog.substring(0, 197) + "...";
-                }
-                String cclog = StringHelper.getConcatenatedString(new ArrayList<String>(ccLogins), sep);
-                if (cclog.length() > 1000) {
-                    cclog = cclog.substring(0, 997) + "...";
-                }
-            
-                List<String> toEmails = primaryLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
-                List<String> ccEmails = ccLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
-                final int limit = 255;
-                StringBuilder sb1 = new StringBuilder(limit);
-                StringBuilder sb2 = new StringBuilder(limit);
-                boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
-                
-                String toEmails1 = sb1.toString();
-                String toEmails2 = sb2.toString();
-                
-                sb1.setLength(0);
-                sb2.setLength(0);
-                boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
-                
-                String ccEmails1 = sb1.toString();
-                String ccEmails2 = sb2.toString();
-                
-                Date today = dateUtils.getCurrentDBDate();
-                
-                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, caRecord.getCaWhoResp(), rtype, primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
-                
-                sendEmailAndInsertLogEmail(emailMsg,
-                        today,
-                        getEmailErrorTextHeader(templateDescription, "Corrective Action", caRecord.getCanumber(), caRecord.getCaWhoResp()),
-                        getEmailSuccessfulMessage(templateDescription, "Corrective Action", caRecord.getCanumber(), caRecord.getCaWhoResp()),
-                        emailOptions);
-                
-                result = allFit && allFitCc;
+                subscriberNotificationTemplate.setContentText(subscriberNotificationTemplate.getContentText() + sep + sep + "Note: You are receiving this message as part of the subscription.");
+                Set<String> subscriberLogins = new HashSet<>();
+                Map<String, String> subscriberEmailByLogin = new HashMap<>();
+                Map<String, String> subscriberNameByLogin = new HashMap<>();
+                getCaSubscriptions(caRecord.getCasn(), caRecord.getBusinessUnit(), subscriberLogins, subscriberEmailByLogin, subscriberNameByLogin);
+                subscriberLogins.removeAll(primaryLogins);
+                result &= sendCaEmail(subscriberNotificationTemplate, templateDescription, escalation, caRecord, emailOptions, rtype, comments, subscriberLogins, new HashSet<>(), subscriberEmailByLogin, subscriberNameByLogin);
             }
         }
         session.flush();
         return result;
     }
-    
-    // 39586: the email should address the email message with the assignee in the to block and the lower levels in the escalation chain
+
+    private boolean sendCaEmail(GNotificationTemplate notificationTemplate, String templateDescription, boolean escalation, Correct caRecord, TEmailOptions emailOptions, String rtype, String comments, Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin, Map<String, String> nameByLogin) throws SQLException {
+        if (!primaryLogins.isEmpty()) {
+            String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
+            populateTemplateFieldsForCA(notificationTemplate, caRecord, comments, emailOptions, formattedWhoResp);
+
+            String sep = System.lineSeparator();
+            String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
+            if (primlog.length() > 200) {
+                primlog = primlog.substring(0, 197) + "...";
+            }
+            String cclog = StringHelper.getConcatenatedString(new ArrayList<String>(ccLogins), sep);
+            if (cclog.length() > 1000) {
+                cclog = cclog.substring(0, 997) + "...";
+            }
+
+            List<String> toEmails = primaryLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
+            List<String> ccEmails = ccLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
+            final int limit = 255;
+            StringBuilder sb1 = new StringBuilder(limit);
+            StringBuilder sb2 = new StringBuilder(limit);
+            boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+
+            String toEmails1 = sb1.toString();
+            String toEmails2 = sb2.toString();
+
+            sb1.setLength(0);
+            sb2.setLength(0);
+            boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+
+            String ccEmails1 = sb1.toString();
+            String ccEmails2 = sb2.toString();
+
+            Date today = dateUtils.getCurrentDBDate();
+
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, caRecord.getCaWhoResp(), rtype, primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
+
+            sendEmailAndInsertLogEmail(emailMsg,
+                    today,
+                    getEmailErrorTextHeader(templateDescription, "Corrective Action", caRecord.getCanumber(), caRecord.getCaWhoResp()),
+                    getEmailSuccessfulMessage(templateDescription, "Corrective Action", caRecord.getCanumber(), caRecord.getCaWhoResp()),
+                    emailOptions);
+
+            return allFit && allFitCc;
+        } else {
+            return true;
+        }
+    }
+
+// 39586: the email should address the email message with the assignee in the to block and the lower levels in the escalation chain
     public void updateCCForEscalation(org.hibernate.Session session, Set<String> ccLogins, String currentLogin, String uptoLogin, String businessUnit, Map<String, String> emailByLogin, Map<String, String> nameByLogin) {
         if(currentLogin == null ? uptoLogin == null : currentLogin.equals(uptoLogin)) {
             return;
@@ -2176,8 +2221,8 @@ public class NotificationTemplateService {
             
             if (!primaryLogins.isEmpty()) {
                 
-                String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
-                populateTemplateFieldsForGT(notificationTemplate, record, pmRecord, comments, emailOptions, formattedWhoResp);
+//                String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
+                populateTemplateFieldsForGT(notificationTemplate, record, pmRecord, emailOptions);
 
                 String sep = System.lineSeparator();
                 String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
@@ -2222,10 +2267,10 @@ public class NotificationTemplateService {
         return result;
     }
     
-    private void populateTemplateFieldsForGT(GNotificationTemplate template, GtMaster record, GtPreventMaintenance pmRecord, String comments, TEmailOptions emailOptions, String whoRespFormatted) {
+    private void populateTemplateFieldsForGT(GNotificationTemplate template, GtMaster record, GtPreventMaintenance pmRecord, TEmailOptions emailOptions) {
         if (template != null) {
-            template.setContentText(populateFieldsForGT(template.getContentText(), record, pmRecord, false, comments, emailOptions, whoRespFormatted));
-            template.setSubject(populateFieldsForGT(template.getSubject(), record, pmRecord, true, comments, emailOptions, whoRespFormatted));
+            template.setContentText(populateFieldsForGT(template.getContentText(), record, pmRecord));
+            template.setSubject(populateFieldsForGT(template.getSubject(), record, pmRecord));
             // to handle default notifications
             if ("SMTP_USERNAME".equals(template.getFromEmail())) {
                 template.setFromEmail(emailOptions.smtpUserName);
@@ -2233,7 +2278,7 @@ public class NotificationTemplateService {
         }
     }
 
-    private String populateFieldsForGT(String text,  GtMaster record,GtPreventMaintenance pmRecord, boolean forSubject, String comments, TEmailOptions emailOptions, String whoRespFormatted) {
+    private String populateFieldsForGT(String text,  GtMaster record,GtPreventMaintenance pmRecord) {
         
         text = text.replace(generateKeyForFields("ASSET_NUMBER"), record.getToolNum());
         text = text.replace(generateKeyForFields("GT_TYPE"), record.getGtype());

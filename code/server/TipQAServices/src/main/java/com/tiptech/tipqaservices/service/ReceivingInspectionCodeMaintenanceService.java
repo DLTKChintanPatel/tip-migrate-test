@@ -1,4 +1,4 @@
-// LINT_TAG B6ECE2815F930C18D05649B3DB02EA12C064A19D5309FA1C51958AA01DC424C5
+// LINT_TAG 3D9745C399E1AA91C5C9F09E033C78E87983DBDFF442A829D5C4A6DA084D790C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -530,7 +530,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
     
-    public SaveDeleteRiSpecCritRequestDTO saveUpdateDeleteRiSpecCriteria(SaveDeleteRiSpecCritRequestDTO request) throws Exception, Throwable {
+    public SaveDeleteRiSpecCritRequestDTO saveUpdateDeleteRiSpecCriteria(SaveDeleteRiSpecCritRequestDTO request, boolean fromGenericIntf) throws Exception, Throwable {
 //        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         RiSetup riSetup = riCriteriaDAO.getRiSetup( request.getBusinessUnit() );
         Date now = dateUtils.getCurrentDBDate();
@@ -630,7 +630,11 @@ public class ReceivingInspectionCodeMaintenanceService {
             } else if(!isNull(riCriteria.getIsApprovedByModified()) && riCriteria.getIsApprovedByModified().equals("T")) {
                 riCriteria.setDateApproved(now);
                 riCriteria.setCritStatus("A");
-                riCriteria.setApprovedBy(userInfo.getLoginId());
+                if(fromGenericIntf) {
+                    riCriteria.setApprovedBy("system");
+                } else {
+                    riCriteria.setApprovedBy(userInfo.getLoginId());
+                }
                 riCriteria.setIsApprovedByModified("F");
             } else {
                 riCriteria.setDateApproved(null);
@@ -674,7 +678,11 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());
-            riCriteria.setWhoModified(userInfo.getLoginId());
+            if(fromGenericIntf) {
+                riCriteria.setWhoModified("system");
+            } else {
+                riCriteria.setWhoModified(userInfo.getLoginId());
+            }
             if(request.isIsCreating()){
                 riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, true, request.getRequiredToolsList());
             }
@@ -2199,7 +2207,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             saveRiCriteriaRequest.setIsCreating(true);
             saveRiCriteriaRequest.setIsUpdating(false);
         
-            saveCriteriaResult = saveUpdateDeleteRiSpecCriteria(saveRiCriteriaRequest);
+            saveCriteriaResult = saveUpdateDeleteRiSpecCriteria(saveRiCriteriaRequest, false);
             savedCriteriaList.add(saveCriteriaResult);
         }
         

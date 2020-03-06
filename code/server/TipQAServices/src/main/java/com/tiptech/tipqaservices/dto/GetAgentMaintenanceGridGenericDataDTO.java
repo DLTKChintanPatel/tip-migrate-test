@@ -1,4 +1,4 @@
-// LINT_TAG FDD90F5C981150BA72F6F0716C09EF1DEE394FADD828BDD2205B03A7854A8F6C
+// LINT_TAG 733B8BCE2F1A5CD067D5C96BBEDBC29C1CD1F0A82E8606B018588F1F075F35A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
+import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
@@ -19,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
+import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
@@ -33,7 +35,9 @@ import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgSnConfig;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
+import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
@@ -77,7 +81,11 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgReceiverDates> stgReceiverDatesData;
     private List<StgReceiverStock> stgReceiverStockData;
     private List<StgWorkCenter> stgWorkCenterData;
+    private List<StgGtCalRecord> stgGtCalRecordData;
+    private List<StgSnConfig> stgSnConfigData;
+    private List<IntSnTransTmp> intSnTransStampData;
     
+    private List<StgSpecificCriteria> stgSpecificCriteriaData;
     
     //Outbound agent data
     private List<GHostVendorPartStatus> gHostVendorPartStatusData;
@@ -358,4 +366,37 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     public void setStgWorkCenterData(List<StgWorkCenter> stgWorkCenterData) {
         this.stgWorkCenterData = stgWorkCenterData;
     }
+
+    public List<StgSpecificCriteria> getStgSpecificCriteriaData() {
+        return stgSpecificCriteriaData;
+    }
+
+    public void setStgSpecificCriteriaData(List<StgSpecificCriteria> stgSpecificCriteriaData) {
+        this.stgSpecificCriteriaData = stgSpecificCriteriaData;
+    }     
+
+    public List<StgGtCalRecord> getStgGtCalRecordData() {
+        return stgGtCalRecordData;
+    }
+
+    public void setStgGtCalRecordData(List<StgGtCalRecord> stgGtCalRecordData) {
+        this.stgGtCalRecordData = stgGtCalRecordData;
+    }
+    
+    public List<StgSnConfig> getStgSnConfigData() {
+        return stgSnConfigData;
+    }
+
+    public void setStgSnConfigData(List<StgSnConfig> stgSnConfigData) {
+        this.stgSnConfigData = stgSnConfigData;
+    }
+
+    public List<IntSnTransTmp> getIntSnTransStampData() {
+        return intSnTransStampData;
+    }
+
+    public void setIntSnTransStampData(List<IntSnTransTmp> intSnTransStampData) {
+        this.intSnTransStampData = intSnTransStampData;
+    }
+
 }

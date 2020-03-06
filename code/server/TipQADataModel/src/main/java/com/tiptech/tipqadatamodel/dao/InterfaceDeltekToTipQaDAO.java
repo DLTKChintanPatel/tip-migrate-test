@@ -1,4 +1,4 @@
-// LINT_TAG A0FA8DAA920151AA467DEA0E3D96243CEF4B6417B93F1138B3CB2F25DA3B9A29
+// LINT_TAG 16254878FB95DF5FA345A80251E1473920F9BC47429E8D45A24FAE7C637C172F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import java.util.List;
 import static java.util.Objects.isNull;
 
 import java.util.StringJoiner;
+import org.hibernate.query.NativeQuery;
 
 
 /**
@@ -1342,6 +1343,176 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         if (!agentOptions.warehouses.isEmpty()) {
             str.add(" AND WHSE_ID IN :warehouseFilter ");
         }
+    }
+    
+    public List<Object[]> getHostProject(SessionFactory sessionFactory, DeltekToQAOptions agentOptions, String viewName, Date lastProjTimeStamp, Date lastAbbrvTimeStamp) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT ABBRV_TIME_STAMP, \n");
+        sql.append("    PROJ_TIME_STAMP, \n");
+        sql.append("    PROJECT, \n");
+        sql.append("    CONTRACT, \n");
+        sql.append("    PRIORITY_RATING, \n");
+        sql.append("    HOST_ORGANIZATION, \n");
+        sql.append("    PROJECT_DESC \n");
+        sql.append("FROM ").append(viewName).append(" \n");
+        sql.append("WHERE HOST_ORGANIZATION IN (:hostOrganizationFilter) \n");
+
+        List<String> lastRanCondtion = new ArrayList<>();
+        if (!isNull(lastProjTimeStamp)) {
+            lastRanCondtion.add(" PROJ_TIME_STAMP > :lastProjTimeStamp \n");
+        }
+        if (!isNull(lastAbbrvTimeStamp)) {
+            lastRanCondtion.add(" ABBRV_TIME_STAMP > :lastAbbrvTimeStamp \n");
+        }
+        if (!lastRanCondtion.isEmpty()) {
+            sql.append("    AND ( \n");
+            sql.append(String.join(" OR ", lastRanCondtion));
+            sql.append("\n    )");
+        }
+
+        Session session = null;
+        List<Object[]> hostProjects;
+        try {
+            session = sessionFactory.openSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            
+            query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
+
+            if (!isNull(lastProjTimeStamp)) {
+                String lastProjTimeStampStr = lastRunDateFormat.format(lastProjTimeStamp);
+                query.setParameter("lastProjTimeStamp", lastProjTimeStampStr);
+            }
+            if (!isNull(lastAbbrvTimeStamp)) {
+                String lastAbbrvTimeStampStr = lastRunDateFormat.format(lastAbbrvTimeStamp);
+                query.setParameter("lastAbbrvTimeStamp", lastAbbrvTimeStampStr);
+            }
+
+            hostProjects = query.list();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return hostProjects;
+    }
+
+    public List<Object[]> getHostReceivers(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                           String viewName, Date lastRan) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT RECPT_HDR_TIME_STAMP, " +
+                "RECPT_LN_TIME_STAMP, " +
+                "PO_LN_TIME_STAMP, " +
+                "RECPT_KEY, " +
+                "PO_LN_KEY, " +
+                "RECEIPT_LINE, " +
+                "RECEIVER_NUM, " +
+                "RECEIVER_NUM_OLD, " +
+                "PART_NUMBER, " +
+                "PART_REVISION, " +
+                "SUPPLIER, " +
+                "SITE_CODE, " +
+                "MANUFACTURER, " +
+                "PROJECT, " +
+                "PO_NUMBER, " +
+                "LINE_NUMBER, " +
+                "RELEASE_NUM, " +
+                "SHIPMENT_NUM, " +
+                "SHIPMENT_QTY, " +
+                "SCHEDULE_DATE, " +
+                "DATE_ORG_PROMISED, " +
+                "COMM_REF_NUM, " +
+                "HOST_ORDER_NUMBER, " +
+                "INSP_REQUIRED, " +
+                "LOT_QTY, " +
+                "LOT_QTY_UOM, " +
+                "USE_INVT_ABBRV, " +
+                "DATE_REC, " +
+                "DUE_DATE, " +
+                "SHELF_LIFE_EXPIRE, " +
+                "PURCH_PRICE, " +
+                "FACTORY_CODE, " +
+                "LOCATION, " +
+                "IS_SERIALIZED, " +
+                "WAREHOUSE, " +
+                "DATE_COMPLETED, " +
+                "PART_BUYER, " +
+                "PART_REVISION_CTRLD, " +
+                "PO_LINE_TYPE, " +
+                "HOST_ORGANIZATION, " +
+                "UNIT_OF_MEASURE, " +
+                "PURCHASING_UOM, " +
+                "INVENTORY_UOM, " +
+                "PTI_UOM_CONV_FACTOR, " +
+                "PTI_UOM_CONV_METHOD, " +
+                "PTI_INV_UOM_CONV_ROUNDING, " +
+                "WHSE_ID, " +
+                "ORG_ID from ");
+        sql.append(viewName);
+        sql.append(" WHERE 1 = 1  ");
+        addHostOrganizationFilter(agentOptions, sql);
+        addWareHouseFilter(agentOptions, sql);
+        if(!isNull(lastRan)) {
+            sql.append(" AND (RECPT_HDR_TIME_STAMP > :lastRan  " +
+                    "OR RECPT_LN_TIME_STAMP > :lastRan" +
+                    " OR PO_LN_TIME_STAMP > :lastRan ) ");
+        }
+
+        Session session = null;
+        List<Object[]> hostReceivers;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            addHostOrganizationQueryParamValue(agentOptions, query);
+            setWareHouseFilterParameter(agentOptions, query);
+            if (!isNull(lastRan)) {
+                String lastRanString = lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            hostReceivers = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostReceivers;
+    }
+
+    public List<Object[]> getHostSerialNumbers(SessionFactory sessionFactory, String hostOrganization,
+                                               String viewName, String receiverNum) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT RECEIVER_NUM, " +
+                "DATE_CODE, " +
+                "QUANTITY, " +
+                "QUANTITY_UOM, " +
+                "ACCEPTED, " +
+                "RI_SERIAL_SN, " +
+                "LOT_CODE, " +
+                "ACTION, " +
+                "HOST_ORGANIZATION, " +
+                "HOST_SERIAL_LOT_SUB_KEY, " +
+                "WHSE_ID, " +
+                "R_STATUS from ");
+        sql.append(viewName);
+        sql.append(" WHERE RECEIVER_NUM = :receiverNum ");
+        sql.append(" AND HOST_ORGANIZATION = :hostOrganization ");
+        sql.append(" AND R_STATUS = :rStatus ");
+
+        Session session = null;
+        List<Object[]> hostSerialNums;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("receiverNum", receiverNum);
+            query.setParameter("hostOrganization", hostOrganization);
+            query.setParameter("rStatus", "A");
+            hostSerialNums = query.list();
+
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostSerialNums;
     }
 
 }

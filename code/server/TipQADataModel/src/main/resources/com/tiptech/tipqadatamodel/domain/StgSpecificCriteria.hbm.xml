@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgSpecificCriteria" optimistic-lock="version" table="STG_SPECIFIC_CRITERIA">
+        <comment></comment>
+        <id name="stgSpecificCriteriaId" type="long">
+            <column name="STG_SPECIFIC_CRITERIA_ID" precision="10" scale="0" not-null="true"/>
+            <generator class="native">
+                <param name="sequence">STG_SPECIFIC_CRITERIA_SEQ</param>
+            </generator>
+        </id>
+        <property name="appliesToIp" type="string">
+          <column length="1" name="APPLIES_TO_IP" default="'F'" not-null="true"/>
+        </property>
+        <property name="appliesToRi" type="string">
+          <column length="1" name="APPLIES_TO_RI" default="'F'" not-null="true"/>
+        </property>
+        <property name="instructionTextClob" type="clob">
+          <column name="INSTRUCTION_TEXT"/>
+        </property>
+        <property name="sourceInsp" type="string">
+          <column length="1" name="SOURCE_INSP" default="'F'" not-null="true"/>
+        </property>
+        <property name="operationCode" type="string">
+          <column length="15" name="OPERATION_CODE"/>
+        </property>
+        <property name="partNumber" type="string">
+          <column length="50" name="PART_NUMBER"/>
+        </property>
+        <property name="partRevision" type="string">
+          <column length="10" name="PART_REVISION"/>
+        </property>
+        <property name="critCode" type="string">
+          <column length="20" name="CRIT_CODE" not-null="true"/>
+        </property>
+        <property name="critDesc" type="string">
+          <column length="30" name="CRIT_DESC"/>
+        </property>
+        <property name="aql" type="big_decimal">
+          <column name="AQL" precision="8" scale="4"/>
+        </property>
+        <property name="measurementReq" type="string">
+          <column length="1" name="MEASUREMENT_REQ" default="'F'" not-null="true"/>
+        </property>
+        <property name="specMin" type="big_decimal">
+          <column name="SPEC_MIN" precision="13" scale="6"/>
+        </property>
+        <property name="specMax" type="big_decimal">
+          <column name="SPEC_MAX" precision="13" scale="6"/>
+        </property>
+        <property name="target" type="big_decimal">
+          <column name="TARGET" precision="13" scale="6"/>
+        </property>
+        <property name="planCode" type="string">
+          <column length="20" name="PLAN_CODE" default="'%'"/>
+        </property>
+        <property name="units2" type="string">
+          <column length="4" name="UNITS2"/>
+        </property>
+        <property name="firstarticle" type="string">
+          <column length="1" name="FIRSTARTICLE" default="'F'" not-null="true"/>
+        </property>
+        <property name="lotByLot" type="string">
+          <column length="1" name="LOT_BY_LOT" default="'T'" not-null="true"/>
+        </property>
+        <property name="classification" type="string">
+          <column length="8" name="CLASSIFICATION"/>
+        </property>
+        <property name="inspectionLevel" type="string">
+          <column length="20" name="INSPECTION_LEVEL"/>
+        </property>
+        <property name="rework" type="string">
+          <column length="1" name="REWORK" default="'F'" not-null="true"/>
+        </property>
+        <property name="displayOrder" type="java.lang.Long">
+          <column name="DISPLAY_ORDER" precision="10" scale="0"/>
+        </property>
+        <property name="percentQty" type="java.lang.Long">
+          <column name="PERCENT_QTY" precision="10" scale="0"/>
+        </property>
+        <property name="skillLevel" type="string">
+          <column length="10" name="SKILL_LEVEL"/>
+        </property>
+        <property name="engineering" type="string">
+          <column length="1" name="ENGINEERING" default="'F'" not-null="true"/>
+        </property>
+        <property name="defectLocation" type="string">
+          <column length="25" name="DEFECT_LOCATION"/>
+        </property>
+        <property name="processCode" type="string">
+          <column length="20" name="PROCESS_CODE"/>
+        </property>
+        <property name="periodType" type="string">
+          <column length="1" name="PERIOD_TYPE" default="'N'" not-null="true"/>
+        </property>
+        <property name="frequencyType" type="string">
+          <column length="1" name="FREQUENCY_TYPE"/>
+        </property>
+        <property name="frequency" type="java.lang.Long">
+          <column name="FREQUENCY" precision="10" scale="0"/>
+        </property>
+        <property name="quantityType" type="string">
+          <column length="1" name="QUANTITY_TYPE"/>
+        </property>
+        <property name="quantity" type="big_decimal">
+          <column name="QUANTITY" precision="14" scale="4"/>
+        </property>
+        <property name="dateExpires" type="timestamp">
+          <column length="7" name="DATE_EXPIRES"/>
+        </property>
+        <property name="referenceLocation" type="string">
+          <column length="20" name="REFERENCE_LOCATION"/>
+        </property>
+        <property name="accountability" type="string">
+          <column length="1" name="ACCOUNTABILITY" default="'C'" not-null="true"/>
+        </property>
+        <property name="negativeTolerance" type="big_decimal">
+          <column name="NEGATIVE_TOLERANCE" precision="13" scale="6"/>
+        </property>
+        <property name="bilateralTolerance" type="big_decimal">
+          <column name="BILATERAL_TOLERANCE" precision="13" scale="6"/>
+        </property>
+        <property name="positiveTolerance" type="big_decimal">
+          <column name="POSITIVE_TOLERANCE" precision="13" scale="6"/>
+        </property>
+        <property name="measurementType" type="string">
+          <column length="1" name="MEASUREMENT_TYPE" default="'A'" not-null="true"/>
+        </property>
+        <property name="toleranceType" type="string">
+          <column length="1" name="TOLERANCE_TYPE" default="'D'" not-null="true"/>
+        </property>
+        <property name="preloadQtyType" type="string">
+          <column length="1" name="PRELOAD_QTY_TYPE"/>
+        </property>
+        <property name="numberRowsPerPiece" type="java.lang.Long">
+          <column name="NUMBER_ROWS_PER_PIECE" precision="10" scale="0"/>
+        </property>
+        <property name="toolNumbersRequired" type="string">
+          <column length="1" name="TOOL_NUMBERS_REQUIRED" default="'F'" not-null="true"/>
+        </property>
+        <property name="prvntIfPriorCritIncmp" type="string">
+          <column length="1" name="PRVNT_IF_PRIOR_CRIT_INCMP" default="'F'" not-null="true"/>
+        </property>
+        <property name="requireRevision" type="string">
+          <column length="1" name="REQUIRE_REVISION" default="'F'" not-null="true"/>
+        </property>
+        <property name="minimumNumberToolsRequired" type="java.lang.Long">
+          <column name="MINIMUM_NUMBER_TOOLS_REQUIRED" precision="10" scale="0"/>
+        </property>
+        <property name="componentPartNumber" type="string">
+          <column length="50" name="COMPONENT_PART_NUMBER"/>
+        </property>
+        <property name="allowAttributeSpecs" type="string">
+          <column length="1" name="ALLOW_ATTRIBUTE_SPECS" default="'F'" not-null="true"/>
+        </property>
+        <property name="forceCompReplacementCount" type="java.lang.Long">
+          <column name="FORCE_COMP_REPLACEMENT_COUNT" precision="10" scale="0"/>
+        </property>
+        <property name="stepOrder" type="long">
+          <column name="STEP_ORDER" precision="10" scale="0"/>
+        </property>
+        <property name="minimumDecimalPrecision" type="java.lang.Long">
+          <column name="MIN_DECIMAL_PRECISION" precision="1" scale="0"/>
+        </property>
+        <property name="appliesToCertify" type="string">
+          <column length="1" name="APPLIES_TO_CERTIFY" default="'F'" not-null="true"/>
+        </property>
+        <property name="manufacturer" type="string">
+          <column length="25" name="MANUFACTURER"/>
+        </property>
+        <property name="periodicInsp" type="string">
+          <column length="1" name="PERIODIC_INSP" default="'F'" not-null="true"/>
+        </property>
+        <property name="poLine" type="java.lang.Long">
+          <column name="PO_LINE" precision="10" scale="0"/>
+        </property>
+        <property name="poNumber" type="string">
+          <column length="20" name="PO_NUMBER"/>
+        </property>
+        <property name="siteCode" type="string">
+          <column length="15" name="SITE_CODE"/>
+        </property>
+        <property name="supplier" type="string">
+          <column length="30" name="SUPPLIER"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" default="'A'" not-null="true"/>
+        </property>
+        <property name="transType" type="string">
+            <column name="TRANS_TYPE" length="1" not-null="true"/>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
+        </property>
+        <property name="hostLastModifiedDate" type="timestamp">
+            <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
+        </property>
+        <property name="hostMrpType" type="string">
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
+        </property>
+        <property name="hostOrganization" type="string">
+            <column name="HOST_ORGANIZATION" length="10"/>
+        </property>
+        <property name="errorCode" type="java.lang.Integer">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsgClob" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+    </class>
+
+    <database-object>
+      <create>
+        CREATE UNIQUE INDEX "STG_SPECIFIC_CRITERIA_PK" ON "STG_SPECIFIC_CRITERIA" ("STG_SPECIFIC_CRITERIA_ID") 
+      </create>
+      <drop></drop>
+    </database-object>
+
+    <database-object>
+      <create>
+        CREATE SEQUENCE  "STG_SPECIFIC_CRITERIA_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+      </create>
+      <drop></drop>
+      <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+    <database-object>
+      <create>
+        CREATE OR REPLACE TRIGGER "STG_SPECIFIC_CRITERIA_TRG" 
+        BEFORE INSERT ON STG_SPECIFIC_CRITERIA
+        FOR EACH ROW 
+         WHEN ((NEW.STG_SPECIFIC_CRITERIA_ID IS NULL) OR (NEW.STG_SPECIFIC_CRITERIA_ID &lt; 1)) BEGIN
+         :NEW.STG_SPECIFIC_CRITERIA_ID := STG_SPECIFIC_CRITERIA_SEQ.NEXTVAL; 
+        END;
+      </create>
+      <drop></drop>
+      <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+</hibernate-mapping>

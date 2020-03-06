@@ -1,4 +1,4 @@
-// LINT_TAG B89044D75F681E9831F249CFC2F6CBBDAE218076428F27B26A3DE2B311E407B1
+// LINT_TAG 2622E6A2E3EE8B35093C24E5FFAF5BFEFC63783D298FAE71E4A371D3F057F232
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiSerial;
@@ -87,11 +87,14 @@ public class StgSerialNumDAO {
         return (List<StgSerialNum>) cr.list();
     }
 
-    public RiSerial getRiSerial(String receiverNum, String businessUnit) {
+    public RiSerial getRiSerial(String receiverNum, String serialNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiSerial.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("receiverNum", receiverNum));
+        if(serialNum != null) {
+            cr.add(Restrictions.eq("riSerialSn", serialNum));
+        }
         return( RiSerial) cr.uniqueResult();
     }
 

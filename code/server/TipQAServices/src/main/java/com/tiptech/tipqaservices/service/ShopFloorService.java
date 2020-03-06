@@ -1,4 +1,4 @@
-// LINT_TAG 949CF9ECCA526BA1B75DA5F8F04554A67235DE7CC181F73E07EE498CB7CE038A
+// LINT_TAG 108EAFF5117AB779E17515477763E5B45403EACD770AF66F92488E580C85F085
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2432,6 +2432,7 @@ public class ShopFloorService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getWorkOrderOperationStep().getRouteRev(), false);
         boolean allOperationsComplete = true;
+        boolean performMrbUpload = true;
         for(WorkOrderOperationsResponseDTO operation : operationList.getWorkOrderOperationsList()){
             if(!operation.getOperationStatus().equals("C")){
                 allOperationsComplete = false;
@@ -2445,8 +2446,15 @@ public class ShopFloorService {
                     response.setIsStepComplete(false);
                 }
             }
+            
+            if( ((operation.getOperationCode()).equals(request.getCurrentWoOperationStep().getOperationCode())) 
+                    && (operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder()) 
+                    && (operation.getStepOrderSub() != request.getCurrentWoOperationStep().getStepOrderSub()) 
+                    && !operation.getOperationStatus().equals("C")){
+                performMrbUpload = false;
+            }
         }
-        if(success  && "N".equals(request.getCurrentWoOperationStep().getLaunchExternalType()) && ((request.isSerializedWorkOrder() && !request.getSerialNumbers().isEmpty()) || !request.isSerializedWorkOrder())) {
+        if(success && performMrbUpload && "N".equals(request.getCurrentWoOperationStep().getLaunchExternalType()) && ((request.isSerializedWorkOrder() && !request.getSerialNumbers().isEmpty()) || !request.isSerializedWorkOrder())) {
             //Do this only for manufacturing operation
             this.doMrbUploadCreate(request.getWorkOrderOperationStep(), request.getSerialNumbers());
         }

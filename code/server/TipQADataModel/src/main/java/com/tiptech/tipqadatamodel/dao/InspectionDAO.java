@@ -1,4 +1,4 @@
-// LINT_TAG 8D9634FEA79F93B140EDB05D29A865861C485B12FA2E2FEE1BE8E309127D4516
+// LINT_TAG CF3F95040E77AAF18F5C9E19C3A34F6ADE88EC55B573AD2E5C71CC00DAE6BF3F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3290,5 +3290,19 @@ public class InspectionDAO extends BaseDAO {
         sql.append(" ORDER BY WORK_ORDER");
         return sql.toString();
     }
-
+    
+    public List<IpCriteria> getIpCriteriaForGenericIntf (String critCode, String businessUnit, String partNumber, String partRevision) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if(!isNullorEmpty(partNumber)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        }
+        if(!isNullorEmpty(partRevision)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
+        }
+        List<IpCriteria> recordList = new ArrayList<>();
+        recordList = queryList(IpCriteria.class, conditions);
+        return recordList;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG E664763AC40DD05C518ECE2233DD95D0311E920D1EEAC92B844E54D6B12EF386
+// LINT_TAG F95F98756FBDD29081F458A5CF842FCF85D525F43F029EC8BBD4F166B68644D8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -44,6 +44,10 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
     public GtCalRecord() {
     }
 
+     //Agent Fields
+     private Date hostLastImportDate;
+     private String hostMrpType;
+     private String hostOrganization;
 	
     public GtCalRecord(long gtCalRecordPk, long gtsn, String calComplete, long attachmentGrp, String businessUnit, String calType, String pmComplete) {
         this.gtCalRecordPk = gtCalRecordPk;
@@ -311,7 +315,30 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
         return "GtCalRecord{" + "gtCalRecordPk=" + gtCalRecordPk + ", gtsn=" + gtsn + ", toolNum=" + toolNum + ", startDate=" + startDate + ", completeDate=" + completeDate + ", calDueDate=" + calDueDate + ", nextCalDate=" + nextCalDate + ", endLoginid=" + endLoginid + ", calComplete=" + calComplete + ", certificateNum=" + certificateNum + ", ncsn=" + ncsn + ", calPassFail=" + calPassFail + ", calRecordMtsn=" + calRecordMtsn + ", calAdjReq=" + calAdjReq + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", VNumber=" + VNumber + ", startedBy=" + startedBy + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", temperature=" + temperature + ", humidity=" + humidity + ", pmType=" + pmType + ", calType=" + calType + ", pmComplete=" + pmComplete + ", calibrationCost=" + calibrationCost + ", siteCode=" + siteCode + ", commRefNum=" + commRefNum + '}';
     }
 
-    
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
 }
 
 
