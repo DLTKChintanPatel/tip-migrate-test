@@ -1,4 +1,4 @@
-// LINT_TAG 108EAFF5117AB779E17515477763E5B45403EACD770AF66F92488E580C85F085
+// LINT_TAG 77B97883FC8DBC60DF9DCEC3B5022DA08DAD078E946419B73DF4AB0881717115
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -211,6 +211,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.NonCompletableOpStepBatchDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -3527,7 +3528,7 @@ public class ShopFloorService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()), 0,0);
         List<TimeLapseOperationDataForAllBatchesResponseDTO> eventList = new ArrayList<>();
-        List<Long> nonCompletableTimeLapseOpStepKeys = new ArrayList<>();
+        List<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys = new ArrayList<>();
         for(WorkOrderOperationsResponseDTO operation : operationList){
             GUiCustomRecords customRecord = customElementDao.getMaxVersionedCustomRecord(operation.getGOperationPk(), operation.getOpcodeRevision(), request.getModuleName());
             if (customRecord != null) {
@@ -3561,7 +3562,10 @@ public class ShopFloorService {
                         }
 
                         if(endDate == null && !nonCompletableTimeLapseOpStepKeys.contains(operation.getGWorkOrderOperStepsPk())) {
-                            nonCompletableTimeLapseOpStepKeys.add(operation.getGWorkOrderOperStepsPk());
+                            NonCompletableOpStepBatchDTO nonCompletableOpStepBatchDTO = new NonCompletableOpStepBatchDTO();
+                            nonCompletableOpStepBatchDTO.setGworkOrderOperStepsPk(operation.getGWorkOrderOperStepsPk());
+                            nonCompletableOpStepBatchDTO.setBatchNumber(timeLapseOperationData.getBatchNumber());
+                            nonCompletableTimeLapseOpStepKeys.add(nonCompletableOpStepBatchDTO);
                         }
                     }
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 60FA06435CA622A1B0E1141D50818BCFC3FC146C525D78BE8DA7663964026427
+// LINT_TAG 8C0DF05F018ECE37F8E6D6931016285CED0DBCA4D4019971070D2F3C498080C4
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -16,13 +16,13 @@ public class TimeLapseWarningDataResponseDTO extends BaseDTO{
     private Date currentDate;
     
     private boolean showTimeLapseWarning;
-    private List<Long> nonCompletableTimeLapseOpStepKeys;
+    private List<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys;
 
-    public List<Long> getNonCompletableTimeLapseOpStepKeys() {
+    public List<NonCompletableOpStepBatchDTO> getNonCompletableTimeLapseOpStepKeys() {
         return nonCompletableTimeLapseOpStepKeys;
     }
 
-    public void setNonCompletableTimeLapseOpStepKeys(List<Long> nonCompletableTimeLapseOpStepKeys) {
+    public void setNonCompletableTimeLapseOpStepKeys(List<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys) {
         this.nonCompletableTimeLapseOpStepKeys = nonCompletableTimeLapseOpStepKeys;
     }
 

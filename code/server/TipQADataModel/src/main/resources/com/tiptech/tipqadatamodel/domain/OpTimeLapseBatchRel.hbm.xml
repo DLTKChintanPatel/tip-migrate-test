@@ -21,10 +21,10 @@
             <column name="OPERATION_TIME_LAPSE_DATA_PK" precision="10" scale="0" not-null="true" />
         </property>
         <property name="batchNumber" type="string">
-            <column name="BATCH_NUMBER" length="20" not-null="true"/>
+            <column name="BATCH_NUMBER" length="3" not-null="true"/>
         </property>
         <property name="OpCollectionBatchNumber" type="string">
-            <column name="OP_COLLECTION_BATCH_NUMBER" length="20" not-null="true"/>
+            <column name="OP_COLLECTION_BATCH_NUMBER" length="3" not-null="true"/>
         </property>
         <property name="snsn" type="long">
             <column name="SNSN" precision="10" scale="0" not-null="true" />
