@@ -164,6 +164,9 @@
         <property name="traceByReceiverNumber" type="string">
             <column length="1" name="TRACE_BY_RECEIVER_NUMBER" not-null="true"/>
         </property>
+        <property name="traceByShelfLife" type="string">
+            <column length="1" name="TRACE_BY_SHELF_LIFE" not-null="true"/>
+        </property>
         <property name="traceByUid" type="string">
             <column length="1" name="TRACE_BY_UID" not-null="true"/>
         </property>
