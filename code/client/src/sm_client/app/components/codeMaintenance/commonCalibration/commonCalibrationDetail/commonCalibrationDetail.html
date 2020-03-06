@@ -87,7 +87,7 @@
                         <div> -->
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.lotByLot" ></div> {{vm.vari[0].STANDARD_LOT}}</label> -->
                             <!-- <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmQuarterly" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].QUATERLY}}</label>
+                                    ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].QUARTERLY}}</label>
                         </div>
                     </div>
                 </div>
@@ -139,7 +139,7 @@
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.lotByLot" ></div> {{vm.vari[0].STANDARD_LOT}}</label> -->
                             <label><input type="checkbox" ng-model="vm.critRecord.appliesToPmQuarterly" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"
-                                    ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].QUATERLY}}</label>
+                                    ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].QUARTERLY}}</label>
                         </div>
                     </div>
                 </div>
@@ -193,8 +193,8 @@
             <div class="row margin-btn-rows">
                 <div class="col-sm-6" style="height:58px;">
                     <label>{{ vm.vari[0].VISIBLE_ATTACHMENT }}</label><span ng-show="vm.isRequired" class="required">*</span>
-                    <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings"
-                        save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.isScreenReadOnly"></attachmentbar>
+                    <attachmentbar id="viewTemplateToolbar" class="dropdown" settings="vm.visibleAttachmentSettings"
+                        save-parent="vm.visibleAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.isScreenReadOnly"></attachmentbar>
                 </div>
             </div>
         </div>

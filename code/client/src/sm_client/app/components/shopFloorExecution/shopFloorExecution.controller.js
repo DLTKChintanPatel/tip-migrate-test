@@ -1,4 +1,4 @@
-// LINT_TAG E24331809487F070F76A9DBEB5A2CEFE13517A7616699468912BA226E0293E0
+// LINT_TAG 733AEB2BEBE00E54B3AF69C3F9AB50E60B281D1DD134171982864DCC855BC7F1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -312,16 +312,16 @@ class ShopFloorExecutionController extends ComponentController {
                 && this.$state.current.name.includes("app.shopfloorexecution")) {
                 let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
 
-                if (data.forWOInst) {
-                    if (data.forApprStatus) {
-                        message = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
-                    } else {
-                        message = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE;
-                    }
-                    message = message.replace('%step%', data.operationStep);
-                } else if (data.forApprStatus) {
-                    message = this.vari[0].WO_CHANGED_NOTIFICATION_MESSAGE;
-                }
+                // if (data.forWOInst) {
+                //     if (data.forApprStatus) {
+                //         message = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
+                //     } else {
+                //         message = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE;
+                //     }
+                //     message = message.replace('%step%', data.operationStep);
+                // } else if (data.forApprStatus) {
+                //     message = this.vari[0].WO_CHANGED_NOTIFICATION_MESSAGE;
+                // }
                 message = message.replace('%wo%', data.workOrder);
                 message = message.replace('%loginid%', data.loginId);
                 message = message.replace('%fname%', data.firstName);
@@ -6459,7 +6459,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     openAssetNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
-        openAssetNumberFindForm(this);
+        openAssetNumberFindForm(this, null, null, null, true);
     }
 
     assetNumberFindFormGridClickOK(data) {
