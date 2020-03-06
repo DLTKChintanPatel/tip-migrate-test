@@ -1,4 +1,4 @@
-// LINT_TAG 5E78F70B9930652FA9454E3EF235BD9AA888922F338A12EEB2C2E5C5ABBFA426
+// LINT_TAG DE651AE9732CC0F0AB25437B73748C2E38E8BC5684278CB3DAA2441C3BADB32A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.GWarehouseToItemRelDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -252,8 +253,6 @@ import java.util.Objects;
 import java.util.stream.Stream;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
@@ -575,6 +574,9 @@ public class InterfaceToTipQaDataService {
     
     @Autowired
     private SnUpperLevelDAO snUpperLevelDAO;
+
+    @Autowired
+    private GtCalRecordDAO gtCalRecordDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -6436,7 +6438,10 @@ public class InterfaceToTipQaDataService {
                 return;
             }
             GtProcessResponseDTO saveUpdateResponse = gageAndToolService.saveUpdateGtProcess(agentCalItem);
-            if(!StringHelper.isNullorEmpty(saveUpdateResponse.getMessage())){
+            if(StringHelper.isNullorEmpty(saveUpdateResponse.getMessage())){
+                setAgentFieldsInGtCal(stgCalRecord, saveUpdateResponse.getGtCalRecord());
+            }
+            else{
                 errorMessage = processErrorInAgentOperation(PropertyUtil.getString(saveUpdateResponse.getMessage()), null, "InterfaceToTipQaDataService", agentInfo, logs, logId);
             }
         }
@@ -6458,6 +6463,13 @@ public class InterfaceToTipQaDataService {
             return PropertyUtil.getString("GT_CALIBRATION_ALREADY_INITIATED").replace("%s", stgCalRecord.getToolNum());
         }
         return "Success";
+    }
+
+    private void setAgentFieldsInGtCal(StgGtCalRecord stgCalRecord, GtCalRecord gtCalRecord){
+        gtCalRecord.setHostLastImportDate(stgCalRecord.getHostLastImportDate());
+        gtCalRecord.setHostMrpType(stgCalRecord.getHostMrpType());
+        gtCalRecord.setHostOrganization(StringHelper.isNullorEmpty(stgCalRecord.getHostOrganization()) ? null : stgCalRecord.getHostOrganization());
+        gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord);
     }
     
     private String processErrorInAgentOperation(String errorMessage, Exception e, String fileName, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId) {
