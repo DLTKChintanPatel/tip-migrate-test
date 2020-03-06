@@ -1,0 +1,18 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2020
+    mods by: Enosis
+       date: 03/06/2020
+   versions: web
+      issue: TQ-1634
+       desc: Make STG_SN_CONFIG_ID column as identity column in STG_SN_CONFIG table
+*/
+
+
+ALTER TABLE STG_SN_CONFIG DROP CONSTRAINT STG_SN_CONFIG_PK;
+​
+ALTER TABLE STG_SN_CONFIG DROP COLUMN STG_SN_CONFIG_ID;
+​
+ALTER TABLE STG_SN_CONFIG ADD STG_SN_CONFIG_ID NUMERIC(10, 0) IDENTITY(1,1) NOT NULL;
+​
+ALTER TABLE STG_SN_CONFIG ADD CONSTRAINT STG_SN_CONFIG_PK PRIMARY KEY (STG_SN_CONFIG_ID);
