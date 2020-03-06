@@ -9728,4 +9728,5 @@ GT_CALIBRATION_ALREADY_INITIATED = Calibration is already started for this Tool 
 SN_CONFIG = SNConfig
 SN_TRANS_STAMP = SN TRANS STAMP
 THE_WORKING_QUANTITY_CAN_NOT_BE_ZERO = The Working Quantity cannot be zero
+APPLY_CHANGES_AS_REVISION = Apply changes as revision.
 

@@ -1,4 +1,4 @@
-// LINT_TAG 1560E576CDE56D4739EA24D07D37F74BF2784CFBA4B05479084670BC335C68CD
+// LINT_TAG 41660D711030FD7D6403109BF4E5364EEF061144A840F0D0AC871F1751F6C9BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1992,8 +1992,8 @@ public class InterfaceService {
                 case "NC":
                     List<StgNcHeader> stgNcHeaderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgNcHeader.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     List<Long> headerIds = stgNcHeaderData.stream().map(StgNcHeader::getHeaderId).collect(Collectors.toList());
-                    List<StgNcDetail> stgNcDetailData = stgNonconformDAO.getStgDetails(headerIds);
-                    List<StgNcSerial> stgNcSerialData = stgNonconformDAO.getStgSerials(headerIds);
+                    List<StgNcDetail> stgNcDetailData = headerIds.size() > 0 ? stgNonconformDAO.getStgDetails(headerIds) : new ArrayList<>();
+                    List<StgNcSerial> stgNcSerialData = headerIds.size() > 0 ? stgNonconformDAO.getStgSerials(headerIds) : new ArrayList<>();
                     gridResults.setStgNcHeaderData(stgNcHeaderData);
                     gridResults.setStgNcDetailData(stgNcDetailData);
                     gridResults.setStgNcSerialData(stgNcSerialData);
