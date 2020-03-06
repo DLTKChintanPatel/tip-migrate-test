@@ -1,4 +1,4 @@
-// LINT_TAG 9960DFE4595C46D8FD482E7328910563BA2C3A71BBF64B8DA68A528A415C6004
+// LINT_TAG 8DDE02BA297D95D11AE181BB37FC315CE6D3A22AF93DF949031B1520AFB3D93E
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -231,6 +231,11 @@ class maintainenceController extends configurationInterface {
                 break;
             case "SNConfig":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnConfigData ? agentGridData.stgSnConfigData : [];
+                break;
+            case "NC":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgNcHeaderData || [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgNcDetailData || [];
+                this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgNcSerialData || [];
                 break;
             default:
                 break;
@@ -697,6 +702,29 @@ class maintainenceController extends configurationInterface {
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].SN_CONFIG;
                 break;
+            case "NC":
+                agent = {
+                    "grid": "ncHeader"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].HEADER;
+                agent = {
+                    "grid": "ncDetail"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].DETAIL;
+                agent = {
+                    "grid": "ncSerial"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].SERIAL_NUMBER;
+                break;
             default:
                 break;
         }
@@ -854,6 +882,11 @@ class maintainenceController extends configurationInterface {
                 break;
             case "SNConfig":
                 saveRequest.stgSnConfigData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "NC":
+                saveRequest.stgNcHeaderData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgNcDetailData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgNcSerialData = toBeSavedOrUpdatedRows[2];
                 break;
             default:
                 break;

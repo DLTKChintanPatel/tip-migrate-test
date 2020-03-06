@@ -1,4 +1,4 @@
-// LINT_TAG 6C2BB10D863E7F4CFBA4D4CDEC28783C9260283B5E9FA8A3B4E8AF4D8672A9A4
+// LINT_TAG 62E3C16A5472079C9E2C6A07C80CFE09850E8DA0DA1E995F37B58DB2C2B9DD40
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -59,7 +59,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         });
 
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
-            if (this.domain.routeRecordEdited) {
+            if (this.opRecordedEdited || this.recordEdited) {
                 event.preventDefault();
                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                 angular.element('#generalRoutingOpWarningModal').modal('show');
