@@ -59,7 +59,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         });
 
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
-            if (this.domain.routeRecordEdited) {
+            if (this.opRecordedEdited || this.recordEdited) {
                 event.preventDefault();
                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                 angular.element('#generalRoutingOpWarningModal').modal('show');

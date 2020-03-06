@@ -1032,6 +1032,33 @@ class mdRoutingOpStepController extends mdRoutingController {
             this.opRecordedEdited = true;
         }
     }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.opRecordedEdited || this.domain.applyOrCancelShow) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element('#warningMess').modal('show');
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info("unloadHandler");
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 }
 
 export default mdRoutingOpStepController;
