@@ -1,4 +1,4 @@
-// LINT_TAG DEE613F15F98DB2A1C1FD34DC17E02B1C61888B100E0E7CA9092E52B60CBA749
+// LINT_TAG 56787784D0C4AA1BBC8CCEE94AD8BE512BCB722207867C8FA73BFEE8227E3434
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,20 +6,17 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.CurrentDateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import javax.servlet.ServletContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -44,9 +41,6 @@ public class UtilService {
     
     @Autowired
     private DateUtils dateUtils;
-    
-    @Autowired
-    private ServletContext context;
        
     public String loginOrGroup(String name, String bu) {
         if ( name == null ) {
@@ -105,16 +99,6 @@ public class UtilService {
     public CurrentDateResponseDTO getCurrentDbDate() throws SQLException{
         CurrentDateResponseDTO response = new CurrentDateResponseDTO();
         response.setCurrentDate(dateUtils.getCurrentDBDate());
-        return response;
-    }
-    
-    public String getErrorMessage(String errorKey) throws Exception {
-        String response = errorKey;
-        ArrayNode languageArrayNode = (ArrayNode)PropertyUtil.getAllPropertyObjectsAsJSON(context.getRealPath(""), "en_US");
-        if(languageArrayNode.get(0) != null && languageArrayNode.get(0).findValue(errorKey) != null) {
-            response = languageArrayNode.get(0).findValue(errorKey).asText();
-        }
-
         return response;
     }
 }

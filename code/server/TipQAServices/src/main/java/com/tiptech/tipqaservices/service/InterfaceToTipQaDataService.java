@@ -1,4 +1,4 @@
-// LINT_TAG DE651AE9732CC0F0AB25437B73748C2E38E8BC5684278CB3DAA2441C3BADB32A
+// LINT_TAG B4868AF94722F53132625089A7059D5D5A3D1299EF4DEB5F977EAD43F770C9ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -550,9 +550,6 @@ public class InterfaceToTipQaDataService {
     
     @Autowired
     private ReceivingInspectionCodeMaintenanceService receivingInspectionCodeMaintenanceService;
-    
-    @Autowired
-    private UtilService utilService;
     
     @Autowired
     private StgGtCalRecordDAO stgGtCalRecordDAO;
@@ -6311,7 +6308,7 @@ public class InterfaceToTipQaDataService {
             try {
                 SaveIpCriteriaRequestDTO responseDTO = inspectionService.saveIpCriteriaForMaintenanceScreen(requestDTO, true);
                 if(!StringHelper.isNullorEmpty(responseDTO.getMessage())) {
-                    response.setMessage(utilService.getErrorMessage(responseDTO.getMessage()));
+                    response.setMessage(PropertyUtil.getString(responseDTO.getMessage()));
                     response.setData(false);
                     logger.error(responseDTO.getMessage());
                 }
@@ -6364,7 +6361,7 @@ public class InterfaceToTipQaDataService {
             try {
                 SaveDeleteRiSpecCritRequestDTO responseDTO = receivingInspectionCodeMaintenanceService.saveUpdateDeleteRiSpecCriteria(requestDTO, true);
                 if(!StringHelper.isNullorEmpty(responseDTO.getMessage())) {
-                    response.setMessage(utilService.getErrorMessage(responseDTO.getMessage()));
+                    response.setMessage(PropertyUtil.getString(responseDTO.getMessage()));
                     response.setData(false);
                     logger.error(responseDTO.getMessage());
                 }
