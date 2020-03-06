@@ -1,4 +1,4 @@
-// LINT_TAG 9FCBA4A59BEEB6C0F4B5414A476FD2D27BFBB981882A057E56D244B910C7F6E4
+// LINT_TAG C510715F0C938A3122B4824D52F2AC8D3AC3447877B605BCAD0C3A8A1BD2DC61
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class SnCustDataCalcHistDTO {
     private String customDataCalc;
     private long snsn;
     private String moduleName;
+    private String batchNumber;
 
     public void setSnCustDataCalcHistPk(long snCustDataCalcHistPk) {
         this.snCustDataCalcHistPk = snCustDataCalcHistPk;
@@ -114,5 +115,13 @@ public class SnCustDataCalcHistDTO {
 
     public String getModuleName() {
         return moduleName;
+    }
+    
+    public String getBatchNumber() {
+        return batchNumber;
+    }
+
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
     }
 }

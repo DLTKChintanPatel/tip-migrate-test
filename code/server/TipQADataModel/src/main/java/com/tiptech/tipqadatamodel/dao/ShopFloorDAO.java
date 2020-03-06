@@ -1,4 +1,4 @@
-// LINT_TAG 330FD87B4F04E3653A5D78F79FB6DEF5B820B526BAD50A067175CAA271BD5555
+// LINT_TAG CEAAF4666A82C19E2C0999E9E557E506105C1F7CC536E9A9C6E8B0D748B846F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,10 @@ import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist;
+import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
@@ -2109,5 +2113,100 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         return isSuccess;
+    }
+    
+    public List<SfeBatchRecords> getBatchRecordsBySnsn(long snsn, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(SfeBatchRecords.class, conditions, session);
+    }
+    
+    public List<SfeBatchToSerialNums> getSerialNumbersListPerBatch(long batchRecordPk) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "sfeBatchRecordsPk", batchRecordPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        return queryList(SfeBatchToSerialNums.class, conditions, session);
+    } 
+    
+    public void updateOrSaveSfeBatchRecords(SfeBatchRecords sfeBatchRecord, boolean isNew, List<SfeBatchToSerialNums> relationsToSave, OpTimeLapseBatchRel timeLapsebatchRelToSave) throws  Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew) {
+                session.save(sfeBatchRecord);
+            } else {
+                session.update(sfeBatchRecord);
+            }
+            SfeBatchRecordsHist batchRecordHist = new SfeBatchRecordsHist();
+            BeanUtils.copyProperties(sfeBatchRecord, batchRecordHist);
+            session.save(batchRecordHist);
+            if(relationsToSave != null && relationsToSave.size() > 0) {
+                for(SfeBatchToSerialNums relation : relationsToSave) {
+                    if(isNew) {
+                        relation.setSfeBatchRecordsPk(sfeBatchRecord.getSfeBatchRecordsPk());
+                    }
+                    session.saveOrUpdate(relation);
+                }
+            }
+            if (timeLapsebatchRelToSave != null) {
+                session.saveOrUpdate(timeLapsebatchRelToSave);
+            }
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+    }
+
+    public OpTimeLapseBatchRel getOpTimeLapseBatchRelByTimeLapseBatch(long operationTimeLapseDataPk, String batchNumber, long snsn) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationTimeLapseDataPk", operationTimeLapseDataPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        return querySingle(session, OpTimeLapseBatchRel.class, conditions);
+    }
+    
+    public SfeBatchRecords getBatchRecordBySerialPkAndSnsn (long gSerialAssignPk, long snsn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("Select A.*\n");
+        sql.append("FROM SFE_BATCH_RECORDS A\n");
+        sql.append("JOIN SFE_BATCH_TO_SERIAL_NUMS B \n");
+        sql.append("ON A.SFE_BATCH_RECORDS_PK = B.SFE_BATCH_RECORDS_PK\n");
+        sql.append("Where B.G_SERIAL_ASSIGN_PK = :gSerialAssignPk \n");
+        sql.append("AND A.SNSN = :snsn\n");
+        sql.append("AND A.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND B.R_STATUS = 'A' \n");
+        
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("gSerialAssignPk", gSerialAssignPk);
+        query.setParameter("snsn", snsn);
+        query.setParameter("businessUnit", businessUnit);
+        
+        query.addEntity(SfeBatchRecords.class);
+        return (SfeBatchRecords) query.uniqueResult();
+    }
+    
+    public SfeBatchRecords getBatchRecordByBatchNumberAndSnsn (String batchNumber, long snsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(session, SfeBatchRecords.class, conditions);
     }
 }

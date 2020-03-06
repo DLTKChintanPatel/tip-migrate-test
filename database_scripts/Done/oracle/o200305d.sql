@@ -1,4 +1,4 @@
-*
+/*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Paul K.

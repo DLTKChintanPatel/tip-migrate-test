@@ -1,4 +1,4 @@
-// LINT_TAG D4DC1E4E1C3BD5F02722FBBF3289DF206BE83752146A3EAAED09B792DAED0DDA
+// LINT_TAG 8F4BAACF5F79172964FE1CD615D1703CADF9F9B189062CECA4D9182CD9D5B60D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -101,6 +101,7 @@ public class SnTransHist  extends DomainBase {
      protected String workShift;
      protected String supervisor;
      protected Long commentsMtsn; 
+     protected String batchNumber;
      
      // Non Db fields
      protected String commentText;
@@ -205,7 +206,7 @@ public class SnTransHist  extends DomainBase {
        this.opcodeRevision = opcodeRevision;
     }
 
-    public SnTransHist(long snTransHistPk, String serialnum, String partNumber, String operation, Date opdatetime, String operator, String defectnum, String component, String designate, String compvend, Long transHistMtsn, String operresp, Long queTimeHrs, String retestInsp, Long defectQty, Long ncsn, long snsn, Long failureSn, Long failureGrouping, Long failureParent, Long essSetNumber, Long essSetPosition, Long essOccuranceNum, Long essSessionSn, Date essTestdate, String dpmCounted, Long attachmentGrp, long defectPopupSn, String businessUnit, String partRev, String RStatus, String workOrder, String prevWorkOrder, String ncnumber, String ncLetter, Long lineQty, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, long revision, String whoModified, Date dateModified, String isTextRevised, String isAttachmentRevised, String snPopupType, Long customPopRevision, String storedUid, String rawUid, String concatenatedUid, Long stepOrder, String heatCode, String siteCode, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String traceCode, Long nextOperationStepOrder, String locateCode, String factoryCode, String nextOperation, String inspectPartRevision, Long stepOrderSub, Long nextOperationStepOrderSub, String reworkStep, String uidConfirmed, Date dateUidConfirmed, String whoUidConfirmed, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision, Long overrideAttachmentGrp, String overrideBy, Long overrideMtsn) {
+    public SnTransHist(long snTransHistPk, String serialnum, String partNumber, String operation, Date opdatetime, String operator, String defectnum, String component, String designate, String compvend, Long transHistMtsn, String operresp, Long queTimeHrs, String retestInsp, Long defectQty, Long ncsn, long snsn, Long failureSn, Long failureGrouping, Long failureParent, Long essSetNumber, Long essSetPosition, Long essOccuranceNum, Long essSessionSn, Date essTestdate, String dpmCounted, Long attachmentGrp, long defectPopupSn, String businessUnit, String partRev, String RStatus, String workOrder, String prevWorkOrder, String ncnumber, String ncLetter, Long lineQty, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, long revision, String whoModified, Date dateModified, String isTextRevised, String isAttachmentRevised, String snPopupType, Long customPopRevision, String storedUid, String rawUid, String concatenatedUid, Long stepOrder, String heatCode, String siteCode, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String traceCode, Long nextOperationStepOrder, String locateCode, String factoryCode, String nextOperation, String inspectPartRevision, Long stepOrderSub, Long nextOperationStepOrderSub, String reworkStep, String uidConfirmed, Date dateUidConfirmed, String whoUidConfirmed, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision, Long overrideAttachmentGrp, String overrideBy, Long overrideMtsn, String batchNumber) {
         this.snTransHistPk = snTransHistPk;
         this.serialnum = serialnum;
         this.partNumber = partNumber;
@@ -283,6 +284,7 @@ public class SnTransHist  extends DomainBase {
         this.overrideAttachmentGrp = overrideAttachmentGrp;
         this.overrideBy = overrideBy;
         this.overrideMtsn = overrideMtsn;
+        this.batchNumber = batchNumber;
     }
     
     
@@ -868,5 +870,13 @@ public class SnTransHist  extends DomainBase {
 
     public void setCommentsMtsn(Long commentsMtsn) {
         this.commentsMtsn = commentsMtsn;
+    }
+    
+    public String getBatchNumber() {
+        return batchNumber;
+    }
+
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
     }
 }

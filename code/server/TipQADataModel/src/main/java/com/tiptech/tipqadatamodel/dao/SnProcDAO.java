@@ -1,4 +1,4 @@
-// LINT_TAG 1B2919A21C364F7969B4B3460794A8DB9762762158B11434775895DBED5CB5BA
+// LINT_TAG 14680CE6FF08F1ED06F2F9622F736448EE9539DCA80468755E1D90094D8C8E34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -243,7 +243,7 @@ public class SnProcDAO extends BaseDAO {
         return savedCurr;
     }
 
-    public SnTransSnDTO saveSnTransCurr ( SnTransCurr snTransCurr, SnProcRequestDTO aRequest ) throws Exception {
+    public SnTransSnDTO saveSnTransCurrWithBatch ( SnTransCurr snTransCurr, SnProcRequestDTO aRequest, String batchNumber) throws Exception {
         SnTransSnDTO response = new SnTransSnDTO();
         Session session = sessionFactory.getCurrentSession();
         ZNextId zNextId = null;
@@ -283,6 +283,7 @@ public class SnProcDAO extends BaseDAO {
             snTransHist.setPartRev( snTransCurr.getPartRevision() );
             snTransHist.setDefectnum( "0" );
             snTransHist.setRetestInsp( snTransCurr.getReworkStep() );
+            snTransHist.setBatchNumber(batchNumber);
             
             if(aRequest != null){
                 snTransHist.setOperation(aRequest.getOperationCode());
@@ -996,7 +997,7 @@ public class SnProcDAO extends BaseDAO {
                 snTransCurrRecord.setNextOperation( "" );
                 snTransCurrRecord.setNextOperationStepOrder( 0L );
                 snTransCurrRecord.setNextOperationStepOrderSub( 0L );
-                saveSnTransCurr( snTransCurrRecord, null );
+                saveSnTransCurrWithBatch( snTransCurrRecord, null, null );
             }
 
             tx.commit();
@@ -1096,7 +1097,7 @@ public class SnProcDAO extends BaseDAO {
                         snTransCurrRecord.setOperresp(loginId);
                         snTransCurrRecord.setWorkShift(workShift);
                     }
-                    saveSnTransCurr( snTransCurrRecord, null );
+                    saveSnTransCurrWithBatch( snTransCurrRecord, null, null );
 
                     //get SN_UPPER_LEVEL TRANSACTION
                     SnUpperLevel originalSnUpper = itemDAO.getPnBySnUpperLevel( businessUnit, gSerialAssign.getSerialnum() );
@@ -1160,7 +1161,7 @@ public class SnProcDAO extends BaseDAO {
                     snTransCurr.setNextOperation( "NOOP FOUND" );
                     snTransCurr.setNextOperationStepOrder( 0L );
                     snTransCurr.setNextOperationStepOrderSub( 0L );
-                    saveSnTransCurr( snTransCurr , null );
+                    saveSnTransCurrWithBatch( snTransCurr , null, null );
                 }
             }
             tx.commit();
@@ -2002,13 +2003,13 @@ public class SnProcDAO extends BaseDAO {
         aRequest.setTransHistMtsn(mtsn);
         try {
             //Save snTransCurr, snTransCurrAudit and snTransHist
-            responseDTO = this.saveSnTransCurr(snTransCurr, aRequest );
+            responseDTO = this.saveSnTransCurrWithBatch(snTransCurr, aRequest, null );
         } catch (Throwable e) {
             e.printStackTrace();
             Exception exception = new Exception(e);
             throw exception;
         }
-        //ANP 8/14/2018: Commented below lines because we save snTransHist in saveSnTransCurr() function.
+        //ANP 8/14/2018: Commented below lines because we save snTransHist in saveSnTransCurrWithBatch() function.
         //currentSnsn = responseDTO.getSnTransCurrSn();
         //responseDTO.setSnTransHistSn(saveTransHist(currentSnsn, snTransCurr, aRequest));
         

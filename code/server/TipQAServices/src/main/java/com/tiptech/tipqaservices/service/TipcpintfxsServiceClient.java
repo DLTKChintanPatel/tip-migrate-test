@@ -1,8 +1,12 @@
-// LINT_TAG 4201D7A498A02A8F6120CDAC86A09C9CE62F97C19C23A8EE1AED3E6CFEE03684
+// LINT_TAG AE7596C2A2641333B54347F857FB28E2AA183C31B5CD8B1A9A0935E05DFCDFC4
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Tipqapcmcomp;
+import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.TipqapcmcompResponse;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Vendapproval;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.VendapprovalResponse;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Tipqaasl;
@@ -15,6 +19,12 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+@SuppressWarnings("DuplicatedCode")
 @Service(value = "TipcpintfxsServiceClient")
 @Scope("singleton")
 public class TipcpintfxsServiceClient extends BaseSOAPClient {
@@ -25,6 +35,9 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
     
     @Autowired
     Jaxb2Marshaller marshaller;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     public TipcpintfxsServiceClientBaseResponseDTO updateVendorApproval(String vendorId, String status, String companyId, AgentInfoDTO agentInfo) {
         TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
@@ -68,6 +81,26 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         }
         return response;
     }
+
+    public TipcpintfxsServiceClientBaseResponseDTO testSoapConnection(String companyId, String systemName, String vendorId, AgentInfoDTO agentInfo) {
+        TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
+        Vendapproval request = new Vendapproval();
+        QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
+        request.setCompanyId(companyId);
+        request.setSystemName(systemName);
+
+        request.setDocument(processXMLStringForDocumentOfTestSoapConnection(vendorId));
+        VendapprovalResponse vendaResponse = (VendapprovalResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+                request,
+                marshaller,
+                deltekOptions.wSTokenUsername,
+                deltekOptions.wSTokenPassword);
+        if(vendaResponse != null) {
+            response = new TipcpintfxsServiceClientBaseResponseDTO(vendaResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        }
+        return response;
+    }
+
 
     private String formatTipVendStatusForDeltek(String status) {
         if("A".equals(status)) {
@@ -121,6 +154,91 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         xml = xml.replaceAll("%PREF_VEND_CD_VALUE%", prefVendCdValue);
         xml = xml.replaceAll("%VEND_ID_VALUE%", vendId);
         xml = xml.replaceAll("%TRANS_TYPE_VALUE%", transType);
+        return xml;
+    }
+
+    private String processXMLStringForDocumentOfTestSoapConnection(String vendId) {
+        String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                + "   <vendapproval xmlns=\"http://www.deltek.com/enterprise/integration/vendapproval\">"
+                + "       <CPMVEND_VEND keys=\"VEND_ID\" tranType=\"SELECT\">"
+                + "           <VEND_ID>%VEND_ID_VALUE%</VEND_ID>"
+                + "       </CPMVEND_VEND>"
+                + "   </vendapproval>";
+        xml = xml.replaceAll("%VEND_ID_VALUE%", vendId);
+        return xml;
+    }
+
+    public TipcpintfxsServiceClientBaseResponseDTO updateManufacturing(GHostTrans manufacturingRecord, AgentInfoDTO agentInfo) throws SQLException {
+        QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
+        TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
+
+        Tipqapcmcomp request = new Tipqapcmcomp();
+        request.setSystemName(deltekOptions.deltekSystem);
+        request.setCompanyId(manufacturingRecord.getHostOrganization());
+        request.setDocument(processXMLStringForDocumentOfManufacturingInsert(manufacturingRecord));
+
+        log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
+        TipqapcmcompResponse ManufacResponse = (TipqapcmcompResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+                request,
+                marshaller,
+                deltekOptions.wSTokenUsername,
+                deltekOptions.wSTokenPassword);
+        if(ManufacResponse != null) {
+            response = new TipcpintfxsServiceClientBaseResponseDTO(ManufacResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        }
+        return response;
+    }
+
+    private String processXMLStringForDocumentOfManufacturingInsert(GHostTrans manufacturingRecord) throws SQLException {
+        String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                    + "<tipqapcmcomp xmlns=\"http://www.deltek.com/enterprise/integration/tipqapcmcomp\">"
+                    + "   <PCMSFR_MOROUTLNCOMPL_HDR tranType=\"INSERT\">"
+                    + "      <MO_ID>%MO_ID_VAL%</MO_ID>"
+                    + "      <OP_ID>%OP_ID_VAL%</OP_ID>"
+                    + "      <MO_OPER_ALT_NO>0</MO_OPER_ALT_NO>"
+                    + "      <MO_OPER_SEQ_NO>%MO_OPER_SEQ_NO_VAL%</MO_OPER_SEQ_NO>"
+                    + "      <MO_OPER_STEP_NO>%MO_OPER_STEP_NO%</MO_OPER_STEP_NO>"
+                    + "      <TRANS_DT>%TRANS_DT_VAL%</TRANS_DT>"
+                    + "      <COMPLETION_DT>%COMPLETION_DT_VAL%</COMPLETION_DT>"
+                    + "      <COMPL_QTY>%COMPL_QTY_VAL%</COMPL_QTY>"
+                    + "      <PCMSFR_MAINHDR tranType=\"UPDATE\">"
+                    + "         <EMPL_ID>%EMPL_ID_VALUE%</EMPL_ID>"
+                    + "      </PCMSFR_MAINHDR>"
+                    + "   </PCMSFR_MOROUTLNCOMPL_HDR>"
+                    + "</tipqapcmcomp>";
+
+        String qaOrderNumber = manufacturingRecord.getQaOrderNumber();
+        String operationCode = manufacturingRecord.getOperationCode();
+        String operationStatus = manufacturingRecord.getOperationStatus();
+        Long stepOrder = manufacturingRecord.getStepOrder();
+        Long stepOrderSub = manufacturingRecord.getStepOrderSub();
+        BigDecimal hostQtyAccepted = manufacturingRecord.getQtyAccepted();
+        String personnelId = manufacturingRecord.getPersonnelId();
+
+
+        xml = xml.replaceAll("%MO_ID_VAL%", qaOrderNumber);
+        xml = xml.replaceAll("%OP_ID_VAL%", operationCode == null ? "" : operationCode);
+        xml = xml.replaceAll("%MO_OPER_SEQ_NO_VAL%", stepOrder == null ? "0" : String.valueOf(stepOrder));
+        xml = xml.replaceAll("%MO_OPER_STEP_NO%", stepOrderSub == null ? "0" : String.valueOf(stepOrderSub));
+
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.S");
+        Date currentDate = dateUtils.getCurrentDBDate();
+
+        String transDate = sdf.format(currentDate);
+        xml = xml.replaceAll("%TRANS_DT_VAL%", transDate);
+        if (operationStatus != null && operationStatus.equals("C")) {
+            Date compDate = manufacturingRecord.getDateCompleted();
+            if (compDate == null) {
+                compDate = currentDate;
+            }
+            String completionDate = sdf.format(compDate);
+            xml = xml.replaceAll("%COMPLETION_DT_VAL%", completionDate);
+        } else {
+            xml = xml.replaceAll("%COMPLETION_DT_VAL%", sdf.format(currentDate));
+        }
+
+        xml = xml.replaceAll("%COMPL_QTY_VAL%", hostQtyAccepted == null ? "0" : String.valueOf(hostQtyAccepted));
+        xml = xml.replaceAll("%EMPL_ID_VALUE%", personnelId == null ? "" : personnelId);
         return xml;
     }
 }
