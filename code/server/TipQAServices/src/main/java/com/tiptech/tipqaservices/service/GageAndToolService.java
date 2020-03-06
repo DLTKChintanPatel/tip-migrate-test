@@ -3030,7 +3030,7 @@ public class GageAndToolService {
     public GtProcessResponseDTO saveUpdateGtProcess(SaveUpdateGtProcessRequestDTO req) throws Exception {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getAssetNumber());
-        boolean isFromInterface = req.getProcessInit().isFromInterface();
+        boolean isFromInterface = (req.getProcessInit() != null && req.getProcessInit().isFromInterface());
         List<String> businessUnitList = new ArrayList<>();
         if(isFromInterface){
             // UserInfo not available in agent
