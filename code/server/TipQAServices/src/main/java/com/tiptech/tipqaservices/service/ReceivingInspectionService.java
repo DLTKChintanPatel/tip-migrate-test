@@ -1,4 +1,4 @@
-// LINT_TAG 9E9A2732C1840E5BC4B24DDA81863C0C9BB86AE89D54022A06100F81C8E6EB9F
+// LINT_TAG 8EB4EB8D838B8DDA35E52E89A322736B978492EF75DB6C9A19C0FDEF9413D9D0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3084,7 +3084,7 @@ public class ReceivingInspectionService {
         }
     }
 
-    private Map<String, String[]> validateRiRecord(Session session, RiRecord rec, RiSetup riSetup, boolean isNew, List<String> warningsAccepted, boolean isFromNC) throws Throwable {
+    private Map<String, String[]> validateRiRecord(Session session, RiRecord rec, RiSetup riSetup, List<String> warningsAccepted, boolean isFromNC) throws Throwable {
 
         
         ResultAndMessage resultPair;
@@ -3170,13 +3170,13 @@ public class ReceivingInspectionService {
             
             if(isFromNC && !isNullorEmpty(resultPair.getMessage())){
                 String message = resultPair.getMessage();
-                if(message.equals("NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE")){
+                if("NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE".equals(message)){
                     resultPair.setMessage("NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE_RI_COMPLETE");
-                } else if (message.equals("NO_CURRENT_PART_REVISION_IS_AVAILABLE")){
+                } else if ("NO_CURRENT_PART_REVISION_IS_AVAILABLE".equals(message)){
                     resultPair.setMessage("NO_CURRENT_PART_REVISION_IS_AVAILABLE_RI_COMPLETE");
-                } else if (message.equals("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE")){
+                } else if ("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE".equals(message)){
                     resultPair.setMessage("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE_RI_COMPLETE");
-                } else if (message.equals("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION")){
+                } else if ("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION".equals(message) ){
                     resultPair.setMessage("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_RI_COMPLETE");
                 } 
             }
@@ -3253,7 +3253,7 @@ public class ReceivingInspectionService {
         }
 
         String message = "";
-        Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, isNew, dto.getUserAcceptedWarnings(), false);
+        Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false);
         if(fails.size() > 0) {
             String tempMessage = new ObjectMapper().writeValueAsString(fails);
             message = tempMessage.trim();
@@ -4574,7 +4574,7 @@ public class ReceivingInspectionService {
         boolean isFromNC = !isNull(req.getIsFromNC()) && req.getIsFromNC();
         List<String> acceptedWarnings = req.getUserAcceptedWarnings();
         boolean userAcceptedAllWarning = !isNull(req.getUserAcceptedAllWarnings()) && req.getUserAcceptedAllWarnings();
-        Map<String, String[]> fails = userAcceptedAllWarning ? new HashMap(): validateRiRecord(session, riRecord, riSetup, false, acceptedWarnings, isFromNC);
+        Map<String, String[]> fails = userAcceptedAllWarning ? new HashMap(): validateRiRecord(session, riRecord, riSetup, acceptedWarnings, isFromNC);
         List<GOperationStatus> opStatList = null;
         Map<String, GOperationStatus> opStatMap = null;
         List<RiResult> resList = null;
@@ -5833,7 +5833,7 @@ public class ReceivingInspectionService {
                     }
                 }
             } else {
-                 Map<Long, RiTransactDTO> olRiTransactByPk = olRiTransactList.stream().collect(Collectors.toMap(RiTransactDTO::getRiTransactPk, Function.identity()));
+                 Map<Long, RiTransactDTO> olRiTransactByPk = olRiTransactList.stream().collect(toMap(RiTransactDTO::getRiTransactPk, Function.identity()));
                  for (RiTransact riTransact : transactList) {
                     BigDecimal qtySn = !isNull(riTransact.getQtySn()) ? riTransact.getQtySn() : BigDecimal.ZERO;
                     String newDisposition = !isNullorEmpty(riTransact.getAction()) ? riTransact.getAction() : "";
@@ -5905,10 +5905,8 @@ public class ReceivingInspectionService {
         }
         
         //If we are not inserting record in G_HOST_TRANS then do not need to insert in G_HOST_TRANS_DISP (SendOnlyCompletedReceiver is only applicable for oracle)
-        if (isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu)) {
-            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
-                return;
-            } 
+        if (isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu) && !"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
+            return;
         }
         
         GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
@@ -6022,7 +6020,7 @@ public class ReceivingInspectionService {
         String[] propertiesToIgnore = new String[] { "hostPoKey", "lineNumber", "useInvtAbbrv", "origLotQty" };
         copyProperties( riRecord, gHostTrans, propertiesToIgnore );
         logger.log( Level.DEBUG, "set gHostTrans data" );
-        if(!StringHelper.isNullorEmpty(hostOrderNumber)) {
+        if(!isNullorEmpty(hostOrderNumber)) {
             gHostTrans.setHostOrderNumber(hostOrderNumber);
         }
         gHostTrans.setTranstat( "R" );
@@ -6137,7 +6135,7 @@ public class ReceivingInspectionService {
             logger.log( Level.DEBUG, "save gHostTrans data" );
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
         }
-        
+        logger.log( Level.DEBUG, "gHostTransPk: " + gHostTransPk );
     }
 
     public RiCriteriaReqToolListResponseDTO getRiCriteriaReqToolList(RiCriteriaReqToolListRequestDTO request){
