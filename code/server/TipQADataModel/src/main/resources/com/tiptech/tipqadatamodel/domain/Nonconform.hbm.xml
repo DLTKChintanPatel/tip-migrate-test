@@ -541,6 +541,16 @@
         <property name="splitFromNc" type="string">
             <column length="10" name="SPLIT_FROM_NC"/>
         </property>
+        <property name="hostMrpType" type="string">
+            <column length="20" name="HOST_MRP_TYPE">
+                <comment>Host MRP Type. This contains the name of the MRP system related for the current record.</comment>
+            </column>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column length="7" name="HOST_LAST_IMPORT_DATE">
+                <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

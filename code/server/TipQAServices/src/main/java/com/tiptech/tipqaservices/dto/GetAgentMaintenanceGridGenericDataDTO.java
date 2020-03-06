@@ -1,4 +1,4 @@
-// LINT_TAG 733B8BCE2F1A5CD067D5C96BBEDBC29C1CD1F0A82E8606B018588F1F075F35A6
+// LINT_TAG 29A92037771AA505821D2AC89E919DEDDF3095C170B7881D3BD17FE137A65741
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,9 @@ import com.tiptech.tipqadatamodel.domain.StgDepartment;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
+import com.tiptech.tipqadatamodel.domain.StgNcDetail;
+import com.tiptech.tipqadatamodel.domain.StgNcHeader;
+import com.tiptech.tipqadatamodel.domain.StgNcSerial;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
@@ -86,6 +89,34 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<IntSnTransTmp> intSnTransStampData;
     
     private List<StgSpecificCriteria> stgSpecificCriteriaData;
+    private List<StgNcHeader> stgNcHeaderData;
+    private List<StgNcDetail> stgNcDetailData;
+    private List<StgNcSerial> stgNcSerialData;
+
+    public List<StgNcHeader> getStgNcHeaderData() {
+        return stgNcHeaderData;
+    }
+
+    public void setStgNcHeaderData(List<StgNcHeader> stgNcHeaderData) {
+        this.stgNcHeaderData = stgNcHeaderData;
+    }
+
+    public List<StgNcDetail> getStgNcDetailData() {
+        return stgNcDetailData;
+    }
+
+    public void setStgNcDetailData(List<StgNcDetail> stgNcDetailData) {
+        this.stgNcDetailData = stgNcDetailData;
+    }
+
+    public List<StgNcSerial> getStgNcSerialData() {
+        return stgNcSerialData;
+    }
+
+    public void setStgNcSerialData(List<StgNcSerial> stgNcSerialData) {
+        this.stgNcSerialData = stgNcSerialData;
+    }
+    
     
     //Outbound agent data
     private List<GHostVendorPartStatus> gHostVendorPartStatusData;

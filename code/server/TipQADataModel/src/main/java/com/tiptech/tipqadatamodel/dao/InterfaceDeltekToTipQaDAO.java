@@ -1,4 +1,4 @@
-// LINT_TAG 16254878FB95DF5FA345A80251E1473920F9BC47429E8D45A24FAE7C637C172F
+// LINT_TAG ABCF93124072BE39F86386512565920FAE6E74A0B9E7D5FC729D31B7C6D029FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1513,6 +1513,154 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             }
         }
         return  hostSerialNums;
+    }
+
+    public List<Object[]> getHostSnAssgign(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                           String viewName, Date lastRan) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT PART_NUMBER, " +
+                "SERIALNUM, " +
+                "WORK_ORDER, " +
+                "TIME_STAMP, " +
+                "OPERATION, " +
+                "ATTACHMENT_GRP, " +
+                "OPDATETIME, " +
+                "OPERATOR, " +
+                "DEFECTNUM, " +
+                "COMPONENT, " +
+                "DESIGNATE, " +
+                "COMPVEND, " +
+                "TRANS_TMP_MTSN, " +
+                "OPERRESP, " +
+                "QUE_TIME_HRS, " +
+                "RETEST_INSP, " +
+                "DEFECT_QTY, " +
+                "NCSN, " +
+                "CHAMBER, " +
+                "TEST_SET, " +
+                "SYSTEM, " +
+                "STATION, " +
+                "CHANNEL, " +
+                "CYCLE, " +
+                "TEMP, " +
+                "VOLTAGE, " +
+                "VIB, " +
+                "NOTES_MTSN, " +
+                "FAILURE_SN, " +
+                "FAILURE_GROUPING, " +
+                "FAILURE_PARENT, " +
+                "ESS_SESSION_SN, " +
+                "ESS_TESTDATE, " +
+                "ESS_SET_NUMBER, " +
+                "ESS_SET_POSITION, " +
+                "DEFECT_POPUP_SN, " +
+                "TEST_CYCLE, " +
+                "TEST_TIME, " +
+                "ETI, " +
+                "FAIL_DEP_ON_ENV, " +
+                "AMBIENT, " +
+                "BURNIN_TEMP, " +
+                "BURNIN_TEMP_DESC, " +
+                "VIBR_LVL, " +
+                "VIBR_LVL_DESC, " +
+                "OTHER_ENV, " +
+                "BIT, " +
+                "FUNCTIONAL, " +
+                "ATP, " +
+                "ATE, " +
+                "VISUAL, " +
+                "PHOTOMETRICS, " +
+                "OTHER_DETECT, " +
+                "OTHER_DETECT_DESC, " +
+                "SPEC_INST_SN, " +
+                "SPEC_INST_REV, " +
+                "PART_REV, " +
+                "PREV_WORK_ORDER, " +
+                "NCNUMBER, " +
+                "NC_LETTER, " +
+                "LINE_QTY, " +
+                "GENERIC_INST_SN, " +
+                "GENERIC_INST_REV, " +
+                "WORK_CENTER, " +
+                "DATE_CODE, " +
+                "ACCEPTED, " +
+                "DATE_CODE_QUANTITY, " +
+                "LOT_CODE, " +
+                "SPEC_INST_ROUTE_SN, " +
+                "SPEC_INST_ROUTE_REV, " +
+                "SPEC_INST_PN_ROUTE_SN, " +
+                "SPEC_INST_PN_ROUTE_REV, " +
+                "STORED_UID, " +
+                "RAW_UID, " +
+                "CONCATENATED_UID, " +
+                "LABEL_PRINTED, " +
+                "HOST_ORGANIZATION, " +
+                "WHSE_ID, " +
+                "ORG_ID FROM ");
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        addHostOrganizationFilter(agentOptions, sql);
+        addOrganizationIdFilter(agentOptions, sql);
+        appendLastRun(sql, lastRan);
+        Session session = null;
+        List<Object[]> hostSnAssign;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            addHostOrganizationQueryParamValue(agentOptions, query);
+            setOrganizationIdFilterParameter(agentOptions, query);
+            setLastRanQueryParam(query, lastRan);
+            hostSnAssign = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostSnAssign;
+    }
+
+    public List<Object[]> getHostOperationSteps(SessionFactory sessionFactory, String viewName,
+                                                String workOrder, String hostOrganization) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT TIME_STAMP, " +
+                "HOST_ORGANIZATION, " +
+                "MO_ROUT_LN_KEY, " +
+                "ROUT_LN_KEY, " +
+                "PART_KEY, " +
+                "OP_CONTROL_INSPECTION, " +
+                "OP_CONTROL_MANUFACTURING, " +
+                "OP_CONTROL_OSP, " +
+                "WORK_ORDER, " +
+                "OPERATION_CODE, " +
+                "STEP_ORDER, " +
+                "STEP_ORDER_SUB, " +
+                "OPERATION_HOURS, " +
+                "WORK_CENTER, " +
+                "ROUTE_CODE, " +
+                "STEP_ORDER_DESC, " +
+                "MRP_ROUTE_REV, " +
+                "REWORK_STEP, " +
+                "ORG_ID, " +
+                "ORG_ABBRV_CD, " +
+                "WHSE_ID FROM ");
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        sql.append(" AND WORK_ORDER = :workOrder ");
+        sql.append(" AND HOST_ORGANIZATION = :hostOrganization");
+        Session session = null;
+        List<Object[]> hostOperationSteps;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("workOrder", workOrder);
+            query.setParameter("hostOrganization", hostOrganization);
+            hostOperationSteps = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostOperationSteps;
     }
 
 }
