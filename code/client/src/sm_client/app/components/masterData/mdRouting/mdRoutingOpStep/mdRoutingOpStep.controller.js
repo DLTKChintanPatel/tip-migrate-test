@@ -1,4 +1,4 @@
-// LINT_TAG ED45E40BE4B3C798F562B1B79F15096300427CA180A18E95715B49C43940DA13
+// LINT_TAG 35B35422924B73C55D767D3931C0B96D84D1E530635D2CAB190FAC9C7FCD3175
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -1031,6 +1031,33 @@ class mdRoutingOpStepController extends mdRoutingController {
             this.gridKey.deptCode = rows[0].deptCode;
             this.opRecordedEdited = true;
         }
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.opRecordedEdited || this.domain.applyOrCancelShow) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element('#warningMess').modal('show');
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info("unloadHandler");
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

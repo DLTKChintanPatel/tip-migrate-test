@@ -603,20 +603,55 @@
                     <div class="col-xs-12 col-sm-12 col-md-12" ng-if="!vm.enableCustomDataCapture">
                         {{vm.vari[0].CUSTOM_ELEMENTS_NOT_FOUND}}
                     </div>
+                    <!-- Batch Header-->
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="pull-right" style="display:inline-block; margin-left:10px">
                             <button class="btn btn-md btn-sm btn-default" title="Beginning" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.firstRecordDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly || !vm.isCustomElementEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly || !vm.isCustomElementEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-disabled="vm.orderQty == 1 || vm.isBatchRecordEdited"
+                             ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                        </div>
+                    </div>
+                    <div class = "row">
+                        <div class="col-md-2">
+                            <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.workOrderSerializable" ng-disabled = "vm.disableSelectSerialButton()" ng-click="vm.selectSerialClicked()"> {{ vm.vari[0].SELECT_SERIAL_NUMBERS }}</button>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}">{{vm.vari[0].WO_QUANTITY}}</label>
+                            <input type="text" id="woQty" class="form-control" ng-model="vm.orderQty" readonly/>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
+                            <input type="number" id="workingQty" class="form-control" ng-model="vm.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
+                            <input type="text" id="batchNumber" class="form-control" ng-model="vm.currentSelectedBatch.batchNumber" readonly/>
+                        </div>
+                        <div class="col-md-3">
+                            <div class = "row">
+                                <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
+                                    <label class="ng-binding wrap-lablel"> <strong>{{vm.vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
+                                    <input type="text" ng-model="vm.viewSerialValue" ng-disabled="!vm.workOrderSerializable || vm.domain.sfeViewOnly"
+                                        class="form-control"
+                                        capitalize = "true">
+                                </div>
+                                <div class="col-sm-1" style="margin-left: -10px; margin-top: 20px">
+                                    <button class="btn btn-md btn-default " ng-disabled="!vm.workOrderSerializable || vm.domain.sfeViewOnly"  ng-attr-title="{{vm.vari[0].REFRESH_SCREEN}}" ng-click="vm.viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].OPERATION_LEVEL_DATA}}">{{vm.vari[0].OPERATION_LEVEL_DATA}}</label>
                     <hr style="margin-top: 0px;"/>
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.elementType != 'customDataCalculation', 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation'}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
+                            <!--Making data segments readonly based on selected batch-->
+                            <a ng-hide = "true">{{vm.setElementReadOnly(element)}}</a>
                             <div>
                                 <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'customDataCalculation'" >
                                         <div class='col-sm-3 text-left'>
@@ -647,8 +682,8 @@
                                             <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goLastCustom(element)">
                                                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
                                             </button>
-                                            <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow[element.id]" ng-click="vm.saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                            <button class="btn" title="Cancel" ng-disabled="!vm.editCustomDataRow[element.id]" ng-click="vm.cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                            <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow[element.id] ||vm.objectIsEmpty(vm.currentSelectedBatch)" ng-click="vm.saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                            <button class="btn" title="Cancel" ng-disabled="!vm.editCustomDataRow[element.id] ||vm.objectIsEmpty(vm.currentSelectedBatch)" ng-click="vm.cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                                             <!-- <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button> -->
                                         </div>
                                 </div>
@@ -727,8 +762,16 @@
                                     </div>
                                     <div class="margin-btn-rows" style="margin:5px;" ng-if="element.elementType === 'timeLapseEvent'">
                                         <div class="row">
-                                            <div class="col-sm-5">
+                                            <div class="col-sm-9">
                                                 <h3><strong>{{vm.vari[0].TIME_LAPSE_EVENT}}</strong></h3>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <div class="row">
+                                                    <label>{{vm.vari[0].BATCH_NUMBER}}</label>
+                                                </div>
+                                                <div class="row">
+                                                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.opCollectionBatchNumber" />
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -980,16 +1023,16 @@
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.objectIsEmpty(vm.currentSelectedBatch) || vm.currentSelectedBatch.status == 'C'" ng-click="vm.snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.objectIsEmpty(vm.currentSelectedBatch) || vm.currentSelectedBatch.status == 'C'" ng-click="vm.snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionRight()"> <i class="fa fa-angle-right"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.objectIsEmpty(vm.currentSelectedBatch) || vm.currentSelectedBatch.status == 'C'" ng-click="vm.snCompletionRight()"> <i class="fa fa-angle-right"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.objectIsEmpty(vm.currentSelectedBatch) || vm.currentSelectedBatch.status == 'C'" ng-click="vm.snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
                         </div>
                     </div>
                     <div class="col-sm-5">
@@ -1809,6 +1852,26 @@
             </div>
             <div class="modal-body">
                 <div class="row">
+                    <div class="col-sm-4 pull-right">
+                        <button class="btn" title="Beginning" ng-disabled="!vm.allowPrevTimeLapseWarn()" ng-click="vm.firstTimeLapseWarnRecord()">
+                            <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                        </button>
+                        <button class="btn" title="Back" ng-disabled="!vm.allowPrevTimeLapseWarn()" ng-click="vm.prevTimeLapseWarnRecord()">
+                            <i class="glyphicon glyphicon-backward noMargin"></i>
+                        </button>
+                        <button class="btn" title="Forward" ng-disabled="!vm.allowNextTimeLapseWarn()" ng-click="vm.nextTimeLapseWarnRecord()">
+                            <i class="glyphicon glyphicon-forward noMargin"></i>
+                        </button>
+                        <button class="btn" title="End" ng-disabled="!vm.allowNextTimeLapseWarn()" ng-click="vm.lastTimeLapseWarnRecord()">
+                            <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                        </button>
+                    </div>
+                    <div class="col-sm-2 pull-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
+                        <input type="text" id="label" class="form-control" ng-model="vm.timeLapseCommencementGridData[0].batchNumber" readonly>
+                    </div>
+                </div>
+                <div class="row">
                     <h5 class="col-sm-12"><strong>{{vm.vari[0].COMMENCEMENT_OPERATION}}</strong></h5>
                 </div>
                 <div class="row">
@@ -1821,6 +1884,10 @@
                             lang="vm.vari[0]"
                             pagescope="vm">
                         </tipgrid>
+                    </div>
+                    <div class='col-sm-3 margin-btn-rows'>
+                        <button type="button" class="btn btn-sm btn-primary" ng-if="!vm.isSerialized" ng-click="vm.openTimeLapseWarningBatchSelectPrompt(false)">{{vm.vari[0].VIEW_BATCHS}}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-if="vm.isSerialized" ng-click="vm.openTimeLapseWarningBatchSelectPrompt(true)">{{vm.vari[0].VIEW_SERIAL_NUMBER}}</button>
                     </div>
                 </div>
                 <div class="row">
@@ -1903,95 +1970,244 @@
 
 <!-- Transact Material Modal -->
 <div class="modal" id="transactMaterialModal" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">{{vm.vari[0].TRANSACT_MATERIAL}}</h5>    
-                    <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.transactMaterialModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.transactMaterialModalClickTransact()">{{vm.vari[0].TRANSACT}}</button>
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].TRANSACT_MATERIAL}}</h5>    
+                <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.transactMaterialModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.transactMaterialModalClickTransact()">{{vm.vari[0].TRANSACT}}</button>
+            </div>
+            <div class="modal-body">
+                <div class="margin-btn-rows">
+                    <div class="col-sm-3">
+                        <form class="form-inline">
+                            <div class="row">
+                                <div class="form-group">
+                                    <label>{{vm.vari[0].PART_NUMBER}} : </label>
+                                    <span>{{vm.currentLowerRecord.llPartNumber}}</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group" style="margin-top:5px;">
+                                    <label>{{vm.vari[0].PART_DESCRIPTION}} : </label>
+                                    <span>{{vm.currentLowerRecord.partDesc}}  </span>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-sm-4">
+                        <form class="form-inline">
+                            <div class="row">
+                                <div class="form-group">
+                                    <label>{{vm.vari[0].PROJECT}} : </label>
+                                    <span>{{vm.domain.selectedWorkOrderData.project}}</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group" style="margin-top:5px;">
+                                    <label>{{vm.vari[0].TASK}} : </label>
+                                    <span>{{vm.domain.selectedWorkOrderData.task}}</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group" style="margin-top:5px;">
+                                    <label>{{vm.vari[0].TRANSACTION_TYPE}} : </label>
+                                    <select ng-model="vm.lowerLevelTransactionType" ng-options="allocationStatus.allocStatus as (allocationStatus.allocStatus | uppercase) for allocationStatus in vm.lowerLevelTransactionTypeList | orderBy: 'allocStatus'"     
+                                            ng-change="vm.transactionTypeDropDownChange()" class="form-control">
+                                    </select>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-sm-5">
+                        <form class="form-inline">
+                            <div class="row">
+                                <div class="form-group">
+                                    <label>{{vm.vari[0].REQUIRED_QUANTITY}} : </label>
+                                    <span>{{vm.currentLowerRecord.llQuantity}}</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group" style="margin-top:5px;">
+                                    <label ng-hide="vm.hideAvailableQuantity">{{vm.vari[0].AVAILABLE_QUANTITY}} : </label>
+                                    <span ng-hide="vm.hideAvailableQuantity">{{vm.currentLowerRecord.availableQuantity}}</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group" style="margin-top:5px;">
+                                    <label>{{vm.vari[0].TRANSACTION_QUANTITY }} : </label>
+                                    <input type="number" class="form-control" style="width: 80px;" ng-model="vm.transactMaterialModalTransactionQuantity" autocomplete="off"/>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-                <div class="modal-body">
-                    <div class="margin-btn-rows">
-                        <div class="col-sm-3">
-                            <form class="form-inline">
-                                <div class="row">
-                                    <div class="form-group">
-                                        <label>{{vm.vari[0].PART_NUMBER}} : </label>
-                                        <span>{{vm.currentLowerRecord.llPartNumber}}</span>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="form-group" style="margin-top:5px;">
-                                        <label>{{vm.vari[0].PART_DESCRIPTION}} : </label>
-                                        <span>{{vm.currentLowerRecord.partDesc}}  </span>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                        <div class="col-sm-4">
-                            <form class="form-inline">
-                                <div class="row">
-                                    <div class="form-group">
-                                        <label>{{vm.vari[0].PROJECT}} : </label>
-                                        <span>{{vm.domain.selectedWorkOrderData.project}}</span>
-                                    </div>
-                                </div>
-                                <!-- <div class="row">
-                                    <div class="form-group" style="margin-top:5px;">
-                                        <label>{{vm.vari[0].TASK}} : </label>
-                                        <span>{{vm.domain.selectedWorkOrderData.task}}</span>
-                                    </div>
-                                </div> -->
-                                <div class="row">
-                                    <div class="form-group" style="margin-top:5px;">
-                                        <label>{{vm.vari[0].TRANSACTION_TYPE}} : </label>
-                                        <select ng-model="vm.lowerLevelTransactionType" ng-options="allocationStatus.allocStatus as (allocationStatus.allocStatus | uppercase) for allocationStatus in vm.lowerLevelTransactionTypeList | orderBy: 'allocStatus'"     
-                                                ng-change="vm.transactionTypeDropDownChange()" class="form-control">
-                                        </select>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                        <div class="col-sm-5">
-                            <form class="form-inline">
-                                <div class="row">
-                                    <div class="form-group">
-                                        <label>{{vm.vari[0].REQUIRED_QUANTITY}} : </label>
-                                        <span>{{vm.currentLowerRecord.llQuantity}}</span>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="form-group" style="margin-top:5px;">
-                                        <label ng-hide="vm.hideAvailableQuantity">{{vm.vari[0].AVAILABLE_QUANTITY}} : </label>
-                                        <span ng-hide="vm.hideAvailableQuantity">{{vm.currentLowerRecord.availableQuantity}}</span>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="form-group" style="margin-top:5px;">
-                                        <label>{{vm.vari[0].TRANSACTION_QUANTITY }} : </label>
-                                        <input type="number" class="form-control" style="width: 80px;" ng-model="vm.transactMaterialModalTransactionQuantity" autocomplete="off"/>
-                                    </div>
-                                </div>
-                            </form>
+                
+                <div class="row">
+                    <div class='col-xs-12 margin-btn-rows'>
+                        <tipgrid 
+                            gridcontainer="vm.sfeTransactMaterialGridContainer"
+                            gridconfig="vm.lowerLevelTransactMaterialGridConfig" 
+                            results="vm.lowerLevelTransactMaterialGridData"
+                            gridcanedit="false" 
+                            lang="vm.vari[0]" 
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Complete Partial Batch Selection Prompt -->
+<div class="modal3" id="sfeCompletePartialBatchSelctionPrompt" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:60%;">
+            <div class="modal-content">
+                <div class = "modal-header">
+                    <h5 class = "modal-title text-center">{{vm.vari[0].SHOP_DATA_BATCH_RECORDS}}</h5>
+                    <div class = "row">
+                        <div class = "col-md-6">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}">{{vm.vari[0].WO_QUANTITY}}</label>
+                            <input type="text" id="label" class="form-control" ng-model="vm.orderQty" readonly/>
                         </div>
                     </div>
-                    
-                    <div class="row">
+                </div>
+                <div class="modal-body" >
+                    <div class = "row">
                         <div class='col-xs-12 margin-btn-rows'>
                             <tipgrid 
-                                gridcontainer="vm.sfeTransactMaterialGridContainer"
-                                gridconfig="vm.lowerLevelTransactMaterialGridConfig" 
-                                results="vm.lowerLevelTransactMaterialGridData"
-                                gridcanedit="false" 
-                                lang="vm.vari[0]" 
-                                pagescope="vm">
+                                    gridcontainer="vm.sfeBatchPartialCompletionGridContainer" 
+                                    gridconfig="vm.sfeBatchPartialCompletionGridConfig" 
+                                    results="vm.batchList"
+                                    lang= "vm.vari[0]"
+                                    stategenericname= "vm.sfeBatchPartialCompletionGridGenericName"
+                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.sfeBatchPartialCompletionGridContainer]" 
+                                    lang="vm.vari[0]" 
+                                    securitygroups= "vm.securityGroups"
+                                    savestate= "vm.saveGridConfigOkClick"
+                                    deletestate= "vm.onGridConfigDeleteClick"
+                                    pagescope= "vm">
                             </tipgrid>
                         </div>
                     </div>
+                    <div class="row">  
+                        <div class="col-md-12">   
+                            <span style="color: red">{{ vm.vari[0].NOTE_PLEASE_SELECT_ONE_OPEN_BATCH_ROW_TO_COMPLETE }}</span>
+                        </div>
+                    </div> 
+                </div>
                 <div class="modal-footer">
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-primary" ng-disabled = "vm.isNullOrEmpty(vm.currentSelectedBatch.batchNumber)" ng-click="vm.completePartialModalClickOK(false)" >{{vm.vari[0].OK}}</button>
                 </div>
             </div>
         </div>
     </div>
 
 
+<!-- Time Lapse Non Serialized Batch Select Prompt -->
+<div class="modal" id="timeLapseNonSerializedBatchSelectPrompt" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:40%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].TIME_LAPSE_BATCHS}}</h5>    
+            </div>
+            <div class="modal-body">
+                <div class="margin-btn-rows">
+                    <div class="col-md-12">
+                        <form class="form-inline">
+                            <div class="row">
+                                <div class="form-group">
+                                    <label>{{vm.vari[0].WO_QUANTITY}} </label>
+                                    <input type="number" class="form-control" style="width: 80px; margin-left: 10px;" ng-model="vm.orderQty" readonly>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class='col-xs-12 margin-btn-rows'>
+                        <tipgrid 
+                            gridcontainer="vm.timeLapseNonSerializedBatchSelectGridContainer"
+                            gridconfig="vm.timeLapseNonSerializedBatchSelectGridConfig" 
+                            results="vm.timeLapseBatchSelectGridData"
+                            gridcanedit="false" 
+                            stategenericname= "vm.timeLapseNonSerializedBatchSelectGenericName"
+                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.timeLapseNonSerializedBatchSelectGridContainer]" 
+                            lang="vm.vari[0]" 
+                            securitygroups= "vm.securityGroups"
+                            savestate= "vm.saveGridConfigOkClick"
+                            deletestate= "vm.onGridConfigDeleteClick"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row">  
+                    <div class="col-md-12">   
+                        <span style="color: red">{{ vm.vari[0].NOTE_PLEASE_SELECT_ONE_BATCH_ROW_TO_COMPLETE }}</span>
+                    </div>
+                </div> 
+            </div> 
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.timeLapseNonSerializedBatchSelectPromptClickOk()" ng-disabled="!vm.currentSelectedTimeLapseBatchRecord">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.timeLapseNonSerializedBatchSelectPromptClickCancel()">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Time Lapse Serialized Batch Select Prompt -->
+<div class="modal" id="timeLapseSerializedBatchSelectPrompt" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:40%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].SELECT_TIME_LAPSE_MANAGED_SERIAL_NUMBERS}}</h5>    
+            </div>
+            <div class="modal-body">
+                <div class="margin-btn-rows">
+                    <div class="col-md-12">
+                        <form class="form-inline">
+                            <div class="row">
+                                <div class="form-group">
+                                    <label>{{vm.vari[0].WO_QUANTITY}} </label>
+                                    <input type="number" class="form-control" style="width: 80px; margin-left: 10px;" ng-model="vm.orderQty" readonly>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class='col-xs-12 margin-btn-rows'>
+                        <tipgrid 
+                            gridcontainer="vm.timeLapseSerializedBatchSelectGridContainer"
+                            gridconfig="vm.timeLapseSerializedBatchSelectGridConfig" 
+                            results="vm.timeLapseBatchSelectGridData"
+                            gridcanedit="false" 
+                            stategenericname= "vm.timeLapseSerializedBatchSelectGenericName"
+                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.timeLapseSerializedBatchSelectGridContainer]" 
+                            lang="vm.vari[0]" 
+                            securitygroups= "vm.securityGroups"
+                            savestate= "vm.saveGridConfigOkClick"
+                            deletestate= "vm.onGridConfigDeleteClick"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row">  
+                    <div class="col-md-12">   
+                        <span style="color: red">{{ vm.vari[0].NOTE_PLEASE_SELECT_ONE_OR_MORE_SERIAL_NUMBER_TO_COMPLETE }}</span>
+                    </div>
+                </div> 
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.timeLapseSerializedBatchSelectPromptClickOk()" ng-disabled="!vm.currentSelectedTimeLapseBatchRecords || vm.currentSelectedTimeLapseBatchRecords.length == 0">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.timeLapseSerializedBatchSelectPromptClickCancel()">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
