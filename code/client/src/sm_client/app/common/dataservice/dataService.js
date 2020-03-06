@@ -1,4 +1,4 @@
-// LINT_TAG 58D8E0BAA11524ADC88251CACD88C9559107C84E00EB3E827FEBEBBE2BF5DFB4
+// LINT_TAG D9C0855E9E4EB75ADD58943E116A9F400E149895C8DFF251E23775D953B40906
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8529,6 +8529,10 @@ class DataService {
 
     inactivateOrActiveCustomer(params) {
         return this.doPut('cm/inactivateOrActiveCustomer', params);
+    }
+
+    getSfeBatchRecords(params) {
+        return this.doPut('sf/getSfeBatchRecords', params);
     }
 
     static factory($q, $http, restService) {
