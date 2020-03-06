@@ -6,36 +6,24 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.EmailDAO;
-import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
-import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
+import com.tiptech.tipqadatamodel.dao.*;
 import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.GEmailMsg;
-import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
-import com.tiptech.tipqadatamodel.dto.CaSubscriptionInfoDTO;
-import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ChSubscriptionInfoDTO;
-import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
-import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
+import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
-import static java.util.Objects.isNull;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.*;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -293,7 +281,7 @@ public class EmailService {
             emailDAO.updateEmailMsg(session, docSn, msgType, businessUnit);
         }
         
-        GEmailMsg emailRecord = new GEmailMsg();
+        GEmailMsgWeb emailRecord = new GEmailMsgWeb();
         
         emailRecord.setRecipientCode(recipient);
         emailRecord.setRecipientType(recType);
@@ -317,7 +305,7 @@ public class EmailService {
         emailRecord.setDocumentSn(docSn);
         emailRecord.setMessageMtsn(mtsn);
         
-        emailRecord.setRStatus("A");
+        emailRecord.setrStatus("A");
         emailRecord.setEnteredDate(dateUtils.getCurrentDBDate());
         
         emailRecord.setSiteCode(siteCode);

@@ -1,10 +1,12 @@
-// LINT_TAG 537EDD47FE8B2B498B7298D551068D423F0FFA5504A93FA0E19C69DFE440E870
+// LINT_TAG 4201D7A498A02A8F6120CDAC86A09C9CE62F97C19C23A8EE1AED3E6CFEE03684
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Vendapproval;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.VendapprovalResponse;
+import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Tipqaasl;
+import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.TipqaaslResponse;
 import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,6 +47,28 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         return response;
     }
 
+    public TipcpintfxsServiceClientBaseResponseDTO updateTipQaAsl(String itemId, String itemRvsnId, String prefVendCdValue, String vendorId, String transType, String companyId, AgentInfoDTO agentInfo) {
+        TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
+        Tipqaasl request = new Tipqaasl();
+
+        QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
+        transType = formatTipAslTransTypeForDeltek(transType);
+        request.setCompanyId(companyId);
+        request.setSystemName(deltekOptions.deltekSystem);
+
+        request.setDocument(processXMLStringForDocumentOfTipQaAslUpdate(itemId, itemRvsnId, prefVendCdValue, vendorId, transType));
+        log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
+        TipqaaslResponse tipqaaslResponse = (TipqaaslResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+                request,
+                marshaller,
+                deltekOptions.wSTokenUsername,
+                deltekOptions.wSTokenPassword);
+        if(tipqaaslResponse != null) {
+            response = new TipcpintfxsServiceClientBaseResponseDTO(tipqaaslResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        }
+        return response;
+    }
+
     private String formatTipVendStatusForDeltek(String status) {
         if("A".equals(status)) {
             status = "O";
@@ -54,6 +78,18 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
             status = "H";
         }
         return status;
+    }
+
+    private String formatTipAslTransTypeForDeltek(String transType) {
+        if("A".equals(transType)) {
+            transType = "INSERT";
+        } else if("D".equals(transType)) {
+            transType = "DELETE";
+        }else {
+            transType = "UPDATE";
+        }
+
+        return transType;
     }
 
     private String processXMLStringForDocumentOfVendorApprovalUpdate(String vendId, String vendStatus) {
@@ -66,6 +102,25 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
                 + "   </vendapproval>";
         xml = xml.replaceAll("%VEND_ID_VALUE%", vendId);
         xml = xml.replaceAll("%VEND_STATUS_VALUE%", vendStatus);
+        return xml;
+    }
+
+
+    private String processXMLStringForDocumentOfTipQaAslUpdate(String itemId, String itemRvsnId, String prefVendCdValue, String vendId, String transType) {
+        String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                + "   <tipqaasl xmlns=\"http://www.deltek.com/enterprise/integration/tipqaasl\">"
+                + "       <MMMVEND_ITEMVEND_DTL tranType=\"%TRANS_TYPE_VALUE%\">"
+                + "           <ITEM_ID>%ITEM_ID_VALUE%</ITEM_ID>"
+                + "           <ITEM_RVSN_ID>%ITEM_RVSN_ID_VALUE%</ITEM_RVSN_ID>"
+                + "           <PREF_VEND_CD>%PREF_VEND_CD_VALUE%</PREF_VEND_CD>"
+                + "           <VEND_ID>%VEND_ID_VALUE%</VEND_ID>"
+                + "       </MMMVEND_ITEMVEND_DTL>"
+                + "   </tipqaasl>";
+        xml = xml.replaceAll("%ITEM_ID_VALUE%", itemId);
+        xml = xml.replaceAll("%ITEM_RVSN_ID_VALUE%", itemRvsnId);
+        xml = xml.replaceAll("%PREF_VEND_CD_VALUE%", prefVendCdValue);
+        xml = xml.replaceAll("%VEND_ID_VALUE%", vendId);
+        xml = xml.replaceAll("%TRANS_TYPE_VALUE%", transType);
         return xml;
     }
 }

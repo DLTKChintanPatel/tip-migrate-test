@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgNcDetail" optimistic-lock="version" table="STG_NC_DETAIL">
+        <id name="detailId" type="long">
+            <column name="DETAIL_ID" precision="10" scale="0" not-null="true"/>
+            <generator class="native">
+                <param name="sequence">STG_NC_DETAIL_SEQ</param>
+            </generator>
+        </id>
+        <property name="headerId" type="long">
+            <column name="HEADER_ID" precision="10" scale="0" not-null="true">
+                <comment>Foreign key from STG_NC_HEADER</comment>
+            </column>
+        </property>
+        <property name="detailType" type="string">
+            <column length="1" name="DETAIL_TYPE" not-null="true">
+                <comment>Defines the type of detail table to be inserted</comment>
+            </column>
+        </property>
+        <property name="ncLetter" type="string">
+            <column length="2" name="NC_LETTER" not-null="true">
+                <comment>Letter: Each line letter denotes a single issue being described.</comment>
+            </column>
+        </property>
+        <property name="lineQty" type="big_decimal">
+            <column name="LINE_QTY" precision="14" scale="4">
+                <comment>Quantity: Quantity applicable to this field</comment>
+            </column>
+        </property>
+        <property name="causeCode" type="string">
+            <column length="3" name="CAUSE_CODE">
+                <comment>Cause Code: A unique user-defined code used to describe the Cause of the discrepancy being documented.</comment>
+            </column>
+        </property>
+        <property name="disposition" type="string">
+            <column length="3" name="DISPOSITION">
+                <comment>Disposition Code: A 2 position user-defined unique code that is required by the system to complete the NC processing. These codes are used by the
+                    PreDisposition and the Disposition screens. Also, these codes provide the means, when linked to approvals required, for the system to insure proper approvals for
+                    each of the disposition types.</comment>
+            </column>
+        </property>
+        <property name="defectCode" type="string">
+            <column length="8" name="DEFECT_CODE">
+                <comment>Defect Code: An alpha numeric user-defined code used throughout the system to denote the problem being documented.</comment>
+            </column>
+        </property>
+        <property name="loginid" type="string">
+            <column length="8" name="LOGINID">
+                <comment>Login ID: Login ID is a unique identification assigned by a System Administrator for the person(s) requiring access to the quality system.</comment>
+            </column>
+        </property>
+        <property name="ndate" type="timestamp">
+            <column length="7" name="NDATE">
+                <comment>Date Revised: The date the revision was posted to the system.</comment>
+            </column>
+        </property>
+        <property name="defectQty" type="big_decimal">
+            <column name="DEFECT_QTY" precision="14" scale="4">
+                <comment>Defects: The number of defects found per this sample.</comment>
+            </column>
+        </property>
+        <property name="physicalQty" type="big_decimal">
+            <column name="PHYSICAL_QTY" precision="14" scale="4">
+                <comment>Physical Quantity: At a status of Waiting Closure (WCL) the user must input the physical quantity of parts assigned to or associated with a single
+                    disposition action. Unless the Litton Closure Pop Up is used, the user must select one disposition for each part and associate the quantities accordingly. The
+                    total physical quantity for all defect line items cannot exceed the number of nonconforming parts on the nonconformance.</comment>
+            </column>
+        </property>
+        <property name="nclineMtsn" type="java.lang.Long">
+            <column name="NCLINE_MTSN" precision="10" scale="0">
+                <comment>A numerical value used to reference the Nonconformance Description memo field.</comment>
+            </column>
+        </property>
+        <property name="lineNumber" type="java.lang.Long">
+            <column name="LINE_NUMBER" precision="10" scale="0">
+                <comment>PO Line Number: The number of the line item on the purchase order associated with a material receipt (Purchase Order Line Number from Host).</comment>
+            </column>
+        </property>
+        <property name="corrCode" type="string">
+            <column length="4" name="CORR_CODE">
+                <comment>Corrective Action Code: An alpha numeric user-defined code for the Corrective Actions utilized by the site.</comment>
+            </column>
+        </property>
+        <property name="correctMtsn" type="java.lang.Long">
+            <column name="CORRECT_MTSN" precision="10" scale="0">
+                <comment>A numerical value used to reference the Corrective Action memo field.</comment>
+            </column>
+        </property>
+        <property name="causeMtsn" type="java.lang.Long">
+            <column name="CAUSE_MTSN" precision="10" scale="0">
+                <comment>A numerical value used to reference the Cause memo field</comment>
+            </column>
+        </property>
+        <property name="dispMtsn" type="java.lang.Long">
+            <column name="DISP_MTSN" precision="10" scale="0">
+                <comment>A numerical value used to reference the Disposition Comments memo field.</comment>
+            </column>
+        </property>
+        <property name="closeMtsn" type="java.lang.Long">
+            <column name="CLOSE_MTSN" precision="10" scale="0">
+                <comment>A numerical value used to reference the Close memo.</comment>
+            </column>
+        </property>
+        <property name="componentPn" type="string">
+            <column length="50" name="COMPONENT_PN">
+                <comment>Component Part Number: The number assigned to denote a specific part within the system.</comment>
+            </column>
+        </property>
+        <property name="componentSn" type="string">
+            <column length="40" name="COMPONENT_SN">
+                <comment>Component Serial Number: The Serial Number of the part being inspected</comment>
+            </column>
+        </property>
+        <property name="attachmentGrp" type="java.lang.Long">
+            <column name="ATTACHMENT_GRP" precision="10" scale="0">
+                <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+            </column>
+        </property>
+        <property name="processCode" type="string">
+            <column length="20" name="PROCESS_CODE">
+                <comment>Process Code: A user-defined code that defines some type of Process or Activity to associate with Audits and/or Suppliers for the purpose of reporting and
+                    criteria establishment.</comment>
+            </column>
+        </property>
+        <property name="referenceDesignator" type="string">
+            <column length="255" name="REFERENCE_DESIGNATOR">
+                <comment>A BOM reference designator.</comment>
+            </column>
+        </property>
+        <property name="transType" type="string">
+            <column length="1" name="TRANS_TYPE" not-null="true" default="'A'">
+                <comment>Transaction Type. A = Add; D = Delete; U = Update</comment>
+            </column>
+        </property>
+        <property name="rStatus" type="string">
+            <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+        <property name="errorCode" type="java.lang.Integer">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsgClob" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "STG_NC_DETAIL_PK" ON "STG_NC_DETAIL" ("DETAIL_ID") 
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "STG_NC_DETAIL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "STG_NC_DETAIL_TRG" 
+            BEFORE INSERT ON STG_NC_DETAIL
+            FOR EACH ROW 
+            WHEN ((NEW.DETAIL_ID IS NULL) OR (NEW.DETAIL_ID &lt; 1)) BEGIN
+            :NEW.DETAIL_ID:= STG_NC_DETAIL_SEQ.NEXTVAL; 
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+</hibernate-mapping>

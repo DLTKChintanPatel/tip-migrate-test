@@ -1,4 +1,4 @@
-// LINT_TAG 8D92522C09CFCB7A77414C9D94CA873C0C3284BFE4D63664603C801CD91F39FB
+// LINT_TAG BDDD52F16FF6DD9DED68E89D4F34A4C1FE9D1F45946FBBBC67BDCD3B641B7913
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,8 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
+import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
@@ -808,6 +810,8 @@ public class InterfaceDAO {
                 return GDepartments.class;
             case "Personnel":
                 return TmPersonnel.class;
+            case "NC":
+                return Nonconform.class;
             case "SpecificCriteria":
                 // Overwrite setting columns are needed to be populated from IpCriteria and RiCriteria tables.
                 // But current implementation doesn't take columns from 2 tables, so we are taking 
@@ -852,6 +856,8 @@ public class InterfaceDAO {
                 return "DEPT_NUMBER";
             case "Personnel":
                 return "PERSONNEL_ID";
+            case "NC":
+                return "NCNUMBER";
             case "SpecificCriteria":
                 return "CRIT_SN";
             case "GtCalibration":
@@ -887,7 +893,58 @@ public class InterfaceDAO {
                 case "Department":
                     ignoredColumns.add("DEPT_NUMBER");
                     break;
-                    
+                case "NC":
+                    ignoredColumns.add("ASSOC_RECEIVER_ADDED");
+                    ignoredColumns.add("ASSOC_WORK_ORDER_ADDED");
+                    ignoredColumns.add("CHECKED_IN_BY");
+                    ignoredColumns.add("CHECKED_OUT_BY");
+                    ignoredColumns.add("CHECKED_STATUS");
+                    ignoredColumns.add("CUSTOMER_NCNUMBER");
+                    ignoredColumns.add("DATE_CHECKED_IN");
+                    ignoredColumns.add("DATE_CHECKED_OUT");
+                    ignoredColumns.add("DATE_RELEASED");
+                    ignoredColumns.add("DM_DOC_REV");
+                    ignoredColumns.add("DUE_DATE");
+                    ignoredColumns.add("ESCSN");
+                    ignoredColumns.add("FRACAS_IDENTIFIER");
+                    ignoredColumns.add("GT_COMM_REF_NUM");
+                    ignoredColumns.add("HEAT_CODE");
+                    ignoredColumns.add("HOLD_OPERATION_CODE");
+                    ignoredColumns.add("HOLD_STEP_ORDER");
+                    ignoredColumns.add("HOLD_STEP_ORDER_SUB");
+                    ignoredColumns.add("LAST_ESC_LOGINID");
+                    ignoredColumns.add("NC_DATE_APPR");
+                    ignoredColumns.add("NC_DATE_CCA");
+                    ignoredColumns.add("NC_DATE_DIS");
+                    ignoredColumns.add("NC_DATE_PRE");
+                    ignoredColumns.add("NC_DEPT_RESP");
+                    ignoredColumns.add("NC_DOCUMENT_PRIORITY");
+                    ignoredColumns.add("NC_FAIL_CHAIN");
+                    ignoredColumns.add("NC_FAIL_CHAIN_LVL");
+                    ignoredColumns.add("NC_MODEL_NUMBER");
+                    ignoredColumns.add("NCNUMBER");
+                    ignoredColumns.add("NCSN");
+                    ignoredColumns.add("NEXT_ESC_DATE");
+                    ignoredColumns.add("ORIGINATING_WORK_ORDER");
+                    ignoredColumns.add("PART_EXTENDED_COST");
+                    ignoredColumns.add("PATTERN_FORMAT");
+                    ignoredColumns.add("PRODUCT_GROUP");
+                    ignoredColumns.add("PRODUCT_SUBGROUP");
+                    ignoredColumns.add("RELEASE_NUM");
+                    ignoredColumns.add("RELEASED_BY");
+                    ignoredColumns.add("REVISION");
+                    ignoredColumns.add("REWORK_OPERATION_CODE");
+                    ignoredColumns.add("REWORK_STEP_ORDER");
+                    ignoredColumns.add("REWORK_STEP_ORDER_SUB");
+                    ignoredColumns.add("SALES_ORDER_LINE_NUMBER");
+                    ignoredColumns.add("SALES_ORDER_NUMBER");
+                    ignoredColumns.add("SPLIT_FROM_NC");
+                    ignoredColumns.add("STEP_ORDER");
+                    ignoredColumns.add("STEP_ORDER_SUB");
+                    ignoredColumns.add("TYPE_SR_CLASS");
+                    ignoredColumns.add("TRACE_CODE");
+                    ignoredColumns.add("SPLIT_FROM_NC");
+                    break;
                 // We need to ignore these fields for Specific Criteria because
                 // we are using STG table for overwrite settings
                 case "SpecificCriteria":
@@ -921,12 +978,20 @@ public class InterfaceDAO {
         CriteriaQuery<T> criteria = builder.createQuery(domain);
         Root<T> root = criteria.from(domain);
         List<Predicate> predicates = new ArrayList<>();
+        String rStatusField = "rStatus";
+        if(domain == IntSnTransTmp.class) {
+            rStatusField = "RStatus";
+        }
+        String businessUnitField = "businessUnit";
+        if(domain == StgPersonnel.class) {
+            businessUnitField = "dfltBusinessUnit";
+        }
         if(hostMrpType != null) {
             predicates.add(builder.in(root.get("hostMrpType")).value(hostMrpType));
         }
         if(statuses != null && statuses.size() > 0){
             if(boundType.equalsIgnoreCase("in")) {
-                predicates.add(builder.in(root.get("rStatus")).value(statuses));
+                predicates.add(builder.in(root.get(rStatusField)).value(statuses));
             } else if(boundType.equalsIgnoreCase("out")) {
                 predicates.add(builder.in(root.get("transtat")).value(statuses));
             }
@@ -947,10 +1012,6 @@ public class InterfaceDAO {
         }
         if(moduleCode != null) {
             predicates.add(builder.in(root.get("moduleCode")).value(moduleCode));
-        }
-        String businessUnitField = "businessUnit";
-        if(domain == StgPersonnel.class) {
-            businessUnitField = "dfltBusinessUnit";
         }
         predicates.add(builder.in(root.get(businessUnitField)).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));

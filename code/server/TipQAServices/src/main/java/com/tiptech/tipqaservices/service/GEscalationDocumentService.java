@@ -6,48 +6,13 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
-import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
-import com.tiptech.tipqadatamodel.dao.EmailDAO;
-import com.tiptech.tipqadatamodel.dao.GEscalationDocumentDAO;
-import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.dao.UserDAO;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.DmChildDocs;
-import com.tiptech.tipqadatamodel.domain.DmDocument;
-import com.tiptech.tipqadatamodel.domain.DmPwadmin;
-import com.tiptech.tipqadatamodel.domain.DmType;
-import com.tiptech.tipqadatamodel.domain.GEmailMsg;
-import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
-import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
-import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GEscalationDocumentResultDTO;
-import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
-import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.util.DebugUtility;
-import java.lang.reflect.InvocationTargetException;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -56,6 +21,14 @@ import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -378,13 +351,13 @@ public class GEscalationDocumentService {
             msgText = "DM Document " + document.getDmsn();
         }
 
-        GEmailMsg anEmail = new GEmailMsg();
+        GEmailMsgWeb anEmail = new GEmailMsgWeb();
         anEmail.setRecipientCode( to_loginId );
         anEmail.setRecipientType( "U" );
         anEmail.setRecipntEmailAddr( toEmail );
         anEmail.setMessageType( "DM" );
         anEmail.setMessageText( msgText );
-        anEmail.setRStatus( "A" );
+        anEmail.setrStatus( "A" );
         anEmail.setMessageMtsn( 0 );
         anEmail.setDocumentSn( document.getDmsn() );
         anEmail.setBusinessUnit( userInfo.getBusinessUnit() );

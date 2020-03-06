@@ -1,4 +1,4 @@
-// LINT_TAG 9149010D391AC6AF55C6F232AE99D8D547787CFFC51EC83D9A7F2716522B3B8
+// LINT_TAG D140E606B1FC91B2FD2D7C87A0819E70FC3D91315583C44ADE91DEB5447C52A2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -159,6 +159,8 @@ public class Nonconform  extends DomainBase {
      private String binLocationCode; // WR-II-35481-0160
      private String hostOrganization;
      private String splitFromNc;
+     private String hostMrpType;
+     private Date hostLastImportDate;
      // non-db fields
      private String ncPnDesc;
      private String unitOfMeasure;   // WR-II-35481-0155
@@ -179,7 +181,7 @@ public class Nonconform  extends DomainBase {
     public long getNcsn() {
         return this.ncsn;
     }
-    
+
     public void setNcsn(long ncsn) {
         this.ncsn = ncsn;
     }
@@ -1028,6 +1030,22 @@ public class Nonconform  extends DomainBase {
 
     public void setWorkCenterDesc(String workCenterDesc) {
         this.workCenterDesc = workCenterDesc;
+    }
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
 
     @Override

@@ -26,7 +26,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	
 	CREATE TABLE STG_SN_CONFIG (
-		STG_SN_CONFIG_ID numeric(10,0) NOT NULL,
+		STG_SN_CONFIG_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 		BUSINESS_UNIT nvarchar(3) NOT NULL,
 		ECP_NUMBER nvarchar(30),
 		ERROR_CODE numeric(1,0),

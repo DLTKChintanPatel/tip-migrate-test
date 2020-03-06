@@ -428,6 +428,8 @@ whenever sqlerror exit sql.sqlcode
 @o200302a.sql
 @o200305a.sql
 @o200305b.sql
+@o200305c.sql
+@o200305d.sql
 spool off
 SET FEEDBACK ON
 exit

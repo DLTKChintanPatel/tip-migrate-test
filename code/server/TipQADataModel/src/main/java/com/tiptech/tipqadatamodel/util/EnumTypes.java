@@ -1,4 +1,4 @@
-// LINT_TAG A7E66CE80808631720BFA896C46766436C106B45D03CDD81826D81E31DFB4BBC
+// LINT_TAG A0A75DA8F7D891D03D623D30E08B39908D7D85F6F14B6F1BB81AB8C4DA55D068
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -442,15 +442,16 @@ public final class EnumTypes {
         ESCALATION("ESCALATION"),
         DPM_RESULTS("DPM"),
         PODETAIL("PODETAIL"),
-	PERSONNEL("Personnel"),
+	    PERSONNEL("Personnel"),
         INVENTORY("Inventory"),
         MATERIAL_TRANSACTIONS("MaterialTransactions"),
         AUTOSAMP ("AUTOSAMP"),
         VENDOR_APPROVAL ("VendorApproval"),
         RECEIVER_STOCK ("ReceiverStock"),
+        NONCONFORMANCE ("NC"),
         SPECIFIC_CRITERIA("SpecificCriteria"),
         GT_CALIBRATION ("GtCalibration"),
-	SN_CONFIG ("SNConfig");
+	    SN_CONFIG ("SNConfig");
         private final String value;
 
         private static final Map<String, BACKGROUND_AGENT> ENUM_MAP;

@@ -139,6 +139,15 @@
     <property name="commRefNum" type="string">
       <column length="81" name="COMM_REF_NUM"/>
     </property>
+    <property name="hostLastImportDate" type="timestamp">
+      <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+    </property>
+    <property name="hostMrpType" type="string">
+      <column name="HOST_MRP_TYPE" length="20"/>
+    </property>
+    <property name="hostOrganization" type="string">
+      <column name="HOST_ORGANIZATION" length="10"/>
+    </property>
   </class>
 
   <database-object>

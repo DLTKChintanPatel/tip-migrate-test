@@ -1,16 +1,20 @@
-// LINT_TAG 6B410256BB7BA46FB5F1E633ACBFDB185DAA477F0B699FBB4E5F00FF0E1AA483
+// LINT_TAG 862590CBEB9CA9B0A290DEAF8E40324541260E178ECD418A49B32DD3EFFA6FBC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
+import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
+import com.tiptech.tipqadatamodel.domain.TipQaAslOut;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,6 +37,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
     @Autowired
     private SupplierStatusCodesDAO supplierStatusCodesDAO;
+
+    @Autowired
+    private SrPartNumberStatusDAO srPartNumberStatusDAO;
 
     @Autowired
     private TipcpintfxsServiceClient tipcpintfxsServiceClient;
@@ -80,6 +87,46 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return response;
     }
 
+    @Override
+    Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = true;
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Host TipQA ASL Status Records.", logs);
+
+        try {
+            QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
+
+            if (deltekOptions.companyID == null || deltekOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "TipQA ASL Approval filter 'companyID' is empty");
+                return false;
+            }
+
+            List<TipQaAslOut> tipQaASLRecords = srPartNumberStatusDAO
+                    .getTipQAASLRecords(agentInfo.getBusinessUnit(), deltekOptions.companyID, EnumTypes.MRP_TYPE.DELTEK);
+
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + tipQaASLRecords.size() + " records.", logs);
+
+            for (TipQaAslOut tipQaAslOut : tipQaASLRecords) {
+
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Processing TipQA ASL record: (TransId= " + tipQaAslOut.getTransId() +
+                                ", PartNumber= " + tipQaAslOut.getPartNumber() + ", supplierNumber= " + tipQaAslOut.getSupplierNumber() +
+                                ", TransType= " + tipQaAslOut.getTransType() + ")", logs);
+                processSingleTipQaAslRecord(tipQaAslOut, agentInfo, logId, logs);
+            }
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceTipQaToDeltekService.processAgentASL Exception: " + e.getMessage(), logs,
+                    AgentUtil.getStackTraceMessage(e));
+            logger.error("InterfaceTipQaToDeltekService.processAgentASL Exception ", e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+        }
+        return response;
+    }
+
     private void processSingleVendorApprovalRecord(GHostVendorStatus vendorApproval,
                                                    AgentInfoDTO agentInfo,
                                                    long logId,
@@ -118,5 +165,49 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             logger.error("InterfaceTipQaToDeltekService.processSingleVendorApprovalRecord Exception "
                     + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
         }
+    }
+
+    private void processSingleTipQaAslRecord(TipQaAslOut tipQaAslOut, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        boolean deltekRequestComplete = false;
+        try {
+            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateTipQaAsl(
+                    tipQaAslOut.getPartNumber(), tipQaAslOut.getPartRevision(), tipQaAslOut.getPnAslStatus(), tipQaAslOut.getSupplierNumber(), tipQaAslOut.getTransType(), tipQaAslOut.getHostOrganizationAsl(), agentInfo);
+            switch (soapResponse.getSeverity()) {
+                case WARNING:
+                    tipQaAslOut.setErrorMsg(shortenMsg(soapResponse.getMessage()));
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Info/Warning message: " + soapResponse.getMessage(), logs);
+                case SUCCESS:
+                    tipQaAslOut.setTranstat("C");
+                    break;
+                case ERROR:
+                    tipQaAslOut.setTranstat("E");
+                    tipQaAslOut.setErrorMsg(shortenMsg(soapResponse.getMessage()));
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
+                    break;
+                default:
+                    break;
+            }
+            deltekRequestComplete = true;
+
+            GHostVendorPartStatus gHostVendorPartStatus = new GHostVendorPartStatus();
+            PropertyHelper.copyProperties(tipQaAslOut, gHostVendorPartStatus);
+            srPartNumberStatusDAO.updateGHostVendorPartStatus(gHostVendorPartStatus);
+        } catch (Exception ex) {
+            if (deltekRequestComplete == false) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceTipQaToDeltekService.processSingleTipQaAslRecord Exception(while making soap request): " + ex.getMessage(), logs,
+                        AgentUtil.getStackTraceMessage(ex));
+            } else {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceTipQaToDeltekService.processSingleTipQaAslRecord Exception(while saving data in TIPQA): " + ex.getMessage(), logs,
+                        AgentUtil.getStackTraceMessage(ex));
+            }
+            logger.error("InterfaceTipQaToDeltekService.processSingleTipQaAslRecord Exception "
+                    + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
+        }
+    }
+
+    private  String shortenMsg(String msg){
+        return msg.substring(0, 97) + "...";
     }
 }
