@@ -9709,4 +9709,5 @@ GT_CAL_RECORD = GT Calibration Record
 GT_MASTER_MISSING_GT_CAL_AGENT = GT Master missing for Calibration Tool Number
 GT_CALIBRATION_ALREADY_INITIATED = Calibration is already started for this Tool Number (TOOL NUMBER: %s ). Cannot insert record.
 SN_CONFIG = SNConfig
+APPLY_CHANGES_AS_REVISION = Apply changes as revision.
 
