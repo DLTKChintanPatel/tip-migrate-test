@@ -1,4 +1,4 @@
-// LINT_TAG 38BC7A1BC968AE6035AB53620FFC975F1B4729A464CF944C0B18DA34997BE8FE
+// LINT_TAG 88B19D16041A4A49F07BD19DF76701F7CBB78657465E5A5DE44A6A26739D185D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8939,7 +8939,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     doBatchValidation() {
         if (this.isNullOrEmpty(this.currentSelectedBatch.quantity)) {
-            let preventionMsg = "The working qunatity can not be zero or empty"; //TODO: Change with appropriate msg PREVENT-UM-0578 (possible case, no requirement statement)
+            let preventionMsg = this.getVariMessage("THE_WORKING_QUANTITY_CAN_NOT_BE_ZERO");
             this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else {
