@@ -1,4 +1,4 @@
-// LINT_TAG 78B5BC749AC4A95F34FCDB10FDDFC20271E175FB6884306C9EFFF1CE0BED154A
+// LINT_TAG F6DE087680CFE5EEE00CD4270A8D21EBEC11AAAE19CEE4C4D7F50AAC721FABF9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8953,7 +8953,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
-        gridConfig.height = 250;
+        gridConfig.height = 350;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -8996,7 +8996,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.selection = {
             "mode": "multiple"
         };
-        gridConfig.height = 250;
+        gridConfig.height = 350;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
