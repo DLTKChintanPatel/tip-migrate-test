@@ -1,4 +1,4 @@
-// LINT_TAG 87CC7B7D32035E4229F6237AF42B4EB9E84F5398E4A6CEC2063D707B364D2F90
+// LINT_TAG 90F19F1484B98E05C35EFC7C52980F6979DC19281F63129263CF9B8A2052E02C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -125,6 +125,31 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             agentLog.pushAgentLog(logs, true);
         }
         return response;
+    }
+
+    public Boolean testSoapConnection(String companyId, String systemName, String vendorId, AgentInfoDTO agentInfo) throws Exception {
+        Boolean isConnectionEstablished = false;
+
+        try {
+            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.testSoapConnection(
+                    companyId, systemName, vendorId, agentInfo);
+
+            switch(soapResponse.getSeverity()) {
+                case WARNING:
+                case SUCCESS:
+                    isConnectionEstablished = true;
+                    break;
+                case ERROR:
+                    isConnectionEstablished = false;
+                    break;
+                default:
+                    break;
+            }
+        } catch (Exception ex) {
+            throw ex;
+        }
+
+        return isConnectionEstablished;
     }
 
     private void processSingleVendorApprovalRecord(GHostVendorStatus vendorApproval,

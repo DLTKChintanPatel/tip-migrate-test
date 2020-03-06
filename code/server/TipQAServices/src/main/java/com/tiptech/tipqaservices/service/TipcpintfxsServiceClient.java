@@ -1,4 +1,4 @@
-// LINT_TAG 1E953BEB335B45715CA79E4E46D7AA15CEDA1906960784FB8DB26FC4B56E277C
+// LINT_TAG 3AF1E8D3A849F0605494343CBE8C123C424DEA0FD1D7871D102324DAC1033570
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
@@ -69,6 +69,26 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         return response;
     }
 
+    public TipcpintfxsServiceClientBaseResponseDTO testSoapConnection(String companyId, String systemName, String vendorId, AgentInfoDTO agentInfo) {
+        TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
+        Vendapproval request = new Vendapproval();
+        QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
+        request.setCompanyId(companyId);
+        request.setSystemName(systemName);
+
+        request.setDocument(processXMLStringForDocumentOfTestSoapConnection(vendorId));
+        VendapprovalResponse vendaResponse = (VendapprovalResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+                request,
+                marshaller,
+                deltekOptions.wSTokenUsername,
+                deltekOptions.wSTokenPassword);
+        if(vendaResponse != null) {
+            response = new TipcpintfxsServiceClientBaseResponseDTO(vendaResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        }
+        return response;
+    }
+
+
     private String formatTipVendStatusForDeltek(String status) {
         if("A".equals(status)) {
             status = "O";
@@ -121,6 +141,17 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         xml = xml.replaceAll("%PREF_VEND_CD_VALUE%", prefVendCdValue);
         xml = xml.replaceAll("%VEND_ID_VALUE%", vendId);
         xml = xml.replaceAll("%TRANS_TYPE_VALUE%", transType);
+        return xml;
+    }
+
+    private String processXMLStringForDocumentOfTestSoapConnection(String vendId) {
+        String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                + "   <vendapproval xmlns=\"http://www.deltek.com/enterprise/integration/vendapproval\">"
+                + "       <CPMVEND_VEND keys=\"VEND_ID\" tranType=\"SELECT\">"
+                + "           <VEND_ID>%VEND_ID_VALUE%</VEND_ID>"
+                + "       </CPMVEND_VEND>"
+                + "   </vendapproval>";
+        xml = xml.replaceAll("%VEND_ID_VALUE%", vendId);
         return xml;
     }
 }
