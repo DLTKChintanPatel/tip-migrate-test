@@ -1,4 +1,4 @@
-// LINT_TAG 3FDDC5E865A7B2F4E2A326F4950E3998773738A19BDE2F5069B02D9F85B76228
+// LINT_TAG E3A9B0EDA4BE0164F1043F50FF42BE88E03F36C18860B367EC7EA93FA19C462B
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -41,7 +41,6 @@ class procedureToCommonRelationListController extends procedureToCommonRelationC
         this.activate();
     }
 
-
     activate() {
         if (this.domain.programCodeList) {
             this.programCodeListGridData = this.domain.programCodeList;
@@ -74,12 +73,11 @@ class procedureToCommonRelationListController extends procedureToCommonRelationC
                 self.domain.selectedProgram = (self.domain.programCodeList && self.domain.programCodeList.length > 0) ? self.domain.programCodeList[0] : {};
                 self.getProgramData(self.domain.selectedProgram, false);
             } else {
-               // if (self.domain.programCodeList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.programCodeList.indexOf(self.domain.selectedProgram));
-                    self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(self.domain.selectedProgram);
-                    self.domain.selectedProgram = self.domain.programCodeList[self.domain.programCodeList.indexOf(self.domain.selectedProgram)];
+                // if (self.domain.programCodeList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.programCodeList.indexOf(self.domain.selectedProgram));
+                self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(self.domain.selectedProgram);
+                self.domain.selectedProgram = self.domain.programCodeList[self.domain.programCodeList.indexOf(self.domain.selectedProgram)];
                 //}
-
             }
             e.component.endUpdate();
         };
@@ -103,29 +101,29 @@ class procedureToCommonRelationListController extends procedureToCommonRelationC
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'commRefNum',
-                caption: lang.PROCEDURE_CODE
-            },
-			{
-                alignment: 'center',
-                dataField: 'commDesc',
-                caption: lang.DESCRIPTION
-            },
-			{
-                alignment: 'center',
-                dataField: 'appliesToCalibration',
-                caption: lang.APPLIES_TO_CALIBRATION
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'appliesToPm',
-                caption: lang.APPLIES_TO_PREVENTIVE_MAINTENANCE
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption":   lang.PROCEDURE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'commDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'appliesToCalibration',
+                "caption":   lang.APPLIES_TO_CALIBRATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'appliesToPm',
+                "caption":   lang.APPLIES_TO_PREVENTIVE_MAINTENANCE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
