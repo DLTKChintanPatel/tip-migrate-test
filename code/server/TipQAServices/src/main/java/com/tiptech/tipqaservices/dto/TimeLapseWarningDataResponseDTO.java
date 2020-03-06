@@ -1,4 +1,4 @@
-// LINT_TAG C8F1F17A1C25B00F0A177F66693417FA7E4EEA1DB4A588DBABC2BF205760C066
+// LINT_TAG 8C0DF05F018ECE37F8E6D6931016285CED0DBCA4D4019971070D2F3C498080C4
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -10,19 +10,19 @@ import java.util.Date;
 import java.util.List;
 
 public class TimeLapseWarningDataResponseDTO extends BaseDTO{
-    private List<TimeLapseOperationDataResponseDTO> timeLapseEventsData;
+    private List<TimeLapseOperationDataForAllBatchesResponseDTO> timeLapseEventsData;
     @JsonSerialize( using = JsonDateDetailedSerializer.class )
     @JsonDeserialize( using = JsonDateDetailedDeserializer.class )
     private Date currentDate;
     
     private boolean showTimeLapseWarning;
-    private List<Long> nonCompletableTimeLapseOpStepKeys;
+    private List<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys;
 
-    public List<Long> getNonCompletableTimeLapseOpStepKeys() {
+    public List<NonCompletableOpStepBatchDTO> getNonCompletableTimeLapseOpStepKeys() {
         return nonCompletableTimeLapseOpStepKeys;
     }
 
-    public void setNonCompletableTimeLapseOpStepKeys(List<Long> nonCompletableTimeLapseOpStepKeys) {
+    public void setNonCompletableTimeLapseOpStepKeys(List<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys) {
         this.nonCompletableTimeLapseOpStepKeys = nonCompletableTimeLapseOpStepKeys;
     }
 
@@ -42,11 +42,11 @@ public class TimeLapseWarningDataResponseDTO extends BaseDTO{
         this.currentDate = currentDate;
     }
     
-    public List<TimeLapseOperationDataResponseDTO> getTimeLapseEventsData() {
+    public List<TimeLapseOperationDataForAllBatchesResponseDTO> getTimeLapseEventsData() {
         return timeLapseEventsData;
     }
 
-    public void setTimeLapseEventsData(List<TimeLapseOperationDataResponseDTO> timeLapseEventsData) {
+    public void setTimeLapseEventsData(List<TimeLapseOperationDataForAllBatchesResponseDTO> timeLapseEventsData) {
         this.timeLapseEventsData = timeLapseEventsData;
     }
 }

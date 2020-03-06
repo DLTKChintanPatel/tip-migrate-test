@@ -1,4 +1,4 @@
-// LINT_TAG 74E95E284E31772305D96CAA53C2A2D255FB07BF3170F8FF9B8E792EACAF018E
+// LINT_TAG 3B8FD1DA648FCED35DB508573FAA525677BFAC87A58B26F8A38CB043D089352B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,9 +23,12 @@ import com.tiptech.tipqadatamodel.domain.IpCustomData;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.RiCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
+import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
+import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.Set;
@@ -66,7 +69,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName) {
+    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnCustomData.class);
         Projection proj = Projections.max("revision");
@@ -79,6 +82,9 @@ public class CustomElementDAO extends BaseDAO {
             maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
         } else {
             maxRevisionQuery.add(Restrictions.eq("screenName", "shopData"));
+        }
+        if(!StringHelper.isNullorEmpty(batchNumber)) {
+            maxRevisionQuery.add(Restrictions.eq("batchNumber", batchNumber));
         }
         maxRevisionQuery.setProjection(proj);
         Criteria cr = session.createCriteria(SnCustomData.class);
@@ -93,6 +99,7 @@ public class CustomElementDAO extends BaseDAO {
             cr.add(Restrictions.eq("screenName", "shopData"));
         }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("batchNumber", batchNumber));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         SnCustomData result = (SnCustomData) cr.uniqueResult();
         if(!isNull(result)) {
@@ -298,7 +305,8 @@ public class CustomElementDAO extends BaseDAO {
                         "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
-                        "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n");
+                        "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
+                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
@@ -338,7 +346,8 @@ public class CustomElementDAO extends BaseDAO {
                         "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
-                        "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n");
+                        "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
+                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                        // "AND A.ELEMENT_ID IN (:elementIdList)\n" +
@@ -1128,7 +1137,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public SnCustDataCalcHist getSnCustDataCalcHist(long snsn, long elementId, String businessUnit, long snTransHistSnsn) {
+    public SnCustDataCalcHist getSnCustDataCalcHist(long snsn, long elementId, String businessUnit, long snTransHistSnsn, String batchNumber) {
         SnCustDataCalcHist response = null;
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -1143,6 +1152,9 @@ public class CustomElementDAO extends BaseDAO {
             predicates.add(builder.equal(root.get("snsn"), 0));
         } else {
             predicates.add(builder.equal(root.get("snsn"), snsn));
+        }
+        if(!StringHelper.isNullorEmpty(batchNumber)) {
+            predicates.add(builder.equal(root.get("batchNumber"), batchNumber));
         }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         criteria.orderBy(builder.desc(root.get("revision")));
@@ -1176,5 +1188,110 @@ public class CustomElementDAO extends BaseDAO {
         } finally {
             session.close();
         }
+    }
+    
+    public List<TimeLapseBatchSelectListRecordDTO> getTimeLapseOperationCollectionBatchListRecords (long snsn, String businessUnit, Boolean isFromWarning) {
+        Session session = sessionFactory.getCurrentSession();
+        List<TimeLapseBatchSelectListRecordDTO> response = new ArrayList<>();
+        
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT SN_CUSTOM_DATA.DATE_VALUE, \n");
+        sb.append("     SFE_BATCH_RECORDS.BATCH_NUMBER, \n");
+        sb.append("     SFE_BATCH_RECORDS.STATUS, \n");
+        sb.append("     SFE_BATCH_RECORDS.QUANTITY, \n");
+        sb.append("     G_SERIAL_ASSIGN.SERIALNUM \n");
+        sb.append(" FROM SFE_BATCH_RECORDS");
+        sb.append("     left JOIN SN_CUSTOM_DATA \n");
+        sb.append("     ON (SFE_BATCH_RECORDS.SNSN = SN_CUSTOM_DATA.SNSN \n");
+        sb.append("         AND SFE_BATCH_RECORDS.BATCH_NUMBER = SN_CUSTOM_DATA.BATCH_NUMBER \n");
+        sb.append("         AND SFE_BATCH_RECORDS.BUSINESS_UNIT = SN_CUSTOM_DATA.BUSINESS_UNIT) \n");
+        sb.append("     LEFT JOIN SFE_BATCH_TO_SERIAL_NUMS \n");
+        sb.append("     ON (SFE_BATCH_RECORDS.SFE_BATCH_RECORDS_PK = SFE_BATCH_TO_SERIAL_NUMS.SFE_BATCH_RECORDS_PK) \n");
+        sb.append("     LEFT JOIN G_SERIAL_ASSIGN \n");
+        sb.append("     ON (G_SERIAL_ASSIGN.G_SERIAL_ASSIGN_PK = SFE_BATCH_TO_SERIAL_NUMS.G_SERIAL_ASSIGN_PK) \n");
+        sb.append(" WHERE SFE_BATCH_RECORDS.SNSN = :snsn");
+        sb.append("     AND SFE_BATCH_RECORDS.BUSINESS_UNIT = :businessUnit");
+        if (isFromWarning) {
+            sb.append("     AND SFE_BATCH_RECORDS.STATUS != 'C'");
+        }
+        
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("snsn", snsn);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResponse = query.list();
+        
+        for ( Object item[] : queryResponse ) {
+            TimeLapseBatchSelectListRecordDTO dto = new TimeLapseBatchSelectListRecordDTO();
+            int index = 0;
+            dto.setStartDateTime( (Date) item[index++] );
+            dto.setBatchNumber((String) item[index++] );
+            dto.setStatus((String) item[index++] );
+            dto.setQuantity((Number) item[index] != null ? ( (Number) item[index] ).longValue() : null );
+            index++;
+            dto.setSerialNumber((String) item[index++] );
+            response.add(dto);
+        }
+        return response;
+    }
+    
+    public List<OperationTimeLapseBatchDataDTO> getOperationTimeLapseBatchList(long gOperationPk, long gUiElementPk, long opCodeRevision, long snsn) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT A.OPERATION_TIME_LAPSE_DATA_PK,");
+        sb.append(" A.G_OPERATION_PK,");
+        sb.append(" A.G_UI_ELEMENT_PK,");
+        sb.append(" A.DATA_SEGMENT_PK,");
+        sb.append(" A.OPERATION_CODE_COLLECTION_PK,");
+        sb.append(" A.OP_CODE_REVISION,");
+        sb.append(" A.STEP_ORDER,");
+        sb.append(" A.SUB_STEP_ORDER,");
+        sb.append(" OP_TIME_LAPSE_BATCH_REL.BATCH_NUMBER,");
+        sb.append(" OP_TIME_LAPSE_BATCH_REL.OP_COLLECTION_BATCH_NUMBER");
+        sb.append("  FROM OPERATION_TIME_LAPSE_DATA A");
+        sb.append(" INNER JOIN ");
+        sb.append(" (SELECT MAX(X.OP_CODE_REVISION) AS OP_CODE_REVISION");
+        sb.append(" FROM OPERATION_TIME_LAPSE_DATA X");
+        sb.append(" WHERE X.G_OPERATION_PK = :gOperationPk AND X.G_UI_ELEMENT_PK = :gUiElementPk");
+        sb.append(" AND X.OP_CODE_REVISION <= :opCodeRevision) B");
+        sb.append(" ON A.OP_CODE_REVISION = B.OP_CODE_REVISION");
+        sb.append(" LEFT JOIN ");
+        sb.append(" OP_TIME_LAPSE_BATCH_REL OP_TIME_LAPSE_BATCH_REL");
+        sb.append(" ON A.OPERATION_TIME_LAPSE_DATA_PK = OP_TIME_LAPSE_BATCH_REL.OPERATION_TIME_LAPSE_DATA_PK");
+        sb.append(" AND OP_TIME_LAPSE_BATCH_REL.SNSN = :snsn");
+        sb.append(" WHERE A.G_OPERATION_PK = :gOperationPk AND A.G_UI_ELEMENT_PK = :gUiElementPk");
+        
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("gOperationPk", gOperationPk);
+        query.setParameter("gUiElementPk", gUiElementPk);
+        query.setParameter("opCodeRevision", opCodeRevision);
+        query.setParameter("snsn", snsn);
+        List<Object[]> queryResponse = query.list();
+        List<OperationTimeLapseBatchDataDTO> result = new ArrayList<>();
+        for ( Object item[] : queryResponse ) {
+            OperationTimeLapseBatchDataDTO dto = new OperationTimeLapseBatchDataDTO();
+            int index = 0;
+            dto.setOperationTimeLapseDataPk((Number) item[index] != null ? ( (Number) item[index] ).longValue() : null );
+            index++;
+            dto.setgOperationPk((Number) item[index] != null ? ( (Number) item[index] ).longValue() : null );
+            index++;
+            dto.setgUiElementPk((Number) item[index] != null ? ( (Number) item[index] ).longValue() : null );
+            index++;
+            dto.setDataSegmentPk((Number) item[index] != null ? ( (Number) item[index] ).longValue() : null );
+            index++;
+            dto.setOperationCodeCollectionPk((Number) item[index] != null ? ( (Number) item[index] ).longValue() : null );
+            index++;
+            dto.setOpCodeRevision((Number) item[index] != null ? ( (Number) item[index] ).longValue() : null );
+            index++;
+            dto.setStepOrder((Number) item[index] != null ? ( (Number) item[index] ).longValue() : null );
+            index++;
+            dto.setSubStepOrder((Number) item[index] != null ? ( (Number) item[index] ).longValue() : null );
+            index++;
+            dto.setBatchNumber((String) item[index++] );
+            dto.setOpCollectionBatchNumber((String) item[index++] );
+            result.add(dto);
+        }
+        
+        return result;
     }
 }
