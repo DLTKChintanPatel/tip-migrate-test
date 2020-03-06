@@ -1,4 +1,4 @@
-// LINT_TAG B4868AF94722F53132625089A7059D5D5A3D1299EF4DEB5F977EAD43F770C9ED
+// LINT_TAG C3047D3225C7E7DC3997DE2F57920718250077F60260B4A7945380FC0416ECDB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2129,7 +2129,7 @@ public class InterfaceToTipQaDataService {
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) && 
                         hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true))) {
                 for (StgWorkOrder stgWorkOrder : stgWorkOrdersForSn) {
-                     processSubAgentWoProcessSn(businessUnit, agentInfo, logId, stgWorkOrder);
+                     processSubAgentWoProcessSn(businessUnit, agentInfo, logId, stgWorkOrder, logs);
                 }                   
             }
 
@@ -3235,16 +3235,37 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    private Boolean processSubAgentWoProcessSn(String businessUnit, AgentInfoDTO agentInfo, long logId, StgWorkOrder stgWorkOrder) throws SQLException, IOException, Exception {
+    public Boolean processAgentSnAssign(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception{
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started SnAssign");
+            response = processSubAgentWoProcessSn(businessUnit, agentInfo, logId, null, logs);
+        }catch (Exception e) {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDataService.processAgentSnAssign Exception: " + e.getMessage(), logs);
+            logger.error("InterfaceToTipQaDataService.processAgentSnAssign Exception: ", e);
+        }
+        finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed SnAssign");
+        }
+        return  response;
+    }
+
+    private Boolean processSubAgentWoProcessSn(String businessUnit, AgentInfoDTO agentInfo, long logId,
+                                               StgWorkOrder stgWorkOrder, List<AgentLogDTO> logs) throws  Exception {
         Boolean response = false;
         try {
             GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(businessUnit);
             List<String> buList = new ArrayList<>();
             buList.add(businessUnit);
             // process serial/lot assignment;
-            List<IntSnTransTmp> intSnList = stgWorkOrderDAO.getOrderedIntSnTransForWorkOrder(stgWorkOrder.getWorkOrder(), businessUnit, "A");
+            List<IntSnTransTmp> intSnList = stgWorkOrderDAO.getOrderedIntSnTransForWorkOrder(stgWorkOrder == null? null :
+                    stgWorkOrder.getWorkOrder() , businessUnit, "A");
             for (IntSnTransTmp intSn : intSnList) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Serial/Lot assignments: " + intSn.getLotCode());
+                agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Started Serial/Lot assignments: " + intSn.getLotCode(), logs);
                 SnProcRequestDTO snReqDto = getSnProcRequestDtoFromIntSn(intSn);
                 Boolean isOutbound = false;
                 GOperation gOperation = gOperationDAO.getOperation(intSn.getOperation(), buList);
@@ -3255,19 +3276,22 @@ public class InterfaceToTipQaDataService {
                 try {
                     String message = snProcDAO.executeSnProc(snReqDto, isOutbound).getMessage();
                     if(message != null && !message.isEmpty()) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Error executing snProc: " + message);
+                        agentLog.addAgentLogDetails(agentInfo, logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "Error executing snProc: " + message, logs);
                     }
                 } catch (Exception e) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error executing snProc: " + e.getMessage(), stackTrace);
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error executing snProc: " + e.getMessage(), logs);
                     logger.error(e);
                 }
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Serial/Lot assignments: " + intSn.getLotCode());
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Completed Serial/Lot assignments: " + intSn.getLotCode(), logs);
             }
             // create configuration
             SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
             if (Objects.isNull(snSetup)) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, String.format("No SN Setup parameters found for Business Unit <%s>", businessUnit));
+                agentLog.addAgentLogDetails( agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        String.format("No SN Setup parameters found for Business Unit <%s>", businessUnit), logs);
                 return false;
             }
 
@@ -3278,7 +3302,8 @@ public class InterfaceToTipQaDataService {
             rStatusList.add("P");
             rStatusList.add("A");
             for(String rStatus : rStatusList){
-                List<IntSnTransTmp> intSnPendingList = stgWorkOrderDAO.getOrderedIntSnTransForWorkOrder(stgWorkOrder.getWorkOrder(), businessUnit, rStatus);
+                List<IntSnTransTmp> intSnPendingList = stgWorkOrderDAO.getOrderedIntSnTransForWorkOrder(stgWorkOrder == null ? null :
+                        stgWorkOrder.getWorkOrder(), businessUnit, rStatus);
                 for (IntSnTransTmp transTmp : intSnPendingList) {
                     if ("T".equals(transTmp.getCreateConfiguration())) {
                         Boolean hasCreatedTraceableConfig = false;
@@ -3291,7 +3316,8 @@ public class InterfaceToTipQaDataService {
                         Map<String, Object> woInfo = stgWorkOrderDAO.getWoInfoForWoProcessSn(businessUnit, transTmp.getWorkOrder(), transTmp.getSerialnum(), transTmp.getPartNumber(), partRev);
 
                         if (Objects.isNull(woInfo)) {
-                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("%s Work Order not found", transTmp.getWorkOrder()));
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                    String.format("%s Work Order not found", transTmp.getWorkOrder()), logs);
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
@@ -3303,7 +3329,8 @@ public class InterfaceToTipQaDataService {
                             configExist =  woInfo.get("DOES_CONFIG_EXIST") != null ? ((Number)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
                         }    
                         if ( configExist > 0 ) {
-                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("This serial number <%s> is already part of either an active or inactive Configuration", transTmp.getSerialnum()));
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                    String.format("This serial number <%s> is already part of either an active or inactive Configuration", transTmp.getSerialnum()), logs);
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
@@ -3315,7 +3342,8 @@ public class InterfaceToTipQaDataService {
                             bomUpperExist = woInfo.get("DOES_BOM_UPPER_EXIST") != null ? ((Number)woInfo.get("DOES_BOM_UPPER_EXIST")).intValue() : 0;
                         }  
                         if (bomUpperExist < 1) {
-                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No BOM with an exact match was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>", transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev));
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No BOM with an exact match was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>", transTmp.getPartNumber(),
+                                    transTmp.getWorkOrder(), partRev), logs);
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
@@ -3327,7 +3355,8 @@ public class InterfaceToTipQaDataService {
                             bomLowerExist = woInfo.get("DOES_BOM_LOWER_EXIST") != null ? ((Number)woInfo.get("DOES_BOM_LOWER_EXIST")).intValue() : 0;
                         }  
                         if (bomLowerExist < 1) {
-                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No Lower Level BOM was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>", transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev));
+                            agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No Lower Level BOM was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>",
+                                    transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev), logs);
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
@@ -3354,9 +3383,8 @@ public class InterfaceToTipQaDataService {
                             traceableConfigurationListDAO.createTraceableConfiguration(traceableReqDto);
                             hasCreatedTraceableConfig = true;
                         } catch (Exception e) {
-                            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "Exception on traceableconfiguration : " + e.getMessage(), stackTrace);
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    "Exception on traceableconfiguration : " + e.getMessage(), logs);
                             hasCreatedTraceableConfig = false;
                             logger.error(e);
                         }

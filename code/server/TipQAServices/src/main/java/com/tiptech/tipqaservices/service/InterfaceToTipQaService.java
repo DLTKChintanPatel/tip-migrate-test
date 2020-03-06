@@ -1,4 +1,4 @@
-// LINT_TAG D7DD9437978D103F374D96D98866AD82308BD6917635A033CD707CDF55CD238
+// LINT_TAG DA40300FA6AF95DD6DA8031FE435A7A82E5D7A2947974391592703867F36341
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -88,6 +88,9 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 break;
             case PERSONNEL:
                 response = processAgentPersonnel(agentInfo.getBusinessUnit(), agentInfo);
+                break;
+            case SN_ASSIGN:
+                response = processAgentSnAssign(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             //and so on...add the rest....
             case INVENTORY:
@@ -487,6 +490,22 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             String stackTrace = AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
                 "InterfaceToTipQaService.processAgentSnConfig Exception: " + e.getMessage(),stackTrace);
+            logger.error(e);
+        }
+        return response;
+    }
+
+    private Boolean processAgentSnAssign(String businessUnit, AgentInfoDTO agentInfo) throws Exception{
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started SNAssign to TipQa", true);
+            response = interfaceToTipQaDAO.processAgentSnAssign(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed SNAssign to TipQa", true);
+        } catch (Exception e) {
+            String stackTrace = AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentSnAssign  Exception: " + e.getMessage(),stackTrace);
             logger.error(e);
         }
         return response;
