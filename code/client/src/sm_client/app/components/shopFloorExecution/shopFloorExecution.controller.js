@@ -1,4 +1,4 @@
-// LINT_TAG CAF0E2C87D63B37D2B542B11264D8AA5779A2DF46D4D79502FB7998828FC88AA
+// LINT_TAG 7AB1C74F48A9168DB8562FD105D68AA396D873041E8B6B7F8F700617963FA3B6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -306,16 +306,16 @@ class ShopFloorExecutionController extends ComponentController {
                 && this.$state.current.name.includes("app.shopfloorexecution")) {
                 let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
 
-                if (data.forWOInst) {
-                    if (data.forApprStatus) {
-                        message = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
-                    } else {
-                        message = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE;
-                    }
-                    message = message.replace('%step%', data.operationStep);
-                } else if (data.forApprStatus) {
-                    message = this.vari[0].WO_CHANGED_NOTIFICATION_MESSAGE;
-                }
+                // if (data.forWOInst) {
+                //     if (data.forApprStatus) {
+                //         message = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
+                //     } else {
+                //         message = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE;
+                //     }
+                //     message = message.replace('%step%', data.operationStep);
+                // } else if (data.forApprStatus) {
+                //     message = this.vari[0].WO_CHANGED_NOTIFICATION_MESSAGE;
+                // }
                 message = message.replace('%wo%', data.workOrder);
                 message = message.replace('%loginid%', data.loginId);
                 message = message.replace('%fname%', data.firstName);

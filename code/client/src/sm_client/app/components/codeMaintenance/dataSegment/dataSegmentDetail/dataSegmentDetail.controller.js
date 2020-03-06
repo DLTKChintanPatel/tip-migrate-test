@@ -1,4 +1,4 @@
-// LINT_TAG 738B2035790DF1B54F4EF7A0D935E8F1923B9D0367426F32940C291665236595
+// LINT_TAG 267F9788A2217D7C46C96D49236191DDA7F402915461A373B64C657D0DAAF0CD
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -244,6 +244,9 @@ class DataSegmentDetailController extends DataSegmentController {
             if (this.previewElement.elementType === 'timeControlled') {
                 this.previewElement.width = 'col-xs-12 col-sm-12 col-md-12';
             }
+            if (this.previewElement.elementType == 'attachmentbarWithTextarea') {
+                this.previewElement.attachmentSettings = this.getAttachmentSettings();
+            }
             /*
                 Badri 04/14 : Temporary solution to prevent the bad preview of radio group
                 till an engineer addresses it.
@@ -389,6 +392,22 @@ class DataSegmentDetailController extends DataSegmentController {
         }
 
         this.dataModified();
+    }
+
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
     }
 
     cancelChanges() {
