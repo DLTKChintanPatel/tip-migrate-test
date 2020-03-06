@@ -2600,209 +2600,196 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
+
+    private void populateReceiverFromView(StgReceiver stgReceiver, Object[] queryResult, Boolean unitOfMeasure) {
+        stgReceiver.setHostLastModifiedDate((Date) queryResult[0]);
+        Long receiptLine = stgReceiver.convertToLong(queryResult[5]);
+        stgReceiver.setReceiverNum((String) queryResult[6]);
+        stgReceiver.setPartNumber((String) queryResult[8]);
+        stgReceiver.setPartRevision((String) queryResult[9]);
+        stgReceiver.setSupplier((String) queryResult[10]);
+        stgReceiver.setSiteCode((String) queryResult[11]);
+        stgReceiver.setManufacturer((String) queryResult[12]);
+        stgReceiver.setProject((String) queryResult[13]);
+        stgReceiver.setPoNumber((String) queryResult[14]);
+        Long lineNumber =  stgReceiver.convertToLong(queryResult[15]);
+        Long releaseNum =  stgReceiver.convertToLong(queryResult[16]);
+        Long shipmentNum =  stgReceiver.convertToLong(queryResult[17]);
+        stgReceiver.setCommRefNum((String) queryResult[21]);
+        stgReceiver.setHostOrderNumber(queryResult[22].toString());
+        stgReceiver.setInspRequired((String) queryResult[23]);
+        BigDecimal lotQty = (BigDecimal) queryResult[24];
+        BigDecimal lotQtyUom = (BigDecimal) queryResult[25];
+        stgReceiver.setDateRec((Date) queryResult[27]);
+        stgReceiver.setDueDate((Date) queryResult[28]);
+        stgReceiver.setFactoryCode((String) queryResult[31]);
+        stgReceiver.setLocation((String) queryResult[32]);
+        stgReceiver.setWarehouse((String) queryResult[34]);
+        stgReceiver.setDateCompleted((Date)queryResult[35]);
+        stgReceiver.setPartBuyer((String) queryResult[36]);
+        stgReceiver.setHostOrganization(queryResult[39].toString());
+        stgReceiver.setUnitOfMeasure((String) queryResult[40]);
+
+        if(BigDecimal.ZERO.compareTo(lotQty) >= 0) {
+            stgReceiver.setrStatus("I");
+        }
+        stgReceiver.setInspOrigin("R");
+        stgReceiver.setTransactionType("RECEIVE");
+        stgReceiver.setAttachmentGrp(0);
+        stgReceiver.setAttachmentOnlyUpdate("F");
+        stgReceiver.setStepOrder(BigDecimal.ONE.longValue());
+        stgReceiver.setShipmentNum(shipmentNum);
+        stgReceiver.setLineNumber(lineNumber);
+        stgReceiver.setReleaseNum(releaseNum);
+        stgReceiver.setReceiptLine(receiptLine);
+        if(!isNull(unitOfMeasure) && unitOfMeasure) {
+            stgReceiver.setLotQty(lotQtyUom);
+        } else {
+            stgReceiver.setLotQty(lotQty);
+        }
+    }
+
+    private Date getMaxReceiverDate(Object [] receiverQueryResult) {
+        Date headerTimeStamp = (Date) receiverQueryResult[0];
+        Date lineTimeStamp = (Date) receiverQueryResult[1];
+        Date poLineTimeStamp = (Date) receiverQueryResult[2];
+        Date maxTimeStamp = headerTimeStamp;
+        if(!isNull(poLineTimeStamp) && poLineTimeStamp.after(maxTimeStamp)) {
+            maxTimeStamp = poLineTimeStamp;
+        }
+        if(!isNull(lineTimeStamp) && lineTimeStamp.after(maxTimeStamp)) {
+            maxTimeStamp = lineTimeStamp;
+        }
+        return maxTimeStamp;
+    }
+
     @Override
     public Boolean processAgentReceiver(AgentInfoDTO agentInfo, long logId)
             throws Exception{
         Boolean response = false;
         final String viewName = "TIPQA_RECEIVER_V";
+        final  String subAgentViewName = "TIPQA_RECEIVER_TRANSACT_V";
         final String tableName = "RECEIVER";
         List<AgentLogDTO> logs = new ArrayList<>();
-        DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-        if(isNull(agentOptions.substitutePartNumber) || agentOptions.substitutePartNumber.isEmpty()) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    " Parameter \"Substitute Value when Item Number is not provided on Receiver\" is not setup for processing RI in Deltek Receiver agent Options tab");
-            return false;
-        }
+        try {
+           DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+           if (isNull(agentOptions.substitutePartNumber) || agentOptions.substitutePartNumber.isEmpty()) {
+               agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                       " Parameter \"Substitute Value when Item Number is not provided on Receiver\" is not setup for processing RI in Deltek Receiver agent Options tab");
+               return false;
+           }
 
-        if(agentOptions.companyID.isEmpty()) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver filter 'companyID' is empty");
-            return false;
-        }
-        Boolean unitOfMeasure = agentOptions.unitOfMeasureControl;
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Receiver");
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
-        Date lastRan = null;
-        lastRan = hostDateObj.getDateModified();
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("select * from ");
-        sql.append(viewName);
-        sql.append(" where HOST_ORGANIZATION = :companyIdFilter ");
-        addOrganizationFilter(agentOptions, sql);
-        addWareHouseFilter(agentOptions, sql);
-        if(!isNull(lastRan)) {
-            sql.append(" and (LAST_UPDATE_DATE > :lastRan)  ");
-        }
-        Date hostRecordDate = null;
-        Date currentDate = null;
-        SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+           if (agentOptions.companyID.isEmpty()) {
+               agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver filter 'companyID' is empty");
+               return false;
+           }
+           Boolean unitOfMeasure = agentOptions.unitOfMeasureControl;
+           agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Receiver");
+           GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+           Date lastRan = null;
+           lastRan = hostDateObj.getDateModified();
 
+           Date hostRecordDate = null;
+           Date currentDate = null;
+           SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+           if (!isNull(sessionFactoryDel)) {
+               try {
+                   Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
+                   Boolean subAgentViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, subAgentViewName, agentInfo);
+                   if (!isMainViewPresent) {
+                       agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver View: " + viewName + " is missing", logs);
+                       return false;
+                   }
 
-        if(!isNull(sessionFactoryDel)) {
-            Session session = sessionFactoryDel.openSession();
-            try {
-                SQLQuery query = session.createSQLQuery(sql.toString());
-
-                Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName,agentInfo);
-
-                if (!isMainViewPresent) {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver View: " + viewName + " is missing", logs);
-                    return false;
-                }
-
-                query.setParameter("companyIdFilter", agentOptions.companyID);
-                setOrganizationFilterParameter(agentOptions,query);
-                setWareHouseFilterParameter(agentOptions, query);
-                if (!isNull(lastRan)) {
-                    String lastRanString = lastRunDateFormat.format(lastRan);
-                    query.setParameter("lastRan", lastRanString);
-                } else {
-                    lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
-                }
-                currentDate = lastRan;
-                List<Object[]> hostReceivers = query.list();
-                for(Object[] queryResult : hostReceivers) {
-                    StgReceiver stgReceiver = new StgReceiver();
-                    InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
-                    stgReceiver.setrStatus("A");
-                    hostRecordDate = (Date) queryResult[0];
-                    if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())){
-                        BigDecimal releaseNum = (BigDecimal) queryResult[17];
-                        BigDecimal lineNumber = (BigDecimal) queryResult[16];
-                        stgReceiver.setReleaseNum(releaseNum.longValue());
-                        stgReceiver.setLineNumber( isNull(lineNumber) ? null : lineNumber.longValue());
-                        BigDecimal shipmentNum = (BigDecimal) queryResult[18];
-                        stgReceiver.setShipmentNum(isNull(shipmentNum)? null : shipmentNum.longValue());
-                        BigDecimal receiptLine = (BigDecimal) queryResult[6];
-                        stgReceiver.setReceiptLine( isNull(receiptLine) ? null : receiptLine.longValue());
-                    } else if(interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())){
-                        Short releaseNum = (Short) queryResult[17];
-                        Integer lineNumber = (Integer) queryResult[16];
-                        stgReceiver.setReleaseNum(releaseNum.longValue());
-                        stgReceiver.setLineNumber( isNull(lineNumber) ? null : lineNumber.longValue());
-                        Integer shipmentNum = (Integer) queryResult[18];
-                        stgReceiver.setShipmentNum(isNull(shipmentNum)? null : shipmentNum.longValue());
-                        Integer receiptLine = (Integer) queryResult[6];
-                        stgReceiver.setReceiptLine( isNull(receiptLine) ? null : receiptLine.longValue());
-                    }
-                    stgReceiver.setWarehouse((String) queryResult[35]);
-                    stgReceiver.setPoNumber((String) queryResult[15]);
-                    stgReceiver.setReceiverNum((String) queryResult[7]);
-                    stgReceiver.setHostOrderNumber(queryResult[23].toString());
-
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Receiver Record: Receiver Number: " + stgReceiver.getReceiverNum(),logs);
-
-                    stgReceiver.setLocation((String) queryResult[33]);
-                    String partNumber = (String) queryResult[9];
-                    BigDecimal lotQty = (BigDecimal) queryResult[25];
-                    BigDecimal lotQtyUom = (BigDecimal) queryResult[26];
-                    if(!isNull(unitOfMeasure) && unitOfMeasure) {
-                        stgReceiver.setLotQty(lotQtyUom);
-                    } else {
-                        stgReceiver.setLotQty(lotQty);
-                    }
-                    if(isNull(partNumber) && BigDecimal.ZERO.compareTo(lotQty) < 0) {
-                        partNumber = agentOptions.substitutePartNumber;
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                                "Receiver came with NULL Part Number, replaced with "+partNumber,logs);
-                    }
-                    stgReceiver.setPartNumber(partNumber);
-                    stgReceiver.setCommRefNum((String) queryResult[22]);
-                    stgReceiver.setPartBuyer((String) queryResult[37]);
-                    stgReceiver.setPartRevision((String) queryResult[10]);
-                    stgReceiver.setProject((String) queryResult[14]);
-                    stgReceiver.setDateRec((Date) queryResult[28]);
-                    stgReceiver.setSupplier((String) queryResult[11]);
-                    stgReceiver.setSiteCode((String) queryResult[12]);
-                    stgReceiver.setStepOrder(BigDecimal.ONE.longValue());
-                    stgReceiver.setDueDate((Date) queryResult[29]);
-                    stgReceiver.setManufacturer((String) queryResult[13]);
-                    stgReceiver.setFactoryCode((String) queryResult[32]);
-                    stgReceiver.setDateCompleted((Date)queryResult[36]);
-                    stgReceiver.setUnitOfMeasure((String) queryResult[41]);
-                    if(BigDecimal.ZERO.compareTo(lotQty) >= 0) {
-                        stgReceiver.setrStatus("I");
-                    }
-                    stgReceiver.setInspOrigin("R");
-                    stgReceiver.setTransactionType("RECEIVE");
-                    stgReceiver.setBusinessUnit(agentInfo.getBusinessUnit());
-                    stgReceiver.setHostLastImportDate(dateUtils.getDateTime());
-                    stgReceiver.setHostLastModifiedDate(hostRecordDate);
-                    stgReceiver.setHostOrganization(queryResult[40].toString());
-                    stgReceiver.setHostMrpType(agentInfo.getMrpType());
-                    stgReceiver.setAttachmentGrp(0);
-                    stgReceiver.setAttachmentOnlyUpdate("F");
-                    stgReceiver.setTransType("A");
-                    stgReceiver.setInspRequired((String) queryResult[24]);
-                    response = stgReceiverDAO.saveReceiver(stgReceiver,true,logId, agentInfo, logs);
-                    if(hostRecordDate.after(currentDate)) {
-                        currentDate = hostRecordDate;
-                    }
-                    processSubAgentSerialNum(stgReceiver, agentInfo, sessionFactoryDel, logId, logs, unitOfMeasure);
-                }
-            } catch (Exception e) {
-                String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceDeltekToTipQaDAO.processAgentReceiver Exception: " + e.getMessage(),logs, stackTrace);
-            } finally {
-                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                agentLog.pushAgentLog(logs, true);
-                session.close();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Receiver");
-            }
-        }
+                   if (!subAgentViewPresent) {
+                       agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Serial Num View: " + subAgentViewName + " is missing", logs);
+                   }
+                   List<Object[]> hostReceivers = interfaceDeltekToTipQaDAO.getHostReceivers(sessionFactoryDel, agentOptions,
+                           viewName, lastRan);
+                   if (lastRan == null) {
+                       lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                   }
+                   currentDate = lastRan;
+                   for (Object[] queryResult : hostReceivers) {
+                       agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                               "Receiver Record : " + (String) queryResult[6], logs);
+                       StgReceiver stgReceiver = new StgReceiver();
+                       stgReceiver.generateDefaultValues(agentInfo);
+                       populateReceiverFromView(stgReceiver, queryResult, unitOfMeasure);
+                       stgReceiver.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                       hostRecordDate = getMaxReceiverDate(queryResult);
+                       String partNumber = stgReceiver.getPartNumber();
+                       BigDecimal lotQty = stgReceiver.getLotQty();
+                       if (isNull(partNumber) && BigDecimal.ZERO.compareTo(lotQty) < 0) {
+                           partNumber = agentOptions.substitutePartNumber;
+                           agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                   "Receiver came with NULL Part Number, replaced with " + partNumber, logs);
+                       }
+                       response = stgReceiverDAO.saveReceiver(stgReceiver, true, logId, agentInfo, logs);
+                       if (!isNull(hostRecordDate) && hostRecordDate.after(currentDate)) {
+                           currentDate = hostRecordDate;
+                       }
+                       if (subAgentViewPresent) {
+                           processSubAgentSerialNum(stgReceiver, agentInfo, sessionFactoryDel, logId, logs, subAgentViewName, unitOfMeasure);
+                       }
+                   }
+               }  finally {
+                   interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+               }
+           }
+       } catch (Exception e) {
+           String stackTrace = AgentUtil.getStackTraceMessage(e);
+           agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                   "InterfaceDeltekToTipQaService.processAgentReceiver Exception: " + e.getMessage(), logs, stackTrace);
+           logger.error("InterfaceDeltekToTipQaService.processAgentReceiver Exception: ", e);
+       } finally {
+           agentLog.pushAgentLog(logs, true);
+           agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Receiver");
+       }
         return  response;
     }
 
-    private void processSubAgentSerialNum(StgReceiver stgReceiver, AgentInfoDTO agentInfo, SessionFactory sessionFactoryDel,
-                                           long logId, List<AgentLogDTO> logs, Boolean unitOfMeasure) throws Exception {
-        final  String viewName = "TIPQA_RECEIVER_TRANSACT_V";
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("select * from ");
-        sql.append(viewName);
-        sql.append(" where RECEIVER_NUM = :receiverNum ");
-        sql.append(" and HOST_ORGANIZATION = :hostOrganization ");
-        sql.append(" and R_STATUS = 'A' ");
-        Session session = sessionFactoryDel.openSession();
-        try {
-            SQLQuery query = session.createSQLQuery(sql.toString());
-            Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
-            if (!isMainViewPresent) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver Sub Agent  View: " + viewName + " is missing", logs);
-                return;
-            }
-            query.setParameter("receiverNum", stgReceiver.getReceiverNum());
-            query.setParameter("hostOrganization", stgReceiver.getHostOrganization());
-            List<Object[]> hostSerialNumbers = query.list();
-            for(Object[] queryResult : hostSerialNumbers) {
-                StgSerialNum serialNum = new StgSerialNum();
-                serialNum.setReceiverNum(stgReceiver.getReceiverNum());
-                serialNum.setDateCode((String) queryResult[1]);
-                BigDecimal quantity = null;
-                if(!isNull(unitOfMeasure) && unitOfMeasure) {
-                    quantity = (BigDecimal) queryResult[3];
-                } else {
-                    quantity = (BigDecimal) queryResult[2];
-                }
+    private void populateSerialNumRecordFromVew(StgSerialNum serialNum, Object[] queryResult, Boolean unitOfMeasure) {
+        serialNum.setDateCode((String) queryResult[1]);
+        BigDecimal quantity = null;
+        if(!isNull(unitOfMeasure) && unitOfMeasure) {
+            quantity = (BigDecimal) queryResult[3];
+        } else {
+            quantity = (BigDecimal) queryResult[2];
+        }
+        serialNum.setQuantity(quantity);
+        serialNum.setLotCode( (String) queryResult[6]);
+        serialNum.setAction((String) queryResult[7]);
+        serialNum.setSerialNumber((String) queryResult[5]);
+    }
 
-                serialNum.setQuantity(quantity);
-                serialNum.setLotCode( (String) queryResult[6]);
-                serialNum.setAction((String) queryResult[7]);
-                serialNum.setSerialNumber((String) queryResult[5]);
+    private void processSubAgentSerialNum(StgReceiver stgReceiver, AgentInfoDTO agentInfo, SessionFactory sessionFactoryDel,
+                                           long logId, List<AgentLogDTO> logs,String viewName,  Boolean unitOfMeasure) throws Exception {
+        try {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Started Serial Num Subagent" , logs);
+
+            List<Object[]> hostSerialNumbers = interfaceDeltekToTipQaDAO.getHostSerialNumbers(sessionFactoryDel, stgReceiver.getHostOrganization(),
+                    viewName, stgReceiver.getReceiverNum());
+            for (Object[] queryResult : hostSerialNumbers) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Serial Number Record: Serial Number: " + (String) queryResult[5] , logs);
+                StgSerialNum serialNum = new StgSerialNum();
+                serialNum.generateDefaultValues(agentInfo);
+                populateSerialNumRecordFromVew(serialNum, queryResult, unitOfMeasure);
+                serialNum.setReceiverNum(stgReceiver.getReceiverNum());
                 serialNum.setHostOrganization(stgReceiver.getHostOrganization());
                 serialNum.setHostOrderNumber(stgReceiver.getHostOrderNumber());
-                serialNum.setrStatus("A");
-                serialNum.setBusinessUnit(stgReceiver.getBusinessUnit());
-                serialNum.setHostMrpType(stgReceiver.getHostMrpType());
                 serialNum.setHostLastImportDate(stgReceiver.getHostLastImportDate());
-                serialNum.setTransType("A");
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Serial Number Record: Receiver Number: " + serialNum.getReceiverNum(),logs);
-                stgSerialNumDAO.saveSerialNum(serialNum, true, logId, agentInfo, logs);
 
+
+                stgSerialNumDAO.saveSerialNum(serialNum, true, logId, agentInfo, logs);
             }
+        } catch (Exception e) {
+            logger.error("InterfaceDeltekToTipQaService.processSubAgentSerialNum Exception", e);
         } finally {
-            session.close();
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Completed Serial Num Subagent" , logs);
         }
     }
 

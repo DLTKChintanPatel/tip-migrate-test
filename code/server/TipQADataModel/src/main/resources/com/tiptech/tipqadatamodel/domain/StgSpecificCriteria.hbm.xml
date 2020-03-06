@@ -16,8 +16,8 @@
         <property name="appliesToRi" type="string">
           <column length="1" name="APPLIES_TO_RI" default="'F'" not-null="true"/>
         </property>
-        <property name="instructionText" type="clob">
-          <column length="15" name="INSTRUCTION_TEXT"/>
+        <property name="instructionTextClob" type="clob">
+          <column name="INSTRUCTION_TEXT"/>
         </property>
         <property name="sourceInsp" type="string">
           <column length="1" name="SOURCE_INSP" default="'F'" not-null="true"/>

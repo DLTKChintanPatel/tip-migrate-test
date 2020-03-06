@@ -1,4 +1,4 @@
-// LINT_TAG 66B9CCAE3D1974DC88738BFEBC620136AA99C0EECAAAB9C85C29A837DDE0AEAB
+// LINT_TAG A8B84BE7D9A93B3FE291BE0EABF66B4EAE22148FF516C04F122ACA5FB7B49D9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1394,6 +1394,125 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             }
         }
         return hostProjects;
+    }
+
+    public List<Object[]> getHostReceivers(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                           String viewName, Date lastRan) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT RECPT_HDR_TIME_STAMP, " +
+                "RECPT_LN_TIME_STAMP, " +
+                "PO_LN_TIME_STAMP, " +
+                "RECPT_KEY, " +
+                "PO_LN_KEY, " +
+                "RECEIPT_LINE, " +
+                "RECEIVER_NUM, " +
+                "RECEIVER_NUM_OLD, " +
+                "PART_NUMBER, " +
+                "PART_REVISION, " +
+                "SUPPLIER, " +
+                "SITE_CODE, " +
+                "MANUFACTURER, " +
+                "PROJECT, " +
+                "PO_NUMBER, " +
+                "LINE_NUMBER, " +
+                "RELEASE_NUM, " +
+                "SHIPMENT_NUM, " +
+                "SHIPMENT_QTY, " +
+                "SCHEDULE_DATE, " +
+                "DATE_ORG_PROMISED, " +
+                "COMM_REF_NUM, " +
+                "HOST_ORDER_NUMBER, " +
+                "INSP_REQUIRED, " +
+                "LOT_QTY, " +
+                "LOT_QTY_UOM, " +
+                "USE_INVT_ABBRV, " +
+                "DATE_REC, " +
+                "DUE_DATE, " +
+                "SHELF_LIFE_EXPIRE, " +
+                "PURCH_PRICE, " +
+                "FACTORY_CODE, " +
+                "LOCATION, " +
+                "IS_SERIALIZED, " +
+                "WAREHOUSE, " +
+                "DATE_COMPLETED, " +
+                "PART_BUYER, " +
+                "PART_REVISION_CTRLD, " +
+                "PO_LINE_TYPE, " +
+                "HOST_ORGANIZATION, " +
+                "UNIT_OF_MEASURE, " +
+                "PURCHASING_UOM, " +
+                "INVENTORY_UOM, " +
+                "PTI_UOM_CONV_FACTOR, " +
+                "PTI_UOM_CONV_METHOD, " +
+                "PTI_INV_UOM_CONV_ROUNDING, " +
+                "WHSE_ID, " +
+                "ORG_ID from ");
+        sql.append(viewName);
+        sql.append(" WHERE 1 = 1  ");
+        addHostOrganizationFilter(agentOptions, sql);
+        addWareHouseFilter(agentOptions, sql);
+        if(!isNull(lastRan)) {
+            sql.append(" AND (RECPT_HDR_TIME_STAMP > :lastRan  " +
+                    "OR RECPT_LN_TIME_STAMP > :lastRan" +
+                    " OR PO_LN_TIME_STAMP > :lastRan ) ");
+        }
+
+        Session session = null;
+        List<Object[]> hostReceivers;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            addHostOrganizationQueryParamValue(agentOptions, query);
+            setWareHouseFilterParameter(agentOptions, query);
+            if (!isNull(lastRan)) {
+                String lastRanString = lastRunDateFormat.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            }
+            hostReceivers = query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostReceivers;
+    }
+
+    public List<Object[]> getHostSerialNumbers(SessionFactory sessionFactory, String hostOrganization,
+                                               String viewName, String receiverNum) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT RECEIVER_NUM, " +
+                "DATE_CODE, " +
+                "QUANTITY, " +
+                "QUANTITY_UOM, " +
+                "ACCEPTED, " +
+                "RI_SERIAL_SN, " +
+                "LOT_CODE, " +
+                "ACTION, " +
+                "HOST_ORGANIZATION, " +
+                "HOST_SERIAL_LOT_SUB_KEY, " +
+                "WHSE_ID, " +
+                "R_STATUS from ");
+        sql.append(viewName);
+        sql.append(" WHERE RECEIVER_NUM = :receiverNum ");
+        sql.append(" AND HOST_ORGANIZATION = :hostOrganization ");
+        sql.append(" AND R_STATUS = :rStatus ");
+
+        Session session = null;
+        List<Object[]> hostSerialNums;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("receiverNum", receiverNum);
+            query.setParameter("hostOrganization", hostOrganization);
+            query.setParameter("rStatus", "A");
+            hostSerialNums = query.list();
+
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostSerialNums;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9A9A442206805232041E927E393330448B6DDFBB6A4F551B5363BD02BB42FF6B
+// LINT_TAG 92519E1FD821839297BFD0B20A9455C3899E748A6E09076AEC4DDEA191DE4C10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
+import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
@@ -44,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgSnConfig;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
@@ -620,6 +622,10 @@ public class InterfaceService {
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
                 break;
+            case "SNAssign":
+                columnsSet1 = getAgentMaintenanceGridColumns(IntSnTransTmp.class, "intSnTransStamp");
+                classes.add(columnsSet1);
+                break;
             case "Vendor":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgVendor.class,"vendor");
                 columnsSet2 = getAgentMaintenanceGridColumns(StgVendorSites.class,"vendorSites");
@@ -648,6 +654,10 @@ public class InterfaceService {
                 break;
             case "GtCalibration":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgGtCalRecord.class, "gtCalibration");
+                classes.add(columnsSet1);
+                break;
+            case "SNConfig":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgSnConfig.class, "stgSnConfig");
                 classes.add(columnsSet1);
                 break;
             //OutBound Agents
@@ -921,6 +931,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "intSnTransStamp":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("hostMrpType");
+                        add("hostLastImportDate");
+                        add("businessUnit");
+                    }
+                };
+                break;
             case "vendor":
                 ignoredColumns = new ArrayList() {
                     {
@@ -1179,7 +1198,16 @@ public class InterfaceService {
                     }
                 };
                 break;
-
+            case "stgSnConfig":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1342,6 +1370,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "stgSnConfig":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("stgSnConfigId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
             case "serialNum":
                 nonEditableColumns = new ArrayList() {
                     {
@@ -1384,6 +1421,14 @@ public class InterfaceService {
                         add("routeCodeId");
                         add("errorCode");
                         add("errorMsg");
+                    }
+                };
+                break;
+            case "intSnTransStamp":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("intSnTransTmpPk");
+                        add("fromHost");
                     }
                 };
                 break;
@@ -1803,6 +1848,10 @@ public class InterfaceService {
                     List<StgRouting> stgRouteCodeData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgRouting.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     gridResults.setStgRouteCodeData(stgRouteCodeData);
                     break;
+                case "SNAssign":
+                    List<IntSnTransTmp> snTransStampData = interfaceDAO.getStgGridDataByBuAndHostMrpType(IntSnTransTmp.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setIntSnTransStampData(snTransStampData);
+                    break;
                 case "Vendor":
                     List<StgVendor> stgVendorData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgVendor.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     gridResults.setStgVendorData(stgVendorData);
@@ -1862,6 +1911,10 @@ public class InterfaceService {
                 case "GtCalibration":
                     List<StgGtCalRecord> stgGtCalRecordData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGtCalRecord.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setStgGtCalRecordData(stgGtCalRecordData);
+                    break;
+                 case "SNConfig":
+                    List<StgSnConfig> stgSnConfigData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSnConfig.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setStgSnConfigData(stgSnConfigData);
                     break;
                 default:
                     break;
@@ -1938,6 +1991,9 @@ public class InterfaceService {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgVendorData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgVendorSitesData());
                     break;
+                case "SNAssign":
+                    objects.addAll(req.getSavedOrUpdatedObj().getIntSnTransStampData());
+                    break;
                 case "WorkCenter":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgWorkCenterData());
                     break;
@@ -1970,6 +2026,9 @@ public class InterfaceService {
                     break;
                 case "GtCalibration":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgGtCalRecordData());
+                    break;
+                 case "SNConfig":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgSnConfigData());
                     break;
                 default:
                     break;

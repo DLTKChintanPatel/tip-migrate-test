@@ -1,4 +1,4 @@
-// LINT_TAG 9020FDF3F9DD61EA485ACADC5C8616FA9021493955E56DFBC3846F06BF49D3A7
+// LINT_TAG 21045DA9ACFB7077F4FFCF4045ABAE6391971F65A8FAE4D917797BEF8D00239B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -174,6 +174,15 @@ public class StgBase extends DomainBase {
 
         BigDecimal convertedValue = (BigDecimal) value;
         return convertedValue.longValue();
+    }
+
+    public Long convertToLong(Object object) {
+        if(object == null) {
+            return  null;
+        }
+        String objectValue = String.valueOf(object);
+        String longValue = objectValue.split("\\.")[0]; 
+        return Long.parseLong(longValue);
     }
     
     public Clob stringToClob(String str) throws SQLException {

@@ -8244,7 +8244,6 @@ CUSTOM_FIELDS_ARE_EMPTY=One or more required Custom Data Capture fields have not
 RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO=The Recorded value %1% is outside of the Minimum / Maximum Range %2%. Do you wish to continue?
 RELOAD = Reload current page
 WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE = The Work Instruction for Operation Step (%step%) of this Work Order (%wo%) have been changed.\nChanged by:\nLogin-ID:%loginid%\nFirst Name:%fname%\nLast Name:%lname%
-WO_STEPS_CHANGED_NOTIFICATION_MESSAGE = Work Order Operation Steps for this current Work Order (%wo%) have been updated.\nUpdated by\nLogin-ID:%loginid%\nFirst Name:%fname%\nLast Name:%lname%
 PRODUCT_SUBGROUP = Product Subgroup
 ENTER_PRODUCT_GROUP=Please enter a Product Group
 ENTER_PRODUCT_SUBGROUP=Please enter a Product Subgroup
@@ -9708,4 +9707,6 @@ COMMON_STOCK_PLANNING_GROUP = Common Stock Planning Group
 GT_CAL_RECORD = GT Calibration Record
 GT_MASTER_MISSING_GT_CAL_AGENT = GT Master missing for Calibration Tool Number
 GT_CALIBRATION_ALREADY_INITIATED = Calibration is already started for this Tool Number (TOOL NUMBER: %s ). Cannot insert record.
+SN_CONFIG = SNConfig
+SN_TRANS_STAMP = SN TRANS STAMP
 

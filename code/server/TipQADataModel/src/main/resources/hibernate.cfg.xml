@@ -815,6 +815,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgReceiverStock.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgSpecificCriteria.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgGtCalRecord.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgSnConfig.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgGageMaster.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

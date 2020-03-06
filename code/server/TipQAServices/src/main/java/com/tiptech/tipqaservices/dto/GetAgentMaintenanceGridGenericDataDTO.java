@@ -1,4 +1,4 @@
-// LINT_TAG 2711F81385B1EC9F59C712406D3355570EC03059AD43636A4A13C99DED688E16
+// LINT_TAG FA2C84B025DAB92E443D4F7C208E4E37590625837464A60EF7D2613C61C7EB9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
+import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
@@ -34,6 +35,7 @@ import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgSnConfig;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
@@ -80,6 +82,8 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgReceiverStock> stgReceiverStockData;
     private List<StgWorkCenter> stgWorkCenterData;
     private List<StgGtCalRecord> stgGtCalRecordData;
+    private List<StgSnConfig> stgSnConfigData;
+    private List<IntSnTransTmp> intSnTransStampData;
     
     private List<StgSpecificCriteria> stgSpecificCriteriaData;
     
@@ -377,5 +381,22 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgGtCalRecordData(List<StgGtCalRecord> stgGtCalRecordData) {
         this.stgGtCalRecordData = stgGtCalRecordData;
-    }  
+    }
+    
+    public List<StgSnConfig> getStgSnConfigData() {
+        return stgSnConfigData;
+    }
+
+    public void setStgSnConfigData(List<StgSnConfig> stgSnConfigData) {
+        this.stgSnConfigData = stgSnConfigData;
+    }
+
+    public List<IntSnTransTmp> getIntSnTransStampData() {
+        return intSnTransStampData;
+    }
+
+    public void setIntSnTransStampData(List<IntSnTransTmp> intSnTransStampData) {
+        this.intSnTransStampData = intSnTransStampData;
+    }
+
 }
