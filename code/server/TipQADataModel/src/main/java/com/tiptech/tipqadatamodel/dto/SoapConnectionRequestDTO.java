@@ -1,6 +1,5 @@
+// LINT_TAG B9A62332EEA9191C38F50D5B93240982634305C298E957B1C0D591EB66D520C8
 package com.tiptech.tipqadatamodel.dto;
-
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 public class SoapConnectionRequestDTO extends BaseRequestDTO{
     private String businessUnit;
