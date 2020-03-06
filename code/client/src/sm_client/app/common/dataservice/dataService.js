@@ -1,4 +1,4 @@
-// LINT_TAG 9B5024348C6A5FB4E1BE7026E395A7DC47F8610083C0050DF003C15C443A7CC8
+// LINT_TAG 58D8E0BAA11524ADC88251CACD88C9559107C84E00EB3E827FEBEBBE2BF5DFB4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7286,6 +7286,10 @@ class DataService {
 
     testDbConnection(params) {
         return this.doPut('interface/testDbConnection', params);
+    }
+
+    testSoapConnection(params) {
+        return this.doPut('interface/testSoapConnection', params);
     }
 
     getAgentServers() {
