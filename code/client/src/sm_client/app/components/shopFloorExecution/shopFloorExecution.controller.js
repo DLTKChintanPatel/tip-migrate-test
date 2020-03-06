@@ -1,4 +1,4 @@
-// LINT_TAG 84B2DEAB581133903257B89423D2A058A0D7468C702FA54A233F1E008FE39F3C
+// LINT_TAG E24331809487F070F76A9DBEB5A2CEFE13517A7616699468912BA226E0293E0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7614,14 +7614,16 @@ class ShopFloorExecutionController extends ComponentController {
         this.setStatusTimeLapseWarningBatchSelectList(this.timeLapseWarningResponseData.timeLapseEventsData[0].timeLapseOperationDataList, this.timeLapseBatchSelectGridData );
         if (firstData.gridRows && firstData.gridRows.length > 0) {
             this.setTimeLapseAttributeValuesToGridRows(firstData.gridRows, this.timeLapseWarningResponseData.timeLapseEventsData[0].attribute);
-            var elapsedTime = this.getTimeLapseDuration(this.timeLapseWarningData.currentTime, dateTimeRow.completionDate);
-            var maxDurationRow = firstData.gridRows.find(x => x.maxDuration);
-            var warnMinuteRow = firstData.gridRows.find(x => x.warnMinutes);
-            this.timeLapseWarningData.warningDate = getDateAfterDuration(warnMinuteRow.warnMinutes);
-            this.timeLapseWarningData.mustCompletionDate = getDateAfterDuration(maxDurationRow.maxDuration);
-            firstData.gridRows.forEach(row => {
-                row.elapsedTime = elapsedTime;
-            });
+            if (dateTimeRow.completionDate) {
+                var elapsedTime = this.getTimeLapseDuration(this.timeLapseWarningData.currentTime, dateTimeRow.completionDate);
+                var maxDurationRow = firstData.gridRows.find(x => x.maxDuration);
+                var warnMinuteRow = firstData.gridRows.find(x => x.warnMinutes);
+                this.timeLapseWarningData.warningDate = getDateAfterDuration(warnMinuteRow.warnMinutes);
+                this.timeLapseWarningData.mustCompletionDate = getDateAfterDuration(maxDurationRow.maxDuration);
+                firstData.gridRows.forEach(row => {
+                    row.elapsedTime = elapsedTime;
+                });
+            }
             this.timeLapseCompletionGridData = firstData.gridRows;
         }
         angular.element('#timeLapseWarningModal').modal('show');
@@ -9078,7 +9080,7 @@ class ShopFloorExecutionController extends ComponentController {
             row.startDateTime = this.frmtDateToDate(row.startDateTime);
             let timeLapse = timeLapseOperationDataList.find(x => x.batchNumber === row.batchNumber);
             row.status = "Open";
-            row.startDateTime = timeLapse.completionDate;
+            row.startDateTime = timeLapse ? timeLapse.completionDate : null;
         });
     }
 
