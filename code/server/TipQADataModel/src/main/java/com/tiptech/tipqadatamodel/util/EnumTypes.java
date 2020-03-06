@@ -1,4 +1,4 @@
-// LINT_TAG 888629F7440F886F9A3D311B5E7F05427AD03D1533C8FCC1C5174DD98B6A0E3B
+// LINT_TAG A0A75DA8F7D891D03D623D30E08B39908D7D85F6F14B6F1BB81AB8C4DA55D068
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -442,7 +442,7 @@ public final class EnumTypes {
         ESCALATION("ESCALATION"),
         DPM_RESULTS("DPM"),
         PODETAIL("PODETAIL"),
-	PERSONNEL("Personnel"),
+	    PERSONNEL("Personnel"),
         INVENTORY("Inventory"),
         MATERIAL_TRANSACTIONS("MaterialTransactions"),
         AUTOSAMP ("AUTOSAMP"),
