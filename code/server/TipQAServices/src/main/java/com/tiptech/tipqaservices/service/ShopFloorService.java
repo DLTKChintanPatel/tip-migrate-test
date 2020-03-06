@@ -1,4 +1,4 @@
-// LINT_TAG 13FB607BC575E98EAB2AB6DF0010B57631E8EA0363EAF54EED50FCE911720142
+// LINT_TAG 949CF9ECCA526BA1B75DA5F8F04554A67235DE7CC181F73E07EE498CB7CE038A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2350,7 +2350,7 @@ public class ShopFloorService {
             batchRecord.setWhoModified(userInfo.getLoginId());
             batchRecord.setDateModified(now);
             batchRecord.setRevision(batchRecord.getRevision()+1);
-            shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null);
+            shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
         } else {
             //Complete all, update all batches in that particular step
             long currentStepSnsn = request.getCurrentWoOperationStep().getStepSn();
@@ -2362,7 +2362,7 @@ public class ShopFloorService {
                 record.setWhoModified(userInfo.getLoginId());
                 record.setDateModified(now);
                 record.setRevision(record.getRevision()+1);
-                shopFloorDAO.updateOrSaveSfeBatchRecords(record, false, null);
+                shopFloorDAO.updateOrSaveSfeBatchRecords(record, false, null, null);
             }
         }
         
@@ -2396,7 +2396,7 @@ public class ShopFloorService {
                         batchRecord.setWhoModified(userInfo.getLoginId());
                         batchRecord.setDateModified(now);
                         batchRecord.setRevision(batchRecord.getRevision()+1);
-                        shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null);
+                        shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
             }
         } else {
             List<String> businessUnitList  = businessUnitService.getBusinessUnitList(request.getCurrentWoOperationStep().getBusinessUnit());
@@ -2415,7 +2415,7 @@ public class ShopFloorService {
                         batchRecord.setWhoModified(userInfo.getLoginId());
                         batchRecord.setDateModified(now);
                         batchRecord.setRevision(batchRecord.getRevision()+1);
-                        shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null);
+                        shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
                     }
                 }
             }
