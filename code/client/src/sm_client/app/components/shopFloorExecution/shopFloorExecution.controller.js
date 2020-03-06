@@ -1,4 +1,4 @@
-// LINT_TAG 733AEB2BEBE00E54B3AF69C3F9AB50E60B281D1DD134171982864DCC855BC7F1
+// LINT_TAG 6FA2E1838321B3D4BF4F235675DEF9AFA1796FB38A35484C045FA9043D4C0171
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3136,8 +3136,8 @@ class ShopFloorExecutionController extends ComponentController {
         let self = this;
         this.checkForTimeLapseWarning(true).then(() => {
             let promise1 = this.loadCustomElements();
-            let promise2 = this.getWorkOrderSerialNumbers();
-            Promise.all([ promise1, promise2 ]).then(() => {
+            let promise3 = this.getWorkOrderSerialNumbers();
+            Promise.all([ promise1, promise3 ]).then(() => {
                 let promise2 = this.getSavedElementsDataAll();
                 Promise.all([ promise2 ]).then(() => {
                     if (this.workOrderSerializable) {
@@ -3415,6 +3415,10 @@ class ShopFloorExecutionController extends ComponentController {
                 this.currentSelectedBatch = {};
                 this.setCurrentBatchSerialNumbers();
                 this.sfeBatchPartialCompletionGridConfig = this.getSfeBatchPartialCompletionGridConfig(this);
+                let dataGrid = getGridInstance(this.timeLapseNonSerializedBatchSelectGridContainer);
+                if (dataGrid) {
+                    dataGrid.deselectAll();
+                }
                 angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("show");
             } else {
                 noCompletableBatch = true;
@@ -4422,6 +4426,10 @@ class ShopFloorExecutionController extends ComponentController {
                     if (data.customElementsData) {
                         this.customElementsDataFromDb = data.customElementsData;
                         this.preventReload = false;
+                        if (!this.currentSelectedBatch) {
+                            this.currentSelectedBatch = angular.copy(this.batchList[this.currentSelectedBatchIndex]);
+                            this.setCurrentBatchSerialNumbers();
+                        }
                         this.updateView(data.customElementsData, snTransHistSn, this.currentSelectedBatch);
                         return this.getSerialsToDisplayPieceLevelData(data.customElementsData);
                     }
