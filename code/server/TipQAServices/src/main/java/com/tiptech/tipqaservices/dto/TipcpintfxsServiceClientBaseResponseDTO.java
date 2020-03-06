@@ -1,3 +1,4 @@
+// LINT_TAG DD4D923B64A3431C359EFA808A743AEE0B6F87376842ABB68641FD3A747ACA11
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes.DELTEK_SOAP_RESPONSE_MSG_SEVERITY;

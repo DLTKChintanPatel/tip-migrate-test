@@ -1,3 +1,4 @@
+// LINT_TAG 315AB4A9DBC1C252526A671D13BAC2499555D855BD1C45E728BF6EEDD8A43F67
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;

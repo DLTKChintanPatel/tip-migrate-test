@@ -1,4 +1,4 @@
-// LINT_TAG 9BFF529CF4A50F154CE2D0FB9F50A62D0C252C0CCAA474A03A57693D78745203
+// LINT_TAG 6670AF41D7FEEF9A13CFB19452F98A08413433C960FA20CD90CDD38C2EC56427
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,15 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     private List<DefectDTO> defects;
     private String paDateCheckedStatus;
     private String paComments;
+    private boolean fromInterface;
+
+    public boolean isFromInterface() {
+        return fromInterface;
+    }
+
+    public void setFromInterface(boolean fromInterface) {
+        this.fromInterface = fromInterface;
+    }
 
     public String getNcReferenceDoc() {
         return ncReferenceDoc;

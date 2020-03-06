@@ -1,4 +1,4 @@
-// LINT_TAG AC20B4665BF88448A06902F3ED8B0AE12AB1161F1799D252FEDBE0B9CF02C551
+// LINT_TAG 131130325303D43A321F6442F085CE588BD0067541ABEF8491A874C1B0560D97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ public class GetCustomDataCalcRunTimeDataForSnRequestDTO extends BaseRequestDTO 
     private long snsn;
     private long elementId; 
     private long snTransHistSnsn;
+    private String batchNumber;
 
     public long getSnsn() {
         return snsn;
@@ -37,4 +38,13 @@ public class GetCustomDataCalcRunTimeDataForSnRequestDTO extends BaseRequestDTO 
     public void setSnTransHistSnsn(long snTransHistSnsn) {
         this.snTransHistSnsn = snTransHistSnsn;
     }
+    
+    public String getBatchNumber() {
+        return batchNumber;
+    }
+
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
+    }
+
 }

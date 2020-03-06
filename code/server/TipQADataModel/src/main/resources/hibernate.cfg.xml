@@ -813,8 +813,15 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/QSavedQuerySecGrpRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgReceiverDates.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgReceiverStock.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SfeBatchRecords.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SfeBatchRecordsHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SfeBatchToSerialNums.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/OpTimeLapseBatchRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgSpecificCriteria.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgGtCalRecord.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgSnConfig.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgNcHeader.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgNcDetail.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgNcSerial.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

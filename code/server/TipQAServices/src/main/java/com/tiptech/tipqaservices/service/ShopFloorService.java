@@ -1,4 +1,4 @@
-// LINT_TAG 40BA9C9BCD3CB06167875CA550CAB31C0E443159DB6E02A45BB9A98C74925AB6
+// LINT_TAG 93A535D440271FF4ECFE14CB977533A34DABA53E37C68C512B6D880C534A3C9C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,8 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
+import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
@@ -140,6 +142,10 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
+import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
+import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
@@ -147,6 +153,7 @@ import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
@@ -194,6 +201,7 @@ import com.tiptech.tipqaservices.dto.OperationCodeFailedDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseEventAttributesDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataForAllBatchesResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRowDTO;
@@ -203,6 +211,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.NonCompletableOpStepBatchDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -2288,7 +2297,13 @@ public class ShopFloorService {
     private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), request.getWorkOrderOperationStep().getBusinessUnit());
-        for(int i = 0; i< request.getSerialNumbers().size(); i++){
+        SfeBatchRecords batchRecord = null;
+        if(request.getBatchNumber() != null) {
+            //complete partial
+            batchRecord = shopFloorDAO.getBatchRecordByBatchNumberAndSnsn(request.getBatchNumber(), request.getCurrentWoOperationStep().getStepSn(),
+                    request.getCurrentWoOperationStep().getBusinessUnit());
+        }
+        for(int i = 0; i< request.getSerialNumbers().size(); i++) {
 //            SnTransHist  snTransHistRecord = new SnTransHist();
             //snProcDAO.saveSnTransCurr also create SnTransHist record so removed below line
 //            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
@@ -2312,14 +2327,46 @@ public class ShopFloorService {
                 snTransCurrRecord.setWorkOrder(request.getCurrentWoOperationStep().getWorkOrder());
                 snTransCurrRecord.setOperresp(userInfo.getLoginId());
                 snTransCurrRecord.setWorkShift(acIdsBum.getWorkShift());
-                SnTransSnDTO transactionRecord = snProcDAO.saveSnTransCurr(snTransCurrRecord, null);
+                String batchNumber = null;
+                GSerialAssign serialRecord = gSerialAssignDAO.getGSerialAssignRecord(serialNumber, request.getWorkOrderOperationStep().getPartNumber(), 
+                        request.getCurrentWoOperationStep().getBusinessUnit());
+                if(serialRecord != null) {
+                    batchRecord = request.getBatchNumber() != null ? batchRecord : shopFloorDAO.getBatchRecordBySerialPkAndSnsn(serialRecord.getGSerialAssignPk(), 
+                            request.getCurrentWoOperationStep().getStepSn(), request.getCurrentWoOperationStep().getBusinessUnit());
+                    if(batchRecord != null) {
+                        batchNumber = batchRecord.getBatchNumber();
+                    }
+                }
+                SnTransSnDTO transactionRecord = snProcDAO.saveSnTransCurrWithBatch(snTransCurrRecord, null, batchNumber);
                 //Update SnCustomData
                 if(transactionRecord.getSnTransHistSn() != null) {
-                    boolean clearData = (i == request.getSerialNumbers().size() - 1) && !request.getWorkOrderOperationStep().getOperationStatus().equals("C");
-                    customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearData, serialNumber);
+                    customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), serialNumber, batchNumber);
                 }
             }
         }
+        Date now = dateUtils.getCurrentDBDate();
+        if(request.getBatchNumber() != null) {
+            //Partial completion, update batch status
+            batchRecord.setStatus("C");
+            batchRecord.setWhoModified(userInfo.getLoginId());
+            batchRecord.setDateModified(now);
+            batchRecord.setRevision(batchRecord.getRevision()+1);
+            shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
+        } else {
+            //Complete all, update all batches in that particular step
+            long currentStepSnsn = request.getCurrentWoOperationStep().getStepSn();
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCurrentWoOperationStep().getBusinessUnit());
+            List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(currentStepSnsn, businessUnits);
+            
+            for(SfeBatchRecords record : batchRecords) {
+                record.setStatus("C");
+                record.setWhoModified(userInfo.getLoginId());
+                record.setDateModified(now);
+                record.setRevision(record.getRevision()+1);
+                shopFloorDAO.updateOrSaveSfeBatchRecords(record, false, null, null);
+            }
+        }
+        
         this.updateSnTransToSpecificInstructionRelation(request);
         response = performCompletionUpdates(request);
         return response;
@@ -2335,14 +2382,44 @@ public class ShopFloorService {
     private WoOperationStepCompletionQtyUpdateResponseDTO nonSNWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = null;
         SnTransHist  snTransHistRecord = new SnTransHist();
-        Long snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "");
-        boolean clearFlag = true;
-        //Update SnCustomData
-        if(snTransHistSn != null) {
-            if(request.getWorkOrderOperationStep().getOperationStatus() != null && request.getWorkOrderOperationStep().getOperationStatus().equals("C")) {
-                clearFlag = false;
+        Long snTransHistSn = null;
+        Date now = dateUtils.getCurrentDBDate();
+        if(request.getBatchNumber() != null) {
+            snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", request.getBatchNumber());
+            //Update SnCustomData
+            if(snTransHistSn != null) {
+                customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), null, request.getBatchNumber());
+                SfeBatchRecords batchRecord = shopFloorDAO.getBatchRecordByBatchNumberAndSnsn(request.getBatchNumber(), 
+                        request.getCurrentWoOperationStep().getStepSn(), 
+                        request.getCurrentWoOperationStep().getBusinessUnit());
+                        //Update Batch record
+                        batchRecord.setStatus("C");
+                        batchRecord.setWhoModified(userInfo.getLoginId());
+                        batchRecord.setDateModified(now);
+                        batchRecord.setRevision(batchRecord.getRevision()+1);
+                        shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
             }
-            customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearFlag, null);
+        } else {
+                List<String> businessUnitList  = businessUnitService.getBusinessUnitList(request.getCurrentWoOperationStep().getBusinessUnit());
+            List<SfeBatchRecords> currentOpBatchRecords = shopFloorDAO.getBatchRecordsBySnsn(request.getCurrentWoOperationStep().getStepSn(), 
+                    businessUnitList);
+            if(currentOpBatchRecords != null && currentOpBatchRecords.size() > 0) {
+                currentOpBatchRecords = currentOpBatchRecords.stream().filter(record -> "O".equals(record.getStatus())).collect(Collectors.toList());
+                for(SfeBatchRecords batchRecord : currentOpBatchRecords) {
+		            snTransHistRecord = new SnTransHist();
+                    snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", batchRecord.getBatchNumber());
+                    //Update SnCustomData
+                    if(snTransHistSn != null) {
+                        customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), null, batchRecord.getBatchNumber());
+                        //Update Batch record
+                        batchRecord.setStatus("C");
+                        batchRecord.setWhoModified(userInfo.getLoginId());
+                        batchRecord.setDateModified(now);
+                        batchRecord.setRevision(batchRecord.getRevision()+1);
+                        shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
+                    }
+                }
+            }
         }
         this.updateSnTransToSpecificInstructionRelation(request);
         response = performCompletionUpdates(request);
@@ -2461,7 +2538,7 @@ public class ShopFloorService {
         }
     }
 
-    private Long saveSnTransHistRecordForWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, String serialNumber) throws Exception{
+    private Long saveSnTransHistRecordForWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, String serialNumber, String batchNumber) throws Exception{
         snTransHistRecord.setAccepted("F");
         snTransHistRecord.setAttachmentGrp(0L);
         snTransHistRecord.setBusinessUnit(userInfo.getBusinessUnit());
@@ -2553,6 +2630,7 @@ public class ShopFloorService {
         snTransHistRecord.setWorkOrder(request.getWorkOrderOperationStep().getWorkOrder());
         AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), request.getWorkOrderOperationStep().getBusinessUnit());
         snTransHistRecord.setWorkShift(acIdsBum.getWorkShift());
+        snTransHistRecord.setBatchNumber(batchNumber);
         return snProcDAO.saveSnTransHist(snTransHistRecord);
     }
     
@@ -3401,7 +3479,7 @@ public class ShopFloorService {
                 if (Objects.equals(element.getElementType(), "datetime")) {
                     response.setCompletionDate(getElementDateValue(request.getWorkOrder(),
                             request.getBusinessUnit(), operation.getOperationCode(),
-                            row.getStepOrder(), row.getSubStepOrder(), element.getElementId()));
+                            row.getStepOrder(), row.getSubStepOrder(), element.getElementId(), null));
                 }
 
                 TimeLapseOperationDataRowDTO timeLapseDataRow = new TimeLapseOperationDataRowDTO();
@@ -3435,10 +3513,10 @@ public class ShopFloorService {
         return response;
     }
 
-    private Date getElementDateValue(String workOrder, String businessUnit, String operationCode, long stepOrder, long subStepOrder, long elementPk) {
+    private Date getElementDateValue(String workOrder, String businessUnit, String operationCode, long stepOrder, long subStepOrder, long elementPk, String batchNumber) {
         try{
             long stepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
-            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit, null);
+            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit, null, batchNumber);
             return customData != null ? customData.getDateValue() : null;
         } catch (NullPointerException e){
             return null;
@@ -3449,37 +3527,46 @@ public class ShopFloorService {
         TimeLapseWarningDataResponseDTO response = new TimeLapseWarningDataResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()), 0,0);
-        List<TimeLapseOperationDataResponseDTO> eventList = new ArrayList<>();
-        List<Long> nonCompletableTimeLapseOpStepKeys = new ArrayList<>();
+        List<TimeLapseOperationDataForAllBatchesResponseDTO> eventList = new ArrayList<>();
+        List<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys = new ArrayList<>();
         for(WorkOrderOperationsResponseDTO operation : operationList){
             GUiCustomRecords customRecord = customElementDao.getMaxVersionedCustomRecord(operation.getGOperationPk(), operation.getOpcodeRevision(), request.getModuleName());
             if (customRecord != null) {
                 List<GUiElements> timeLapseElements = customElementDao.getTimeLapseEvents(customRecord.getGUiCustomRecordsPk());
                 for (GUiElements element : timeLapseElements) {
-                    Date endDate = getElementDateValue(request.getWorkOrder(), request.getBusinessUnit(), operation.getOperationCode(), operation.getStepOrder(), operation.getStepOrderSub(), element.getElementId());
                     TimeLapseOperationDataRequestDTO dataRequest = new TimeLapseOperationDataRequestDTO();
                     dataRequest.setBusinessUnit(request.getBusinessUnit());
                     dataRequest.setWorkOrder(request.getWorkOrder());
                     dataRequest.setgOperationPk(operation.getGOperationPk());
                     dataRequest.setgUiElementPk(element.getGUiElementsPk());
                     dataRequest.setOpCodeRevision(operation.getOpcodeRevision());
-                    TimeLapseOperationDataResponseDTO timeLapseEventData = getTimeLapseOperationData(dataRequest);
-                    TimeLapseOperationDataRowDTO dateTimeRow = timeLapseEventData.getDateTimeRow();
+                    dataRequest.setSnsn(operation.getStepSn());
+                    TimeLapseOperationDataForAllBatchesResponseDTO timeLapseEventData = getTimeLapseOperationDataForAllBatches(dataRequest, true);
+                    Boolean eventAdded = false;
+                    for (TimeLapseOperationDataResponseDTO timeLapseOperationData: timeLapseEventData.getTimeLapseOperationDataList()) {
+                        Date endDate = getElementDateValue(request.getWorkOrder(), request.getBusinessUnit(), operation.getOperationCode(), operation.getStepOrder(), operation.getStepOrderSub(), element.getElementId(), timeLapseOperationData.getBatchNumber());
+                        TimeLapseOperationDataRowDTO dateTimeRow = timeLapseOperationData.getDateTimeRow();
+                        if(dateTimeRow != null){
+                            WorkOrderOperationsResponseDTO dateTimeOperation = operationList.stream()
+                                    .filter(x -> x.getGOperationPk() == dateTimeRow.getgOperationPk() && x.getStepOrder() == dateTimeRow.getStepOrder() && x.getStepOrderSub() == dateTimeRow.getSubStepOrder())
+                                    .findFirst()
+                                    .orElse(null);
 
-                    if(dateTimeRow != null){
-                        WorkOrderOperationsResponseDTO dateTimeOperation = operationList.stream()
-                                .filter(x -> x.getGOperationPk() == dateTimeRow.getgOperationPk() && x.getStepOrder() == dateTimeRow.getStepOrder() && x.getStepOrderSub() == dateTimeRow.getSubStepOrder())
-                                .findFirst()
-                                .orElse(null);
-
-                        if (dateTimeOperation != null && !"W".equals(dateTimeOperation.getOperationStatus()) && timeLapseEventData.getCompletionDate() != null && endDate == null) {
-                            response.setShowTimeLapseWarning(true);
-                            eventList.add(timeLapseEventData);
+                            if (dateTimeOperation != null && !"W".equals(dateTimeOperation.getOperationStatus()) && timeLapseOperationData.getCompletionDate() != null && endDate == null) {
+                                response.setShowTimeLapseWarning(true);
+                                if (!eventAdded) {
+                                    eventAdded = true;
+                                    eventList.add(timeLapseEventData);
+                                }
+                            }
                         }
-                    }
-                    
-                    if(endDate == null && !nonCompletableTimeLapseOpStepKeys.contains(operation.getGWorkOrderOperStepsPk())) {
-                        nonCompletableTimeLapseOpStepKeys.add(operation.getGWorkOrderOperStepsPk());
+
+                        if(endDate == null && !nonCompletableTimeLapseOpStepKeys.contains(operation.getGWorkOrderOperStepsPk())) {
+                            NonCompletableOpStepBatchDTO nonCompletableOpStepBatchDTO = new NonCompletableOpStepBatchDTO();
+                            nonCompletableOpStepBatchDTO.setGworkOrderOperStepsPk(operation.getGWorkOrderOperStepsPk());
+                            nonCompletableOpStepBatchDTO.setBatchNumber(timeLapseOperationData.getBatchNumber());
+                            nonCompletableTimeLapseOpStepKeys.add(nonCompletableOpStepBatchDTO);
+                        }
                     }
                 }
             }
@@ -3735,4 +3822,135 @@ public class ShopFloorService {
         response.setSfeClockList(resList);
         return response;
     }
+    
+    public GetSfeBatchRecordsResponseDTO getSfeBatchRecords (GetSfeBatchRecordsRequestDTO req) throws SQLException, Exception {
+        GetSfeBatchRecordsResponseDTO response = new GetSfeBatchRecordsResponseDTO();
+        List<SfeBatchRecordsDTO> batchRecordDtos = new ArrayList();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(req.getSnsn(), businessUnitList);
+        if(batchRecords == null || batchRecords.size() == 0) {
+            GWorkOrderOperationSteps opSteps = shopFloorDAO.getOperationSteps(req.getSnsn(), req.getBusinessUnit());
+            if(opSteps != null) {
+                GWorkOrders workOrder = workOrderDAO.getGWorkOrder(opSteps.getWorkOrder(), opSteps.getBusinessUnit());
+                if(workOrder != null && workOrder.getOrderQty().compareTo(BigDecimal.ONE) == 0) {
+                    SfeBatchRecords newBatchRecord = new SfeBatchRecords();
+                    newBatchRecord.setBatchNumber("001");
+                    newBatchRecord.setStatus("O");
+                    newBatchRecord.setBusinessUnit(req.getBusinessUnit()); //TODO: opstep bu
+                    newBatchRecord.setQuantity(new Long(1));
+                    newBatchRecord.setSnsn(req.getSnsn());
+                    newBatchRecord.setWhoModified(userInfo.getLoginId());
+                    newBatchRecord.setDateModified(dateUtils.getCurrentDBDate());
+                    newBatchRecord.setRevision(1);
+                    SfeBatchRecordsDTO dto = new SfeBatchRecordsDTO();
+                    List<SfeBatchToSerialNums> serialNums = new ArrayList();
+                    if(req.isWorkOrderSerializable()) {
+                        List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+                        if(gSerialAssignList != null && gSerialAssignList.size() > 0){
+                            SfeBatchToSerialNums batchSerialNumRel = new SfeBatchToSerialNums();
+                            batchSerialNumRel.setSfeBatchRecordsPk(newBatchRecord.getSfeBatchRecordsPk());
+                            batchSerialNumRel.setgSerialAssignPk(gSerialAssignList.get(0).getGSerialAssignPk());
+                            batchSerialNumRel.setWhoModified(userInfo.getLoginId());
+                            batchSerialNumRel.setDateModified(dateUtils.getCurrentDBDate());
+                            batchSerialNumRel.setrStatus("A");
+                            serialNums.add(batchSerialNumRel);
+                            dto.setSerialNumbersAssociatedToBatch(serialNums);
+                        }
+                    }
+                    shopFloorDAO.updateOrSaveSfeBatchRecords(newBatchRecord, true, serialNums, null); 
+                    dto.setBatchReocord(newBatchRecord);
+                    dto.setIsNewBatch(true);
+                    batchRecordDtos.add(dto);
+                }
+            }
+        } else {
+            for(SfeBatchRecords batchRecord : batchRecords) {
+                SfeBatchRecordsDTO dto = new SfeBatchRecordsDTO();
+                if(req.isWorkOrderSerializable()) {
+                    List<SfeBatchToSerialNums> serialNumsPerBatch = shopFloorDAO.getSerialNumbersListPerBatch(batchRecord.getSfeBatchRecordsPk());
+                    dto.setSerialNumbersAssociatedToBatch(serialNumsPerBatch);
+                }
+                dto.setBatchReocord(batchRecord);
+                dto.setIsNewBatch(false);
+                batchRecordDtos.add(dto);
+            }
+        }
+        response.setBatchRecods(batchRecordDtos);
+        response.setWorkOrderSerializable(req.isWorkOrderSerializable());
+        return response;
+    }
+    
+    public TimeLapseOperationDataForAllBatchesResponseDTO getTimeLapseOperationDataForAllBatches(TimeLapseOperationDataRequestDTO request, Boolean isFromWarning) throws SQLException{
+        TimeLapseOperationDataForAllBatchesResponseDTO response = new TimeLapseOperationDataForAllBatchesResponseDTO();
+        List <TimeLapseOperationDataResponseDTO> timeLapseDataListForBatch = new ArrayList<>();
+        List <OperationTimeLapseBatchDataDTO> timeLapseEventRows = customElementDao.getOperationTimeLapseBatchList(request.getgOperationPk(), request.getgUiElementPk(), request.getOpCodeRevision(), request.getSnsn());
+        List <TimeLapseBatchSelectListRecordDTO> timeLapseBatchSelectList = new ArrayList<>();
+        List <TimeLapseOperationDataRowDTO> gridRows = new ArrayList<>();
+        if (isFromWarning) {
+            timeLapseBatchSelectList = customElementDao.getTimeLapseOperationCollectionBatchListRecords(request.getSnsn(), request.getBusinessUnit(), true);
+        }
+        for(OperationTimeLapseBatchDataDTO row : timeLapseEventRows){
+            GUiElements element = customElementDao.getUiElementByPk(row.getDataSegmentPk());
+            GOperation operation = operationDAO.getOperation(row.getOperationCodeCollectionPk());
+            if (element != null && operation != null) {
+                TimeLapseOperationDataRowDTO timeLapseDataRow = new TimeLapseOperationDataRowDTO();
+                timeLapseDataRow.setOperationTimeLapseDataPk(row.getOperationTimeLapseDataPk());
+                timeLapseDataRow.setgUiElementsPk(element.getGUiElementsPk());
+                timeLapseDataRow.setSegmentName(element.getLabel());
+                timeLapseDataRow.setSegmentType(element.getElementType());
+                if (element.getAttributes() != null) {
+                    Clob clobObject = element.getAttributes();
+                    String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                    timeLapseDataRow.setAttributes(clobString);
+                }
+                timeLapseDataRow.setgOperationPk(operation.getGOperationPk());
+                timeLapseDataRow.setOperationCode(operation.getOperationCode());
+                timeLapseDataRow.setStepOrder(row.getStepOrder());
+                timeLapseDataRow.setSubStepOrder(row.getSubStepOrder());
+                timeLapseDataRow.setBatchNumber(row.getBatchNumber());
+                timeLapseDataRow.setOpCollectionBatchNumber(row.getOpCollectionBatchNumber());
+                
+                if (Objects.equals(element.getElementType(), "datetime")) {
+                    TimeLapseOperationDataResponseDTO timeLapseOperationData = new TimeLapseOperationDataResponseDTO();
+                    if (!isFromWarning && (isNull(timeLapseBatchSelectList) ||  timeLapseBatchSelectList.size() == 0)) {
+                        timeLapseBatchSelectList = getTimeLapseBatchSelectList(request.getWorkOrder(),
+                            request.getBusinessUnit(), operation.getOperationCode(),
+                            row.getStepOrder(), row.getSubStepOrder(), isFromWarning);
+                    }
+                    if (!StringHelper.isNullorEmpty(row.getOpCollectionBatchNumber())) {
+                        timeLapseOperationData.setCompletionDate(getElementDateValue(request.getWorkOrder(),
+                                request.getBusinessUnit(), operation.getOperationCode(),
+                                row.getStepOrder(), row.getSubStepOrder(), element.getElementId(), row.getOpCollectionBatchNumber()));
+                    }
+                    timeLapseOperationData.setDateTimeRow(timeLapseDataRow);
+                    timeLapseOperationData.setBatchNumber(timeLapseDataRow.getBatchNumber());
+                    timeLapseOperationData.setOpCollectionBatchNumber(timeLapseDataRow.getOpCollectionBatchNumber());
+                    timeLapseDataListForBatch.add(timeLapseOperationData);
+                } else {
+                    gridRows.add(timeLapseDataRow);
+                }
+            }
+        }
+        
+        GUiElements eventElement = customElementDao.getUiElementByPk(request.getgUiElementPk());
+        Clob clob = eventElement.getAttributes();
+        String clobString = clob.getSubString(1, (int) clob.length());
+        response.setAttribute(clobString);
+        response.setgOperationPk(request.getgOperationPk());
+        response.setgUiElementsPk(request.getgUiElementPk());
+        timeLapseDataListForBatch.forEach((n) -> n.setGridRows(gridRows));
+        response.setTimeLapseOperationDataList(timeLapseDataListForBatch);
+        response.setTimeLapseBatchSelectList(timeLapseBatchSelectList);
+        return response;
+    }
+    
+    private List<TimeLapseBatchSelectListRecordDTO> getTimeLapseBatchSelectList (String workOrder, String businessUnit, String operationCode, long stepOrder, long subStepOrder, Boolean isFromWarning) {
+        try{
+            long stepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
+            return customElementDao.getTimeLapseOperationCollectionBatchListRecords(stepSn, businessUnit, isFromWarning);
+        } catch (NullPointerException e){
+            return null;
+        }
+    }
+           
 }

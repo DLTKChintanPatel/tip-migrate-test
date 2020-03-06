@@ -1,3 +1,4 @@
+// LINT_TAG 869B9C7542A50581C3AFED7FE84AC9E7DAA8E7CCB525DEBC8E8CDDE5130144EA
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -7,7 +8,8 @@ public class TimeLapseOperationDataRequestDTO extends BaseRequestDTO {
     private long gUiElementPk;
     private String workOrder;
     private long opCodeRevision;
-
+    private long snsn;
+    
     public long getOpCodeRevision() {
         return opCodeRevision;
     }
@@ -38,5 +40,13 @@ public class TimeLapseOperationDataRequestDTO extends BaseRequestDTO {
 
     public void setgUiElementPk(long gUiElementPk) {
         this.gUiElementPk = gUiElementPk;
+    }
+
+    public long getSnsn() {
+        return snsn;
+    }
+
+    public void setSnsn(long snsn) {
+        this.snsn = snsn;
     }
 }

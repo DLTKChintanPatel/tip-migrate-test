@@ -64,6 +64,9 @@
         <property name="screenName" type="string">
             <column name="SCREEN_NAME" length="80" not-null="true" />
         </property>
+        <property name="batchNumber" type="string">
+            <column name="BATCH_NUMBER" length="3"/>
+        </property>
     </class>
 
   <database-object>
