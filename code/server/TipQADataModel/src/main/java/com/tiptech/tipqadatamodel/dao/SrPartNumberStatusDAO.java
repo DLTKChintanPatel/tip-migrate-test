@@ -1,4 +1,4 @@
-// LINT_TAG 98A79586FD0D2FD45E5C283D7507908950FF33F81FED8C9D3C6469425D90603F
+// LINT_TAG CFA63F23380E0BD6EEF2C5103303CB5CF68982709A55FF9621CE92BF285423BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.TipQaAslOut;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -18,6 +23,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -225,4 +231,37 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         return isSuccess;
     }
 
+    public List<TipQaAslOut> getTipQAASLRecords(String businessUnit, String hostOrganization, EnumTypes.MRP_TYPE mrpType) {
+        List<String> hostOrganizationList = new ArrayList<>();
+        if(hostOrganization != null) {
+            hostOrganizationList = Arrays.asList(hostOrganization.split(";"));
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(" select Distinct GHVS.G_HOST_VENDOR_PART_STATUS_PK, GHVS.TRANS_ID, GHVS.SUPPLIER_NUMBER, GHVS.SITE_CODE, GHVS.PART_NUMBER,")
+                .append(" GHVS.SUPPLIER_STATUS, GHVS.BUSINESS_UNIT, GHVS.HOST_MRP_TYPE, GHVS.HOST_ORGANIZATION_ASL, GHVS.HOST_TRANS_DATE, GHVS.TRANSTAT,")
+                .append(" GHVS.TRANS_TYPE, GHVS.HOST_ORGANIZATION_PART, GHVS.HOST_ORGANIZATION_VENDOR, GHVS.ERROR_MSG, GHVS.EFFECTIVE_FROM, GHVS.EFFECTIVE_TO,")
+                .append(" GHVS.ERROR_CODE, GIM.PART_REVISION, SVS.PN_ASL_STATUS\n")
+                .append(" from G_HOST_VENDOR_PART_STATUS GHVS, G_ITEM_MASTER GIM, SR_VALID_STATUS SVS\n")
+                .append(" where GHVS.BUSINESS_UNIT = :businessUnit and GHVS.TRANSTAT = 'R' and GHVS.HOST_MRP_TYPE = :mrpType\n")
+                .append(" and (GHVS.HOST_ORGANIZATION_ASL in :hostOrganization or GHVS.HOST_ORGANIZATION_PART in :hostOrganization)\n")
+                .append(" and GHVS.PART_NUMBER = GIM.PART_NUMBER and GHVS.BUSINESS_UNIT = GIM.BUSINESS_UNIT\n")
+                .append(" and GHVS.SUPPLIER_STATUS = SVS.SUPPLIER_STATUS and GHVS.BUSINESS_UNIT = SVS.BUSINESS_UNIT\n")
+                .append(" order by TRANS_ID;");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("mrpType", mrpType.getValue());
+        query.setParameterList("hostOrganization", hostOrganizationList);
+
+        List<TipQaAslOut> response = new ArrayList<>();
+        List<Object[]> queryResultList = query.list();
+
+        queryResultList.stream().map((item) -> new TipQaAslOut(item)).forEachOrdered((record) -> {
+            response.add(record);
+        });
+
+        return response;
+    }
 }
