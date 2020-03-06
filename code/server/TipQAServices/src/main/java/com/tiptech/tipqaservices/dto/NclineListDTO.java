@@ -1,3 +1,4 @@
+// LINT_TAG B94B01C2DE07B629F18CFD277DAB0F0B1E9982FC04A5AD97FA04F1D3BDF25170
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +21,7 @@ public class NclineListDTO extends NcBaseDTO {
     private List<Ncline> ncLineList;
     private List<NcSerialCreateDTO> serialCreate;
     private List<NclineC> ncLineC;
+    private boolean fromInterface;
 
     public List<Ncline> getNcLineList() {
         return ncLineList;
@@ -45,6 +47,13 @@ public class NclineListDTO extends NcBaseDTO {
         this.ncLineC = ncLineC;
     }
 
+    public boolean isFromInterface() {
+        return fromInterface;
+    }
+
+    public void setFromInterface(boolean fromInterface) {
+        this.fromInterface = fromInterface;
+    }
     
     @Override
     public boolean validate() throws Exception {

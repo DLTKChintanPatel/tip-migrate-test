@@ -1,4 +1,4 @@
-// LINT_TAG DA40300FA6AF95DD6DA8031FE435A7A82E5D7A2947974391592703867F36341
+// LINT_TAG 6A4C942448A027DDC41EB62BC01C1E9CA774757A91E9B9A4896446F25028DEBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,6 +91,9 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 break;
             case SN_ASSIGN:
                 response = processAgentSnAssign(agentInfo.getBusinessUnit(), agentInfo);
+                break;
+            case NONCONFORMANCE:
+                response = processAgentNonconformance(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             //and so on...add the rest....
             case INVENTORY:
@@ -507,6 +510,21 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentSnAssign  Exception: " + e.getMessage(),stackTrace);
             logger.error(e);
+        }
+        return response;
+    }
+
+    private Boolean processAgentNonconformance(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Nonconformance staging to TipQa",true);
+            response = interfaceToTipQaDAO.processAgentNonconformance(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Nonconformance staging to TipQa",true);
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentNonconformance Exception: " + e.getMessage());
+            logger.error(e.getMessage());
         }
         return response;
     }
