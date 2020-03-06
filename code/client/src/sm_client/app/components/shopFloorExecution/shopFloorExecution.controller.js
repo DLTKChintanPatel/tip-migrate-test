@@ -1,4 +1,4 @@
-// LINT_TAG 6FA2E1838321B3D4BF4F235675DEF9AFA1796FB38A35484C045FA9043D4C0171
+// LINT_TAG 38BC7A1BC968AE6035AB53620FFC975F1B4729A464CF944C0B18DA34997BE8FE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -98,6 +98,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.witnessAuthenticated = this.domain.witness && this.domain.witness.loginId ? true : false;
         this.canCreateConfig = true;
         this.printOneReportForEachSerial = false;
+        this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -3134,43 +3135,41 @@ class ShopFloorExecutionController extends ComponentController {
             return;
         }
         let self = this;
-        this.checkForTimeLapseWarning(true).then(() => {
-            let promise1 = this.loadCustomElements();
-            let promise3 = this.getWorkOrderSerialNumbers();
-            Promise.all([ promise1, promise3 ]).then(() => {
-                let promise2 = this.getSavedElementsDataAll();
-                Promise.all([ promise2 ]).then(() => {
-                    if (this.workOrderSerializable) {
+        let promise1 = this.loadCustomElements();
+        let promise3 = this.getWorkOrderSerialNumbers();
+        Promise.all([ promise1, promise3 ]).then(() => {
+            let promise2 = this.getSavedElementsDataAll();
+            Promise.all([ promise2 ]).then(() => {
+                if (this.workOrderSerializable) {
+                    if (completeAll) {
+                        this.notCompletedSerials = this.notCompletedSerials.filter(function (x) {
+                            return !self.scrapStatusBySerial[x];
+                        });
+                        if (!this.completeAllOpenQtyValidation(this.notCompletedSerials.length)) {
+                            return;
+                        }
+                        if (this.notCompletedSerials.length > 0) {
+                            this.completionQty = this.notCompletedSerials.length;
+                            this.completionSerialNumbersValidation(this.notCompletedSerials, completeAll);
+                        }
+                    } else {
+                        this.completePartialModalOpen();
+                    }
+                } else {
+                    // Nonserializes WO
+                    if (!this.priorStepOrdersIncomplete()) {
+                        //Proceed
                         if (completeAll) {
-                            this.notCompletedSerials = this.notCompletedSerials.filter(function (x) {
-                                return !self.scrapStatusBySerial[x];
-                            });
-                            if (!this.completeAllOpenQtyValidation(this.notCompletedSerials.length)) {
+                            this.getCompletionQty(completeAll);
+                            if (!this.completeAllOpenQtyValidation(this.completionQty)) {
                                 return;
                             }
-                            if (this.notCompletedSerials.length > 0) {
-                                this.completionQty = this.notCompletedSerials.length;
-                                this.completionSerialNumbersValidation(this.notCompletedSerials, completeAll);
-                            }
+                            this.completePartialModalClickOK(completeAll);
                         } else {
                             this.completePartialModalOpen();
                         }
-                    } else {
-                        // Nonserializes WO
-                        if (!this.priorStepOrdersIncomplete()) {
-                            //Proceed
-                            if (completeAll) {
-                                this.getCompletionQty(completeAll);
-                                if (!this.completeAllOpenQtyValidation(this.completionQty)) {
-                                    return;
-                                }
-                                this.completePartialModalClickOK(completeAll);
-                            } else {
-                                this.completePartialModalOpen();
-                            }
-                        }
                     }
-                });
+                }
             });
         });
     }
@@ -3508,16 +3507,18 @@ class ShopFloorExecutionController extends ComponentController {
                             "overrideAttachmentGrp": this.domain.currentOperationInfo.overrideAttachmentGrp ? this.domain.currentOperationInfo.overrideAttachmentGrp : 0,
                         };
                         this.checkForToolUsage().then(() => {
-                            if (this.validateCustomElementData(serialNumberList, this.completionQty, this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg, completeAll)) {
-                                //success
-                                if (workOrderOperationStep.operationStatus === 'C') {
-                                    this.submitAllSpcData().then(() => {
+                            this.checkForTimeLapseWarning(true, false, completeAll).then(() =>{
+                                if (this.validateCustomElementData(serialNumberList, this.completionQty, this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg, completeAll)) {
+                                    //success
+                                    if (workOrderOperationStep.operationStatus === 'C') {
+                                        this.submitAllSpcData().then(() => {
+                                            this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
+                                        });
+                                    } else {
                                         this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
-                                    });
-                                } else {
-                                    this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
+                                    }
                                 }
-                            }
+                            });
                         }, () => {
                             //fail
                         });
@@ -4659,8 +4660,10 @@ class ShopFloorExecutionController extends ComponentController {
                             case 'timeLapseEvent': {
                                 var endDate = this.frmtDateToDate(dataFromDb[i].dateValue);
                                 this.customElementData[dataFromDb[i].elementId] = endDate;
-                                if (this.customDataCaptureView[i].dateTimeRow && this.customDataCaptureView[i].dateTimeRow.completionDate) {
-                                    this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[dataFromDb[i].elementId], endDate, this.customDataCaptureView[i].dateTimeRow.completionDate);
+                                if (!frmValidation) {
+                                    if (this.customDataCaptureView[j].dateTimeRow && this.customDataCaptureView[j].dateTimeRow.completionDate) {
+                                        this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[dataFromDb[i].elementId], endDate, this.customDataCaptureView[j].dateTimeRow.completionDate);
+                                    }
                                 }
                                 break;
                             }
@@ -7507,7 +7510,7 @@ class ShopFloorExecutionController extends ComponentController {
         return gridConfig;
     }
 
-    checkForTimeLapseWarning(isCompletion) {
+    checkForTimeLapseWarning(isCompletion, fromClockOn, completeAll) {
         var deferred = $.Deferred();
         var params = {
             "businessUnit": this.userData.businessUnit,
@@ -7521,11 +7524,27 @@ class ShopFloorExecutionController extends ComponentController {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#sfeWarningMess').modal('show');
                 deferred.reject();
-            } else if (isCompletion && data.nonCompletableTimeLapseOpStepKeys && data.nonCompletableTimeLapseOpStepKeys.includes(this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk)) {
-                this.warningMessage = this.vari[0].NO_TIME_LAPSE_END_TIME;
-                angular.element('#sfeWarningMess').modal('show');
-                deferred.reject();
-            } else if (data.showTimeLapseWarning) {
+            } else if (isCompletion && data.nonCompletableTimeLapseOpStepKeys) {
+                let index;
+                if (fromClockOn) {
+                    index = data.nonCompletableTimeLapseOpStepKeys.findIndex(x => x.gworkOrderOperStepsPk === this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk);
+                } else {
+                    if (completeAll) {
+                        index = data.nonCompletableTimeLapseOpStepKeys.findIndex(x =>
+                            this.batchList.findIndex(batch => batch.batchNumber === x.batchNumber) > -1 && x.gworkOrderOperStepsPk === this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk);
+                    } else {
+                        index = data.nonCompletableTimeLapseOpStepKeys.findIndex(x =>
+                            x.batchNumber === this.currentSelectedBatch.batchNumber && x.gworkOrderOperStepsPk === this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk);
+                    }
+                }
+                if (index > -1) {
+                    this.warningMessage = this.vari[0].NO_TIME_LAPSE_END_TIME;
+                    angular.element('#sfeWarningMess').modal('show');
+                    deferred.reject();
+                } else {
+                    deferred.resolve();
+                }
+            } else if (!isCompletion && data.showTimeLapseWarning) {
                 this.timeLapseWarningResponseData = data;
                 this.currentTimeLapseWarneBatchIndex = 0;
                 this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
