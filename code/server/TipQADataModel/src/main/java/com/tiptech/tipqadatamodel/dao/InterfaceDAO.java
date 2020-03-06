@@ -1,4 +1,4 @@
-// LINT_TAG 8D92522C09CFCB7A77414C9D94CA873C0C3284BFE4D63664603C801CD91F39FB
+// LINT_TAG 6E9786FA7C42FE42A8D9386F9B176A57CA5F530B93284EA35BB6021F2388F747
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
+import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
@@ -921,12 +922,20 @@ public class InterfaceDAO {
         CriteriaQuery<T> criteria = builder.createQuery(domain);
         Root<T> root = criteria.from(domain);
         List<Predicate> predicates = new ArrayList<>();
+        String rStatusField = "rStatus";
+        if(domain == IntSnTransTmp.class) {
+            rStatusField = "RStatus";
+        }
+        String businessUnitField = "businessUnit";
+        if(domain == StgPersonnel.class) {
+            businessUnitField = "dfltBusinessUnit";
+        }
         if(hostMrpType != null) {
             predicates.add(builder.in(root.get("hostMrpType")).value(hostMrpType));
         }
         if(statuses != null && statuses.size() > 0){
             if(boundType.equalsIgnoreCase("in")) {
-                predicates.add(builder.in(root.get("rStatus")).value(statuses));
+                predicates.add(builder.in(root.get(rStatusField)).value(statuses));
             } else if(boundType.equalsIgnoreCase("out")) {
                 predicates.add(builder.in(root.get("transtat")).value(statuses));
             }
@@ -947,10 +956,6 @@ public class InterfaceDAO {
         }
         if(moduleCode != null) {
             predicates.add(builder.in(root.get("moduleCode")).value(moduleCode));
-        }
-        String businessUnitField = "businessUnit";
-        if(domain == StgPersonnel.class) {
-            businessUnitField = "dfltBusinessUnit";
         }
         predicates.add(builder.in(root.get(businessUnitField)).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));

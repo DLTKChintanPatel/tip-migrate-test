@@ -1,4 +1,4 @@
-// LINT_TAG BB91611D83A3D9F844F83329D700042DD02B3E50084506C96D548FFAE1CFED0D
+// LINT_TAG FA2C84B025DAB92E443D4F7C208E4E37590625837464A60EF7D2613C61C7EB9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
+import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
@@ -82,6 +83,8 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgWorkCenter> stgWorkCenterData;
     private List<StgGtCalRecord> stgGtCalRecordData;
     private List<StgSnConfig> stgSnConfigData;
+    private List<IntSnTransTmp> intSnTransStampData;
+    
     private List<StgSpecificCriteria> stgSpecificCriteriaData;
     
     //Outbound agent data
@@ -387,4 +390,13 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     public void setStgSnConfigData(List<StgSnConfig> stgSnConfigData) {
         this.stgSnConfigData = stgSnConfigData;
     }
+
+    public List<IntSnTransTmp> getIntSnTransStampData() {
+        return intSnTransStampData;
+    }
+
+    public void setIntSnTransStampData(List<IntSnTransTmp> intSnTransStampData) {
+        this.intSnTransStampData = intSnTransStampData;
+    }
+
 }
