@@ -1,4 +1,4 @@
-// LINT_TAG 77B97883FC8DBC60DF9DCEC3B5022DA08DAD078E946419B73DF4AB0881717115
+// LINT_TAG 93A535D440271FF4ECFE14CB977533A34DABA53E37C68C512B6D880C534A3C9C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2400,13 +2400,13 @@ public class ShopFloorService {
                         shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
             }
         } else {
-            List<String> businessUnitList  = businessUnitService.getBusinessUnitList(request.getCurrentWoOperationStep().getBusinessUnit());
+                List<String> businessUnitList  = businessUnitService.getBusinessUnitList(request.getCurrentWoOperationStep().getBusinessUnit());
             List<SfeBatchRecords> currentOpBatchRecords = shopFloorDAO.getBatchRecordsBySnsn(request.getCurrentWoOperationStep().getStepSn(), 
                     businessUnitList);
             if(currentOpBatchRecords != null && currentOpBatchRecords.size() > 0) {
                 currentOpBatchRecords = currentOpBatchRecords.stream().filter(record -> "O".equals(record.getStatus())).collect(Collectors.toList());
                 for(SfeBatchRecords batchRecord : currentOpBatchRecords) {
-		snTransHistRecord = new SnTransHist();
+		            snTransHistRecord = new SnTransHist();
                     snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", batchRecord.getBatchNumber());
                     //Update SnCustomData
                     if(snTransHistSn != null) {

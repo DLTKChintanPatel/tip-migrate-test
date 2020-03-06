@@ -16,7 +16,7 @@
             <column name="WHO_MODIFIED" length="8" not-null="true" />
         </property>
         <property name="batchNumber" type="string">
-            <column name="BATCH_NUMBER" length="20" not-null="true" />
+            <column name="BATCH_NUMBER" length="3" not-null="true" />
         </property>
         <property name="dateModified" type="timestamp">
             <column name="DATE_MODIFIED" length="7" not-null="true" />
