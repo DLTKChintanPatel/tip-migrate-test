@@ -1,4 +1,4 @@
-// LINT_TAG 49C4FA3141CA9BCEF45C8DA1D974C061C46796D80805F7D4EB97E7F273940B40
+// LINT_TAG D645052EDCBEA2BEFD6DB854AD8DFF4256A78EBF4305B679237AED0EF75D7F53
 'use strict';
 import $log from 'hlog';
 
@@ -965,6 +965,88 @@ class ShopFloorExecutionService {
 
     createOrUpdateGWorkOrdersPickListRecord(params) {
         return this.dataService.createOrUpdateGWorkOrdersPickListRecord(params);
+    }
+
+    getSfeBatchRecords(params) {
+        return this.dataService.getSfeBatchRecords(params).then(result => result.data);
+    }
+
+    getSfeBatchPartialCompletionGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":          "center",
+                "dataField":          'status',
+                "caption":            lang.BATCH_STATUS,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = data.status == 'O' ? "Open" : "Complete";
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": "center",
+                "dataField": 'quantity',
+                "caption":   lang.QUANTITY
+            },
+            {
+                "alignment": "center",
+                "dataField": 'batchNumber',
+                "caption":   lang.BATCH_NUMBER
+            },
+        ];
+
+        return columns;
+    }
+
+    getTimeLapseNonSerializedBatchSelectGridColumns(lang) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'status',
+                "caption":   lang.BATCH_STATUS
+            },
+            {
+                "alignment": "center",
+                "dataField": 'startDateTime',
+                "dataType":  'datetime',
+                "caption":   lang.START_DATE_TIME
+            },
+            {
+                "alignment": "center",
+                "dataField": 'quantity',
+                "caption":   lang.QUANTITY
+            },
+            {
+                "alignment": "center",
+                "dataField": 'batchNumber',
+                "caption":   lang.BATCH_NO
+            }
+        ];
+    }
+
+    getTimeLapseSerializedBatchSelectGridColumns(lang) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'status',
+                "caption":   lang.BATCH_STATUS
+            },
+            {
+                "alignment": "center",
+                "dataField": 'startDateTime',
+                "dataType":  'datetime',
+                "caption":   lang.START_DATE_TIME
+            },
+            {
+                "alignment": "center",
+                "dataField": 'serialNumber',
+                "caption":   lang.SERIAL_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'batchNumber',
+                "caption":   lang.BATCH_NO
+            }
+        ];
     }
 
     static factory(dataService) {

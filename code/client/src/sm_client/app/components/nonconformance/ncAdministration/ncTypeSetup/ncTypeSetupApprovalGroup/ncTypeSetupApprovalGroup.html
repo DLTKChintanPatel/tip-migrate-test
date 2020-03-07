@@ -7,11 +7,11 @@
                             <div>
                                     <input type="checkbox" id="enableApprovalRelation" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isScreenReadOnlyGrid" ng-true-value="'T'" ng-false-value="'F'"
                                     ng-model="vm.domain.ncType.enableApprovalRelation" ng-change="vm.enableApprovalRelationEdit(vm.domain.ncType.enableApprovalRelation)"/>
-                                    <label>{{vm.vari[0].NCTYPE_ENABLE_APPROVAL_RELATION}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Enable_Additional_NC_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ENABLE_APPROVAL_RELATION}}</label>
                                 </div>
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}">{{vm.vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}</legend>
                             <input type="checkbox" ng-disabled="vm.isScreenReadOnlyGrid" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.locationChange()" ng-model="vm.domain.ncType.enableApprovalRelation" ng-change="vm.dataModified();"/>
-                            <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Enable_Additional_NC_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
                     </fieldset>
                 </div>
                 <div class="col-md-offset-2 col-md-4 col-sm-4">

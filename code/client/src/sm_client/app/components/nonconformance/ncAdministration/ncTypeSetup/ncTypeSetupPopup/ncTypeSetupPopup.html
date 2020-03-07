@@ -1,15 +1,15 @@
 <div class="container-fluid white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-offset-5 col-md-2">
-            <label>{{ vm.vari[0].MUST_COMPLETE }}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Must_Complete', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].MUST_COMPLETE }}</label>
         </div>
         <div class="col-md-2">
-            <label>{{ vm.vari[0].AUTO_DISPLAY }}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Automatically_display_popup', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].AUTO_DISPLAY }}</label>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <label>{{ vm.vari[0].PREDISPOSITION }}</label>
+            <label ng-mouseenter="vm.openHelpInfo('PreDisposition', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PREDISPOSITION }}</label>
         </div>
         <div class="col-md-3">
             <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.typePrePopup" ng-options="option.dllFormSn as option.formDesc for option in vm.popupListforWPD" ng-change="vm.popupModified()"/>

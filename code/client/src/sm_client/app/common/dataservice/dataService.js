@@ -1,4 +1,4 @@
-// LINT_TAG 9B5024348C6A5FB4E1BE7026E395A7DC47F8610083C0050DF003C15C443A7CC8
+// LINT_TAG D9C0855E9E4EB75ADD58943E116A9F400E149895C8DFF251E23775D953B40906
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7288,6 +7288,10 @@ class DataService {
         return this.doPut('interface/testDbConnection', params);
     }
 
+    testSoapConnection(params) {
+        return this.doPut('interface/testSoapConnection', params);
+    }
+
     getAgentServers() {
         return this.doPut('interface/getAgentServers');
     }
@@ -8525,6 +8529,10 @@ class DataService {
 
     inactivateOrActiveCustomer(params) {
         return this.doPut('cm/inactivateOrActiveCustomer', params);
+    }
+
+    getSfeBatchRecords(params) {
+        return this.doPut('sf/getSfeBatchRecords', params);
     }
 
     static factory($q, $http, restService) {

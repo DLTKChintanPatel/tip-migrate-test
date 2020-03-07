@@ -16,7 +16,7 @@
                 </div>
                 <div class="col-xs-12">
                     <div class="col-xs-2">
-                        <label>{{vm.vari[0].NC_TYPE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('NC_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_TYPE}}</label>
                     </div>
                     <div class="col-xs-2">
                         <input type="text" class="col-xs-3 form-control" ng-disabled="true" ng-model="vm.domain.ncType.typeCode" name="none" autocomplete="off"/>

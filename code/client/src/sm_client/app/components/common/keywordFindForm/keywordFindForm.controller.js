@@ -1,4 +1,4 @@
-// LINT_TAG 34825851EDA1F3214A600001725759AF0B587DBAEF915769CDC400FB9237DB25
+// LINT_TAG BEB6DC055BA9439F68C58B7F792AC96A5E7BA4293961FC6545B7897278BDB962
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -122,7 +122,7 @@ class keywordFindFormController {
             parentScope.keywordFindFormGridClickOK(selectedRows);
         } else {
             parentScope.keywordFindFormGridMutipleClickOK(selectedRows);
-        }        
+        }
     }
 
     keywordGridClickCancel() {
