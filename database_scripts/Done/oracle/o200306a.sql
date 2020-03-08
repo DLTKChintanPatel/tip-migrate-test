@@ -202,7 +202,7 @@ BEGIN
 		-- Tool Limitaion Code
 		select count(1) into res from q_op_group where name = 'toolLimit';
 		if res = 0 then
-			insert into q_op_group (name, query) values ( 'toolLimit', 'select tool_limitation_code as "VAL" from gt_tool_limitations where business_unit in (:buList) and r_status = ''A'' order by tool_limitaion_code');
+			insert into q_op_group (name, query) values ( 'toolLimit', 'select tool_limitation_code as "VAL" from gt_tool_limitations where business_unit in (:buList) and r_status = ''A'' order by tool_limitation_code');
 		end if;
 
 		select count(1) into res from q_operation where id = '316';
