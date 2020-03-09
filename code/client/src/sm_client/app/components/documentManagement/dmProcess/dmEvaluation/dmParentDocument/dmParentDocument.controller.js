@@ -1871,46 +1871,61 @@ class DmParentDocumentController extends dmEvaluationController {
     drawAsterisks() {
         if (this.domain.dmData && this.domain.dmData.dmType && !this.isFromUIConfiguration) {
             if (this.domain.dmData.dmRecord.dmStatus === "WE") {
-                this.lookUpUIElementById["1"].isRequired = false;
-                if (this.domain.dmData.dmType.titleValidate === "T") {
-                    this.lookUpUIElementById["1"].isRequired = true;
+                if (this.lookUpUIElementById["1"]) {
+                    this.lookUpUIElementById["1"].isRequired = false;
+                    if (this.domain.dmData.dmType.titleValidate === "T") {
+                        this.lookUpUIElementById["1"].isRequired = true;
+                    }
                 }
-                this.lookUpUIElementById["3"].isRequired = false;
-                if (this.domain.dmData.dmType.identifierValidate === "T") {
-                    this.lookUpUIElementById["3"].isRequired = true;
+                if (this.lookUpUIElementById["3"]) {
+                    this.lookUpUIElementById["3"].isRequired = false;
+                    if (this.domain.dmData.dmType.identifierValidate === "T") {
+                        this.lookUpUIElementById["3"].isRequired = true;
+                    }
                 }
-                this.lookUpUIElementById["16"].isRequired = false;
-                if (this.domain.dmData.dmType.referencedocValidate === "T") {
-                    this.lookUpUIElementById["16"].isRequired = true;
+                if (this.lookUpUIElementById["16"]) {
+                    this.lookUpUIElementById["16"].isRequired = false;
+                    if (this.domain.dmData.dmType.referencedocValidate === "T") {
+                        this.lookUpUIElementById["16"].isRequired = true;
+                    }
                 }
-                this.lookUpUIElementById["4"].isRequired = false;
-                if (this.domain.dmData.dmType.documentrevValidate === "T") {
-                    this.lookUpUIElementById["4"].isRequired = true;
+                if (this.lookUpUIElementById["4"]) {
+                    this.lookUpUIElementById["4"].isRequired = false;
+                    if (this.domain.dmData.dmType.documentrevValidate === "T") {
+                        this.lookUpUIElementById["4"].isRequired = true;
+                    }
                 }
             }
-
-            this.lookUpUIElementById["25"].isRequired = false;
-            if (this.domain.dmData.dmType.categoryValidate === "V") {
-                this.lookUpUIElementById["25"].isRequired = true;
+            if (this.lookUpUIElementById["25"]) {
+                this.lookUpUIElementById["25"].isRequired = false;
+                if (this.domain.dmData.dmType.categoryValidate === "V") {
+                    this.lookUpUIElementById["25"].isRequired = true;
+                }
             }
-            this.lookUpUIElementById["8"].isRequired = false;
-            if (this.domain.dmData.dmType.factoryValidate === "V") {
-                this.lookUpUIElementById["8"].isRequired = true;
+            if (this.lookUpUIElementById["8"]) {
+                this.lookUpUIElementById["8"].isRequired = false;
+                if (this.domain.dmData.dmType.factoryValidate === "V") {
+                    this.lookUpUIElementById["8"].isRequired = true;
+                }
             }
-            // if(this.domain.dmData.dmType.pnValidate === "V"){
-            //     this.lookUpUIElementById[""].isVisible = true;
-            // }
-            this.lookUpUIElementById["19"].isRequired = false;
-            if (this.domain.dmData.dmType.contractValidate === "V") {
-                this.lookUpUIElementById["19"].isRequired = true;
+            if (this.lookUpUIElementById["19"]) {
+                this.lookUpUIElementById["19"].isRequired = false;
+                if (this.domain.dmData.dmType.contractValidate === "V") {
+                    this.lookUpUIElementById["19"].isRequired = true;
+                }
             }
-            this.lookUpUIElementById["18"].isRequired = false;
-            if (this.domain.dmData.dmType.projectValidate === "V") {
-                this.lookUpUIElementById["18"].isRequired = true;
+            if (this.lookUpUIElementById["18"]) {
+                this.lookUpUIElementById["18"].isRequired = false;
+                if (this.domain.dmData.dmType.projectValidate === "V") {
+                    this.lookUpUIElementById["18"].isRequired = true;
+                }
             }
-
-            this.lookUpUIElementById["5"].isRequired = true;
-            this.lookUpUIElementById["7"].isRequired = true;
+            if (this.lookUpUIElementById["5"]) {
+                this.lookUpUIElementById["5"].isRequired = true;
+            }
+            if (this.lookUpUIElementById["7"]) {
+                this.lookUpUIElementById["7"].isRequired = true;
+            }
         }
     }
 

@@ -5,7 +5,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPORT_SETUP_TYPE}}">{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPORT_SETUP_TYPE}}" ng-mouseenter="vm.openHelpInfo('Report_Setup_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
                             <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.currentSelectedRecord.ncRptType" ng-disabled="vm.domain.newRecord != true" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off">
                         </div>
                     </div>
@@ -13,7 +13,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPORT_SETUP_ORDER}}">{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPORT_SETUP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Report_Setup_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
                             <input type="number" maxlength="10" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncRptTypeOrder" ng-change="vm.domain.recordIsEdited()">
                         </div>
                     </div>
@@ -25,13 +25,13 @@
                     <div class="row">
                         <div class="col-md-12"> 
                             <input type="radio" ng-model="vm.domain.currentSelectedRecord.ncRptIntExt" ng-change="vm.domain.recordIsEdited()" value="I"/>
-                            <label>{{vm.vari[0].INTERNAL}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Report_for_Internal_or_External_Use', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERNAL}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12"> 
                             <input type="radio" ng-model="vm.domain.currentSelectedRecord.ncRptIntExt" ng-change="vm.domain.recordIsEdited()" value="N"/>
-                            <label>{{vm.vari[0].EXTERNAL}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Report_for_Internal_or_External_Use', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EXTERNAL}}</label>
                         </div>
                     </div>
                 </div>
@@ -40,7 +40,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-12 col-lg-8">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].DEFAULT_THE_INCLUDE_POP_UP_INFORMATION}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Default_the_report_CB_Checked_True', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_THE_INCLUDE_POP_UP_INFORMATION}}</label>
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.defaultPopupCheckbox"/>
                 </div>
             </div>
@@ -81,25 +81,25 @@
                         <div class="col-sm-12 col-md-8 col-lg-8"> 
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label>{{vm.vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Email_Mass_NCs_CAs_to_Sup', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION}}</label>
                                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.ncEnableSupEmailDest"/>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label>{{vm.vari[0].HEADER}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Email_Mass_NCs_CAs_to_Sup', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HEADER}}</label>
                                     <input type="text" maxlength="255" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncHeaderMessage" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label>{{vm.vari[0].SUBJECT}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Email_Mass_NCs_CAs_to_Sup', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUBJECT}}</label>
                                     <input type="text" maxlength="255" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncHeaderSubject" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label>{{vm.vari[0].FROM}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Email_Mass_NCs_CAs_to_Sup', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FROM}}</label>
                                     <input type="text" maxlength="255" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncHeaderFrom" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                                 </div>
                             </div>
@@ -112,13 +112,13 @@
                                         <div class="row">
                                             <div class="col-md-12"> <!-- Default Value is R -->
                                                 <input type="radio" ng-model="vm.domain.currentSelectedRecord.massEmailSelection" ng-disabled="vm.domain.currentSelectedRecord.ncEnableSupEmailDest != 'T'" ng-change="vm.domain.recordIsEdited()" value="Q"/>
-                                                <label>{{vm.vari[0].QUALITY_CONTACT}}</label>
+                                                <label ng-mouseenter="vm.openHelpInfo('Email_Mass_NCs_CAs_to_Sup', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALITY_CONTACT}}</label>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-md-12"> <!-- Default Value is R -->
                                                 <input type="radio" ng-model="vm.domain.currentSelectedRecord.massEmailSelection" ng-disabled="vm.domain.currentSelectedRecord.ncEnableSupEmailDest != 'T'" ng-change="vm.domain.recordIsEdited()" value="R"/>
-                                                <label>{{vm.vari[0].RATING_LETTER_CONTACT}}</label>
+                                                <label ng-mouseenter="vm.openHelpInfo('Email_Mass_NCs_CAs_to_Sup', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATING_LETTER_CONTACT}}</label>
                                             </div>
                                         </div>
                                     </div>
@@ -136,55 +136,55 @@
                     <div class="row">
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
                             <div style="text-align:center">
-                                <label>{{vm.vari[0].NEW_ONLY}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Stypel_Available', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEW_ONLY}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowReportNew"/>
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
                             <div style="text-align:center">
-                                <label>{{vm.vari[0].WCA_APP}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Stypel_Available', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WCA_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowReportWca"/>
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
                             <div style="text-align:center">
-                                <label>{{vm.vari[0].WCL_APP}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Stypel_Available', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WCL_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowReportWcl"/>
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
                             <div style="text-align:center">
-                                <label>{{vm.vari[0].SPR_APP}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Stypel_Available', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPR_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowReportSpr"/>
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
                             <div style="text-align:center">
-                                <label>{{vm.vari[0].WD_APP}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Stypel_Available', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WD_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowReportWd"/>
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
                             <div style="text-align:center">
-                                <label>{{vm.vari[0].CLS_APP}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Stypel_Available', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLS_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowReportCls"/>
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
                             <div style="text-align:center">
-                                <label>{{vm.vari[0].WPD_APP}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Stypel_Available', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WPD_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowReportWpd"/>
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
                             <div style="text-align:center">
-                                <label>{{vm.vari[0].WA_APP}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Stypel_Available', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WA_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowReportWa"/>
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
                             <div style="text-align:center">
-                                <label>{{vm.vari[0].VD_APP}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Stypel_Available', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].VD_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowReportVd"/>
                             </div>
                         </div>

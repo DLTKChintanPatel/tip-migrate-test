@@ -1,4 +1,4 @@
-// LINT_TAG 17A47FE362F29ED0510D6C492D78F5942F8EFF4C04DD5577276CADDE671BF295
+// LINT_TAG ED26F005DF2626C02314166C345E04939B9653B041307BD49852597EF56EAA50
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -14,13 +14,37 @@ class GtProcessListController extends GtProcessController {
         this.gtProcessGridContainer = this.enums.GT_PROCESS_LIST_GRID_CONTAINER;
         this.gtProcessGenericName = this.enums.GT_PROCESS_LIST_GENERIC_NAME;
 
+        this.gtTypeList = [ '' ];
+        this.stockroomList = [ '' ];
+
+        this.getStockRoomLocation();
+
+        this.gtype = this.userData.gtData.gtype;
+        this.stockRoom = this.userData.gtData.stockRoom;
+
+        this.addCol = {};
+        this.addCol.gtTypeStockroom = {
+            "display":        true,
+            "gtType":         this.gtype,
+            "stockroom":      this.stockRoom,
+            "gtTypeList":     this.gtTypeList,
+            "stockroomList":  this.stockroomList,
+            "gtTypeLabel":    'GTYPE',
+            "stockroomLabel": 'STOCK_ROOM'
+        };
+        this.addCol.active = {
+            "display": 'ACTIVE',
+            "val":     true
+        };
+
         this.queryArg = {
             "queryType":    'GT_PR',
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.loadGTProcessGrid,
             "autoLoad":     (this.domain.gtProcessListGridData ? false : true),
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         this.domain.gtMapSource = new DevExpress.data.DataSource( {
@@ -79,6 +103,45 @@ class GtProcessListController extends GtProcessController {
             this.buildPmTypeChoices(this);
         }
         //this.changeProcessChoice();
+    }
+
+    getStockRoomLocation () {
+        this.gtStockRoomListWithDups = [];
+        let gtStockRoomList = [];
+        let request = {
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getToolTypeToStockRoom(request).then(data => {
+            if (data.data.message) {
+                this.$state.go('error', { "data": data.data.message });
+            } else {
+                this.gtStockRoomListWithDups = data.data.gtAccess; // list of AcGtAccess records
+                this.stockRoomMap = {};
+                for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
+                    let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
+                    if (!this.stockRoomMap[key]) {
+                        this.stockRoomMap[key] = [];
+                        gtStockRoomList.push(this.gtStockRoomListWithDups[i]);
+                        this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+                    } else {
+                        this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+                    }
+                }
+                for (let i = 0; i < gtStockRoomList.length; i++) {
+                    let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
+                    gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
+                }
+                this.gtStockRoomList = gtStockRoomList;
+                for (let item of this.gtStockRoomList) {
+                    if (this.gtTypeList.indexOf(item.gtype) == -1) {
+                        this.gtTypeList.push(item.gtype);
+                    }
+                    if (this.stockroomList.indexOf(item.stockRoom) == -1) {
+                        this.stockroomList.push(item.stockRoom);
+                    }
+                }
+            }
+        });
     }
 
     buildProcessChoices(self) {
@@ -327,8 +390,6 @@ class GtProcessListController extends GtProcessController {
             params.status = this.domain.pmStatus;
             params.strList = this.domain.pmTypes;
         }
-        params.type = this.userData.gtData.gtype;
-        params.skippable = this.userData.gtData.stockRoom;
         this.domain.lastQuery = params;
 
         let self = this;
