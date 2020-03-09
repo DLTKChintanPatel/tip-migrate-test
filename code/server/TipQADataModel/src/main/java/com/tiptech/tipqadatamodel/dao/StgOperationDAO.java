@@ -1,4 +1,4 @@
-// LINT_TAG 4DB7CD3F065561883BC8D882FEA84D56B4ECF531662638AC3BDA1110F57714
+// LINT_TAG 708F5A1C0744D8244BDDB6D47EE8DC7929D7ACCEF9D68067CA30D0B20487C9C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -148,7 +148,7 @@ public class StgOperationDAO {
         stgOperation.setBusinessUnit(stgOperation.validate("BUSINESS_UNIT", stgOperation.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
         stgOperation.setrStatus(stgOperation.validate("R_STATUS", stgOperation.getrStatus(), 1, true, logId, agentInfo, agentLog));
         stgOperation.setTransType(stgOperation.validate("TRANS_TYPE", stgOperation.getTransType(), 1, true, logId, agentInfo, agentLog));
-        stgOperation.setOperationCode(stgOperation.validate("OPERATION_CODE", stgOperation.getOperationCode(), 4, true, logId, agentInfo, agentLog));
+        stgOperation.setOperationCode(stgOperation.validate("OPERATION_CODE", stgOperation.getOperationCode(), 15, true, logId, agentInfo, agentLog));
         stgOperation.setOperationDesc(stgOperation.validate("OPERATION_DESC", stgOperation.getOperationDesc(), 240, false, logId, agentInfo, agentLog));
         stgOperation.setDepartmentCode(stgOperation.validate("DEPARTMENT_CODE", stgOperation.getDepartmentCode(), 10, false, logId, agentInfo, agentLog));
         stgOperation.setHostMrpType(stgOperation.validate("HOST_MRP_TYPE", stgOperation.getHostMrpType(), 20, true, logId, agentInfo, agentLog));

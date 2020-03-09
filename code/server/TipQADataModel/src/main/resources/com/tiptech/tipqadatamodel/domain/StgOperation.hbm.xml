@@ -20,7 +20,7 @@
             <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="operationCode" type="string">
-            <column name="OPERATION_CODE" length="4" not-null="true"/>
+            <column name="OPERATION_CODE" length="15" not-null="true"/>
         </property>
         <property name="operationDesc" type="string">
             <column name="OPERATION_DESC" length="240"/>
