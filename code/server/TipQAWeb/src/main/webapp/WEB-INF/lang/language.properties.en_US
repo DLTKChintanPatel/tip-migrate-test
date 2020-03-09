@@ -9731,4 +9731,8 @@ THE_WORKING_QUANTITY_CAN_NOT_BE_ZERO = The Working Quantity cannot be zero
 APPLY_CHANGES_AS_REVISION = Apply changes as revision.
 CONNECTION_SUCCESS_TO_SOAP = Connection Success to Soap
 UNABLE_TO_CONNECT_TO_SOAP = Unable to connect to soap
-
+LIFE_LIMIT_DAYS = Life Limit Days    
+NOTE_NO_LIMIT = *Note: 0 represents no limit.
+LIFE_LIMIT_EXPIRATION_DATE = Life Limit Expiration Date
+ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE = One or more Items entered, have exceeded thier Life Limit Expiration Date. Please contact your Administrator for assistance.
+ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL = Inventory Item Number. One or more Items entered, have exceeded thier Life Limit Expiration Date. Please contact your Administrator for assistance.

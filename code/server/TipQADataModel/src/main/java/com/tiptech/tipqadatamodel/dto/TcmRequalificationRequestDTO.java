@@ -37,4 +37,12 @@ public class TcmRequalificationRequestDTO extends BaseRequestDTO {
     public void setNewShelfLifeWipExpirationDate(Date newShelfLifeWipExpirationDate) {
         this.newShelfLifeWipExpirationDate = newShelfLifeWipExpirationDate;
     }
+
+    public TcmInventoryRequalification getRequalificationRecord() {
+        return requalificationRecord;
+    }
+
+    public void setRequalificationRecord(TcmInventoryRequalification requalificationRecord) {
+        this.requalificationRecord = requalificationRecord;
+    }
 }

@@ -498,6 +498,11 @@ public class TCMInventoryMasterService {
         businessUnitList.add(request.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList);
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), request.getInventoryItemNumber(), null);
+        if(!isNull(inventory.getLifeLimitExpDate())){
+            if(dateUtils.getCurrentDBDate().after(inventory.getLifeLimitExpDate())){
+                throw new Exception("ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE");
+            }
+        }
         SnBomLower snBomLower = getSnBomLowerForMatAlloc(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
         if(snBomLower == null) {
             throw new Exception("PART_NUMBER_NOT_FOUND_IN_WO_BOM");
@@ -535,6 +540,7 @@ public class TCMInventoryMasterService {
                 materialAllocation.setRemainingRoomMinutes(!isNull(inventory.getRemainingRoomMinutes()) ? inventory.getRemainingRoomMinutes() : 0);
                 materialAllocation.setCoolerExpirationDate(null);
                 materialAllocation.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
+                materialAllocation.setLifeLimitExpDate(inventory.getLifeLimitExpDate());
                 if(gItemMasterExtRecord != null) {
 		    materialAllocation.setSuppressMatAllocToHost(gItemMasterExtRecord.getSuppressMatAllocToHost());
                     materialAllocation.setRemainingCoolerMinutes(gItemMasterExtRecord.getCoolerLifeMinutes());
@@ -827,6 +833,7 @@ public class TCMInventoryMasterService {
             inventory.setRequalificationPerformed(inventory.getRequalificationPerformed() + 1);
             inventory.setDateRevised(new Date());
             inventory.setShelfLifeWipExpirationDate(request.getNewShelfLifeWipExpirationDate());
+            inventory.setLifeLimitExpDate(request.getRequalificationRecord().getNewLifeLimitExpDate());
             tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
 
             TcmInventoryHist inventoryHist = new TcmInventoryHist();

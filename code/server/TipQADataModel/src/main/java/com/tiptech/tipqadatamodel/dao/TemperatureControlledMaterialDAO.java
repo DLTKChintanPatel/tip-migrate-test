@@ -109,7 +109,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("        TCM_INVENTORY.MSDS_NUMBER, ");
         sql.append("        TCM_INVENTORY.SHELF_LIFE_DAYS_WIP, ");
         sql.append("        TCM_INVENTORY.ROOM_LIFE_WARNING_MINUTES, ");
-        sql.append("        TCM_INVENTORY.COOLER_LIFE_MINUTES ");
+        sql.append("        TCM_INVENTORY.COOLER_LIFE_MINUTES, ");
+        sql.append("        TCM_INVENTORY.LIFE_LIMIT_EXP_DATE ");
         sql.append(" FROM   TCM_INVENTORY ");
         sql.append("        LEFT JOIN RI_PO_LINE_ITEM ");
         sql.append("               ON ( RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER ");
@@ -358,6 +359,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 TCM_INVENTORY.SHELF_LIFE_DAYS_WIP, ");
         sql.append("                 TCM_INVENTORY.ROOM_LIFE_WARNING_MINUTES, ");
         sql.append("                 TCM_INVENTORY.COOLER_LIFE_MINUTES, ");
+        sql.append("                 TCM_INVENTORY.LIFE_LIMIT_EXP_DATE, ");
         sql.append("                 IM_MATERIAL_ALLOCATION.WORK_ORDER,  ");
         sql.append("                 IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS,  ");
         sql.append("                 TCM_WO_RELATION.P_NAME  ");

@@ -513,7 +513,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	G_ITEM_MASTER_EXT.REQUIRE_MANUFACTURE_DATE, \n");
         sql.append("	G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP, \n");
         sql.append("	G_ITEM_MASTER_EXT.COOLER_LIFE_MINUTES, \n");
-        sql.append("	G_ITEM_MASTER_EXT.COOLER_LIFE_WARNING_MINUTES \n");
+        sql.append("	G_ITEM_MASTER_EXT.COOLER_LIFE_WARNING_MINUTES, \n");
+        sql.append("	G_ITEM_MASTER_EXT.LIFE_LIMIT_DAYS \n");
         sql.append("FROM \n");
         sql.append("	G_ITEM_MASTER \n");
 //        if(!isNullorEmpty(req.getSupplier())){
@@ -582,6 +583,9 @@ public class TcmInventoryDAO extends BaseDAO{
         if(item[13] != null) {
             result.setCoolerLifeWarningMinutes(((BigDecimal) item[13]).longValue());
         }
+        if(item[14] != null) {
+            result.setLifeLimitDays(((BigDecimal) item[14]).longValue());
+        }
         return result;
     }
     
@@ -649,7 +653,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
         sql.append("       IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, ");
         sql.append("       IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, ");
-        sql.append("       IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST ");
+        sql.append("       IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST, ");
+        sql.append("       TCM_INVENTORY.LIFE_LIMIT_EXP_DATE ");
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");

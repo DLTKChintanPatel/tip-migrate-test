@@ -133,6 +133,7 @@ public class GetItemMasterQueryResponseObject {
     private String sendBuyerMatOverConsNotif;
     private String requireManufactureDate;
     private Long warnDaysPastManufacture;
+    private Long lifeLimitDays;
     
      // Non db fields
      private boolean itemMakeBoolean;
@@ -273,6 +274,7 @@ public class GetItemMasterQueryResponseObject {
         this.requireManufactureDate = (String)queryResult[104];
         this.warnDaysPastManufacture = (queryResult[105] != null) ? ((BigDecimal)queryResult[105]).longValue() : null;
         this.suppressMatAllocToHost = (String)queryResult[106];
+        this.lifeLimitDays = (queryResult[107] != null) ? ((BigDecimal)queryResult[107]).longValue() : 0;
         // non db, fixed value (for now)
         this.modelLoginId = "xxx";
     }
@@ -1168,5 +1170,13 @@ public class GetItemMasterQueryResponseObject {
 
     public void setWarnDaysPastManufacture(Long warnDaysPastManufacture) {
         this.warnDaysPastManufacture = warnDaysPastManufacture;
+    }
+
+    public Long getLifeLimitDays() {
+        return lifeLimitDays;
+    }
+
+    public void setLifeLimitDays(Long lifeLimitDays) {
+        this.lifeLimitDays = lifeLimitDays;
     }
 }

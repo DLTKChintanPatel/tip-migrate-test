@@ -24,6 +24,7 @@ public class GItemMasterExt extends DomainBase {
     private String requireManufactureDate;
     private Long warnDaysPastManufacture;
     private String suppressMatAllocToHost;
+    private Long lifeLimitDays;
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
@@ -195,6 +196,14 @@ public class GItemMasterExt extends DomainBase {
 
     public void setWarnDaysPastManufacture(Long warnDaysPastManufacture) {
         this.warnDaysPastManufacture = warnDaysPastManufacture;
+    }
+
+    public Long getLifeLimitDays() {
+        return lifeLimitDays;
+    }
+
+    public void setLifeLimitDays(Long lifeLimitDays) {
+        this.lifeLimitDays = lifeLimitDays;
     }
 
     @Override
