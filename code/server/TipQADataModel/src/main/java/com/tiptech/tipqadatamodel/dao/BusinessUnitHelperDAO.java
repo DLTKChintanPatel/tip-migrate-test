@@ -1,4 +1,4 @@
-// LINT_TAG D0E252146A4F6EB7C9BD041A9F8F068BA1EE6B1844A42F3389DE4F423741FB68
+// LINT_TAG 7BFED3758B62C1C0AC53902286014EA04CDCD52C5E8248E987433F479C0FB36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2167,7 +2167,7 @@ public class BusinessUnitHelperDAO {
     public void insertAgentStatus(Session session, Long agentServerPk, Long agentPk, Long interfaceOptionsPk, Long agentOptionsPk) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        if(isNull(interfaceOptionsPk)){
+        if(isNull(interfaceOptionsPk) || interfaceOptionsPk.longValue() == 0){
             sb.append("INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, AGENT_OPTIONS_PK) \n" +
                         " VALUES (:AGENT_SERVERS_PK, :AGENT_PK, :AGENT_STATUS, :AGENT_OPTIONS_PK)");            
         } else {
@@ -2179,7 +2179,7 @@ public class BusinessUnitHelperDAO {
         query.setParameter("AGENT_SERVERS_PK", agentServerPk);
         query.setParameter("AGENT_PK", agentPk);
         query.setParameter("AGENT_STATUS", EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
-        if(!isNull(interfaceOptionsPk)){
+        if(!isNull(interfaceOptionsPk) && interfaceOptionsPk.longValue() != 0){
             query.setParameter("INTERFACE_OPTIONS_PK", interfaceOptionsPk);
         }
         query.setParameter("AGENT_OPTIONS_PK", agentOptionsPk);
