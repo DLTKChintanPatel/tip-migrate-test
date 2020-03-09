@@ -2,9 +2,14 @@
     <div class="row">
         <div class="col-xs-12">
             <tipgrid 
-            gridcontainer="vm.gridToolUsageListContainer" 
+            gridcontainer="vm.gridToolUsageListContainer"
             gridconfig="vm.gridToolUsageListConfig" 
+            stategenericname="vm.gridToolUsageListGenericName"
+            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridToolUsageListContainer]"
             results="vm.routingListGridData"
+            securitygroups= "vm.securityGroups"
+            savestate="vm.saveGridConfigOkClick"
+            deletestate="vm.onGridConfigDeleteClick"
             lang= "vm.vari[0]"
             pagescope= "vm"></tipgrid>     
         </div>
