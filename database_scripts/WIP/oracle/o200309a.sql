@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 03/04/2020
+       date: 03/09/2020
    versions: WEB
       issue: TQ-1629
-       desc: Create STG_GAGE_MASTER table
+       desc: Create STG_GAGE_MASTER table and added agent columns in base tables of GAGE agent
 */ 
  CREATE TABLE STG_GAGE_MASTER 
    (	
