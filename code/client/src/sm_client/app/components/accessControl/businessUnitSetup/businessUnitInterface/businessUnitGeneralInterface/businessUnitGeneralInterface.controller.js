@@ -1,4 +1,4 @@
-// LINT_TAG E1C4633F416BAB805FDA669FFD2F1774A81E35AF2FB55FE1B4DD213E9D33A400
+// LINT_TAG 2C38B4DEB15C66E6C29F2C17D76EFBDF3F95B78A1FAFAEEA39447B5BF68EAB42
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -434,13 +434,12 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     testDeltekWebServiceConfig() {
         if (this.queryData) {
             const params = {
-                "mrpType":       this.queryData.mrpType,
-                "interfaceType": this.queryData.interfaceType,
-                "businessUnit":  this.queryData.businessUnit,
-                "companyId":     "1",
-                "agentType":     "VendorApproval",
-                "systemName":    "DELTEKCP",
-                "vendorId":      ""
+                "mrpType":      this.queryData.mrpType,
+                "businessUnit": this.queryData.businessUnit,
+                "companyId":    "1",
+                "agentType":    "VendorApproval",
+                "systemName":   "DELTEKCP",
+                "vendorId":     ""
             };
 
             this.dataService.testSoapConnection(params).then(data => {
