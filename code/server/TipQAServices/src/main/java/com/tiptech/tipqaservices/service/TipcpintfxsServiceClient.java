@@ -1,6 +1,7 @@
-// LINT_TAG AE7596C2A2641333B54347F857FB28E2AA183C31B5CD8B1A9A0935E05DFCDFC4
+// LINT_TAG 736FF0E6CBC09230B3AFB9773906F1956B5BB794822A9604633EBE997C865DDC
 package com.tiptech.tipqaservices.service;
 
+import com.ibm.icu.text.SimpleDateFormat;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -11,6 +12,8 @@ import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Vendapproval;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.VendapprovalResponse;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Tipqaasl;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.TipqaaslResponse;
+import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Tipqapcminsp;
+import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.TipqapcminspResponse;
 import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,7 +24,6 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.text.SimpleDateFormat;
 import java.util.Date;
 
 @SuppressWarnings("DuplicatedCode")
@@ -239,6 +241,79 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
 
         xml = xml.replaceAll("%COMPL_QTY_VAL%", hostQtyAccepted == null ? "0" : String.valueOf(hostQtyAccepted));
         xml = xml.replaceAll("%EMPL_ID_VALUE%", personnelId == null ? "" : personnelId);
+        return xml;
+    }
+    
+    public TipcpintfxsServiceClientBaseResponseDTO insertOperationInspection(GHostTrans operationInsp, AgentInfoDTO agentInfo) throws SQLException {
+        TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
+        Tipqapcminsp request = new Tipqapcminsp();
+        QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
+        request.setCompanyId(operationInsp.getHostOrganization());
+        request.setSystemName(deltekOptions.deltekSystem);
+        request.setDocument(processXMLStringForDocumentOfOperationInspectionInsert(operationInsp));
+        log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
+        TipqapcminspResponse tipqapcminspResponse = (TipqapcminspResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+                request,
+                marshaller,
+                deltekOptions.wSTokenUsername,
+                deltekOptions.wSTokenPassword);
+        if (tipqapcminspResponse != null) {
+            response = new TipcpintfxsServiceClientBaseResponseDTO(tipqapcminspResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        }
+        return response;
+    }
+
+    private String processXMLStringForDocumentOfOperationInspectionInsert(GHostTrans operationInsp) throws SQLException {
+        String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                + "<tipqapcminsp xmlns=\"http://www.deltek.com/enterprise/integration/tipqapcminsp\">"
+                + "<PCMSFR_MOROUTLNINSP_HDR tranType=\"INSERT\">"
+                + "    <MO_ID>%QA_ORDER_NUMBER%</MO_ID>"
+                + "    <OP_ID>%OPERATION_CODE%</OP_ID>"
+                + "    <MO_OPER_ALT_NO>0</MO_OPER_ALT_NO>"
+                + "    <MO_OPER_SEQ_NO>%STEP_ORDER%</MO_OPER_SEQ_NO>"
+                + "    <MO_OPER_STEP_NO>%STEP_ORDER_SUB%</MO_OPER_STEP_NO>"
+                + "    <INSP_DT>%INSPDT%</INSP_DT>"
+                + "    <INSP_QTY>%ORIG_LOT_QTY%</INSP_QTY>"
+                + "    <ACCPT_QTY>%QTY_ACCEPTED%</ACCPT_QTY>"
+                + "    <REJ_QTY>%QTY_SCRAP%</REJ_QTY>"
+                + "    <REJ_RSN_CD>%REASON_CD_SCRAP%</REJ_RSN_CD>"
+                + "    <S_MO_REJ_DISPN_CD>S</S_MO_REJ_DISPN_CD>"
+                + "    <PCMSFR_MAINHDR tranType=\"UPDATE\">"
+                + "        <EMPL_ID>%PERSONNEL_ID%</EMPL_ID>"
+                + "    </PCMSFR_MAINHDR>"
+                + "</PCMSFR_MOROUTLNINSP_HDR>"
+                + "</tipqapcminsp>";
+
+        String qaOrderNumber = operationInsp.getQaOrderNumber();
+        String operationCode = operationInsp.getOperationCode();
+        Long stepOrder = operationInsp.getStepOrder();
+        Long subStepOrder = operationInsp.getStepOrderSub();
+        BigDecimal origLotQty = operationInsp.getOrigLotQty();
+        BigDecimal qtyAccepted = operationInsp.getQtyAccepted();
+        BigDecimal qtyScrap = operationInsp.getQtyScrap();
+        String reasonCdScrap = operationInsp.getReasonCdScrap();
+        String personnelId = operationInsp.getPersonnelId();
+
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.S");
+        Date currentDate = dateUtils.getCurrentDBDate();
+        String inspDate = sdf.format(currentDate);
+
+        xml = xml.replaceAll("%QA_ORDER_NUMBER%", qaOrderNumber);
+        xml = xml.replaceAll("%OPERATION_CODE%", operationCode);
+        xml = xml.replaceAll("%INSPDT%", inspDate);
+        xml = xml.replaceAll("%STEP_ORDER%", stepOrder == null ? "0" : String.valueOf(stepOrder));
+        xml = xml.replaceAll("%STEP_ORDER_SUB%", subStepOrder == null ? "0" : String.valueOf(subStepOrder));
+        xml = xml.replaceAll("%ORIG_LOT_QTY%", origLotQty == null ? "0" : String.valueOf(origLotQty));
+        xml = xml.replaceAll("%QTY_ACCEPTED%", qtyAccepted.compareTo(BigDecimal.valueOf(0)) > 0 ? String.valueOf(qtyAccepted) : "0");
+        xml = xml.replaceAll("%PERSONNEL_ID%", personnelId == null ? "" : personnelId);
+
+        if (qtyScrap.compareTo(BigDecimal.valueOf(0)) > 0) {
+            xml = xml.replaceAll("%QTY_SCRAP%", String.valueOf(qtyScrap));
+            xml = xml.replaceAll("%REASON_CD_SCRAP%", reasonCdScrap == null ? "" : reasonCdScrap);
+        } else {
+            xml = xml.replaceAll("%QTY_SCRAP%", "0");
+            xml = xml.replaceAll("%REASON_CD_SCRAP%", "");
+        }
         return xml;
     }
 }

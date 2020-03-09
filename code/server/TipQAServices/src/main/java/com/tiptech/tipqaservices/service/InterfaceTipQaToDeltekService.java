@@ -1,4 +1,4 @@
-// LINT_TAG 3C9C57F9AECC94ACA7D8EF5940A1B0C62C5724CCD23785D92FC3F111CD547330
+// LINT_TAG B0FF3B2A0E7A0C234EDFDDD9C0C34BEAA2A1C476A99A7302A362E1B831BCAF57
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -311,5 +312,75 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
     private  String shortenMsg(String msg){
         return msg.substring(0, 97) + "...";
+    }
+
+    @Override
+    public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
+        List<AgentLogDTO> logs = new ArrayList<>();
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Host Operation Records.", logs);
+        try {
+            QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
+            if (StringHelper.isNullorEmpty(deltekOptions.companyID)) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Operation filter 'companyID' is empty");
+                return false;
+            }
+            List<GHostTrans> operationInspectionList = gHostTransDAO.getGHostTransListForOperationOutbound(agentInfo.getBusinessUnit(), deltekOptions.companyID);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Found " + operationInspectionList.size() + " records.", logs);
+            for(GHostTrans operationInspection : operationInspectionList) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Processing Operation record: (QA Order Number = " + operationInspection.getQaOrderNumber() +
+                                ", Operation Code = " + operationInspection.getOperationCode() + ")", logs);
+
+                processSingleOperationRecord(operationInspection, agentInfo, logId, logs);
+            }
+
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceTipQaToDeltekService.processAgentOperation Exception: " + e.getMessage(), logs, AgentUtil.getStackTraceMessage(e));
+            logger.error("InterfaceTipQaToDeltekService.processAgentOperation Exception ", e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+        }
+        return true;
+    }
+
+    private void processSingleOperationRecord(GHostTrans operationInsp, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        boolean deltekRequestComplete = false;
+        try {
+            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.insertOperationInspection(operationInsp, agentInfo);
+            switch (soapResponse.getSeverity()) {
+                case WARNING:
+                    operationInsp.setErrorMsg(soapResponse.getMessage());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Deltek server throws Info/Warning message: " + soapResponse.getMessage(), logs);
+                case SUCCESS:
+                    operationInsp.setTranstat("C");
+                    break;
+                case ERROR:
+                    operationInsp.setTranstat("E");
+                    operationInsp.setErrorMsg(soapResponse.getMessage());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
+                    break;
+                default:
+                    break;
+            }
+            deltekRequestComplete = true;
+            gHostTransDAO.saveOrUpdateGHostTrans(operationInsp, false);
+        } catch (Exception ex) {
+            if (!deltekRequestComplete) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceTipQaToDeltekService.processSingleOperationRecord Exception(while making soap request): " + ex.getMessage(), logs,
+                        AgentUtil.getStackTraceMessage(ex));
+            } else {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceTipQaToDeltekService.processSingleOperationRecord Exception(while saving data in TIPQA): " + ex.getMessage(), logs,
+                        AgentUtil.getStackTraceMessage(ex));
+            }
+            logger.error("InterfaceTipQaToDeltekService.processSingleOperationRecord Exception "
+                    + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
+        }
     }
 }

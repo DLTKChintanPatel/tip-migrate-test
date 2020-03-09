@@ -1,10 +1,10 @@
-// LINT_TAG 104CC3B4059B59F49CB2C6B0DFC1B7353E50A4FA0FE30DA752BB04CD25593DF9
+// LINT_TAG 927F6703E0C63B0C5DA382285EDE7B391B39DB7EA1FD295A41D486334364CCFC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -91,6 +91,34 @@ public class GHostTransDAO extends BaseDAO{
         query.setParameterList("hostOrganization", Arrays.asList(hostOrganization.split(";")));
         List<GHostTrans> response = query.list();
         for(GHostTrans status: response) {
+            session.detach(status);
+        }
+        return response;
+    }
+
+    @Transactional
+    public List<GHostTrans> getGHostTransListForOperationOutbound(String businessUnit, String hostOrganization) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT * \n");
+        sql.append(" FROM \n");
+        sql.append(" 	G_HOST_TRANS \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	MODULE_CODE IN ( 'IP','SN' ) \n");
+        sql.append(" 	AND OP_CONTROL_INSPECTION = 'T' \n");
+        sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" 	AND TRANSTAT = 'R' AND HOST_ORGANIZATION IN :hostOrganization AND (QTY_ACCEPTED > 0 or QTY_SCRAP > 0) \n");
+        sql.append(" ORDER BY \n");
+        sql.append(" 	TRANS_ID; \n");
+        List<String> hostOrganizationList = new ArrayList<>();
+        if (hostOrganization != null) {
+            hostOrganizationList = Arrays.asList(hostOrganization.split(";"));
+        }
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), GHostTrans.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("hostOrganization", hostOrganizationList);
+        List<GHostTrans> response = query.list();
+        for (GHostTrans status: response) {
             session.detach(status);
         }
         return response;
