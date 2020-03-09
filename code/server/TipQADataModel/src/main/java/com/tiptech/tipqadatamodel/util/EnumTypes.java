@@ -1,4 +1,4 @@
-// LINT_TAG 2ABF45DF81E7E4DA107CC8938B20C9BA17A3AB8D3409CD32E3A07B871E9A61F9
+// LINT_TAG 468478F431B0C7CC39D2195327E27151826295A03F3049A45DB73CA22C9750DC
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -344,7 +344,9 @@ public final class EnumTypes {
         HOSTTOQA ("HOSTTOQA"),
         QATOHOST ("QATOHOST"),
         REPORTS ("REPORTS"),
-        CRONS ("CRONS");
+        CRONS ("CRONS"),
+        MSDAXTOQA ("MSDAXTOQA"),
+        QATOMSDAX ("QATOMSDAX");
 
         private final String value;
         private INTERFACE_TYPE(String value) {
