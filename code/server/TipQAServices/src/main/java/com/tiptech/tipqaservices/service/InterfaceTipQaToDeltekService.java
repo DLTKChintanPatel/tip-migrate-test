@@ -1,12 +1,14 @@
-// LINT_TAG 4837867F638DAFCEF825179AA05CC38276C894685390500BEC00F389A3761043
+// LINT_TAG E09D70D7FC1FA801EDDFCD6B96D65FF8DDCA611877E4B19B479A4AD382A02E2F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
 import com.tiptech.tipqadatamodel.domain.TipQaAslOut;
@@ -49,6 +51,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
     @Autowired
     private GHostTransDAO gHostTransDAO;
+
+    @Autowired
+    private SnProcDAO snProcDAO;
     
     public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
         return super.processAgent(request);
@@ -376,6 +381,84 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         AgentUtil.getStackTraceMessage(ex));
             }
             logger.error("InterfaceTipQaToDeltekService.processSingleOperationRecord Exception "
+                    + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
+        }
+    }
+
+    @Override
+    Boolean processAgentSnAssignOut(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = true;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Serial Assign Records.", logs);
+
+        try {
+            QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
+
+            if(deltekOptions.companyID == null || deltekOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Host Serial Assign filter 'companyID' is empty");
+                return false;
+            }
+
+            List<GHostSerialAssignments> hostSerialAssignmentsList = snProcDAO.getGHostSerialAssignList(agentInfo.getBusinessUnit(), deltekOptions.companyID);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found" + hostSerialAssignmentsList.size() + " records.", logs);
+
+            for(GHostSerialAssignments hostSerialAssignment : hostSerialAssignmentsList) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Processing serial Assign record: (SerialId= " + hostSerialAssignment.getSerialnum() + ")", logs);
+
+                processSingleSerialAssignRecord(hostSerialAssignment, agentInfo, logId, logs);
+            }
+
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceTipQaToDeltekService.processAgentSnAssignOut Exception: " + e.getMessage(), logs,
+                    AgentUtil.getStackTraceMessage(e));
+            logger.error("InterfaceTipQaToDeltekService.processAgentSnAssignOut Exception ", e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+        }
+        return response;
+    }
+
+    private void processSingleSerialAssignRecord(GHostSerialAssignments hostSerialAssignment,
+                                                 AgentInfoDTO agentInfo,
+                                                 long logId,
+                                                 List<AgentLogDTO> logs) {
+        boolean deltekRequestComplete = false;
+        try {
+            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.insertSnAssignOut(hostSerialAssignment.getSerialnum(),
+                    hostSerialAssignment.getWorkOrder(),
+                    hostSerialAssignment.getHostOrganization(),
+                    agentInfo);
+
+            switch(soapResponse.getSeverity()) {
+                case WARNING:
+                    hostSerialAssignment.setErrorMsg(soapResponse.getMessage());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Info/Warning message: " + soapResponse.getMessage(), logs);
+                case SUCCESS:
+                    hostSerialAssignment.setTranstat("C");
+                    break;
+                case ERROR:
+                    hostSerialAssignment.setTranstat("E");
+                    hostSerialAssignment.setErrorMsg(soapResponse.getMessage());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
+                    break;
+                default:
+                    break;
+            }
+            deltekRequestComplete = true;
+            snProcDAO.saveOrUpdateGHostSerialAssignments(hostSerialAssignment);
+        } catch (Exception ex) {
+            if(!deltekRequestComplete) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceTipQaToDeltekService.processSingleSerialAssignRecord Exception(while making soap request): " + ex.getMessage(), logs,
+                        AgentUtil.getStackTraceMessage(ex));
+            } else {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceTipQaToDeltekService.processSingleSerialAssignRecord Exception(while saving data in TIPQA): " + ex.getMessage(), logs,
+                        AgentUtil.getStackTraceMessage(ex));
+            }
+            logger.error("InterfaceTipQaToDeltekService.processSingleSerialAssignRecord Exception "
                     + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
         }
     }

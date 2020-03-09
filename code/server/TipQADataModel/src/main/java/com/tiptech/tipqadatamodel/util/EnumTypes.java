@@ -1,4 +1,4 @@
-// LINT_TAG 468478F431B0C7CC39D2195327E27151826295A03F3049A45DB73CA22C9750DC
+// LINT_TAG 7EF586D02F6858A3B3E3022BE9BB2D04A48DBFFA0CF71B49B5806D089FC63A28
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -453,6 +453,7 @@ public final class EnumTypes {
         NONCONFORMANCE ("NC"),
         SPECIFIC_CRITERIA("SpecificCriteria"),
         GT_CALIBRATION ("GtCalibration"),
+	    SN_ASSING_OUT ("SNAssignOut"),
         SN_CONFIG ("SNConfig"),
         MANUFACTURING("Manufacturing"),
         GT_MASTER ("Gage");

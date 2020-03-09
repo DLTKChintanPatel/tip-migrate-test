@@ -1,4 +1,4 @@
-// LINT_TAG 85A64642E44C0C879A798504B425992BE80BA517E59BEB14AAF40739C93D3B00
+// LINT_TAG C531C9B2092B39DEADF0354E71567FE0013D1B38DB55CC8EEC43827421DC56B1
 package com.tiptech.tipqaservices.service;
 
 import com.ibm.icu.text.SimpleDateFormat;
@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Tipqapcmcomp;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.TipqapcmcompResponse;
+import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Tipqapcmmomnt;
+import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.TipqapcmmomntResponse;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Vendapproval;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.VendapprovalResponse;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Tipqaasl;
@@ -314,6 +316,41 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
             xml = xml.replaceAll("%QTY_SCRAP%", "0");
             xml = xml.replaceAll("%REASON_CD_SCRAP%", "");
         }
+        return xml;
+    }
+
+    public TipcpintfxsServiceClientBaseResponseDTO insertSnAssignOut(String serialId, String workOrder, String companyId, AgentInfoDTO agentInfo) {
+        TipcpintfxsServiceClientBaseResponseDTO response = new TipcpintfxsServiceClientBaseResponseDTO();
+        Tipqapcmmomnt request = new Tipqapcmmomnt();
+        QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
+        request.setCompanyId(companyId);
+        request.setSystemName(deltekOptions.deltekSystem);
+
+        request.setDocument(processXMLStringForDocumentOfSnAssignOutInsert(serialId, workOrder));
+        log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
+        TipqapcmmomntResponse snAssignOutResponse = (TipqapcmmomntResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+                request,
+                marshaller,
+                deltekOptions.wSTokenUsername,
+                deltekOptions.wSTokenPassword);
+        if(snAssignOutResponse != null) {
+            response = new TipcpintfxsServiceClientBaseResponseDTO(snAssignOutResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        }
+        return response;
+    }
+
+    private String processXMLStringForDocumentOfSnAssignOutInsert(String serialId, String workOrder) {
+        String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                + "   <tipqapcmmomnt xmlns=\"http://www.deltek.com/enterprise/integration/tipqapcmmomnt\">"
+                + "   <PCMMOMNT_MOHDR_HDR tranType=\"INSERT\">"
+                + "       <MO_ID>%MO_ID_VALUE%</MO_ID>"
+                + "       <PCMMOMNT_SERIALLOT_DTL tranType=\"INSERT\">"
+                + "           <SERIAL_ID>%SERIAL_ID_VALUE%</SERIAL_ID>"
+                + "       </PCMMOMNT_SERIALLOT_DTL>"
+                + "   </PCMMOMNT_MOHDR_HDR>"
+                + "   </tipqapcmmomnt>";
+        xml = xml.replaceAll("%MO_ID_VALUE%", workOrder == null ? "" : workOrder);
+        xml = xml.replaceAll("%SERIAL_ID_VALUE%", serialId == null ? "" : serialId);
         return xml;
     }
 }

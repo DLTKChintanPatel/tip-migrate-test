@@ -1,4 +1,4 @@
-// LINT_TAG AA24DD79EA72F7814E018BCAD93500A0D3BDC5C24EE66DE4374C2F0A08CBDFF
+// LINT_TAG 233F1600BF861D0673CE8AA0CB3982509BFF1E8351AFFA72D20F3C4E72FC75F0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -216,6 +216,9 @@ public class GHostSerialAssignments  extends DomainBase {
     }
     
     public void setErrorMsg(String errorMsg) {
+        if(errorMsg != null && errorMsg.length() > 255) {
+            errorMsg = errorMsg.substring(0,255);
+        }
         this.errorMsg = errorMsg;
     }
 
