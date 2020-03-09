@@ -1,4 +1,4 @@
-// LINT_TAG BDDD52F16FF6DD9DED68E89D4F34A4C1FE9D1F45946FBBBC67BDCD3B641B7913
+// LINT_TAG 842D15E55B9D5A53BC46DAA7865D4FB181848E309EA7B377BB2A5995B9989B20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1004,7 +1004,7 @@ public class InterfaceDAO {
             };
             if(boundType.equalsIgnoreCase("in")) {
                 excludedStatuses.add("A");
-                predicates.add(root.get("rStatus").in(excludedStatuses).not());
+                predicates.add(root.get(rStatusField).in(excludedStatuses).not());
             } else if(boundType.equalsIgnoreCase("out")) {
                 excludedStatuses.add("R");
                 predicates.add(root.get("transtat").in(excludedStatuses).not());
