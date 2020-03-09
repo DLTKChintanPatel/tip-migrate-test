@@ -1,4 +1,4 @@
-// LINT_TAG 5DA6EF4BF2E9B9877DE02709A3EDCA08139C7D2F2F4AB548DF805849C2BF03
+// LINT_TAG 5102E4F6CE0BAB8D66D418DCD7C2AD752EC05B23B0FA13B6F9DC6E7158A71A7B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1264,7 +1264,12 @@ public class LookupService {
     
     public FindFormAssetNumberResponseDTO findAssetNumberList(FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
-        List<String> assetFamilyList = Arrays.asList(request.getToolFamily().split(";"));
+        List<String> assetFamilyList;
+        if (!isNull(request.getToolFamily())) {
+            assetFamilyList = Arrays.asList(request.getToolFamily().split(";"));
+        } else {
+            assetFamilyList = new ArrayList<>();
+        }
         if(isNull(request.getIsForTransfer()) || !request.getIsForTransfer()){
             response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A", assetFamilyList));
         }
