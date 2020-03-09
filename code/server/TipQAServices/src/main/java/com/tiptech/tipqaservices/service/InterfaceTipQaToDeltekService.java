@@ -1,4 +1,4 @@
-// LINT_TAG B0FF3B2A0E7A0C234EDFDDD9C0C34BEAA2A1C476A99A7302A362E1B831BCAF57
+// LINT_TAG 3C9C57F9AECC94ACA7D8EF5940A1B0C62C5724CCD23785D92FC3F111CD547330
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -142,10 +142,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             switch(soapResponse.getSeverity()) {
                 case WARNING:
                 case SUCCESS:
-                    isConnectionEstablished = true;
-                    break;
                 case ERROR:
-                    isConnectionEstablished = false;
+                    isConnectionEstablished = true;
                     break;
                 default:
                     break;
