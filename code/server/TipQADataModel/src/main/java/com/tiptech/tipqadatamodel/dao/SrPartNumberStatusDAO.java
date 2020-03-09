@@ -231,7 +231,7 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         return isSuccess;
     }
 
-    public List<TipQaAslOut> getTipQAASLRecords(String businessUnit, String hostOrganization, EnumTypes.MRP_TYPE mrpType) {
+    public List<TipQaAslOut> getTipQAASLRecords(String businessUnit, String hostOrganization, String mrpType) {
         List<String> hostOrganizationList = new ArrayList<>();
         if(hostOrganization != null) {
             hostOrganizationList = Arrays.asList(hostOrganization.split(";"));
@@ -252,7 +252,7 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sb.toString());
 
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("mrpType", mrpType.getValue());
+        query.setParameter("mrpType", mrpType);
         query.setParameterList("hostOrganization", hostOrganizationList);
 
         List<TipQaAslOut> response = new ArrayList<>();

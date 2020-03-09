@@ -1,4 +1,4 @@
-// LINT_TAG B0FF3B2A0E7A0C234EDFDDD9C0C34BEAA2A1C476A99A7302A362E1B831BCAF57
+// LINT_TAG 4837867F638DAFCEF825179AA05CC38276C894685390500BEC00F389A3761043
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -110,7 +110,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             }
 
             List<TipQaAslOut> tipQaASLRecords = srPartNumberStatusDAO
-                    .getTipQAASLRecords(agentInfo.getBusinessUnit(), deltekOptions.companyID, EnumTypes.MRP_TYPE.DELTEK);
+                    .getTipQAASLRecords(agentInfo.getBusinessUnit(), deltekOptions.companyID, agentInfo.getMrpType());
 
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + tipQaASLRecords.size() + " records.", logs);
 
@@ -203,14 +203,14 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     tipQaAslOut.getPartNumber(), tipQaAslOut.getPartRevision(), tipQaAslOut.getPnAslStatus(), tipQaAslOut.getSupplierNumber(), tipQaAslOut.getTransType(), tipQaAslOut.getHostOrganizationAsl(), agentInfo);
             switch (soapResponse.getSeverity()) {
                 case WARNING:
-                    tipQaAslOut.setErrorMsg(shortenMsg(soapResponse.getMessage()));
+                    tipQaAslOut.setErrorMsg(soapResponse.getMessage());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Info/Warning message: " + soapResponse.getMessage(), logs);
                 case SUCCESS:
                     tipQaAslOut.setTranstat("C");
                     break;
                 case ERROR:
                     tipQaAslOut.setTranstat("E");
-                    tipQaAslOut.setErrorMsg(shortenMsg(soapResponse.getMessage()));
+                    tipQaAslOut.setErrorMsg(soapResponse.getMessage());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
                     break;
                 default:
@@ -308,10 +308,6 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             logger.error("InterfaceTipQaToDeltekService.processSingleManufacturingRecord Exception "
                     + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
         }
-    }
-
-    private  String shortenMsg(String msg){
-        return msg.substring(0, 97) + "...";
     }
 
     @Override
