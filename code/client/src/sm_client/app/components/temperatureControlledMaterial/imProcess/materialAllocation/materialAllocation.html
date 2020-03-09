@@ -45,8 +45,7 @@
                 </span>
             </div>
         </div>
-        <div class="col-md-2"></div>
-        <div class="col-md-3">
+        <div class="col-md-offset-1 col-md-3">
             <div class="row no-gutters has-feedback">
                 <label>{{vm.vari[0].ALLOCATION_STATUS}}</label>
                 <span class="required">*</span>
@@ -54,6 +53,25 @@
                         class="form-control">
                 </select>
             </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-2">
+            <div class="row no-gutters has-feedback">
+                <label>{{vm.vari[0].WO_QTY}}</label>
+                <input type="number" ng-model="vm.domain.currentUpperSelectedRecord.orderQty" class="form-control" readonly/>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="row no-gutters has-feedback">
+                <label>{{vm.vari[0].WORKING_QUANTITY}}</label>
+                <input id="workingQty" type="number" min="0" step="1" ng-disabled="vm.domain.currentUpperSelectedRecord.traceBySerialNumber == 'T'" ng-model="vm.workingQty" ng-blur="vm.validateWorkingQty()" class="form-control"/>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-2">
+            <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].SELECT_SERIAL_NUMBERS}}" ng-click="vm.assignSerials()"><label >{{vm.vari[0].SELECT_SERIAL_NUMBERS}}</label></button>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -135,7 +153,14 @@
                 </span>
             </div>
         </div>
-		<div class="col-md-offset-1 col-md-4">
+		
+		<div class="col-md-offset-1 col-md-2">
+            <label class="ng-binding">{{vm.vari[0].QTY_PER_ASSEMBLY}}</label>
+            <input type="number" ng-model="vm.domain.currentLowerSelectedRecord.snBomLower.llQuantity" class="form-control" readonly/>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4">
             <label class="ng-binding">{{vm.vari[0].PART_NUMBER}}</label><span>
             </span>
             <select class="form-control" id="partNumberFld"
@@ -143,6 +168,14 @@
                 ng-model="vm.submitData.partNumber"
                 ng-disabled="vm.domain.isScreenReadOnly">
             </select>
+        </div>
+		<div class="col-md-2">
+            <label class="ng-binding">{{vm.vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
+            <input type="number" ng-model="vm.domain.currentLowerSelectedRecord.totalWoQtyRequired" class="form-control" readonly/>
+        </div>
+        <div class="col-md-2">
+            <label class="ng-binding">{{vm.vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
+            <input type="number" ng-model="vm.domain.currentLowerSelectedRecord.totalQtyToAllocate" class="form-control" readonly/>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -361,6 +394,8 @@
     </div>
 </div>
 
+<!--
+
 <div class="modal" id="allocationQuantityModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -384,6 +419,8 @@
         </div>
     </div>
 </div>
+
+-->
 
 <!-- Over Consumption Authorization Modal -->
 <div class="modal" id="overConsumptionAuthorization" tabindex="-1" role="dialog" data-backdrop="static">
@@ -429,3 +466,5 @@
         </div>
     </div>
 </div>
+
+<tiptwopaneform lang='vm.vari[0]' pagescope='vm' ng-if="!vm.domain.isShopFloorNc"></tiptwopaneform>

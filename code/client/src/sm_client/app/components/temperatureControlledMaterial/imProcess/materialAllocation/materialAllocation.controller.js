@@ -1,4 +1,4 @@
-// LINT_TAG CC0F5418F8367612F383A9C0418FF1F27084768A35AD5C25613BAF4D21D9F5D9
+// LINT_TAG 60EF6E1F2BC34737BBBF2D5A9D802883037B23C5A5A7FC382C69F575796F7A96
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -14,6 +14,7 @@ import {
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openInventoryItemNumberFindForm } from '../../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 import { openMaterialExpirationWarningMessages } from './../../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
+import { openTwoPaneForm } from '../../../common/twoPaneForm/twoPaneForm.controller';
 
 class MaterialAllocationController extends ComponentController {
     constructor(materialAllocationService, dataService, $state, materialAllocationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -96,10 +97,14 @@ class MaterialAllocationController extends ComponentController {
     cancelAllChanges() {
         this.submitData = {};
         this.domain.currentUpperSelectedRecord = {};
+        this.workingQty = null;
         this.domain.currentUpperSelectedRecord.lowerGridData = [];
         this.domain.currentLowerSelectedRecord = {};
         this.domain.upperGridData = [];
         this.domain.lowerGridData = [];
+        this.domain.unassignedMap = {};
+        this.domain.assignedMap = {};
+        this.domain.scrappedMap = {};
         this.domain.canSubmit = false;
         this.pnList = [];
         this.submitData.partNumber = "";
@@ -132,6 +137,7 @@ class MaterialAllocationController extends ComponentController {
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
+                    self.workingQty = self.domain.currentUpperSelectedRecord.workingQty;
                 } else {
                     e.component.selectRows(this.domain.currentUpperSelectedRecord, false);
                 }
@@ -141,6 +147,7 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
+            this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
             if (this.domain.currentUpperSelectedRecord &&
                 this.domain.currentUpperSelectedRecord.lowerGridData &&
                 this.domain.currentUpperSelectedRecord.lowerGridData.length > 0) {
@@ -333,30 +340,30 @@ class MaterialAllocationController extends ComponentController {
                     let currentUpperRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
                     this.domain.upperGridData[currentUpperRecordIndex].lowerGridData.push(result.materialAllocation);
                 }
-
                 this.domain.canSubmit = false;
+                this.updateQtys();
             }
         });
     }
 
-    openAllocationQuantityModal() {
-        angular.element("#allocationQuantityModal").modal("show");
-    }
+    // openAllocationQuantityModal() {
+    //     angular.element("#allocationQuantityModal").modal("show");
+    // }
 
-    closeAllocationQuantityModal(buttonName) {
-        if (buttonName == 'CANCEL') {
-            return;
-        }
-        if (this.issuedQuantityFromModal == null) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_TRANSACTION_QUANTITY;
-            this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(clickKey => {
-                this.focusId('issuedQuantityFromModal');
-            });
-        } else {
-            angular.element("#allocationQuantityModal").modal("hide");
-            this.addToLowerGrid(this.lowerGridDataListByInvItemNumber);
-        }
-    }
+    // closeAllocationQuantityModal(buttonName) {
+    //     if (buttonName == 'CANCEL') {
+    //         return;
+    //     }
+    //     if (this.issuedQuantityFromModal == null) {
+    //         let warningMessage = this.vari[0].PLEASE_ENTER_A_TRANSACTION_QUANTITY;
+    //         this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(clickKey => {
+    //             this.focusId('issuedQuantityFromModal');
+    //         });
+    //     } else {
+    //         angular.element("#allocationQuantityModal").modal("hide");
+    //         this.addToLowerGrid(this.lowerGridDataListByInvItemNumber);
+    //     }
+    // }
 
     getLowerGridDataListByInvItemNumber() {
         if (!this.domain.currentUpperSelectedRecord || !this.domain.currentUpperSelectedRecord.workOrder) {
@@ -399,8 +406,7 @@ class MaterialAllocationController extends ComponentController {
                         }
                     } else {
                         this.lowerGridDataListByInvItemNumber = result;
-                        this.issuedQuantityFromModal = result.snBomLower.llQuantity;
-                        this.openAllocationQuantityModal();
+                        this.addToLowerGrid(this.lowerGridDataListByInvItemNumber);
                     }
                     this.clearInventoryItemNumber();
                     this.focusId('invItemNumberMaterialAllocation');
@@ -422,7 +428,6 @@ class MaterialAllocationController extends ComponentController {
             if (data.data.message) {
                 this.showWarningMessage(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                result.materialAllocation.transactionQuantity = this.issuedQuantityFromModal;
                 if (!this.isNullOrEmpty(result.materialAllocation.shelfLifeExpirationDate) && new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
                     this.tempInventoryGridData = result.materialAllocation;
                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
@@ -432,6 +437,7 @@ class MaterialAllocationController extends ComponentController {
                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                     openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
                 } else {
+                    result.materialAllocation.transactionQuantity = this.domain.currentUpperSelectedRecord.workingQty * result.snBomLower.llQuantity;
                     result.materialAllocation.isNew = true;
                     result.materialAllocation.key = this.domain.allocCount++;
                     this.domain.lowerGridData.push(result.materialAllocation);
@@ -537,12 +543,27 @@ class MaterialAllocationController extends ComponentController {
                 }
             });
 
+            let fullTotalQtyToAllocate = 0;
+
+            for (let item of newAllocList) {
+                if (item.totalQtyToAllocate <= 0) {
+                    this.messageDialogBoxService.show(this.getVariMessage('TOTAL_QTY_TO_ALLOCATE_CANNOT_BE_ZERO'), this.enums.MESSAGE_DIALOG_BOX);
+                    return;
+                } else {
+                    fullTotalQtyToAllocate += item.totalQtyToAllocate;
+                }
+            }
+
+            let serialNumbers = this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder];
+
             let params = {
                 "materialAllocationList":    newAllocList,
+                "partNumber":                this.domain.currentUpperSelectedRecord.partNumber,
+                "serialNumbers":             serialNumbers,
                 "businessUnit":              this.userData.businessUnit,
                 "materialExpirSupOverrides": this.materialExpirSupOverrides,
                 "continueClicked":           continueClicked,
-                "transactionQuantity":       this.issuedQuantityFromModal
+                "workingQty":                this.domain.currentLowerSelectedRecord.totalQtyToAllocate,
             };
 
             this.materialAllocationService.saveData(params).then(result => {
@@ -619,6 +640,7 @@ class MaterialAllocationController extends ComponentController {
 
     setUpperRecord(record) {
         this.domain.currentUpperSelectedRecord = record;
+        this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
         this.domain.canSubmit = false;
         let dataGrid = getGridInstance(this.upperGridContainer);
         dataGrid.selectRows(this.domain.currentUpperSelectedRecord);
@@ -877,6 +899,99 @@ class MaterialAllocationController extends ComponentController {
                 }
             }
         });
+    }
+
+    validateWorkingQty () {
+        if (this.workingQty && this.workingQty > 0) {
+            if (this.workingQty > this.domain.currentUpperSelectedRecord.orderQty) {
+                this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    $('#workingQty').focus();
+                });
+            } else {
+                this.domain.currentUpperSelectedRecord.workingQty = this.workingQty;
+            }
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#workingQty').focus();
+            });
+        }
+    }
+
+    updateQtys () {
+        this.domain.currentUpperSelectedRecord.totalWoQtyRequired = 0;
+        for (let item of this.domain.lowerGridData) {
+            item.totalWoQtyRequired = this.domain.currentUpperSelectedRecord.orderQty * item.snBomLower.llQuantity;
+        }
+        for (let item of this.domain.lowerGridData) {
+            if (this.domain.currentUpperSelectedRecord.workingQty) {
+                item.totalQtyToAllocate = this.domain.currentUpperSelectedRecord.workingQty * item.snBomLower.llQuantity;
+            } else {
+                item.totalQtyToAllocate = 0;
+            }
+        }
+    }
+
+    assignSerials() {
+        if (this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] === undefined) {
+            let params = {
+                "workOrder":    this.domain.currentUpperSelectedRecord.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getGSerialAssignRecords(params).then(result => result.data).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    //                this.assigned = data.gSerialAssignList;
+                    let unassigned = data.gSerialAssignList.filter(item => item.partNumber == this.domain.currentUpperSelectedRecord.partNumber);
+                    this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] = [];
+                    this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] = unassigned.map(item => item.serialnum);
+                    let scrapped = {};
+                    for (let item of unassigned) {
+                        scrapped[item.serialnum] = item.isScrapped;
+                    }
+                    this.domain.scrappedMap[this.domain.currentUpperSelectedRecord.workOrder] = scrapped;
+                    this.actuallyDoAssignSerial();
+                }
+            });
+        } else {
+            this.actuallyDoAssignSerial();
+        }
+    }
+
+    actuallyDoAssignSerial () {
+        this.assigned = this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] ? this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] : [];
+        this.unassigned = this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] ? this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] : [];
+        this.scrapped = this.domain.scrappedMap[this.domain.currentUpperSelectedRecord.workOrder] ? this.domain.scrappedMap[this.domain.currentUpperSelectedRecord.workOrder] : [];
+        if (this.unassigned.length == 1 && this.assigned.length == 0) {   //Auto assign if there is only 1 serial #36941
+            this.assigned.push(this.unassigned[0]);
+            this.unassigned = [];
+            this.twoPaneDone(true);
+        } else {
+            let lrparams = {
+                "title":               this.vari[0].ALLOCATED_SN_FROM_WO,
+                "itemOneTitle":        this.vari[0].PART_NUMBER,
+                "itemOne":             this.domain.currentUpperSelectedRecord.partNumber,
+                "itemTwoTitle":        this.vari[0].WORK_ORDER,
+                "itemTwo":             this.domain.currentUpperSelectedRecord.workOrder,
+                "leftTitle":           this.vari[0].UNASSIGNED,
+                "leftItems":           this.unassigned,
+                "rightTitle":          this.vari[0].ASSIGNED,
+                "rightItems":          this.assigned,
+                "minLeft":             0,
+                "minRight":            this.domain.currentUpperSelectedRecord.orderQty,
+                "scrapStatusBySerial": this.scrapped
+            };
+            openTwoPaneForm(this, lrparams);
+            angular.element("#twoPaneForm").modal("show");
+        }
+    }
+
+    twoPaneDone(autoAssign) {
+        $log.info("twoPaneDone");
+        this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] = this.assigned;
+        this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] = this.unassigned;
+        this.workingQty = this.assigned.length;
+        this.domain.currentUpperSelectedRecord.workingQty = this.workingQty;
     }
 }
 export default MaterialAllocationController;
