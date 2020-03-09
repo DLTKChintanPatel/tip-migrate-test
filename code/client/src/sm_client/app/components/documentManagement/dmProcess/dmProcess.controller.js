@@ -1,4 +1,4 @@
-// LINT_TAG E55D75402169B864A260E85672B9BEEEA8C6CAA477A6622B1D871303402640B5
+// LINT_TAG D0F064F88F4FA955C266232FED592F9E72106CCCC7F241D03B6D25B9CAD67338
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -420,10 +420,14 @@ class dmProcessController extends ComponentController {
         }
         if ( this.fileRef.length > 0 ) {
             this.disableSubmitBtn = false;
+            let preparedFilePromises = [];
             Array.prototype.forEach.call( this.fileRef, fileObj => {
-                self.preparedFile( fileObj );
-            } );
-            this.validateDocument();
+                let preparedFilePromise = self.preparedFile( fileObj );
+                preparedFilePromises.push(preparedFilePromise);
+            });
+            Promise.all( preparedFilePromises ).then(() => {
+                self.validateDocument();
+            });
         }
     }
 
@@ -434,23 +438,59 @@ class dmProcessController extends ComponentController {
         attachmentUploadDTO.businessUnit = this.userData.businessUnit;
         attachmentUploadDTO.documentStoredAs = "P";
 
-        //converting Base64
-        var reader = new FileReader();
-        let self_ = this;
-        reader.onload = ( function ( evt ) {
-            var binary = '';
-            var bytes = new Uint8Array( evt.target.result );
-            var len = bytes.byteLength;
-            for ( var i = 0; i < len; i++ ) {
-                binary += String.fromCharCode( bytes[i] );
+        var item = fileInfo; // item is a file
+        var BYTES_PER_CHUNK = 1000 * 1024;
+        var start = 0;
+        var temp_end = start + BYTES_PER_CHUNK;
+        var end = parseInt(item.size);
+        if (temp_end > end) {
+            temp_end = end;
+        }
+        var content = ''; // to be filled by the content of the file
+        var uploading_file = item;
+        let self = this;
+        let defer = $.Deferred();
+        let promise = defer.promise();
+
+        upload().then(function(content) {
+            attachmentUploadDTO.document = window.btoa( content );
+            self.attachedDocuments.push( attachmentUploadDTO );
+            self.documentNames.push(attachmentUploadDTO.filename);
+            defer.resolve(true);
+        }).catch(function() {
+            console.log('File Not Loaded - Error');
+            defer.resolve(false);
+        });
+
+        function upload() {
+            if (start < end) {
+                return new Promise(function (resolve, reject) {
+                    var chunk = uploading_file.slice(start, temp_end);
+                    var reader = new FileReader();
+                    reader.readAsArrayBuffer(chunk);
+                    reader.onload = function(e) {
+                        if (e.target.readyState == 2) {
+                            //content += new TextDecoder("utf-8").decode(e.target.result);
+                            var bytes = new Uint8Array( e.target.result );
+                            var len = bytes.byteLength;
+                            for ( var i = 0; i < len; i++ ) {
+                                content += String.fromCharCode( bytes[i] );
+                            }
+                            start = temp_end;
+                            temp_end = start + BYTES_PER_CHUNK;
+                            if (temp_end > end) {
+                                temp_end = end;
+                            }
+                            resolve(upload());
+                        }
+                    };
+                });
+            } else {
+                uploading_file = null;
+                return Promise.resolve(content); //All done
             }
-
-            attachmentUploadDTO.document = window.btoa( binary );
-        } );
-
-        reader.readAsArrayBuffer( fileInfo );
-        this.attachedDocuments.push( attachmentUploadDTO );
-        this.documentNames.push(attachmentUploadDTO.filename);
+        }
+        return promise;
     }
 
     validateDocument() {

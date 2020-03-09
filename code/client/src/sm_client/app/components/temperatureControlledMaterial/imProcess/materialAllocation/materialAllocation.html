@@ -50,7 +50,7 @@
                 <label>{{vm.vari[0].ALLOCATION_STATUS}}</label>
                 <span class="required">*</span>
                 <select ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.submitData.allocationStatus" ng-options="allocationStatus.allocStatus as (allocationStatus.allocStatus | uppercase) for allocationStatus in vm.allocationStatusList | orderBy: 'allocStatus'"     
-                        class="form-control">
+                        class="form-control required-field">
                 </select>
             </div>
         </div>

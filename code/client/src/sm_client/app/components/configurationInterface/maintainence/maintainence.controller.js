@@ -1,4 +1,4 @@
-// LINT_TAG 8DDE02BA297D95D11AE181BB37FC315CE6D3A22AF93DF949031B1520AFB3D93E
+// LINT_TAG 2F423141DB6702E1B68B53DDC5BD40E3AE93E43A638A0331E671DF1CA31A8A90
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -91,7 +91,11 @@ class maintainenceController extends configurationInterface {
             filteredStatuses.push('E');
         }
         if (this.showSentRecords) {
-            filteredStatuses.push('C');
+            if (this.queryData.agentType === "SNAssign") {
+                filteredStatuses.push('D');
+            } else {
+                filteredStatuses.push('C');
+            }
         }
         let params = {
             "agentType":        this.queryData ? this.queryData.agentType : "",
@@ -236,6 +240,9 @@ class maintainenceController extends configurationInterface {
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgNcHeaderData || [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgNcDetailData || [];
                 this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgNcSerialData || [];
+                break;
+            case "Gage":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGageMasterData ? agentGridData.stgGageMasterData : [];
                 break;
             default:
                 break;
@@ -725,6 +732,15 @@ class maintainenceController extends configurationInterface {
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].SERIAL_NUMBER;
                 break;
+            case "Gage":
+                agent = {
+                    "grid": "gage"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].GAGE;
+                break;
             default:
                 break;
         }
@@ -887,6 +903,9 @@ class maintainenceController extends configurationInterface {
                 saveRequest.stgNcHeaderData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgNcDetailData = toBeSavedOrUpdatedRows[1];
                 saveRequest.stgNcSerialData = toBeSavedOrUpdatedRows[2];
+                break;
+            case "Gage":
+                saveRequest.stgGageMasterData = toBeSavedOrUpdatedRows[0];
                 break;
             default:
                 break;

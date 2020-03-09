@@ -11,15 +11,15 @@
                                     <div class="col-sm-5 col-md-5">
                                     </div>
                                     <div class="col-sm-3 col-md-3">
-                                        <label>{{vm.vari[0].IF_DATA_EXISTS}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('If_Data_Exists', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IF_DATA_EXISTS}}</label>
                                     </div>
                                     <div class="col-sm-4 col-md-4">
-                                        <label>{{vm.vari[0].IF_NO_DATA_EXISTS}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('If_Data_Exists', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IF_NO_DATA_EXISTS}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-5 col-md-5">
-                                        <label>{{vm.vari[0].SHOW_CREATE_PRE}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Show_Create_Pre', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_CREATE_PRE}}</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showCreatePre"/>
@@ -29,7 +29,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-5 col-md-5">
-                                        <label>{{vm.vari[0].SHOW_CAUSE}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Show_Cause', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_CAUSE}}</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.changeShowCa()" ng-model="vm.domain.currentSelectedRecord.showCauseCa"/>
@@ -40,7 +40,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-5 col-md-5">
-                                        <label>{{vm.vari[0].SHOW_DISPOSITION}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Show_Disposition', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_DISPOSITION}}</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.showDisp()" ng-model="vm.domain.currentSelectedRecord.showDisposition"/>
@@ -51,7 +51,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-5 col-md-5">
-                                        <label>{{vm.vari[0].SHOW_APPROVALS}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Show_App', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_APPROVALS}}</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.showApp()" ng-model="vm.domain.currentSelectedRecord.showApprovals"/>
@@ -62,7 +62,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-5 col-md-5">
-                                        <label>{{vm.vari[0].SHOW_CLOSURE}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Show_Closure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_CLOSURE}}</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.showClose()" ng-model="vm.domain.currentSelectedRecord.showClosure"/>
@@ -73,7 +73,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-5 col-md-5">
-                                        <label>{{vm.vari[0].SHOW_ACTION_HISTORY}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Show_Act_Hist', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_ACTION_HISTORY}}</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showActionHist"/>
@@ -88,7 +88,7 @@
                                 <p>{{vm.vari[0].IDENTIFICATION}}</p>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label>{{vm.vari[0].SHOW_IDENTIFICATION}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Identification_Show_Identification_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_IDENTIFICATION}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showIdentification"/>
                                     </div>
                                 </div>
@@ -98,7 +98,7 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <div class="pull-right">
-                                                        <label>{{vm.vari[0].FULL}}</label>
+                                                        <label ng-mouseenter="vm.openHelpInfo('Identification_Show_Identification_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FULL}}</label>
                                                         <input type="radio" ng-model="vm.domain.currentSelectedRecord.reportIdType" ng-disabled="vm.domain.currentSelectedRecord.showIdentification != 'T'" ng-change="vm.domain.recordIsEdited()" value="F"/>
                                                     </div>
                                                 </div>
@@ -106,7 +106,7 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <div class="pull-right">
-                                                        <label>{{vm.vari[0].ABBREVIATED_1}}</label>
+                                                        <label ng-mouseenter="vm.openHelpInfo('Identification_Show_Identification_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ABBREVIATED_1}}</label>
                                                         <input type="radio" ng-model="vm.domain.currentSelectedRecord.reportIdType" ng-disabled="vm.domain.currentSelectedRecord.showIdentification != 'T'" ng-change="vm.domain.recordIsEdited()" value="A"/>
                                                     </div>
                                                 </div>
@@ -114,7 +114,7 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <div class="pull-right">
-                                                        <label>{{vm.vari[0].ABBREVIATED_2}}</label>
+                                                        <label ng-mouseenter="vm.openHelpInfo('Identification_Show_Identification_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ABBREVIATED_2}}</label>
                                                         <input type="radio" ng-model="vm.domain.currentSelectedRecord.reportIdType" ng-disabled="vm.domain.currentSelectedRecord.showIdentification != 'T'" ng-change="vm.domain.recordIsEdited()" value="B"/>
                                                     </div>
                                                 </div>
@@ -130,7 +130,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_PART_COST}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Show_Part_Cost', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_PART_COST}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.currentSelectedRecord.showIdentification != 'T' || vm.domain.currentSelectedRecord.reportIdType != 'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showPartCost"/>
                                     </div>
                                 </div>
@@ -138,7 +138,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_INVESTIGATION_TEXT}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Show_Investigation_Summary', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_INVESTIGATION_TEXT}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.currentSelectedRecord.showIdentification != 'T' || vm.domain.currentSelectedRecord.reportIdType != 'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showInvestigationText"/>
                                     </div>
                                 </div>
@@ -146,7 +146,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].EXCLUDE_PROCESSING_DATES}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Exclude_Processing_Dates', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EXCLUDE_PROCESSING_DATES}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.excludeProcessingDates"/>
                                     </div>
                                 </div>
@@ -154,7 +154,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].PRINT_TASK_PLAN_AT_THE_END}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Print_Task_Plan_at_the_End', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRINT_TASK_PLAN_AT_THE_END}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.printTaskPlanEnd"/>
                                     </div>
                                 </div>
@@ -162,7 +162,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SUPPRESS_THE_SUBASSY_COMPONENT_PART_INFORMATION_BLOCK_IF_BLANK}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Suppress_the_Subassy', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPRESS_THE_SUBASSY_COMPONENT_PART_INFORMATION_BLOCK_IF_BLANK}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.suppressSubassy"/>
                                     </div>
                                 </div>
@@ -173,7 +173,7 @@
                                 <p>{{vm.vari[0].SECTION_GROUPING}}</p>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label>{{vm.vari[0].CONTROLS_THE_GROUPING_OF_CREATE}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Group_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTROLS_THE_GROUPING_OF_CREATE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -182,7 +182,7 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <div class="pull-right">
-                                                        <label>{{vm.vari[0].GROUP_BY_NC_STATUS}}</label>
+                                                        <label ng-mouseenter="vm.openHelpInfo('Group_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GROUP_BY_NC_STATUS}}</label>
                                                         <input type="radio" ng-model="vm.domain.currentSelectedRecord.groupReportBy" ng-change="vm.domain.recordIsEdited()" value="S"/>
                                                     </div>
                                                 </div>
@@ -190,7 +190,7 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <div class="pull-right">
-                                                        <label>{{vm.vari[0].GROUP_BY_NC_LETTER}}</label>
+                                                        <label ng-mouseenter="vm.openHelpInfo('Group_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GROUP_BY_NC_LETTER}}</label>
                                                         <input type="radio" ng-model="vm.domain.currentSelectedRecord.groupReportBy" ng-change="vm.domain.recordIsEdited()" value="L"/>
                                                     </div>
                                                 </div>
@@ -214,7 +214,7 @@
                             <label>{{vm.vari[0].SHOW_AUTHOR_APP}}</label>
                         </div>
                         <div class="col-md-9">
-                            <label>{{vm.vari[0].AUTHOR}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTHOR}}</label>
                             <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.currentSelectedRecord.author" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                         </div>
                     </div>
@@ -224,7 +224,7 @@
                             <label>{{vm.vari[0].SHOW_AUTHORS_TITLE_APP}}</label>
                         </div>
                         <div class="col-md-9">
-                            <label>{{vm.vari[0].SHOW_AUTHORS_TITLE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Show_Aut_Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_AUTHORS_TITLE}}</label>
                             <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.currentSelectedRecord.authTitle" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                         </div>
                     </div>
@@ -238,7 +238,7 @@
                     <div class="row">
                         <div class="col-md-2">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showCloseMtsn"/>
-                            <label>{{vm.vari[0].SHOW_CLOSING}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Show_Closing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_CLOSING}}</label>
                         </div>
                         <div class="col-md-9">
                                 <!-- closeMtsn -->
@@ -258,7 +258,7 @@
                     <div class="row">
                         <div class="col-md-2">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.addPageFooter"/>
-                            <label>{{vm.vari[0].SHOW_FOOTER}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Show_Footer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_FOOTER}}</label>
                         </div>
                         <div class="col-md-9">
                                 <!-- pageFooterMtsn -->
