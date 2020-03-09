@@ -1,4 +1,4 @@
-// LINT_TAG 2063892F24D7B408E06965CFAD7E6097CEE2E3C10D7A48341155335D9A456C7D
+// LINT_TAG A88537F49A3DE9C8411116E89E24C32004F04590404A74444152293126548591
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -158,6 +158,8 @@ public class NonconformHist  extends DomainBase {
      private String binLocationCode;
      private String hostOrganization;
      private String splitFromNc;
+     private String hostMrpType;
+     private Date hostLastImportDate;
 
     public NonconformHist() {
     }
@@ -1124,6 +1126,22 @@ public class NonconformHist  extends DomainBase {
 
     public void setSplitFromNc(String splitFromNc) {
         this.splitFromNc = splitFromNc;
+    }
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
 
 }

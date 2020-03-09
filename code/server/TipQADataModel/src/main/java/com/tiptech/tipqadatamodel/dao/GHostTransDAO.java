@@ -1,15 +1,18 @@
-// LINT_TAG DE745136402BA6DBC1A5BE943300AC4F6E04F43ABF7F9C13F34B295B52F6EE8B
+// LINT_TAG 104CC3B4059B59F49CB2C6B0DFC1B7353E50A4FA0FE30DA752BB04CD25593DF9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+
+import java.util.Arrays;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -70,5 +73,26 @@ public class GHostTransDAO extends BaseDAO{
         return GHostTransList;
     }
 
-
+    @Transactional
+    public List<GHostTrans> getGHostTransListForManufacturingOutbound(String businessUnit, String hostOrganization) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT * \n");
+        sql.append("FROM G_HOST_TRANS \n");
+        sql.append("WHERE \n");
+        sql.append("    MODULE_CODE = 'SFE' \n");
+        sql.append("    AND OP_CONTROL_MANUFACTURING = 'T' \n");
+        sql.append("    AND BUSINESS_UNIT = :businessUnit \n");
+        sql.append("    AND TRANSTAT = 'R' \n");
+        sql.append("    AND HOST_ORGANIZATION in :hostOrganization \n");
+        sql.append("ORDER BY TRANS_ID; \n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), GHostTrans.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("hostOrganization", Arrays.asList(hostOrganization.split(";")));
+        List<GHostTrans> response = query.list();
+        for(GHostTrans status: response) {
+            session.detach(status);
+        }
+        return response;
+    }
 }

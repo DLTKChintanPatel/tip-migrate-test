@@ -1,3 +1,4 @@
+// LINT_TAG ED50DD08037BA563D5FEBD937615C1CE9A85AF2A90DB413479F301652FCEA419
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -17,6 +18,8 @@ public class TimeLapseOperationDataResponseDTO extends BaseDTO{
     private String attribute;
     private long gOperationPk;
     private long gUiElementsPk;
+    private String batchNumber;
+    private String opCollectionBatchNumber;
 
     public long getgOperationPk() {
         return gOperationPk;
@@ -65,5 +68,21 @@ public class TimeLapseOperationDataResponseDTO extends BaseDTO{
 
     public void setCompletionDate(Date completionDate) {
         this.completionDate = completionDate;
+    }
+
+    public String getBatchNumber() {
+        return batchNumber;
+    }
+
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
+    }
+
+    public String getOpCollectionBatchNumber() {
+        return opCollectionBatchNumber;
+    }
+
+    public void setOpCollectionBatchNumber(String opCollectionBatchNumber) {
+        this.opCollectionBatchNumber = opCollectionBatchNumber;
     }
 }

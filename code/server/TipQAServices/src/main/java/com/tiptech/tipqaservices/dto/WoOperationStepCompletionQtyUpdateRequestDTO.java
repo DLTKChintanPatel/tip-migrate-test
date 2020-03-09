@@ -1,4 +1,4 @@
-// LINT_TAG 431B948F7A4850709A5E5C82FE2CF1E87C572D682B3057A9190F251E17417216
+// LINT_TAG A6FB0D1359F1DD4E9DA096C0417EEFDD5CF7A48907C8320E6226FCF68747DEC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,8 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     private List<SnCustomData> customElementsData;
     private long planNumber;
     private long planRevision;
+    private String batchNumber;
+    
     public WoOperationStepCompletionQtyUpdateRequestDTO() {
     }
     
@@ -90,6 +92,14 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
 
     public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
+    }
+    
+    public String getBatchNumber() {
+        return batchNumber;
+    }
+
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
     }
     
 }

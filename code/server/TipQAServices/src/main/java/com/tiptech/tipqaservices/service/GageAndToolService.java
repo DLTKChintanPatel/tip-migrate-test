@@ -1,4 +1,4 @@
-// LINT_TAG B4A6B7C8F8558F0CBF91B66BAE31F9A4B149ECE70DBD53EF243E830A60F6F583
+// LINT_TAG 4859AAC9A0551E46012A7DB7460D5EDCDF64CFF083F259639F4A40529AD95005
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3114,7 +3114,7 @@ public class GageAndToolService {
     public GtProcessResponseDTO saveUpdateGtProcess(SaveUpdateGtProcessRequestDTO req) throws Exception {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getAssetNumber());
-        boolean isFromInterface = req.getProcessInit().isFromInterface();
+        boolean isFromInterface = (req.getProcessInit() != null && req.getProcessInit().isFromInterface());
         List<String> businessUnitList = new ArrayList<>();
         if(isFromInterface){
             // UserInfo not available in agent

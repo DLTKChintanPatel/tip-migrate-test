@@ -1,6 +1,8 @@
+// LINT_TAG 2C27D6700BE9C4D1DF313351AD6EFA35C6567EB75874A5CBEBAA7B5871BBBD95
 package com.tiptech.tipqaservices.dto;
 
 public class TimeLapseOperationDataRowDTO {
+    private long operationTimeLapseDataPk;
     private long gUiElementsPk;
     private String segmentName;
     private String segmentType;
@@ -9,6 +11,16 @@ public class TimeLapseOperationDataRowDTO {
     private String operationCode;
     private long stepOrder;
     private long subStepOrder;
+    private String batchNumber;
+    private String opCollectionBatchNumber;
+
+    public long getOperationTimeLapseDataPk() {
+        return operationTimeLapseDataPk;
+    }
+
+    public void setOperationTimeLapseDataPk(long operationTimeLapseDataPk) {
+        this.operationTimeLapseDataPk = operationTimeLapseDataPk;
+    }
 
     public long getgUiElementsPk() {
         return gUiElementsPk;
@@ -72,5 +84,21 @@ public class TimeLapseOperationDataRowDTO {
 
     public void setSubStepOrder(long subStepOrder) {
         this.subStepOrder = subStepOrder;
+    }
+
+    public String getBatchNumber() {
+        return batchNumber;
+    }
+
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
+    }
+
+    public String getOpCollectionBatchNumber() {
+        return opCollectionBatchNumber;
+    }
+
+    public void setOpCollectionBatchNumber(String opCollectionBatchNumber) {
+        this.opCollectionBatchNumber = opCollectionBatchNumber;
     }
 }
