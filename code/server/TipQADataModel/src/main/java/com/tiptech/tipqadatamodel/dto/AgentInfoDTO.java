@@ -1,4 +1,4 @@
-// LINT_TAG BBDD20DC7FA3AE1A31BCC29B71E99B886879C3C72342E9A61EA87C54D8B186C3
+// LINT_TAG B505092A71141A554378F5CA41DE0D121A328AA4DF88BF09EF7F71873D642745
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,6 +90,10 @@ public class AgentInfoDTO {
         }
         else {
             this.interfaceOptionsString = (String)queryResult[12];
+        }
+
+        if(interfaceOptionsString == null || interfaceOptionsString.isEmpty()){
+            this.interfaceOptionsString = BusinessUnitHelperDAO.getAgentOptions(this.interfaceType);
         }
         
         this.interfaceOptions = jsonToTypeOptions(InterfaceOptions.class, this.interfaceOptionsString);

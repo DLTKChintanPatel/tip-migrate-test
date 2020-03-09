@@ -1,4 +1,4 @@
-// LINT_TAG 37C73A064BD326BBEC74BB7D359569BE467182BBC7731006F49136F64A02C293
+// LINT_TAG 61D11D684904C4E3808FFDBEED3D0A41884F59C7BF203208A2FD39D51C8BA43A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3924,11 +3924,11 @@ public class CommonCodeMaintService {
 
             }
         }
-        if(StringUtils.isNotEmpty(req.getType())) {
-            sb.append("AND (GT_MASTER.GTYPE = ").append(StringHelper.stringToSQLString(req.getType())).append(") \n");
+        if(StringUtils.isNotEmpty(req.getToolType())) {
+            sb.append("AND (GT_MASTER.GTYPE = ").append(StringHelper.stringToSQLString(req.getToolType())).append(") \n");
         }
-        if(StringUtils.isNotEmpty(req.getSkippable())) {
-            sb.append("AND (GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(req.getSkippable())).append(") \n");
+        if(StringUtils.isNotEmpty(req.getStockRoom())) {
+            sb.append("AND (GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(req.getStockRoom())).append(") \n");
         }
         String temp = gageAndToolService.buildGtTypeRoomLimits(pairs);
         if(StringUtils.isNotEmpty(temp)) {

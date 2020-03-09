@@ -1,5 +1,5 @@
-// LINT_TAG B5CC003E6B6DC8F5D1F350245CE1164CB481F193A0E01AD3D4BED65E328D8269
-// LINT_TAG 75E11B1F090EFF839111DE44E38F1FC9B22119AC08025923359E5D781DA42867
+// LINT_TAG DABFE3A6AE28830CC24FDC6A2C96FEC3D95545AB00C8596C36977F8289EB0A88
+// LINT_TAG DC665B7B88A600A17B1B743EF1F8A0B134B83B0AE00F4DB6D869DB1DC00084E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +7,120 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.*;
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.AuditDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.dao.DMRepositoryDAO;
+import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+import com.tiptech.tipqadatamodel.dao.DmApprDAO;
+import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
+import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
+import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
+import com.tiptech.tipqadatamodel.dao.EmailDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.KeywordDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
+import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AmRecord;
+import com.tiptech.tipqadatamodel.domain.DmAging;
+import com.tiptech.tipqadatamodel.domain.DmAppr;
+import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
+import com.tiptech.tipqadatamodel.domain.DmCategory;
+import com.tiptech.tipqadatamodel.domain.DmChildDocs;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
+import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
+import com.tiptech.tipqadatamodel.domain.DmNotifications;
+import com.tiptech.tipqadatamodel.domain.DmNotificationsHist;
+import com.tiptech.tipqadatamodel.domain.DmProcessReport;
+import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.DmReleased;
+import com.tiptech.tipqadatamodel.domain.DmRepository;
+import com.tiptech.tipqadatamodel.domain.DmSubscriptionRelation;
+import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.domain.DmTypeExt;
+import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
+import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
+import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
+import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
+import com.tiptech.tipqadatamodel.domain.GKeyword;
+import com.tiptech.tipqadatamodel.domain.GProject;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmApprovalForReportHeaderDTO;
+import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentDTO;
+import com.tiptech.tipqadatamodel.dto.DmCreateMultipleResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmCreateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentHistoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmItemDTO;
+import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmPageHeaderDTO;
+import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmRecordGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmReportHeaderPrintRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmSubscriptionDTO;
+import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmValidateFilesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
-import com.tiptech.tipqadatamodel.util.*;
-import com.tiptech.tipqaservices.dto.*;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import net.sf.jasperreports.engine.JRException;
@@ -37,10 +145,42 @@ import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.Blob;
 import java.sql.SQLException;
-import java.util.*;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
+import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
+import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.DmDocumentCheckInOutRequestDTO;
+import com.tiptech.tipqaservices.dto.DmDocumentNextStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
+import com.tiptech.tipqaservices.dto.DmNotificationsResponseDTO;
+import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.DmTypeDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
+import com.tiptech.tipqaservices.dto.GetDmEscalationListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetDmEscalationListResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignDmRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignDmResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.Set;
+import java.util.SortedSet;
+import java.util.TreeSet;
 
 //import com.tiptech.tipqadatamodel.dao.GDepartmentToAprovalsDAO;
 //import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -552,7 +692,7 @@ public class DMDocumentService {
                 PropertyHelper.copyProperties(req, dmType4, propertiesToIgnore);
                 PropertyHelper.copyProperties(req, dmTypeExt4, propertiesToIgnore);
                 PropertyHelper.copyProperties(req.getDmTypeExt(), dmTypeExt4, PropertyHelper.getNullPropertyNames(req.getDmTypeExt()));
-                dmType4.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), new Long(0)));
+                dmType4.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), Long.valueOf(0)));
                 dmType4.setRevisedBy(userInfo.getLoginId());
                 dmType4.setRevisionDate(dateUtils.getCurrentDBDate());
                 dmType4.setDmTypeExt(dmTypeExt4);
@@ -803,10 +943,10 @@ public class DMDocumentService {
         if (req.getDmDocumentPk() == 0) {
             PropertyHelper.copyProperties(req, saveDocument);
             if(req.isEvalMtsnEdited()){
-                saveDocument.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(), new Long(0)));
+                saveDocument.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(), Long.valueOf(0)));
             }
             if(req.isRelMtsnEdited()){
-                saveDocument.setRelMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getRelStringMtsn(), new Long(0)));
+                saveDocument.setRelMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getRelStringMtsn(), Long.valueOf(0)));
             }
             
             //set remaining defaults for WE

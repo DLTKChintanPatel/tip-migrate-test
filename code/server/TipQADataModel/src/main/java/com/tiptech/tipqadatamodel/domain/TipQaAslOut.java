@@ -1,4 +1,4 @@
-// LINT_TAG 20ED2C3527E03B877E70299BBB2B2A23867FD009615B8AC40D03BF3E3FE06F04
+// LINT_TAG DABAC162A19AAAD7234ADFF6CC03342636C94BC31DCABE5A43A7CDE257BC1272
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
@@ -182,6 +182,9 @@ public class TipQaAslOut extends DomainBase {
     }
 
     public void setErrorMsg(String errorMsg) {
+        if(errorMsg != null && errorMsg.length()>100) {
+            errorMsg = errorMsg.substring(0,100);
+        }
         this.errorMsg = errorMsg;
     }
 

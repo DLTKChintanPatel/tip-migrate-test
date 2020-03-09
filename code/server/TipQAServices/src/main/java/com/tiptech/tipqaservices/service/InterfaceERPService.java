@@ -1,4 +1,4 @@
-// LINT_TAG 31C9DD7E22341C090DEF0ECBB637374C1EF3DF2165A34582A00B086F956DF243
+// LINT_TAG 1889F96FCFD9EC259C1FDECA862851B0B032D86E63F44DD958470ABE86F3BE67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,8 +25,6 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-
-
 import java.util.*;
 import javax.servlet.ServletContext;
 import org.hibernate.query.NativeQuery;
@@ -389,6 +387,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case MANUFACTURING:
                     response = processAgentManufacturing(agentInfo, logId);
                     break;
+		        case SN_ASSING_OUT:
+                    response = processAgentSnAssignOut(agentInfo, logId);
+                    break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                     break;
@@ -523,6 +524,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
     
     Boolean processAgentManufacturing(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentSnAssignOut(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 

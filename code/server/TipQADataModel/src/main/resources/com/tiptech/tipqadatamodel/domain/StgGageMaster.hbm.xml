@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+<class name="com.tiptech.tipqadatamodel.domain.StgGageMaster" optimistic-lock="version" table="STG_GAGE_MASTER">
+    <comment>STG_GAGE_MASTER</comment>
+    <id name="stgGageMasterPk" type="long">
+        <column name="STG_GAGE_MASTER_PK" precision="10" scale="0" not-null="true"/>
+        <generator class="native">
+            <param name="sequence">STG_GAGE_MASTER_SEQ</param>
+        </generator>
+    </id>
+    <property name="toolNum" type="string">
+        <column name="TOOL_NUM" length="32" not-null="true"/>
+    </property>
+    <property name="stockRoom" type="string">
+        <column name="STOCK_ROOM" length="2" not-null="true"/>
+    </property>
+    <property name="gtype" type="string">
+        <column name="GTYPE" length="4" not-null="true"/>
+    </property>
+    <property name="businessUnit" type="string">
+        <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+    </property>
+    <property name="category" type="string">
+        <column name="CATEGORY" length="5"/>
+    </property>
+    <property name="location" type="string">
+        <column name="LOCATION" length="25"/>
+    </property>
+    <property name="toolNumDesc" type="string">
+        <column name="TOOL_NUM_DESC" length="40"/>
+    </property>
+    <property name="partNumber" type="string">
+        <column name="PART_NUMBER" length="50"/>
+    </property>
+    <property name="partRevision" type="string">
+        <column name="PART_REVISION" length="10"/>
+    </property>
+    <property name="fixedAssetNumber" type="string">
+        <column name="FIXED_ASSET_NUMBER" length="20"/>
+    </property>
+    <property name="poNumber" type="string">
+        <column name="PO_NUMBER" length="20"/>
+    </property>
+    <property name="lineNumber" type="java.lang.Long">
+        <column name="LINE_NUMBER" precision="10" scale="0"/>
+    </property>
+    <property name="purchaseDate" type="timestamp">
+        <column name="PURCHASE_DATE" length="8"/>
+    </property>
+    <property name="calIntOrExt" type="string">
+        <column name="CAL_INT_OR_EXT" length="1" not-null="true" default="'I'"/>
+    </property>
+    <property name="certificateNum" type="string">
+        <column name="CERTIFICATE_NUM" length="30"/>
+    </property>
+    <property name="frequency" type="java.lang.Long">
+        <column name="FREQUENCY" precision="10" scale="0"/>
+    </property>
+    <property name="frequencyType" type="string">
+        <column name="FREQUENCY_TYPE" length="8"/>
+    </property>
+    <property name="commRefNum" type="string">
+        <column name="COMM_REF_NUM" length="81"/>
+    </property>
+    <property name="lastCalDate" type="timestamp">
+        <column name="LAST_CAL_DATE" length="8"/>
+    </property>
+    <property name="lastCalBy" type="string">
+        <column name="LAST_CAL_BY" length="8"/>
+    </property>
+    <property name="calDueDate" type="timestamp">
+        <column name="CAL_DUE_DATE" length="8"/>
+    </property>
+    <property name="totalNumUses" type="java.lang.Long">
+        <column name="TOTAL_NUM_USES" precision="10" scale="0"/>
+    </property>
+    <property name="gtStatusCode" type="string">
+        <column name="GT_STATUS_CODE" length="4" not-null="true" default="'NEW'"/>
+    </property>
+    <property name="statusCodeLogin" type="string">
+        <column name="STATUS_CODE_LOGIN" length="8"/>
+    </property>
+    <property name="statusCodeDate" type="timestamp">
+        <column name="STATUS_CODE_DATE" length="8"/>
+    </property>
+    <property name="manufacturer" type="string">
+        <column name="MANUFACTURER" length="25"/>
+    </property>
+    <property name="manufacturerSn" type="string">
+        <column name="MANUFACTURER_SN" length="20"/>
+    </property>
+    <property name="modelNum" type="string">
+        <column name="MODEL_NUM" length="50"/>
+    </property>
+    <property name="lastActivityDate" type="timestamp">
+        <column name="LAST_ACTIVITY_DATE" length="8"/>
+    </property>
+    <property name="transType" type="string">
+        <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
+    </property>
+    <property name="rStatus" type="string">
+        <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
+    </property>
+    <property name="calStandard" type="string">
+        <column name="CAL_STANDARD" length="1" not-null="true" default="'F'"/>
+    </property>
+    <property name="environmentNum" type="string">
+        <column name="ENVIRONMENT_NUM" length="7"/>
+    </property>
+    <property name="toolNumCost" type="big_decimal">
+        <column name="TOOL_NUM_COST" precision="15" scale="4"/>
+    </property>
+    <property name="rangeNum" type="string">
+        <column name="RANGE_NUM" length="50"/>
+    </property>
+    <property name="useAsTstStation" type="string">
+        <column name="USE_AS_TST_STATION" length="1" not-null="true" default="'F'"/>
+    </property>
+    <property name="dateModified" type="timestamp">
+        <column name="DATE_MODIFIED" length="8"/>
+    </property>
+    <property name="whoModified" type="string">
+        <column name="WHO_MODIFIED" length="8"/>
+    </property>
+    <property name="toolClass" type="string">
+        <column name="TOOL_CLASS" length="10"/>
+    </property>
+    <property name="testStationNum" type="string">
+        <column name="TEST_STATION_NUM" length="20"/>
+    </property>
+    <property name="owningDepartment" type="string">
+        <column name="OWNING_DEPARTMENT" length="20"/>
+    </property>
+    <property name="firmwareRevision" type="string">
+        <column name="FIRMWARE_REVISION" length="20"/>
+    </property>
+    <property name="errorCode" type="java.lang.Integer">
+        <column name="ERROR_CODE" precision="1" scale="0"/>
+    </property>
+    <property name="errorMsgClob" type="clob">
+        <column name="ERROR_MSG"/>
+    </property>
+    <property name="owningContract" type="string">
+        <column name="OWNING_CONTRACT" length="130"/>
+    </property>
+    <property name="contractAuthDoc" type="string">
+        <column name="CONTRACT_AUTH_DOC" length="20"/>
+    </property>
+    <property name="contractAuthDate" type="timestamp">
+        <column name="CONTRACT_AUTH_DATE" length="8"/>
+    </property>
+    <property name="contractPostDate" type="timestamp">
+        <column name="CONTRACT_POST_DATE" length="8"/>
+    </property>
+    <property name="owningOrganization" type="string">
+        <column name="OWNING_ORGANIZATION" length="30"/>
+    </property>
+    <property name="unitOfMeasure" type="string">
+        <column name="UNIT_OF_MEASURE" length="4"/>
+    </property>
+    <property name="weight" type="string">
+        <column name="WEIGHT" length="10"/>
+    </property>
+    <property name="natoStockroomNumber" type="string">
+        <column name="NATO_STOCKROOM_NUMBER" length="20"/>
+    </property>
+    <property name="loantype" type="string">
+        <column name="LOANTYPE" length="30"/>
+    </property>
+    <property name="industrialSecClass" type="string">
+        <column name="INDUSTRIAL_SEC_CLASS" length="20"/>
+    </property>
+    <property name="custodian" type="string">
+        <column name="CUSTODIAN" length="30"/>
+    </property>
+    <property name="invDate" type="timestamp">
+        <column name="INV_DATE" length="8"/>
+    </property>
+    <property name="invRefDoc" type="string">
+        <column name="INV_REF_DOC" length="20"/>
+    </property>
+    <property name="invRefDocDate" type="timestamp">
+        <column name="INV_REF_DOC_DATE" length="8"/>
+    </property>
+    <property name="invPostDate" type="timestamp">
+        <column name="INV_POST_DATE" length="8"/>
+    </property>
+    <property name="invLastAccounted" type="string">
+        <column name="INV_LAST_ACCOUNTED" length="1" not-null="true" default="'F'"/>
+    </property>
+    <property name="toolQuantity" type="java.lang.Long">
+        <column name="TOOL_QUANTITY" precision="10" scale="0"/>
+    </property>
+    <property name="cost" type="java.lang.Long">
+        <column name="COST" precision="15" scale="4"/>
+    </property>
+    <property name="extendedCost" type="java.lang.Long">
+        <column name="EXTENDED_COST" precision="15" scale="4"/>
+    </property>
+    <property name="fedSupplyCode" type="string">
+        <column name="FED_SUPPLY_CODE" length="8"/>
+    </property>
+    <property name="fedSupplyClass" type="string">
+        <column name="FED_SUPPLY_CLASS" length="10"/>
+    </property>
+    <property name="locationCode" type="string">
+        <column name="LOCATION_CODE" length="60"/>
+    </property>
+    <property name="gtMasterMtsn" type="java.lang.Long">
+        <column name="GT_MASTER_MTSN" precision="10" scale="0"/>
+    </property>
+    <property name="hostLastImportDate" type="timestamp">
+        <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
+    </property>
+    <property name="hostMrpType" type="string">
+        <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
+    </property>
+    <property name="hostLastModifiedDate" type="timestamp">
+        <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
+    </property>
+    <property name="hostOrganization" type="string">
+        <column name="HOST_ORGANIZATION" length="10"/>
+    </property>
+
+</class>
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "STG_GAGE_MASTER_PK" ON "STG_GAGE_MASTER" ("STG_GAGE_MASTER_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "STG_GAGE_MASTER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "STG_GAGE_MASTER_TRG"
+            BEFORE INSERT ON STG_GAGE_MASTER
+            FOR EACH ROW
+            WHEN ((NEW.STG_GAGE_MASTER_PK IS NULL) OR (NEW.STG_GAGE_MASTER_PK &lt; 1)) BEGIN
+            :NEW.STG_GAGE_MASTER_PK := STG_GAGE_MASTER_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+</hibernate-mapping>

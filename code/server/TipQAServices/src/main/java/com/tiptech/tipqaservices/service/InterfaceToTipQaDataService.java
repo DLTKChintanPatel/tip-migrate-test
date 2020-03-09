@@ -1,4 +1,4 @@
-// LINT_TAG 56E59E273D30A8831A3729EE7AC8D0F23B74F745E0B8210CE7CEE3853BD1290F
+// LINT_TAG C18D35329219A89733EC3D000ADDC63DC441DE1F26F78AE07CEEBCE8912BF716
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.dao.GWarehouseToItemRelDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
+import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -61,6 +62,7 @@ import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
 import com.tiptech.tipqadatamodel.dao.StgDao;
 import com.tiptech.tipqadatamodel.dao.StgDepartmentDAO;
+import com.tiptech.tipqadatamodel.dao.StgGageMasterDAO;
 import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
 import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
@@ -138,6 +140,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.HostToQAOptions;
 import com.tiptech.tipqadatamodel.domain.Identifiable;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
@@ -180,6 +183,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
+import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
@@ -221,6 +225,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessInitDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
@@ -240,6 +245,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
+import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import org.apache.commons.lang.SerializationUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -603,6 +609,12 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private NcTypeDAO ncTypeDAO;
 
+    @Autowired
+    private GtTypeDOA gtTypeDao;
+
+    @Autowired
+    private StgGageMasterDAO stgGageMasterDAO;
+
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
             return false;
@@ -956,8 +968,6 @@ public class InterfaceToTipQaDataService {
 
                         String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null);
                         processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
-                        
-                        String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, stgBomlower, snBomLower, hostItemId);
 
                         Boolean newLowerRecord = !(snBomLower.getSnBomLowerPk() > 0L);
 
@@ -1004,6 +1014,12 @@ public class InterfaceToTipQaDataService {
                             }
 
                             copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
+                            boolean explodeBom = ((agentOptions.explodeBOM &&
+                                    !StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator())) ||
+                                    "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
+                            if(explodeBom) {
+                                snBomLower.setLlQuantity(BigDecimal.ONE);
+                            }
 
                             try {
                                 lowerBomResponse = stgBomDAO.saveOrUpdate(snBomLower);
@@ -1016,12 +1032,13 @@ public class InterfaceToTipQaDataService {
                                 logger.error(ex);
                             }
 
-                            if (lowerBomResponse) {
+                            if (lowerBomResponse && explodeBom) {
+                                String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, stgBomlower, snBomLower, hostItemId);
                                 if(snBomLowerCountMap.containsKey(countingKey)) {
                                     snBomLowerCountMap.put(countingKey, snBomLowerCountMap.get(countingKey) -1);
                                 }
                                 else {
-                                    snBomLowerCountMap.put(countingKey, snBomLower.getLlQuantity().intValue() -1);
+                                    snBomLowerCountMap.put(countingKey, stgBomlower.getLlQuantity().intValue() -1);
                                     snBomLowerObjectMap.put(countingKey, snBomLower);
                                 }
                             }
@@ -1057,27 +1074,24 @@ public class InterfaceToTipQaDataService {
                     if (!snBomLowerObjectMap.isEmpty()) {
                         for (Map.Entry<String, SnBomLower> entry : snBomLowerObjectMap.entrySet()) {
                             snBomLower = entry.getValue();
-                            if (snBomLower != null && snBomLower.getLlQuantity() != null && (agentOptions.explodeBOM || "T".equals(snBomLower.getTraceBySerialNumber()))) {
+                            int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
+                            if (snBomLower != null && numberOfLowerToAdd > 0 && ((agentOptions.explodeBOM &&
+                                    !StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator())) ||
+                                    "T".equals(snBomLower.getTraceBySerialNumber()))) {
                                 String llRefDesignator = agentOptions.explodeBOM ? "N/A" : null;
                                 snBomLower.setLlRefDesignator(llRefDesignator);
-
-                                int llQuantity = snBomLower.getLlQuantity().intValue();
-
-                                if (llQuantity > 1) {
-                                    int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
-                                    for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
-                                        SnBomLower newSnBomLower = new SnBomLower();
-                                        copyProperties(snBomLower, newSnBomLower, new String[]{"snBomLowerPk"});
-                                        newSnBomLower.setLlsn(itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN").getNextId());
-                                        try {
-                                            stgBomDAO.saveOrUpdate(newSnBomLower);
-                                        } catch (Exception e) {
-                                            errorMessage = e.getMessage();
-                                            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                                    "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs, stackTrace);
-                                            logger.error(e);
-                                        }
+                                for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
+                                    SnBomLower newSnBomLower = new SnBomLower();
+                                    copyProperties(snBomLower, newSnBomLower, new String[]{"snBomLowerPk"});
+                                    newSnBomLower.setLlsn(itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN").getNextId());
+                                    try {
+                                        stgBomDAO.saveOrUpdate(newSnBomLower);
+                                    } catch (Exception e) {
+                                        errorMessage = e.getMessage();
+                                        String stackTrace =  AgentUtil.getStackTraceMessage(e);
+                                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                                "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs, stackTrace);
+                                        logger.error(e);
                                     }
                                 }
                             }
@@ -3139,6 +3153,14 @@ public class InterfaceToTipQaDataService {
                                 }
 
                                 copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
+                                boolean explodeBom = ((!Objects.isNull(agentOptions) &&
+                                        agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
+                                        agentOptions.explodeBOM &&
+                                        !StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator())) ||
+                                        "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
+                                if(explodeBom) {
+                                    snBomLower.setLlQuantity(BigDecimal.ONE);
+                                }
 
                                 try {
                                     lowerBomResponse = itemDAO.updateOrSaveObject(snBomLower);  /// nned to change
@@ -3152,11 +3174,11 @@ public class InterfaceToTipQaDataService {
                                 }
 
 
-                                if (lowerBomResponse) {
+                                if (lowerBomResponse && explodeBom) {
                                     if (snBomLowerCountMap.containsKey(countingKey)) {
                                         snBomLowerCountMap.put(countingKey, snBomLowerCountMap.get(countingKey) - 1);
                                     } else {
-                                        snBomLowerCountMap.put(countingKey, snBomLower.getLlQuantity().intValue() - 1);
+                                        snBomLowerCountMap.put(countingKey, stgBomlower.getLlQuantity().intValue() - 1);
                                         snBomLowerObjectMap.put(countingKey, snBomLower);
                                     }
                                 }
@@ -3190,31 +3212,26 @@ public class InterfaceToTipQaDataService {
                         if (!snBomLowerObjectMap.isEmpty()) {
                             for (Map.Entry<String, SnBomLower> entry : snBomLowerObjectMap.entrySet()) {
                                 snBomLower = entry.getValue();
-                                boolean shouldBomExplode = snBomLower != null && snBomLower.getLlQuantity() != null
-                                        && (!Objects.isNull(agentOptions) && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) &&
-                                        (agentOptions.explodeBOM || "T".equals(snBomLower.getTraceBySerialNumber()));
-                                if (shouldBomExplode) {
-                                    String llRefDesignator = !Objects.isNull(agentOptions) && agentOptions.explodeBOM ? "N/A" : null;
+                                int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
+                                if (snBomLower != null && numberOfLowerToAdd > 0 && ((!Objects.isNull(agentOptions) &&
+                                        agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
+                                        agentOptions.explodeBOM &&
+                                        !StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator())) ||
+                                        "T".equals(snBomLower.getTraceBySerialNumber()))) {
+                                    String llRefDesignator = agentOptions.explodeBOM ? "N/A" : null;
                                     snBomLower.setLlRefDesignator(llRefDesignator);
-
-                                    int llQuantity = snBomLower.getLlQuantity().intValue();
-
-                                    if (llQuantity > 1) {
-                                        int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
-                                        for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
-                                            SnBomLower newSnBomLower = new SnBomLower();
-                                            copyProperties(snBomLower, newSnBomLower, new String[]{"snBomLowerPk"});
-                                            newSnBomLower.setLlsn(itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN").getNextId());
-
-                                            try {
-                                                itemDAO.updateOrSaveObject(newSnBomLower); 
-                                            } catch (Exception ex) {
-                                                errorMessage = ex.getMessage();
-                                                String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-                                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                                        "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs, stackTrace);
-                                                logger.error(ex);
-                                            }
+                                    for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
+                                        SnBomLower newSnBomLower = new SnBomLower();
+                                        copyProperties(snBomLower, newSnBomLower, new String[]{"snBomLowerPk"});
+                                        newSnBomLower.setLlsn(itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN").getNextId());
+                                        try {
+                                            stgBomDAO.saveOrUpdate(newSnBomLower);
+                                        } catch (Exception e) {
+                                            errorMessage = e.getMessage();
+                                            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+                                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                                    "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs, stackTrace);
+                                            logger.error(e);
                                         }
                                     }
                                 }
@@ -5974,9 +5991,9 @@ public class InterfaceToTipQaDataService {
                 if (countMap.containsKey(countingKey)) {
                     countMap.put(countingKey, countMap.get(countingKey) - 1);
                 }
-                else {
-                    countMap.put(countingKey, snBomLower.getLlQuantity().intValue() - 1);
-                }
+//                else {
+//                    countMap.put(countingKey, snBomLower.getLlQuantity().intValue() - 1);
+//                }
             }
         }
     }
@@ -6443,6 +6460,8 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started GTCalibration");
             List<StgGtCalRecord> stgCalibrationToBeProcessedList = stgGtCalRecordDAO.getStgCalRecord(businessUnit);
             for (StgGtCalRecord stgCalRecord : stgCalibrationToBeProcessedList) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "GT Calibration record: " + stgCalRecord.getToolNum(), logs);
                 processStgCalItem(stgCalRecord, businessUnit, agentInfo, logId, logs);
             }
             response = true;
@@ -6455,7 +6474,7 @@ public class InterfaceToTipQaDataService {
         }
         return response;
     }
-    
+
     private GtCalRecord prepCalRecordData(StgGtCalRecord stgCalRecord, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
         GtCalRecord gtCalRecord = new GtCalRecord();
         applyOverwriteSettings(logId, agentInfo, stgCalRecord, gtCalRecord, true, new HashMap<>(), null);
@@ -6470,7 +6489,7 @@ public class InterfaceToTipQaDataService {
         gtProcessInitDTO.setFromInterface(true);
         return gtProcessInitDTO;
     }
-    
+
     private SaveUpdateGtProcessRequestDTO initializeCalRecordProcessDTO(StgGtCalRecord stgCalRecord, String businessUnit, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
         SaveUpdateGtProcessRequestDTO agentCalItem = new SaveUpdateGtProcessRequestDTO();
         agentCalItem.setProcessInit(prepGtCalInit());
@@ -7014,5 +7033,89 @@ public class InterfaceToTipQaDataService {
     private String getValidationErrorMessage(String jsonMessage) throws IOException {
         Map<String, String> pair = new ObjectMapper().readValue(jsonMessage, Map.class);
         return "Validation error for: " + String.join(", ", pair.keySet());
+    }
+
+    public Boolean processAgentGage(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Gage");
+            List<StgGageMaster> stgGtMasterToBeProcessedList = stgGageMasterDAO.getStgGageMaster(businessUnit);
+            for (StgGageMaster stgGtMaster : stgGtMasterToBeProcessedList) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Gage record: " + stgGtMaster.getToolNum(), logs);
+                processStgGageItem(stgGtMaster, businessUnit, agentInfo, logId, logs);
+            }
+            response = true;
+
+        } catch (Exception e) {
+            processErrorInAgentOperation(e.getMessage(), e, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Gage");
+        }
+        return response;
+    }
+
+    private void processStgGageItem(StgGageMaster stgGtMaster, String businessUnit, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws IOException, SQLException {
+        String errorMessage = "";
+        GtMasterRequestDTO agentGageItem = initializeGageRequestDTO(stgGtMaster, businessUnit, agentInfo, logId);
+        try {
+            String validationResult = validateStgGageRecord(stgGtMaster, businessUnit);
+            if(!"Success".equals(validationResult)){
+                errorMessage = processErrorInAgentOperation(validationResult, null, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+                return;
+            }
+            GtMasterResponseDTO saveUpdateResponse = gageAndToolService.saveOrUpdateGtMaster(agentGageItem);
+            if(!StringHelper.isNullorEmpty(saveUpdateResponse.getMessage())){
+                errorMessage = processFormattedErrorInAgentOperation(stgGtMaster.getToolNum(), saveUpdateResponse.getMessage(), null, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+            }
+        }
+        catch(Exception e){
+            errorMessage = processErrorInAgentOperation(e.getMessage(), e, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+        }
+        finally{
+            setAgentProcessedRecordStatus(stgGtMaster, StringHelper.isNullorEmpty(errorMessage), errorMessage);
+            stgGtCalRecordDAO.saveOrUpdate(stgGtMaster);
+        }
+    }
+
+    private GtMasterRequestDTO initializeGageRequestDTO(StgGageMaster stgGageRecord, String businessUnit, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
+        GtMasterRequestDTO agentGageItem = new GtMasterRequestDTO();
+        GtMaster existingRecord = gtMasterDAO.getGtMaster(businessUnit, stgGageRecord.getToolNum());
+        agentGageItem.setIsNew( existingRecord == null );
+        agentGageItem.setFromInterface(true);
+        if(agentGageItem.isIsNew()){
+            applyOverwriteSettings(logId, agentInfo, stgGageRecord, agentGageItem, agentGageItem.isIsNew(), new HashMap<>(), null);
+        }
+        else{
+            //Apply Overwrite Settings function cannot copy into DTO, So copying into domain variable
+            applyOverwriteSettings(logId, agentInfo, stgGageRecord, existingRecord, agentGageItem.isIsNew(), new HashMap<>(), null);
+            copyProperties(existingRecord, agentGageItem);
+        }
+        return agentGageItem;
+    }
+
+    private String validateStgGageRecord(StgGageMaster stgGageRecord, String businessUnit){
+        GtType gtType = gtTypeDao.getGtType(stgGageRecord.getGtype(), stgGageRecord.getBusinessUnit(), businessUnitDAO.getBusinessUnitList(businessUnit));
+        if(gtType == null){
+            return PropertyUtil.getString("G_TYPE_MISSING_GAGE_MASTER_AGENT") + ": " + stgGageRecord.getToolNum();
+        }
+        return "Success";
+    }
+
+    private String getErrorMessageFromJson(String identifierValue, String jsonMessage) throws IOException {
+        Map<String, String> pair = new ObjectMapper().readValue(jsonMessage, Map.class);
+        return PropertyUtil.getString("VALIDATION_ERROR_FOR_AGENT")
+                .replace("%columnNames%",String.join(", ", pair.keySet()))
+                .replace("%identifier%", identifierValue);
+    }
+
+    private String processFormattedErrorInAgentOperation(String identifierValue, String formattedErrorMessage, Exception e, String fileName, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId) throws IOException {
+        String stringifiedErrorMessage = formattedErrorMessage;
+        if(formattedErrorMessage.startsWith("{") && formattedErrorMessage.endsWith("}")){// JSON format error
+            stringifiedErrorMessage = getErrorMessageFromJson(identifierValue, formattedErrorMessage);
+        }
+        return processErrorInAgentOperation(PropertyUtil.getString(stringifiedErrorMessage), e, fileName, agentInfo, logs, logId);
     }
 }

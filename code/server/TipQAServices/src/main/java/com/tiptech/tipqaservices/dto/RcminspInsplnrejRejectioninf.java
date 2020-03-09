@@ -1,0 +1,115 @@
+// LINT_TAG CAA409775D20C97F9118B089B3E92C700D77D79AF9925D5C9372AD0DABDD6134
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+
+public class RcminspInsplnrejRejectioninf {
+    private String rcminspInsplnrejRejectioninfRejQty;
+    private String sOpRejDispnCd;
+    private String sRejDispnCd;
+    private String rejLocId;
+    private String rejRsnCd;
+    private String scrpRsnCd;
+    private EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE transType;
+
+    public String getXmlString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("<RCMINSP_INSPLNREJ_REJECTIONINF keys=\"REJ_LOC_ID REJ_RSN_CD S_REJ_DISPN_CD\" tranType=\"%transType%\">");
+        sb.append("    <RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>%rcminspInsplnrejRejectioninfRejQty%</RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>");
+
+        if(!StringHelper.isNullorEmpty(sOpRejDispnCd)){
+            sb.append("    <S_OP_REJ_DISPN_CD>%sOpRejDispnCd%</S_OP_REJ_DISPN_CD>");
+        }
+        if(!StringHelper.isNullorEmpty(sRejDispnCd)){
+            sb.append("    <S_REJ_DISPN_CD>%sRejDispnCd%</S_REJ_DISPN_CD>");
+        }
+        if(!StringHelper.isNullorEmpty(rejLocId)){
+            sb.append("    <REJ_LOC_ID>%rejLocId%</REJ_LOC_ID>");
+        }
+        if(!StringHelper.isNullorEmpty(rejRsnCd)){
+            sb.append("    <REJ_RSN_CD>%rejRsnCd%</REJ_RSN_CD>");
+        }
+        if(!StringHelper.isNullorEmpty(scrpRsnCd)){
+            sb.append("    <SCRP_RSN_CD>%scrpRsnCd%</SCRP_RSN_CD>");
+        }
+        sb.append("</RCMINSP_INSPLNREJ_REJECTIONINF>");
+        String xmlString  = sb.toString();
+        xmlString = xmlString.replaceAll("%transType%", transType.getValue());
+        if(!StringHelper.isNullorEmpty(rcminspInsplnrejRejectioninfRejQty)) {
+            xmlString = xmlString.replaceAll("%rcminspInsplnrejRejectioninfRejQty%", rcminspInsplnrejRejectioninfRejQty);
+        }
+        if(!StringHelper.isNullorEmpty(sOpRejDispnCd)) {
+            xmlString = xmlString.replaceAll("%sOpRejDispnCd%", sOpRejDispnCd);
+        }
+        if(!StringHelper.isNullorEmpty(sRejDispnCd)) {
+            xmlString = xmlString.replaceAll("%sRejDispnCd%", sRejDispnCd);
+        }
+        if(!StringHelper.isNullorEmpty(rejLocId)) {
+            xmlString = xmlString.replaceAll("%rejLocId%", rejLocId);
+        }
+        if(!StringHelper.isNullorEmpty(rejRsnCd)) {
+            xmlString = xmlString.replaceAll("%rejRsnCd%", rejRsnCd);
+        }
+        if(!StringHelper.isNullorEmpty(scrpRsnCd)) {
+            xmlString = xmlString.replaceAll("%scrpRsnCd%", scrpRsnCd);
+        }
+        return xmlString;
+    }
+
+    public String getRcminspInsplnrejRejectioninfRejQty() {
+        return rcminspInsplnrejRejectioninfRejQty;
+    }
+
+    public void setRcminspInsplnrejRejectioninfRejQty(String rcminspInsplnrejRejectioninfRejQty) {
+        this.rcminspInsplnrejRejectioninfRejQty = rcminspInsplnrejRejectioninfRejQty;
+    }
+
+    public String getsOpRejDispnCd() {
+        return sOpRejDispnCd;
+    }
+
+    public void setsOpRejDispnCd(String sOpRejDispnCd) {
+        this.sOpRejDispnCd = sOpRejDispnCd;
+    }
+
+    public String getsRejDispnCd() {
+        return sRejDispnCd;
+    }
+
+    public void setsRejDispnCd(String sRejDispnCd) {
+        this.sRejDispnCd = sRejDispnCd;
+    }
+
+    public String getRejLocId() {
+        return rejLocId;
+    }
+
+    public void setRejLocId(String rejLocId) {
+        this.rejLocId = rejLocId;
+    }
+
+    public String getRejRsnCd() {
+        return rejRsnCd;
+    }
+
+    public void setRejRsnCd(String rejRsnCd) {
+        this.rejRsnCd = rejRsnCd;
+    }
+
+    public String getScrpRsnCd() {
+        return scrpRsnCd;
+    }
+
+    public void setScrpRsnCd(String scrpRsnCd) {
+        this.scrpRsnCd = scrpRsnCd;
+    }
+
+    public EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE getTransType() {
+        return transType;
+    }
+
+    public void setTransType(EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE transType) {
+        this.transType = transType;
+    }
+}

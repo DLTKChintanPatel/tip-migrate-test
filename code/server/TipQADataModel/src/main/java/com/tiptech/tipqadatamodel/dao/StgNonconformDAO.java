@@ -1,4 +1,4 @@
-// LINT_TAG F0F5F10E31BF7E3DD8709FC71841DEB1EF2CB53146F88A9252C4C49EC91431FB
+// LINT_TAG EEC5E2B8CF5C6FEB9D0A9279BFB76BB6CD229CAFFEE01765020BB5289A3CDA3D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
@@ -9,7 +9,6 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -90,9 +89,12 @@ public class StgNonconformDAO extends BaseDAO{
             throws SQLException {
         String errorMessage = null;
         stgNcHeader.setrStatus(status);
-        if(!StringHelper.isNullorEmpty(errorMsg)) {
+        if("E".equals(status)) {
             stgNcHeader.setErrorMsg(errorMsg);
             stgNcHeader.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
+        } else if("C".equals(status)) {
+            stgNcHeader.setErrorMsg(null);
+            stgNcHeader.setErrorCode(EnumTypes.AGENT_STAT.SUCCESS.getValue());
         }
         try {
             saveOrUpdate(stgNcHeader);
@@ -126,7 +128,7 @@ public class StgNonconformDAO extends BaseDAO{
         sb.append("SELECT * FROM STG_NC_SERIAL INS \n");
         sb.append("INNER JOIN STG_NC_DETAIL IND  \n");
         sb.append("ON IND.DETAIL_ID = INS.DETAIL_ID  \n");
-        sb.append("AND IND.HEADER_ID in (:headerId) ");
+        sb.append("AND IND.HEADER_ID in (:headerIds) ");
 
         NativeQuery<StgNcSerial> query = session.createNativeQuery(sb.toString(), StgNcSerial.class);
         query.setParameterList("headerIds", headerIds);

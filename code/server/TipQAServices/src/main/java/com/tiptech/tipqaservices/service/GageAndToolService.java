@@ -1,4 +1,4 @@
-// LINT_TAG F0A8851A0FDEAE59226EE557F7C4C24A9215A3F86DC5785C8CC4CF3666EA11C8
+// LINT_TAG FDB7A30F6C6DD5BB029D7F4C7ADD041E9FFBE94FB0E1AB2544D4604AA0DECCF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,38 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
+import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
+import com.tiptech.tipqadatamodel.dao.GtIntervalResultDAO;
+import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
+import com.tiptech.tipqadatamodel.dao.GtProcessDAO;
+import com.tiptech.tipqadatamodel.dao.GtProgramToLoginDAO;
+import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
+import com.tiptech.tipqadatamodel.dao.GtRrHeaderDAO;
+import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GtStdUsedDAO;
+import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
+import com.tiptech.tipqadatamodel.dao.GtTransUseDAO;
+import com.tiptech.tipqadatamodel.dao.GtTransactionsDAO;
+import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
+import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
+import com.tiptech.tipqadatamodel.dao.GtVendUseDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierDAO;
+import com.tiptech.tipqadatamodel.dao.ToolDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
@@ -45,7 +76,53 @@ import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
+import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
+import com.tiptech.tipqadatamodel.dto.GetAssetStatusListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetCalRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetCalRecordResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalRecordFamilyDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalResultInfoObj;
+import com.tiptech.tipqadatamodel.dto.GtCommonTransactionInDataDTO;
+import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtIssuedToUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessInitDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtRrDetailsResultsDTO;
+import com.tiptech.tipqadatamodel.dto.GtStdUsedReportResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUsageSaveResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInFromSupplierDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInTransferInDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
+import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
+import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.gtToolCriteriaSaveDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -869,6 +946,7 @@ public class GageAndToolService {
     public GtMasterResponseDTO saveOrUpdateGtMaster(GtMasterRequestDTO req) throws Exception {
         GtMasterResponseDTO response = new GtMasterResponseDTO();
         GtMaster gtMaster = null;
+        String loginid = req.isFromInterface() ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
 
@@ -889,11 +967,11 @@ public class GageAndToolService {
                 GtMaster newGtMaster = new GtMaster();
                 copyProperties(req, newGtMaster);     
                 this.initializeGtMaster(newGtMaster);
-                newGtMaster.setWhoModified(userInfo.getLoginId());
+                newGtMaster.setWhoModified(loginid);
                 newGtMaster.setDateModified(now);
                 newGtMaster.setToolNumRev(new Long(1));
                 newGtMaster.setGtStatusCode(isNullorEmpty(newGtMaster.getGtStatusCode())? "NEW" : newGtMaster.getGtStatusCode());
-                newGtMaster.setStatusCodeLogin(userInfo.getLoginId());
+                newGtMaster.setStatusCodeLogin(loginid);
                 newGtMaster.setStatusCodeDate(now);
                 boolean updateGtType = this.generateToolNumber(newGtMaster, gtType);
                 if(isNullorEmpty(newGtMaster.getToolNum())) {
@@ -935,11 +1013,11 @@ public class GageAndToolService {
                     names.add("businessUnit");
                     String[] propertiesToIgnore = names.toArray(new String[0]);
                     copyProperties(req, gtMaster, propertiesToIgnore);
-                    gtMaster.setWhoModified(userInfo.getLoginId());
+                    gtMaster.setWhoModified(loginid);
                     gtMaster.setDateModified(now);
                     gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
                     if(gtMaster.getGtStatusCode() != null && !gtMaster.getGtStatusCode().equals(req.getGtStatusCode())) {
-                        gtMaster.setStatusCodeLogin(userInfo.getLoginId());
+                        gtMaster.setStatusCodeLogin(loginid);
                         gtMaster.setStatusCodeDate(now);
                     }
                     this.updateMemoText(req, gtMaster);
@@ -3030,7 +3108,7 @@ public class GageAndToolService {
     public GtProcessResponseDTO saveUpdateGtProcess(SaveUpdateGtProcessRequestDTO req) throws Exception {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getAssetNumber());
-        boolean isFromInterface = req.getProcessInit().isFromInterface();
+        boolean isFromInterface = (req.getProcessInit() != null && req.getProcessInit().isFromInterface());
         List<String> businessUnitList = new ArrayList<>();
         if(isFromInterface){
             // UserInfo not available in agent

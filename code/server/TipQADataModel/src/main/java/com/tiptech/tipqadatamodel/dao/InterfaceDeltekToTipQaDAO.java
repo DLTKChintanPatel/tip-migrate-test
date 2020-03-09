@@ -1,4 +1,4 @@
-// LINT_TAG ABCF93124072BE39F86386512565920FAE6E74A0B9E7D5FC729D31B7C6D029FC
+// LINT_TAG D9759FE81AB0EECAB01CA9584E7CE655E8D114850A3FDAF72809C42DD37CB994
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1661,6 +1661,39 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             }
         }
         return  hostOperationSteps;
+    }
+
+    public List<Object[]> getHostLotSerialSubKey(
+            SessionFactory sessionFactory,
+            String viewName,
+            String warehouse,
+            String risn,
+            String lotCode,
+            String transType) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT HOST_SERIAL_LOT_SUB_KEY FROM ");
+        sql.append(viewName);
+        sql.append(" WHERE WAREHOUSE =:WH ")
+                .append(" AND RISN =:RISN ")
+                .append(" AND LOT_CODE =:LC ")
+                .append(" AND TRANS_TYPE =:transType ");
+
+        Session session = null;
+        List<Object[]> subKeyRecord;
+        try {
+            session = sessionFactory.openSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("WH", warehouse);
+            query.setParameter("RISN", risn);
+            query.setParameter("LC", lotCode);
+            query.setParameter("transType", transType);
+            subKeyRecord = query.list();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return subKeyRecord;
     }
 
 }

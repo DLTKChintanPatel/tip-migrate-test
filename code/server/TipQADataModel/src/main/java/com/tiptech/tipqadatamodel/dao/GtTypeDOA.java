@@ -1,4 +1,4 @@
-// LINT_TAG 5F21F42919F41BC3908A260D2157A70EAEA88166534FFDBA8C4BD9B9CAD794DD
+// LINT_TAG 21DA5C116EA2889E7A9D12BA833CCCD64C3ED7028B41DB47BC7593C0AB815A5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -987,7 +987,13 @@ public class GtTypeDOA extends BaseDAO {
         GtTypeHist gtTypeHist = new GtTypeHist();
         GtTypeExtHist gtTypeExtHist = new GtTypeExtHist();
         copyProperties(gtType, gtTypeHist);
-        copyProperties(gtType.getGtTypeExt(), gtTypeExtHist);
+        if(gtType.getGtTypeExt() != null) {
+            copyProperties(gtType.getGtTypeExt(), gtTypeExtHist);
+        } else {
+            gtTypeExtHist.setBusinessUnit(gtType.getBusinessUnit());
+            gtTypeExtHist.setGtype(gtType.getGtype());
+            gtTypeExtHist.setTypeRev(gtType.getTypeRev());
+        }
         gtTypeHist.setGtTypeExt(gtTypeExtHist);
         gtTypeExtHist.setGtTypeHist(gtTypeHist);
         session.save(gtTypeHist);

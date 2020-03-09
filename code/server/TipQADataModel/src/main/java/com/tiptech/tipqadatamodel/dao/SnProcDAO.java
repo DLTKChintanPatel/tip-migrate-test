@@ -1,4 +1,4 @@
-// LINT_TAG F3A849A0868713C27E05F9F7BE0FF8F1F04863BCB63FD8DD4A2B281F8E10F7EB
+// LINT_TAG F57B3A0DF6A210A6061DDA8359AF42FAEDFB73AA9B97F1A401C8B9AA92EED188
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2212,4 +2212,56 @@ public class SnProcDAO extends BaseDAO {
         return fields;
     }
 
+    public List<GHostSerialAssignments> getGHostSerialAssignList(String businessUnit, String hostOrganization) {
+        List<String> hostOrganizationList = new ArrayList<>();
+        if(hostOrganization != null) {
+            hostOrganizationList = Arrays.asList(hostOrganization.split(";"));
+        }
+
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT * \n");
+        sql.append("FROM G_HOST_SERIAL_ASSIGNMENTS \n");
+        sql.append("WHERE BUSINESS_UNIT = :businessUnit  \n");
+        sql.append("AND TRANSTAT = 'R'  \n");
+        sql.append("AND TRANS_TYPE = 'A' \n");
+        sql.append("AND LAST_OPERATION = 'ASSIGN'  \n");
+        sql.append("AND HOST_ORGANIZATION in :hostOrganization \n");
+        sql.append("ORDER BY WORK_ORDER \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), GHostSerialAssignments.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("hostOrganization", hostOrganizationList);
+        List<GHostSerialAssignments> response = query.list();
+        for(GHostSerialAssignments status: response) {
+            session.detach(status);
+        }
+        return response;
+    }
+
+    public Boolean saveOrUpdateGHostSerialAssignments(GHostSerialAssignments gHostSerialAssignments){
+        Transaction tx = null;
+        if(gHostSerialAssignments.getTransId() == 0){
+            ZNextId zNextId = getNext("G_HOST_SERIAL_ASSIGNMENTS", gHostSerialAssignments.getBusinessUnit(), "TRANS_ID");
+            gHostSerialAssignments.setTransId(zNextId.getNextId());
+        }
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(gHostSerialAssignments);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
+    }
 }

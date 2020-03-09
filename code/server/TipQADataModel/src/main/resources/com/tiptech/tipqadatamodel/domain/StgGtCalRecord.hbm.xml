@@ -41,7 +41,7 @@
       </column>
     </property>
     <property name="calComplete" type="string">
-      <column length="1" name="CAL_COMPLETE" not-null="true">
+      <column length="1" name="CAL_COMPLETE" not-null="true" default="'F'">
         <comment>Flag to denote whether the calibration has been completed or not.</comment>
       </column>
     </property>
@@ -72,7 +72,7 @@
       </column>
     </property>
     <property name="attachmentGrp" type="long">
-      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0" default="0">
         <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
       </column>
     </property>
@@ -116,12 +116,12 @@
       </column>
     </property>
     <property name="calType" type="string">
-      <column length="1" name="CAL_TYPE" not-null="true">
+      <column length="1" name="CAL_TYPE" not-null="true" default="'C'">
         <comment>Indicates if this is a Calibration or a Preventative Maintenance. Values are 'C' or 'P'.</comment>
       </column>
     </property>
     <property name="pmComplete" type="string">
-      <column length="1" name="PM_COMPLETE" not-null="true">
+      <column length="1" name="PM_COMPLETE" not-null="true" default="'F'">
         <comment>Flag to denote whether the Preventative Maintenance has been completed or not.</comment>
       </column>
     </property>
