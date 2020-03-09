@@ -2,8 +2,8 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
 
 <hibernate-mapping>
-  <class name="com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist" table = "SFE_BATCH_RECORDS_HIST" optimistic-lock="version">
-      <id name="sfeBatchRecordsHistPk" type="long">
+    <class name="com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist" table = "SFE_BATCH_RECORDS_HIST" optimistic-lock="version">
+        <id name="sfeBatchRecordsHistPk" type="long">
             <column name="SFE_BATCH_RECORDS_HIST_PK" precision="10" scale="0" />
             <generator class="native">
                 <param name="sequence">SFE_BATCH_RECORDS_HIST_SEQ</param>
@@ -24,7 +24,7 @@
         <property name="revision" type="long">
             <column name="REVISION" precision="10" scale="0" not-null="true" />
         </property>
-        <property name="quantity" type="long">
+        <property name="quantity" type="java.lang.Long">
             <column name="QUANTITY" precision="10" scale="0"/>
         </property>
         <property name="status" type="string">
@@ -36,37 +36,37 @@
         <property name="snsn" type="long">
             <column name="SNSN" precision="10" scale="0" not-null="true" />
         </property>
-  </class>
-  
-  <database-object>
-    <create>
-      CREATE UNIQUE INDEX "SFE_BATCH_RECORDS_HIST_PK" ON "SFE_BATCH_RECORDS_HIST" ("SFE_BATCH_RECORDS_HIST_PK") 
-    </create>
-    <drop></drop>
-  </database-object>
-  
-  <database-object>
-    <create>
-      CREATE UNIQUE INDEX "SFEBATCHRECORDSHIST001" ON "SFE_BATCH_RECORDS_HIST" ("SNSN" , "BUSINESS_UNIT" , "BATCH_NUMBER", "REVISION") 
-    </create>
-    <drop></drop>
-  </database-object>
+    </class>
 
-  <database-object>
-    <create>
-      CREATE SEQUENCE  "SFE_BATCH_RECORDS_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
-    </create>
-    <drop></drop>
-    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
-  </database-object>
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "SFE_BATCH_RECORDS_HIST_PK" ON "SFE_BATCH_RECORDS_HIST" ("SFE_BATCH_RECORDS_HIST_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "SFEBATCHRECORDSHIST001" ON "SFE_BATCH_RECORDS_HIST" ("SNSN" , "BUSINESS_UNIT" , "BATCH_NUMBER", "REVISION")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "SFE_BATCH_RECORDS_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
 
 
-  <database-object>
-    <create>
-      CREATE OR REPLACE TRIGGER "SFE_BATCH_RECORDS_HIST_TRG" BEFORE INSERT ON SFE_BATCH_RECORDS_HIST FOR EACH ROW  WHEN ((NEW.SFE_BATCH_RECORDS_HIST_PK IS NULL) OR (NEW.SFE_BATCH_RECORDS_HIST_PK = 0)) BEGIN :NEW.SFE_BATCH_RECORDS_HIST_PK := SFE_BATCH_RECORDS_HIST_SEQ.NEXTVAL; END;
-    </create>
-    <drop></drop>
-    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
-  </database-object>
-  
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "SFE_BATCH_RECORDS_HIST_TRG" BEFORE INSERT ON SFE_BATCH_RECORDS_HIST FOR EACH ROW  WHEN ((NEW.SFE_BATCH_RECORDS_HIST_PK IS NULL) OR (NEW.SFE_BATCH_RECORDS_HIST_PK = 0)) BEGIN :NEW.SFE_BATCH_RECORDS_HIST_PK := SFE_BATCH_RECORDS_HIST_SEQ.NEXTVAL; END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
 </hibernate-mapping>

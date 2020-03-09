@@ -1,4 +1,4 @@
-// LINT_TAG EBEE79E76BAE9D154D4963A0A77E75A488212B638B795490FAE60C1FEE57EAC5
+// LINT_TAG 8A9C01DA8BD091D80712EC8D2F6DFF726A026C9B41E2F11328EA7A30D122A11B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -188,6 +188,13 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String catalogText;
     private String toolLimitationComments;
     private String storageType;
+
+
+    //is call from Interface - Agent variable
+    private boolean fromInterface = false;
+    private Date hostLastImportDate;
+    private String hostMrpType;
+    private String hostOrganization;
 
     /**
      * @return the toolNum
@@ -1923,4 +1930,36 @@ public class GtMasterRequestDTO extends BaseDTO {
         this.storageType = storageType;
     }
 
+
+    public boolean isFromInterface() {
+        return fromInterface;
+    }
+
+    public void setFromInterface(boolean fromInterface) {
+        this.fromInterface = fromInterface;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
 }

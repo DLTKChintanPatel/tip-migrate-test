@@ -1,4 +1,4 @@
-// LINT_TAG BDDD52F16FF6DD9DED68E89D4F34A4C1FE9D1F45946FBBBC67BDCD3B641B7913
+// LINT_TAG 4682E7435F73F5A1ED5448A63EE34E18FF57D7C897668AECFD9A37F379C6BA95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
+import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
@@ -821,6 +822,8 @@ public class InterfaceDAO {
                 return GtCalRecord.class;
             case "SNConfig":
                 return SnUpperLevel.class;
+            case "Gage":
+                return StgGageMaster.class;
             default:
                 return null;
         }
@@ -864,6 +867,8 @@ public class InterfaceDAO {
                 return "TOOL_NUM";
             case "SNConfig":
                 return "ULSN";
+            case "Gage":
+                return "TOOL_NUM";
             default:
                 return null;
         }
@@ -962,6 +967,10 @@ public class InterfaceDAO {
                     ignoredColumns.add("GT_CAL_RECORD_PK");
                     ignoredColumns.add("COMM_REF_NUM");
                     break;
+                case "Gage":
+                    ignoredColumns.add("STG_GAGE_MASTER_PK");
+                    ignoredColumns.add("COMM_REF_NUM");
+                    break;
                 default:
                     break;
             }
@@ -1004,7 +1013,7 @@ public class InterfaceDAO {
             };
             if(boundType.equalsIgnoreCase("in")) {
                 excludedStatuses.add("A");
-                predicates.add(root.get("rStatus").in(excludedStatuses).not());
+                predicates.add(root.get(rStatusField).in(excludedStatuses).not());
             } else if(boundType.equalsIgnoreCase("out")) {
                 excludedStatuses.add("R");
                 predicates.add(root.get("transtat").in(excludedStatuses).not());

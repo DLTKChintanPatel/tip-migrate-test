@@ -1,4 +1,4 @@
-// LINT_TAG 8EB4EB8D838B8DDA35E52E89A322736B978492EF75DB6C9A19C0FDEF9413D9D0
+// LINT_TAG B6B711403FCD36C1FD4998A8079F897C5CF9786F44DF8BDA9B61780F8DF61059
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3151,7 +3151,7 @@ public class ReceivingInspectionService {
 
         if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPoNumber())) {
             validationType = ValidationType.fromString(riSetup.getPoNumberValidate());
-            String usePoLine = ("O".equals(rec.getIitype()) && "F".equals(riSetup.getReqPoLineNumSi())) ? "F" : "T";
+            String usePoLine = ((rec.getIitype() == null) || ("O".equals(rec.getIitype()) && "F".equals(riSetup.getReqPoLineNumSi()))) ? "F" : "T";
             resultPair = validationService.validatePO(session, rec.getPoNumber(), rec.getLineNumber(), rec.getReleaseNum(), businessUnit, usePoLine, validationType);
             addThisFailure(fails, resultPair, validationType, "poNumber", warningsAccepted);
         }
@@ -5766,7 +5766,7 @@ public class ReceivingInspectionService {
         List<Long> riTransToUpdate = new ArrayList<>();
         //Non-serialized
         if(transactList == null || transactList.isEmpty()) {
-            if("T".equals(bu.getSendOnlyCompletedReceiver())) { 
+            if("F".equals(bu.getSendOnlyCompletedReceiver())) {
                 //send the difference only
                 if(!isNull(oldRecord.getQtyAccepted())) {
                     riRecordQtyAccepted = riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
@@ -5992,8 +5992,11 @@ public class ReceivingInspectionService {
                 gHostTransDisp.setSystemLot(riTransact.getSystemLot());
                 gHostTransDisp.setArdNumber(riTransact.getArdNumber());
                 gHostTransDisp.setHostOrderNumber(riTransact.getHostOrderNumber());
+                if(!isNullorEmpty(riTransact.getBeginningSn())) {
+                    gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
+                }
                 //gHostTransDisp.setInspId(riRecord.getRisn());
-                gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
+                //gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
                 if(isDeltekInterface) {
                 if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
                         gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
@@ -6027,6 +6030,7 @@ public class ReceivingInspectionService {
         gHostTrans.setModuleCode( "RI" );
         gHostTrans.setQaOrderNumber( riRecord.getReceiverNum() );
         gHostTrans.setOperationCode( riRecord.getCurrentOperation() );
+        gHostTrans.setLineNumber(riRecord.getLineNumber());
         gHostTrans.setReceiptLine(null);
 //        gHostTrans.setStepOrderSub( riRecord.getStepOrderSub() );
         gHostTrans.setOpControlInspection( "F" );

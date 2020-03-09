@@ -1264,7 +1264,12 @@ public class LookupService {
     
     public FindFormAssetNumberResponseDTO findAssetNumberList(FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
-        List<String> assetFamilyList = Arrays.asList(request.getToolFamily().split(";"));
+        List<String> assetFamilyList;
+        if (!isNull(request.getToolFamily())) {
+            assetFamilyList = Arrays.asList(request.getToolFamily().split(";"));
+        } else {
+            assetFamilyList = new ArrayList<>();
+        }
         if(isNull(request.getIsForTransfer()) || !request.getIsForTransfer()){
             response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A", assetFamilyList));
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 2ABF45DF81E7E4DA107CC8938B20C9BA17A3AB8D3409CD32E3A07B871E9A61F9
+// LINT_TAG 3D249B4E59B2F7EAD816F9ED5EC8A733A6C79AA611A7A40DC2887FF9B693105B
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -344,7 +344,9 @@ public final class EnumTypes {
         HOSTTOQA ("HOSTTOQA"),
         QATOHOST ("QATOHOST"),
         REPORTS ("REPORTS"),
-        CRONS ("CRONS");
+        CRONS ("CRONS"),
+        MSDAXTOQA ("MSDAXTOQA"),
+        QATOMSDAX ("QATOMSDAX");
 
         private final String value;
         private INTERFACE_TYPE(String value) {
@@ -451,8 +453,10 @@ public final class EnumTypes {
         NONCONFORMANCE ("NC"),
         SPECIFIC_CRITERIA("SpecificCriteria"),
         GT_CALIBRATION ("GtCalibration"),
+	    SN_ASSING_OUT ("SNAssignOut"),
         SN_CONFIG ("SNConfig"),
-        MANUFACTURING("Manufacturing");
+        MANUFACTURING("Manufacturing"),
+        GT_MASTER ("Gage");
         private final String value;
 
         private static final Map<String, BACKGROUND_AGENT> ENUM_MAP;
@@ -686,5 +690,20 @@ public final class EnumTypes {
         ERROR,
         WARNING,
         SUCCESS,
+    };
+
+    public static enum DELTEK_OUTBOUND_OBJECT_TRANS_TYPE {
+        SELECT ("SELECT"),
+        UPDATE ("UPDATE"),
+        DELETE ("DELETE"),
+        INSERT ("INSERT");
+
+        private final String value;
+        private DELTEK_OUTBOUND_OBJECT_TRANS_TYPE(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
     };
 }

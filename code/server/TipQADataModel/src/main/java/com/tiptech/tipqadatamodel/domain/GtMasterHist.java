@@ -1,4 +1,4 @@
-// LINT_TAG BBEBA45BF6A59C6C6D6903B72131A528C48303952A2FED430411FAD3AB34A12A
+// LINT_TAG 810D68126C1085A351ED27D9613A660F43B2DE3316D388D54C4FB9C956B79D56
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -175,6 +175,11 @@ public class GtMasterHist  extends DomainBase {
      private Long priority;
      private Long gtMasterPk;
      private String storageType;
+
+    //Agent Fields
+    private Date hostLastImportDate;
+    private String hostMrpType;
+    private String hostOrganization;
 
     public GtMasterHist() {
     }
@@ -1159,7 +1164,29 @@ public class GtMasterHist  extends DomainBase {
         this.storageType = StorageType;
     }
 
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
 
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
 }
 
 
