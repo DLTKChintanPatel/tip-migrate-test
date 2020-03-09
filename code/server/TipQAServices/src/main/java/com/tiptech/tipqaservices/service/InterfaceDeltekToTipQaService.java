@@ -1,4 +1,4 @@
-// LINT_TAG 13D3C0464A1A7453F44D2F5CD88369AC71096085B1F585F81EACDF2A701CB758
+// LINT_TAG 9FE77DA7E10FD641D16E76F2C257914A904EA7F0EB12D8547031BF7BC9B713A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -992,7 +992,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         if("T".equals(gBusinessUnit.getAutoCreateConfiguration()) && "T".equals(itemMaster.getConfigurationRequired())) {
                             intSnTransTmp.setCreateConfiguration("T");
                         } else {
-                            //flase
+                           intSnTransTmp.setCreateConfiguration("F");
                         }
                         businessUnitDAO.saveOrUpdateObject(intSnTransTmp);
                         hostRecordDate = (Date) queryResult[3];
