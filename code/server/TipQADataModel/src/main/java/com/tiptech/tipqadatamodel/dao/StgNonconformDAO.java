@@ -1,4 +1,4 @@
-// LINT_TAG 74E9F5A4564E71975A8C9CDFC51CC9AD9A83040B54A9805A679E6F89BAB363C7
+// LINT_TAG ED5D27E9251C16FF858D8A02BA2183E170A83D8554795A5B70842105637193A4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
@@ -128,7 +128,7 @@ public class StgNonconformDAO extends BaseDAO{
         sb.append("SELECT * FROM STG_NC_SERIAL INS \n");
         sb.append("INNER JOIN STG_NC_DETAIL IND  \n");
         sb.append("ON IND.DETAIL_ID = INS.DETAIL_ID  \n");
-        sb.append("AND IND.HEADER_ID in (:headerId) ");
+        sb.append("AND IND.HEADER_ID in (:headerIds) ");
 
         NativeQuery<StgNcSerial> query = session.createNativeQuery(sb.toString(), StgNcSerial.class);
         query.setParameterList("headerIds", headerIds);
