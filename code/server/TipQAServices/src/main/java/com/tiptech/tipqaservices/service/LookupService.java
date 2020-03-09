@@ -245,6 +245,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.util.*;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author Dhaivat
@@ -1264,11 +1271,13 @@ public class LookupService {
     
     public FindFormAssetNumberResponseDTO findAssetNumberList(FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
-        List<String> assetFamilyList = Arrays.asList(request.getToolFamily().split(";"));
-        if(isNull(request.getIsForTransfer()) || !request.getIsForTransfer()){
+        if(isNull(request.getIsForTransfer()) || !request.getIsForTransfer()) {
+            List<String> assetFamilyList = new ArrayList<>();
+            if (!StringHelper.isNullorEmpty(request.getToolFamily())) {
+                assetFamilyList = Arrays.asList(request.getToolFamily().split(";"));
+            }
             response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A", assetFamilyList));
-        }
-        else{
+        } else {
             List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
             response.setTransactionList(gtToolUseDAO.getGtToolUseForTranferIn(request.getToolNum(), request.getBusinessUnit(), request.getGtype(), request.getStockRoom(), buList, request.getRequestingEmployee()));
         }
