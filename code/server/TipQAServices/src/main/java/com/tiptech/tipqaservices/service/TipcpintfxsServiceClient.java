@@ -1,4 +1,4 @@
-// LINT_TAG C531C9B2092B39DEADF0354E71567FE0013D1B38DB55CC8EEC43827421DC56B1
+// LINT_TAG D90CD71DEFCADDA068DA99E820B5251F4E80BCB34818B611B577B53C70B5D011
 package com.tiptech.tipqaservices.service;
 
 import com.ibm.icu.text.SimpleDateFormat;
@@ -10,12 +10,15 @@ import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Tipqapcmcomp;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.TipqapcmcompResponse;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Tipqapcmmomnt;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.TipqapcmmomntResponse;
+import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Rcvinspdispupdate;
+import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.RcvinspdispupdateResponse;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Vendapproval;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.VendapprovalResponse;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Tipqaasl;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.TipqaaslResponse;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Tipqapcminsp;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.TipqapcminspResponse;
+import com.tiptech.tipqaservices.dto.RcminspInsphdrQcinspections;
 import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -101,6 +104,26 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
                 deltekOptions.wSTokenPassword);
         if(vendaResponse != null) {
             response = new TipcpintfxsServiceClientBaseResponseDTO(vendaResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        }
+        return response;
+    }
+
+    public TipcpintfxsServiceClientBaseResponseDTO updateReceiverOut(RcminspInsphdrQcinspections inspections, String companyId, AgentInfoDTO agentInfo) {
+        TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
+        Rcvinspdispupdate request = new Rcvinspdispupdate();
+        QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
+        request.setCompanyId(companyId);
+        request.setSystemName(deltekOptions.deltekSystem);
+
+        request.setDocument(processXMLStringForDocumentOfRcvinspdispupdate(inspections));
+        log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
+        RcvinspdispupdateResponse soapResponse = (RcvinspdispupdateResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+                request,
+                marshaller,
+                deltekOptions.wSTokenUsername,
+                deltekOptions.wSTokenPassword);
+        if(soapResponse != null) {
+            response = new TipcpintfxsServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
         return response;
     }
@@ -351,6 +374,14 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
                 + "   </tipqapcmmomnt>";
         xml = xml.replaceAll("%MO_ID_VALUE%", workOrder == null ? "" : workOrder);
         xml = xml.replaceAll("%SERIAL_ID_VALUE%", serialId == null ? "" : serialId);
+        return xml;
+    }
+
+    private String processXMLStringForDocumentOfRcvinspdispupdate(RcminspInsphdrQcinspections inspections) {
+        String xml = "<?xml version=\"1.0\"?>\n"
+                + "<rcvinspdispupdate xmlns=\"http://www.deltek.com/enterprise/integration/rcvinspdispupdate\">"
+                + inspections.getXmlString()
+                + "</rcvinspdispupdate>";
         return xml;
     }
 }

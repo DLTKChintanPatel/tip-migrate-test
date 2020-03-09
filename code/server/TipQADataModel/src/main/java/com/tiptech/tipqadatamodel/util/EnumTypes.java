@@ -1,4 +1,4 @@
-// LINT_TAG 7EF586D02F6858A3B3E3022BE9BB2D04A48DBFFA0CF71B49B5806D089FC63A28
+// LINT_TAG 9F2D07640CCBF598EF2B80B676D36844E42474A53E38FFE4D7E8C3808693F08D
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -690,5 +690,20 @@ public final class EnumTypes {
         ERROR,
         WARNING,
         SUCCESS,
+    };
+
+    public static enum DELTEK_OUTBOUND_OBJECT_TRANS_TYPE {
+        SELECT ("SELECT"),
+        UPDATE ("UPDATE"),
+        DELETE ("DELETE"),
+        INSERT ("INSERT");
+
+        private final String value;
+        private DELTEK_OUTBOUND_OBJECT_TRANS_TYPE(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
     };
 }
