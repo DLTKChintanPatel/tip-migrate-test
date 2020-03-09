@@ -1,4 +1,4 @@
-// LINT_TAG 88B19D16041A4A49F07BD19DF76701F7CBB78657465E5A5DE44A6A26739D185D
+// LINT_TAG 37DB91BD14B3DF91CB7A00B236ECDA92DAF6A83A79EE86193E08F84AA19BF8DD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1216,7 +1216,7 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             let message = "";
                             data.data.operationListModifiedNotApproved.forEach(row => {
-                                let rowMessage = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
+                                let rowMessage = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE;
                                 rowMessage = rowMessage.replace('%step%', row.operationStep);
                                 rowMessage = rowMessage.replace('%wo%', selectedWorkOrderData.workOrder);
                                 rowMessage = rowMessage.replace('%loginid%', row.loginId);
