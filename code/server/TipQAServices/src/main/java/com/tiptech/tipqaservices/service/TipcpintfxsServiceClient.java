@@ -1,4 +1,4 @@
-// LINT_TAG 736FF0E6CBC09230B3AFB9773906F1956B5BB794822A9604633EBE997C865DDC
+// LINT_TAG 85A64642E44C0C879A798504B425992BE80BA517E59BEB14AAF40739C93D3B00
 package com.tiptech.tipqaservices.service;
 
 import com.ibm.icu.text.SimpleDateFormat;
@@ -152,8 +152,8 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
                 + "       </MMMVEND_ITEMVEND_DTL>"
                 + "   </tipqaasl>";
         xml = xml.replaceAll("%ITEM_ID_VALUE%", itemId);
-        xml = xml.replaceAll("%ITEM_RVSN_ID_VALUE%", itemRvsnId);
-        xml = xml.replaceAll("%PREF_VEND_CD_VALUE%", prefVendCdValue);
+        xml = xml.replaceAll("%ITEM_RVSN_ID_VALUE%", itemRvsnId == null ? "" : itemRvsnId);
+        xml = xml.replaceAll("%PREF_VEND_CD_VALUE%", prefVendCdValue == null ? "" : prefVendCdValue);
         xml = xml.replaceAll("%VEND_ID_VALUE%", vendId);
         xml = xml.replaceAll("%TRANS_TYPE_VALUE%", transType);
         return xml;
