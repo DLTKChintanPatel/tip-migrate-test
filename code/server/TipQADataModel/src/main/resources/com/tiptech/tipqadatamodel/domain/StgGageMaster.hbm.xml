@@ -109,7 +109,7 @@
     <property name="environmentNum" type="string">
         <column name="ENVIRONMENT_NUM" length="7"/>
     </property>
-    <property name="toolNumCost" type="java.lang.Long">
+    <property name="toolNumCost" type="big_decimal">
         <column name="TOOL_NUM_COST" precision="15" scale="4"/>
     </property>
     <property name="rangeNum" type="string">

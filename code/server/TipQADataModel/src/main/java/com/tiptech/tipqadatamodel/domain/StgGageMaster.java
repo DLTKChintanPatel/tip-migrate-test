@@ -1,12 +1,12 @@
-// LINT_TAG CD796B30531453EDCC0CFDC8395D3A29E7066938F40C912A438CA6F0FB499974
+// LINT_TAG F4CBF892EAF969CDD30A87B141FB1E4504804F7B9882C602D3C46D51930FFCA1
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.domain.StgMasterBase;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class StgGageMaster extends StgMasterBase {
@@ -51,7 +51,7 @@ public class StgGageMaster extends StgMasterBase {
     private Date lastActivityDate;
     private String calStandard;
     private String environmentNum;
-    private Long toolNumCost;
+    private BigDecimal toolNumCost;
     private String rangeNum;
     private String useAsTstStation;
     @JsonSerialize(using = JsonDateSerializer.class)
@@ -344,11 +344,11 @@ public class StgGageMaster extends StgMasterBase {
         this.environmentNum = environmentNum;
     }
 
-    public Long getToolNumCost() {
+    public BigDecimal getToolNumCost() {
         return toolNumCost;
     }
 
-    public void setToolNumCost(Long toolNumCost) {
+    public void setToolNumCost(BigDecimal toolNumCost) {
         this.toolNumCost = toolNumCost;
     }
 
