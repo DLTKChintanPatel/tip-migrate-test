@@ -1,4 +1,4 @@
-// LINT_TAG 4859AAC9A0551E46012A7DB7460D5EDCDF64CFF083F259639F4A40529AD95005
+// LINT_TAG E12CA850003C5288BB9ACBA6DB1462D9C0DF3C11FD72EE9B6CB8A3AEB4007AB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -972,9 +972,6 @@ public class GageAndToolService {
                 newGtMaster.setToolNumRev(new Long(1));
                 newGtMaster.setGtStatusCode(isNullorEmpty(newGtMaster.getGtStatusCode())? "NEW" : newGtMaster.getGtStatusCode());
                 newGtMaster.setStatusCodeLogin(loginid);
-                newGtMaster.setHostLastImportDate(req.getHostLastImportDate());
-                newGtMaster.setHostMrpType(req.getHostMrpType());
-                newGtMaster.setHostOrganization(req.getHostOrganization());
                 newGtMaster.setStatusCodeDate(now);
                 boolean updateGtType = this.generateToolNumber(newGtMaster, gtType);
                 if(isNullorEmpty(newGtMaster.getToolNum())) {
@@ -1023,9 +1020,6 @@ public class GageAndToolService {
                         gtMaster.setStatusCodeLogin(loginid);
                         gtMaster.setStatusCodeDate(now);
                     }
-                    gtMaster.setHostLastImportDate(req.getHostLastImportDate());
-                    gtMaster.setHostMrpType(req.getHostMrpType());
-                    gtMaster.setHostOrganization(req.getHostOrganization());
                     this.updateMemoText(req, gtMaster);
                     if(!isNullorEmpty(gtMaster.getRecalcCalDue()) && "T".equals(gtMaster.getRecalcCalDue()) && gtMaster.getRecalcCalStatusDate() == null) {
                         gtMaster.setRecalcCalStatusDate(now);
