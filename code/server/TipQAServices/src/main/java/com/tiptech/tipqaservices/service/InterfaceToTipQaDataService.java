@@ -1,4 +1,4 @@
-// LINT_TAG 56E59E273D30A8831A3729EE7AC8D0F23B74F745E0B8210CE7CEE3853BD1290F
+// LINT_TAG 9CAB040CE984B04BF2886CCFFA60FCED9BE937845401806B0FE7032F3BC704F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7084,6 +7084,7 @@ public class InterfaceToTipQaDataService {
             applyOverwriteSettings(logId, agentInfo, stgGageRecord, agentGageItem, agentGageItem.isIsNew(), new HashMap<>(), null);
         }
         else{
+            //Apply Overwrite Settings function cannot copy into DTO, So copying into domain variable
             applyOverwriteSettings(logId, agentInfo, stgGageRecord, existingRecord, agentGageItem.isIsNew(), new HashMap<>(), null);
             copyProperties(existingRecord, agentGageItem);
         }
