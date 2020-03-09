@@ -1,4 +1,4 @@
-// LINT_TAG D0E252146A4F6EB7C9BD041A9F8F068BA1EE6B1844A42F3389DE4F423741FB68
+// LINT_TAG 1C18BFF908E62AD3B380397681ADB27EF17F3F91D01DEF702E90093B7876AC0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1700,7 +1700,7 @@ public class BusinessUnitHelperDAO {
         long interfaceOptionsPk = this.insertAgentOptions(session, "deltekoutbound", conn, creationDate);
         
         String[] agentType= 
-        {"Operation", "VendorApproval", "ReceiverOut", "ASLOut", "Manufacturing"};
+        {"Operation", "VendorApproval", "ReceiverOut", "ASLOut", "Manufacturing", "SNAssignOut"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
