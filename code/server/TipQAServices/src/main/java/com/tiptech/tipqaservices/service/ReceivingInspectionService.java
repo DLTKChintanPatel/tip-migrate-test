@@ -1,4 +1,4 @@
-// LINT_TAG 199D025F7D105D37E7F5A0A09E4F712334C8D0E008055CC3D58AE175FFB81421
+// LINT_TAG 8493E3ABA3F8F840FA98917D54BD084EA4169D442C559D61D1ABAFC709D17528
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5992,6 +5992,9 @@ public class ReceivingInspectionService {
                 gHostTransDisp.setSystemLot(riTransact.getSystemLot());
                 gHostTransDisp.setArdNumber(riTransact.getArdNumber());
                 gHostTransDisp.setHostOrderNumber(riTransact.getHostOrderNumber());
+                if(!isNullorEmpty(riTransact.getBeginningSn())) {
+                    gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
+                }
                 //gHostTransDisp.setInspId(riRecord.getRisn());
                 //gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
                 if(isDeltekInterface) {
@@ -6027,6 +6030,7 @@ public class ReceivingInspectionService {
         gHostTrans.setModuleCode( "RI" );
         gHostTrans.setQaOrderNumber( riRecord.getReceiverNum() );
         gHostTrans.setOperationCode( riRecord.getCurrentOperation() );
+        gHostTrans.setLineNumber(riRecord.getLineNumber());
         gHostTrans.setReceiptLine(null);
 //        gHostTrans.setStepOrderSub( riRecord.getStepOrderSub() );
         gHostTrans.setOpControlInspection( "F" );
