@@ -10,7 +10,7 @@ var ritc;
 
 class RITraceabilityController extends ReceivingInspectionController {
     constructor(RITraceabilityService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile) {
-        super("RITraceability", RITraceabilityService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
+        super("RITraceability", RITraceabilityService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, false);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
