@@ -1,4 +1,4 @@
-// LINT_TAG A97033005A5BCB60CB18AF703AC1415488F66EECF0A2B613293CF98BB6362642
+// LINT_TAG 8EF20F6726DA64911056DE735589D5C6A2940C125AA590FBB7150E0A0E3CBBBE
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -11,8 +11,10 @@ import java.util.List;
 public class SaveMaterialAllocationRequestDTO extends BaseRequestDTO{
     private List<ImMaterialAllocation> materialAllocationList;
     private List<MaterialExpirSupOverride> materialExpirSupOverrides;
-    private BigDecimal transactionQuantity;
+    private BigDecimal workingQty;
     private boolean continueClicked;
+    private String partNumber;
+    private List<String> serialNumbers;
 
     public void setMaterialAllocationList(List<ImMaterialAllocation> materialAllocationList) {
         this.materialAllocationList = materialAllocationList;
@@ -30,19 +32,35 @@ public class SaveMaterialAllocationRequestDTO extends BaseRequestDTO{
         this.materialExpirSupOverrides = materialExpirSupOverrides;
     }
 
-    public void setTransactionQuantity(BigDecimal transactionQuantity) {
-        this.transactionQuantity = transactionQuantity;
-    }
-
-    public BigDecimal getTransactionQuantity() {
-        return transactionQuantity;
-    }
-
     public void setContinueClicked(boolean continueClicked) {
         this.continueClicked = continueClicked;
     }
 
     public boolean isContinueClicked() {
         return continueClicked;
+    }
+
+    public BigDecimal getWorkingQty() {
+        return workingQty;
+    }
+
+    public void setWorkingQty(BigDecimal workingQty) {
+        this.workingQty = workingQty;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public List<String> getSerialNumbers() {
+        return serialNumbers;
+    }
+
+    public void setSerialNumbers(List<String> serialNumbers) {
+        this.serialNumbers = serialNumbers;
     }
 }

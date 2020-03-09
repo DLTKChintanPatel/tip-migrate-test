@@ -1,4 +1,4 @@
-// LINT_TAG 788CA2A864A99E42D5E1FF122F9B1A7E5C80C3471058D7705ED43D67BF279650
+// LINT_TAG DC373E2ADF2602BC3F2EDB2FC5CE9D8AACF565B5DDEB975D6DEC80D032BBCE9E
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -51,6 +51,7 @@ public class MaterialAllocationDTO {
     //Additional Fields
     private boolean showSelfLifeExpirationWarning;
     private long selfLifeExpirationHours;
+    private BigDecimal llQuantity;
     
     public MaterialAllocationDTO() {
         
@@ -80,5 +81,7 @@ public class MaterialAllocationDTO {
         this.remainingCoolerMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
         this.suppressMatAllocToHost = element[i] != null ? ((String)element[i]) : "F";
+        i++;
+        this.llQuantity = (BigDecimal)element[i++];
     }
 }

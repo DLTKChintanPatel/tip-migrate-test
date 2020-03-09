@@ -9731,4 +9731,10 @@ THE_WORKING_QUANTITY_CAN_NOT_BE_ZERO = The Working Quantity cannot be zero
 APPLY_CHANGES_AS_REVISION = Apply changes as revision.
 CONNECTION_SUCCESS_TO_SOAP = Connection Success to Soap
 UNABLE_TO_CONNECT_TO_SOAP = Unable to connect to soap
-
+WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY = The Working Quantity cannot be greater than the Work Order Quantity
+WORKING_QTY_CANNOT_BE_ZERO = The Working Quantity cannot be zero
+WO_QTY = Work Order Quantity
+QTY_PER_ASSEMBLY = Quantity per Assembly
+TOTAL_WO_QTY_REQUIRED = Total W/O Quantity Required
+TOTAL_QTY_TO_ALLOCATE = Total Quantity to Allocate
+TOTAL_QTY_TO_ALLOCATE_CANNOT_BE_ZERO = The Total Quantity to Allocate cannot be zero
