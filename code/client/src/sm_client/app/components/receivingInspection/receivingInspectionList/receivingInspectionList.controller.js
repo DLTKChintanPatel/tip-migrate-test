@@ -281,6 +281,137 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
         riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
     }
+
+    canReProcessForAutomation() {
+        return (this.userData.businessUnitObj && this.userData.businessUnitObj.autoProcessRiSrcClose == 'T')
+    }
+
+    reprocessForAutomation() {
+        let dataGrid = getGridInstance(this.receivingInspectionGridContainer);
+        if (dataGrid) {
+            let receiverList = [];
+            let selectedRows = dataGrid.getSelectedRowKeys();
+            if (selectedRows && selectedRows.length > 0) {
+                for (let i = 0;i < selectedRows.length ; i++) {
+                    receiverList.push(selectedRows[i].receiverNum);
+                }
+            }
+            let params = {
+                "inspectionList": receiverList,
+                "businessUnit":   this.userData.businessUnit
+            };
+            this.receivingInspectionListService.reProcessForAutomation(params).then(data => {
+                $log.info("getRIIdent results: ", data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.automatedReceivers || data.notAutomatedReceiver) {
+                    let message = "";
+                    let automatedReceivers = data.automatedReceivers;
+                    if (!this.objectIsEmpty(automatedReceivers)) {
+                        message = message + this.vari[0].RECEIVER_AUTOMATED_USING_MATCHING_SOURCE_INSPECTION + "\n";
+                        for (let receiverNum in automatedReceivers) {
+                            let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_MATCHING_SOURCE_INSPECTION.replace( "%2%", automatedReceivers[receiverNum] ) + "\n";
+                            message += tempMsg;
+                        }
+                        message += "\n";
+                    }
+
+                    let notAutomatedReceiver = data.notAutomatedReceiver;
+                    if (!this.objectIsEmpty(notAutomatedReceiver)) {
+                        message = message + this.vari[0].FOLLOWING_RECEIVER_DID_NOT_AUTOMATE + "\n";
+                        for (let receiverNum in notAutomatedReceiver) {
+                            let tempMsg = receiverNum + ": " + this.getAutomationValidationError(notAutomatedReceiver[receiverNum]) + "\n";
+                            message += tempMsg;
+                        }
+                    }
+
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK && !this.objectIsEmpty(automatedReceivers)) {
+                            //Change the status in the List or requery
+                            this.loadRIListGrid(this.savedQuery);
+                        }
+                    });
+                } else {
+                    //Change the status in the List or requery
+                    this.loadRIListGrid(this.savedQuery);
+                }
+            });
+        }
+    }
+
+    getAutomationValidationError(message) {
+        let errors;
+        let isJson = true;
+        let self = this;
+        try {
+            errors = JSON.parse(message);
+        } catch (e) {
+            isJson = false;
+        }
+        if (message.indexOf("exception") >= 0 || !isJson) {
+            let messageToReturn = null;
+            if (this.vari[0][message]) {
+                messageToReturn = this.vari[0][message];
+            } else {
+                messageToReturn = message;
+            }
+            return messageToReturn;
+        } else {
+            this.validData = true;
+            this.domain.savedDataConfirmMsgs = [];
+            this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+
+            let str = "";
+            let errorMsg = "";
+            let ekey = "";
+            let dkey = "";
+
+            Object.keys(errors).forEach(key => {
+                let valType = errors[key][0];
+                if (valType == 'V' || valType == 'N') {
+                    self.validData = false;
+                    ekey = errors[key][1];
+                    str = self.vari[0][ekey];
+                    dkey = key;
+                    if (str) {
+                        if (self.vari[0][dkey]) {
+                            errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        } else {
+                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => self.vari[0][part]).join(', ')) + '\n');
+                        }
+                    } else {
+                        errorMsg += `${ekey}\n`.replace("%1%", self.vari[0][dkey]);
+                    }
+                } else {
+                    ekey = errors[key][1];
+                    let pair = [ key, ekey ];
+                    self.domain.savedDataConfirmMsgs.push(pair);
+                }
+            });
+
+            if (!this.validData) {
+                // If there are Errors, user cannot continue.
+                this.domain.savedDataConfirmMsgs = [];
+                return errorMsg;
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.domain.savedDataConfirmMsgs && this.domain.savedDataConfirmMsgs.length > 0) {
+                    let key = this.domain.savedDataConfirmMsgs[0][0];
+                    let ekey = this.domain.savedDataConfirmMsgs[0][1];
+                    let dkey = key;
+                    let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
+                    let createWarningMessage;
+                    if (this.vari[0][ekey]) {
+                        createWarningMessage = this.vari[0][ekey];
+                    } else {
+                        createWarningMessage = ekey ? ekey : 'undefined';
+                    }
+                    createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
+                    return createWarningMessage;
+                }
+            }
+        }
+    }
 }
 
 export default ReceivingInspectionListController;
