@@ -1,4 +1,4 @@
-// LINT_TAG BDBBEFB76BEFC7F63A23A6590DAF89953CB2C71C83437EA180FFAC8C6A5DAB73
+// LINT_TAG 3283CEF1727449E61F6AA27BEC337E86804F7FFAFC60FD3A82D3FCC7422EC9C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -586,7 +586,7 @@ public class InterfaceService {
                 columnsSet2 = getAgentMaintenanceGridColumns(StgCustomerSites.class,"customerSites");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
-                if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.equals(hostMrpType)) {
+                if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
                     columnsSet3 = getAgentMaintenanceGridColumns(StgCustomerSiteContacts.class, "customerSiteContacts");
                     classes.add(columnsSet3);
                 }
