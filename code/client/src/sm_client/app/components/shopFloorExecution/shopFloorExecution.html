@@ -1023,16 +1023,16 @@
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.objectIsEmpty(vm.currentSelectedBatch) || vm.currentSelectedBatch.status == 'C'" ng-click="vm.snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.disableSelectSerialOp()" ng-click="vm.snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.objectIsEmpty(vm.currentSelectedBatch) || vm.currentSelectedBatch.status == 'C'" ng-click="vm.snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.disableSelectSerialOp()" ng-click="vm.snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.objectIsEmpty(vm.currentSelectedBatch) || vm.currentSelectedBatch.status == 'C'" ng-click="vm.snCompletionRight()"> <i class="fa fa-angle-right"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.disableSelectSerialOp()" ng-click="vm.snCompletionRight()"> <i class="fa fa-angle-right"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.objectIsEmpty(vm.currentSelectedBatch) || vm.currentSelectedBatch.status == 'C'" ng-click="vm.snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled = "vm.disableSelectSerialOp()" ng-click="vm.snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
                         </div>
                     </div>
                     <div class="col-sm-5">
@@ -1165,7 +1165,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.nonSerializedCompleteClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.completePartialModalClickOK(false)">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
