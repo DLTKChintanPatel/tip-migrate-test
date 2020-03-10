@@ -1,4 +1,4 @@
-// LINT_TAG 1121403D40CDE4C4768CB3540B2BB87DAE3419A8B7D5347A5E7F7B01B0D7B24D
+// LINT_TAG 9E6D61952AFE5B7E1F7B680D9367093A0B030A73B4C2AB6221FF805338F4996E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -711,6 +711,10 @@ public class InterfaceService {
                 classes.add(columnsSet2);
                 classes.add(columnsSet3);
                 break;
+            case "Manufacturing":
+                columnsSet1 = getAgentMaintenanceGridColumns(GHostTrans.class,"gHostTransManufacturing");
+                classes.add(columnsSet1);
+                break;
             default:
                 break;
         }
@@ -1262,6 +1266,59 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "gHostTransManufacturing":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("GHostTransPk");
+                        add("hostOrderNumber");
+                        add("qtyMrb");
+                        add("location");
+                        add("inspId");
+                        add("inspBy");
+                        add("ncsn");
+                        add("partRevision");
+                        add("hostPoKey");
+                        add("lineNumber");
+                        add("useInvtAbbrv");
+                        add("locationAccept");
+                        add("locationMrb");
+                        add("locationReject");
+                        add("reasonCdReject");
+                        add("reasonCdScrap");
+                        add("qtyDestroyed");
+                        add("ardNumber");
+                        add("hostInspId");
+                        add("origLotQty");
+                        add("autoReceivedMethod");
+                        add("ncSummary");
+                        add("ncnumber");
+                        add("hostQtyRejected");
+                        add("hostQtyScrap");
+                        add("hostQtyMrb");
+                        add("hostQtyDestroyed");
+                        add("costpointQcInspectId");
+                        add("ncReferenceDoc");
+                        add("receiptLine");
+                        add("opControlInspection");
+                        add("opControlManufacturing");
+                        add("opControlOsp");
+                        add("paymentDisp");
+                        add("locationScrap");
+                        add("locationDit");
+                        add("holdStatus");
+                        add("mfgCageCode");
+                        add("inspOrigin");
+                        add("locationAcceptBin");
+                        add("locationRejectBin");
+                        add("locationMrbBin");
+                        add("locationScrapBin");
+                        add("locationDitBin");
+                        add("taskId");
+                        add("projectId");
+                        add("locatorId");
+                    }
+                };
+                break;
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1678,6 +1735,17 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "gHostTransManufacturing":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("qaOrderNumber");
+                        add("transId");
+                        add("businessUnit");
+                        add("errorMsg");
+                        add("moduleCode");
+                    }
+                };
+                break;
             default:
                 nonEditableColumns = new ArrayList();
                 break;
@@ -2014,6 +2082,10 @@ public class InterfaceService {
                     List<StgGageMaster> stgGageMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGageMaster.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setStgGageMasterData(stgGageMasterData);
                     break;
+                case "Manufacturing":
+                    gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE");
+                    gridResults.setgHostTransData(gHostTransData);
+                    break;
                 default:
                     break;
             }
@@ -2134,6 +2206,11 @@ public class InterfaceService {
                     break;
                 case "Gage":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgGageMasterData());
+                    break;
+                case "Manufacturing":
+                    if (req.getSavedOrUpdatedObj().getgHostTransData() != null) {
+                        objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
+                    }
                     break;
                 default:
                     break;
