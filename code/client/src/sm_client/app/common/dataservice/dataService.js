@@ -1,4 +1,4 @@
-// LINT_TAG EE8FDF45ACD294518E550B1044FA49022BCBBC9B694FE8C76148E16D3F6D0D61
+// LINT_TAG BABF9A7FF675A9758FB39AFA525BF84854A3280E55BC77B23B955F6D466EC48B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4743,6 +4743,10 @@ class DataService {
     // Ri First Article Inspection
     queryRiFai(params) {
         return this.doPut('ri/queryRiFai', params);
+    }
+
+    reProcessForAutomation(params) {
+        return this.doPut('ri/reprocessForAutomation', params);
     }
 
     // getIpSetup() {

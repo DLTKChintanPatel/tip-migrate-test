@@ -34,8 +34,13 @@
             </div>
         </div>
     </div>
+    <div class="row" ng-if="vm.canReProcessForAutomation()" style="margin-bottom:-20px;">
+        <div class="pull-right" id="purchasingDetail" style="margin-top:5px">
+            <button class="btn btn-sm btn-primary" type="button" ng-click="vm.reprocessForAutomation()" ng-attr-title="{{vm.vari[0].RE_PROCESS_FOR_AUTOMATION}}">{{vm.vari[0].RE_PROCESS_FOR_AUTOMATION}}</button>
+        </div>
+    </div>
     <div id="" class="white-bk">
-        <div id="QueryParentId" class="white-bk">
+        <div id="QueryParentId">
             <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>
         </div>
         <!-- <div id="SISurveyResultsParentId" class="white-bk"></div>
