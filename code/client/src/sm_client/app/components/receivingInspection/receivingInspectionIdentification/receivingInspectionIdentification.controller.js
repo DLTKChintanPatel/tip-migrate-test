@@ -1,4 +1,4 @@
-// LINT_TAG 31AD90B941259D3770E736898D1524B1A26D582C15DF228E3BBAE0883EDF65DF
+// LINT_TAG 87DD5FAD673E9145AA08CB61FB610D5E2DC0E7A56D14D2DE12742B42D83B2ED0
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -190,6 +190,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     setTypeCodes() {
         let self = this;
+        if(!self.domain.riSetup.riSetupPk) {
+            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+        }
         if (self.domain.lookUpUIElementById) {
             self.domain.lookUpUIElementById.siteCode.isLocked = self.domain.riSetup.lockSiteCode == 'T' ? true : false;
             self.domain.lookUpUIElementById.poNumber.isLocked = self.domain.riSetup.lockPoFld == 'T' ? true : false;
@@ -1165,7 +1168,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "drilldownClickEventName": "startedByDrillDownOpen"
             },
             {
-                "id":                      "dateSourceInspDue",
+                "id":                      "srcDateInserted",
                 "elementType":             "input",
                 "displayLabelID":          "DATE_SOURCE_INSERTED",
                 "isVisible":               true,
@@ -1174,7 +1177,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               255,
-                "bindValue":               "dateSourceInspDue",
+                "bindValue":               "srcDateInserted",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,

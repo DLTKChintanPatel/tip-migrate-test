@@ -1,4 +1,4 @@
-// LINT_TAG 9515496E80A5E027AE3E9A34FBC2E01FAF351FB3266F10A39B58EB6C76C095F4
+// LINT_TAG E27E5E6FD42D560E516732359863D8BEC506EA49E6E3E3232D674E2AEEB04F31
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -1000,7 +1000,24 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
-
+            {
+                "id":                      "srcRmainQtyAcpt",
+                "elementType":             "number",
+                "displayLabelID":          "REMAINING_QUANTITY_ACCEPTED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":               255,
+                "bindValue":               "srcRmainQtyAcpt",
+                "ngChangeEventName":       "valueChanged",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
             {
                 "id":                      "stepOrder",
                 "elementType":             "input",

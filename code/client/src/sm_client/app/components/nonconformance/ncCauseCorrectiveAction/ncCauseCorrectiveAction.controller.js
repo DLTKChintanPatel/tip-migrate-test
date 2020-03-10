@@ -1,4 +1,4 @@
-// LINT_TAG 448284AA4B977260B2FC7030A8529A32C4CD83294A3E534C6F8AA6694F927DFE
+// LINT_TAG 62FC6B9F41B994BDC44E4069D26BE2239D143961002625E95999E943D36A7373
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1407,6 +1407,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessNcCause' ).modal( 'show' );
+    }
+
+    cancleDisable() {
+        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' ; 
+        return isDisable;
     }
 }
 

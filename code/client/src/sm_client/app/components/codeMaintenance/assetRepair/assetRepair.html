@@ -10,9 +10,9 @@
                 <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="vm.domain.recordEdited" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
+                <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
                     ng-click="vm.createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.currentSelectedRecord == null || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit"
+                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly || vm.domain.currentSelectedRecord == null || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit"
                     ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)"
                     ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>

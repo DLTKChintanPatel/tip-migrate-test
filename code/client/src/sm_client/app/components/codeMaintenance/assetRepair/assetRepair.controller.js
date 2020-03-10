@@ -1,4 +1,4 @@
-// LINT_TAG E731F393C25BFF56BE65B26682997E9F23BECA347667098C5EE55E161ED8472A
+// LINT_TAG C5AA18C8A4CE014C6A7972B7A884638BFDC2989C220F9C59EB5058A36AB9E92B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -20,7 +20,9 @@ class AssetRepairController extends CodeMaintenanceController {
 
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        } 
+        } else {
+            this.domain.viewOnly = true;
+        }
 
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {

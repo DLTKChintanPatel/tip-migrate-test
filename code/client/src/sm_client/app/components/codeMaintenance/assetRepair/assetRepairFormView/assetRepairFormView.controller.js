@@ -1,4 +1,4 @@
-// LINT_TAG 2EFCF868F86171C263179178FE95EB0EC9F7E9B0F6B1762BD43BA720FCA0106
+// LINT_TAG A11AC04236FD4CDB0AB7930A836ABB0F1918C614095DE6826BE67B531A28ACF4
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -45,7 +45,7 @@ class assetRepairFormViewController extends AssetRepairController {
         }
 
         this.commentAttachmentSetting = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.domain.viewOnly,
             "moduleType":          "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,

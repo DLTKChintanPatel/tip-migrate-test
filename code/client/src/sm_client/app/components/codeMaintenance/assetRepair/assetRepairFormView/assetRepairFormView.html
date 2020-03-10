@@ -3,7 +3,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
-                    <input type="text" ng-change="vm.recordEdited()" maxlength="32" class="form-control" ng-model="vm.record.toolNum" ng-disabled="vm.domain.newRecord != true" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openToolNumberFindForm()" ng-disabled="vm.DisToolNum" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-change="vm.recordEdited()" maxlength="32" class="form-control" ng-model="vm.record.toolNum" ng-disabled="vm.domain.newRecord != true || vm.domain.viewOnly" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openToolNumberFindForm()" ng-if="vm.domain.newRecord != false " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
@@ -17,7 +17,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                    <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.workOrder" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.record.workOrder" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindForm()"  ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     <!-- <select class="form-control" ng-model="vm.record.workOrder" capitalize="true"><option></option></select><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
                 </div>
             </div>
@@ -26,7 +26,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                        <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.purchaseOrder" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.record.purchaseOrder" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPoNumberFindForm()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -34,7 +34,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_STARTED}}">{{vm.vari[0].DATE_REPAIR_STARTED}}</label>
-                    <input type="date" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairStartDate" >
+                    <input type="date" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.record.repairStartDate" >
                 </div>
             </div>
         </div>
@@ -42,7 +42,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_HOURS}}">{{vm.vari[0].REPAIR_HOURS}}</label>
-                    <input type="text" ng-change="vm.recordEdited()"  maxlength="4" class="form-control" ng-model="vm.record.repairHrs" id="repairHrs" name="repairHrs" autocomplete="off">
+                    <input type="text" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly" maxlength="4" class="form-control" ng-model="vm.record.repairHrs" id="repairHrs" name="repairHrs" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -50,7 +50,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_COMPLETED}}">{{vm.vari[0].DATE_REPAIR_COMPLETED}}</label>
-                    <input type="date" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairEndDate" >
+                    <input type="date" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.record.repairEndDate" >
                 </div>
             </div>
         </div>
@@ -58,7 +58,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_COST}}">{{vm.vari[0].REPAIR_COST}}</label>
-                    <input type="number" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairCost" id="repairCost">
+                    <input type="number" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.record.repairCost" id="repairCost">
                 </div>
             </div>
         </div>
@@ -67,13 +67,13 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_CODE}}">{{vm.vari[0].REPAIR_CODE}}</label>
                     <!-- <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairCode" id="repairCode" name="repairCode" autocomplete="off"> -->
-                    <select ng-model="vm.record.repairCode" class="form-control" ng-options="key as value for (key, value) in vm.domain.repairCodeListFormatted" ng-change="vm.recordEdited()"></select>
+                    <select ng-model="vm.record.repairCode" class="form-control" ng-disabled="vm.domain.viewOnly" ng-options="key as value for (key, value) in vm.domain.repairCodeListFormatted" ng-change="vm.recordEdited()"></select>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACED_BY_ASSET_NUMBER}}">{{vm.vari[0].REPLACED_BY_ASSET_NUMBER}}</label>
-                        <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.replaceByToolNum" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-disabled="vm.domain.viewOnly" ng-model="vm.record.replaceByToolNum" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
         </div>
@@ -81,7 +81,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                    <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.loginid" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-disabled="vm.domain.viewOnly" ng-model="vm.record.loginid" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -89,7 +89,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIRED_BY}}">{{vm.vari[0].REPAIRED_BY}}</label>
-                    <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairedBy" id="repairedBy" name="repairedBy" autocomplete="off">
+                    <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-disabled="vm.domain.viewOnly" ng-model="vm.record.repairedBy" id="repairedBy" name="repairedBy" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -121,7 +121,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
-                        <input type="text" ng-change="vm.recordEdited()" ng-disabled="true" class="form-control" ng-model="vm.record.categoryCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCaCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" ng-change="vm.recordEdited()" ng-disabled="true" class="form-control" ng-model="vm.record.categoryCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCaCategoryFindForm()" ng-disabled="true" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -131,7 +131,7 @@
                 <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" id="editCompleteDate" class="ng-pristine ng-untouched ng-valid ng-empty"
-                            ng-disabled="" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.ncRequired"
+                            ng-disabled="vm.domain.viewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.ncRequired"
                             ng-change="vm.recordEdited()" />
                         <!-- <input type="checkbox" ng-model="vm.record.waitingAudit"/> -->
                         <label>{{vm.vari[0].NON_CONFERENCE_REQUIRED}}</label>
@@ -140,7 +140,7 @@
                 <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" id="editCompleteDate" class="ng-pristine ng-untouched ng-valid ng-empty"
-                            ng-disabled="" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.replaceAction"
+                            ng-disabled="vm.domain.viewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.replaceAction"
                             ng-change="vm.recordEdited()" />
                         <!-- <input type="checkbox" ng-model="vm.record.waitingAudit"/> -->
                         <label>{{vm.vari[0].REPLACEMENT_ACTION}}</label>

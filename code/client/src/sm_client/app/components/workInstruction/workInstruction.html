@@ -17,13 +17,13 @@
                     <div ng-hide="vm.domain.workInstructions.queryType == 'routing'" class="col-sm-12  has-feedback">
                         <label>{{vm.vari[0].WORK_ORDER}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType == 'routing'" list="workOrderMRUList" ng-model="vm.domain.workInstructions.header.workOrder" capitalize="true" name="none" autocomplete="off"/>
-                            <datalist id="workOrderMRUList">
+                            <input type="text" class="form-control input" ng-disabled="true" list="workOrderMRUList" ng-model="vm.domain.workInstructions.header.workOrder" capitalize="true" name="none" autocomplete="off"/>
+                            <!-- <datalist id="workOrderMRUList">
                                 <option ng-repeat="workOrderMRUData in vm.workOrderMRUValues" value="{{workOrderMRUData}}"></option>
                             </datalist>
-                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-disabled="vm.domain.workInstructions.queryType == 'routing'" ng-click="vm.openWorkOrderFindForm()">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-if="vm.domain.workInstructions.header.approvalStatus == 'NEW'" ng-click="vm.openWorkOrderFindForm()">
                                 <i class="fa fa-ellipsis-v" />
-                            </span>
+                            </span> -->
                         </div>
                     </div>
                     <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="col-sm-12  has-feedback">

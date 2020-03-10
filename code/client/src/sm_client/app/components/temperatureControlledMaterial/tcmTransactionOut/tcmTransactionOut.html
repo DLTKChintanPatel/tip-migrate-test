@@ -82,7 +82,7 @@
             <label class="ng-binding">{{vm.vari[0].INVENTORY_STATUS}}</label><span>
                 <font color="red">*</font>
             </span>
-            <select class="form-control" ng-change="vm.inventoryStatusChanged()"
+            <select class="form-control required-field" ng-change="vm.inventoryStatusChanged()"
                 ng-options="type for type in vm.inventoryStatusList"
                 ng-model="vm.currentRecord.inventoryStatus"
                 ng-disabled="vm.screenReadOnly === true">

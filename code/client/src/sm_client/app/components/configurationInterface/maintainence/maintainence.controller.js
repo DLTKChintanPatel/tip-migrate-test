@@ -1,4 +1,4 @@
-// LINT_TAG CBBED977B4D788A2B26F3869AD4D6AC2638869E3B2C26F2C4A7A2FAED4A9DC5B
+// LINT_TAG C1F86B143EBDDBE919ADE0C53E23E95C73590F0C5007BB0EA2C20F8A052F3C1E
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -91,7 +91,11 @@ class maintainenceController extends configurationInterface {
             filteredStatuses.push('E');
         }
         if (this.showSentRecords) {
-            filteredStatuses.push('C');
+            if (this.queryData.agentType === "SNAssign") {
+                filteredStatuses.push('D');
+            } else {
+                filteredStatuses.push('C');
+            }
         }
         let params = {
             "agentType":        this.queryData ? this.queryData.agentType : "",
@@ -178,6 +182,9 @@ class maintainenceController extends configurationInterface {
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgRouteCodeData ? agentGridData.stgRouteCodeData : [];
                 break;
+            case "SNAssign":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.intSnTransStampData ? agentGridData.intSnTransStampData : [];
+                break;
             case "Vendor":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgVendorData ? agentGridData.stgVendorData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgVendorSitesData ? agentGridData.stgVendorSitesData : [];
@@ -192,7 +199,6 @@ class maintainenceController extends configurationInterface {
                 break;
             case "ASLOut":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorPartStatusData ? agentGridData.gHostVendorPartStatusData : [];
-                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.gHostVendorCommodityStatusData ? agentGridData.gHostVendorCommodityStatusData : [];
                 break;
             case "ReceiverOut":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
@@ -228,6 +234,14 @@ class maintainenceController extends configurationInterface {
                 break;
             case "SNConfig":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnConfigData ? agentGridData.stgSnConfigData : [];
+                break;
+            case "NC":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgNcHeaderData || [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgNcDetailData || [];
+                this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgNcSerialData || [];
+                break;
+            case "Gage":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGageMasterData ? agentGridData.stgGageMasterData : [];
                 break;
             default:
                 break;
@@ -525,6 +539,15 @@ class maintainenceController extends configurationInterface {
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].REPAIR_ORDER;
                 break;
+            case "SNAssign":
+                agent = {
+                    "grid": "snAssign"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].SN_TRANS_STAMP;
+                break;
             case "Routing":
                 agent = {
                     "grid": "operation"
@@ -606,13 +629,6 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].VENDOR_PART_STATUS;
-                agent = {
-                    "grid": "vendorCommodityStatus"
-                };
-                this.agentGrids.push(agent);
-                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
-                this.arrayOfGridColumns[agent.grid] = [];
-                this.gridLabel[agent.grid] = this.vari[0].VENDOR_COMMODITY_STATUS;
                 break;
             case "ReceiverOut":
                 agent = {
@@ -676,7 +692,6 @@ class maintainenceController extends configurationInterface {
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GT_CAL_RECORD;
                 break;
-                 break;
             case "SNConfig":
                 agent = {
                     "grid": "snConfig"
@@ -685,6 +700,38 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].SN_CONFIG;
+                break;
+            case "NC":
+                agent = {
+                    "grid": "ncHeader"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].HEADER;
+                agent = {
+                    "grid": "ncDetail"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].DETAIL;
+                agent = {
+                    "grid": "ncSerial"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].SERIAL_NUMBER;
+                break;
+            case "Gage":
+                agent = {
+                    "grid": "gage"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].GAGE;
                 break;
             default:
                 break;
@@ -799,6 +846,9 @@ class maintainenceController extends configurationInterface {
                 saveRequest.stgOperationData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgRouteCodeData = toBeSavedOrUpdatedRows[1];
                 break;
+            case "SNAssign":
+                saveRequest.intSnTransStampData = toBeSavedOrUpdatedRows[0];
+                break;
             case "Vendor":
                 saveRequest.stgVendorData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgVendorSitesData = toBeSavedOrUpdatedRows[1];
@@ -812,7 +862,6 @@ class maintainenceController extends configurationInterface {
                 break;
             case "ASLOut":
                 saveRequest.gHostVendorPartStatusData = toBeSavedOrUpdatedRows[0];
-                saveRequest.gHostVendorCommodityStatusData = toBeSavedOrUpdatedRows[1];
                 break;
             case "ReceiverOut":
                 saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
@@ -840,6 +889,14 @@ class maintainenceController extends configurationInterface {
                 break;
             case "SNConfig":
                 saveRequest.stgSnConfigData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "NC":
+                saveRequest.stgNcHeaderData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgNcDetailData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgNcSerialData = toBeSavedOrUpdatedRows[2];
+                break;
+            case "Gage":
+                saveRequest.stgGageMasterData = toBeSavedOrUpdatedRows[0];
                 break;
             default:
                 break;
@@ -873,7 +930,10 @@ class maintainenceController extends configurationInterface {
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
             if (rows && rows.length > 0) {
                 rows.forEach(row => {
-                    if ((row.rStatus && row.rStatus == 'E') || (row.transtat && row.transtat == 'E')) {
+                    if ((row.rStatus && row.rStatus == 'E') ||
+                        (row.transtat && row.transtat == 'E') ||
+                        (row.rstatus && row.rstatus == 'E')
+                    ) {
                         disableFlag = false;
                     }
                 });
@@ -892,7 +952,9 @@ class maintainenceController extends configurationInterface {
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
             if (rows && rows.length > 0) {
                 rows.forEach(row => {
-                    if ((row.rStatus && row.rStatus == 'E') || (row.transtat && row.transtat == 'E')) {
+                    if ((row.rStatus && row.rStatus == 'E') ||
+                        (row.transtat && row.transtat == 'E') ||
+                        (row.rstatus && row.rstatus == 'E')) {
                         disableFlag = false;
                     }
                 });
