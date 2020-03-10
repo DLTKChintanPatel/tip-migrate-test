@@ -1,4 +1,4 @@
-// LINT_TAG 23BE72EE3EDEF9680A65685F4785327A83764F56F1869F5A14EB392863F07364
+// LINT_TAG 915EE7747F8C06C5745E39F7BCAB8E209FDC504387068625F20C22EA5067B010
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -649,7 +649,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
         sql.append("       IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, ");
         sql.append("       IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, ");
-        sql.append("       IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST ");
+        sql.append("       IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST, ");
+        sql.append("       SN_BOM_LOWER.LL_QUANTITY ");
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
@@ -672,6 +673,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       LEFT JOIN TCM_INV_STAT TCM_INV_STAT ");
         sql.append("       ON (TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS ");
         sql.append("       AND TCM_INV_STAT.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
+        sql.append("       LEFT JOIN SN_BOM_LOWER SN_BOM_LOWER ");
+        sql.append("       ON (SN_BOM_LOWER.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("       AND SN_BOM_LOWER.LL_PART_NUMBER = TCM_INVENTORY.PART_NUMBER) ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
 
         Session session = sessionFactory.getCurrentSession();

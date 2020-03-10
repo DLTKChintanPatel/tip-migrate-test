@@ -1,4 +1,4 @@
-// LINT_TAG 5DA6EF4BF2E9B9877DE02709A3EDCA08139C7D2F2F4AB548DF805849C2BF03
+// LINT_TAG 6C7837BF6D05228E6E2ECD7B8D6FA7C6F111A92A2BE1955B692CA4FD5FCEF228
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,6 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
-import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
@@ -49,6 +48,7 @@ import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.PoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
@@ -66,6 +66,7 @@ import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChType;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -85,6 +86,7 @@ import com.tiptech.tipqadatamodel.domain.GModelNumber;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -100,8 +102,6 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
-import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.dto.AuditFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
@@ -166,65 +166,62 @@ import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
+import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
+import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
+import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.ComplaintFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.ComplaintFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
-import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormAltItemResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormAssetNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormBinLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormCauseCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormCountryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormCountryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormDmNumberResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormDmTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.FindFormDmTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormIpCommonCriteriaResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormLoginIdResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormModelNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormNCResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormRouteCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
-import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
-import com.tiptech.tipqaservices.dto.FindSupplierRecordDataDTO;
-import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
-import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
-import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
-import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
-import com.tiptech.tipqaservices.dto.FindFormLoginIdResponseDTO;
-import com.tiptech.tipqaservices.dto.FindFormModelNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormSerialAssignResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormSkillLevelResponseDTO;
-import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
-
 import com.tiptech.tipqaservices.dto.FindFormWarehouseResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
 import com.tiptech.tipqaservices.dto.FindManufacturerResponseDTO;
 import com.tiptech.tipqaservices.dto.FindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
+import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindStandardTextResponseDTO;
+import com.tiptech.tipqaservices.dto.FindSupplierRecordDataDTO;
+import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
+import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormRequestDTO;
-import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormResponseDTO;
-import com.tiptech.tipqaservices.dto.ComplaintFindFormRequestDTO;
-import com.tiptech.tipqaservices.dto.ComplaintFindFormResponseDTO;
-import com.tiptech.tipqaservices.dto.FindFormAssetNumberResponseDTO;
-import com.tiptech.tipqaservices.dto.FindFormDmNumberResponseDTO;
-import com.tiptech.tipqaservices.dto.FindFormDmTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.FindFormDmTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
-import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListResponseDTO;
-import com.tiptech.tipqaservices.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormResponseDTO;
@@ -234,16 +231,22 @@ import com.tiptech.tipqaservices.dto.TmCourseTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.TmCourseTemplateListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
-
-import java.util.*;
-
-import static java.util.Objects.isNull;
-import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -255,7 +258,7 @@ public class LookupService {
 
     @Autowired
     private BinLocationDAO binLocationDAO;
-    
+
     @Autowired
     ItemDAO itemDao;
 
@@ -264,10 +267,10 @@ public class LookupService {
 
     @Autowired
     private ExportLicenseService exportLicenseSvc;
-    
+
     @Autowired
     BusinessUnitDAO businessUnitDAO;
-    
+
     @Autowired
     private GVendorDAO gVendorDAO;
 
@@ -370,72 +373,72 @@ public class LookupService {
 
     @Autowired
     private CountryCodeDAO countryCodeDAO;
-    
+
     @Autowired
     private SecurityDAO securityDAO;
-    
+
     @Autowired
     private AccessControlDAO accessControlDAO;
-    
+
     @Autowired
     private RecordLockingDAO recordLockingDAO;
-    
+
     @Autowired
     private SubscriptionDAO subscriptionDAO;
-        
+
     @Autowired
     private MemoService memoService;
-    
+
     @Autowired
     private GClauseCodeDAO gClauseCodeDAO;
-    
+
     @Autowired
     private ChSourceDAO chSourceDAO;
 
     @Autowired
     private GComplaintCodeDAO gComplaintCodeDAO;
-    
+
     @Autowired
     private ComplaintHandlingDAO complaintHandlingDAO;
-    
+
     @Autowired
     private ChTypeDAO chTypeDAO;
-    
+
     @Autowired
     private TmCodeMaintDAO tmCodeMaintDAO;
-    
+
     @Autowired
     private DMDocumentDAO dmDocumentDao;
-    
+
     @Autowired
     private TmPersonnelDAO tmPersonnelDAO;
-    
+
     @Autowired
     private AuditDAO auditDAO;
-    
+
     @Autowired
     private GtMasterDAO gtMasterDAO;
-    
+
     @Autowired
     private GWorkOrderOperationStepsDAO gWorkOrderOperationStepsDAO;
-    
+
     @Autowired
     private GLocationCodeDAO gLocationCodeDAO;
-    
+
     @Autowired
     private SerialService serialService;
-    
+
     @Autowired
     private GtToolUseDAO gtToolUseDAO;
-    
+
     @Autowired
     private GSetupDAO gSetupDAO;
-    
+
     @Autowired
     private GApprovalClassDAO gApprovalClassDAO;
-    
+
     final static Logger logger = LogManager.getLogger(LookupService.class);
-    
+
     public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
         FindFormBinLocationResponseDTO response = new FindFormBinLocationResponseDTO();
         String businessUnit = userInfo.getBusinessUnit();
@@ -446,7 +449,7 @@ public class LookupService {
             binLocCode = req.getBinLocationCode();
             binLocDesc = req.getBinLocationCodeDesc();
         }
-        
+
         if(!isNullorEmpty(req.getLocationCode())){
             GLocationCodes locationCode = gLocationCodeDAO.getLocationCode(req.getLocationCode(), buList);
             if(locationCode != null && "T".equals(locationCode.getUseLocToBinLocRel())){
@@ -461,10 +464,10 @@ public class LookupService {
                 return response;
             }
         }
-        
+
         List<BinLocationDTO> temp = binLocationDAO.getBinLocations(binLocCode, binLocDesc, buList);
         response.setList(temp);
-        
+
         return response;
     }
 
@@ -495,7 +498,7 @@ public class LookupService {
                 if (item.getPartNumber().equals(itemExt.getPartNumber()) && item.getBusinessUnit().equals(itemExt.getBusinessUnit())) {
                     item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
                     item.setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
-		    break;
+                    break;
                 }
             }
             filteredItemMaster.add(item);
@@ -515,14 +518,14 @@ public class LookupService {
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
         buList.add(gBusinessUnit.getParentBu());
-        
+
         List<Object[]> supplierDataList = null;
         if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
             supplierDataList = gVendorDAO.findSiteManagedSuppliers(request, buList);
         } else {
             supplierDataList = gVendorDAO.findSuppliers(request, buList);
         }
-        
+
         List<FindSupplierRecordDataDTO> supplierList = new ArrayList<>();
         for (Object[] temp : supplierDataList) {
             FindSupplierRecordDataDTO supplierRecordData = new FindSupplierRecordDataDTO();
@@ -550,21 +553,21 @@ public class LookupService {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<AssigneeRecordDataDTO> assigneeList = new ArrayList<>();
         if (req.isIsSearchByPerson()) {
-            
-                List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByPerson(req);
-                for (Object[] personRecord : personList) {
-                    AssigneeRecordDataDTO assigneeData = new AssigneeRecordDataDTO();
-                    assigneeData.setDepartmentNumber((String) personRecord[0]);
-                    assigneeData.setDepartmentCode((String) personRecord[1]);
-                    assigneeData.setDepartmentName((String) personRecord[2]);
-                    assigneeData.setLoginId((String) personRecord[3]);
-                    assigneeData.setFirstName((String) personRecord[4]);
-                    assigneeData.setLastName((String) personRecord[5]);
-                    assigneeData.setTelephone((String) personRecord[6]);
-                    assigneeData.setEmail((String) personRecord[7]);
-                    assigneeData.setBusinessUnit((String) personRecord[8]);
-                    assigneeList.add(assigneeData);
-                }
+
+            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByPerson(req);
+            for (Object[] personRecord : personList) {
+                AssigneeRecordDataDTO assigneeData = new AssigneeRecordDataDTO();
+                assigneeData.setDepartmentNumber((String) personRecord[0]);
+                assigneeData.setDepartmentCode((String) personRecord[1]);
+                assigneeData.setDepartmentName((String) personRecord[2]);
+                assigneeData.setLoginId((String) personRecord[3]);
+                assigneeData.setFirstName((String) personRecord[4]);
+                assigneeData.setLastName((String) personRecord[5]);
+                assigneeData.setTelephone((String) personRecord[6]);
+                assigneeData.setEmail((String) personRecord[7]);
+                assigneeData.setBusinessUnit((String) personRecord[8]);
+                assigneeList.add(assigneeData);
+            }
         } else if (req.isIsSearchByApprGrp()) {
             getApprovalgroupList(businessUnitList, assigneeList, req);
         } else if (req.isIsSearchByEndUsePartModelNumber()) {
@@ -679,12 +682,12 @@ public class LookupService {
         } else {
             businessUnits.add(req.getBusinessUnit());
         }
-        
+
         List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdList(req, businessUnits);
         response.setLoginIdList(loginIdList);
         return response;
     }
-    
+
     public FindFormLoginIdResponseDTO getLoginIdDetailList(List<String> loginids) {
         FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();
         List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdDetailList(loginids);
@@ -946,7 +949,7 @@ public class LookupService {
         response.setSkillLevelList(skillLevelList);
         return response;
     }
-    
+
     public FindFormWarehouseResponseDTO getWarehouseList(FindFormWarehouseRequestDTO req) {
         FindFormWarehouseResponseDTO response = new FindFormWarehouseResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
@@ -972,7 +975,7 @@ public class LookupService {
         response.setCommonCriteriaList(commCritList);
         return response;
     }
-    
+
     public FindFormAmCommonCriteriaResponseDTO getAmCommonCriteriaList(FindFormCommonCriteriaRequestDTO req) {
         FindFormAmCommonCriteriaResponseDTO response = new FindFormAmCommonCriteriaResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -1002,17 +1005,17 @@ public class LookupService {
         OperationCodeQueryRequestDTO opRequest = new OperationCodeQueryRequestDTO();
 //        BeanUtils.copyProperties(opRequest, req);
         PropertyHelper.copyProperties(req, opRequest, PropertyHelper.getNullPropertyNames(req));
-        
+
         opRequest.setrStatus("A");
-        
+
         List<String> businessUnits = new ArrayList<>();
         if(!isNull(req.getOnlyLBURecord()) && req.getOnlyLBURecord() == true){
-             businessUnits.add(req.getBusinessUnit());
+            businessUnits.add(req.getBusinessUnit());
         }
         else{
             businessUnits.addAll(businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit()));
         }
-                
+
         //opRequest.setOpCodeList(new ArrayList<>());
         if(req.getFilterOpcodeFindForm().equals("T")){
             List<GWorkOrderOperationSteps> woOpList = routeCodeDAO.getOpCodesFromWo(req.getWorkOrder(), businessUnits);
@@ -1020,9 +1023,9 @@ public class LookupService {
                 opRequest.addOpCodeList(tempOp.getOperationCode());
             }
         }
-        
+
         List<GOperation> operations = operationDAO.getOperationCodeQueryResult(opRequest, businessUnits).getOperationCodeList();
-        
+
         if(!isNull(req.getNonUniqueOpcode()) && req.getNonUniqueOpcode()) {
             Map<String, GOperation> map = new HashMap<>();
             for(GOperation opRecord : operations) {
@@ -1030,7 +1033,7 @@ public class LookupService {
             }
             operations = new ArrayList<>(map.values());
         }
-        
+
         if(req.getAppliesToRouting() != null && "T".equals(req.getAppliesToRouting())){
             SnPwadmin snPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SnPwadmin.class);
             if (snPwadmin.getAllowLimitOpcodeConfigs().equals("F")) {
@@ -1044,12 +1047,12 @@ public class LookupService {
                 return response;
             }
         }
-        
+
         response.setOperationList(operations);
 
         return response;
     }
-    
+
     public FindStandardTextResponseDTO findStandardText(FindStandardTextRequestDTO req) {
         FindStandardTextResponseDTO response = new FindStandardTextResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
@@ -1125,7 +1128,7 @@ public class LookupService {
         response.setPartCriticalityList(partCriticalityList);
         return response;
     }
-    
+
     public FindFormCountryCodeListResponseDTO getCountryCodeList(FindFormCountryCodeListRequestDTO req) {
         FindFormCountryCodeListResponseDTO response = new FindFormCountryCodeListResponseDTO();
         List<GCountryCode> countryCodeList = countryCodeDAO.getCountryCodeList(req.getCountryCode(), req.getCountryName());
@@ -1156,13 +1159,13 @@ public class LookupService {
         response.setTaskCodeList(res);
         return response;
     }
-    
+
     public SecurityGroupFindFormResponseDTO getSecurityGroups(SecurityGroupFindFormRequestDTO request) {
         SecurityGroupFindFormResponseDTO securityGroupFindFormResponseDTO = new SecurityGroupFindFormResponseDTO();
         securityGroupFindFormResponseDTO.setSecurityGroupList(securityDAO.getSecurityGroups(request));
         return securityGroupFindFormResponseDTO;
     }
-    
+
     public PersonnelTitleFindFormResponseDTO getPersonnelTitles(PersonnelTitleFindFormRequestDTO request) {
         PersonnelTitleFindFormResponseDTO personnelTitleFindFormResponseDTO = new PersonnelTitleFindFormResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
@@ -1185,14 +1188,14 @@ public class LookupService {
                 request.getModuleCode(), request.getRecordLocked(), request.getLockedForOffline(), businessUnits));
         return recordLockFindFormResponseDTO;
     }
-    
+
     public SubscriptionIdentFindFormResponseDTO getSubscriptionIdents(SubscriptionIdentFindFormRequestDTO request) {
         SubscriptionIdentFindFormResponseDTO subscriptionIdentFindFormResponseDTO = new SubscriptionIdentFindFormResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         subscriptionIdentFindFormResponseDTO.setSubscriptionIdentList(subscriptionDAO.getSubscriptionIdents(request.getSubscriptionIdent(), request.getSubscriptionDesc(), "A", businessUnits));
         return subscriptionIdentFindFormResponseDTO;
     }
-    
+
     public SourceCodeFindFormResponseDTO getSourceCodes(SourceCodeFindFormRequestDTO request) {
         SourceCodeFindFormResponseDTO response = new SourceCodeFindFormResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
@@ -1206,7 +1209,7 @@ public class LookupService {
         response.setComplaintRecordList(gComplaintCodeDAO.getComplaintCodes(request.getComplaintCode(), request.getComplaintDesc(), "A", businessUnits));
         return response;
     }
-    
+
     public ComplaintFindFormResponseDTO getComplaintList(ComplaintFindFormRequestDTO request) {
         ComplaintFindFormResponseDTO response = new ComplaintFindFormResponseDTO();
         List<String> businessUnitList = new ArrayList<String>();
@@ -1221,14 +1224,14 @@ public class LookupService {
                 request.getProgramCode(), request.getBusinessUnit()));
         return response;
     }
-    
+
     public TmCourseTemplateListResponseDTO getTmCourseTemplateListForFindForm(TmCourseTemplateListRequestDTO request) {
         TmCourseTemplateListResponseDTO response = new TmCourseTemplateListResponseDTO();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setTmCourseTemplateList(tmCodeMaintDAO.getTmCourseTemplateList(request.getBusinessUnit(), request.getCourseId() , request.getCourseDesc(), null));
         return response;
     }
-    
+
     public FindFormDmNumberResponseDTO getDmNumberList(FindFormDmNumberRequestDTO request) {
         FindFormDmNumberResponseDTO response = new FindFormDmNumberResponseDTO();
         List<String> businessUnits = new ArrayList<>(1);
@@ -1237,21 +1240,21 @@ public class LookupService {
         response.setDmDocumentList(dmDocumentDao.getDmNumbersForFindForm(request, businessUnits, businessUnitsWithMBU));
         return response;
     }
-    
+
     public FindFormDmTypeResponseDTO getDmTypeList(FindFormDmTypeRequestDTO request) {
         FindFormDmTypeResponseDTO response = new FindFormDmTypeResponseDTO();
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setDmTypeList(dmDocumentDao.getDmTypeList(request.getDmTypeCode(), request.getTypeDesc(), businessUnitsWithMBU));
         return response;
     }
-    
+
     public PersonnelIdFindFormResponseListDTO getPersonnelIdListData(PersonnelIdFindFormRequestDTO request) {
         PersonnelIdFindFormResponseListDTO response = null;
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitsWithMBU, null, request.getLoginId(), request.getPersonnelId(), request.getFirstName(), request.getLastName(), request.getDeptNum(), request.getSupervisor(), request.getJobCode(), request.getInstructorType(), request.getSupplier(), request.getIgnoreFld());
         return response;
     }
-    
+
     public AuditFindFormResponseDTO getAuditListForFindForm(AuditFindFormRequestDTO request) {
         AuditFindFormResponseDTO response = new AuditFindFormResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
@@ -1261,20 +1264,23 @@ public class LookupService {
         response.setAuditList(auditDAO.getAuditListForFindForm(request, businessUnitList));
         return response;
     }
-    
+
     public FindFormAssetNumberResponseDTO findAssetNumberList(FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
-        List<String> assetFamilyList = Arrays.asList(request.getToolFamily().split(";"));
+
         if(isNull(request.getIsForTransfer()) || !request.getIsForTransfer()){
+            List<String> assetFamilyList = new ArrayList<>();
+            if (!isNullorEmpty(request.getToolFamily())) {
+                assetFamilyList = Arrays.asList(request.getToolFamily().split(";"));
+            }
             response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A", assetFamilyList));
-        }
-        else{
+        } else {
             List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
             response.setTransactionList(gtToolUseDAO.getGtToolUseForTranferIn(request.getToolNum(), request.getBusinessUnit(), request.getGtype(), request.getStockRoom(), buList, request.getRequestingEmployee()));
         }
         return response;
     }
-    
+
     public FindFormAssetNumberResponseDTO validateToolNumber(FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
         GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
@@ -1288,15 +1294,15 @@ public class LookupService {
         }
         return response;
     }
-    
+
     public GetGWorkOrderOperationStepsListResponseDTO getWorkOrderOperationStepsListFindForm(GetGWorkOrderOperationStepsListRequestDTO request){
         GetGWorkOrderOperationStepsListResponseDTO response = new GetGWorkOrderOperationStepsListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setOperationCodeList(gWorkOrderOperationStepsDAO.getWorkOrderOperationStepsList(request.getWorkOrder(), 
+        response.setOperationCodeList(gWorkOrderOperationStepsDAO.getWorkOrderOperationStepsList(request.getWorkOrder(),
                 request.getOperationCode(), request.getOperationDesc(), businessUnitList));
         return response;
     }
-    
+
     public FindFormSurveyApprovalListResponseDTO findSurveyApprovalList(FindFormSurveyApprovalListRequestDTO request){
         FindFormSurveyApprovalListResponseDTO response = new FindFormSurveyApprovalListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
