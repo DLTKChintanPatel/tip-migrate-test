@@ -1,4 +1,4 @@
-// LINT_TAG 2F423141DB6702E1B68B53DDC5BD40E3AE93E43A638A0331E671DF1CA31A8A90
+// LINT_TAG C1F86B143EBDDBE919ADE0C53E23E95C73590F0C5007BB0EA2C20F8A052F3C1E
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -199,7 +199,6 @@ class maintainenceController extends configurationInterface {
                 break;
             case "ASLOut":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorPartStatusData ? agentGridData.gHostVendorPartStatusData : [];
-                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.gHostVendorCommodityStatusData ? agentGridData.gHostVendorCommodityStatusData : [];
                 break;
             case "ReceiverOut":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
@@ -630,13 +629,6 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].VENDOR_PART_STATUS;
-                agent = {
-                    "grid": "vendorCommodityStatus"
-                };
-                this.agentGrids.push(agent);
-                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
-                this.arrayOfGridColumns[agent.grid] = [];
-                this.gridLabel[agent.grid] = this.vari[0].VENDOR_COMMODITY_STATUS;
                 break;
             case "ReceiverOut":
                 agent = {
@@ -870,7 +862,6 @@ class maintainenceController extends configurationInterface {
                 break;
             case "ASLOut":
                 saveRequest.gHostVendorPartStatusData = toBeSavedOrUpdatedRows[0];
-                saveRequest.gHostVendorCommodityStatusData = toBeSavedOrUpdatedRows[1];
                 break;
             case "ReceiverOut":
                 saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
