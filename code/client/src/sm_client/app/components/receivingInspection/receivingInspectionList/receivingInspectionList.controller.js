@@ -1,4 +1,4 @@
-// LINT_TAG 3C51D53AF07041747F33647E54BC63B0DE05D3759B52202437B75C9580D5E61
+// LINT_TAG 47CA2FA63E6F4F892678C7C866C3B12E71124D5661E231D00781BA88884D9EB4
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -283,7 +283,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     canReProcessForAutomation() {
-        return (this.userData.businessUnitObj && this.userData.businessUnitObj.autoProcessRiSrcClose == 'T')
+        return (this.userData.businessUnitObj && this.userData.businessUnitObj.autoProcessRiSrcClose == 'T');
     }
 
     reprocessForAutomation() {

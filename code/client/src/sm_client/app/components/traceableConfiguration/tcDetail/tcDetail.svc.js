@@ -2334,6 +2334,10 @@ class tcDetailService {
                         invalidFields += lang.INVENTORY_ITEM_NUMBER;
                         invalidFieldsArray.push( "INVENTORY_ITEM_NUMBER" );
                         break;
+                    case "ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL":
+                        invalidFields += lang.ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL;
+                        invalidFieldsArray.push( "INVENTORY_ITEM_NUMBER" );
+                        break;
                 }
                 if ( invalidFieldsArray.length > 0 ) {
                     return true;

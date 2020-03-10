@@ -8220,6 +8220,10 @@ class DataService {
         return this.doPut("tcm/getPnListByInventoryNumber", params);
     }
 
+    getLotCodeListByInventoryNumber(params) {
+        return this.doPut("tcm/getLotCodeListByInventoryNumber", params);
+    }
+
     getIpCriteriaReqToolList(params) {
         return this.doPut("ip/getIpCriteriaReqToolList", params);
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 796880768E1DA71999130880D8C6FF460690993EE0BB5626EB030C259F9CA1F6
+// LINT_TAG 871C32C6E43C6D99AC10F9A0BBA5B53418852CB24BC931E57B8DB3D0EBECD913
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -37,6 +37,10 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info("someDate:", someDate.toJSON());
         let nextDate = new Date(someDate.toJSON());
         $log.info("nextDate:", nextDate);
+
+        // Whether the Business Unit Interface Oracle parameter "Send Work Order Material Transactions to Oracle" is checked
+        this.sendWoMaterialTransactToOracle = false;
+
         if (this.domain.sfeClockState) {
             if (this.domain.sfeClockState.transactType == "O") {
                 this.clockOnActive = false;
@@ -2047,6 +2051,44 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     shopData() {
+        this.traceableItemOptions = [
+            {
+                "value": 'lotCode',
+                "label": this.getVariMessage('LOT_CODE')
+            },
+            {
+                "value": 'heatCode',
+                "label": this.getVariMessage('HEAT_CODE')
+            },
+            {
+                "value": 'dateCode',
+                "label": this.getVariMessage('DATE_CODE')
+            },
+            {
+                "value": 'traceCode',
+                "label": this.getVariMessage('TRACE_CODE')
+            },
+            {
+                "value": 'inventoryItemNumber',
+                "label": this.getVariMessage('INVENTORY_ITEM_NUMBER')
+            }
+        ];
+        this.traceableItemOptions.sort((a, b) => {
+            let labelA = a.label.toUpperCase();
+            let labelB = b.label.toUpperCase();
+            if (labelA > labelB) {
+                return 1;
+            } else if (labelA < labelB) {
+                return -1;
+            } else {
+                return 0;
+            }
+        });
+        if (this.sendWoMaterialTransactToOracle) {
+            this.traceableItemOptions = this.traceableItemOptions.filter(item => item.value != 'LOT' && item.value != 'INVENTORY_ITEM');
+        }
+        this.traceableItemSelected = null;
+        this.valueSelected = "";
         //Load Tool Usage Entry Data
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             this.loadShopRecordToolsData(true);
@@ -2098,7 +2140,21 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
         this.traceabilityEdited = false;
-        this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized);
+        if (!this.tcLowerLevelGridConfig) {
+            this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
+        } else {
+            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+            let columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, !this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
+            dataGrid.beginUpdate();
+            for (let column of columns) {
+                for (let field in column) {
+                    if (field != 'dataField') {
+                        dataGrid.columnOption(column.dataField, field, column[field]);
+                    }
+                }
+            }
+            dataGrid.endUpdate();
+        }
         this.materialExpirViewOverrideGridData = [];
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
         this.filterChange(this);
@@ -2107,6 +2163,81 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.timeLapseNonSerializedBatchSelectGridConfig = this.getTimeLapseNonSerializedBatchSelectGridConfig();
         }
+    }
+
+    applyValue () {
+        if (this.traceableItemSelected) {
+            if (this.traceableItemSelected == 'inventoryItemNumber') {
+                let params = {
+                    "inventoryItemNumber": this.valueSelected
+                };
+                this.dataService.findInventoryItemNumberList(params).then(result => result.data).then(data => {
+                    if (data.message) {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let inventoryList = data.inventoryList ? data.inventoryList : [];
+                        if (inventoryList.length > 0) {
+                            let pnList = inventoryList.map(item => item.partNumber);
+                            let lotCodeList = inventoryList.map(item => item.lotCode);
+                            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                            let rows = dataGrid.getSelectedRowsData();
+                            for (let row of rows) {
+                                if (pnList.indexOf(row.llPartNumber) == -1) {
+                                    this.domain.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    return;
+                                }
+                            }
+                            let found = false;
+                            for (let row of rows) {
+                                if (lotCodeList.indexOf(row.lotCode) != -1) {
+                                    found = true;
+                                    break;
+                                }
+                            }
+                            if (!found) {
+                                this.domain.messageDialogBoxService.show(this.getVariMessage('LOT_CODE_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                return;
+                            }
+                            this.applyInventoryItemNumber(inventoryList[0]);
+                        } else {
+                            this.domain.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    }
+                });
+            } else {
+                this.actuallyApplyValue();
+            }
+        }
+    }
+
+    actuallyApplyValue() {
+        this.domain.messageDialogBoxService.show(this.getVariMessage('ABOUT_TO_APPLY_TRACEABLE_ELEMENT_VALUE_TO_ALL_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                let rows = dataGrid.getSelectedRowsData();
+                for (let row of rows) {
+                    row[this.traceableItemSelected] = this.valueSelected;
+                    row.isModified = true;
+                    this.traceabilityEdited = true;
+                }
+            }
+        });
+    }
+
+    applyInventoryItemNumber(inventoryItem) {
+        this.domain.messageDialogBoxService.show(this.getVariMessage('ABOUT_TO_APPLY_TRACEABLE_ELEMENT_VALUE_TO_ALL_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                for (let row of rows) {
+                    row.inventoryItemNumber = this.valueSelected;
+                    row.lotCode = inventoryItem.lotCode;
+                    row.container = inventoryItem.container;
+                    row.shelfLifeExpirationDate = inventoryItem.shelfLifeExpirationDate;
+                    row.shelfLifeWipExpirationDate = inventoryItem.shelfLifeWipExpirationDate;
+                    row.isModified = true;
+                    this.traceabilityEdited = true;
+                }
+            }
+        });
     }
 
     loadPieceLevelDataCaptureGrid() {
@@ -6030,17 +6161,20 @@ class ShopFloorExecutionController extends ComponentController {
         return deferred.promise;
     }
 
-    getLowerLevelGridConfig(userCanEdit, isSerialized) {
+    getLowerLevelGridConfig(userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(self, userCanEdit, isSerialized);
+        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(self, userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked);
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
             "mode":          'cell',
             'allowUpdating': 'vm.gridcanedit'
         };
-        gridConfig.height = 440;
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+        gridConfig.height = 400;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length > 0) {
@@ -6287,12 +6421,14 @@ class ShopFloorExecutionController extends ComponentController {
     refreshTcGrid() {
         this.timeout( () => {
             let tcllGrid = getGridInstance(this.tcLowerLevelGridContainer);
-            tcllGrid.columnOption("ulSerialNumber", "visible", this.isSerialized);
-            tcllGrid.columnOption("ulLotCode", "visible", !this.isSerialized);
-            if (this.abortRefresh) {
-                this.abortRefresh = false;
-            } else {
-                tcllGrid.refresh();
+            if (tcllGrid) {
+                tcllGrid.columnOption("ulSerialNumber", "visible", this.isSerialized);
+                tcllGrid.columnOption("ulLotCode", "visible", !this.isSerialized);
+                if (this.abortRefresh) {
+                    this.abortRefresh = false;
+                } else {
+                    tcllGrid.refresh();
+                }
             }
         }, 0);
     }
@@ -8668,7 +8804,7 @@ class ShopFloorExecutionController extends ComponentController {
     machineFunction(element, url, params, index) {
         this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
             if (data.message) {
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.value || (params.testName && data[params.testName])) {
                     if (this.isInPollingMode

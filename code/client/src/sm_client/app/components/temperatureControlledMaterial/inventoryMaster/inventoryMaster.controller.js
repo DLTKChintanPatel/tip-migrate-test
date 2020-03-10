@@ -331,6 +331,10 @@ class InventoryMasterController extends ComponentController {
         if (typeof params.inventory.dateContainerOpened === 'object') {
             params.inventory.dateContainerOpened = self.dateToFrmtDate(params.inventory.dateContainerOpened);
         }
+
+        if (typeof params.inventory.lifeLimitExpDate === 'object') {
+            params.inventory.lifeLimitExpDate = self.dateToFrmtDate(params.inventory.lifeLimitExpDate);
+        }
     }
 
     getMemoText() {
@@ -513,7 +517,7 @@ class InventoryMasterController extends ComponentController {
         }
     }
 
-    saveRequalification() {
+    saveRequalification(checkCured = true, updateCured = false) {
         const self = this;
         const params = {
             "requalificationRecord": {
@@ -525,6 +529,8 @@ class InventoryMasterController extends ComponentController {
                 "currrentRemainingRoomMinutes":   self.domain.currentSelectedIM.remaininingRoomMinutes,
                 "newShelfLifeExpirationDate":     self.domain.newShelfLifeExpirationDate,
                 "newRemainingRoomMinutes":        self.domain.newRemainingRoomMinutes,
+                "newLifeLimitExpDate":            self.domain.newLifeLimitExpDate,
+                "currentLifeLimitExpDate":        self.domain.currentSelectedIM.lifeLimitExpDate,
                 "commentsMtsn":                   0,
                 "rStatus":                        'A',
                 "businessUnit":                   self.userData.businessUnit,
@@ -535,7 +541,9 @@ class InventoryMasterController extends ComponentController {
             "commentText":                   self.requalificationCommentText,
             "commentUpdated":                true,
             "businessUnit":                  self.userData.businessUnit,
-            "rStatus":                       'A'
+            "rStatus":                       'A',
+            "checkCured":                    checkCured,
+            "updateCured":                   updateCured
         };
 
         self.formatRequalificationRecord(params.requalificationRecord);
@@ -549,6 +557,9 @@ class InventoryMasterController extends ComponentController {
                                 let warningMessage = self.vari[0].ENTER_VALID_LOGIN_ID;
                                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                                 angular.element('#requalifiedByInput').focus();
+                            } else if (data.message === 'ALLOCATED_MATERIAL_NOT_CURED_YES_NO') {
+                                self.warningMessageYesNoCancel = self.vari[0][data.message];
+                                angular.element("#warningMessYesNoCancel").modal("show");
                             } else {
                                 angular.element('#requalification').modal('hide');
                                 const newRequalificationPerformed = self.domain.currentSelectedIM.requalificationPerformed + 1;
@@ -593,6 +604,14 @@ class InventoryMasterController extends ComponentController {
 
         if (typeof record.newShelfLifeWipExpirationDate === 'object') {
             record.newShelfLifeWipExpirationDate = self.dateToFrmtDate(record.newShelfLifeWipExpirationDate);
+        }
+
+        if (typeof record.newLifeLimitExpDate === 'object') {
+            record.newLifeLimitExpDate = self.dateToFrmtDate(record.newLifeLimitExpDate);
+        }
+
+        if (typeof record.currentLifeLimitExpDate === 'object') {
+            record.currentLifeLimitExpDate = self.dateToFrmtDate(record.currentLifeLimitExpDate);
         }
     }
 

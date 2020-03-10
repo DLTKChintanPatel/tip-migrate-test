@@ -492,26 +492,43 @@
                 </ul>
                 <div id="recordTraceability" class="tabcontent" style="display: none;">
                     <div class="row margin-btn-rows">
-                        <div class="col-xs-8 col-sm-8 col-md-6">
-                            <div class="col-xs-4 col-sm-4 col-md-4">
-                                <label>{{vm.vari[0].OPEN_QUANTITY_ONLY}}</label>
-                                <label class="switch">
-                                    <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleOpenQuantityOnly()" ng-checked="vm.showOpenQuantityOnly" />
-                                    <span class="slider round"></span>
-                                </label>
+                        <div class="col-xs-3 col-sm-3 col-md-3">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-12 col-md-12">
+                                    <label>{{vm.vari[0].TCM_ITEMS_ONLY}}</label>
+                                    <label class="switch">
+                                        <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowTcmItemsOnly()" ng-checked="vm.showTcmItemsOnly" />
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
                             </div>
-                            <div class="col-xs-4 col-sm-4 col-md-4">
-                                <label>{{vm.vari[0].TCM_ITEMS_ONLY}}</label>
-                                <label class="switch">
-                                    <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowTcmItemsOnly()" ng-checked="vm.showTcmItemsOnly" />
-                                    <span class="slider round"></span>
-                                </label>
-                            </div>
-                            <div class="col-xs-4 col-sm-4 col-md-4">   
-                                <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.showTcmItemsOnly" ng-click="vm.openTransactMaterialModal()">{{vm.vari[0].TRANSACT_MATERIAL}}</button>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-12 col-md-12">
+                                    <label>{{vm.vari[0].OPEN_QUANTITY_ONLY}}</label>
+                                    <label class="switch">
+                                        <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleOpenQuantityOnly()" ng-checked="vm.showOpenQuantityOnly" />
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-xs-4 col-sm-4 col-md-6">
+                        <div class="col-xs-2 col-sm-2 col-md-2">
+                            <label>{{vm.vari[0].TRACEABLE_ITEM}}</label>
+                            <select class="form-control" ng-disabled="vm.domain.sfeViewOnly" ng-options="option.value as option.label for option in vm.traceableItemOptions" ng-model="vm.traceableItemSelected"></select>
+                        </div>
+                        <div class="col-xs-2 col-sm-2 col-md-2">
+                            <label>{{vm.vari[0].VALUE}}</label>
+                            <input type="text" class="form-control" ng-disabled="vm.domain.sfeViewOnly || !vm.traceableItemSelected" ng-model="vm.valueSelected" capitalize="true"></input>
+                        </div>
+                        <div class="col-xs-3 col-sm-3 col-md-3">
+                            <div class="pull-right" style='display:inline-block; margin-left:10px'>
+                                <button type="button" class="btn btn-sm btn-primary btn-inline" ng-disabled="vm.domain.sfeViewOnly || !vm.valueSelected || !vm.traceableItemSelected" ng-click="vm.applyValue()">{{vm.vari[0].APPLY_VALUE}}</button>
+                                <button type="button" class="btn btn-sm btn-primary btn-inline" ng-disabled="vm.showTcmItemsOnly" ng-click="vm.openTransactMaterialModal()">{{vm.vari[0].TRANSACT_MATERIAL}}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-xs-offset-6 col-sm-offset-6 col-md-offset-6 col-xs-6 col-sm-6 col-md-6">
                             <div class="pull-right" style='display:inline-block; margin-left:10px'>
                                 <!--<button class="btn btn-primary" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button>
                                 <button class="btn btn-default" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="!vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button> -->

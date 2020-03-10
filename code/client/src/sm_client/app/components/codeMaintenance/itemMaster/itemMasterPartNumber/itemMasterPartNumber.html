@@ -242,6 +242,10 @@
                                 <label>{{vm.vari[0].SHELF_LIFE_DAYS_WIP}} </label><br>
                                 <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLifeDaysWip" class="form-control margin-btn-rows" />
                             </div>
+                            <div class="col-md-6 col-sm-6">
+                                <label>{{vm.vari[0].LIFE_LIMIT_DAYS}} {{vm.vari[0].NOTE_NO_LIMIT}}</label><br>
+                                <input type="number" min="0" max="9999999999" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.gitemMasterPk > 0" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.lifeLimitDays" class="form-control margin-btn-rows" />
+                            </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12 col-md-12">
