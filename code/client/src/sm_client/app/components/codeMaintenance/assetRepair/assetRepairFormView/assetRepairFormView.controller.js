@@ -45,7 +45,7 @@ class assetRepairFormViewController extends AssetRepairController {
         }
 
         this.commentAttachmentSetting = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.domain.viewOnly,
             "moduleType":          "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
