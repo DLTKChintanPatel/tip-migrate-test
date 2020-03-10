@@ -1,4 +1,4 @@
-// LINT_TAG 3283CEF1727449E61F6AA27BEC337E86804F7FFAFC60FD3A82D3FCC7422EC9C7
+// LINT_TAG 160FE7D7DA74C6CC91BD1E812F38596EADF3B3773F1EFA7A78DCBA5CDC71615D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +18,6 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
@@ -682,9 +681,7 @@ public class InterfaceService {
             //OutBound Agents
             case "ASLOut":
                 columnsSet1 = getAgentMaintenanceGridColumns(GHostVendorPartStatus.class,"vendorPartStatus");
-                columnsSet2 = getAgentMaintenanceGridColumns(GHostVendorCommodityStatus.class,"vendorCommodityStatus");
                 classes.add(columnsSet1);
-                classes.add(columnsSet2);
                 break;
             case "ReceiverOut":
                 columnsSet1 = getAgentMaintenanceGridColumns(GHostTrans.class,"gHostTrans");
@@ -1967,9 +1964,7 @@ public class InterfaceService {
                     break;
                 case "ASLOut":
                     List<GHostVendorPartStatus> gHostVendorPartStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostVendorPartStatus.class, businessUnit, hostMrpType, statuses, boundType, null);
-                    List<GHostVendorCommodityStatus> gHostVendorCommodityStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostVendorCommodityStatus.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setgHostVendorPartStatusData(gHostVendorPartStatusData);
-                    gridResults.setgHostVendorCommodityStatusData(gHostVendorCommodityStatusData);
                     break;
                 case "ReceiverOut":
                     List<GHostTrans> gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "RI");
@@ -2108,7 +2103,6 @@ public class InterfaceService {
                     break;
                 case "ASLOut":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorPartStatusData());
-                    objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorCommodityStatusData());
                     break;
                 case "ReceiverOut":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
