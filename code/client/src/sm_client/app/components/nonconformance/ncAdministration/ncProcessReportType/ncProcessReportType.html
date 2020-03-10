@@ -3,7 +3,7 @@
         <div class="col-md-6">
             <div class="row">
                 <div class="col-sm-6 col-md-4 col-lg-3">
-                    <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Report_Setup_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
                 </div>
                 <div class="col-md-5 col-md-5 col-lg-5">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncRptType" readonly name="none" autocomplete="off">

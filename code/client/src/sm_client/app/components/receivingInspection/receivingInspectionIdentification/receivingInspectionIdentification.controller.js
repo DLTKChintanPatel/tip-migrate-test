@@ -190,6 +190,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     setTypeCodes() {
         let self = this;
+        if(!self.domain.riSetup.riSetupPk) {
+            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+        }
         if (self.domain.lookUpUIElementById) {
             self.domain.lookUpUIElementById.siteCode.isLocked = self.domain.riSetup.lockSiteCode == 'T' ? true : false;
             self.domain.lookUpUIElementById.poNumber.isLocked = self.domain.riSetup.lockPoFld == 'T' ? true : false;

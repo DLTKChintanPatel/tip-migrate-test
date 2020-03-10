@@ -7,7 +7,7 @@
                     <div class="row">
                         <div class="col-md-2">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.addPageHeader"/>
-                            <label>{{vm.vari[0].SHOW_HEADER}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Show_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_HEADER}}</label>
                         </div>
                         <div class="col-md-9">
                             <!-- pageHeaderMtsn -->
@@ -30,7 +30,7 @@
                             <label>{{vm.vari[0].SHOW_REPORT_TITLE_APP}}</label>
                         </div>
                         <div class="col-md-9">
-                            <label>{{vm.vari[0].TITLE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TITLE}}</label>
                             <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.currentSelectedRecord.reportTitle" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                         </div>
                     </div>
@@ -44,10 +44,10 @@
                     <div class="row">
                         <div class="col-md-2">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showAttention"/>
-                            <label>{{vm.vari[0].SHOW_ATTENTION_LINE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Show_Attention', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_ATTENTION_LINE}}</label>
                         </div>
                         <div class="col-md-9">
-                            <label>{{vm.vari[0].ATTENTION_LINE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Attention_Line', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ATTENTION_LINE}}</label>
                             <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentSelectedRecord.attention" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                         </div>
                     </div>
