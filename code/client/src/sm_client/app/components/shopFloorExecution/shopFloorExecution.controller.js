@@ -1,4 +1,4 @@
-// LINT_TAG 37DB91BD14B3DF91CB7A00B236ECDA92DAF6A83A79EE86193E08F84AA19BF8DD
+// LINT_TAG 796880768E1DA71999130880D8C6FF460690993EE0BB5626EB030C259F9CA1F6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3153,7 +3153,11 @@ class ShopFloorExecutionController extends ComponentController {
                             this.completionSerialNumbersValidation(this.notCompletedSerials, completeAll);
                         }
                     } else {
-                        this.completePartialModalOpen();
+                        if (this.enableCustomDataCapture) {
+                            this.completePartialModalOpen();
+                        } else {
+                            this.openSelectSerialModal();
+                        }
                     }
                 } else {
                     // Nonserializes WO
@@ -3405,29 +3409,33 @@ class ShopFloorExecutionController extends ComponentController {
 
     // Non Serilized Completion
     completePartialModalOpen() {
-        let noCompletableBatch = false;
-        if (this.batchList.length > 0) {
-            let completableBatches = this.batchList.filter(x => {
-                return x.status == 'O' && x.quantity > 0;
-            });
-            if (completableBatches.length > 0) {
-                this.currentSelectedBatch = {};
-                this.setCurrentBatchSerialNumbers();
-                this.sfeBatchPartialCompletionGridConfig = this.getSfeBatchPartialCompletionGridConfig(this);
-                let dataGrid = getGridInstance(this.timeLapseNonSerializedBatchSelectGridContainer);
-                if (dataGrid) {
-                    dataGrid.deselectAll();
+        if (this.enableCustomDataCapture) {
+            let noCompletableBatch = false;
+            if (this.batchList.length > 0) {
+                let completableBatches = this.batchList.filter(x => {
+                    return x.status == 'O' && x.quantity > 0;
+                });
+                if (completableBatches.length > 0) {
+                    this.currentSelectedBatch = {};
+                    this.setCurrentBatchSerialNumbers();
+                    this.sfeBatchPartialCompletionGridConfig = this.getSfeBatchPartialCompletionGridConfig(this);
+                    let dataGrid = getGridInstance(this.timeLapseNonSerializedBatchSelectGridContainer);
+                    if (dataGrid) {
+                        dataGrid.deselectAll();
+                    }
+                    angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("show");
+                } else {
+                    noCompletableBatch = true;
                 }
-                angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("show");
             } else {
                 noCompletableBatch = true;
             }
+            if (noCompletableBatch) {
+                let preventionMsg = this.getVariMessage("A_COMPLETE_TRANSACTION_CANNOT_BE_PERFORMED_WITH_NO_OPEN_DATA_COLLECTION_BATCH_RECORD");
+                this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         } else {
-            noCompletableBatch = true;
-        }
-        if (noCompletableBatch) {
-            let preventionMsg = this.getVariMessage("A_COMPLETE_TRANSACTION_CANNOT_BE_PERFORMED_WITH_NO_OPEN_DATA_COLLECTION_BATCH_RECORD");
-            this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.getCompletionQty(false);
         }
     }
 
@@ -3447,12 +3455,17 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completePartialModalClickOK(completeAll) {
-        this.completionQty = completeAll ? this.completionQty : this.currentSelectedBatch.quantity;
+        this.completionQty = completeAll ? this.completionQty
+            : this.enableCustomDataCapture ? this.currentSelectedBatch.quantity : this.completionQty;
         this.setCurrentBatchSerialNumbers();
         this.validatePreReleaseMaterial(null, completeAll).then(() => {
             this.validateCompletionQty(this.completionQty).then(() => {
                 //success
-                angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("hide");
+                if (this.enableCustomDataCapture) {
+                    angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("hide");
+                } else {
+                    angular.element("#nonSerializedCompletionModal").modal("hide");
+                }
                 let serialNumbers = null;
                 if (this.workOrderSerializable && this.currentBatchSerialNumbers
                     && this.currentBatchSerialNumbers.length > 0) {
@@ -7577,8 +7590,6 @@ class ShopFloorExecutionController extends ComponentController {
         } else if (!completeAll && !this.objectIsEmpty(this.currentSelectedBatch)) {
             batches.push(this.currentSelectedBatch);
         }
-
-        let rejected = false;
         for (let batchIndex in batches) {
             let batchRecord = batches[batchIndex];
             let timeControlledEvents = this.customElementsDataFromDb.filter(row => {
@@ -8704,27 +8715,31 @@ class ShopFloorExecutionController extends ComponentController {
 
     openSelectSerialModal() {
         this.serialNumbers = [];
-        if (this.workOrderSerialNumbers && this.workOrderSerialNumbers.length > 0) {
-            let serials = angular.copy(this.workOrderSerialNumbers);
-            this.batchList.forEach(batchRecord =>  {
-                if (this.batchToSerialNumsMap[batchRecord.batchNumber] != null) {
-                    let batchSerialRecords = this.batchToSerialNumsMap[batchRecord.batchNumber]
-                        .map(record => record.gSerialAssignPk);
-                    let batchSerials = this.workOrderSerialNumbers.filter(function(x) {
-                        return batchSerialRecords.includes(x.gserialAssignPk);
-                    }).map(x => x.serialnum);
-                    serials  = serials.filter(function (x) {
-                        return !batchSerials.includes(x.serialnum);
-                    });
-                }
-            });
-            //Unassigned serial numbers
-            this.serialNumbers = serials.map(record => record.serialnum);
-        }
-
         this.assignedSerialNumbers = [];
-        if (this.currentBatchSerialNumbers && this.currentBatchSerialNumbers.length > 0) {
-            this.assignedSerialNumbers = this.currentBatchSerialNumbers.map(record => record.serialnum);
+        if (this.enableCustomDataCapture) {
+            if (this.workOrderSerialNumbers && this.workOrderSerialNumbers.length > 0) {
+                let serials = angular.copy(this.workOrderSerialNumbers);
+                this.batchList.forEach(batchRecord =>  {
+                    if (this.batchToSerialNumsMap[batchRecord.batchNumber] != null) {
+                        let batchSerialRecords = this.batchToSerialNumsMap[batchRecord.batchNumber]
+                            .map(record => record.gSerialAssignPk);
+                        let batchSerials = this.workOrderSerialNumbers.filter(function(x) {
+                            return batchSerialRecords.includes(x.gserialAssignPk);
+                        }).map(x => x.serialnum);
+                        serials  = serials.filter(function (x) {
+                            return !batchSerials.includes(x.serialnum);
+                        });
+                    }
+                });
+                //Unassigned serial numbers
+                this.serialNumbers = serials.map(record => record.serialnum);
+            }
+
+            if (this.currentBatchSerialNumbers && this.currentBatchSerialNumbers.length > 0) {
+                this.assignedSerialNumbers = this.currentBatchSerialNumbers.map(record => record.serialnum);
+            }
+        } else {
+            this.serialNumbers = this.notCompletedSerials;
         }
         this.serialNumbersClickOK = this.selectSerialModalClickOk;
         angular.element("#serialCompletionModal").modal("show");
@@ -8737,13 +8752,19 @@ class ShopFloorExecutionController extends ComponentController {
             for (let i = 0; i < selectedOpts.length; i++) {
                 serialNumberList.push(selectedOpts[i].value);
             }
-            this.isBatchRecordEdited = true;
-            if (!this.isNullOrEmpty(this.currentSelectedBatch.batchNumber)) {
-                this.currentSelectedBatch.quantity = serialNumberList.length;
-                this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber] = [];
-                this.formBatchToSerialNumsRelation(serialNumberList);
-                this.setCurrentBatchSerialNumbers();
+            if (this.enableCustomDataCapture) {
+                this.isBatchRecordEdited = true;
+                if (!this.isNullOrEmpty(this.currentSelectedBatch.batchNumber)) {
+                    this.currentSelectedBatch.quantity = serialNumberList.length;
+                    this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber] = [];
+                    this.formBatchToSerialNumsRelation(serialNumberList);
+                    this.setCurrentBatchSerialNumbers();
+                }
             }
+        }
+        if (!this.enableCustomDataCapture) {
+            this.completionQty = serialNumberList.length;
+            this.completionSerialNumbersValidation(serialNumberList, false);
         }
     }
 
@@ -9237,18 +9258,20 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completeAllOpenQtyValidation(completableQty) {
-        let openQty = 0;
-        if (this.batchList.length > 0) {
-            this.batchList.forEach(batchRecord => {
-                if (batchRecord.status == 'O') {
-                    openQty += batchRecord.quantity;
-                }
-            });
-        }
-        if (openQty < completableQty) {
-            let preventionMsg = this.getVariMessage("A_COMPLETE_TRANSACTION_CANNOT_BE_PERFORMED_WITH_NO_OPEN_DATA_COLLECTION_BATCH_RECORD");
-            this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return false;
+        if (this.enableCustomDataCapture) {
+            let openQty = 0;
+            if (this.batchList.length > 0) {
+                this.batchList.forEach(batchRecord => {
+                    if (batchRecord.status == 'O') {
+                        openQty += batchRecord.quantity;
+                    }
+                });
+            }
+            if (openQty < completableQty) {
+                let preventionMsg = this.getVariMessage("A_COMPLETE_TRANSACTION_CANNOT_BE_PERFORMED_WITH_NO_OPEN_DATA_COLLECTION_BATCH_RECORD");
+                this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
         }
         return true;
     }
@@ -9297,6 +9320,10 @@ class ShopFloorExecutionController extends ComponentController {
     disableSaveDataCollection() {
         return this.domain.sfeViewOnly || this.objectIsEmpty(this.currentSelectedBatch) || (!this.isCustomElementEdited
             && !this.isBatchRecordEdited) || this.currentSelectedBatch.status == 'C';
+    }
+
+    disableSelectSerialOp() {
+        return this.enableCustomDataCapture && (this.objectIsEmpty(this.currentSelectedBatch) || this.currentSelectedBatch.status == 'C');
     }
 }
 
