@@ -261,7 +261,7 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(true);
                     response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN");
                 }
-                if (inventoryRecord.getLifeLimitExpDate() != null && dateUtils.getCurrentDBDate().after(inventoryRecord.getLifeLimitExpDate())) {
+                if (inventoryRecord.getLifeLimitExpDate() != null && dateUtils.getTruncateDBDate().after(inventoryRecord.getLifeLimitExpDate())) {
                     success = false;
                     response.setTakeConfirmation(false);
                     response.setMessage("ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE");

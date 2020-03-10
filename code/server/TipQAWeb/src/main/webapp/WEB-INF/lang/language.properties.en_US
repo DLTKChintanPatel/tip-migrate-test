@@ -9747,3 +9747,6 @@ NOTE_NO_LIMIT = *Note: 0 represents no limit.
 LIFE_LIMIT_EXPIRATION_DATE = Life Limit Expiration Date
 ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE = One or more Items entered, have exceeded thier Life Limit Expiration Date. Please contact your Administrator for assistance.
 ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL = Inventory Item Number. One or more Items entered, have exceeded thier Life Limit Expiration Date. Please contact your Administrator for assistance.
+ALLOCATED_MATERIAL_NOT_CURED_YES_NO = This Inventory Item has allocated material not yet cured. Do you wish to update all uncured allocated material as well?
+NEW_LIFE_LIMIT_EXP_DATE = New Life Limit Expiration Date
+CURRENT_LIFE_LIMIT_EXP_DATE = Current Life Limit Expiration Date

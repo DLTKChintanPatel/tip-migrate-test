@@ -2174,7 +2174,7 @@ public class ValidationService {
             else{
                 isInventoryValid = false;
                 TcmInventory inventory = tcmInventoryDAO.getTCMInventory(businessUnits, inventoryItemNumber);
-                if(!isNull(inventory.getLifeLimitExpDate()) && dateUtils.getCurrentDBDate().after(inventory.getLifeLimitExpDate())){
+                if(!isNull(inventory.getLifeLimitExpDate()) && dateUtils.getTruncateDBDate().after(inventory.getLifeLimitExpDate())){
                     setValueinInvalidAndNotFoundFieldHashMaps("ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL", invalidFieldResultMap, requestDTO.getId());
                 }
             }
