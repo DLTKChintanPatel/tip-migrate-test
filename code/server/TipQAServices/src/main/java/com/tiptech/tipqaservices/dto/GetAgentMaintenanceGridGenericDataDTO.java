@@ -1,4 +1,4 @@
-// LINT_TAG 5AE320D98AA60D7B22EC9B00E6006F1CF169C609126362DEF58EA2582B4ACC6A
+// LINT_TAG 255A5605F283B5F8873097CCF71DEAF5FF84033A4845902AF3809CCF3A7D36C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
@@ -126,6 +127,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     
     private List<GHostTrans> gHostTransData;
     private List<GHostTransDisp> gHostTransDispData;
+    private List<GHostSerialAssignments> gHostSerialAssignments;
 
     public List<GHostTrans> getgHostTransData() {
         return gHostTransData;
@@ -438,5 +440,13 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgGageMasterData(List<StgGageMaster> stgGageMasterData) {
         this.stgGageMasterData = stgGageMasterData;
+    }
+
+    public List<GHostSerialAssignments> getgHostSerialAssignments() {
+        return gHostSerialAssignments;
+    }
+
+    public void setgHostSerialAssignments(List<GHostSerialAssignments> gHostSerialAssignments) {
+        this.gHostSerialAssignments = gHostSerialAssignments;
     }
 }

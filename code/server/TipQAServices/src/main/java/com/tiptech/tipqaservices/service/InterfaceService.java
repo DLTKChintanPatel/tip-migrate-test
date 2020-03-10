@@ -1,4 +1,4 @@
-// LINT_TAG 9E6D61952AFE5B7E1F7B680D9367093A0B030A73B4C2AB6221FF805338F4996E
+// LINT_TAG 1EB0A9914AA5D77E89947FA7711B34C0E535AFF57221C90B662D12D177C787AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
+import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
@@ -715,6 +716,10 @@ public class InterfaceService {
                 columnsSet1 = getAgentMaintenanceGridColumns(GHostTrans.class,"gHostTransManufacturing");
                 classes.add(columnsSet1);
                 break;
+            case "SNAssignOut":
+                columnsSet1 = getAgentMaintenanceGridColumns(GHostSerialAssignments.class,"gHostSerialAssignments");
+                classes.add(columnsSet1);
+                break;
             default:
                 break;
         }
@@ -1319,6 +1324,14 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "gHostSerialAssignments":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("GHostSerialAssignmentsPk");
+                    }
+                };
+                break;
+
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1746,6 +1759,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "gHostSerialAssignments":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("transId");
+                        add("businessUnit");
+                        add("errorMsg");
+                    }
+                };
+                break;
             default:
                 nonEditableColumns = new ArrayList();
                 break;
@@ -2086,6 +2108,10 @@ public class InterfaceService {
                     gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE");
                     gridResults.setgHostTransData(gHostTransData);
                     break;
+                case "SNAssignOut":
+                    List<GHostSerialAssignments> gHostSerialAssignments = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostSerialAssignments.class, businessUnit, null, statuses, boundType, null);
+                    gridResults.setgHostSerialAssignments(gHostSerialAssignments);
+                    break;
                 default:
                     break;
             }
@@ -2211,6 +2237,9 @@ public class InterfaceService {
                     if (req.getSavedOrUpdatedObj().getgHostTransData() != null) {
                         objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
                     }
+                    break;
+                case "SNAssignOut":
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostSerialAssignments());
                     break;
                 default:
                     break;

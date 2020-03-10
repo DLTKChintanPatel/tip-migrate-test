@@ -9740,3 +9740,4 @@ CONNECTION_SUCCESS_TO_SOAP = Connection Success to SOAP service!
 UNABLE_TO_CONNECT_TO_SOAP = Unable to connect to SOAP service
 VALIDATION_ERROR_FOR_AGENT = Validation error for Columns: %columnNames% for Data: %identifier%
 G_TYPE_MISSING_GAGE_MASTER_AGENT = G Type missing for Gage Asset Number
+HOST_SERIAL_ASSIGNMENTS = Host Serial Assignments
