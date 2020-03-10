@@ -1,4 +1,4 @@
-// LINT_TAG 160FE7D7DA74C6CC91BD1E812F38596EADF3B3773F1EFA7A78DCBA5CDC71615D
+// LINT_TAG 1121403D40CDE4C4768CB3540B2BB87DAE3419A8B7D5347A5E7F7B01B0D7B24D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1080,7 +1080,6 @@ public class InterfaceService {
                         add("ncsn");
                         add("partRevision");
                         add("hostOrganization");
-                        add("errorMsg");
                         add("hostPoKey");
                         add("lineNumber");
                         add("useInvtAbbrv");
@@ -1089,12 +1088,10 @@ public class InterfaceService {
                         add("locationMrb");
                         add("locationReject");
                         add("reasonCdReject");
-                        add("reasonCdScrap");
                         add("qtyDestroyed");
                         add("ardNumber");
                         add("hostInspId");
                         add("origLotQty");
-                        add("operationCode");
                         add("autoReceivedMethod");
                         add("ncSummary");
                         add("partNumber");
@@ -1105,7 +1102,6 @@ public class InterfaceService {
                         add("hostQtyMrb");
                         add("hostQtyDestroyed");
                         add("costpointQcInspectId");
-                        add("stepOrderSub");
                         add("ncReferenceDoc");
                         add("receiptLine");
                         add("operationStatus");
@@ -1615,6 +1611,8 @@ public class InterfaceService {
                         add("moduleCode");
                         add("transtat");
                         add("businessUnit");
+                        add("errorCode");
+                        add("errorMsg");
                     }
                 };
                 break;
@@ -1974,7 +1972,7 @@ public class InterfaceService {
                     break;
                 case "Operation":
                     if ("out".equals(boundType)) {
-                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE");
+                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "IP;SN");
                         gridResults.setgHostTransData(gHostTransData);
                     } else {
                         stgOperationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgOperation.class, businessUnit, hostMrpType, statuses, boundType, null);
