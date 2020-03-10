@@ -1,4 +1,4 @@
-// LINT_TAG 915EE7747F8C06C5745E39F7BCAB8E209FDC504387068625F20C22EA5067B010
+// LINT_TAG D1FAB922CFBB84E858190A730A633D3219C68B30C37852A4ECF5BF8448A6392
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1280,6 +1280,8 @@ public class TcmInventoryDAO extends BaseDAO{
             row.setWorkOrder(item.getWorkOrder());
             row.setReceiverNumber(item.getReceiverNumber());
             row.setPartNumber(item.getPartNumber());
+            row.setShelfLifeExpirationDate(item.getShelfLifeExpirationDate());
+            row.setShelfLifeWipExpirationDate(item.getShelfLifeWipExpirationDate());
             response.add(row);
         }
         return response;
@@ -1412,6 +1414,23 @@ public class TcmInventoryDAO extends BaseDAO{
         return response;
     }
     
+    @Transactional
+    public List<String> getAllLotCodesForInventoryNumber(String businessUnit, String inventoryNumber) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select LOT_CODE \n");
+        sql.append("from TCM_INVENTORY \n");
+        sql.append("where (R_STATUS = 'A') \n");
+        sql.append("and (BUSINESS_UNIT  = :businessUnit) \n");
+        sql.append("and (INVENTORY_ITEM_NUMBER  = :inventoryNumber) \n ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("inventoryNumber", inventoryNumber);
+
+        return query.list();
+    }
+
     @Transactional
     public List<String> getAllPartNumberForInverntoryNumber(String businessUnit, String inventoryNumber) {
         List<String> response = null;

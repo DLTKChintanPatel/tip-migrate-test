@@ -1,4 +1,4 @@
-// LINT_TAG 2D2811F3F474AD5AE33551D7F6CC944044522FCB7FAEC2BD0E046253197AB390
+// LINT_TAG C0ABEC764A852156C5974BC16568572126999E03668C32F1D9390F52D0A523D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -450,6 +450,4 @@ public class TCMInventoryMasterController {
         }
         return response;
     }
-    
-    
 }
