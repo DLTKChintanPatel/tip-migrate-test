@@ -1,4 +1,4 @@
-// LINT_TAG C8B49572E7E06EBA32AA6EEB51709D745269EF7F7C37E15261A486E6A676D710
+// LINT_TAG 78ACCBF3EC809E2D6C2FC0084FDD768D1AA0EE75C05C6A11BD02CF8D9688858A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,6 +79,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Disjunction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
@@ -553,6 +554,27 @@ public class ReceivingDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         RiRecord riRecord = (RiRecord)cr.uniqueResult();
         return riRecord;
+    }
+
+    @Transactional
+    public List<RiRecord> getMatchingSourceInspection(String businessUnit, String poNumber, String partNumber, String supplier, String siteCode, BigDecimal riLotQty) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+
+        cr.add(Restrictions.eq("poNumber", poNumber));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("supplier", supplier));
+        cr.add(Restrictions.eq("siteCode", siteCode));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("inspOrigin", "S"));
+        cr.add(Restrictions.eq("inspStatus", "C"));
+        cr.add(Restrictions.eq("srcFullyReceived", "F"));
+        cr.add(Restrictions.ge("srcRmainQtyAcpt", riLotQty));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.desc("dateCompleted"));
+        List<RiRecord> siList = cr.list();
+
+        return siList;
     }
 
     public RiRecord getRiRecord(String businessUnit, Long releaseNum, String poNumber, Long lineNumber) {

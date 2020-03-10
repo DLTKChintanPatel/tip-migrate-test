@@ -9733,5 +9733,13 @@ CONNECTION_SUCCESS_TO_SOAP = Connection Success to SOAP service!
 UNABLE_TO_CONNECT_TO_SOAP = Unable to connect to SOAP service
 VALIDATION_ERROR_FOR_AGENT = Validation error for Columns: %columnNames% for Data: %identifier%
 G_TYPE_MISSING_GAGE_MASTER_AGENT = G Type missing for Gage Tool Number
-
-
+RE_PROCESS_FOR_AUTOMATION = Re-Process for Automation
+MATCHING_SOURCE_INSPECTION_NOT_FOUND = Receiver does not have matching completed Source Inspection
+BU_PARAM_FOR_RI_AUTOMATION_BASED_ON_SI_NOT_ENABLED = Business unit parameter "Process Receivers with matching completed Source Inspection to Completion" is not enabled
+ONE_OR_MORE_RI_AT_STATUS_W_FOR_AUTOMATION = This Receiver is at Status other than Waiting. Only Receivers at Status of Waiting can be re-processed for automation
+RECEIVER_AUTOMATED_USING_MATCHING_SOURCE_INSPECTION = This Receiver has been automated using matching Source Inspection %2%.
+FOLLOWING_RECEIVER_DID_NOT_AUTOMATE = The following Receiver(s) did not Automate:
+FOLLOWING_RECEIVER_AUTOMATE_WITH_MATCHING_SI = The following Receiver(s) automated with matching Source Inspection:
+RECEIPT_QUALIFIES_FOR_FAI = This Receipt qualifies for First Article
+SELECT_ATLEAST_ONE_RECORD_TO_PROCESS = Select at least one receiver to re-process for automation
+REMAINING_QUANTITY_ACCEPTED = Remaining Quantity Accepted
