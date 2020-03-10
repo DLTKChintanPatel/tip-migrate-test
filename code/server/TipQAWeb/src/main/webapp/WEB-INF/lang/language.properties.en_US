@@ -9747,7 +9747,6 @@ PN_ON_IIN_NOT_MATCH_SELECTED = The Part Number on the Inventory Item Number reco
 LOT_CODE_ON_IIN_NOT_MATCH_SELECTED = The Lot Code on the Inventory Item Number record does not match the Lot Code value on one or more selected Record Traceability records. Please review
 VALUE = Value
 CANNOT_FIND_IIN = Cannot find Inventory Item Number record by the Inventory Item Number specified. Please review
-=======
 MATCHING_SOURCE_INSPECTION_NOT_FOUND = Receiver does not have matching completed Source Inspection
 BU_PARAM_FOR_RI_AUTOMATION_BASED_ON_SI_NOT_ENABLED = Business unit parameter "Process Receivers with matching completed Source Inspection to Completion" is not enabled
 ONE_OR_MORE_RI_AT_STATUS_W_FOR_AUTOMATION = This Receiver is at Status other than Waiting. Only Receivers at Status of Waiting can be re-processed for automation
