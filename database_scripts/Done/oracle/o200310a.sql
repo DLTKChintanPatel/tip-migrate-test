@@ -1,0 +1,66 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2020
+    mods by: Badri
+       date: 03/10/2020
+   versions: 10.0.0.11
+      issue: 
+       desc: Add revision to work orders
+*/
+
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+  object_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_exists, -955);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
+BEGIN
+  filename := 'o200310a';
+  res := update_begin_step(filename, '10.0.0.11');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+
+	  BEGIN
+	    Execute Immediate 'ALTER TABLE G_WORK_ORDERS ADD WORK_ORDER_REVISION NUMBER(10,0) DEFAULT 1';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
+	  BEGIN
+	    Execute Immediate 'ALTER TABLE G_WORK_ORDERS_AUDIT ADD WORK_ORDER_REVISION NUMBER(10,0) DEFAULT 1 NOT NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
+	  Execute Immediate		
+		'DROP INDEX G_WORK_ORDERS_AUDIT001';
+	  
+	  BEGIN
+	    Execute Immediate 'CREATE UNIQUE INDEX G_WORK_ORDERS_AUDIT001 ON G_WORK_ORDERS_AUDIT (WORK_ORDER, BUSINESS_UNIT, WORK_ORDER_REVISION)';
+	  EXCEPTION
+	    WHEN object_exists THEN
+		  NULL;
+	  END;
+
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      commit;
+	  
+    end;
+  End If;	 
+END;
+/
