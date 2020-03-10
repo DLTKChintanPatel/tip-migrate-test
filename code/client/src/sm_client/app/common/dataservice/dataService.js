@@ -1,4 +1,4 @@
-// LINT_TAG D9C0855E9E4EB75ADD58943E116A9F400E149895C8DFF251E23775D953B40906
+// LINT_TAG EE8FDF45ACD294518E550B1044FA49022BCBBC9B694FE8C76148E16D3F6D0D61
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8214,6 +8214,10 @@ class DataService {
 
     getPnListByInventoryNumber(params) {
         return this.doPut("tcm/getPnListByInventoryNumber", params);
+    }
+
+    getLotCodeListByInventoryNumber(params) {
+        return this.doPut("tcm/getLotCodeListByInventoryNumber", params);
     }
 
     getIpCriteriaReqToolList(params) {
