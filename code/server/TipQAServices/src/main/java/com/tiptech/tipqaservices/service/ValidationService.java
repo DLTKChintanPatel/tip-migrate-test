@@ -2171,6 +2171,13 @@ public class ValidationService {
                     setValueinInvalidAndNotFoundFieldHashMaps("INVENTORY_ITEM_NUMBER", notFoundFieldResultMap, requestDTO.getId());
                 }
             }
+            else{
+                isInventoryValid = false;
+                TcmInventory inventory = tcmInventoryDAO.getTCMInventory(businessUnits, inventoryItemNumber);
+                if(!isNull(inventory.getLifeLimitExpDate()) && dateUtils.getTruncateDBDate().after(inventory.getLifeLimitExpDate())){
+                    setValueinInvalidAndNotFoundFieldHashMaps("ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL", invalidFieldResultMap, requestDTO.getId());
+                }
+            }
 
             if (isValidateSerialNumber && !(ValidationType.Off.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
                 if (snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")) {

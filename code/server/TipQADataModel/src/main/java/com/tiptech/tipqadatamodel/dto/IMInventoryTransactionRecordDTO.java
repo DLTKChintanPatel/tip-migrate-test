@@ -25,6 +25,7 @@ public class IMInventoryTransactionRecordDTO {
     private Long shelfLifeWarningDays;
     private Date shelfLifeWipExpirationDate;
     private Long coolerLifeWarningMinutes;
+    private Date lifeLimitExpDate;
     private String toolNum;
     private String poNumber;
     private Date dateOfInventory;
@@ -123,7 +124,7 @@ public class IMInventoryTransactionRecordDTO {
         i++;
         this.coolerLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
         i++;
-
+        this.lifeLimitExpDate = (Date)element[i++];
         if(forWorkOrder){
           this.workOrder = (String) element[i++];
           this.allocationStatus = (String) element[i++];
@@ -517,5 +518,13 @@ public class IMInventoryTransactionRecordDTO {
 
     public void setTcmTransaction(TcmTransaction tcmTransaction) {
         this.tcmTransaction = tcmTransaction;
+    }
+
+    public Date getLifeLimitExpDate() {
+        return lifeLimitExpDate;
+    }
+
+    public void setLifeLimitExpDate(Date lifeLimitExpDate) {
+        this.lifeLimitExpDate = lifeLimitExpDate;
     }
 }

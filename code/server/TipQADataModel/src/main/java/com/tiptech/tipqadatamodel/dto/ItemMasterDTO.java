@@ -134,6 +134,7 @@ public class ItemMasterDTO {
     private String requireManufactureDate;
     private Long warnDaysPastManufacture;
     private String suppressMatAllocToHost;
+    private Long lifeLimitDays;
 
 
 
@@ -1042,5 +1043,13 @@ public class ItemMasterDTO {
 
     public void setItemTypeFullName(String itemTypeFullName) {
         this.itemTypeFullName = itemTypeFullName;
+    }
+
+    public Long getLifeLimitDays() {
+        return lifeLimitDays;
+    }
+
+    public void setLifeLimitDays(Long lifeLimitDays) {
+        this.lifeLimitDays = lifeLimitDays;
     }
 }
