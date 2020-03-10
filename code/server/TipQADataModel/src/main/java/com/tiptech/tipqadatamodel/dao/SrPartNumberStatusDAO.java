@@ -1,4 +1,4 @@
-// LINT_TAG CC684E42EA36F996AA7B841EA93048266A8F3CBCE78A63C81F55E9D7722845E5
+// LINT_TAG 361D496593E1761A45A764F319E3BF35B89E827076F97BC52C97B8828519CC23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.TipQaAslOut;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.util.ArrayList;
