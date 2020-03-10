@@ -1,4 +1,4 @@
-// LINT_TAG 87E18A8EC42A3381FBBA9CD1BBB792DEDD4EB79E6F84012170BC1E393C36A4D3
+// LINT_TAG 84317E00BC64B946B163D3EF4F475929B1753E9AE412EDFD8AA76F3EA27CA9FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,12 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
     private String workOrder;
     private String receiverNumber;
     private String partNumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date shelfLifeExpirationDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date shelfLifeWipExpirationDate;
 
     public TCMInventoryListFindFormRecordDTO() {
     }
@@ -117,5 +123,21 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
+    }
+
+    public Date getShelfLifeExpirationDate() {
+        return shelfLifeExpirationDate;
+    }
+
+    public void setShelfLifeExpirationDate(Date shelfLifeExpirationDate) {
+        this.shelfLifeExpirationDate = shelfLifeExpirationDate;
+    }
+
+    public Date getShelfLifeWipExpirationDate() {
+        return shelfLifeWipExpirationDate;
+    }
+
+    public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
+        this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
     }
 }

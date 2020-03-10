@@ -1,4 +1,4 @@
-// LINT_TAG F0A4934AECE7FDE3B14B703E98AAB876D2436C858E1DC4D861AB13778DBB8F88
+// LINT_TAG C8B13BD76ED23F8AC6D4D9E3BA5F84A1D13E7544F294BFF6A47E5515BB0750C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,8 +29,8 @@ import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCritExt;
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.RiFirstRcptHist;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.RiPgrpToCritExt;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSampLevelHist;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -53,15 +54,23 @@ import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RICriteriaRecordDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionNonconformanceInformationReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionPurchasingDetailReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionReceivingLotResultReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionTraceableElementsReportDTO;
 import com.tiptech.tipqadatamodel.dto.RiClauseToCommonCrit;
 import com.tiptech.tipqadatamodel.dto.RiClauseToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCommodityToCommonDTO;
@@ -75,15 +84,6 @@ import com.tiptech.tipqadatamodel.dto.RiFaiResultDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiTransactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiTransactResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RICriteriaRecordDTO;
-import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
-import com.tiptech.tipqadatamodel.dto.ReceivingInspectionNonconformanceInformationReportDTO;
-import com.tiptech.tipqadatamodel.dto.ReceivingInspectionPurchasingDetailReportDTO;
-import com.tiptech.tipqadatamodel.dto.ReceivingInspectionReceivingLotResultReportDTO;
-import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordReportDTO;
-import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ReceivingInspectionTraceableElementsReportDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultDTO;
 import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultRecordDTO;
@@ -95,14 +95,10 @@ import com.tiptech.tipqadatamodel.dto.RiReportToolNumberDTO;
 import com.tiptech.tipqadatamodel.dto.RiUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.ListPartition;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
-import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
-import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
@@ -113,6 +109,8 @@ import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotSampleListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiFirstReceiptHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterMassUpdateRequestDTO;
@@ -133,6 +131,26 @@ import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.UploadRiCriteriaResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.w3c.dom.Document;
+import org.xml.sax.InputSource;
+
+import javax.imageio.ImageIO;
+import javax.servlet.ServletContext;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -154,29 +172,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
-import static java.util.Objects.isNull;
 import java.util.zip.ZipOutputStream;
-import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
 
-import net.sf.jasperreports.engine.JREmptyDataSource;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.apache.commons.io.FileUtils;
-import org.apache.commons.lang3.StringUtils;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.w3c.dom.Document;
-import org.xml.sax.InputSource;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -562,7 +562,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 riCriteriaHist.setRiCriteriaPk(0);
                 riCriteriaHist.setRStatus("I");
                 riCriteriaPk = riCriteria.getRiCriteriaPk();
-                requestData.setCritRev(riCriteria.getCritRev()+1);
+                requestData.setCritRev(riCriteria.getCritRev()+1L);
             } else {
                 request.setMessage("RI_SPEC_CRIT_NOT_FOUND");
                 request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -823,7 +823,8 @@ public class ReceivingInspectionCodeMaintenanceService {
             for(RiCriteria ipCritRecord: request.getRiCritList()){
                 ipCritRecord.setRiCriteriaPk(0);
                 ipCritRecord.setBusinessUnit(request.getBusinessUnit());
-                ipCritRecord.setCritRev(new Long(1));
+                ipCritRecord.setCritSn(0L);
+                ipCritRecord.setCritRev(1L);
                 ipCritRecord.setIsInstTextRevised("F");
                 riCriteriaDAO.saveUpdateRiSpecCriteria(ipCritRecord, true , null);
                 riCritList.add(ipCritRecord);
@@ -884,7 +885,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         
         riCriteria.setCritDate(dateUtils.getCurrentDBDate());
         riCriteria.setWhoModified(userInfo.getLoginId());
-        riCriteria.setCritRev(riCriteria.getCritRev() + 1);
+        riCriteria.setCritRev(riCriteria.getCritRev() + 1L);
         riCriteria.setRiCriteriaPk(0);
         
         //riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);

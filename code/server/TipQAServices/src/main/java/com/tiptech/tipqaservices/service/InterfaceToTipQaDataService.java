@@ -1,4 +1,4 @@
-// LINT_TAG C18D35329219A89733EC3D000ADDC63DC441DE1F26F78AE07CEEBCE8912BF716
+// LINT_TAG 72916BFFD6A5C73D6A784EA7068850BAE01A33406A74A1722F48D1B67C9D7835
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,9 +31,9 @@ import com.tiptech.tipqadatamodel.dao.GWarehouseToItemRelDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
-import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -226,27 +226,43 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessInitDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
+import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
-import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableElementDTO;
+import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import org.apache.commons.lang.SerializationUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -257,41 +273,27 @@ import org.hibernate.persister.entity.AbstractEntityPersister;
 import org.hibernate.type.Type;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import com.tiptech.tipqadatamodel.enums.UpdateKind;
-import com.tiptech.tipqadatamodel.util.AgentUtil;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
+
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
-import java.util.List;
-import java.util.Objects;
-import java.util.stream.Stream;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
-import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
-import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
-import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
-import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
-import com.tiptech.tipqaservices.dto.TraceableElementDTO;
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
+import java.util.Objects;
 import java.util.StringJoiner;
-import org.apache.commons.lang3.StringUtils;
+import java.util.stream.Stream;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 
 
 /**
@@ -2108,7 +2110,7 @@ public class InterfaceToTipQaDataService {
                         }
                         workOrder.setRouteRev(workOrder.getRouteRev() + 1);*/
                         
-                        if (!newRecord && shouldRunWoRoutingForMfg(workOrder, routingInfo, agentInfo, logId)) {
+                        if (!newRecord && shouldRunWoRoutingForMfg(workOrder, routingInfo, false, agentInfo, logId)) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                 "Work Order Record: " + workOrder.getWorkOrder() + " Updating Route Rev", logs);
                             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
@@ -2225,7 +2227,7 @@ public class InterfaceToTipQaDataService {
 
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "Work Order Routing gItemMaster record(2074): " + gItemMaster.toString(), logs);
-                    boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, agentInfo, logId);
+                    boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, true, agentInfo, logId);
                     if (!shouldAssociateERPRoutingAndSteps) {
                         stgWorkOrderRouteHeader.setrStatus("C");
                         stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo, logs);
@@ -2527,63 +2529,66 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    private boolean shouldRunWoRoutingForMfg(GWorkOrders gWorkOrders, GItemMaster itemMaster, AgentInfoDTO agentInfo, long logId) throws SQLException, Exception {
+    private boolean shouldRunWoRoutingForMfg(GWorkOrders gWorkOrders, GItemMaster itemMaster, boolean validateAndSendPlannerEmail, AgentInfoDTO agentInfo, long logId) throws SQLException, Exception {
         boolean shouldRunWORoutingForMfgPlan = true;
-        List<AgentLogDTO> logs = new ArrayList<>();
-        
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(gWorkOrders.getBusinessUnit());
-        businessUnitList.add(businessUnitDAO.getGBusinessUnit(gWorkOrders.getBusinessUnit()).getParentBu());
 
         GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrders.getPartNumber(), gWorkOrders.getBusinessUnit());
         if (itemMaster != null && gItemMasterExt != null && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
             shouldRunWORoutingForMfgPlan = false;
-            List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
-                    gWorkOrders.getPartNumber(), itemMaster.getPartRevision(), 
-                    gWorkOrders.getAlternate(), gWorkOrders.getMrpRouteRev(), businessUnitList);
-            if (!woManufacturingList.isEmpty()) {
-                //WorkOrderManufacturingDTO planWithMaxRevision = woManufacturingList.get(0);
-                //shouldRunWORoutingForMfgPlan = ("APPROVED".equals(planWithMaxRevision.getPlanApprovalStatus()));
-            }
-            //send email if no plan or max rev plan is not approved
-            if(woManufacturingList.isEmpty() || !"APPROVED".equals(woManufacturingList.get(0).getPlanApprovalStatus())){
-                OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-                //DeltekToQAOptions deltekToQAOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-                HostToQAOptions hostToQaOptions = agentInfo.getInterfaceOptions().getHostToQAOptionsData();
-                if ((agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && "T".equals(oracleAgentOptions.activateWoRouteEmail)) ||
-                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && "T".equals(hostToQaOptions.activateWoRouteEmail))) {
-                    String emailTemplate = null;
-                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && !StringHelper.isNullorEmpty(oracleAgentOptions.emailTemplateWoRoute)){
-                        emailTemplate = oracleAgentOptions.emailTemplateWoRoute;
-                    } else if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && !StringHelper.isNullorEmpty(hostToQaOptions.emailTemplateWoRoute)){
-                        emailTemplate = hostToQaOptions.emailTemplateWoRoute;
-                    }
-                    // use default email if no template 
-                    if(!StringHelper.isNullorEmpty(emailTemplate) && !StringHelper.isNullorEmpty(itemMaster.getPartPlanner())){
-                        AcIdAssociation acAssociation = accessControlDAO.getLoginAssociation(itemMaster.getPartPlanner(), "PLANNER");
-                        if(!Objects.isNull(acAssociation)){
-                            AcIds acIds = accessControlDAO.getLoginId(acAssociation.getLoginid());
-                            if(!Objects.isNull(acIds)){
-                                try {
-                                    notificationTemplateService.writeEmailRecordForIntWoRoute(gWorkOrders, itemMaster, emailTemplate, agentInfo, acIds);
-                                    String logMessage = "Work order(" + gWorkOrders.getWorkOrder() + ") with no routing. Email submitted to planner(" + acIds.getLoginid() + ")";
-                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, logMessage, logs);
-                                } catch (Exception e) {
-                                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                            "InterfaceToTipQaDAO Exception: " + e.getMessage() + " Email Template exception", logs, stackTrace);
-                                    logger.error(e);
-                                }
-                            }
-                        }
-                    } else {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order with no Routing", logs);
-                    }
-                }
-                 
+            if(validateAndSendPlannerEmail) {
+                sendPlannerEmailIfPlanNotAvailableOrNotApproved(gWorkOrders, itemMaster, agentInfo, logId);
             }
         }
         return shouldRunWORoutingForMfgPlan;
+    }
+
+    private void sendPlannerEmailIfPlanNotAvailableOrNotApproved(GWorkOrders gWorkOrders, GItemMaster itemMaster, AgentInfoDTO agentInfo, long logId) throws SQLException, Exception {
+
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(gWorkOrders.getBusinessUnit());
+        businessUnitList.add(businessUnitDAO.getGBusinessUnit(gWorkOrders.getBusinessUnit()).getParentBu());
+        List<AgentLogDTO> logs = new ArrayList<>();
+
+        List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
+                gWorkOrders.getPartNumber(), itemMaster.getPartRevision(),
+                gWorkOrders.getAlternate(), gWorkOrders.getMrpRouteRev(), businessUnitList);
+
+        //send email if no plan or max rev plan is not approved
+        if(woManufacturingList.isEmpty() || !"APPROVED".equals(woManufacturingList.get(0).getPlanApprovalStatus())){
+            OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+            //DeltekToQAOptions deltekToQAOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+            HostToQAOptions hostToQaOptions = agentInfo.getInterfaceOptions().getHostToQAOptionsData();
+            if ((agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && "T".equals(oracleAgentOptions.activateWoRouteEmail)) ||
+                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && "T".equals(hostToQaOptions.activateWoRouteEmail))) {
+                String emailTemplate = null;
+                if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && !StringHelper.isNullorEmpty(oracleAgentOptions.emailTemplateWoRoute)){
+                    emailTemplate = oracleAgentOptions.emailTemplateWoRoute;
+                } else if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && !StringHelper.isNullorEmpty(hostToQaOptions.emailTemplateWoRoute)){
+                    emailTemplate = hostToQaOptions.emailTemplateWoRoute;
+                }
+                // use default email if no template
+                if(!StringHelper.isNullorEmpty(emailTemplate) && !StringHelper.isNullorEmpty(itemMaster.getPartPlanner())){
+                    AcIdAssociation acAssociation = accessControlDAO.getLoginAssociation(itemMaster.getPartPlanner(), "PLANNER");
+                    if(!Objects.isNull(acAssociation)){
+                        AcIds acIds = accessControlDAO.getLoginId(acAssociation.getLoginid());
+                        if(!Objects.isNull(acIds)){
+                            try {
+                                notificationTemplateService.writeEmailRecordForIntWoRoute(gWorkOrders, itemMaster, emailTemplate, agentInfo, acIds);
+                                String logMessage = "Work order(" + gWorkOrders.getWorkOrder() + ") with no routing. Email submitted to planner(" + acIds.getLoginid() + ")";
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, logMessage, logs);
+                            } catch (Exception e) {
+                                String stackTrace =  AgentUtil.getStackTraceMessage(e);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "InterfaceToTipQaDAO Exception: " + e.getMessage() + " Email Template exception", logs, stackTrace);
+                                logger.error(e);
+                            }
+                        }
+                    }
+                } else {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order with no Routing", logs);
+                }
+            }
+        }
     }
 
     private void integrateRoutingWithWo(GWorkOrders workOrderNew, List<String> businessUnitList) throws SQLException {
