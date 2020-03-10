@@ -244,6 +244,10 @@
         <property name="planningApprovalType" type="string">
             <column name="PLANNING_APPROVAL_TYPE" length="50"/>
         </property>
+        <property name="workOrderRevision" type="long">
+            <column name="WORK_ORDER_REVISION" precision="10" scale="0" not-null="true">
+            </column>
+        </property>
     </class>
 
   <database-object>
@@ -256,7 +260,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_WORK_ORDERS_AUDIT001" ON "G_WORK_ORDERS_AUDIT" ("WORK_ORDER", "BUSINESS_UNIT", "ROUTE_REV") 
+      CREATE UNIQUE INDEX "G_WORK_ORDERS_AUDIT001" ON "G_WORK_ORDERS_AUDIT" ("WORK_ORDER", "BUSINESS_UNIT", "WORK_ORDER_REVISION")
     </create>
     <drop></drop>
   </database-object>
