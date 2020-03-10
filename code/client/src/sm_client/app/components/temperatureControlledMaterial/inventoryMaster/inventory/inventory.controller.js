@@ -201,6 +201,7 @@ class inventoryController extends InventoryMasterController {
                 self.record.shelfLife = data.data.shelfLife;
                 self.record.msdsNumber = data.data.msdsNumber;
                 self.record.roomLifeMinutes = data.data.roomLifeMinutes;
+                self.record.lifeLimitDays = data.data.lifeLimitDays;
                 self.record.requalificationLimit = data.data.requalificationLimit;
                 self.record.shelfLifeWarningDays = data.data.shelfLifeWarningDays;
                 // mslLevel default value is 1(From Database)
@@ -221,6 +222,17 @@ class inventoryController extends InventoryMasterController {
                 } else {
                     self.record.remainingRoomMinutes = "";
                 }
+                if (self.record.lifeLimitDays) {
+                    self.record.lifeLimitExpDate = new Date();
+                    if (self.record.manufactureDate) {
+                        self.record.lifeLimitExpDate.setDate(self.record.manufactureDate.getDate() + self.record.lifeLimitDays);
+                    } else {
+                        self.record.lifeLimitExpDate.setDate(self.record.lifeLimitExpDate.getDate() + self.record.lifeLimitDays);
+                    }
+                } else {
+                    self.record.lifeLimitExpDate = null;
+                }
+
                 this.record.roomLifeWarningMinutes = data.data.roomLifeWarningMinutes;
                 this.record.coolerLifeMinutes = data.data.coolerLifeMinutes;
                 this.record.coolerLifeWarningMinutes = data.data.coolerLifeWarningMinutes;
@@ -503,6 +515,10 @@ class inventoryController extends InventoryMasterController {
             record.shelfLifeExpirationDate = new Date(record.shelfLifeExpirationDate);
         }
 
+        if (typeof record.lifeLimitExpDate === 'string') {
+            record.lifeLimitExpDate = new Date(record.lifeLimitExpDate);
+        }
+
         if (typeof record.manufactureDate === 'string') {
             record.manufactureDate = new Date(record.manufactureDate);
         }
@@ -520,6 +536,7 @@ class inventoryController extends InventoryMasterController {
 
         self.domain.currentSelectedIM.shelfLifeExpirationDate = record.shelfLifeExpirationDate;
         self.domain.currentSelectedIM.shelfLifeWipExpirationDate = record.shelfLifeWipExpirationDate;
+        self.domain.currentSelectedIM.lifeLimitExpDate = record.lifeLimitExpDate;
     }
 
     validateBeforeSave(inventory) {
@@ -1153,6 +1170,16 @@ class inventoryController extends InventoryMasterController {
                 this.record.shelfLifeExpirationDate = angular.copy(this.record.dateOfInventory);
                 this.record.shelfLifeExpirationDate.setDate(this.record.shelfLifeExpirationDate.getDate() + this.record.shelfLife);
             }
+        }
+        if (this.record.lifeLimitDays) {
+            this.record.lifeLimitExpDate = new Date();
+            if (this.record.manufactureDate) {
+                this.record.lifeLimitExpDate.setDate(this.record.manufactureDate.getDate() + this.record.lifeLimitDays);
+            } else {
+                this.record.lifeLimitExpDate.setDate(this.record.lifeLimitExpDate.getDate() + this.record.lifeLimitDays);
+            }
+        } else {
+            this.record.lifeLimitExpDate = null;
         }
     }
 }

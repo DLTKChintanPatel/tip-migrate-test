@@ -281,6 +281,15 @@
             </div>
             <div class="col-xs-4">
                 <div class="row">
+                    <label>{{vm.vari[0].LIFE_LIMIT_DAYS}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.lifeLimitDays"
+                        style="width:80%">
+                </div>
+            </div>
+            <div class="col-xs-4">
+                <div class="row">
                     <label>{{vm.vari[0].REQUALIFICATION_LIMIT}}</label>
                 </div>
                 <div class="row">
@@ -288,6 +297,8 @@
                         ng-model="vm.record.requalificationLimit" style="width:80%">
                 </div>
             </div>
+        </div>
+        <div class="row">
             <div class="col-xs-4">
                 <div class="row">
                     <label>{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL}}</label>
@@ -297,8 +308,6 @@
                         style="width:80%">
                 </div>
             </div>
-        </div>
-        <div class="row">
             <div class="col-xs-4">
                 <div class="row">
                     <label>{{vm.vari[0].SDS_NUMBER}}</label>
@@ -351,6 +360,16 @@
             <div class="row">
                 <input class="form-control" ng-disabled="vm.disableEditRecord()" type="date" ng-model="vm.record.manufactureDate"
                 id="manufactureDate" ng-change="vm.dataChanged()" style="width:80%" ng-blur="vm.updateExpirationDate()">
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vm.vari[0].LIFE_LIMIT_EXPIRATION_DATE}}</label>
+                <span class="required" ng-show="vm.domain.newRecord && vm.record.requireManufactureDate == 'T'">*</span>
+            </div>
+            <div class="row">
+                <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.lifeLimitExpDate"
+                id="lifeLimitExpDate" ng-change="vm.dataChanged()" style="width:80%">
             </div>
         </div>
     </div>

@@ -491,6 +491,13 @@ class TcmTransactionOutController extends ComponentController {
                 "dataType":     'date'
             },
             {
+                "alignment":    'center',
+                "dataField":    'lifeLimitExpDate',
+                "caption":      lang.LIFE_LIMIT_EXPIRATION_DATE,
+                "allowEditing": false,
+                "dataType":     'date'
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'remainingRoomMinutes',
                 "caption":   lang.REMAINING_ROOM_MINUTES

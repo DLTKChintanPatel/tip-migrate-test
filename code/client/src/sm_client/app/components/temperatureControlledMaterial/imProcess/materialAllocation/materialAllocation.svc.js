@@ -89,6 +89,12 @@ class MaterialAllocationService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'lifeLimitExpDate',
+                "dataType":  'date',
+                "caption":   lang.LIFE_LIMIT_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'remainingRoomMinutes',
                 "caption":   lang.REMAINING_ROOM_MINUTES
             },
