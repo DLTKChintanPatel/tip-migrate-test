@@ -319,7 +319,7 @@ class AssetInventoryListController extends AssetInventoryController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true
+            "allowUpdating": !this.domain.viewOnly
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );

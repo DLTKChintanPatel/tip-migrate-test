@@ -17,8 +17,8 @@ class StockRoomListController extends StockRoomController {
         this.stockRoomService = stockroomservice;
         this.domain = stockroomdomain;
 
-        this.STOCK_ROOM_LIST_GENERIC_NAME = "stockRoomListGenericName";
-        this.STOCK_ROOM_LIST_GRID_CONTAINER = "stockRoomGridContainer";
+        this.gridListContainer = this.enums.STOCK_ROOM_LIST_GENERIC_NAME;
+        this.gridListGenericName = this.enums.STOCK_ROOM_LIST_GRID_CONTAINER;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
