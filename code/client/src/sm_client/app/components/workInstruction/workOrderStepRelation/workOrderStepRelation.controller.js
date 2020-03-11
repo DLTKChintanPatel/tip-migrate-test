@@ -1,4 +1,4 @@
-// LINT_TAG 141D5367CD9358A22F085D51E7DDB665A7129AB27F0A2AE5E5B8B3B2CE27038
+// LINT_TAG ABCDC62EF1A359AD1741A9DF7E20E8B8CBD1687C487D2A46F22147E020B34D0A
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -11,8 +11,8 @@ import { openDepartmentFindForm } from '../../common/departmentFindForm/departme
 import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 
 class WOOpStepRelController extends WorkInstructionController {
-    constructor(dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout, $compile) {
-        super(  dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout, $compile );
+    constructor(dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
+        super(  dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService );
         this.scope = $scope;
         this.fromState = $stateParams.fromState;
         this.userData = dataService.getUser().getUserData();
@@ -356,7 +356,7 @@ class WOOpStepRelController extends WorkInstructionController {
         if (this.domain.workInstructions.selectedWo) {
             if (this.domain.workInstructions.selectedWo['workOrderStatus'] === 'CLS') {
                 this.domain.screenIsViewOnly = true;
-            } else if (this.domain.workInstructions.selectedWo['workOrderStatus'] != 'CLS' && this.domain.moduleSetupCanEdit === true) {
+            } else if (this.domain.workInstructions.selectedWo['workOrderStatus'] != 'CLS' && this.domain.moduleSetupCanEdit === true && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
                 this.domain.screenIsViewOnly = false;
             } else {
                 this.domain.screenIsViewOnly = true;

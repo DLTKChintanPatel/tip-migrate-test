@@ -1,4 +1,4 @@
-// LINT_TAG 9B5024348C6A5FB4E1BE7026E395A7DC47F8610083C0050DF003C15C443A7CC8
+// LINT_TAG D189823A6406484FD1D25DC46F16DFF5FD0AA70796934D1286DFDF15E0DE7150
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8525,6 +8525,14 @@ class DataService {
 
     inactivateOrActiveCustomer(params) {
         return this.doPut('cm/inactivateOrActiveCustomer', params);
+    }
+
+    workInstChangeEvent(params) {
+        return this.doPut('workInstChangeEvent', params);
+    }
+
+    workInstCancelEvent(params) {
+        return this.doPut('workInstCancelEvent', params);
     }
 
     static factory($q, $http, restService) {

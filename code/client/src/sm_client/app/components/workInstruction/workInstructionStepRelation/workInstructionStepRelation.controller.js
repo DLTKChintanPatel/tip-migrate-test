@@ -1,4 +1,4 @@
-// LINT_TAG 386394163A2D9C42F33C60DC1B910891CC77145706B722488AA7576DEF14C203
+// LINT_TAG D190418F9668AD5F4AF1212DF93B2A4FED4FB8FEAF5751F51D1DF07A9EB9B271
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController, { gridDoubleClick } from '../../grid/grid.controller';
@@ -7,8 +7,8 @@ import $log from 'hlog';
 import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 
 class WorkInstructionStepRelationController extends WorkInstructionController {
-    constructor ( dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
-        super( dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout, $compile );
+    constructor ( dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
+        super( dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService );
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
 
@@ -26,6 +26,10 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
         var self = this;
         $scope.$on('OP_STEP_CHANGED', function(event, arg) {
             self.opStepChanged();
+        });
+
+        $scope.$on('OP_STEP_LIST_CHANGED', function(event, arg) {
+            self.opStepListChanged();
         });
 
         $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event, arg) {
@@ -95,6 +99,10 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
             }
         };
         return gridConfig;
+    }
+
+    opStepListChanged() {
+        this.opListGridData = this.domain.workInstructions.opListGridData;
     }
 
     getOpListGridColumns(lang) {

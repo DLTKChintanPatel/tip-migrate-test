@@ -1,4 +1,4 @@
-// LINT_TAG D95323A622FCCA45E160AF9D67422813870829129A9420E3D9A1706E4CCD89F2
+// LINT_TAG 46C58A33ABE70E359BB2891CDD6175AAB917F84D8A3EDE2CA8106B308C255FBB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -13,12 +13,13 @@ import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skill
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class SpecificCriteriaQueryController extends SpecificCriteriaController {
-    constructor(specificCriteriaQueryService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+    constructor(specificCriteriaQueryService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain, messageDialogBoxService) {
         super('specificCriteriaQuery', dataService, specificcriteriadomain, specificCriteriaQueryService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.specificcriteriadomain = specificcriteriadomain;
+        this.workinstructiondomain = workinstructiondomain;
         this.specificCriteriaQueryService = specificCriteriaQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         if ($stateParams && $stateParams.accessType) {
@@ -39,6 +40,10 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
             } else {
                 self.springlogout();
             }
+        });
+
+        $scope.$on('OP_STEP_LIST_CHANGED', function(event, arg) {
+            self.scope.$parent.vm.scope.$parent.vm.opStepListGridData = self.workinstructiondomain.workInstructions.opListGridData;
         });
 
         $scope.$on('LANGUAGE_READY', function (event, arg) {

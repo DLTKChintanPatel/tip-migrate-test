@@ -1,4 +1,4 @@
-// LINT_TAG 70E0D18AB72577A8034E739ED3FC5A9008A31B3A2E4ECAEAD1FD8530487CB4C2
+// LINT_TAG 19ABF3476E7EB4968D04560CCFA69E5F5B7447B83D2D27703E3ECA5DEAB6290
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -9,9 +9,9 @@ import { openMassUpdateRoute } from './workInstructionModals/massUpdateRoute/mas
 import { openMassUpdateWorkOrder } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 
 class WorkInstructionController extends ComponentController {
-    constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+    constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
         super( 'workInstruction', dataService, $state, $q, $scope, workinstructiondomain );
-
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.domain = workinstructiondomain;
         this.workInstructionService = workInstructionService;
@@ -25,7 +25,7 @@ class WorkInstructionController extends ComponentController {
         this.scope = $scope;
 
         if (this.displayDetail == null) {
-            this.displayDetail = true;
+            this.displayDetail = false;
         }
 
         if ( !this.domain.workInstructions ) {
@@ -47,7 +47,7 @@ class WorkInstructionController extends ComponentController {
         // set moduleSetup parameter
         this.workInstructionService.getCanUserModifyWorkOrder(this.userData.businessUnit, this.userData.loginId)
             .then(result => {
-                this.domain.screenIsViewOnly = !result;
+                //this.domain.screenIsViewOnly = !result;
                 this.domain.moduleSetupCanEdit = result;
             });
     }
@@ -187,6 +187,7 @@ class WorkInstructionController extends ComponentController {
                     deferred.reject(false);
                 } else {
                     this.domain.workInstructions.opListGridData = data.data.woOpStepList;
+                    this.scope.$broadcast('OP_STEP_LIST_CHANGED');
                     // this.navigateToOpStepTab();
                     deferred.resolve(true);
                 }
@@ -456,6 +457,100 @@ class WorkInstructionController extends ComponentController {
 
     toggleHeader() {
         this.displayDetail = !this.displayDetail;
+    }
+
+    changeEventEnabled() {
+        let disabled = true;
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
+            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "APPROVED")) {
+            disabled = false;
+        }
+        return disabled;
+    }
+
+    changeEvent() {
+        let warningMessage = this.vari[0].DO_YOU_WISH_TO_INIT_CHANGE_EVENT;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.initChangeEvent();
+                }
+            });
+    }
+
+    initChangeEvent() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "qryResult":    this.domain.workInstructions.selectedWo
+        };
+        this.dataService.workInstChangeEvent( params )
+            .then( data => {
+                data = data.data;
+                $log.info( 'workInstruction: ', data );
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
+                } else {
+                    this.domain.workInstructions.selectedWo = data.workOrder;
+                    this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
+                    this.getWoStepRelation(this.domain.workInstructions.selectedWo);
+                    this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
+                    this.setHeader();
+                    this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+                }
+            } );
+    }
+
+    cancelEventEnabled() {
+        let disabled = true;
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
+            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
+            disabled = false;
+        }
+        return disabled;
+    }
+
+    cancelEvent() {
+        let warningMessage = this.vari[0].DO_YOU_WISH_TO_CANCEL_CHANGE_EVENT;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.initCancelEvent();
+                }
+            });
+    }
+
+    initCancelEvent() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "qryResult":    this.domain.workInstructions.selectedWo
+        };
+        this.dataService.workInstCancelEvent( params )
+            .then( data => {
+                data = data.data;
+                $log.info( 'workInstruction: ', data );
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
+                } else {
+                    if (data.workOrder) {
+                        this.domain.workInstructions.selectedWo = data.workOrder;
+                        this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
+                        this.getWoStepRelation(this.domain.workInstructions.selectedWo);
+                        this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
+                        this.setHeader();
+                        this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+                    }
+                }
+            } );
+    }
+
+    changeReportEnabled() {
+
+    }
+
+    changeReport() {
+
     }
 }
 

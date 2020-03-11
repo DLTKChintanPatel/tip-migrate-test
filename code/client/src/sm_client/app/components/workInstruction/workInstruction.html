@@ -16,6 +16,9 @@
                 <div class="row">
                     <div ng-hide="vm.domain.workInstructions.queryType == 'routing'" class="col-sm-12  has-feedback">
                         <label>{{vm.vari[0].WORK_ORDER}}</label>
+                        <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
+                            {{vm.vari[0].HEADER}}
+                        </button>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType == 'routing'" list="workOrderMRUList" ng-model="vm.domain.workInstructions.header.workOrder" capitalize="true" name="none" autocomplete="off"/>
                             <datalist id="workOrderMRUList">
@@ -28,6 +31,9 @@
                     </div>
                     <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="col-sm-12  has-feedback">
                         <label>{{vm.vari[0].ROUTE_CODE}}</label>
+                        <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
+                            {{vm.vari[0].HEADER}}
+                        </button>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType != 'routing'" list="routeCodeMRUList" ng-model="vm.domain.workInstructions.header.routeCode" capitalize="true" name="none" autocomplete="off"/>
                             <datalist id="routeCodeMRUList">
@@ -73,9 +79,25 @@
                     <button class="btn btn-default" ng-disabled="false" title="Refresh" ng-click="vm.refresh(vm.domain.workInstructions.queryType)">
                         <i class="glyphicon glyphicon-refresh "></i>
                     </button>
-                    <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
-                        {{vm.vari[0].HEADER}}
+                    <button class="btn btn-primary" type="button" ng-disabled="!vm.massUpdateAllowed()" title="{{vm.vari[0].MASS_UPDATE}}" ng-click="vm.massUpdate()">
+                        {{vm.vari[0].MASS_UPDATE}}
                     </button>
+                    <button class="btn btn-primary" ng-disabled="vm.changeEventEnabled()" 
+                        ng-if="vm.domain.workInstructions.queryType != 'routing' && (vm.domain.workInstructions.selectedWo &&
+                        vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.changeEvent()">
+                        {{vm.vari[0].CHANGE_EVENT}}
+                    </button>
+                    <!-- <button class="btn btn-primary" ng-disabled="vm.cancelEventEnabled()"
+                        ng-if="vm.domain.workInstructions.queryType != 'routing' && (vm.domain.workInstructions.selectedWo &&
+                        vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.cancelEvent()">
+                        {{vm.vari[0].CANCEL}}
+                    </button> -->
+                    <button class="btn btn-primary" ng-disabled="vm.changeReportEnabled()" ng-click="vm.changeReport()">
+                        {{vm.vari[0].CHANGE_REPORT}}
+                    </button>
+                    <!-- <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
+                        {{vm.vari[0].HEADER}}
+                    </button> -->
                 </div>
                 <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="row" style="margin-top: 10px; margin-bottom: 10px;">
                     <div class="col-sm-12">
@@ -90,11 +112,11 @@
                         <i class="glyphicon glyphicon-tasks "></i>
                     </button> -->
                 </div>
-                <div ng-if="vm.displayDetail" class="row" style="margin-left: -5px;margin-top: 5px;">
+                <!-- <div ng-if="vm.displayDetail" class="row" style="margin-left: -5px;margin-top: 5px;">
                     <button class="btn btn-primary" type="button" ng-disabled="!vm.massUpdateAllowed()" title="{{vm.vari[0].MASS_UPDATE}}" ng-click="vm.massUpdate()">
                         {{vm.vari[0].MASS_UPDATE}}
                     </button>
-                </div>
+                </div> -->
             </div>
         </div>
         <div class="row" ng-hide="vm.domain.workInstructions.queryType != 'workOrder' || !vm.displayDetail">

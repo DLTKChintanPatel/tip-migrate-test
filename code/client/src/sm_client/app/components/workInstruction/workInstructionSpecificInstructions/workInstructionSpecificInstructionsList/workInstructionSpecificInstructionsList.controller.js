@@ -1,4 +1,4 @@
-// LINT_TAG C390565EB45C8DF48708E7625ED4FAFDC36717C1C6B063024C6A2E483BC279A2
+// LINT_TAG 696CA98871D9E257BFEE832064B6E67502FE017243EF4195A1CE425734BA7087
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -6,8 +6,8 @@ import { getGridInstance, initGridStateStoring } from '../../../grid/grid.contro
 import $log from 'hlog';
 
 class WorkInstructionSpecificInstructionsListController extends WorkInstructionSpecificInstructionsController {
-    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
-        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state, $stateParams, $q, $scope, $timeout, $compile );
+    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
+        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService );
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
 
@@ -35,6 +35,10 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
             if (self.domain.workInstructions.specificInstructionList) {
                 self.specificListGridData = self.domain.workInstructions.specificInstructionList;
             }
+        });
+
+        $scope.$on('OP_STEP_LIST_CHANGED', function(event, arg) {
+            self.scope.$parent.vm.scope.$parent.vm.opStepListGridData = self.domain.workInstructions.opListGridData;
         });
 
         $scope.$on( 'tip:logout', () => {

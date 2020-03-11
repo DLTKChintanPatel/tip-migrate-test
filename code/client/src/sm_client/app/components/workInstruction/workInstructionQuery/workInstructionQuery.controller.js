@@ -1,4 +1,4 @@
-// LINT_TAG 92F6BEC48D7B76247668E3C292D3540903F291DEA563C66C69D37FFB1E381CF9
+// LINT_TAG FCA81AD88EFA0BEECA5D91E838D3B6F15E762F2E004C39EE044FF381E7F90145
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -22,8 +22,8 @@ import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLev
 import { openWorkOrderTypeFindForm } from '../../common/workOrderTypeFindForm/workOrderTypeFindForm.controller';
 
 class WorkInstructionQueryController extends WorkInstructionController {
-    constructor ( dataService, workinstructiondomain, workInstructionQueryservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
-        super(dataService, workinstructiondomain, workInstructionQueryservice, $state, $stateParams, $q, $scope, $timeout, $compile);
+    constructor ( dataService, workinstructiondomain, workInstructionQueryservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
+        super(dataService, workinstructiondomain, workInstructionQueryservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService);
 
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
