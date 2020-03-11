@@ -1,4 +1,4 @@
-// LINT_TAG ACFFE7A3B0BE44B7F0CA9D9541ED4C682E076A1EE171114C034DE3C16F2D3F1C
+// LINT_TAG 95C8DA4AC1363543D41D694E53269B3BB9A952A45E3B76B80CDD7EC35386D7F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,11 +53,12 @@ public class AgentUtil {
     public static AgentScheduleDTO calculateSchedule(
             long nextStartTimeStamp,
             String type,
-            String interval) {
+            String interval,
+            Date currentDBDate) {
         // time calculator
         // returns long delay, long initial delay, TimeUnit timeUnit
 
-        long currentTimeStamp = new Date().getTime();
+        long currentTimeStamp = currentDBDate.getTime();
 
         // both lapse and delay has been calculated in seconds
         long delay = 60L;
@@ -105,9 +106,9 @@ public class AgentUtil {
      * @param scheduleInterval         schedule interval
      * @return nextStartTime
      */
-    public static Date calculateNextRunTime(Date lastRunTime, String scheduleType, String scheduleInterval) throws Exception {
+    public static Date calculateNextRunTime(Date lastRunTime, String scheduleType, String scheduleInterval, Date currentDBDate) throws Exception {
         if (lastRunTime == null) {
-            lastRunTime = new Date();
+            lastRunTime = currentDBDate;
         }
 
         Date nextStartTime = null;

@@ -1,4 +1,4 @@
-// LINT_TAG 30299BBF87522D78778E9FB130E5EC63973D4493B44723107324E68D2126EC2
+// LINT_TAG 2B4A992A76E6FC98FF310FCE95FB356065A49FB7A113B90CEA78FBAD6D85BC50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -660,7 +660,7 @@ public class InterfaceDAO {
 
 
             if (shouldUpdateNextStartTime) {
-                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval);
+                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate());
                 this.updateAgentStatusForAgent(agentStatus.getAgentStatusPk(), agentStatus.getAgentStatus(), nextStartTime);
             }
         } catch(Exception ex) {

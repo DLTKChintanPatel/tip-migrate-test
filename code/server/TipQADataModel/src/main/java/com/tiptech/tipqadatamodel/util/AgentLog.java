@@ -1,4 +1,4 @@
-// LINT_TAG EA6F95B947FBBD178F8BD265AD553D7A833F1EEADC5986DF179AD76168A56307
+// LINT_TAG B5FED4FAD04D760B9790B0ABF34A8A840F964FAE8CC5E3D904BB2E178B849C5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -370,7 +370,7 @@ public class AgentLog {
             SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
             Date logDate = agentLogDTO.getLogDate();
             if (logDate == null) {
-                logDate = new Date();
+                logDate = dateUtils.getCurrentDBDate();
             }
             String logTraceToPrint = getLogTrace(agentLogDTO);
 
