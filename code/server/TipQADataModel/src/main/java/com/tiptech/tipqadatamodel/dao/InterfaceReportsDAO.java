@@ -1,4 +1,4 @@
-// LINT_TAG A12201CD3BABB05D95DBDB5933712CD6D789515592662EA87737D7B7564B8119
+// LINT_TAG F5E7DC2A4959AF86EA2AE8156CCC1D51D932610E6737651F3B26365CB26801B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -145,7 +145,7 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
                 }
             }
             
-            response = InterfaceReportsMailDAO.sendMail(jasperPrint, emailRecipients);
+            response = InterfaceReportsMailDAO.sendMail(jasperPrint, emailRecipients, dateUtils.getCurrentDBDate());
             
         } catch (Exception ex) {
             ex.printStackTrace();

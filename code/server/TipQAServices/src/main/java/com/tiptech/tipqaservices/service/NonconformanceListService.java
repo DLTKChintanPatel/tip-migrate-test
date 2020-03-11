@@ -1,10 +1,11 @@
-// LINT_TAG 4F03E84F86EAA2D7F3C304E783339EA2782CDF98F8C43BBB12FA3995E0A5B75F
+// LINT_TAG B8930A57FED1A525077529B402EE9D515031BB52DA4313B6FF95E3A57F0A8865
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
@@ -66,11 +67,14 @@ public class NonconformanceListService {
     
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private UtilDAO utilDAO;
     
     @Autowired
     private ProjectAccess projectAccess;
-    
-    public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{      
+
+    public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{
         if(isNull(request)){
             throw new IllegalArgumentException(objToString(request, NonconformanceListRequestDTO.class));
         }
@@ -90,7 +94,7 @@ public class NonconformanceListService {
         if (businessUnit != null) {
             businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
         }
-        
+
         if ("".equals(orderNum)) {
             orderNum = null;
         }
@@ -109,10 +113,10 @@ public class NonconformanceListService {
         if (serialsList != null && serialsList.isEmpty()) {
             serialsList = null;
         }
-        
+
         //Convert serialsList to string format expected by DAO:
         String serials = "";
-        if (serialsList != null){    
+        if (serialsList != null){
             for (int i=0; i<serialsList.size(); i++){
                 if (i<serialsList.size()-1){
                     serials = serials+"'"+serialsList.get(i)+"', ";
@@ -132,7 +136,7 @@ public class NonconformanceListService {
                 nonconformanceList.add(nonconformanceItem);
             }
         }
-        response.setNonconformanceList(nonconformanceList); 
+        response.setNonconformanceList(nonconformanceList);
         return response;
     }
     //mwi 6/6/2016 #31965 - returns a list of open (have not been closed or voided) nonconformances
@@ -721,7 +725,7 @@ public class NonconformanceListService {
         columns.add("NCLINE_CLS_HIST.NDATE");
         String template = curr.getOp().getTemplate();
         List vals = curr.getValues();
-        Date today = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+        Date today = DateUtils.truncate(utilDAO.getDBCurrentDate(), java.util.Calendar.DAY_OF_MONTH);
         List<String> dateres = queryService.processDate(dates, curr.getOp(), vals, today, "QBNCdateMod", 0 );
         //
         String temp = "";

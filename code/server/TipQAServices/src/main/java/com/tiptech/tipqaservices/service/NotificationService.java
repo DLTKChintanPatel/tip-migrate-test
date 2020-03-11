@@ -1,4 +1,4 @@
-// LINT_TAG B971DB928B669552AEFAB228DF5E35D3A77462A5CEB0FCBD3552623A4C995696
+// LINT_TAG AA93D3232C61CD9760AD21FA9C589C9969D75C109D096A2D075B7922516AD8CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -272,7 +272,7 @@ public class NotificationService {
                         session.submitShortMessage("CMT",
                             TypeOfNumber.INTERNATIONAL, NumberingPlanIndicator.UNKNOWN, "1616",
                             TypeOfNumber.INTERNATIONAL, NumberingPlanIndicator.UNKNOWN, phoneNumber,
-                            new ESMClass(), (byte)0, (byte)1,  TIME_FORMATTER.format(new Date()), null,
+                            new ESMClass(), (byte)0, (byte)1,  TIME_FORMATTER.format(dateUtils.getCurrentDBDate()), null,
                             new RegisteredDelivery(SMSCDeliveryReceipt.DEFAULT), (byte)0, new GeneralDataCoding(Alphabet.ALPHA_DEFAULT, MessageClass.CLASS1, false), (byte)0,
                             request.getMessageText().getBytes());
                             response.setSuccess(true);

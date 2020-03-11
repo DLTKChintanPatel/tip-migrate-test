@@ -1,4 +1,4 @@
-// LINT_TAG EAB93D9AAA8FAB8909870BFE0AEA98EFCFC386BDBEB0EAE47E8EE05A589A2B39
+// LINT_TAG 848217E681CF996582D197E1EF39E0CF1DA0D88ED5E6570D739E041FADE44B89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -478,7 +478,7 @@ public class DashboardService {
         int varCnt = 0;
         Set<String> tj = new HashSet();
 
-        Date today = DateUtils.truncate(new Date(), Calendar.DAY_OF_MONTH);
+        Date today = DateUtils.truncate(utilDao.getDBCurrentDate(), Calendar.DAY_OF_MONTH);
 
         try {
             StringReader sr = new StringReader(conditions);

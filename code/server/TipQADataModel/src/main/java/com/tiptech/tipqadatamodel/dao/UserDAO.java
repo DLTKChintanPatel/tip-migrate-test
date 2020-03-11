@@ -1,4 +1,4 @@
-// LINT_TAG EB0EC861087DDA69A23E97AC971A25212C47B22E8123010340CF91A95783B940
+// LINT_TAG 6857F769D07DD0E5D1A3ED9DC48878D40DADD4A8F9503FA79B47F1E5428AEAEE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.chilkatsoft.CkGlobal;
@@ -67,8 +67,9 @@ public class UserDAO extends BaseDAO {
         if (businessUnit == null || loginId == null){
             return null;//Malformed input.
         }
-        Date today = DateUtils.truncate(new Date());
-        
+        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date today = DateUtils.truncate(currentDbDate);
+
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
 
@@ -99,8 +100,9 @@ public class UserDAO extends BaseDAO {
         if ( businessUnit == null || loginid == null || module == null ) {
             return null;//Malformed input.
         }
+        Date currentDbDate = dateUtils.getCurrentDBDate();
         
-        Date today = DateUtils.truncate(new Date());
+        Date today = DateUtils.truncate(currentDbDate);
         
         //Build the query string:
         String colName;

@@ -1,4 +1,4 @@
-// LINT_TAG 72A68379D003BBA0D1B83A360E45DA053BB31AFDA3E3B71F0D951D250B6124A
+// LINT_TAG 187211B83B51F22B60DFE2D3E9E0DE87FAD88B8D8D5285F69180AECDB2164AC7
 package com.tiptech.tipqadatamodel.dao;
 
 import java.io.ByteArrayOutputStream;
@@ -25,9 +25,9 @@ import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
 
 public class InterfaceReportsMailDAO {
-    
-    public static boolean sendMail(JasperPrint attachment, List<String> emailRecipients) throws MessagingException, UnsupportedEncodingException, JRException {
-        String smtpHost = "smtp.office365.com";
+
+    public static boolean sendMail(JasperPrint attachment, List<String> emailRecipients, Date currentDate) throws MessagingException, UnsupportedEncodingException, JRException {
+        String smtpHost = "smtp.office365.com"; // TODO: should be set from Email Crons options
         String smtpPort = "587";
         final String smtpUserName = "triumph@tiptech.com";
         final String smtpPassword = "Tiptech123&";
@@ -67,7 +67,7 @@ public class InterfaceReportsMailDAO {
 
                 // Set the complete message parts
                 msg.setContent(multipart);
-                msg.setSentDate(new Date());
+                msg.setSentDate(currentDate);
                 msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(recipient, false));
                 Transport.send(msg);
             } catch (SendFailedException ex) {

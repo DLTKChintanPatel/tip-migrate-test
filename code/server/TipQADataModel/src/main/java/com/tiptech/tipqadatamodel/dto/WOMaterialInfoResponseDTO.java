@@ -1,4 +1,4 @@
-// LINT_TAG 121BAA719C13EFF5899A9EB7208BB5913B4DC23CB2AF8070B38EC3467538C2FC
+// LINT_TAG 16756281AFFC5071EA21598611210447A2EAC67041E603393657BB2C503C59B5
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -31,9 +31,9 @@ public class WOMaterialInfoResponseDTO {
     private List<Child> children;
 
 
-    public WOMaterialInfoResponseDTO(String workOrder) {
+    public WOMaterialInfoResponseDTO(String workOrder, Date currentDate) {
         setWorkOrder(workOrder);
-        setUtc(new Date());
+        setUtc(currentDate);
         setChildren(new ArrayList<>());
     }
 
