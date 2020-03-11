@@ -152,7 +152,7 @@ class TransferIn {
                 dataField: 'outDate',
                 caption: lang.DATE_TRANSFERED_OUT
             },
-            {
+            // {
             //     alignment: 'center',
             //     dataField: '???',
             //     caption: lang.QUANTITY_ON_HAND
