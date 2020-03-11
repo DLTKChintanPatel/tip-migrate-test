@@ -6734,9 +6734,17 @@ public class ReceivingInspectionService {
             if(gBusinessUnit == null || "F".equals(gBusinessUnit.getAutoProcessRiSrcClose())) {
                 response.setMessage("BU_PARAM_FOR_RI_AUTOMATION_BASED_ON_SI_NOT_ENABLED");
             } else {
+                Set<String> automateRiFromSi = new HashSet<>();
+                Set<String> processedRi = new HashSet<>();
                 for (String receiverNumber : receiverToProcess) {
                     //process RI Record to completion
                     RiRecord riRecord = receivingDAO.getRiRecord(req.getBusinessUnit(), 0, receiverNumber);
+                    if("S".equals(riRecord.getInspOrigin())) {
+                        automateRiFromSi.add(riRecord.getReceiverNum());
+                        continue;
+                    } else {
+                        processedRi.add(riRecord.getReceiverNum());
+                    }
                     if(!"W".equals(riRecord.getInspStatus())) {
                         notAutomatedReceivers.put(riRecord.getReceiverNum(), "ONE_OR_MORE_RI_AT_STATUS_W_FOR_AUTOMATION");
                         continue;
@@ -6774,6 +6782,10 @@ public class ReceivingInspectionService {
                         }
                     }
                 }
+                //Handle special case.....do this only for automation based on matching completed Source Inspection
+                if(!automateRiFromSi.isEmpty()) {
+                    this.handleAutomationFromSi(gBusinessUnit.getBusinessUnit(), automateRiFromSi, automatedReceivers, notAutomatedReceivers, processedRi, riSetup, buList);
+                }
             }
         } else {
             response.setMessage("SELECT_ATLEAST_ONE_RECORD_TO_PROCESS");
@@ -6781,6 +6793,58 @@ public class ReceivingInspectionService {
         response.setAutomatedReceivers(automatedReceivers);
         response.setNotAutomatedReceiver(notAutomatedReceivers);
         return response;
+    }
+
+    @Transactional
+    public void handleAutomationFromSi(String businessUnit, Set<String> sourceInspectionToProcess, Map<String, String> automatedReceivers, Map<String, String> notAutomatedReceivers, Set<String> alreadyProcessedRi, RiSetup riSetup, List<String> buList) throws Throwable {
+        for (String sourceInspectionNumber : sourceInspectionToProcess) {
+            RiRecord sourceInspection = receivingDAO.getRiRecord(businessUnit, 0, sourceInspectionNumber);
+            if("C".equals(sourceInspection)) {//Do not process if not complted
+                notAutomatedReceivers.put(sourceInspection.getReceiverNum(), "SI_AT_STATUS_C_FOR_AUTOMATION");
+            } else {
+                if(sourceInspection.getSrcRmainQtyAcpt() == null || sourceInspection.getSrcRmainQtyAcpt().compareTo(BigDecimal.ZERO) == 0) {//do not process if SrcRmainQtyAcpt not enough
+                    notAutomatedReceivers.put(sourceInspection.getReceiverNum(), "SI_DO_NOT_HAVE_REMAINING_QTY");
+                } else {
+                    List<RiRecord> matchedRiRecords = receivingDAO.getMatchingReceivingInspection(sourceInspection.getBusinessUnit(), sourceInspection.getPoNumber(), sourceInspection.getPartNumber(), sourceInspection.getSupplier(), sourceInspection.getSiteCode(), sourceInspection.getSrcRmainQtyAcpt());
+                    if(matchedRiRecords.isEmpty()) {
+                        notAutomatedReceivers.put(sourceInspection.getReceiverNum(), "SI_DO_NOT_HAVE_MATCHING_RECEIVER");
+                    } else {
+                        for(RiRecord riRecord : matchedRiRecords) {
+                            if(!alreadyProcessedRi.contains(riRecord.getReceiverNum())) {
+                                if(!"W".equals(riRecord.getInspStatus())) {
+                                    notAutomatedReceivers.put(riRecord.getReceiverNum(), "ONE_OR_MORE_RI_AT_STATUS_W_FOR_AUTOMATION");
+                                    continue;
+                                } else {
+                                    if(sourceInspection.getSrcRmainQtyAcpt().compareTo(riRecord.getLotQty()) >= 0) {
+                                        //Check for FAI
+                                        boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
+                                        if (isFaiRequired) {
+                                            notAutomatedReceivers.put(riRecord.getReceiverNum(), "RECEIPT_QUALIFIES_FOR_FAI");
+                                        }
+                                        if (isFaiRequired) {
+                                            continue;
+                                        }
+
+                                        boolean receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers);
+
+                                        //Close RI after all conditions are met for completion
+                                        if (receiverAutomated) {
+                                            //Update qty in source inspection which are consumed
+                                            BigDecimal srcRemainQty = sourceInspection.getSrcRmainQtyAcpt().subtract(riRecord.getLotQty());
+                                            sourceInspection.setSrcRmainQtyAcpt(srcRemainQty);
+                                            if (srcRemainQty.compareTo(BigDecimal.ZERO) <= 0) {
+                                                sourceInspection.setSrcFullyReceived("T");
+                                            }
+                                            receivingDAO.saveOrUpdate(sourceInspection);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private boolean isFaiRequired(RiRecord riRecord, RiSetup riSetup, List<String> buList) throws Exception {

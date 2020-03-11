@@ -577,6 +577,25 @@ public class ReceivingDAO extends BaseDAO {
         return siList;
     }
 
+    @Transactional
+    public List<RiRecord> getMatchingReceivingInspection(String businessUnit, String poNumber, String partNumber, String supplier, String siteCode, BigDecimal riLotQty) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+
+        cr.add(Restrictions.eq("poNumber", poNumber));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("supplier", supplier));
+        cr.add(Restrictions.eq("siteCode", siteCode));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("inspOrigin", "R"));
+        cr.add(Restrictions.eq("inspStatus", "W"));
+        cr.add(Restrictions.le("lotQty", riLotQty));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<RiRecord> siList = cr.list();
+
+        return siList;
+    }
+
     public RiRecord getRiRecord(String businessUnit, Long releaseNum, String poNumber, Long lineNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
