@@ -1,4 +1,4 @@
-// LINT_TAG 871C32C6E43C6D99AC10F9A0BBA5B53418852CB24BC931E57B8DB3D0EBECD913
+// LINT_TAG 2B3C90A307AE5701BA0969FC40B453A90E69D5E069087B5CC11FCF518CDDC5FB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5738,8 +5738,8 @@ class ShopFloorExecutionController extends ComponentController {
     submitAllSpcData() {
         return new Promise((resolve, reject) => {
             this.getSpcSetup().then(success => {
+                let spcDataEntries = this.customDataCaptureView.filter(element => element.elementType == 'spcDataEntry');
                 if (success) {
-                    let spcDataEntries = this.customDataCaptureView.filter(element => element.elementType == 'spcDataEntry');
                     for (let element of spcDataEntries) {
                         for (let row of element.spcDataEntryList) {
                             if (!row.variable && row.variable != 0) {
@@ -5758,6 +5758,12 @@ class ShopFloorExecutionController extends ComponentController {
                     Promise.all(promises).then(() => {
                         resolve(true);
                     });
+                } else if (spcDataEntries && spcDataEntries.length > 0) {
+                    this.warningMessage = this.getVariMessage("NO_SPC_SETUP_AVAILABLE");
+                    this.openWarningModel();
+                    reject(this.warningMessage);
+                } else {
+                    resolve(true);
                 }
             }).catch((err) => {
                 reject(err);
