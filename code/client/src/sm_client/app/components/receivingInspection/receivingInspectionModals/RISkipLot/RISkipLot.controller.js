@@ -318,7 +318,7 @@ class RISkipLotController extends ReceivingInspectionController {
         // }
         if (this.misc.labelPrint) {
             if (this.domain.riSetup.prmptBfLblPrint == "T" && !this.printWarned) {
-                this.warningMessage = this.vari[0].INSPECT_REMARKS_SOFT;
+                this.warningMessage = this.vari[0].PRINT_A_LABEL; // Not sure if this is correct meesage but INSPECT_REMARKS_SOFT is definately a wrong one
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                     if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.printWarned = true;
