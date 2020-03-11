@@ -41,6 +41,12 @@
             // System.import('./assets/layouts/layout/scripts/layout.min.js').catch(console.error.bind(console));
             // System.import('./scripts/quill.min.js').catch(console.error.bind(console));
             System.import('./scripts/moment.min.js').catch(console.error.bind(console));
+            let frame = document.getElementById('nav');
+            frame.contentWindow.postMessage({}, '*');
+            let frame2 = document.getElementById('toolbar');
+            frame2.contentWindow.postMessage({}, '*');
+            let frame3 = document.getElementById('blank');
+            frame3.contentWindow.postMessage({}, '*');
         </script>
         <!-- endbuild -->
 

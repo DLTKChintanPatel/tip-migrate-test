@@ -71,8 +71,8 @@
                                 </div>
                             </div>
                             <div class="col-xs-4">
-                                <button id="queryBuilderQuickFind" class="btn btn-md" type="button" ng-click="vm.quickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.FIND}}</button>
-                                <button class="btn btn-md" type="button" ng-click="vm.clearQuickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.CLEAR}}</button>
+                                <button id="queryBuilderQuickFind" class="btn btn-md" type="button" ng-click="vm.quickFind()" ng-disabled="vm.isQueryViewOnly" style="margin-left: 30px;">{{vm.lang.FIND}}</button>
+                                <button class="btn btn-md" type="button" ng-click="vm.clearQuickFind()" ng-disabled="vm.isQueryViewOnly" style="margin-top: 5px; margin-left: 30px;">{{vm.lang.CLEAR}}</button>
                             </div>
                             <div class="col-xs-3" ng-if="vm.qbContext.addCol.active.display">
                                 <div dx-check-box='{value: true}' ng-model="vm.qbContext.addCol.active.val"></div><label> {{vm.lang[vm.qbContext.addCol.active.display]}}</label>
