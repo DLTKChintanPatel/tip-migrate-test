@@ -7,7 +7,22 @@
         <script type="text/javascript" src="../Content/SkinSupport/MadCapAll.js">
         </script>
         <script type="text/javascript">
-    var gInit = true;
+		var gInit = true;
+		window.addEventListener('message', event => {
+			// IMPORTANT: check the origin of the data! 
+			if (event.origin.startsWith('htt')) { 
+				// The data was sent from your site.
+				// Data sent with postMessage is stored in event.data:
+				console.log(event.data); 
+				console.log("BLAAANK"); 
+			} else {
+				// The data was NOT sent from your site! 
+				// Be careful! Do not use it. This else branch is
+				// here just for clarity, you usually shouldn't need it.
+				console.log("BLAAANK BLAHHHHHHHHHHHHHHHHHHHH"); 
+				return; 
+			} 
+		}); 
 </script>
     </head>
     <body>
