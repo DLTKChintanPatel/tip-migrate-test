@@ -5144,8 +5144,7 @@ public class ReceivingInspectionService {
         Session session = sessionFactory.getCurrentSession();
 
         RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
-        RiRecord origRiRecord = new RiRecord();
-        copyProperties(riRecord, origRiRecord);
+        RiRecord origRiRecord = riRecord.clone();
 
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
@@ -5278,7 +5277,7 @@ public class ReceivingInspectionService {
         RIIdentificationRecordDTO response = new RIIdentificationRecordDTO();
         
         RiRecord riRecord = receivingDAO.getRiRecord(req.getBusinessUnit(), req.getRisn(), null);
-        RiRecord oldRiRecord = receivingDAO.getRiRecord(req.getBusinessUnit(), req.getRisn(), null); // Need to explore copying through Cloning 
+        RiRecord oldRiRecord = riRecord.clone();
         Session session = sessionFactory.getCurrentSession();
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit(), session);
 
@@ -5366,6 +5365,10 @@ public class ReceivingInspectionService {
         riRecord.setQtyOpen(BigDecimal.ZERO);
         riRecord.setQtyRejected(BigDecimal.ZERO);
         riRecord.setQtyScrap(BigDecimal.ZERO);
+        Date now = dateUtils.getCurrentDBDate();
+        riRecord.setDateCompleted(now);
+        riRecord.setDateInsp(now);
+        riRecord.setInspBy("system");
         Long attachGrp = (req.getAttachmentGrp() != null ? req.getAttachmentGrp() : 0);
         riRecord.setAttachmentGrp(attachGrp);
         if(req.getAttachmentGrp() != null && req.getAttachmentGrp() > 0) {
@@ -5701,7 +5704,7 @@ public class ReceivingInspectionService {
             ((oldRecord.getQtyDestroyed() == null) ? (riRecord.getQtyDestroyed() == null || riRecord.getQtyDestroyed().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyDestroyed().compareTo(riRecord.getQtyDestroyed()) == 0) )) {
             return;
         }
-        
+
         BigDecimal riRecordQtyAccepted = !isNull(riRecord.getQtyAccepted()) ? riRecord.getQtyAccepted() : BigDecimal.ZERO;
         BigDecimal riRecordQtyRejected = !isNull(riRecord.getQtyRejected()) ? riRecord.getQtyRejected() : BigDecimal.ZERO;
         BigDecimal riRecordQtyMrb = !isNull(riRecord.getQtyMrb()) ? riRecord.getQtyMrb() : BigDecimal.ZERO;
@@ -5987,7 +5990,9 @@ public class ReceivingInspectionService {
         gHostTrans.setQtyMrb(riRecordQtyMrb);
         gHostTrans.setQtyScrap(riRecordQtyScrap);
         gHostTrans.setQtyDestroyed(riRecordQtyDestroyed);
-        gHostTrans.setPersonnelId(userDAO.getPersonnelId(riRecord.getInspBy()));
+        if(!StringHelper.isNullorEmpty(riRecord.getInspBy())) {
+            gHostTrans.setPersonnelId(userDAO.getPersonnelId(riRecord.getInspBy()));
+        }
         gHostTrans.setInspId( riRecord.getRisn() );
         gHostTrans.setDateModified( dateUtils.getCurrentSQLDate() );
         if ( "C".equals( riRecord.getInspStatus() ) ) {
@@ -6823,6 +6828,10 @@ public class ReceivingInspectionService {
             riRecord.setQtyRejected(BigDecimal.ZERO);
             riRecord.setQtyScrap(BigDecimal.ZERO);
             riRecord.setAutoReceiver("T");
+            Date now = dateUtils.getCurrentDBDate();
+            riRecord.setDateCompleted(now);
+            riRecord.setDateInsp(now);
+            riRecord.setInspBy("system");
             receivingDAO.saveRiRecord(session, riRecord);
         }
         automatedReceivers.put(riRecord.getReceiverNum(), sourceInspection.getReceiverNum());
