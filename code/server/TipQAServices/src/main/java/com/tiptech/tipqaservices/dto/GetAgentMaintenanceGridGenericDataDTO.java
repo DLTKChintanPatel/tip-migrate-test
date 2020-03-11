@@ -1,4 +1,4 @@
-// LINT_TAG 5AE320D98AA60D7B22EC9B00E6006F1CF169C609126362DEF58EA2582B4ACC6A
+// LINT_TAG 78D3F173F0BB2758C126CC57BF67E6BF121DD88C769A84ABBAD819848974B515
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
+import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
@@ -126,6 +127,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     
     private List<GHostTrans> gHostTransData;
     private List<GHostTransDisp> gHostTransDispData;
+    private List<GHostVendorStatus> gHostVendorStatusData;
 
     public List<GHostTrans> getgHostTransData() {
         return gHostTransData;
@@ -438,5 +440,13 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgGageMasterData(List<StgGageMaster> stgGageMasterData) {
         this.stgGageMasterData = stgGageMasterData;
+    }
+
+    public List<GHostVendorStatus> getgHostVendorStatusData() {
+        return gHostVendorStatusData;
+    }
+
+    public void setgHostVendorStatusData(List<GHostVendorStatus> gHostVendorStatusData) {
+        this.gHostVendorStatusData = gHostVendorStatusData;
     }
 }

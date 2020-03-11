@@ -1,4 +1,4 @@
-// LINT_TAG 160FE7D7DA74C6CC91BD1E812F38596EADF3B3773F1EFA7A78DCBA5CDC71615D
+// LINT_TAG 3747E1AF1E5862D3F452C846617FC0CB543A4F48DCE3FBADB55238548133EED0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
+import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
@@ -711,6 +712,10 @@ public class InterfaceService {
                 classes.add(columnsSet2);
                 classes.add(columnsSet3);
                 break;
+            case "VendorApproval":
+                columnsSet1 = getAgentMaintenanceGridColumns(GHostVendorStatus.class,"gHostVendorStatus");
+                classes.add(columnsSet1);
+                break;
             default:
                 break;
         }
@@ -1266,6 +1271,14 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "gHostVendorStatus":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("GHostVendorStatusPk");
+                        add("gHostVendorStatusPk");
+                    }
+                };
+                break;
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1542,6 +1555,16 @@ public class InterfaceService {
                         add("businessUnit");
                         add("hostMrpType");
                         add("hostTransDate");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "gHostVendorStatus":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("transId");
+                        add("VNumber");
+                        add("businessUnit");
                         add("errorMsg");
                     }
                 };
@@ -1972,6 +1995,10 @@ public class InterfaceService {
                     gridResults.setgHostTransData(gHostTransData);
                     gridResults.setgHostTransDispData(gHostTransDispData);
                     break;
+                case "VendorApproval":
+                    List<GHostVendorStatus> gHostVendorStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostVendorStatus.class, businessUnit, null, statuses, boundType, null);
+                    gridResults.setgHostVendorStatusData(gHostVendorStatusData);
+                    break;
                 case "Operation":
                     if ("out".equals(boundType)) {
                         gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE");
@@ -2136,6 +2163,9 @@ public class InterfaceService {
                     break;
                 case "Gage":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgGageMasterData());
+                    break;
+                case "VendorApproval":
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorStatusData());
                     break;
                 default:
                     break;
