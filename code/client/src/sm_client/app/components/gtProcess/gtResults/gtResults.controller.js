@@ -128,12 +128,12 @@ class GtResultsController extends GtProcessController {
         let columns = [ {
             "alignment": 'center',
             "dataField": 'toolNum',
-            "caption":   lang.TOOL_NUM
+            "caption":   lang.ASSET_NUMBER
         },
         {
             "alignment":    'center',
             "dataField":    'toolDesc',
-            "caption":      lang.TOOL_DESC,
+            "caption":      lang.ASSET_NUMBER_DESC,
             "allowEditing": false,
             "cssClass":     'readonly'
         },
