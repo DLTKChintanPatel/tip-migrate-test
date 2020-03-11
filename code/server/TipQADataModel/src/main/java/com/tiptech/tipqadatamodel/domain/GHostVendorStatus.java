@@ -1,7 +1,9 @@
-// LINT_TAG E743C3D689F2512CD70D7100C6AADBC02081075DFAA84DBA9B7A668A35106A01
+// LINT_TAG 4D1EDAC4F576C7F180395A9CF741E2BB1CE3CE5F6542446897F2CD93DE3F494E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -11,20 +13,28 @@ import java.util.Date;
  */
 public class GHostVendorStatus  extends DomainBase {
 
-
+    @JsonProperty("GHostVendorStatusPk")
      private long GHostVendorStatusPk;
      private long transId;
+    @JsonProperty("VNumber")
      private String VNumber;
+     @JsonProperty("VStatus")
      private String VStatus;
      private String businessUnit;
      private String supplierStatus;
      private String statusDesc;
+     @JsonProperty("CReason")
      private String CReason;
+     @JsonProperty("CDatetime")
      private Date CDatetime;
      private String loginid;
+     @JsonProperty("VOverall")
      private BigDecimal VOverall;
+     @JsonProperty("VOverall3")
      private BigDecimal VOverall3;
+     @JsonProperty("VOverall6")
      private BigDecimal VOverall6;
+     @JsonProperty("VOverall12")
      private BigDecimal VOverall12;
      private String transtat;
      private String errorMsg;

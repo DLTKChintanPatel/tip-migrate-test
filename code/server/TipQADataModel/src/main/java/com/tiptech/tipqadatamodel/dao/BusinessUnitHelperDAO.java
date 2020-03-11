@@ -1,4 +1,4 @@
-// LINT_TAG D0E252146A4F6EB7C9BD041A9F8F068BA1EE6B1844A42F3389DE4F423741FB68
+// LINT_TAG A52061080E50AE960EE5CEC3C40ADF0E324BDB31C5CEC129BA6F59F3579531A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1661,7 +1661,7 @@ public class BusinessUnitHelperDAO {
     public void insertDefaultDeltekInboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        long interfaceOptionsPk = this.insertAgentOptions(session, "deltekinbound", conn, creationDate);
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue(), conn, creationDate);
         
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Department", "WorkCenter", "Vendor", "WorkOrder", "SNAssign", "POLine",
@@ -1697,10 +1697,10 @@ public class BusinessUnitHelperDAO {
     public void insertDefaultDeltekOutboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        long interfaceOptionsPk = this.insertAgentOptions(session, "deltekoutbound", conn, creationDate);
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.QATODELTEK.getValue(), conn, creationDate);
         
         String[] agentType= 
-        {"Operation", "VendorApproval", "ReceiverOut", "ASLOut", "Manufacturing"};
+        {"Operation", "VendorApproval", "ReceiverOut", "ASLOut", "Manufacturing", "SNAssignOut"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
@@ -1732,7 +1732,7 @@ public class BusinessUnitHelperDAO {
     public void insertDefaultInforInboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        long interfaceOptionsPk = this.insertAgentOptions(session, "inforinbound", conn, creationDate);
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.INFORTOQA.getValue(), conn, creationDate);
         
         String[] agentType= 
         {"ItemMaster", "Commodity", "Vendor", "WorkOrder", "POQualityClause", "POLine",
@@ -1768,7 +1768,7 @@ public class BusinessUnitHelperDAO {
     public void insertDefaultInforOutboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        long interfaceOptionsPk = this.insertAgentOptions(session, "inforoutbound", conn, creationDate);
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.QATOINFOR.getValue(), conn, creationDate);
         
         String[] agentType= 
         {"ReceiverOut", "In-Process", "Purchase", "Certifications"};
@@ -1803,7 +1803,7 @@ public class BusinessUnitHelperDAO {
     public void insertDefaultManugisticsValidationAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        long interfaceOptionsPk = this.insertAgentOptions(session, "qavalidation", conn, creationDate);
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.QAVALIDATION.getValue(), conn, creationDate);
         
         String[] agentType= 
         {"ItemMaster", "Vendor", "WorkOrder", "Receiver", "Project"};
@@ -1871,7 +1871,7 @@ public class BusinessUnitHelperDAO {
     public void insertDefaultMsDaxInboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        long interfaceOptionsPk = this.insertAgentOptions(session, "msdaxinbound", conn, creationDate);
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.MSDAXTOQA.getValue(), conn, creationDate);
         
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Department", "Vendor", "WorkOrder", "WorkOrderPickList", "SNAssign", "POLine",
@@ -1907,7 +1907,7 @@ public class BusinessUnitHelperDAO {
     public void insertDefaultMsDaxOutboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        long interfaceOptionsPk = this.insertAgentOptions(session, "msdaxoutbound", conn, creationDate);
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.QATOMSDAX.getValue(), conn, creationDate);
         
         String[] agentType= 
         {"VendorApproval", "ReceiverOut", "ASLOut"};
@@ -1956,7 +1956,7 @@ public class BusinessUnitHelperDAO {
     public void insertDefaultOracleInboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        long interfaceOptionsPk = this.insertAgentOptions(session, "oracleinbound", conn, creationDate);
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue(), conn, creationDate);
         
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Vendor", "WorkOrder", "POLine",
@@ -1992,7 +1992,7 @@ public class BusinessUnitHelperDAO {
     public void insertDefaultOracleOutboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        long interfaceOptionsPk = this.insertAgentOptions(session, "oracleoutbound", conn, creationDate);
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue(), conn, creationDate);
         
         String[] agentType = 
         {"ReceiverOut", "ASLOut" , "MaterialTransactions", "Operation"};
@@ -2081,7 +2081,7 @@ public class BusinessUnitHelperDAO {
     public void insertDefaultTipQaInboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        long interfaceOptionsPk = this.insertAgentOptions(session, "tipqainbound", conn, creationDate);
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue(), conn, creationDate);
         
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Department", "Vendor", "WorkOrder", "POLine",
@@ -2167,7 +2167,7 @@ public class BusinessUnitHelperDAO {
     public void insertAgentStatus(Session session, Long agentServerPk, Long agentPk, Long interfaceOptionsPk, Long agentOptionsPk) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        if(isNull(interfaceOptionsPk)){
+        if(isNull(interfaceOptionsPk) || interfaceOptionsPk.longValue() == 0){
             sb.append("INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, AGENT_OPTIONS_PK) \n" +
                         " VALUES (:AGENT_SERVERS_PK, :AGENT_PK, :AGENT_STATUS, :AGENT_OPTIONS_PK)");            
         } else {
@@ -2179,7 +2179,7 @@ public class BusinessUnitHelperDAO {
         query.setParameter("AGENT_SERVERS_PK", agentServerPk);
         query.setParameter("AGENT_PK", agentPk);
         query.setParameter("AGENT_STATUS", EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
-        if(!isNull(interfaceOptionsPk)){
+        if(!isNull(interfaceOptionsPk) && interfaceOptionsPk.longValue() != 0){
             query.setParameter("INTERFACE_OPTIONS_PK", interfaceOptionsPk);
         }
         query.setParameter("AGENT_OPTIONS_PK", agentOptionsPk);
@@ -2241,28 +2241,28 @@ public class BusinessUnitHelperDAO {
             case "qatransaction":
                 agentOptions = "{\"TQATransactionOptions.Data\":{\"ProcessName\":\"\",\"TableName\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
-            case "inforinbound":
+            case "infortoqa":
                 agentOptions = "{\"TInforToQAOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"DbLinkName\":\"\",\"SubsitutePartNumber\":\"\",\"ActivateWorkOrderSNAssign\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
-            case "inforoutbound":
+            case "qatoinfor":
                 agentOptions = "{\"TQAToInforOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"DbLinkName\":\"\",\"SubsitutePartNumber\":\"\",\"ActivateWorkOrderSNAssign\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
-            case "deltekinbound":
+            case "deltektoqa":
                 agentOptions = "{\"TDeltekToQAOptions.Data\":{\"StartDate\":\"\",\"RevisionControl\":false,\"UnitOfMeasureControl\":false,\"SiteCodeUFR\":\"\",\"SubstitutePartNumber\":\"\",\"POLineTypes\":\"\",\"ActivateWorkOrderPickList\":false,\"Organizations\":[],\"NLCharsForOrgFilter\":0,\"Warehouses\":[],\"ActivateLoginCP\":false,\"ActivateCPADMIN\":false,\"ActivateSecurityGroup\":false,\"LoginIDLength\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
-            case "deltekoutbound":
+            case "qatodeltek":
                 agentOptions = "{\"TQAToDeltekOptions.Data\":{\"WebServiceURL\":\"\",\"WSTokenUsername\":\"\",\"WSTokenPassword\":\"\",\"DeltekSystem\":\"\",\"OrderPmtDispCode\":\"\",\"DefaultPIDForAutoRI\":\"\",\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
-            case "msdaxinbound":
+            case "msdaxtoqa":
                 agentOptions = "{\"TMSDAXToQAOptions.Data\":{\"StartDate\":\"\",\"PurgeIntTables\":false,\"NoOfDaysToPurge\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
-            case "msdaxoutbound":
+            case "qatomsdax":
                 agentOptions = "{\"TQAToMSDAXOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
-            case "oracleinbound":
+            case "oracletoqa":
                 agentOptions = "{\"TOracleToQAOptions.Data\":{\"Project\":\"\",\"ParentBU\":\"\",\"StartDate\":\"\",\"ProjTblName\":\"\",\"CustSitePhoneType\":\"\",\"CustSiteFaxType\":\"\",\"CustSiteContactPhoneType\":\"\",\"CustSiteContactFaxType\":\"\",\"PrefixReceiver\":false,\"AttachmentCategories\":\"\",\"AttachmentTitleFilter\":\"\",\"SubstitutePartNumber\":\"\",\"RepairTypes\":\"\",\"RepairOrderStartDate\":\"\",\"ExplodeBOM\":false,\"SNAssignFrom\":0,\"SNAssignTransTypeList\":[],\"ActivateWorkOrderPickList\":false,\"ActivateWOBOM\":false,\"ActivateWORouting\":false,\"ActivateAttachments\":false,\"AttachmentUsageType\":\"\",\"AttachmentOrganization\":\"\",\"ActivateReceiverDistributions\":false,\"ActivateRISerials\":false,\"ActivateReceiverInternal\":false,\"EmbeddedSNAssign\":false,\"ActivateWOCustomer\":false,\"MasterItemOrganization\":\"\",\"HostProfileName\":\"\",\"CommCode\":\"\",\"OrganizationID\":\"\",\"CombineReceivers\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
-            case "oracleoutbound":
+            case "qatooracle":
                 agentOptions = "{\"TQAToOracleOptions.Data\":{\"TransactionOption\":0,\"HostProfileName\":\"\",\"CommCode\":\"\",\"OrganizationID\":\"\",\"CombineReceivers\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             case "skiplot":
@@ -2271,7 +2271,7 @@ public class BusinessUnitHelperDAO {
             case "srtomanu":
                 agentOptions = "{\"TSRToManuOptions.Data\":{\"FTPSettings\":{\"PerformFTP\":false,\"FileName\":\"\",\"LocalPath\":\"\",\"FTPServer\":\"\",\"ServerDirectory\":\"\",\"FTPUserName\":\"\",\"FTPPwd\":\"\"},\"ProcessName\":\"\",\"TableName\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
-            case "tipqainbound":
+            case "hosttoqa":
                 agentOptions = "{\"THostToQAOptions.Data\":{\"CreateMatchingOperation\":false,\"ActivateWorkOrderSNAssign\":false,\"NoOfDaysToPurge\":0,\"ActivateWOPickList\":false,\"ActivateWOBOM\":false,\"ActivateWORouting\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             default:

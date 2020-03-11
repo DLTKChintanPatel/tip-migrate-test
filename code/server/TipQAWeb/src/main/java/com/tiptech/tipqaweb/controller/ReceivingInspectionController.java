@@ -1,4 +1,4 @@
-// LINT_TAG AEDBBB11935EE6CCCA62BCDD74CEF65EC2FC5D30A3DB6F7D6D5C395F84F39224
+// LINT_TAG 31D82EE34901AE59251794B3ED234E548263E13FAE9645316BFBBEB360F3266C
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -16,6 +16,11 @@ import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.RIBlankCritInsertRequestDTO;
 import com.tiptech.tipqaservices.dto.RIBlankCritModRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaAuxRequestDTO;
@@ -28,21 +33,23 @@ import com.tiptech.tipqaservices.dto.RIFirstArticleRequestDTO;
 import com.tiptech.tipqaservices.dto.RIFirstArticleResponseDTO;
 import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.RIInspectSaveRequestDTO;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
 import com.tiptech.tipqaservices.dto.RINonTraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
 import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
-import com.tiptech.tipqaservices.dto.RiMaintainLocByInspListResponseDTO;
+import com.tiptech.tipqaservices.dto.RITransactInventoryRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
+import com.tiptech.tipqaservices.dto.ReprocessForAutomationReqDTO;
+import com.tiptech.tipqaservices.dto.ReprocessForAutomationRespDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMaintainLocByInspListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
@@ -53,6 +60,7 @@ import com.tiptech.tipqaservices.dto.RiPriorityDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
@@ -60,24 +68,28 @@ import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiToolUsageSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveRiSubtierSuppliersRequestDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
-import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListRequestDTO;
-import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
 import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactHistListResponseDTO;
-import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
-import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListRequestDTO;
@@ -85,16 +97,6 @@ import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveRiSubTierAssociationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
-import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
-import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
-import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
-import com.tiptech.tipqaservices.dto.QIFUploadDTO;
-import com.tiptech.tipqaservices.dto.RITransactInventoryRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveRiSubtierSuppliersRequestDTO;
-import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -1157,6 +1159,24 @@ public class ReceivingInspectionController {
             memoResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return memoResponseDTO;
+    }
+
+    @RequestMapping(value = "ri/reprocessForAutomation", method = RequestMethod.PUT)
+    public ReprocessForAutomationRespDTO reprocessForAutomation(@RequestBody ReprocessForAutomationReqDTO req) {
+        ReprocessForAutomationRespDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.reprocessForAutomation(req);
+            } else if(req == null) {
+                response = new ReprocessForAutomationRespDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new ReprocessForAutomationRespDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG D140E606B1FC91B2FD2D7C87A0819E70FC3D91315583C44ADE91DEB5447C52A2
+// LINT_TAG DBF01DF1434D85B4B0E0F2A01C5533ACE2989D411B3C9D6988AD2DE08DAD6ED7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -160,6 +160,8 @@ public class Nonconform  extends DomainBase {
      private String hostOrganization;
      private String splitFromNc;
      private String hostMrpType;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class) 
      private Date hostLastImportDate;
      // non-db fields
      private String ncPnDesc;

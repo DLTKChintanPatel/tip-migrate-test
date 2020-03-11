@@ -1,8 +1,9 @@
-// LINT_TAG 7C4DE19C2C22BA494B71ED134380EDED62A947F041F700FA36B8AE11F3D53A32
+// LINT_TAG D18F51C7282B59B13755BC19C9078A5726A46C8AC9E5E256734CF70F7654722F
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
@@ -14,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
 import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
@@ -89,6 +91,9 @@ public class OperationCodeService {
     
     @Autowired
     private GRouteCodeDAO gRouteCodeDAO;
+    
+    @Autowired
+    private CustomElementDAO customElementDAO;
     
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit) throws Exception{
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
@@ -200,6 +205,17 @@ public class OperationCodeService {
                                     changeEvent.setDateModified(dateModified);
                                 }
                                 operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent, request.getRequiredToolsList());
+                                if(!"N".equals(request.getOperationRecord().getLaunchExternalType())) {
+                                GUiCustomRecords latestCustomRecord = customElementDAO.getMaxVersionedCustomRecord(request.getOperationRecord().getGOperationPk(),
+                                        request.getOperationRecord().getRevision(), "SN");
+                                if(latestCustomRecord != null) {
+                                    latestCustomRecord.setEnableCustomDataCapture("F");
+                                    latestCustomRecord.setWhoModified(userInfo.getLoginId());
+                                    latestCustomRecord.setDateModified(dateModified);
+                                    latestCustomRecord.setRevision(latestCustomRecord.getRevision()+1);
+                                    customElementDAO.createOrUpdateCustomRecord(latestCustomRecord);
+                                }
+                            }
                                 response.setOperationRecord(request.getOperationRecord());                                
                                 response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationRecord().getOperationCode(), 
                                     request.getOperationRecord().getRevision(), 
@@ -226,6 +242,17 @@ public class OperationCodeService {
                                 changeEvent.setDateModified(dateModified);
                             }
                             operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true, changeEvent, request.getRequiredToolsList());
+                            if(!"N".equals(request.getOperationRecord().getLaunchExternalType())) {
+                                GUiCustomRecords latestCustomRecord = customElementDAO.getMaxVersionedCustomRecord(request.getOperationRecord().getGOperationPk(),
+                                        request.getOperationRecord().getRevision(), "SN");
+                                if(latestCustomRecord != null) {
+                                    latestCustomRecord.setEnableCustomDataCapture("F");
+                                    latestCustomRecord.setWhoModified(userInfo.getLoginId());
+                                    latestCustomRecord.setDateModified(dateModified);
+                                    latestCustomRecord.setRevision(latestCustomRecord.getRevision()+1);
+                                    customElementDAO.createOrUpdateCustomRecord(latestCustomRecord);
+                                }
+                            }
                             response.setOperationRecord(request.getOperationRecord());
                             response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationRecord().getOperationCode(), 
                                     request.getOperationRecord().getRevision(), 

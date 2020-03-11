@@ -1,4 +1,4 @@
-// LINT_TAG 41660D711030FD7D6403109BF4E5364EEF061144A840F0D0AC871F1751F6C9BF
+// LINT_TAG 1EB0A9914AA5D77E89947FA7711B34C0E535AFF57221C90B662D12D177C787AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,10 +16,11 @@ import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
+import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
+import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
@@ -31,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
+import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
@@ -72,6 +74,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AgnetMaintenanceGridDynamicColumnDTO;
@@ -146,6 +149,10 @@ public class InterfaceService {
 
     @Autowired
     private StgNonconformDAO stgNonconformDAO;
+
+    @Autowired
+    private InterfaceTipQaToDeltekService interfaceTipQaToDeltekService;
+
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
@@ -580,7 +587,7 @@ public class InterfaceService {
                 columnsSet2 = getAgentMaintenanceGridColumns(StgCustomerSites.class,"customerSites");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
-                if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.equals(hostMrpType)) {
+                if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
                     columnsSet3 = getAgentMaintenanceGridColumns(StgCustomerSiteContacts.class, "customerSiteContacts");
                     classes.add(columnsSet3);
                 }
@@ -669,12 +676,14 @@ public class InterfaceService {
                 columnsSet1 = getAgentMaintenanceGridColumns(StgSnConfig.class, "stgSnConfig");
                 classes.add(columnsSet1);
                 break;
+            case "Gage":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgGageMaster.class, "stgGageMaster");
+                classes.add(columnsSet1);
+                break;
             //OutBound Agents
             case "ASLOut":
                 columnsSet1 = getAgentMaintenanceGridColumns(GHostVendorPartStatus.class,"vendorPartStatus");
-                columnsSet2 = getAgentMaintenanceGridColumns(GHostVendorCommodityStatus.class,"vendorCommodityStatus");
                 classes.add(columnsSet1);
-                classes.add(columnsSet2);
                 break;
             case "ReceiverOut":
                 columnsSet1 = getAgentMaintenanceGridColumns(GHostTrans.class,"gHostTrans");
@@ -703,6 +712,18 @@ public class InterfaceService {
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
                 classes.add(columnsSet3);
+                break;
+            case "VendorApproval":
+                columnsSet1 = getAgentMaintenanceGridColumns(GHostVendorStatus.class,"gHostVendorStatus");
+                classes.add(columnsSet1);
+                break;
+            case "Manufacturing":
+                columnsSet1 = getAgentMaintenanceGridColumns(GHostTrans.class,"gHostTransManufacturing");
+                classes.add(columnsSet1);
+                break;
+            case "SNAssignOut":
+                columnsSet1 = getAgentMaintenanceGridColumns(GHostSerialAssignments.class,"gHostSerialAssignments");
+                classes.add(columnsSet1);
                 break;
             default:
                 break;
@@ -1073,7 +1094,6 @@ public class InterfaceService {
                         add("ncsn");
                         add("partRevision");
                         add("hostOrganization");
-                        add("errorMsg");
                         add("hostPoKey");
                         add("lineNumber");
                         add("useInvtAbbrv");
@@ -1082,12 +1102,10 @@ public class InterfaceService {
                         add("locationMrb");
                         add("locationReject");
                         add("reasonCdReject");
-                        add("reasonCdScrap");
                         add("qtyDestroyed");
                         add("ardNumber");
                         add("hostInspId");
                         add("origLotQty");
-                        add("operationCode");
                         add("autoReceivedMethod");
                         add("ncSummary");
                         add("partNumber");
@@ -1098,7 +1116,6 @@ public class InterfaceService {
                         add("hostQtyMrb");
                         add("hostQtyDestroyed");
                         add("costpointQcInspectId");
-                        add("stepOrderSub");
                         add("ncReferenceDoc");
                         add("receiptLine");
                         add("operationStatus");
@@ -1256,6 +1273,74 @@ public class InterfaceService {
                         add("hostMrpType");
                         add("hostLastModifiedDate");
                         add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "gHostTransManufacturing":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("GHostTransPk");
+                        add("hostOrderNumber");
+                        add("qtyMrb");
+                        add("location");
+                        add("inspId");
+                        add("inspBy");
+                        add("ncsn");
+                        add("partRevision");
+                        add("hostPoKey");
+                        add("lineNumber");
+                        add("useInvtAbbrv");
+                        add("locationAccept");
+                        add("locationMrb");
+                        add("locationReject");
+                        add("reasonCdReject");
+                        add("reasonCdScrap");
+                        add("qtyDestroyed");
+                        add("ardNumber");
+                        add("hostInspId");
+                        add("origLotQty");
+                        add("autoReceivedMethod");
+                        add("ncSummary");
+                        add("ncnumber");
+                        add("hostQtyRejected");
+                        add("hostQtyScrap");
+                        add("hostQtyMrb");
+                        add("hostQtyDestroyed");
+                        add("costpointQcInspectId");
+                        add("ncReferenceDoc");
+                        add("receiptLine");
+                        add("opControlInspection");
+                        add("opControlManufacturing");
+                        add("opControlOsp");
+                        add("paymentDisp");
+                        add("locationScrap");
+                        add("locationDit");
+                        add("holdStatus");
+                        add("mfgCageCode");
+                        add("inspOrigin");
+                        add("locationAcceptBin");
+                        add("locationRejectBin");
+                        add("locationMrbBin");
+                        add("locationScrapBin");
+                        add("locationDitBin");
+                        add("taskId");
+                        add("projectId");
+                        add("locatorId");
+                    }
+                };
+                break;
+            case "gHostSerialAssignments":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("GHostSerialAssignmentsPk");
+                    }
+                };
+                break;
+            case "gHostVendorStatus":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("GHostVendorStatusPk");
+                        add("gHostVendorStatusPk");
                     }
                 };
                 break;
@@ -1539,6 +1624,16 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "gHostVendorStatus":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("transId");
+                        add("VNumber");
+                        add("businessUnit");
+                        add("errorMsg");
+                    }
+                };
+                break;
             case "vendorCommodityStatus":
                 nonEditableColumns = new ArrayList() {
                     {
@@ -1608,6 +1703,8 @@ public class InterfaceService {
                         add("moduleCode");
                         add("transtat");
                         add("businessUnit");
+                        add("errorCode");
+                        add("errorMsg");
                     }
                 };
                 break;
@@ -1661,6 +1758,35 @@ public class InterfaceService {
                     {
                         add("detailId");
                         add("detailSnId");
+                    }
+                };
+                break;
+            case "gage":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("stgGageMasterPk");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "gHostTransManufacturing":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("qaOrderNumber");
+                        add("transId");
+                        add("businessUnit");
+                        add("errorMsg");
+                        add("moduleCode");
+                    }
+                };
+                break;
+            case "gHostSerialAssignments":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("transId");
+                        add("businessUnit");
+                        add("errorMsg");
                     }
                 };
                 break;
@@ -1948,9 +2074,7 @@ public class InterfaceService {
                     break;
                 case "ASLOut":
                     List<GHostVendorPartStatus> gHostVendorPartStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostVendorPartStatus.class, businessUnit, hostMrpType, statuses, boundType, null);
-                    List<GHostVendorCommodityStatus> gHostVendorCommodityStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostVendorCommodityStatus.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setgHostVendorPartStatusData(gHostVendorPartStatusData);
-                    gridResults.setgHostVendorCommodityStatusData(gHostVendorCommodityStatusData);
                     break;
                 case "ReceiverOut":
                     List<GHostTrans> gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "RI");
@@ -1958,9 +2082,13 @@ public class InterfaceService {
                     gridResults.setgHostTransData(gHostTransData);
                     gridResults.setgHostTransDispData(gHostTransDispData);
                     break;
+                case "VendorApproval":
+                    List<GHostVendorStatus> gHostVendorStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostVendorStatus.class, businessUnit, null, statuses, boundType, null);
+                    gridResults.setgHostVendorStatusData(gHostVendorStatusData);
+                    break;
                 case "Operation":
                     if ("out".equals(boundType)) {
-                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE");
+                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "IP;SN");
                         gridResults.setgHostTransData(gHostTransData);
                     } else {
                         stgOperationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgOperation.class, businessUnit, hostMrpType, statuses, boundType, null);
@@ -1997,6 +2125,18 @@ public class InterfaceService {
                     gridResults.setStgNcHeaderData(stgNcHeaderData);
                     gridResults.setStgNcDetailData(stgNcDetailData);
                     gridResults.setStgNcSerialData(stgNcSerialData);
+                    break;
+                case "Gage":
+                    List<StgGageMaster> stgGageMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGageMaster.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setStgGageMasterData(stgGageMasterData);
+                    break;
+                case "Manufacturing":
+                    gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE");
+                    gridResults.setgHostTransData(gHostTransData);
+                    break;
+                case "SNAssignOut":
+                    List<GHostSerialAssignments> gHostSerialAssignments = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostSerialAssignments.class, businessUnit, null, statuses, boundType, null);
+                    gridResults.setgHostSerialAssignments(gHostSerialAssignments);
                     break;
                 default:
                     break;
@@ -2085,7 +2225,6 @@ public class InterfaceService {
                     break;
                 case "ASLOut":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorPartStatusData());
-                    objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorCommodityStatusData());
                     break;
                 case "ReceiverOut":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
@@ -2117,11 +2256,54 @@ public class InterfaceService {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgNcDetailData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgNcSerialData());
                     break;
+                case "Gage":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgGageMasterData());
+                    break;
+                case "VendorApproval":
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorStatusData());
+                    break;
+                case "Manufacturing":
+                    if (req.getSavedOrUpdatedObj().getgHostTransData() != null) {
+                        objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
+                    }
+                    break;
+                case "SNAssignOut":
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostSerialAssignments());
+                    break;
                 default:
                     break;
             }
             return interfaceDAO.saveOrUpdateObjectList(objects);
         }
         return false;
+    }
+
+    public BaseDTO testSoapConnection(SoapConnectionRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        try {
+
+            List<AgentInfoDTO> angentInfoList = interfaceDAO.getAgentsInfo(request.getBusinessUnit(), request.getMrpType());
+
+            AgentInfoDTO agentInfo = angentInfoList.stream()
+                    .filter(item -> { return request.getAgentType().equals(item.getAgentType()); })
+                    .collect(Collectors.toList()).get(0);
+
+            Boolean isConnectionEstablished = interfaceTipQaToDeltekService.testSoapConnection(request.getCompanyId(),
+                    request.getSystemName(), request.getVendorId(), agentInfo);
+
+            if (isConnectionEstablished) {
+                response.setMessage("CONNECTION_SUCCESS_TO_SOAP");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }else {
+                response.setMessage("UNABLE_TO_CONNECT_TO_SOAP");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+        }
+        catch (Exception e) {
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
     }
 }

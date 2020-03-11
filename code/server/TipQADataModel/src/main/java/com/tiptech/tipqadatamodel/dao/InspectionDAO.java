@@ -1,4 +1,4 @@
-// LINT_TAG 4D954ED72BA365E57CDD7EA3981097ACBA43658167E8E1334493CDC86506C841
+// LINT_TAG A3ECCA0F60097F7A064EC19007ABF9571059F76B50745C4002F048C79EBBDFBF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -534,6 +534,19 @@ public class InspectionDAO extends BaseDAO {
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         GHostReceiverStatus gHostTrans = (GHostReceiverStatus) cr.uniqueResult();
         return gHostTrans;
+    }
+
+    public GHostTransactStatus getGHostTransactStatus ( String businessUnit, long risn, long hostSerialLotSubKey) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GHostTransactStatus.class );
+        cr.add( Restrictions.eq( "risn", risn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "hostSerialLotSubKey", hostSerialLotSubKey ) );
+        List<GHostTransactStatus> gHostTransactStatus = cr.list();
+        if(gHostTransactStatus == null || gHostTransactStatus.size() == 0) {
+            return null;
+        }
+        return gHostTransactStatus.get(0);
     }
     
     public void saveGHostTransactStatus ( GHostTransactStatus gHostTransactStatus ) throws Exception {

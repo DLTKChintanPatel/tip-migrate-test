@@ -20,6 +20,7 @@ public class ImMaterialAllocation {
     private Date coolerExpirationDate;
     private Long remainingCoolerMinutes;
     private String suppressMatAllocToHost;
+    private Date lifeLimitExpDate;
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
@@ -145,5 +146,13 @@ public class ImMaterialAllocation {
 
     public void setRemainingCoolerMinutes(Long remainingCoolerMinutes) {
         this.remainingCoolerMinutes = remainingCoolerMinutes;
+    }
+
+    public Date getLifeLimitExpDate() {
+        return lifeLimitExpDate;
+    }
+
+    public void setLifeLimitExpDate(Date lifeLimitExpDate) {
+        this.lifeLimitExpDate = lifeLimitExpDate;
     }
 }

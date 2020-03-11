@@ -44,6 +44,9 @@
         <property name="serialNum" type="string">
             <column length="40" name="SERIAL_NUM"/>
         </property>
+        <property name="batchNumber" type="string">
+            <column length="3" name="BATCH_NUMBER"/>
+        </property>
   </class>
 
   <database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG 77235022B6CA7019F75CE34A4655B1791A9BC79AEA1A53483D53F4B817A3148A
+// LINT_TAG 7F5770F66E8B9F6DE8D0B22DF03A804E74B01BADB10519F9B4D0DE4CF64CBE42
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -261,6 +261,12 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(true);
                     response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN");
                 }
+                if (inventoryRecord.getLifeLimitExpDate() != null && dateUtils.getTruncateDBDate().after(inventoryRecord.getLifeLimitExpDate())) {
+                    success = false;
+                    response.setTakeConfirmation(false);
+                    response.setMessage("ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE");
+                    break;
+                }
             }
         }
         if (success == true) {
@@ -335,6 +341,7 @@ public class TemperatureControlledMaterialService {
                 transactionRecord.setOutDate(dateUtils.getCurrentDBDate());
                 transactionRecord.setLocationCode(req.getLocationCode());
                 transactionRecord.setRStatus("A");
+                transactionRecord.setLifeLimitExpDate(inventoryRecord.getLifeLimitExpDate());
 
                 ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
                 transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());

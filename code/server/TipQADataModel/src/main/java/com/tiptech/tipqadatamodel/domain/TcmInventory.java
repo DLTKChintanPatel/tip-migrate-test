@@ -86,7 +86,11 @@ public class TcmInventory extends DomainBase {
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date manufactureDate;
     private String supplier;
-    
+    private Long lifeLimitDays;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date lifeLimitExpDate;
+
 //    non db fields
     private String partDesc;
     private String supplierName;
@@ -529,5 +533,21 @@ public class TcmInventory extends DomainBase {
 
     public String getSupplierName() {
         return supplierName;
+    }
+
+    public Long getLifeLimitDays() {
+        return lifeLimitDays;
+    }
+
+    public void setLifeLimitDays(Long lifeLimitDays) {
+        this.lifeLimitDays = lifeLimitDays;
+    }
+
+    public Date getLifeLimitExpDate() {
+        return lifeLimitExpDate;
+    }
+
+    public void setLifeLimitExpDate(Date lifeLimitExpDate) {
+        this.lifeLimitExpDate = lifeLimitExpDate;
     }
 }

@@ -29,6 +29,7 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
     private Long shelfLifeDaysWip;
     private Long coolerLifeMinutes;
     private Long coolerLifeWarningMinutes;
+    private Long lifeLimitDays;
 
     public TCMInventoryPartResponseDTO() {
     }
@@ -164,5 +165,13 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
 
     public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
         this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
+    }
+
+    public Long getLifeLimitDays() {
+        return lifeLimitDays;
+    }
+
+    public void setLifeLimitDays(Long lifeLimitDays) {
+        this.lifeLimitDays = lifeLimitDays;
     }
 }

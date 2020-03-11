@@ -1,4 +1,4 @@
-// LINT_TAG 604ADA8113219CCB91C1FD7C0F25ADA90D2B1276894F8D1B9D970D5743CD8D06
+// LINT_TAG 6435541ADC36C993E450E88D6465C598384AFF6AA8C3D2FDA7021F476575C426
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -406,18 +406,18 @@ public class SpcService {
             result.setSessionSn(session.getSessionSn());
             result.setCritSn(criterion.getCritSn());
             result.setCritRev(criterion.getCritRev());
-            result.setXbar(subgroupsXbar.get(subgroupsXbar.size() - 1).setScale(6, BigDecimal.ROUND_HALF_EVEN));
-            result.setRange(subgroupsRange.get(subgroupsRange.size() - 1).setScale(6, BigDecimal.ROUND_HALF_EVEN));
-            result.setXucl(xucl.setScale(6, BigDecimal.ROUND_HALF_EVEN));
-            result.setXlcl(xlcl.setScale(6, BigDecimal.ROUND_HALF_EVEN));
-            result.setRucl(rucl.setScale(6, BigDecimal.ROUND_HALF_EVEN));
-            result.setRlcl(rlcl.setScale(6, BigDecimal.ROUND_HALF_EVEN));
-            result.setMinMeasure(minMeasure.setScale(6, BigDecimal.ROUND_HALF_EVEN));
-            result.setMaxMeasure(maxMeasure.setScale(6, BigDecimal.ROUND_HALF_EVEN));
-            result.setCpClCalc(Cp.setScale(6, BigDecimal.ROUND_HALF_EVEN));
-            result.setCpkClCalc(Cpk.setScale(6, BigDecimal.ROUND_HALF_EVEN));
-            result.setXbarBar(xbarBar.setScale(6, BigDecimal.ROUND_HALF_EVEN));
-            result.setRBar(Rbar.setScale(6, BigDecimal.ROUND_HALF_EVEN));
+            result.setXbar(subgroupsXbar.get(subgroupsXbar.size() - 1).setScale(6, RoundingMode.HALF_EVEN));
+            result.setRange(subgroupsRange.get(subgroupsRange.size() - 1).setScale(6, RoundingMode.HALF_EVEN));
+            result.setXucl(xucl.setScale(6, RoundingMode.HALF_EVEN));
+            result.setXlcl(xlcl.setScale(6, RoundingMode.HALF_EVEN));
+            result.setRucl(rucl.setScale(6, RoundingMode.HALF_EVEN));
+            result.setRlcl(rlcl.setScale(6, RoundingMode.HALF_EVEN));
+            result.setMinMeasure(minMeasure.setScale(6, RoundingMode.HALF_EVEN));
+            result.setMaxMeasure(maxMeasure.setScale(6, RoundingMode.HALF_EVEN));
+            result.setCpClCalc(Cp.setScale(6, RoundingMode.HALF_EVEN));
+            result.setCpkClCalc(Cpk.setScale(6, RoundingMode.HALF_EVEN));
+            result.setXbarBar(xbarBar.setScale(6, RoundingMode.HALF_EVEN));
+            result.setRBar(Rbar.setScale(6, RoundingMode.HALF_EVEN));
             result.setCritCodeOrder(0L);
             result.setCritGroupOrder(0L);
             spcDAO.updateSaveResult(result);

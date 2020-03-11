@@ -1,12 +1,6 @@
-// LINT_TAG 365AF9575EAAFACF1CBD06D294E6698E2B1D087AC1F3AEC050E7C493DE6F508A
+// LINT_TAG A61043C936658B14108B292B868F2C64456AE7016490BFA9E4C9988C69A88D32
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.ProjectAccess;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -20,6 +14,8 @@ import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.dto.WorkListRouting;
+import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
@@ -30,25 +26,11 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.text.DateFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-
-import static java.util.Objects.isNull;
-import java.util.stream.Collectors;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -64,6 +46,24 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "WorkOrderDAO")
 @Transactional
@@ -1062,11 +1062,13 @@ public class WorkOrderDAO extends BaseDAO {
         return success;
     }
 
-    public boolean updateWORouteRev(String workOrder, long routeRev, String businessUnit) {
+    public boolean updateWORouteRev(String workOrder, long routeRev, long workOrderRevision, String businessUnit) {
         String sql = " UPDATE G_WORK_ORDERS\n"
-                + "   SET ROUTE_REV = :newRouteRev \n"
+                + "   SET ROUTE_REV = :newRouteRev, \n"
+                + "   WORK_ORDER_REVISION = :newWorkOrderRevision \n"
                 + " WHERE     (WORK_ORDER = :workOrder )\n"
                 + "       AND (ROUTE_REV = :routeRev)\n"
+                + "       AND (WORK_ORDER_REVISION = :workOrderRevision)\n"
                 + "       AND (BUSINESS_UNIT = :businessUnit )\n"
                 + "       AND (R_STATUS = 'A') ";
 //                + "INSERT INTO G_WORK_ORDERS_AUDIT"
@@ -1078,13 +1080,16 @@ public class WorkOrderDAO extends BaseDAO {
 
 
         boolean success = true;
-        long newRouteRev = routeRev + 1;
+        long newRouteRev = routeRev + 1L;
+        long newWorkOrderRevision = workOrderRevision + 1L;
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
         query.setParameter("newRouteRev", newRouteRev);
+        query.setParameter("workOrderRevision", workOrderRevision);
+        query.setParameter("newWorkOrderRevision", newWorkOrderRevision);
         query.executeUpdate();
         return success;
     }
@@ -2310,7 +2315,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("        G_WORK_ORDERS.ORDER_QTY,");
         sql.append("        G_WORK_ORDERS.JOBDATE,");
         sql.append("        G_ITEM_MASTER.PART_DESC,");
-        sql.append("        G_WORK_ORDERS.SCH_COMPLETE_DATE");
+        sql.append("        G_WORK_ORDERS.SCH_COMPLETE_DATE,");
+        sql.append("        G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER");
         sql.append("        FROM G_WORK_ORDERS");
         sql.append("        LEFT JOIN G_ITEM_MASTER");
         sql.append("        ON G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER");

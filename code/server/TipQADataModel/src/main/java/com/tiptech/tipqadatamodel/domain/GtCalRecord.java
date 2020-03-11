@@ -1,4 +1,4 @@
-// LINT_TAG 6FEEB8EFB2CFC3D9C411F9143BE52D206E0F8F96FB6BC41321D6A98CC4638443
+// LINT_TAG C7B84AE7EBD2BDCFB8293A7047EF859DB5470763E337DD58109592B637B3BD5B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -41,13 +41,13 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
      private String siteCode;
      private String commRefNum;
 
+    //Agent Fields
+    private Date hostLastImportDate;
+    private String hostMrpType;
+    private String hostOrganization;
+
     public GtCalRecord() {
     }
-
-     //Agent Fields
-     private Date hostLastImportDate;
-     private String hostMrpType;
-     private String hostOrganization;
 	
     public GtCalRecord(long gtCalRecordPk, long gtsn, String calComplete, long attachmentGrp, String businessUnit, String calType, String pmComplete) {
         this.gtCalRecordPk = gtCalRecordPk;

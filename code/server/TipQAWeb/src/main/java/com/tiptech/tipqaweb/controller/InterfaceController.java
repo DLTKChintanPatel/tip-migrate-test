@@ -1,4 +1,4 @@
-// LINT_TAG 5053A392E497AB7679B7A17A72685AF19A44DC03448F32A29D9D57396C8D315A
+// LINT_TAG 13F2B3147E6754301DC4EB84A844F177A846284DCCCC64908A7A51B444F49DA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SAPAgentProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateRequestDTO;
@@ -605,6 +606,21 @@ public class InterfaceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AgentLogUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/testSoapConnection", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO testSoapConnection(@RequestBody SoapConnectionRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.testSoapConnection(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG 768A77555B5073114BFDB997FC04B9D8011AB51C3138898463210880F04948C5
+// LINT_TAG C017160468F7662DC64266E787AE5764AD7CB32678A6D6B3E46504993D74F2C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ public class SnCustDataCalcHist extends DomainBase{
     private String moduleName;
     private long snTransHistSnsn;
     private String serialNum;
+    private String batchNumber;
 
     public long getSnCustDataCalcHistPk() {
         return snCustDataCalcHistPk;
@@ -140,5 +141,13 @@ public class SnCustDataCalcHist extends DomainBase{
 
     public void setSerialNum(String serialNum) {
         this.serialNum = serialNum;
+    }
+    
+    public String getBatchNumber() {
+        return batchNumber;
+    }
+
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
     }
 }

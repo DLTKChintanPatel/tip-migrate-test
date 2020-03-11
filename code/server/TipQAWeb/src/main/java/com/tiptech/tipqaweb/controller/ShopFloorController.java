@@ -1,4 +1,4 @@
-// LINT_TAG E759076BF4B1CC80422CDF7A4B046A3CED496DBD369495B221C26F77A35C40E6
+// LINT_TAG EEC39A99BF0F073BA29B0A1737320E40A9A65E36C2B6F2311B2691F9D920124E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -75,6 +76,7 @@ import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
@@ -84,8 +86,8 @@ import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataForAllBatchesResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
-import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
@@ -955,14 +957,14 @@ public class ShopFloorController {
     }
     
     @RequestMapping(value = "sf/getTimeLapseOperationData", method = RequestMethod.PUT)
-    public @ResponseBody TimeLapseOperationDataResponseDTO getTimeLapseOperationData(@RequestBody TimeLapseOperationDataRequestDTO request) {
-        TimeLapseOperationDataResponseDTO response = null;
+    public @ResponseBody TimeLapseOperationDataForAllBatchesResponseDTO getTimeLapseOperationData(@RequestBody TimeLapseOperationDataRequestDTO request) {
+        TimeLapseOperationDataForAllBatchesResponseDTO response = null;
         try {
             if(request != null && request.validate()){
-                response = shopFloorService.getTimeLapseOperationData(request);
+                response = shopFloorService.getTimeLapseOperationDataForAllBatches(request, false);
             }
         } catch (Throwable e) {
-            response = new TimeLapseOperationDataResponseDTO();
+            response = new TimeLapseOperationDataForAllBatchesResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
@@ -1109,6 +1111,22 @@ public class ShopFloorController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new SFEClockResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/getSfeBatchRecords", method = RequestMethod.PUT)
+    public GetSfeBatchRecordsResponseDTO getSfeBatchRecords (@RequestBody GetSfeBatchRecordsRequestDTO request) {
+        GetSfeBatchRecordsResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.getSfeBatchRecords(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetSfeBatchRecordsResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

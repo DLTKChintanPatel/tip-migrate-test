@@ -1,4 +1,4 @@
-// LINT_TAG 6A4C942448A027DDC41EB62BC01C1E9CA774757A91E9B9A4896446F25028DEBE
+// LINT_TAG 57585ECCB7C4627F5506E38D1215DC7C94DFC1D519767860DCA6F1D49942909D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,6 +110,9 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 break;
             case SN_CONFIG:
                 response = processAgentSnConfig(agentInfo.getBusinessUnit(), agentInfo);
+                break;
+            case GT_MASTER:
+                response = processAgentGage(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             default:
                 logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -525,6 +528,22 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentNonconformance Exception: " + e.getMessage());
             logger.error(e.getMessage());
+        }
+        return response;
+    }
+
+    private Boolean processAgentGage(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Gage interface staging to TipQa",true);
+            response = interfaceToTipQaDAO.processAgentGage(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Gage interface staging to TipQa", true);
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                  "InterfaceToTipQaService.processAgentGage Exception: " + e.getMessage(), stackTrace);
+            logger.error("InterfaceToTipQaService.processAgentGage Exception ", e);
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG CFA63F23380E0BD6EEF2C5103303CB5CF68982709A55FF9621CE92BF285423BD
+// LINT_TAG 361D496593E1761A45A764F319E3BF35B89E827076F97BC52C97B8828519CC23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.TipQaAslOut;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.util.ArrayList;
@@ -231,7 +230,7 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         return isSuccess;
     }
 
-    public List<TipQaAslOut> getTipQAASLRecords(String businessUnit, String hostOrganization, EnumTypes.MRP_TYPE mrpType) {
+    public List<TipQaAslOut> getTipQAASLRecords(String businessUnit, String hostOrganization, String mrpType) {
         List<String> hostOrganizationList = new ArrayList<>();
         if(hostOrganization != null) {
             hostOrganizationList = Arrays.asList(hostOrganization.split(";"));
@@ -252,7 +251,7 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sb.toString());
 
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("mrpType", mrpType.getValue());
+        query.setParameter("mrpType", mrpType);
         query.setParameterList("hostOrganization", hostOrganizationList);
 
         List<TipQaAslOut> response = new ArrayList<>();

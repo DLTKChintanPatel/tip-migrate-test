@@ -544,46 +544,56 @@
         <property name="splitFromNc" type="string">
             <column length="10" name="SPLIT_FROM_NC"/>
         </property>
+        <property name="hostMrpType" type="string">
+            <column length="20" name="HOST_MRP_TYPE">
+                <comment>Host MRP Type. This contains the name of the MRP system related for the current record.</comment>
+            </column>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column length="7" name="HOST_LAST_IMPORT_DATE">
+                <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
+            </column>
+        </property>
     </class>
 
-  <database-object>
-    <create>
-      CREATE UNIQUE INDEX "NONCONFORM_HIST_PK" ON "NONCONFORM_HIST" ("NONCONFORM_HIST_PK") 
-    </create>
-    <drop></drop>
-  </database-object>
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "NONCONFORM_HIST_PK" ON "NONCONFORM_HIST" ("NONCONFORM_HIST_PK")
+        </create>
+        <drop></drop>
+    </database-object>
 
 
-  <database-object>
-    <create>
-      CREATE INDEX "NONCONFORM_HIST001" ON "NONCONFORM_HIST" ("NCSN", "BUSINESS_UNIT", "REVISION") 
-    </create>
-    <drop></drop>
-  </database-object>
+    <database-object>
+        <create>
+            CREATE INDEX "NONCONFORM_HIST001" ON "NONCONFORM_HIST" ("NCSN", "BUSINESS_UNIT", "REVISION")
+        </create>
+        <drop></drop>
+    </database-object>
 
 
 
-  <database-object>
-    <create>
-      CREATE SEQUENCE  "NONCONFORM_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
-    </create>
-    <drop></drop>
-    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
-  </database-object>
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "NONCONFORM_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
 
 
-  <database-object>
-    <create>
-      
-        CREATE OR REPLACE TRIGGER "NONCONFORM_HIST_TRG" 
-      BEFORE INSERT ON NONCONFORM_HIST
-      FOR EACH ROW 
-       WHEN ((NEW.NONCONFORM_HIST_PK IS NULL) OR (NEW.NONCONFORM_HIST_PK &lt; 1)) BEGIN
-        :NEW.NONCONFORM_HIST_PK := NONCONFORM_HIST_SEQ.NEXTVAL; 
-      END;
-    </create>
-    <drop></drop>
-    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
-  </database-object>
+    <database-object>
+        <create>
+
+            CREATE OR REPLACE TRIGGER "NONCONFORM_HIST_TRG"
+            BEFORE INSERT ON NONCONFORM_HIST
+            FOR EACH ROW
+            WHEN ((NEW.NONCONFORM_HIST_PK IS NULL) OR (NEW.NONCONFORM_HIST_PK &lt; 1)) BEGIN
+            :NEW.NONCONFORM_HIST_PK := NONCONFORM_HIST_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
 
 </hibernate-mapping>

@@ -1,18 +1,27 @@
-// LINT_TAG DE745136402BA6DBC1A5BE943300AC4F6E04F43ABF7F9C13F34B295B52F6EE8B
+// LINT_TAG 39C94DEA1C026AB02C19CC42C6B732F37F7ADD35671C9C456CCE1A909D280F7C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 
 @Repository(value = "gHostTransDAO")
 public class GHostTransDAO extends BaseDAO{
@@ -60,13 +69,91 @@ public class GHostTransDAO extends BaseDAO{
             session.close();
         }
     }
-    
+
     List <GHostTrans> getGHostTransList (Session session, AgentInfoDTO agentInfo) {
         Criteria cr = session.createCriteria (GHostTrans.class);
         cr.add(Restrictions.eq("moduleCode","TCM"));
         cr.add(Restrictions.eq("transtat","R"));
         cr.add(Restrictions.eq("businessUnit",agentInfo.getBusinessUnit()));
         List <GHostTrans> GHostTransList = cr.list();
+        return GHostTransList;
+    }
+
+    @Transactional
+    public List<GHostTrans> getGHostTransListForManufacturingOutbound(String businessUnit, String hostOrganization) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT * \n");
+        sql.append("FROM G_HOST_TRANS \n");
+        sql.append("WHERE \n");
+        sql.append("    MODULE_CODE = 'SFE' \n");
+        sql.append("    AND OP_CONTROL_MANUFACTURING = 'T' \n");
+        sql.append("    AND BUSINESS_UNIT = :businessUnit \n");
+        sql.append("    AND TRANSTAT = 'R' \n");
+        sql.append("    AND HOST_ORGANIZATION in :hostOrganization \n");
+        sql.append("ORDER BY TRANS_ID \n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), GHostTrans.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("hostOrganization", Arrays.asList(hostOrganization.split(";")));
+        List<GHostTrans> response = query.list();
+        for(GHostTrans status: response) {
+            session.detach(status);
+        }
+        return response;
+    }
+
+    @Transactional
+    public List<GHostTrans> getGHostTransListForOperationOutbound(String businessUnit, String hostOrganization) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT * \n");
+        sql.append(" FROM \n");
+        sql.append(" 	G_HOST_TRANS \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	MODULE_CODE IN ( 'IP','SN' ) \n");
+        sql.append(" 	AND OP_CONTROL_INSPECTION = 'T' \n");
+        sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" 	AND TRANSTAT = 'R' AND HOST_ORGANIZATION IN :hostOrganization AND (QTY_ACCEPTED > 0 or QTY_SCRAP > 0) \n");
+        sql.append(" ORDER BY \n");
+        sql.append(" 	TRANS_ID \n");
+        List<String> hostOrganizationList = new ArrayList<>();
+        if (hostOrganization != null) {
+            hostOrganizationList = Arrays.asList(hostOrganization.split(";"));
+        }
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), GHostTrans.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("hostOrganization", hostOrganizationList);
+        List<GHostTrans> response = query.list();
+        for (GHostTrans status: response) {
+            session.detach(status);
+        }
+        return response;
+    }
+@Transactional
+    public List <GHostTrans> getGHostTransListForReceiver (AgentInfoDTO agentInfo) {
+        Session session = sessionFactory.getCurrentSession();
+        String hostOrganization = agentInfo.getInterfaceOptions().qAToDeltekOptions.companyID;
+        List<String> hostOrganizationList = new ArrayList<>();
+        if(hostOrganization != null) {
+            hostOrganizationList = Arrays.asList(hostOrganization.split(";"));
+        }
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GHostTrans> criteria = builder.createQuery(GHostTrans.class);
+        Root<GHostTrans> root = criteria.from(GHostTrans.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("moduleCode"), "RI"));
+        predicates.add(builder.equal(root.get("transtat"), "R"));
+        predicates.add(builder.equal(root.get("businessUnit"), agentInfo.getBusinessUnit()));
+        predicates.add(builder.in(root.get("hostOrganization")).value(hostOrganizationList));
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("transId")));
+        List <GHostTrans> GHostTransList = session.createQuery(criteria).list();
+        if(GHostTransList != null) {
+            for(GHostTrans hostTrans: GHostTransList) {
+                session.detach(hostTrans);
+            }
+        }
         return GHostTransList;
     }
 

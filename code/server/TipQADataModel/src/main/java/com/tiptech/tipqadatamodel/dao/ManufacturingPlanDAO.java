@@ -1,4 +1,4 @@
-// LINT_TAG 54E354667D730BD065BED0813C9A2C6E4662E219FA33EFE58D1BB069C9D3FB76
+// LINT_TAG 36F78400FB3833D5078AC72D510D87635B01761938F427A1F1A2899176C0833A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -21,15 +21,6 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -40,6 +31,17 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 
 @Repository(value = "ManufacturingPlanDAO")
@@ -963,6 +965,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             workOrder.setWhoModifiedRouting(whoModified);
             workOrder.setDateModifiedRouting(now);
             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+            workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
             item.setRevision(String.valueOf(workOrder.getRouteRev()));
             GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
             session.update(workOrder);
@@ -1070,6 +1073,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentDBDate());
             gWorkOrders.setWhoModifiedRouting(loginId);
             gWorkOrders.setRouteRev(routeRev + 1);
+            gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
             gWorkOrders.setPlanningApprovalType(planningApprovalType);
             GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
             session.saveOrUpdate(gWorkOrders);

@@ -1,4 +1,4 @@
-// LINT_TAG DD0501A05E33D268A4524A4C3D050057B1F15E3A24FB7437A6A1B64C2CD60A16
+// LINT_TAG AFDEB09E5017F514B2EBE23D3FF3D980A7F82D523D4561241263377CF92AE7C5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
@@ -12,6 +12,14 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Order;
+import java.util.ArrayList;
+import java.util.List;
 
 @Repository(value = "gHostTransDispDAO")
 @Transactional
@@ -63,5 +71,31 @@ public class GHostTransDispDAO extends BaseDAO{
         cr.add(Restrictions.eq("businessUnit",agentInfo.getBusinessUnit()));
         GHostTransDisp gHostTransDisp = (GHostTransDisp) cr.uniqueResult();
         return gHostTransDisp ;
+    }
+
+    public List<GHostTransDisp> getGHostTransDispListForReceiver (String qaOrderNumber, Long hostInspId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GHostTransDisp> criteria = builder.createQuery(GHostTransDisp.class);
+        Root<GHostTransDisp> root = criteria.from(GHostTransDisp.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("qaOrderNumber"), qaOrderNumber));
+        predicates.add(builder.equal(root.get("transtat"), "R"));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("hostInspId"), hostInspId));
+        List<Order> orderList = new ArrayList();
+        orderList.add(builder.asc(root.get("lotCode")));
+        orderList.add(builder.asc(root.get("serialNum")));
+        orderList.add(builder.asc(root.get("transId")));
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(orderList);
+        List <GHostTransDisp> GHostTransDispList = session.createQuery(criteria).list();
+        if(GHostTransDispList != null) {
+            for(GHostTransDisp hostTransDisp: GHostTransDispList) {
+                session.detach(hostTransDisp);
+            }
+        }
+        return GHostTransDispList;
     }
 }
