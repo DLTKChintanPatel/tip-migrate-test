@@ -6061,11 +6061,27 @@ public class ReceivingInspectionService {
         } else {
             gHostTrans.setDateCompleted( null );
         }
-
+//
+        List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, riRecord.getWarehouse(), null, null, null, null);
+        GWarehouse warehouse = null;
+        if (warehouses.size() == 1) {
+            warehouse = warehouses.get(0);
+            if (warehouse != null) {
+                gHostTrans.setLocationAccept(warehouse.getLocationAccept());
+                gHostTrans.setLocationReject(warehouse.getLocationReject());
+                gHostTrans.setLocationMrb(warehouse.getLocationMrb());
+                gHostTrans.setLocationScrap(warehouse.getLocationScrap());
+                gHostTrans.setLocationDit(warehouse.getLocationDit());
+                gHostTrans.setLocationAcceptBin(warehouse.getLocationAcceptBin());
+                gHostTrans.setLocationRejectBin(warehouse.getLocationRejectBin());
+                gHostTrans.setLocationMrbBin(warehouse.getLocationMrbBin());
+                gHostTrans.setLocationScrapBin(warehouse.getLocationScrapBin());
+                gHostTrans.setLocationDitBin(warehouse.getLocationDitBin());
+            }
+        }
+        //
         if (isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu)) {
-            List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, riRecord.getWarehouse(), null, null, null, null);
-            if (warehouses.size() == 1) {
-                GWarehouse warehouse = warehouses.get(0);
+            if (warehouse != null) {
                 String costpointQcInspectId = "";
                 if (!isNullorEmpty(warehouse.getCostpointPrepend())) {
                     costpointQcInspectId = warehouse.getCostpointPrepend();
@@ -6119,7 +6135,7 @@ public class ReceivingInspectionService {
                 gHostTransactStatus.setBusinessUnit(gHostTrans.getBusinessUnit());
                 inspectionDAO.saveGHostTransactStatus(gHostTransactStatus);
             }
-        } else if (isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu)) {
+        /*} else if (isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu)) {
             if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
                 return;
             } else if("C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
@@ -6130,27 +6146,18 @@ public class ReceivingInspectionService {
                 gHostTrans.setQtyScrap(riRecordQtyScrap);
                 gHostTrans.setQtyDestroyed(riRecordQtyDestroyed);
             }
-            List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, riRecord.getWarehouse(), null, null, null, null);
-            if (warehouses.size() == 1) {
-                GWarehouse warehouse = warehouses.get(0);
-                gHostTrans.setLocationAccept(warehouse.getLocationAccept());
-                gHostTrans.setLocationReject(warehouse.getLocationReject());
-                gHostTrans.setLocationMrb(warehouse.getLocationMrb());
-                gHostTrans.setLocationScrap(warehouse.getLocationScrap());
-                gHostTrans.setLocationDit(warehouse.getLocationDit());
-                gHostTrans.setLocationAcceptBin(warehouse.getLocationAcceptBin());
-                gHostTrans.setLocationRejectBin(warehouse.getLocationRejectBin());
-                gHostTrans.setLocationMrbBin(warehouse.getLocationMrbBin());
-                gHostTrans.setLocationScrapBin(warehouse.getLocationScrapBin());
-                gHostTrans.setLocationDitBin(warehouse.getLocationDitBin());
-            }            
+
             logger.log( Level.DEBUG, "save gHostTrans data" );
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
-        } else {
-            logger.log( Level.DEBUG, "save gHostTrans data" );
-            gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
+        */} else {
+            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
+                return;
+            } else if("C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
+                logger.log(Level.DEBUG, "save gHostTrans data");
+                gHostTransPk = inspectionDAO.saveGHostTrans(gHostTrans);
+            }
         }
-        logger.log( Level.DEBUG, "gHostTransPk: " + gHostTransPk );
+        //logger.log( Level.DEBUG, "gHostTransPk: " + gHostTransPk );
     }
 
     public RiCriteriaReqToolListResponseDTO getRiCriteriaReqToolList(RiCriteriaReqToolListRequestDTO request){
