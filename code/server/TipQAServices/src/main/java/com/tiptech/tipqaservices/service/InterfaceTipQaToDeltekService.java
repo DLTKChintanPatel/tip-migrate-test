@@ -1,4 +1,4 @@
-// LINT_TAG C59063EFE3BE82C072146264FF9F99A563EC4F943516BFCAE60C614193084F37
+// LINT_TAG 31FA7A805D9CA80362E748527D0E1B7A5D75C5BE379C521F944B63D88C7DB27B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -582,9 +582,17 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 updateHostTransRecordForReceiverOut(hostTrans, "E", errorMsg);
                 return;
             }
-            if ("system".equals(hostTrans.getInspBy())
-                    && StringHelper.isNullorEmpty(
-                    agentInfo.getInterfaceOptions().qAToDeltekOptions.defaultPIDForAutoRI)) {
+            String inspImplId;
+            if ("system".equals(hostTrans.getInspBy().toLowerCase())) {
+                inspImplId = agentInfo.getInterfaceOptions().qAToDeltekOptions.defaultPIDForAutoRI;
+            } else {
+                inspImplId = hostTrans.getPersonnelId();
+                if(StringHelper.isNullorEmpty(inspImplId)) {
+                    inspImplId = agentInfo.getInterfaceOptions().qAToDeltekOptions.defaultPIDForAutoRI;
+                }
+            }
+
+            if(StringHelper.isNullorEmpty(inspImplId)) {
                 String errorMsg = String.format("\"Receiving Inspection Disposition: PERSONNEL_ID is empty in G_HOST_TRANS. (Receiver Number = %s; RISN = %s; HOST_INSP_ID = %s; TRANS_ID = %s)",
                         hostTrans.getQaOrderNumber(),
                         hostTrans.getInspId() == null ? "" : hostTrans.getInspId().toString(),
@@ -596,12 +604,6 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         errorMsg, logs);
                 updateHostTransRecordForReceiverOut(hostTrans, "E", errorMsg);
                 return;
-            }
-            String inspImplId;
-            if ("system".equals(hostTrans.getInspBy())) {
-                inspImplId = agentInfo.getInterfaceOptions().qAToDeltekOptions.defaultPIDForAutoRI;
-            } else {
-                inspImplId = hostTrans.getInspBy();
             }
 
             Date currentDate = dateUtils.getCurrentDBDate();

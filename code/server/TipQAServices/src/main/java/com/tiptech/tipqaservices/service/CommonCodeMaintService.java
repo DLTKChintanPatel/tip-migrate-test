@@ -1,4 +1,4 @@
-// LINT_TAG 5B428269641EAF3B79D117D228A99E25963CC3F60065C92769AADA33B911973B
+// LINT_TAG 8261838D04A7303C3A9FC5451AB7ED1EF591ED3D810A71CCCAA660166266A5E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4142,18 +4142,18 @@ public class CommonCodeMaintService {
         gtMasterUsage = gtMasterUsageDAO.getGtMasterUsage(businessUnits, req.getToolNum());
         GtMaster gtMaster = null;
         gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
-//        if(gtMasterUsage != null && req.isIsNew()) {
-//            response.setMessage("DUPLICATE_GTPREVENTIVE_CODE");
-//        } else {
+        if(gtMasterUsage != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_GTPREVENTIVE_CODE");
+        } else {
 
-            if(gtMasterUsage == null) {
+            if(req.isIsNew()) {
                 PropertyHelper.copyProperties(req, newGtMasterUsage);
-                gtMasterUsageDAO.saveOrUpdate(newGtMasterUsage, true);
+                gtMasterUsageDAO.saveOrUpdate(newGtMasterUsage, req.isIsNew());
                 PropertyHelper.copyProperties(newGtMasterUsage, response);
 
             } else {
                 PropertyHelper.copyProperties(req, gtMasterUsage);
-                gtMasterUsageDAO.saveOrUpdate(gtMasterUsage, false);
+                gtMasterUsageDAO.saveOrUpdate(gtMasterUsage, req.isIsNew());
                 PropertyHelper.copyProperties(gtMasterUsage, response);
             }
 
@@ -4165,7 +4165,7 @@ public class CommonCodeMaintService {
             gtMaster.setWhoModified(userInfo.getLoginId());
             gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
 
-//        }
+        }
 
         return response;
     }
@@ -4197,7 +4197,7 @@ public class CommonCodeMaintService {
         }
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         if (req.isIsDeleted()) {
-            gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType(), req.getGtPmSn());
+            gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType());
         } else { //Means new or Update to existing record
             PropertyHelper.copyProperties(req, newgtPreventMaintenance);
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(newgtPreventMaintenance, req.isIsNew());

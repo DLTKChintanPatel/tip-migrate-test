@@ -2105,11 +2105,7 @@ public class InterfaceToTipQaDataService {
 
 
                     try {
-                        /*if(workOrder.getRouteRev() == null) {
-                            workOrder.setRouteRev(0L);
-                        }
-                        workOrder.setRouteRev(workOrder.getRouteRev() + 1);*/
-                        
+
                         if (!newRecord && shouldRunWoRoutingForMfg(workOrder, routingInfo, false, agentInfo, logId)) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                 "Work Order Record: " + workOrder.getWorkOrder() + " Updating Route Rev", logs);
@@ -2117,6 +2113,7 @@ public class InterfaceToTipQaDataService {
                             //Setting the work order's route revision
                             gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), workOrder.getRouteRev());
                         }
+                        workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
                         workOrderDAO.saveGWorkOrders(workOrder);
                         stgWorkOrder.setrStatus("C");
                         hasSavedWorkOrder = true;
@@ -2245,6 +2242,7 @@ public class InterfaceToTipQaDataService {
                     //gWorkOrder.setMrpRouteRev(mrpRouteRev);
 
                     try {
+                        gWorkOrder.setWorkOrderRevision(gWorkOrder.getWorkOrderRevision()+1L);
                         workOrderDAO.saveGWorkOrders(gWorkOrder);
                         gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit(), gWorkOrder.getRouteRev());
                         saveResult = true;
@@ -4082,8 +4080,7 @@ public class InterfaceToTipQaDataService {
                         long maxSiteId = stgCustomerDAO.getMaxSiteIdOfCustomerSiteContact(stgSiteContacts.getCustomerNumber(), businessUnit);
                         gCustomerSiteContacts.setContactId(1L);
                         gCustomerSiteContacts.setSiteId(maxSiteId +1);
-                    }
-                    else{
+                    } else {
                         String[] defaultProperties = {"contactId", "siteId"};
                         propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
                                 .toArray(String[]::new);
