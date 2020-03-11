@@ -39,11 +39,6 @@ Begin
 		--ALTER TABLE G_WORK_ORDERS_AUDIT ADD WORK_ORDER_REVISION NUMERIC(10,0) DEFAULT 1 NOT NULL;
 		ALTER TABLE G_WORK_ORDERS_AUDIT ADD WORK_ORDER_REVISION NUMERIC(10,0);
 	end;	
-
-	-- ----------------------------------------------------------------------
-	-- This EXECUTE MUST be here to prevent this batch from running again
-	-- ----------------------------------------------------------------------
-  execute update_end_step @p_update_filename = @filename;
 end
 go
 DECLARE @filename varchar(10)
