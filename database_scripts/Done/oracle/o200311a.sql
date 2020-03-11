@@ -1,6 +1,6 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2017
+   Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Dhaivat
        date: 03/06/2020
    versions: 7.10
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200306f';
+  filename := 'o200311a';
   res := update_begin_step(filename, '10.0.0.11');
   if res = 1 then
     Begin
