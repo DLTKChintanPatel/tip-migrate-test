@@ -110,6 +110,8 @@ public class GItemMaster  extends DomainBase {
     private String allowDupLlForAQty;//Added for issue 31427.
     private Long allowDupLlForQty;//Added for issue 31427.
     private Long receivingOpportunityCount;
+    private Long lifeLimitDays;
+
      // Non db fields
      private boolean itemMakeBoolean;
      private boolean itemBuyBoolean;
@@ -807,7 +809,15 @@ public class GItemMaster  extends DomainBase {
     public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
         this.traceByInventoryItemNumber = traceByInventoryItemNumber;
     }
-    
+
+    public Long getLifeLimitDays() {
+        return lifeLimitDays;
+    }
+
+    public void setLifeLimitDays(Long lifeLimitDays) {
+        this.lifeLimitDays = lifeLimitDays;
+    }
+
     @Override
     public String toString() {
         return "GItemMaster{" + "GItemMasterPk=" + GItemMasterPk + ", partNumber=" + partNumber + ", partDesc=" + partDesc + ", commRefNum=" + commRefNum + ", partDesc2=" + partDesc2 + ", partStdCost=" + partStdCost + ", classCode=" + classCode + ", invCode=" + invCode + ", partBuyer=" + partBuyer + ", partPlanner=" + partPlanner + ", RStatus=" + RStatus + ", prodGroup=" + prodGroup + ", routeCodeSn=" + routeCodeSn + ", shelfLife=" + shelfLife + ", patternNumber=" + patternNumber + ", tariffCode=" + tariffCode + ", partGroup=" + partGroup + ", primaryLocation=" + primaryLocation + ", factoryCode=" + factoryCode + ", partRevision=" + partRevision + ", businessUnit=" + businessUnit + ", traceBySerialNumber=" + traceBySerialNumber + ", traceByLotCode=" + traceByLotCode + ", traceByDateCode=" + traceByDateCode + ", traceByReceiverNumber=" + traceByReceiverNumber + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", unitOfMeasure=" + unitOfMeasure + ", modelNumber=" + modelNumber + ", itemMake=" + itemMake + ", itemBuy=" + itemBuy + ", inspRequired=" + inspRequired + ", riPlanningRequired=" + riPlanningRequired + ", designAuthority=" + designAuthority + ", appliesToFracas=" + appliesToFracas + ", traceByHeatCode=" + traceByHeatCode + ", traceByTraceCode=" + traceByTraceCode + ", autoGenSerialNumber=" + autoGenSerialNumber + ", startingSerialNumber=" + startingSerialNumber + ", lastSerialNumberUsed=" + lastSerialNumberUsed + ", serialNumberUniqueness=" + serialNumberUniqueness + ", partFamily=" + partFamily + ", partCriticalityCode=" + partCriticalityCode + ", itemCfeGfe=" + itemCfeGfe + ", proprietary=" + proprietary + ", classKDefectLimit=" + classKDefectLimit + ", countryCode=" + countryCode + ", traceByUid=" + traceByUid + ", drawingNumber=" + drawingNumber + ", traceByWorkOrder=" + traceByWorkOrder + ", configurationRequired=" + configurationRequired + ", excessiveReworkLimit=" + excessiveReworkLimit + ", excessiveDeliddingLimit=" + excessiveDeliddingLimit + ", prvntWoCloseOpenIp=" + prvntWoCloseOpenIp + ", prvntWoCloseOpenNc=" + prvntWoCloseOpenNc + ", prvntWoCloseMissingConfig=" + prvntWoCloseMissingConfig + ", prvntWoCloseIncompConfig=" + prvntWoCloseIncompConfig + ", prvntWoCloseDeviceConfig=" + prvntWoCloseDeviceConfig + ", prvntWoCloseRoutedQty=" + prvntWoCloseRoutedQty + ", endingSerialNumber=" + endingSerialNumber + ", traceByShelfLife=" + traceByShelfLife + ", lifeCycleDuration=" + lifeCycleDuration + ", timeControlledItem=" + timeControlledItem + ", softwareRequired=" + softwareRequired + ", hazmatControlled=" + hazmatControlled + ", msdsNumber=" + msdsNumber + ", nationalStockNumber=" + nationalStockNumber + ", partIsOnHold=" + partIsOnHold + ", itemType=" + itemType + ", softwareType=" + softwareType + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", lineReplaceableUnit=" + lineReplaceableUnit + ", mslLevel=" + mslLevel + ", productSubgroup=" + productSubgroup + ", released=" + released + ", cotsItem=" + cotsItem + ", promptCustSnInfo=" + promptCustSnInfo + ", manageByAssetNumber=" + manageByAssetNumber + ", customerReportable=" + customerReportable + ", externallyManaged=" + externallyManaged + ", allowQtyGreaterThanOne=" + allowQtyGreaterThanOne + ", routeNumber=" + routeNumber + ", routingSequenceId=" + routingSequenceId + ", allowSnSpecialChars=" + allowSnSpecialChars + ", allowDupLlForAQty=" + allowDupLlForAQty + ", allowDupLlForQty=" + allowDupLlForQty + ", receivingOpportunityCount=" + receivingOpportunityCount + ", itemMakeBoolean=" + itemMakeBoolean + ", itemBuyBoolean=" + itemBuyBoolean + ", inspRequiredBoolean=" + inspRequiredBoolean + ", riPlanningRequiredBoolean=" + riPlanningRequiredBoolean + ", itemTypeFullName=" + itemTypeFullName + '}';

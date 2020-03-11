@@ -18,17 +18,19 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.service.SerialService;
 import com.tiptech.tipqaservices.service.SnProcService;
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
-import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.util.Date;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "InspectionUtilService")
 @Scope("singleton")
@@ -82,6 +84,7 @@ public class InspectionUtilService {
                         gWorkOrders.setRouteRev(0L);
                     }
                     gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
+                    gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
                     workOrderDAO.saveGWorkOrders(gWorkOrders);
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
@@ -185,6 +188,7 @@ public class InspectionUtilService {
                         gWorkOrders.setRouteRev(0L);
                     }
                     gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
+                    gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
                     workOrderDAO.saveGWorkOrders(gWorkOrders);
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);

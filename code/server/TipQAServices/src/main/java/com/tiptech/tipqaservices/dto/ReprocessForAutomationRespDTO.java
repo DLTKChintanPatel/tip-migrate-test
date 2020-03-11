@@ -1,9 +1,8 @@
-// LINT_TAG EE01AB6133F866E7C553AFC43A7B7F0570F25E6D5752852C003F235D5ECEE300
+// LINT_TAG 90DC98330450D330138E8703A24D51E1CA78E3D96616960A9960450F88885138
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
-import java.util.List;
 import java.util.Map;
 
 public class ReprocessForAutomationRespDTO extends BaseDTO {

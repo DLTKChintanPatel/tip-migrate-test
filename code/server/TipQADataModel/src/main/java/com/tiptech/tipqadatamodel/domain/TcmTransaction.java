@@ -39,6 +39,7 @@ public class TcmTransaction extends DomainBase {
     private String RStatus;
     private long transactionSn;
     private String storageType;
+    private Date lifeLimitExpDate;
 
     public TcmTransaction() {
     }
@@ -299,4 +300,11 @@ public class TcmTransaction extends DomainBase {
         this.storageType = storageType;
     }
 
+    public Date getLifeLimitExpDate() {
+        return lifeLimitExpDate;
+    }
+
+    public void setLifeLimitExpDate(Date lifeLimitExpDate) {
+        this.lifeLimitExpDate = lifeLimitExpDate;
+    }
 }

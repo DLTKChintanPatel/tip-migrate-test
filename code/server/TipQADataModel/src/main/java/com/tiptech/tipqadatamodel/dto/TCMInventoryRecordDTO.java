@@ -91,6 +91,10 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private Date manufactureDate;
     private String requireManufactureDate;
     private Long warnDaysPastManufacture;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date lifeLimitExpDate;
+    private Long lifeLimitDays;
 
     public TCMInventoryRecordDTO() {
     }
@@ -579,5 +583,21 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public Long getWarnDaysPastManufacture() {
         return warnDaysPastManufacture;
+    }
+
+    public Date getLifeLimitExpDate() {
+        return lifeLimitExpDate;
+    }
+
+    public void setLifeLimitExpDate(Date lifeLimitExpDate) {
+        this.lifeLimitExpDate = lifeLimitExpDate;
+    }
+
+    public Long getLifeLimitDays() {
+        return lifeLimitDays;
+    }
+
+    public void setLifeLimitDays(Long lifeLimitDays) {
+        this.lifeLimitDays = lifeLimitDays;
     }
 }

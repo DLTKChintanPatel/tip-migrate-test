@@ -65,6 +65,9 @@
         <property name="suppressMatAllocToHost" type="string">
             <column name="SUPPRESS_MAT_ALLOC_TO_HOST" length="1" default="'F'"/>
         </property>
+        <property name="lifeLimitDays" type="java.lang.Long">
+            <column name="LIFE_LIMIT_DAYS" precision="10" scale="0" default='0'/>
+        </property>
     </class>
 
   <database-object>

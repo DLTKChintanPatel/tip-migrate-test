@@ -1718,7 +1718,9 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER_EXT.WARN_DAYS_PAST_MANUFACTURE, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST");
+        sql.append("G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.LIFE_LIMIT_DAYS");
         cnt++;
         
         return cnt;

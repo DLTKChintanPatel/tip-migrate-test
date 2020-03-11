@@ -261,6 +261,12 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(true);
                     response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN");
                 }
+                if (inventoryRecord.getLifeLimitExpDate() != null && dateUtils.getTruncateDBDate().after(inventoryRecord.getLifeLimitExpDate())) {
+                    success = false;
+                    response.setTakeConfirmation(false);
+                    response.setMessage("ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE");
+                    break;
+                }
             }
         }
         if (success == true) {
@@ -335,6 +341,7 @@ public class TemperatureControlledMaterialService {
                 transactionRecord.setOutDate(dateUtils.getCurrentDBDate());
                 transactionRecord.setLocationCode(req.getLocationCode());
                 transactionRecord.setRStatus("A");
+                transactionRecord.setLifeLimitExpDate(inventoryRecord.getLifeLimitExpDate());
 
                 ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
                 transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());

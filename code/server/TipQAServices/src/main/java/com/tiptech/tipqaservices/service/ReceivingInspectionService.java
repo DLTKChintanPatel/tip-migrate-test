@@ -1,4 +1,4 @@
-// LINT_TAG 456F2109B90BEA5AE684D9147E2A7CAAA67BE9990BECADFDC76CC42EAEB04EF
+// LINT_TAG 2B088E967E652F9CD1AC894291702C5BA93E2C1C21786B273141C1B3C9EA060E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -153,8 +153,75 @@ import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-
-import com.tiptech.tipqaservices.dto.*;
+import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
+import com.tiptech.tipqaservices.dto.QIFMeasurementResponseDTO;
+import com.tiptech.tipqaservices.dto.QIFUploadDTO;
+import com.tiptech.tipqaservices.dto.RIBlankCritInsertRequestDTO;
+import com.tiptech.tipqaservices.dto.RIBlankCritModRequestDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaAuxRequestDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaAuxResponseDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaInsertRequestDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.RIDeleteCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.RIFirstArticleRequestDTO;
+import com.tiptech.tipqaservices.dto.RIFirstArticleResponseDTO;
+import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
+import com.tiptech.tipqaservices.dto.RIInspectSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RIListResponseDTO;
+import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
+import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
+import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
+import com.tiptech.tipqaservices.dto.RITransactInventoryRequestDTO;
+import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
+import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
+import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
+import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
+import com.tiptech.tipqaservices.dto.ReprocessForAutomationReqDTO;
+import com.tiptech.tipqaservices.dto.ReprocessForAutomationRespDTO;
+import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMaintainLocByInspListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RiNcHistoryRequestDTO;
+import com.tiptech.tipqaservices.dto.RiNcHistoryResponseDTO;
+import com.tiptech.tipqaservices.dto.RiNumCustDataCalcHistDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveRiSubtierSuppliersRequestDTO;
+import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.logging.log4j.Level;
@@ -178,13 +245,7 @@ import java.io.StringReader;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
-import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
-import com.tiptech.tipqadatamodel.util.TipUtils;
-
 import java.sql.Clob;
-import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -6695,7 +6756,8 @@ public class ReceivingInspectionService {
                             continue;
                         }
 
-                        for(RiRecord sourceInspection : matchedSourceInspections) {
+                        if (matchedSourceInspections.size() > 0) {
+                            RiRecord sourceInspection = matchedSourceInspections.get(0);
 
                             //Close RI after all conditions are met for completion
                             boolean receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers);
@@ -6709,7 +6771,6 @@ public class ReceivingInspectionService {
                                 }
                                 receivingDAO.saveOrUpdate(sourceInspection);
                             }
-                            break;
                         }
                     }
                 }
