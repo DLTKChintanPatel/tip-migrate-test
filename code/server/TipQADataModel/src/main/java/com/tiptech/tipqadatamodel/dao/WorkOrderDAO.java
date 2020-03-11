@@ -58,6 +58,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -80,6 +81,17 @@ public class WorkOrderDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         GWorkOrders gWorkOrders = (GWorkOrders) cr.uniqueResult();
         return gWorkOrders;
+    }
+
+    public List<GWorkOrdersAudit> getGWorkOrderAuditChangeList(String workOrder, String businessUnit, long changeEventNum) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrdersAudit.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("changeEventNum", changeEventNum));
+        cr.addOrder(Order.desc("routeRev"));
+        List<GWorkOrdersAudit> gWorkOrdersList = cr.list();
+        return gWorkOrdersList;
     }
 
     public GWorkOrders getGWorkOrder(String workOrder, List<String> businessUnits) {
@@ -201,7 +213,27 @@ public class WorkOrderDAO extends BaseDAO {
         }
     }
 
-    public void saveGWorkOrderOperationSteps(GWorkOrderOperationSteps gWorkOrderOperationSteps) {
+    public void reactivateGWorkOrders(GWorkOrders gWorkOrders) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
+            session.saveOrUpdate(gWorkOrders);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+
+    public void saveGWorkOrderOperationSteps(GWorkOrderOperationSteps gWorkOrderOperationSteps, boolean isNew) {
         Transaction tx = null;
         ZNextId zNextIdStepSn = null;
         if(gWorkOrderOperationSteps.getStepSn() == 0){
@@ -217,8 +249,11 @@ public class WorkOrderDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-
-            session.saveOrUpdate(gWorkOrderOperationSteps);
+            if (isNew) {
+                session.save(gWorkOrderOperationSteps);
+            } else {
+                session.saveOrUpdate(gWorkOrderOperationSteps);
+            }
             tx.commit();
             session.close();
 
@@ -1203,7 +1238,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_MANUFACTURING_PLAN.PLANNING_APPROVAL_TYPE, \n ");
         sb.append("G_WORK_ORDERS.PLANNING_APPROVAL_TYPE as A, \n ");
         sb.append("G_PROJECT_TASK.TASK_NAME, \n ");
-        sb.append("G_WORK_ORDERS.PLANNING_GROUP \n ");
+        sb.append("G_WORK_ORDERS.PLANNING_GROUP, \n ");
+        sb.append("G_WORK_ORDERS.CHANGE_EVENT_NUM \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1650,6 +1686,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setWOPlanningApprovalType((String) element[62]);
             record.setTaskName((String) element[63]);
             record.setPlanningGroup((String) element[64]);
+            record.setChangeEventNum((element[65] != null) ? ((BigDecimal) element[65]).longValue() : 0);
             response.add(record);
         }
         return response;
@@ -2520,4 +2557,57 @@ public class WorkOrderDAO extends BaseDAO {
         }
         return resultList;
     }
+
+    public void workInstCancelWo(String workOrder, long changeEventNum, List<String> businessUnit){
+
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(" DELETE \n");
+        sb.append(" FROM G_WORK_ORDERS \n ");
+        sb.append(" WHERE WORK_ORDER = :workOrder \n ");
+        sb.append(" AND CHANGE_EVENT_NUM = :changeEventNum \n ");
+        sb.append(" AND BUSINESS_UNIT IN (:businessUnitList) \n ");
+
+        String sql = sb.toString();
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameterList("businessUnitList", businessUnit);
+        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("workOrder", workOrder);
+        query.executeUpdate();
+
+        //Remove hist
+        sb = new StringBuilder(2048);
+        sb.append(" DELETE \n");
+        sb.append(" FROM G_WORK_ORDERS_AUDIT \n ");
+        sb.append(" WHERE WORK_ORDER = :workOrder \n ");
+        sb.append(" AND CHANGE_EVENT_NUM = :changeEventNum \n ");
+        sb.append(" AND BUSINESS_UNIT IN (:businessUnitList) \n ");
+        sql = sb.toString();
+        session = sessionFactory.getCurrentSession();
+        query = session.createNativeQuery(sql);
+        query.setParameterList("businessUnitList", businessUnit);
+        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("workOrder", workOrder);
+        query.executeUpdate();
+    }
+
+    public void workInstCancelOpStep(String workOrder, long changeEventNum, List<String> businessUnit){
+
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(" DELETE \n");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" WHERE WORK_ORDER = :workOrder \n ");
+        sb.append(" AND CHANGE_EVENT_NUM = :changeEventNum \n ");
+        sb.append(" AND BUSINESS_UNIT IN (:businessUnitList) \n ");
+
+        String sql = sb.toString();
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameterList("businessUnitList", businessUnit);
+        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("workOrder", workOrder);
+        query.executeUpdate();
+    }
+
+
 }

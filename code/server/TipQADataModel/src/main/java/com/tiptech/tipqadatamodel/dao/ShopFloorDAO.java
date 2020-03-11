@@ -1,4 +1,4 @@
-// LINT_TAG 330FD87B4F04E3653A5D78F79FB6DEF5B820B526BAD50A067175CAA271BD5555
+// LINT_TAG E67638D5E2305E2A21403AADB1B20DB8DA24EC1248CE48B662BD048932CC31AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1936,7 +1936,8 @@ public class ShopFloorDAO extends BaseDAO {
                 + "EXT.APPROVAL_MTSN, \n"
                 + "EXT.ATTACH_GRP_APPR,"
                 + "A.MRP_ROUTE_REV,\n"
-                + "A.ALTERNATE\n"
+                + "A.ALTERNATE, \n"
+                + "A.CHANGE_EVENT_NUM"
                 + " FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
         sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
@@ -1989,6 +1990,7 @@ public class ShopFloorDAO extends BaseDAO {
             snSpecInstructions.setAttachGrpAppr( item[23] == null ? null : ((Number) item[23]).longValue());
             snSpecInstructions.setMrpRouteRev((String) item[24]);
             snSpecInstructions.setAlternate((String) item[25]);
+            snSpecInstructions.setChangeEventNum( item[26] == null ? null : ((Number) item[26]).longValue());
             
             specificInstructions.add(snSpecInstructions);
         }

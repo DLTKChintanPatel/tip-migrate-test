@@ -1,4 +1,4 @@
-// LINT_TAG 56E59E273D30A8831A3729EE7AC8D0F23B74F745E0B8210CE7CEE3853BD1290F
+// LINT_TAG C165EB1E5D6E5285CE4C3B1C28F0265EFB43D105F217B1EFCB18678F6CDD0FD8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2629,7 +2629,7 @@ public class InterfaceToTipQaDataService {
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep( EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         } else if(!StringHelper.isNullorEmpty(workOrder.getWoRoutingTemplate())) {
             logger.debug("GDOTS =>The WO did not have Template Route Code SET ");
@@ -2655,7 +2655,7 @@ public class InterfaceToTipQaDataService {
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep( EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         }
     }

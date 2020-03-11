@@ -1,4 +1,4 @@
-// LINT_TAG 40BA9C9BCD3CB06167875CA550CAB31C0E443159DB6E02A45BB9A98C74925AB6
+// LINT_TAG DFFF06C792C382778FCA3EEB5352B24FAD7474631BD7BC7C3BFE7112A1D5FACC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -870,7 +870,7 @@ public class ShopFloorService {
                 if (!isNull(operationStep)) {
                     operationStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
                     operationStep.setWhoModifiedStep(userInfo.getLoginId());
-                    workOrderDAO.saveGWorkOrderOperationSteps(operationStep);
+                    workOrderDAO.saveGWorkOrderOperationSteps(operationStep, false);
                 }
             }
             
