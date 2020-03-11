@@ -1,4 +1,4 @@
-// LINT_TAG 47D71A376090A6B7EBD3FE11642979BE38DFE1AA7B4AEA19D0878AF97F12811F
+// LINT_TAG F1F6184C993315AC1BF8B21F654A600CAE180F9EDDA71FCAD0F8F8C1BD95D0FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3129,7 +3129,7 @@ public class GageAndToolService {
                 return response;
             }
             else{
-                this.insertGtStdUsedToGtCalStdUsed(calRecord.getGtsn(), calRecord.getBusinessUnit(), calRecord.getToolNum());  
+                this.insertGtStdUsedToGtCalStdUsed(calRecord.getGtsn(), calRecord.getBusinessUnit(), calRecord.getToolNum(), isFromInterface);
             }
         } else {
             if(!isNull(req.getToolCriteria())){
@@ -4616,14 +4616,15 @@ public class GageAndToolService {
         return response;
     }
      
-     private void insertGtStdUsedToGtCalStdUsed(long gtsn, String businessUnit, String toolNumber) throws SQLException{
+     private void insertGtStdUsedToGtCalStdUsed(long gtsn, String businessUnit, String toolNumber, boolean isFromInterface) throws SQLException{
          List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+         String loginId = isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId();
          List<GtStdUsed> gtStdUsedList = gtStdUsedDAO.getGtStdUsed(businessUnits, toolNumber);
          for(GtStdUsed gtStdUsed: gtStdUsedList){
              GtCalStdUsed gtCalStdUsed = new GtCalStdUsed();
              gtCalStdUsed.setAutoLoad("T");
              gtCalStdUsed.setBusinessUnit(gtStdUsed.getBusinessUnit());
-             gtCalStdUsed.setWhoModified(userInfo.getLoginId());
+             gtCalStdUsed.setWhoModified(loginId);
              gtCalStdUsed.setDateModified(dateUtils.getCurrentDBDate());
              gtCalStdUsed.setToolNum(gtStdUsed.getStdToolNum());
              gtCalStdUsed.setGtCalStdUsedPk(0);
