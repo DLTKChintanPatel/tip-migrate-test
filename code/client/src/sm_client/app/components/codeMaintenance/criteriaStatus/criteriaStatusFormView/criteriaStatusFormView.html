@@ -1,19 +1,19 @@
 <div id="reporting" class="white-bk" style="padding:20px">
         <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Criteria_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CRITERIA_STATUS}}</label>
             <input type="text" maxlength="6" class="form-control" ng-model="vm.record.statusCode" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].DESCRIPTION}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
             <input type="text" maxlength="50" class="form-control" ng-model="vm.record.statusCodeDesc" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" autocomplete="off" name="none"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
             <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()" name="none" autocomplete="off"/>
         </div>
     </div>
@@ -34,7 +34,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-8 text-right">
-                        <label>{{vm.vari[0].APPLIES_TO_MODULE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_MODULE}}</label>
                     </div>
                     <div class="col-sm-1">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToAmValue"></div>
@@ -51,7 +51,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-8 text-right">
-                        <label>{{vm.vari[0].IS_OPERATION_COMPLETE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Is_Operation_Complete', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IS_OPERATION_COMPLETE}}</label>
                     </div>
                     <div class="col-sm-1">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.amCompleteValue"></div>
@@ -68,7 +68,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-8 text-right">
-                        <label>{{vm.vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Exclude_Associated_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED}}</label>
                     </div>
                     <div class="col-sm-1">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.excludeCriteriaReportsAmValue"></div>
@@ -85,7 +85,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-8 text-right">
-                        <label>{{vm.vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Suppress_Req_Crit_Measurements', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED}}</label>
                     </div>
                     <div class="col-sm-offset-2 col-sm-1">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.suppressCriteriaMeasureIpValue"></div>
@@ -102,17 +102,17 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border">{{vm.vari[0].REVISION}}</legend>
                 <div class="row equal-margin">
-                    <div class="col-sm-4 text-right"><label>{{vm.vari[0].REVISED_BY}}</label></div>
+                    <div class="col-sm-4 text-right"><label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label></div>
                     <div class="col-sm-4">
                         <span> <input type="text" class="form-control" readonly ng-model="vm.record.whoModified" name="none" autocomplete="off"><span ng-click="vm.showInfoDrilldownFrom(vm.record.whoModified, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" ng-disabled="!vm.record.whoModified" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span></span>
                     </div>
                 </div>
                 <div class="row equal-margin">
-                    <div class="col-sm-4 text-right"><label>{{vm.vari[0].DATE_REVISED}}</label></div>
+                    <div class="col-sm-4 text-right"><label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label></div>
                     <div class="col-sm-6"><input type="text" class="form-control" ng-model="vm.record.dateModified" ng-change="vm.dataModified()" readonly name="none" autocomplete="off"/></div>
                 </div>
                 <div class="row equal-margin">
-                    <div class="col-sm-4 text-right"><label>{{vm.vari[0].REVISION}}</label></div>
+                    <div class="col-sm-4 text-right"><label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label></div>
                     <div class="col-sm-3"><input type="text" class="form-control" ng-model="vm.record.revision" ng-change="vm.dataModified()" readonly name="none" autocomplete="off"/></div>
                     <button class="btn btn-primary" title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail()">{{ vm.vari[0].AUDIT_TRAIL}}</i></button>
                 </div>

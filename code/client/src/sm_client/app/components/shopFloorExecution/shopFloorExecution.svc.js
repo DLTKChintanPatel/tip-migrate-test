@@ -1,4 +1,4 @@
-// LINT_TAG D645052EDCBEA2BEFD6DB854AD8DFF4256A78EBF4305B679237AED0EF75D7F53
+// LINT_TAG 66D5E721064DD8ADA3AB091C81ED46EE0ECEEAD9A8BB51644BA6565F94877E57
 'use strict';
 import $log from 'hlog';
 
@@ -275,7 +275,7 @@ class ShopFloorExecutionService {
     }
 
     // merge problem?
-    getLowerLevelGridColumns(self, userCanEdit, isSerialized) {
+    getLowerLevelGridColumns(self, userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked) {
         let lang = self.vari[0];
         $log.info("getLowerLevelGridColumns: ", userCanEdit);
         let businessUnitObj = this.dataService.getUser().getUserData().businessUnitObj;
@@ -357,7 +357,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataField":    'lotCode',
-                "allowEditing": userCanEdit,
+                "allowEditing": userCanEdit && !areInventoryItemAndLotCodeLocked,
                 "caption":      lang.LOT_CODE,
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined,
                 "cellTemplate": function (container, options) {
@@ -518,7 +518,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataField":    'inventoryItemNumber',
-                "allowEditing": userCanEdit,
+                "allowEditing": userCanEdit && !areInventoryItemAndLotCodeLocked,
                 "caption":      lang.INVENTORY_ITEM_NUMBER,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.inventoryItemNumber;

@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}" ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE}}</label>
                 <input type="text" maxlength="81" class="form-control" ng-model="vm.domain.queryData.commRefNum" capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
@@ -19,7 +19,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="120" class="form-control" ng-model="vm.domain.queryData.commDesc" autocomplete="off"  name="none"/>
             </div>
         </div>
@@ -27,7 +27,7 @@
     <div class="row">
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
                 <div class="input-group add-on">
                     <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.loginId" name="none" autocomplete="off">
                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm()">
@@ -40,7 +40,7 @@
     <div class="row">
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLAUSE_ID}}">{{vm.vari[0].CLAUSE_ID}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLAUSE_ID}}" ng-mouseenter="vm.openHelpInfo('Clause_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLAUSE_ID}}</label>
                 <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.clauseCode" capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
@@ -48,7 +48,7 @@
     <div class="row">
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPPORTUNITY_COUNT}}">{{vm.vari[0].OPPORTUNITY_COUNT}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPPORTUNITY_COUNT}}" ng-mouseenter="vm.openHelpInfo('Opportunity_Count', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPPORTUNITY_COUNT}}</label>
                 <input type="number" class="form-control" ng-model="vm.domain.queryData.opportunityCount">
             </div>
         </div>

@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}">{{vm.vari[0].CAUSE_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}" ng-mouseenter="vm.openHelpInfo('Cause_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CAUSE_CODE}}</label>
                 <input type="text" maxlength="3" class="form-control uppercase" ng-model="vm.domain.queryData.causeCode" name="none" autocomplete="off">
             </div>
         </div>
@@ -19,7 +19,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.causeLongDesc"  autocomplete="off" name="none"/>
             </div>
         </div>
@@ -33,7 +33,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].CHARGE_SUPPLIER_WITH_FAILURE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Charge_Supplier_with_Failure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHARGE_SUPPLIER_WITH_FAILURE}}</label>
                                     <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.chargeV"></div> 
                                 </div>
                             </div>
@@ -41,7 +41,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED}}</label>
                                     <select class="form-control" ng-model="vm.domain.queryData.preventClosureIfUsed" ng-options=' x for x in ["","N","M","P"]' style="width:auto; display:inline"></select>
                                 </div>
                             </div>
@@ -49,7 +49,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].ALLOW_CA_NC_CH_RECORD_TO_BE_VIEWABLE_FROM_PORTAL}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Allow_CA_NC_CH_Record_Viewable', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_CA_NC_CH_RECORD_TO_BE_VIEWABLE_FROM_PORTAL}}</label>
                                     <div id="allowPortalViewChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowPortalView"></div> 
                                 </div>
                             </div>
@@ -64,7 +64,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].NC_CREATE_PRE_AND_DISPOSITION}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('NC_TRACE_Create_Pre_Disp', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_CREATE_PRE_AND_DISPOSITION}}</label>
                                     <div id="ncTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.ncTrace"></div> 
                                 </div>
                             </div>
@@ -72,7 +72,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].NC_CAUSE_CORRECTIVE_ACTION}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('NC_Cause_CA', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_CAUSE_CORRECTIVE_ACTION}}</label>
                                     <div id="ncTraceCauseScrChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.ncTraceCauseScr"></div> 
                                 </div>
                             </div>
@@ -80,7 +80,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].CA_CAUSE_CORRECTIVE_ACTION}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('CA_TRACE_Discrep_CA_Cause', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_CAUSE_CORRECTIVE_ACTION}}</label>
                                     <div id="caTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.caTrace"></div> 
                                 </div>
                             </div>
@@ -88,7 +88,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].CH_CAUSE_CORRECTIVE_ACTION}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('CH_Cause_CA_Screen', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_CAUSE_CORRECTIVE_ACTION}}</label>
                                     <div id="chTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.chTrace"></div> 
                                 </div>
                             </div>
@@ -96,7 +96,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to_FRACAS', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
                                     <div id="appliesToFracasChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"></div> 
                                 </div>
                             </div>
@@ -104,7 +104,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].SPR_ANALYSIS_SCREEN}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('SPR_Analysis_Screen', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPR_ANALYSIS_SCREEN}}</label>
                                     <div id="appliesToSprChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSpr"></div> 
                                 </div>
                             </div>
@@ -121,7 +121,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].RESET_RI_SKIP_LOT_VALUES}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Reset_RI_Skip_Lot_Values', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESET_RI_SKIP_LOT_VALUES}}</label>
                                     <div id="resetSkipLotChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.resetSkipLot"></div> 
                                 </div>
                             </div>
@@ -129,7 +129,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].APPLIES_TO_AUTO_SAMPLING}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to_Auto_and_Z1_4_Sampling', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_AUTO_SAMPLING}}</label>
                                     <div id="appliesToSamplingChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSampling"></div> 
                                 </div>
                             </div>
@@ -141,11 +141,11 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div style="text-align:center">
-                                                <label>{{vm.vari[0].WCA_APP}}</label>
+                                                <label ng-mouseenter="vm.openHelpInfo('Reset_Skip_Lot_at_NC_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WCA_APP}}</label>
                                                 <div id="updateSkipLotWcaChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateSkipLotWca"></div> 
-                                                <label>{{vm.vari[0].WCL_APP}}</label>
+                                                <label ng-mouseenter="vm.openHelpInfo('Reset_Skip_Lot_at_NC_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WCL_APP}}</label>
                                                 <div id="updateSkipLotWclChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateSkipLotWcl"></div> 
-                                                <label>{{vm.vari[0].CLS_APP}}</label>
+                                                <label ng-mouseenter="vm.openHelpInfo('Reset_Skip_Lot_at_NC_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLS_APP}}</label>
                                                 <div id="updateSkipLotClsChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateSkipLotCls"></div> 
                                             </div>
                                         </div>
@@ -164,11 +164,11 @@
                             <div style="text-align:center">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label>{{vm.vari[0].CREDIT_DUE}}</label>
+                                        <labe ng-mouseenter="vm.openHelpInfo('Deltek_Interface_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CREDIT_DUE}}</label>
                                         <div id="costpointDispositionCChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('C')" ng-model="vm.domain.queryData.costpointDispositionC"></div> 
-                                        <label>{{vm.vari[0].PAY_ANYWAY}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Deltek_Interface_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PAY_ANYWAY}}</label>
                                         <div id="costpointDispositionPChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('P')" ng-model="vm.domain.queryData.costpointDispositionP"></div> 
-                                        <label>{{vm.vari[0].REPAIR_REPLACE}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Deltek_Interface_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPAIR_REPLACE}}</label>
                                         <div id="costpointDispositionRChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('R')" ng-model="vm.domain.queryData.costpointDispositionR"></div> 
                                     </div>
                                 </div>
