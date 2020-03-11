@@ -3,13 +3,13 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].ACTION_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Action_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACTION_CODE}}</label>
                     <input type="text" class="form-control" maxlength="20" ng-model="vm.domain.query.actionCode" autocomplete="off" name="none" capitalize="true"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" class="form-control" maxlength="40" ng-model="vm.domain.query.actionCodeDesc" autocomplete="off"  name="none"/>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG C1F86B143EBDDBE919ADE0C53E23E95C73590F0C5007BB0EA2C20F8A052F3C1E
+// LINT_TAG F109ABA215C6ECEC834D2B6F48D47302100D01E2D19F391011E8067B50377348
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -242,6 +242,15 @@ class maintainenceController extends configurationInterface {
                 break;
             case "Gage":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGageMasterData ? agentGridData.stgGageMasterData : [];
+                break;
+            case "VendorApproval":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorStatusData ? agentGridData.gHostVendorStatusData : [];
+                break;
+            case "Manufacturing":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
+                break;
+            case "SNAssignOut":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostSerialAssignments ? agentGridData.gHostSerialAssignments : [];
                 break;
             default:
                 break;
@@ -733,6 +742,33 @@ class maintainenceController extends configurationInterface {
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GAGE;
                 break;
+            case "VendorApproval":
+                agent = {
+                    "grid": "gHostVendorStatus"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].HOST_VENDOR_STATUS;
+                break;
+            case "Manufacturing":
+                agent = {
+                    "grid": "gHostTrans"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION;
+                break;
+            case "SNAssignOut":
+                agent = {
+                    "grid": "gHostSerialAssignments"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].HOST_SERIAL_ASSIGNMENTS;
+                break;
             default:
                 break;
         }
@@ -897,6 +933,15 @@ class maintainenceController extends configurationInterface {
                 break;
             case "Gage":
                 saveRequest.stgGageMasterData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "VendorApproval":
+                saveRequest.gHostVendorStatusData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "Manufacturing":
+                saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "SNAssignOut":
+                saveRequest.gHostSerialAssignments = toBeSavedOrUpdatedRows[0];
                 break;
             default:
                 break;

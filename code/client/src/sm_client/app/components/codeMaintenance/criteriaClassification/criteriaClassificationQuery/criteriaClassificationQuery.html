@@ -3,19 +3,19 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Classification_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                     <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.classification" capitalize="true" name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.description" autocomplete="off"  name="none"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label>{{vm.vari[0].CRITICALITY_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Criticality_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CRITICALITY_CODE}}</label>
                     <select class="form-control" ng-model="vm.domain.queryData.classCriticalityCode" ng-options="x for x in ['', 'Minor', 'Major', 'Critical']"></select>
                 </div>
             </div>

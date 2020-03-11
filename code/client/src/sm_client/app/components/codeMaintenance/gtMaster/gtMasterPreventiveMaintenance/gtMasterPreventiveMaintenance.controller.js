@@ -756,50 +756,50 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         let data = this.currentSelectedRecord;
         let exists = false;
         if (data.pmType) {
-            // if (this.gridDataCopyBeforeInserting) {
-            //     for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
-            //         exists = false;
+            if (this.gridDataCopyBeforeInserting) {
+                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
+                    exists = false;
 
-            //         if (this.gridDataCopyBeforeInserting[j].pmType && (this.gridDataCopyBeforeInserting[j].pmType == data.pmType) && this.gridDataCopyBeforeInserting[j].pmType != 'Interval') {
-            //             exists = true;
-            //             break;
-            //         }
-            //     }
-            // }
-            // if (!exists) {
-            params.pmType =  data.pmType;
-            params.commRefNum =  data.commRefNum;
-            params.maintainedIntOrExt =  data.maintainedIntOrExt;
-            params.lastPmDate =  data.lastPmDate ? this.dateToFrmtDate(data.lastPmDate) : data.lastPmDate;
-            params.pmDueDate =  data.pmDueDate ? this.dateToFrmtDate(data.pmDueDate) : data.pmDueDate;
-            params.certificateNum =  data.certificateNum;
-            params.escPmDate =  data.escPmDate;
-            params.escPmLoginid =  data.escPmLoginid;
-            params.pmStatus =  data.pmStatus;
-            params.pmComplete =  data.pmComplete ? data.pmComplete : "F";
-            params.completeDate =  data.completeDate;
-            params.ncsn =  data.ncsn;
-            params.gtsn =  data.gtsn;
-            params.nextPmDate =  data.nextPmDate;
-            params.VNumber =  data.VNumber;
-            params.pmFrequency =  data.pmFrequency;
-            params.pmTotalNumUses =  data.pmTotalNumUses;
-            params.pmCalUses =  data.pmCalUses;
-            params.intervalType =  data.intervalType;
-            params.pmIntervalFrequency =  data.pmIntervalFrequency;
-            params.intervalsQtyToDate =  data.intervalsQtyToDate;
-            params.gtPmSn = data.isNew ? 0 : data.gtPmSn;
-            params.pmMaintUpdated =  data.pmMaintUpdated ? data.pmMaintUpdated : "F";
-            params.pmIntervalsDue =  data.pmIntervalsDue;
-            params.pmLastIntervalCompleted = data.pmLastIntervalCompleted;
-            params.whoModified = this.userData.loginId;
-            params.dateModified = this.getCurrentDate();
-            params.businessUnit = data.businessUnit;
-            params.isNew = data.isNew ? data.isNew : false;
-            // } else {
-            //     this.warningMessage = this.vari[0].DUPLICATE_PREVENTIVE_MAINTENANCE_TYPE_EXISTS;
-            //     angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');
-            // }
+                    if (this.gridDataCopyBeforeInserting[j].pmType && (this.gridDataCopyBeforeInserting[j].pmType == data.pmType) && this.gridDataCopyBeforeInserting[j].pmType != 'Interval') {
+                        exists = true;
+                        break;
+                    }
+                }
+            }
+            if (!exists) {
+                params.pmType =  data.pmType;
+                params.commRefNum =  data.commRefNum;
+                params.maintainedIntOrExt =  data.maintainedIntOrExt;
+                params.lastPmDate =  data.lastPmDate ? this.dateToFrmtDate(data.lastPmDate) : data.lastPmDate;
+                params.pmDueDate =  data.pmDueDate ? this.dateToFrmtDate(data.pmDueDate) : data.pmDueDate;
+                params.certificateNum =  data.certificateNum;
+                params.escPmDate =  data.escPmDate;
+                params.escPmLoginid =  data.escPmLoginid;
+                params.pmStatus =  data.pmStatus;
+                params.pmComplete =  data.pmComplete ? data.pmComplete : "F";
+                params.completeDate =  data.completeDate;
+                params.ncsn =  data.ncsn;
+                params.gtsn =  data.gtsn;
+                params.nextPmDate =  data.nextPmDate;
+                params.VNumber =  data.VNumber;
+                params.pmFrequency =  data.pmFrequency;
+                params.pmTotalNumUses =  data.pmTotalNumUses;
+                params.pmCalUses =  data.pmCalUses;
+                params.intervalType =  data.intervalType;
+                params.pmIntervalFrequency =  data.pmIntervalFrequency;
+                params.intervalsQtyToDate =  data.intervalsQtyToDate;
+                params.gtPmSn = data.isNew ? 0 : data.gtPmSn;
+                params.pmMaintUpdated =  data.pmMaintUpdated ? data.pmMaintUpdated : "F";
+                params.pmIntervalsDue =  data.pmIntervalsDue;
+                params.pmLastIntervalCompleted = data.pmLastIntervalCompleted;
+                params.whoModified = this.userData.loginId;
+                params.dateModified = this.getCurrentDate();
+                params.businessUnit = data.businessUnit;
+                params.isNew = data.isNew ? data.isNew : false;
+            } else {
+                this.warningMessage = this.vari[0].DUPLICATE_PREVENTIVE_MAINTENANCE_TYPE_EXISTS;
+                angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');
+            }
         } else {
             exists = true;
             this.warningMessage = this.vari[0].ENTER_PREVENTIVE_MAINTENANCE_TYPE;

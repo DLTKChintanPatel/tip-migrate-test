@@ -1,4 +1,4 @@
-// LINT_TAG FEEE0E2866BA7A610BD959F80EC248F4D172E3D60D68BF066944447367C44F1B
+// LINT_TAG 876A4B745239C2F794550536F0E2ED1B4DA72477DC2BE52774B650D25551799E
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -50,7 +50,7 @@ class ApprovalGroupListController extends ApprovalGroupController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.approvalGroupListService.getListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -74,7 +74,7 @@ class ApprovalGroupListController extends ApprovalGroupController {
                         this.domain.currentSelectedRecord = rowData;
                         this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
                     }
-                } else if ( lastSelectedRow ) {
+                } else if (keys.length < 1 && lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
 
@@ -113,13 +113,17 @@ class ApprovalGroupListController extends ApprovalGroupController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.approvalGroupListGridContainer, self.approvalGroupListGenericName, self.gridConfigList, self.vari[0]);
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
+        };
         return gridConfig;
     }
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.approvalGroupListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-        dataGrid.navigateToRow(this.domain.currentSelectedRecord);
         this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
     }
 }
