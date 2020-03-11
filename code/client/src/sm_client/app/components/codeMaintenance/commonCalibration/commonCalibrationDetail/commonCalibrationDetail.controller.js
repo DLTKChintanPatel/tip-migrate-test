@@ -453,20 +453,24 @@ class CommonCalibrationListController extends CommonCalibrationController {
         return property == "T" ? true : false;
     }
 
-    enableDisableMeasurmentReq() {
+    enableDisableMeasurmentReq(updateMeasurement = false) {
         if (this.critRecord.measurementType == "A") {
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
             this.critRecord.allowAttributeSpecs = "F";
             //this.critRecord.minimumDecimalPrecision = "F";
-            this.critRecord.measurementReq = "F";
+            if (updateMeasurement) {
+                this.critRecord.measurementReq = "F";
+            }
             // this.critRecord.allowAttributeSpecs = "F"
             this.emptyCharecteristicFields();
         } else {
             this.toleranceControlDisable = false;
             //this.critRecord.minimumDecimalPrecision = "F";
             this.measurementReqDisable = false;
-            this.critRecord.measurementReq = "F";
+            if (updateMeasurement) {
+                this.critRecord.measurementReq = "F";
+            }
             this.critRecord.allowAttributeSpecs = "F";
             this.emptyCharecteristicFields();
             // if (!this.dataLoading) {
