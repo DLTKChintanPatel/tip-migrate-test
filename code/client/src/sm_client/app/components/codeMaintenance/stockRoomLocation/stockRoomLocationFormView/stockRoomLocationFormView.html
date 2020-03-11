@@ -70,7 +70,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_CONTACT}}">{{vm.vari[0].PRIMARY_CONTACT}}</label>
                     
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.primaryGtLocationContact"
-                                    tolowercase="true" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('primary')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    tolowercase="true" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('primary')" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
                                 <datalist id="partNumberMRUList">
@@ -83,7 +83,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_CONTACT}}">{{vm.vari[0].SECONDARY_CONTACT}}</label>
                     
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.secondaryGtLocationContact"
-                                    tolowercase="true" id="secondaryGtLocationContact" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.viewOnly" name="secondaryGtLocationContact" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('second')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    tolowercase="true" id="secondaryGtLocationContact" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.viewOnly" name="secondaryGtLocationContact" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('second')" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
                                 <datalist id="partNumberMRUList">
@@ -97,7 +97,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_CONTACT}}">{{vm.vari[0].ALTERNATE_CONTACT}}</label>
                     
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.alternateGtLocationContact"
-                                    tolowercase="true" ng-disabled="vm.domain.viewOnly" id="alternateGtLocationContact" ng-change="vm.domain.recordIsEdited()" name="alternateGtLocationContact" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('alternate')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    tolowercase="true" ng-disabled="vm.domain.viewOnly" id="alternateGtLocationContact" ng-change="vm.domain.recordIsEdited()" name="alternateGtLocationContact" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('alternate')" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
                                 <datalist id="partNumberMRUList">
