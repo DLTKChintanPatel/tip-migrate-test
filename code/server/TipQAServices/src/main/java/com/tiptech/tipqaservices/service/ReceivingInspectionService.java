@@ -4121,7 +4121,7 @@ public class ReceivingInspectionService {
 
         RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, req.getRisn(), null);
 
-        if(!"N".equals(riSetup.getInvokeTraceControl()) && !req.isSerialOnly()) {
+        if(!"N".equals(riSetup.getInvokeTraceControl()) && !req.isSerialOnly() && (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
 
             GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
@@ -4140,7 +4140,7 @@ public class ReceivingInspectionService {
             }
         }
 
-        if(!"T".equals(riRecord.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn()) && !req.getTransactList().isEmpty()) {
+        if(!"T".equals(riRecord.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn()) && !req.getTransactList().isEmpty() && (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
             List<String> serialNumbers = getSerialList(req.getTransactList());
             List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
             if(!curList.isEmpty()) {
@@ -5405,6 +5405,30 @@ public class ReceivingInspectionService {
             response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
             return response;
         }
+        // updateRelation riTransact(s)
+
+        List<RiTransact> tlist = req.getTransactList();
+        if(tlist != null && !tlist.isEmpty()) {
+            for(RiTransact item : req.getTransactList()) {
+                item.setAction("A");
+                item.setWhoResp(userInfo.getLoginId());
+            }
+            RITransactListRequestDTO tdto = new RITransactListRequestDTO();
+            tdto.setRisn(req.getRisn());
+            tdto.setBusinessUnit(req.getBusinessUnit());
+            tdto.setTransactList(tlist);
+//            tdto.setUserAcceptedAllWarnings(req.getUserAcceptedAllWarnings());
+            RITransactListResponseDTO res = saveRiTransactList(session, tdto);
+            if(StringUtils.isNotEmpty(res.getMessage())) {
+                response.setMessage(res.getMessage());
+                return response;
+            }
+            response.setTransactList(res.getTransactList());
+        }
+        else{
+            List<RiTransactDTO> transactList = new ArrayList<>();
+            response.setTransactList(transactList);
+        }
 
         // save memo
         String memoText = req.getLotResultText();
@@ -5439,24 +5463,6 @@ public class ReceivingInspectionService {
         receivingDAO.saveRiRecord(session, riRecord);
         response.setRiRecord(riRecord);
 
-        // updateRelation riTransact(s)
-
-        List<RiTransact> tlist = req.getTransactList();
-        if(tlist != null && !tlist.isEmpty()) {
-            for(RiTransact item : req.getTransactList()) {
-                item.setAction("A");
-                item.setWhoResp(userInfo.getLoginId());
-            }
-        }
-        RITransactListRequestDTO tdto = new RITransactListRequestDTO();
-        tdto.setRisn(req.getRisn());
-        tdto.setBusinessUnit(req.getBusinessUnit());
-        tdto.setTransactList(tlist);
-        RITransactListResponseDTO res = saveRiTransactList(session, tdto);
-        if(StringUtils.isNotEmpty(res.getMessage())) {
-            response.setMessage(res.getMessage());
-        }
-        response.setTransactList(res.getTransactList());
         // updateRelation riMaster
         riMaster.setLotsSkipped(riMaster.getLotsSkipped() + 1);
         riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
