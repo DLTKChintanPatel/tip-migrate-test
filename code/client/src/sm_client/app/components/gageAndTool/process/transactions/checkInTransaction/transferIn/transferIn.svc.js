@@ -153,15 +153,15 @@ class TransferIn {
                 caption: lang.DATE_TRANSFERED_OUT
             },
             {
-                alignment: 'center',
-                dataField: '???',
-                caption: lang.QUANTITY_ON_HAND
-            },
-            {
-                alignment: 'center',
-                dataField: '???',
-                caption: lang.ASSET_STATUS
-            },
+            //     alignment: 'center',
+            //     dataField: '???',
+            //     caption: lang.QUANTITY_ON_HAND
+            // },
+            // {
+            //     alignment: 'center',
+            //     dataField: '???',
+            //     caption: lang.ASSET_STATUS
+            // },
             {
                 alignment: 'center',
                 dataField: '???',
