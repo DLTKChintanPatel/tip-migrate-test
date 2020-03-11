@@ -440,6 +440,7 @@ class GTMasterToolStatusController extends GTMasterController {
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccess;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
@@ -604,6 +605,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
+                "maxlength":               15,
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "toolLimitationCode",
                 "ngChangeEventName":       "dataModified",

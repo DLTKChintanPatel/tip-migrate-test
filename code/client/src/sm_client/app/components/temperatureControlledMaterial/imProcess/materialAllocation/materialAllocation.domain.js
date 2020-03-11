@@ -1,4 +1,4 @@
-// LINT_TAG 81492093232AD008395234036F642EF0A98239952C166B2E3338CE907F65DEB2
+// LINT_TAG 691C645C35F7DFCD28A32431625B003B61EBE44F40E528B03C7C49A5913729A
 'use strict';
 
 const AP = new WeakMap();
@@ -15,6 +15,9 @@ class MaterialAllocationDomain {
         this.lowerGridData = [];
         this.currentUpperSelectedRecord = {};
         this.currentLowerSelectedRecord = {};
+        this.unassignedMap = {};
+        this.assignedMap = {};
+        this.scrappedMap = {};
         this.allocCount = 0;
         this.isScreenReadOnly = false;
         this.canSubmit = false;

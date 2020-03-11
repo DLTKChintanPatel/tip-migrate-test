@@ -1,4 +1,4 @@
-// LINT_TAG F9B2B96124523A0CD554182CA2406F3BF0014B3DA3CAC32775F5BE78CEF702E0
+// LINT_TAG 2C38B4DEB15C66E6C29F2C17D76EFBDF3F95B78A1FAFAEEA39447B5BF68EAB42
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -432,8 +432,29 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     }
 
     testDeltekWebServiceConfig() {
-        // TODO:
-        console.log(this.deltekWebServiceConfigObject);
+        if (this.queryData) {
+            const params = {
+                "mrpType":      this.queryData.mrpType,
+                "businessUnit": this.queryData.businessUnit,
+                "companyId":    "1",
+                "agentType":    "VendorApproval",
+                "systemName":   "DELTEKCP",
+                "vendorId":     ""
+            };
+
+            this.dataService.testSoapConnection(params).then(data => {
+                if (data.data.message === "CONNECTION_SUCCESS_TO_SOAP" ) {
+                    this.warningMessage = this.vari[0].CONNECTION_SUCCESS_TO_SOAP;
+                    angular.element("#interfaceProfileWarningModal").modal("show");
+                } else if (data.data.message === "UNABLE_TO_CONNECT_TO_SOAP") {
+                    this.warningMessage = this.vari[0].UNABLE_TO_CONNECT_TO_SOAP;
+                    angular.element("#interfaceProfileWarningModal").modal("show");
+                } else {
+                    this.warningMessage = data.data.message;
+                    angular.element("#interfaceProfileWarningModal").modal("hide");
+                }
+            });
+        }
     }
 }
 

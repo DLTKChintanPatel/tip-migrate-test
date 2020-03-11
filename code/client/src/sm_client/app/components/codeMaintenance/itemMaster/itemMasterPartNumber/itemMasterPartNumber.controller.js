@@ -250,6 +250,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.requireManufactureDate = "F";
         this.itemMasterRecord.warnDaysPastManufacture = 0;
         this.itemMasterRecord.suppressMatAllocToHost = "F";
+        this.itemMasterRecord.lifeLimitDays = 0;
         this.setSerialNumberUniquess();
         this.updateHeaderInfo(this.itemMasterRecord);
         this.dataChanged();

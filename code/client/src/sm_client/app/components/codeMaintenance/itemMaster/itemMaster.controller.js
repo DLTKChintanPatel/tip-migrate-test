@@ -319,7 +319,7 @@ class ItemMasterController extends ComponentController {
                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER" );
             });
         }
-
+        
         return error;
     }
 

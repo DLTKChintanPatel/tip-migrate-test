@@ -7,14 +7,14 @@
             <button class="btn btn-primary" ng-click="vm.defaultAllStatus()" ng-disabled="vm.defaultAllDisabled()" title="Default"> {{ vm.vari[0].DEFAULT_ALL }}</button>
         </div>
         <div class="col-md-1">
-            <select class="form-control" ng-model="vm.domain.defaultAll" ng-options="x for x in ['T', 'F']"></select>
+            <select class="form-control" ng-model="vm.domain.defaultAll" ng-disabled="vm.domain.viewOnly" ng-options="x for x in ['T', 'F']"></select>
         </div>
         <div class="col-md-1">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
         </div>
         <div class="col-md-3 col-sm-3">
             <div class="equal-margin has-feedback form-group">
-                <input type="text" class="form-control" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputToolOption()" ng-disabled="vm.domain.viewOnly" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.domain.toolNum" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openToolNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" class="form-control" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputToolOption()" ng-disabled="vm.domain.viewOnly" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.domain.toolNum" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openToolNumberFindForm()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">

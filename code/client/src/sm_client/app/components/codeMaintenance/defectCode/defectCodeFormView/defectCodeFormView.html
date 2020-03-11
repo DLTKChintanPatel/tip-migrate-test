@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}" ng-mouseenter="vm.openHelpInfo('Defect_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_CODE}}</label>
                 <input type="text" maxlength="8" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control uppercase" ng-model="vm.record.defectCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
@@ -10,7 +10,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="80" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" class="form-control" ng-model="vm.record.defLongDesc" ng-change="vm.domain.recordIsEdited()" autocomplete="off"  name="none"/>
             </div>
         </div>
@@ -18,7 +18,7 @@
     <div class="row">
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
             </div>
         </div>
@@ -31,7 +31,7 @@
                     <div class="row">
                         <div class="col-md-12"> 
                             <div class="pull-right">
-                                <label>{{vm.vari[0].APPLIES_TO_SPR}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_SPR}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToSpr"/>
                             </div>
                         </div>
@@ -39,7 +39,7 @@
                     <div class="row">
                         <div class="col-md-12"> 
                             <div class="pull-right">
-                                <label>{{vm.vari[0].APPLIES_TO_IP}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_IP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToIp"/>
                             </div>
                         </div>
@@ -47,7 +47,7 @@
                     <div class="row">
                         <div class="col-md-12"> 
                             <div class="pull-right">
-                                <label>{{vm.vari[0].APPLIES_TO_CH}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_CH}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCh"/>
                             </div>
                         </div>
@@ -60,7 +60,7 @@
                     <div class="row">
                         <div class="col-md-12"> 
                             <div class="pull-right">
-                                <label>{{vm.vari[0].APPLIES_TO_NC}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('NC_Specific_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_NC}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToNc"/>
                             </div>
                         </div>
@@ -68,7 +68,7 @@
                     <div class="row">
                         <div class="col-md-12"> 
                             <div class="pull-right">
-                                <label>{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('NC_Specific_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToFracas"/>
                             </div>
                         </div>
@@ -76,7 +76,7 @@
                     <div class="row">
                         <div class="col-md-12"> 
                             <div class="pull-right">
-                                <label>{{vm.vari[0].EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('NC_Specific_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.excludeFromDpm"/>
                             </div>
                         </div>
@@ -93,7 +93,7 @@
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].APPLIES_TO_SN}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('NC_Specific_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_SN}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToSn"/>
                                     </div>
                                 </div>
@@ -101,7 +101,7 @@
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('NC_Specific_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.forceFailChain"/>
                                     </div>
                                 </div>
@@ -109,7 +109,7 @@
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].FORCE_NC_CREATION}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('NC_Specific_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_NC_CREATION}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.forceNcCreation"/>
                                     </div>
                                 </div>
@@ -117,7 +117,7 @@
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('NC_Specific_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" style="float:right" ng-model="vm.record.useForExcessiveRework"/>
                                     </div>
                                 </div>
@@ -125,7 +125,7 @@
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('NC_Specific_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" style="float:right" ng-model="vm.record.useForExcessiveDelidding"/>
                                     </div>
                                 </div>
@@ -133,7 +133,7 @@
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('NC_Specific_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" style="float:right" ng-model="vm.record.forceCompDetails"/>
                                     </div>
                                 </div>
@@ -147,7 +147,7 @@
                                 <div class="row">
                                     <div class="col-md-12"> 
                                         <div class="pull-right">
-                                            <label>{{vm.vari[0].COMPONENT}}</label>
+                                            <label ng-mouseenter="vm.openHelpInfo('NC_Specific_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMPONENT}}</label>
                                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.componentDefect"/>
                                         </div>
                                     </div>
@@ -155,7 +155,7 @@
                                 <div class="row">
                                     <div class="col-md-12"> 
                                         <div class="pull-right">
-                                            <label>{{vm.vari[0].ASSEMBLY}}</label>
+                                            <label ng-mouseenter="vm.openHelpInfo('NC_Specific_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSEMBLY}}</label>
                                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.assembly"/>
                                         </div>
                                     </div>
@@ -163,7 +163,7 @@
                                 <div class="row">
                                     <div class="col-md-12"> 
                                         <div class="pull-right">
-                                            <label>{{vm.vari[0].OPERATOR}}</label>
+                                            <label ng-mouseenter="vm.openHelpInfo('NC_Specific_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATOR}}</label>
                                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.operErrorDefect"/>
                                         </div>
                                     </div>
@@ -177,13 +177,13 @@
         <div class="row">
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none">
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                     <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none">
                 </div>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG D189823A6406484FD1D25DC46F16DFF5FD0AA70796934D1286DFDF15E0DE7150
+// LINT_TAG BABF9A7FF675A9758FB39AFA525BF84854A3280E55BC77B23B955F6D466EC48B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4745,6 +4745,10 @@ class DataService {
         return this.doPut('ri/queryRiFai', params);
     }
 
+    reProcessForAutomation(params) {
+        return this.doPut('ri/reprocessForAutomation', params);
+    }
+
     // getIpSetup() {
     //     return this.doPut('ip/ipSetup');
     // }
@@ -7288,6 +7292,10 @@ class DataService {
         return this.doPut('interface/testDbConnection', params);
     }
 
+    testSoapConnection(params) {
+        return this.doPut('interface/testSoapConnection', params);
+    }
+
     getAgentServers() {
         return this.doPut('interface/getAgentServers');
     }
@@ -8212,6 +8220,10 @@ class DataService {
         return this.doPut("tcm/getPnListByInventoryNumber", params);
     }
 
+    getLotCodeListByInventoryNumber(params) {
+        return this.doPut("tcm/getLotCodeListByInventoryNumber", params);
+    }
+
     getIpCriteriaReqToolList(params) {
         return this.doPut("ip/getIpCriteriaReqToolList", params);
     }
@@ -8525,6 +8537,10 @@ class DataService {
 
     inactivateOrActiveCustomer(params) {
         return this.doPut('cm/inactivateOrActiveCustomer', params);
+    }
+
+    getSfeBatchRecords(params) {
+        return this.doPut('sf/getSfeBatchRecords', params);
     }
 
     workInstChangeEvent(params) {

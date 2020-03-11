@@ -31,7 +31,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLAUSE_ID_NOTES}}">{{vm.vari[0].CLAUSE_ID_NOTES}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLAUSE_ID_NOTES}}" ng-mouseenter="vm.openHelpInfo('Clause_ID_Notes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLAUSE_ID_NOTES}}</label>
             </div>
         </div>
     </div>

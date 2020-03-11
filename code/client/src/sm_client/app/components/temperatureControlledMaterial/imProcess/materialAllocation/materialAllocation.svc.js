@@ -1,4 +1,4 @@
-// LINT_TAG C81082531BE7D66F7014185EA1AF32E292483B817DB1BDCFA3BA8E775703F17
+// LINT_TAG 8F3A0774936F85C88CA458A1CACABDA69B36EEDE6BB1F5FE8E293B1D6A4AF06E
 'use strict';
 
 class MaterialAllocationService {
@@ -27,6 +27,11 @@ class MaterialAllocationService {
                 "alignment": 'center',
                 "dataField": 'orderQty',
                 "caption":   lang.ORDER_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workingQty',
+                "caption":   lang.WORKING_QUANTITY
             },
             {
                 "alignment": 'center',
@@ -86,6 +91,12 @@ class MaterialAllocationService {
                 "dataField": 'shelfLifeExpirationDate',
                 "dataType":  'date',
                 "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lifeLimitExpDate',
+                "dataType":  'date',
+                "caption":   lang.LIFE_LIMIT_EXPIRATION_DATE
             },
             {
                 "alignment": 'center',

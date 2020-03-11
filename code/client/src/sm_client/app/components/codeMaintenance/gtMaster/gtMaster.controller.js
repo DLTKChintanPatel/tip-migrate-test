@@ -28,6 +28,7 @@ class GTMasterController extends CodeMaintenanceController {
             this.domain.viewOnly = true;
         }
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
+        this.domain.userHasViewAccess = this.getUserHasViewAccess(this);
         let self = this;
 
         this.getAssetStatusList();
@@ -56,6 +57,10 @@ class GTMasterController extends CodeMaintenanceController {
 
     getUserHasEditAccess ( thisScope ) {
         return ( !thisScope.objectIsEmpty( thisScope.userData.menuAccessMap.GTfrmGtMaintBase231 ) && thisScope.userData.menuAccessMap.GTfrmGtMaintBase231.accessType == 'E' );
+    }
+
+    getUserHasViewAccess(thisScope) {
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.GTfrmGtMaintBase231) && thisScope.userData.menuAccessMap.GTfrmGtMaintBase231.accessType == 'V');
     }
 
     triggerSave() {

@@ -319,7 +319,7 @@
                     <div class="row">
                         <label> {{vm.vari[0].ALLOW_EDIT_OF_CONTRACT}}</label>
                         <div class="col-xs-1">
-                            <input type="checkbox" id="editContract" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            <input type="checkbox" id="editContract" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editContract"
                                 ng-change="vm.domain.setRecordEdited()" />
                         </div>

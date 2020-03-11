@@ -1,4 +1,4 @@
-// LINT_TAG 696CA98871D9E257BFEE832064B6E67502FE017243EF4195A1CE425734BA7087
+// LINT_TAG 67C8EADF130C67CEAC2284BFF8DB5F21C79D202A44E19A0F259136DB53612C57
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -72,6 +72,7 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
+        gridConfig.height = "100%";
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
