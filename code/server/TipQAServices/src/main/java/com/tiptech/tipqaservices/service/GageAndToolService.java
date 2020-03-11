@@ -1,4 +1,4 @@
-// LINT_TAG 64FB31A66B102FF4D1293A9C7B3B96B61EF9C7B301FC4ACC4A32E1A530A44DD6
+// LINT_TAG 47D71A376090A6B7EBD3FE11642979BE38DFE1AA7B4AEA19D0878AF97F12811F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1928,15 +1928,14 @@ public class GageAndToolService {
             if(gtPreventMaintenance != null && !gtPreventMaintenance.isEmpty()){
                 List<GtPreventMaintenance> usesPmList = gtPreventMaintenance.stream().filter(pmRec -> "Uses".equals(pmRec.getPmType())).collect(Collectors.toList());
                 if(usesPmList !=null && !usesPmList.isEmpty()){
-                    for (GtPreventMaintenance pm : usesPmList) {
-                        pm.getIntervalsQtyToDate().add(BigDecimal.ONE);
-                        pm.setPmTotalNumUses(pm.getPmTotalNumUses() != null ? pm.getPmTotalNumUses() + 1L : 1L);
-                        pm.setPmCalUses(pm.getPmCalUses() != null ? pm.getPmCalUses() + 1L : 1L);
-                        if (pm.getPmCalUses() == pm.getIntervalsQtyToDate().longValue()) {
-                            pm.setPmDueDate(currentDbDate);
-                        }
-                        gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(pm, false);
+                    // There can be only one "Uses" record hence 0
+                    usesPmList.get(0).getIntervalsQtyToDate().add(BigDecimal.ONE);
+                    usesPmList.get(0).setPmTotalNumUses(usesPmList.get(0).getPmTotalNumUses()  != null ? usesPmList.get(0).getPmTotalNumUses() + 1L : 1L);
+                    usesPmList.get(0).setPmCalUses(usesPmList.get(0).getPmCalUses()  != null ? usesPmList.get(0).getPmCalUses() + 1L : 1L);
+                    if( usesPmList.get(0).getPmCalUses() == usesPmList.get(0).getIntervalsQtyToDate().longValue()){
+                        usesPmList.get(0).setPmDueDate(currentDbDate);
                     }
+                    gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(usesPmList.get(0), false);
                 }
             }
         }
@@ -3406,44 +3405,30 @@ public class GageAndToolService {
             intervalType.add("Weekly");
         }
         prevMaintenanceList.addAll(gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), intervalType));
-        List<GtCommToCrit> mainComToCritList = new ArrayList<>();
         for(GtPreventMaintenance prevMaintenance : prevMaintenanceList){
             if(!isPreviewCrit){
                 //update preventmaintenance pmStatus to started
                 prevMaintenance.setPmStatus("S");
                 gtProcessDAO.saveOrUpdate(prevMaintenance);
             }
-            List<GtCommToCrit> comToCritList = gtProcessDAO.getGtComToCritList(businessUnitList, prevMaintenance.getCommRefNum());
-            for (GtCommToCrit comToCrit : comToCritList) {
-                boolean found = false;
-                for (GtCommToCrit comToCrit1 : mainComToCritList) {
-                    if (comToCrit.getCritCode().equals(comToCrit1.getCritCode())) {
-                        found = true;
-                        break;
-                    }
+            List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(businessUnitList, prevMaintenance.getCommRefNum());
+            for(GtCommToCrit rel : comCritList) {
+                GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
+                // might need to add check for matching prevMaintenance interval type to comm interval type
+                if ((initObject.isNewArticle() && ("T").equals(comm.getAppliesToPmNewArticle()))
+                        || (initObject.isAnnual() && ("T").equals(comm.getAppliesToPmAnnual()))
+                        || (initObject.isInterval() && ("T").equals(comm.getAppliesToPmIntervals()))
+                        || (initObject.isMonthly() && ("T").equals(comm.getAppliesToPmMonthly()))
+                        || (initObject.isQuarterly() && ("T").equals(comm.getAppliesToPmQuarterly()))
+                        || (initObject.isSemiAnnual() && ("T").equals(comm.getAppliesToPmSemiAnnual()))
+                        || (initObject.isUses() && ("T").equals(comm.getAppliesToPmUses()))
+                        || (initObject.isWeekly() && ("T").equals(comm.getAppliesToPmWeekly()))) {
+                    GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
+                    copyProperties(comm, gtCriteriaDTO);
+                    gtCriteriaDTO.setCritType("C");
+                    gtCriteriaDTO.setCritCodeOrder(rel.getCritCodeOrder());
+                    criteriaList.add(gtCriteriaDTO);
                 }
-                if (!found) {
-                    mainComToCritList.add(comToCrit);
-                }
-            }
-        }
-
-        for (GtCommToCrit rel : mainComToCritList) {
-            GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
-            // might need to add check for matching prevMaintenance interval type to comm interval type
-            if ((initObject.isNewArticle() && ("T").equals(comm.getAppliesToPmNewArticle()))
-                    || (initObject.isAnnual() && ("T").equals(comm.getAppliesToPmAnnual()))
-                    || (initObject.isInterval() && ("T").equals(comm.getAppliesToPmIntervals()))
-                    || (initObject.isMonthly() && ("T").equals(comm.getAppliesToPmMonthly()))
-                    || (initObject.isQuarterly() && ("T").equals(comm.getAppliesToPmQuarterly()))
-                    || (initObject.isSemiAnnual() && ("T").equals(comm.getAppliesToPmSemiAnnual()))
-                    || (initObject.isUses() && ("T").equals(comm.getAppliesToPmUses()))
-                    || (initObject.isWeekly() && ("T").equals(comm.getAppliesToPmWeekly()))) {
-                GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
-                copyProperties(comm, gtCriteriaDTO);
-                gtCriteriaDTO.setCritType("C");
-                gtCriteriaDTO.setCritCodeOrder(rel.getCritCodeOrder());
-                criteriaList.add(gtCriteriaDTO);
             }
         }
         
