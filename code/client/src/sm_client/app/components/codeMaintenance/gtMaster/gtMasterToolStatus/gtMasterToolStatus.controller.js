@@ -605,6 +605,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
+                "maxlength":               15,
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "toolLimitationCode",
                 "ngChangeEventName":       "dataModified",
