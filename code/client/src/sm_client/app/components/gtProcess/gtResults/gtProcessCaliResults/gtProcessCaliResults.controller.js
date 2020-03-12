@@ -1,4 +1,4 @@
-// LINT_TAG 28F5E330D2F702C7136ED6C2A7665F84A8D34D258A198CF8E6560CEE0E963186
+// LINT_TAG 239F9C5F344D075A1F2DD41A1DF93721CF223C628E09FF4EC2C3355577458E3
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -125,7 +125,7 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     loadData() {
-        if (this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
             let params = {};
             params.gtsn = this.domain.gtSelectRow.gtsn;
             params.businessUnit = this.domain.gtSelectRow.businessUnit;
@@ -159,7 +159,7 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     getStandardToolNumbers() {
-        if (this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
             let params = {
                 "gtsn":         this.domain.gtSelectRow.gtsn,
                 "businessUnit": this.domain.gtSelectRow.businessUnit
@@ -178,7 +178,7 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     loadCalResults() {
-        if (this.domain.gtSelectRow.gtsn > 0) {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
             let bu = this.domain.gtSelectRow.businessUnit ? this.domain.gtSelectRow.businessUnit : this.userData.businessUnit;
             let params = {
                 "gtsn":         this.domain.gtSelectRow.gtsn,
@@ -440,7 +440,8 @@ class GtProcessCaliResultsController extends GtResultController {
             "ngChangeEventName":       "screenDataModified",
             "ngBlurEventName":         "checkSupplier",
             "isDrilldown":             true,
-            "drilldownClickEventName": "supplierDrillDownOpen"
+            "drilldownClickEventName": "supplierDrillDownOpen",
+            "maxlength":               "30"
 
         },
         {
@@ -465,6 +466,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "cirtificateNumber",
             "ngChangeEventName": "screenDataModified",
+            "maxlength":         "30"
 
         },
         {
@@ -489,6 +491,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "bindValue":         "endLogin",
             "ngChangeEventName": "screenDataModified",
             "ngClickEventName":  "openAssignedToFindForm",
+            "maxlength":         "8"
 
         },
         {
@@ -520,6 +523,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "isReadOnly":     true,
             "dataSourceName": "currentCalibRec",
             "bindValue":      "frequencyType",
+            "maxlength":      "8"
         },
         {
             "id":                "nextCalDate",
@@ -553,6 +557,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "isReadOnly":     true,
             "dataSourceName": "currentCalibRec",
             "bindValue":      "ncNumber",
+            "maxlength":      "10"
         },
         {
             "id":             "ncStatus",
@@ -562,6 +567,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "isReadOnly":     true,
             "dataSourceName": "currentCalibRec",
             "bindValue":      "ncStatus",
+            "maxlength":      "3"
         },
         {
             "id":                "calibWithAdj",
@@ -584,6 +590,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":  "currentCalibRec",
             "bindValue":       "startedBy",
             "ngBlurEventName": "",
+            "maxlength":       "8"
         },
         {
             "id":             "whoModified",
@@ -641,6 +648,7 @@ class GtProcessCaliResultsController extends GtResultController {
             // "showSearch":        false,
             "isRequiredIconVisible": false,
             "ngChangeEventName":     "screenDataModified",
+            "maxlength":             "60"
 
         },
         ];
@@ -1375,9 +1383,9 @@ class GtProcessCaliResultsController extends GtResultController {
                 } else {
                     if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                         super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                        this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                     }
                     this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                     if (!super.getGoingToState().includes("app.gtprocess")) {
                         this.clearStatusList();
                     }

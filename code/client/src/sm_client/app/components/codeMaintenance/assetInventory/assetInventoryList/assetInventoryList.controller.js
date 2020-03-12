@@ -1,4 +1,4 @@
-// LINT_TAG 702B93686C5DD6495D0F75EB91848702A841633E67716A95D752359CE07C8A3
+// LINT_TAG 5141E54F481BBA2798F05C6D40397416E62BE8B9BEB625DDDC83EEE3DCBF739D
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -319,7 +319,7 @@ class AssetInventoryListController extends AssetInventoryController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true
+            "allowUpdating": !this.domain.viewOnly
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );

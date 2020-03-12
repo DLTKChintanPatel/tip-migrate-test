@@ -1,4 +1,4 @@
-// LINT_TAG E336CC0FC2E80ED59DAD66BEEAFC8957A38E2C67D5DFEE1930D7F2EC05B3272
+// LINT_TAG 94C0E30F7EBCDE680B2C326F44E1FE0B0905C22554FCDC8C68C1FC0B12D7892C
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -47,28 +47,30 @@ class GtProcessIdentController extends GtProcessController {
         this.sro = true;
 
         self.domain.gtProcessIdent = {};
-        if (self.domain.gtCalRecord) {
-            self.domain.gtProcessIdent = angular.copy(self.domain.gtCalRecord);
-        } else {
-            self.domain.gtProcessIdent.toolNum = self.domain.gtSelectRow.toolNum;
-            self.domain.gtProcessIdent.businessUnit = self.domain.gtSelectRow.businessUnit;
-            self.domain.gtProcessIdent.calDueDate = self.domain.gtSelectRow.calDueDate;
-        }
-        self.domain.gtProcessIdent.priority = self.domain.gtSelectRow.priority;
-        self.domain.gtProcessIdent.toolCriticalityCode = self.domain.gtSelectRow.toolCriticalityCode;
-        self.domain.gtProcessIdent.gtStatusCode = self.domain.gtSelectRow.gtStatusCode;
-        self.domain.gtProcessIdent.owningDepartment = self.domain.gtSelectRow.owningDepartment;
-        self.domain.gtProcessIdent.modelNum = self.domain.gtSelectRow.modelNum;
-        self.domain.gtProcessIdent.toolFamily = self.domain.gtSelectRow.toolFamily;
-        self.domain.gtProcessIdent.custodian = self.domain.gtSelectRow.custodian;
-        self.domain.gtProcessIdent.calStatus = self.domain.gtSelectRow.calStatus;
-        self.domain.gtProcessIdent.commRefNum = self.domain.gtSelectRow.commRefNum;
-        self.domain.gtProcessIdent.locationCode = self.domain.gtSelectRow.locationCode;
-        self.domain.gtProcessIdent.category = self.domain.gtSelectRow.category;
-        self.domain.gtProcessIdent.location = self.domain.gtSelectRow.location;
-        self.domain.gtProcessIdent.toolNumDesc = self.domain.gtSelectRow.toolNumDesc;
-        if (self.domain.gtProcessIdent.gtsn) {
-            this.sro = false;
+        if (self.domain.gtSelectRow) {
+            if (self.domain.gtCalRecord) {
+                self.domain.gtProcessIdent = angular.copy(self.domain.gtCalRecord);
+            } else {
+                self.domain.gtProcessIdent.toolNum = self.domain.gtSelectRow.toolNum;
+                self.domain.gtProcessIdent.businessUnit = self.domain.gtSelectRow.businessUnit;
+                self.domain.gtProcessIdent.calDueDate = self.domain.gtSelectRow.calDueDate;
+            }
+            self.domain.gtProcessIdent.priority = self.domain.gtSelectRow.priority;
+            self.domain.gtProcessIdent.toolCriticalityCode = self.domain.gtSelectRow.toolCriticalityCode;
+            self.domain.gtProcessIdent.gtStatusCode = self.domain.gtSelectRow.gtStatusCode;
+            self.domain.gtProcessIdent.owningDepartment = self.domain.gtSelectRow.owningDepartment;
+            self.domain.gtProcessIdent.modelNum = self.domain.gtSelectRow.modelNum;
+            self.domain.gtProcessIdent.toolFamily = self.domain.gtSelectRow.toolFamily;
+            self.domain.gtProcessIdent.custodian = self.domain.gtSelectRow.custodian;
+            self.domain.gtProcessIdent.calStatus = self.domain.gtSelectRow.calStatus;
+            self.domain.gtProcessIdent.commRefNum = self.domain.gtSelectRow.commRefNum;
+            self.domain.gtProcessIdent.locationCode = self.domain.gtSelectRow.locationCode;
+            self.domain.gtProcessIdent.category = self.domain.gtSelectRow.category;
+            self.domain.gtProcessIdent.location = self.domain.gtSelectRow.location;
+            self.domain.gtProcessIdent.toolNumDesc = self.domain.gtSelectRow.toolNumDesc;
+            if (self.domain.gtProcessIdent.gtsn) {
+                this.sro = false;
+            }
         }
 
         self.defaultUiFields();
@@ -422,7 +424,7 @@ class GtProcessIdentController extends GtProcessController {
     }
 
     loadCommentData() {
-        if ( this.domain.gtProcessIdent && this.domain.gtSelectRow.gtMasterMtsn > 0 && this.domain.gtSelectRow.gtMasterMtsn != this.domain.gtProcessIdent.gtMasterMtsnLoaded ) {
+        if ( this.domain.gtProcessIdent && this.domain.gtSelectRow && this.domain.gtSelectRow.gtMasterMtsn > 0 && this.domain.gtSelectRow.gtMasterMtsn != this.domain.gtProcessIdent.gtMasterMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType":   "GT",
                 "rStatus":      "A",

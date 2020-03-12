@@ -144,7 +144,7 @@
             <label class="ng-binding">{{vm.vari[0].ALLOCATION_STATUS}}</label><span>
                 <font ng-hide="vm.currentRecord.transactionType == 'Inventory'" color="red">*</font>
             </span>
-            <select class="form-control" ng-change="vm.allocationStatusChanged()"
+            <select class="form-control" ng-class="{'required-field': vm.currentRecord.transactionType != 'Inventory'}" ng-change="vm.allocationStatusChanged()"
                 ng-model="vm.currentRecord.allocationStatus" ng-disabled="vm.currentRecord.transactionType == 'Inventory'|| vm.screenReadOnly"
                 ng-options = "type for type in vm.allocationStatusList"
                 >

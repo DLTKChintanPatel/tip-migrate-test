@@ -1,4 +1,4 @@
-// LINT_TAG A773467E1B06A28E8997ADE1A8BF75292C972FD0A3AEEF0CE7AA846672ADEB8F
+// LINT_TAG B1F13F0FEBF11DE27F8D3BCE75EF3A4ADE527D2CACB8D2957A1D482FA9CB73E7
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
@@ -52,7 +52,7 @@ class AssetLimitationListController extends AssetLimitationController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if (self.domain.originalGridData.length > 0) {
+            if (self.domain && self.domain.originalGridData && self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;

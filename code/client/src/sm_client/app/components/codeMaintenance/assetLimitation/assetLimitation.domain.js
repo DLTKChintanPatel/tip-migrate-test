@@ -1,4 +1,4 @@
-// LINT_TAG 1679B104668B90DCEEAE600260F36F391FCAFE8EBA91FA86873445BB372E1F20
+// LINT_TAG 49D336926380651DAE834339DFB75D6E2568DCE2FFF06241CD30F198B43F32D
 'use strict';
 import $log from 'hlog';
 
@@ -16,18 +16,21 @@ class AssetLimitationDomain {
         this.currentSelectedRecord = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
+        if (!this.originalGridData) {
+            this.originalGridData = [];
+        }
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -39,7 +42,7 @@ class AssetLimitationDomain {
 
     dumpToLog () {
         $log.info( 'AssetLimitationDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new AssetLimitationDomain();

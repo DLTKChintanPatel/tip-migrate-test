@@ -1,4 +1,4 @@
-// LINT_TAG 2611E158BDA105DC604CEBC3D6096819DD1CAE91248D647EDAA67AEC9D566E00
+// LINT_TAG 77CB2BF113E05E02CB2203D5C136C1121BADF8E7A9A72E96739AE0267CD0B31B
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -212,7 +212,7 @@ class TraceableResultController extends RIResultController {
                             self.domain.currentRITraceableResultResults = items;
                             if (!self.domain.firstRITraceableResultLoad) {
                                 self.domain.currentRITraceableResultIndex = 0;
-                                self.setRecord(self.domain.currentRITraceableResultResults[self.domain.currentRITraceableResultIndex]);
+                                self.domain.currentRITraceableResultRecord = self.domain.currentRITraceableResultResults[self.domain.currentRITraceableResultIndex];
                                 self.changeSelectedRow();
                             } else {
                                 self.domain.firstRITraceableResultLoad = false;

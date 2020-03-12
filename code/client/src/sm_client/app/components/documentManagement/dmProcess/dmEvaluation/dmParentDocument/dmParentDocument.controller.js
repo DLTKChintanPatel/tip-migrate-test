@@ -1,4 +1,4 @@
-// LINT_TAG 38913A1D6205E7C4B30890536EB8FB56ED71B4EC6D26201F1AA363AF443087CE
+// LINT_TAG 2886CC40E6E07EEDE30B5D28667B48C0B9A3863A8CFAA54494172C555F2A0FFC
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -2055,7 +2055,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               255
             },
             {
                 "id":                      2,
@@ -2087,7 +2088,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               45
             },
             {
                 "id":                      4,
@@ -2102,7 +2104,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               30
             },
             {
                 "id":                      5,
@@ -2118,7 +2121,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               8
             },
             {
                 "id":                      7,
@@ -2135,7 +2139,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               8
             },
             {
                 "id":                      8,
@@ -2151,7 +2156,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               10
             },
             {
                 "id":                      10,
@@ -2227,7 +2233,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               60
             },
             {
                 "id":                      16,
@@ -2242,7 +2249,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               30
             },
             // {
             //     "id":                      11,
@@ -2291,7 +2299,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               50
             },
             {
                 "id":                      19,
@@ -2307,7 +2316,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               130
             },
             {
                 "id":                      20,
@@ -2322,7 +2332,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               30
             },
             {
                 "id":                      21,
@@ -2339,7 +2350,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               15
             },
             {
                 "id":                      22,
@@ -2355,7 +2367,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               10
             },
             {
                 "id":                      23,
@@ -2371,7 +2384,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               10
             },
             {
                 "id":                      '23b',
@@ -2387,7 +2401,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               20
             },
         ];
         this.classificationView = [
@@ -2420,7 +2435,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               30
             },
             {
                 "id":                      26,
@@ -2436,7 +2452,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               20
             },
             {
                 "id":                      27,
