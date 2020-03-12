@@ -1,4 +1,4 @@
-// LINT_TAG A1EB22EC239BF97889523D2969B4CF45DAFC9D05E1FACD1425A95FA2676E81BF
+// LINT_TAG DEBB82F3BCEC5956ACE3C9803E4E9825C936C95B8EB1ACC7377113EEA0397142
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8853,10 +8853,14 @@ class ShopFloorExecutionController extends ComponentController {
         this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
             return row.allocStatus === this.lowerLevelTransactionType;
         });
+        let serialNumbers = this.getSelectedUlSerialNumbers();
+        this.transactMaterialPartQuantity =
+            serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
+                Math.floor(this.transactMaterialModalTransactionQuantity / serialNumbers.length);
         let rows = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData();
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             for (let row of rows) {
-                if (this.transactMaterialModalTransactionQuantity > this.row.totalRequiredQuantity) {
+                if (this.transactMaterialPartQuantity > this.row.totalRequiredQuantity) {
                     let message = this.vari[0].CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED;
                     this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
