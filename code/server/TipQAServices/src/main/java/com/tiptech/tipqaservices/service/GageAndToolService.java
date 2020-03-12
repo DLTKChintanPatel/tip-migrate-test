@@ -1,4 +1,4 @@
-// LINT_TAG F1F6184C993315AC1BF8B21F654A600CAE180F9EDDA71FCAD0F8F8C1BD95D0FA
+// LINT_TAG D2B0B68F8651BEE521B229320472D9CDFF4F151CDAE51E831C0A5C32003F8BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -402,7 +402,7 @@ public class GageAndToolService {
         Map<String, List> variables = qOptions.getLists();
         List<String> columns;
         String key;
-        Date today = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+        Date today = DateUtils.truncate(dateUtils.getCurrentDBDate(), java.util.Calendar.DAY_OF_MONTH);
 
         List<String> criteria = qOptions.getCriteria();
         for(String crit : criteria) {

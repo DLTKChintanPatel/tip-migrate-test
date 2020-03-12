@@ -1,4 +1,4 @@
-// LINT_TAG B28EF24518043AD8D1A7D87AE0E2CC7B0E41C182EBE877F422DD56D250EC86FB
+// LINT_TAG B9F42AAFA92164170CC94B0639E5CE33B2F9DD5DCB5F88B2CFF145B85AF3AEA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
@@ -53,6 +54,9 @@ public class InterfaceERPService extends BaseBackgroundService {
     
     @Autowired
     private ServletContext context;
+
+    @Autowired
+    private DateUtils dateUtils;
     
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
@@ -244,10 +248,10 @@ public class InterfaceERPService extends BaseBackgroundService {
                 return false;
             }
 
-            status.setLastRunTime(new Date());
+            status.setLastRunTime(dateUtils.getCurrentDBDate());
 
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus())) {
-                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval));
+                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate()));
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
             }
             agentStatusDAO.update(status);

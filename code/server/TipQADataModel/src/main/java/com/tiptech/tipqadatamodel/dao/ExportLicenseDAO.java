@@ -1,4 +1,4 @@
-// LINT_TAG 27E790166C5B954B8C384F1377F292D204368A7862158F73CD0809F5AA3A3FE5
+// LINT_TAG B6DB2C9E5E112F2508363CEDB0351E6A1569337CA55DAD147B36BD4783734C0C
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -294,7 +294,7 @@ public class ExportLicenseDAO extends BaseDAO {
         AcExportLicenseDetail tempObj = null;
         List<Object[]> templist =  query.list();  
         List<AcExportLicenseDetail> acExportLicenseDetail = new ArrayList();
-        Date currentDate = new Date();
+        Date currentDate = dateUtils.getCurrentDBDate();
 
         for(Object[] record : templist){
             if(currentDate.before((Date) record[13])){
@@ -584,7 +584,7 @@ public class ExportLicenseDAO extends BaseDAO {
         AcExportLicense tempObj = null;
         List<Object[]> templist =  query.list();  
         List<AcExportLicense> acExportLicenseList = new ArrayList();
-        Date currentDate = new Date();
+        Date currentDate = dateUtils.getCurrentDBDate();
 
         for(Object[] record : templist){
             if(currentDate.before((Date) record[1])){

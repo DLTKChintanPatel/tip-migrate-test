@@ -1,4 +1,4 @@
-// LINT_TAG E0DEFFDB7C9D39DC46B07DEF6BDBA0038EB1B463743EB5FA94BD75FB10417A10
+// LINT_TAG 6C702A6171FA78B490F40482F2187D8AAA72D92BB17153E6032290C182E994BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,7 +56,7 @@ public class TipQALicenseInfo {
     
     //For 7.7.x
     //@JsonIgnore
-    public TipQALicenseInfo(String licenseString, String qaVersion, String companyId, String siteName, String location, long modSeats) {
+    public TipQALicenseInfo(String licenseString, String qaVersion, String companyId, String siteName, String location, long modSeats, Date currentDBDate) {
         this.companyId = companyId;
         this.qaLicense = new TipQALicense(licenseString);
         this.qaLicense.version = getNormalizedVersion(qaVersion);
@@ -65,11 +65,11 @@ public class TipQALicenseInfo {
         this.qaLicense.location = location;
         this.qaLicense.modSeats = modSeats;
         
-        setLicenseExpirationDate(qaVersion);
+        setLicenseExpirationDate(qaVersion, currentDBDate);
     }
     
     //For 7.7.x: Check the Expiration date and set in qaLicense
-    private void setLicenseExpirationDate(String qaVersion) {
+    private void setLicenseExpirationDate(String qaVersion, Date currentDBDate) {
         //Return base Seed Number from Company ID, QA Version and Seat count, this
         // is used to affect value of the DateOffset
         int serialSeed = getSerialSeed(qaVersion);
@@ -87,7 +87,7 @@ public class TipQALicenseInfo {
 
         qaLicense.expiration = dateOfExpiration;
 
-        if (dateOfExpiration.after(new Date())) {
+        if (dateOfExpiration.after(currentDBDate)) {
             logger.debug("License date is valid");
         }
     }
@@ -452,8 +452,8 @@ public class TipQALicenseInfo {
     }
 
     @JsonIgnore
-    public boolean isLicenseValid(String qaVersion) {
-        boolean resp = (qaLicense.version.equals(getNormalizedVersion(qaVersion)) && (companyId.equals(qaLicense.instanceID)) && (!isExpirationOverdue()));
+    public boolean isLicenseValid(String qaVersion, Date currentDBDate) {
+        boolean resp = (qaLicense.version.equals(getNormalizedVersion(qaVersion)) && (companyId.equals(qaLicense.instanceID)) && (!isExpirationOverdue(currentDBDate)));
         if ((resp) && (qaVersion.compareTo(TIPQA_VERSION_78) < 0)) {
             resp = isModBitValid(qaVersion);
         }
@@ -461,7 +461,7 @@ public class TipQALicenseInfo {
     }
     
     @JsonIgnore
-    public String verifyLicenseValidity(String qaVersion, boolean checkExpiration, boolean isVersionAbove77) {
+    public String verifyLicenseValidity(String qaVersion, boolean checkExpiration, boolean isVersionAbove77, Date currentDBDate) {
         String resp = "";
         if (!qaLicense.version.equals(getNormalizedVersion(qaVersion))) {
             resp = "License version is invalid";
@@ -469,7 +469,7 @@ public class TipQALicenseInfo {
         else if (!companyId.equals(qaLicense.instanceID)) {
             resp = "Company Id is invalid";
         }
-        else if ((checkExpiration) && isExpirationOverdue()) {
+        else if ((checkExpiration) && isExpirationOverdue(currentDBDate)) {
             resp = "License is over due pased 30 days. License expiration date: " + qaLicense.expiration;
         } 
         //Also verify Modbit for pre-7.8 version since there is no encryption
@@ -480,20 +480,20 @@ public class TipQALicenseInfo {
     }
     
     @JsonIgnore
-    private long getDiffInDays() {
-      return TimeUnit.DAYS.convert(((new Date()).getTime()- qaLicense.expiration.getTime()), TimeUnit.MILLISECONDS);
+    private long getDiffInDays(Date currentDBDate) {
+      return TimeUnit.DAYS.convert(((currentDBDate).getTime()- qaLicense.expiration.getTime()), TimeUnit.MILLISECONDS);
     }
 
     //1. The application shall warn user when license has reached the expiration date
     @JsonIgnore
-    public boolean isExpired() {
-      return (getDiffInDays() > 0);
+    public boolean isExpired(Date currentDBDate) {
+      return (getDiffInDays(currentDBDate) > 0);
     }
 
     //2. The application shall terminate when license expiration date has reached 30 days overdue
     @JsonIgnore
-    public boolean isExpirationOverdue() {
-      return (getDiffInDays() >= 30);
+    public boolean isExpirationOverdue(Date currentDBDate) {
+      return (getDiffInDays(currentDBDate) >= 30);
     }
     
     @JsonIgnore

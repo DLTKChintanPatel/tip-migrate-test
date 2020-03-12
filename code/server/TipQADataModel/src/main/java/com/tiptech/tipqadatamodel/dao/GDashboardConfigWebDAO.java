@@ -1,4 +1,4 @@
-// LINT_TAG 54D5B5935EC902341F4D826972D25FD7F7D56449EBDBD11DD03BD138CC8BE7C9
+// LINT_TAG DB4CBEE6AF8313020BB74DB16216A132B7D571F569151645945331B3487C3939
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -42,6 +44,9 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     @Autowired
     UtilDAO utilDAO;
 
+    @Autowired
+    DateUtils dateUtils;
+
     @Deprecated
     public void createUserQuery(DashboardQueryDTO request) {
         //TODO fill values. Incomplete implementation. Remove annotation after completing.
@@ -52,7 +57,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         userQuery.setrStatus("A");
         userQuery.setAlarmHigh(request.getHighAlarm());
         userQuery.setAlarmLow(request.getLowAlarm());
-        userQuery.setDateModified(new Date());
+        userQuery.setDateModified(dateUtils.getCurrentDBDate());
         userQuery.setDescription("");
         userQuery.setDrilldownTable("");
         userQuery.setQuery(Hibernate.getLobCreator(session).createClob(request.getSqlQuery()));

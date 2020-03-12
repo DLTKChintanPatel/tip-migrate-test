@@ -1,4 +1,4 @@
-// LINT_TAG EE0195D7AB83E909243846E4FDA64E6A40AC4F3CC2EF07681FFF49D2D5F467C1
+// LINT_TAG 1B2E01348BBB694F0858B1F2BBFCC834B9E0747DAAF29D5E86E5ED5341F20E0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1154,6 +1154,8 @@ public class GtReportsDAO {
     public StringBuilder calibrationScheduleConditions(GtCalibrationScheduleDTO req) {
         StringBuilder sql = new StringBuilder(1024);
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        Date currentDbDate = dateUtils.getCurrentDBDate();
+
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             df = new SimpleDateFormat("dd/MMM/yyyy");
         }
@@ -1247,9 +1249,9 @@ public class GtReportsDAO {
             sql.append(" AND PREVENT_TOOLS_FROM_REPORT = 'F' \n");
         }
         if("P".equals(req.getReportSelection())) {
-            String date = new SimpleDateFormat("dd-MM-yyyy").format(new Date());
+            String date = new SimpleDateFormat("dd-MM-yyyy").format(currentDbDate);
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                date = new SimpleDateFormat("dd/MMM/yyyy").format(new Date());
+                date = new SimpleDateFormat("dd/MMM/yyyy").format(currentDbDate);
             }
             sql.append(" AND GT_MASTER.CAL_DUE_DATE < " + date + " \n");
         }
@@ -1493,6 +1495,7 @@ public class GtReportsDAO {
     public StringBuilder pmScheduleConditions(GtPmScheduleDTO req) {
         StringBuilder sql = new StringBuilder(1024);
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        Date currentDbDate = dateUtils.getCurrentDBDate();
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             df = new SimpleDateFormat("dd/MMM/yyyy");
         }
@@ -1578,9 +1581,9 @@ public class GtReportsDAO {
             sql.append(" AND PREVENT_TOOLS_FROM_REPORT = 'F' \n");
         }
         if("P".equals(req.getReportSelection())) {
-            String date = new SimpleDateFormat("dd-MM-yyyy").format(new Date());
+            String date = new SimpleDateFormat("dd-MM-yyyy").format(currentDbDate);
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                date = new SimpleDateFormat("dd/MMM/yyyy").format(new Date());
+                date = new SimpleDateFormat("dd/MMM/yyyy").format(currentDbDate);
             }
             sql.append(" AND GT_MASTER.CAL_DUE_DATE < " + date + " \n");
         }
