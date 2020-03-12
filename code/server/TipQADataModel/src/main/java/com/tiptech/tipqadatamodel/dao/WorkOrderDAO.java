@@ -1,4 +1,4 @@
-// LINT_TAG D45EF07A1FB320DE0AE1C9B34DFA6E5CDF988DAF09597A05ACB374A71EAF8846
+// LINT_TAG 3C26D8ECB4F2643C1F2B498E6DC33177D63227148579832047DC606C0A603239
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1224,7 +1224,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_MANUFACTURING_PLAN.PLANNING_APPROVAL_TYPE, \n ");
         sb.append("G_WORK_ORDERS.PLANNING_APPROVAL_TYPE as A, \n ");
         sb.append("G_PROJECT_TASK.TASK_NAME, \n ");
-        sb.append("G_WORK_ORDERS.PLANNING_GROUP \n ");
+        sb.append("G_WORK_ORDERS.PLANNING_GROUP, \n ");
+        sb.append("G_WORK_ORDERS.WORK_ORDER_REVISION \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1671,6 +1672,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setWoPlanningApprovalType((String) element[62]);
             record.setTaskName((String) element[63]);
             record.setPlanningGroup((String) element[64]);
+            record.setWorkOrderRevision((element[65] != null) ? ((Number) element[65]).longValue() : 0L);
             response.add(record);
         }
         return response;

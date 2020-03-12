@@ -1,4 +1,4 @@
-// LINT_TAG 6419AFD3E3ACF04CADBB00FA0A643D8EBAFC7985DA7E02F95DDA424CED25D34D
+// LINT_TAG C09D9A672FD7966D871E9EE5184A90013C9207967CD25564283A54863514920F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -841,6 +841,8 @@ public class ShopFloorService {
                             && (Objects.equals(ins.getStepOrderSub(), specificInstructionToSave.getStepOrderSub()))
                             && (ins.getRouteCode() == null ? specificInstructionToSave.getRouteCode() == null : ins.getRouteCode().equals(specificInstructionToSave.getRouteCode()))
                             && (Objects.equals(ins.getRouteNumber(), specificInstructionToSave.getRouteNumber()))
+                            && (Objects.equals(ins.getPlanNumber(), specificInstructionToSave.getPlanNumber()))
+                            && (Objects.equals(ins.getPlanRevision(), specificInstructionToSave.getPlanRevision()))
                             ) {
                         filteredSpecificInstruction.add(ins);
                     }

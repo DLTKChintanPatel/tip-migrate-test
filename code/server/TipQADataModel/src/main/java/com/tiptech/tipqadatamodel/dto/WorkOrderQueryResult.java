@@ -1,4 +1,4 @@
-// LINT_TAG AF9759753CD15C79543FB5481196C538F992AEFCA2F06E8A50C854A5C68063B4
+// LINT_TAG 31D1F06A2185ABB506351BD12748E2A46D4A5304B77CE86BE979EFFADE591D4B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,6 +115,10 @@ public class WorkOrderQueryResult extends BaseDTO{
     @Getter
     @Setter
     private String woPlanningApprovalType;
+    
+    @Getter
+    @Setter
+    private long workOrderRevision;
     
     //GItemMaster
     private String proprietary;

@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
        date: 11/03/2020
-   versions: 
+   versions: 10.0.0.11
       issue: TQ-1631
        desc: remove mtsn fields and add text fields in STG_NC_DETAIL
 */
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200311a'
+select @filename = 'm200312a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.11';
 if @res = 1
@@ -27,31 +27,31 @@ Begin
 	-- ----------------------------------------------------------------------
 
 	set @ex = dbo.columnExists('STG_NC_DETAIL', 'NCLINE_MTSN');
-	if @ex = 1
+	if @ex > 0
 	begin
 		ALTER TABLE STG_NC_DETAIL DROP COLUMN  NCLINE_MTSN;
 	end;
 
 	set @ex = dbo.columnExists('STG_NC_DETAIL', 'CORRECT_MTSN');
-	if @ex = 1
+	if @ex > 0
 	begin
 		ALTER TABLE STG_NC_DETAIL DROP COLUMN  CORRECT_MTSN;
 	end;
 
 	set @ex = dbo.columnExists('STG_NC_DETAIL', 'CAUSE_MTSN');
-	if @ex = 1
+	if @ex > 0
 	begin
 		ALTER TABLE STG_NC_DETAIL DROP COLUMN  CAUSE_MTSN;
 	end;
 
 	set @ex = dbo.columnExists('STG_NC_DETAIL', 'DISP_MTSN');
-	if @ex = 1
+	if @ex > 0
 	begin
 		ALTER TABLE STG_NC_DETAIL DROP COLUMN  DISP_MTSN;
 	end;
 
 	set @ex = dbo.columnExists('STG_NC_DETAIL', 'CLOSE_MTSN');
-	if @ex = 1
+	if @ex > 0
 	begin
 		ALTER TABLE STG_NC_DETAIL DROP COLUMN  CLOSE_MTSN;
 	end;
