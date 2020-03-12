@@ -65,7 +65,7 @@
         <div class="col-md-2">
             <div class="row no-gutters has-feedback">
                 <label>{{vm.vari[0].WORKING_QUANTITY}}</label>
-                <input id="workingQty" type="number" min="0" step="1" ng-disabled="vm.domain.currentUpperSelectedRecord.traceBySerialNumber == 'T'" ng-model="vm.workingQty" ng-blur="vm.validateWorkingQty()" class="form-control"/>
+                <input id="workingQty" type="number" min="0" ng-disabled="vm.domain.currentUpperSelectedRecord.traceBySerialNumber == 'T'" ng-model="vm.workingQty" ng-blur="vm.validateWorkingQty()" class="form-control"/>
             </div>
         </div>
     </div>

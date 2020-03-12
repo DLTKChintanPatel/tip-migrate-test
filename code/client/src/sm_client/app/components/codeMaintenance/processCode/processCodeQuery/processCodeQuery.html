@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}" ng-mouseenter="vm.openHelpInfo('Process_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCESS_CODE}}</label>
                 <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.processCode" name="none" autocomplete="off">
             </div>
         </div>
@@ -19,7 +19,7 @@
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.processDesc" name="none" autocomplete="off">
             </div>
         </div>
@@ -27,7 +27,7 @@
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIFICATION}}">{{vm.vari[0].SPECIFICATION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIFICATION}}" ng-mouseenter="vm.openHelpInfo('Specification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPECIFICATION}}</label>
                 <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.processSpec" name="none" autocomplete="off">
             </div>
         </div>
@@ -35,7 +35,7 @@
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIFICATION_REVISION}}">{{vm.vari[0].SPECIFICATION_REVISION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIFICATION_REVISION}}" ng-mouseenter="vm.openHelpInfo('Specification_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPECIFICATION_REVISION}}</label>
                 <input type="text" maxlength="4" class="form-control" ng-model="vm.domain.queryData.processSRev" name="none" autocomplete="off">
             </div>
         </div>
@@ -43,7 +43,7 @@
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CATEGORY_CODE}}">{{vm.vari[0].PROCESS_CATEGORY_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CATEGORY_CODE}}" ng-mouseenter="vm.openHelpInfo('Category_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCESS_CATEGORY_CODE}}</label>
                 <input type="text" maxlength="10" class="form-control uppercase" ng-model="vm.domain.queryData.processCategory" name="none" autocomplete="off">
             </div>
         </div>
@@ -51,7 +51,7 @@
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERNAL_SPECIFICATION}}">{{vm.vari[0].INTERNAL_SPECIFICATION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERNAL_SPECIFICATION}}" ng-mouseenter="vm.openHelpInfo('Internal_Specification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERNAL_SPECIFICATION}}</label>
                 <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.processIntS" name="none" autocomplete="off">
             </div>
         </div>
@@ -59,7 +59,7 @@
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERNAL_SPECIFICATION_REVISION}}">{{vm.vari[0].INTERNAL_SPECIFICATION_REVISION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERNAL_SPECIFICATION_REVISION}}" ng-mouseenter="vm.openHelpInfo('Internal_Specification_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERNAL_SPECIFICATION_REVISION}}</label>
                 <input type="text" maxlength="4" class="form-control uppercase" ng-model="vm.domain.queryData.processIntSRev" name="none" autocomplete="off">
             </div>
         </div>
@@ -92,7 +92,7 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].APPLIES_TO_AM}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_AM}}</label>
                                 <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToAm"></div>
                             </div>
                         </div>
@@ -102,7 +102,7 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].APPLIES_TO_CA}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_CA}}</label>
                                 <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"></div> 
                             </div>
                         </div>
@@ -112,7 +112,7 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].APPLIES_TO_IP}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_IP}}</label>
                                 <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"></div>
                             </div>
                         </div>
@@ -122,7 +122,7 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP}}</label>
                                     <div id="appliesToNcCreate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNcCreate"></div>
                                 </div>
                             </div>
@@ -132,7 +132,7 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].APPLIES_TO_NC_IDENTIFICATION}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_NC_IDENTIFICATION}}</label>
                                     <div id="appliesToNcIdent" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNcIdent"></div> 
                                 </div>
                             </div>
@@ -142,7 +142,7 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].APPLIES_TO_SR}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_SR}}</label>
                                     <div id="appliesToSr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSr"></div>
                                 </div>
                             </div>

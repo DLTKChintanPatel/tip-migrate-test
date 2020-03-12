@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}" ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_GROUP}}</label>
                 <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.partGroup" capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
@@ -19,7 +19,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.partGroupDesc" name="none" autocomplete="off">
             </div>
         </div>
@@ -27,7 +27,7 @@
     <div class="row">
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].CLAUSE_ID}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-mouseenter="vm.openHelpInfo('Clause_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLAUSE_ID}}</label>
                 <!-- <div class="input-group add-on"> -->
                     <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.clauseCode" capitalize="true" name="none" autocomplete="off">
                     <!-- <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openClauseCodeForm()">

@@ -1,4 +1,4 @@
-// LINT_TAG FE8B7499E1B0C40E0204DD8EC6BF3B758E2F06278EA0E130ED5BF0A0DDD94B31
+// LINT_TAG 1758ABEEE3E065C4E1E82C4F1F9390254C5CFB8BA369DA28C519EEF72A1E13EA
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1467,7 +1467,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     super.unlockRecord(this.domain.gtSelectRow.gtsn);
                     this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                 }
-                this.domain.lockedByOther = false;          
+                this.domain.lockedByOther = false;
                 doLogout = false;
                 break;
             }

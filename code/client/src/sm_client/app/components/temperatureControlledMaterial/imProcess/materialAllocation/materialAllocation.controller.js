@@ -1,4 +1,4 @@
-// LINT_TAG 60EF6E1F2BC34737BBBF2D5A9D802883037B23C5A5A7FC382C69F575796F7A96
+// LINT_TAG 96FEA9AA7BD52FCFB10953737DCD982D117B39B5E91E96FC81FC3B136EB08685
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -903,12 +903,12 @@ class MaterialAllocationController extends ComponentController {
 
     validateWorkingQty () {
         if (this.workingQty && this.workingQty > 0) {
-            if (this.workingQty > this.domain.currentUpperSelectedRecord.orderQty) {
+            if (this.workingQty > this.domain.selectedWorkOrderData.orderQty) {
                 this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#workingQty').focus();
                 });
             } else {
-                this.domain.currentUpperSelectedRecord.workingQty = this.workingQty;
+                this.domain.selectedWorkOrderData.workingQty = this.workingQty;
             }
         } else {
             this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
