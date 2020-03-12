@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Query_Grid_Manager', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_LOCATION}}</label>
                 <input type="text" maxlength="25" class="form-control uppercase" ng-model="vm.domain.queryData.defectLocation" name="none" autocomplete="off">
             </div>
         </div>
@@ -19,7 +19,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Defect_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.defectLocDesc" autocomplete="off"  name="none"/>
             </div>
         </div>
@@ -30,31 +30,31 @@
                 <div class="row">
                     <div class="col-lg-4 col-md-5 col-sm-6">
                         <div style="text-align:center">
-                            <label>{{vm.vari[0].APPLIES_TO_CA}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_CA}}</label>
                             <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"></div> 
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-5 col-sm-6">
                         <div style="text-align:center">
-                            <label>{{vm.vari[0].APPLIES_TO_NC_NAME}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_NC_NAME}}</label>
                             <div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNc"></div>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-5 col-sm-6">
                         <div style="text-align:center">
-                            <label>{{vm.vari[0].APPLIES_TO_SFE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_SFE}}</label>
                             <div id="appliesToSfe" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSfe"></div>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-5 col-sm-6">
                         <div style="text-align:center">
-                            <label>{{vm.vari[0].APPLIES_TO_IP}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_IP}}</label>
                             <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"></div>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-5 col-sm-6">
                         <div style="text-align:center">
-                            <label>{{vm.vari[0].APPLIES_TO_RI}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_RI}}</label>
                             <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToRi"></div>
                         </div>
                     </div>

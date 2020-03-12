@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRODUCT_SUBGROUP}}">{{vm.vari[0].PRODUCT_SUBGROUP}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRODUCT_SUBGROUP}}" ng-mouseenter="vm.openHelpInfo('Product_Sub_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRODUCT_SUBGROUP}}</label>
                 <input type="text" maxlength="10" class="form-control uppercase" ng-model="vm.domain.queryData.productSubgroup" name="none" autocomplete="off">
             </div>
         </div>
@@ -19,7 +19,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.productSubgroupDesc" name="none" autocomplete="off">
             </div>
         </div>
