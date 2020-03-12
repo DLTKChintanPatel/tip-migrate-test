@@ -1,4 +1,4 @@
-// LINT_TAG 2B3C90A307AE5701BA0969FC40B453A90E69D5E069087B5CC11FCF518CDDC5FB
+// LINT_TAG 2E55837C5A307CC6F9031DEF72CB8D97A4E9A278C1F714579917DE420E27B200
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3693,10 +3693,27 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element("#warningModalParent").modal("show");
             } else {
                 if (data.data.isWorkOrderComplete == true) {
-                    this.workOrderCompletionParams = angular.copy(params);
-                    this.warningMessageYesNo = this.vari[0].ALL_OPERATIONS_ARE_NOW_COMPLETE_DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE;
-                    this.warningModalClickYes = this.workOrderCompleteFunction;
-                    angular.element('#warningMessageShopFloorYesNoModal').modal('show');
+                    let woParams = {
+                        "orderNum":     this.domain.selectedWorkOrderData.workOrder,
+                        "businessUnit": this.domain.selectedWorkOrderData.businessUnit
+                    };
+                    this.dataService.woCloseValidation(woParams).then(result => {
+                        log.info("woCloseValidation: ", result);
+                        let data = result.data;
+                        if (data.canClose == "Y") {
+                            this.domain.messageDialogBoxService.show("ALL_OPERATIONS_ARE_NOW_COMPLETE_DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                .then( response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        this.workOrderCompleteFunction(params);
+                                    }
+                                });
+                        } else {
+                            log.info("woCloseValidation: " + data.message);
+                            data.results.forEach( (line) => {
+                                log.info(line);
+                            });
+                        }
+                    });
                 } else {
                     this.setWorkOrderToWIPIfStatusIsREL();
                 }
@@ -3717,16 +3734,15 @@ class ShopFloorExecutionController extends ComponentController {
         this.warningModalClickYes();
     }
 
-    workOrderCompleteFunction() {
-        this.dataService.completeWorkOrderAfterCompeteAllWoSteps(this.workOrderCompletionParams).then(result => result.data)
-            .then(data => {
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#notWitnessedSnPrev').modal('show');
-                } else {
-                    this.domain.selectedWorkOrderData.workOrderStatus = 'CLS';
-                }
-            });
+    workOrderCompleteFunction(params) {
+        this.dataService.completeWorkOrderAfterCompeteAllWoSteps(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#notWitnessedSnPrev').modal('show');
+            } else {
+                this.domain.selectedWorkOrderData.workOrderStatus = 'CLS';
+            }
+        });
     }
 
     validateCompletionQty(completionQty) {
@@ -5685,7 +5701,7 @@ class ShopFloorExecutionController extends ComponentController {
             "partNumber":   this.domain.selectedWorkOrderData.partNumber,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getItemMaster(params).then(result => result.data)
+        return this.dataService.getItemMaster(params).then(result => result.data)
             .then(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
