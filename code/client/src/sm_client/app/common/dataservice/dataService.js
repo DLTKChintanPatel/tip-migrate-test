@@ -1,4 +1,4 @@
-// LINT_TAG BABF9A7FF675A9758FB39AFA525BF84854A3280E55BC77B23B955F6D466EC48B
+// LINT_TAG 9BE63FF7802AD626CA876B5F44C6A83E6A9D12160C804C993CC076321F6F1917
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4098,7 +4098,6 @@ class DataService {
     deleteConditionalFormat(params) {
         return this.doPut('condformat/delete', params);
     }
-
     saveConditionalFormat(params) {
         return this.doPut('condformat/save', params);
     }
