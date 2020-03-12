@@ -2,7 +2,7 @@
     <div class="row">   
         <div class="col-md-5 col-sm-5">
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" ng-model="vm.segmentRecord.dateModified" readonly name="none" autocomplete="off">    
             </div>
             <div>
@@ -49,7 +49,7 @@
                     </div>
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DURATION}}">{{vm.vari[0].DURATION}}</label><span class="required">*</span>
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DURATION}}" ng-mouseenter="vm.openHelpInfo('Duration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DURATION}}</label><span class="required">*</span>
                     <input type="number" class="form-control" ng-model="vm.segmentRecord.duration" ng-disabled="vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
@@ -73,43 +73,43 @@
                     <div class="row">
                         <div class="col-sm-4 col-md-4">
                             <div id="appliesToAM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToAM"></div>
-                            <label>AM</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">AM</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <div id="appliesToCA" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCA"></div>
-                            <label>CA</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">CA</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <div id="appliesToCH" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCH"></div>
-                            <label>CH</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">CH</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <div id="appliesToDM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToDM"></div>
-                            <label>DM</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">DM</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <div id="appliesToGT" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToGT"></div>
-                            <label>GT</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">GT</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <div id="appliesToIP" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToIP"></div>
-                            <label>IP</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">IP</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <div id="appliesToNC" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToNC"></div>
-                            <label>NC</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">NC</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <div id="appliesToOperation" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isNotAppliesToOperation() || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToOperation"></div>
-                            <label>Operation</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">Operation</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <div id="appliesToRI" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToRI"></div>
-                            <label>RI</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">RI</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <div id="appliesToSN" dx-check-box="{bindingOptions: {disabled: 'true'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToSN"></div>
-                            <label>SN</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">SN</label>
                         </div>
                     </div>
                 </fieldset>
@@ -117,7 +117,7 @@
         </div>
         <div class="col-md-4 col-sm-4">  
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" class="form-control" ng-model="vm.segmentRecord.whoModified" readonly name="none" autocomplete="off">    
             </div>
         </div>
@@ -125,7 +125,7 @@
             <div class="equal-margin">
                 <div class="row">
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}">{{vm.vari[0].REVISION}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
                         <input type="number" class="form-control" ng-model="vm.segmentRecord.revision" readonly>    
                     </div>
                     <div class="col-md-6" style="padding-top: 20px">
@@ -355,7 +355,7 @@
                         <input type="number" class="form-control" id="spcMinimum" ng-model="vm.segmentRecord.minimum" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
                     </div>
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
-                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].TARGET_}}">{{vm.vari[0].TARGET_}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].TARGET_}}" ng-mouseenter="vm.openHelpInfo('Target', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TARGET_}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
                         <input type="number" class="form-control" id="spcTarget" ng-model="vm.segmentRecord.target" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
                     </div>
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
@@ -365,7 +365,7 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
-                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}" ng-mouseenter="vm.openHelpInfo('Unit_of_Measure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
                         <input type="text" maxlength="4" class="form-control" id="spcUnits2" ng-model="vm.segmentRecord.units2" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();" name="spcUnits2" autocomplete="off">
                     </div>
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">

@@ -3,25 +3,25 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].FINDING_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Finding_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FINDING_CODE}}</label>
                     <input type="text" class="form-control" maxlength="20" ng-model="vm.domain.queryData.findingCode" capitalize="true" name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" class="form-control" maxlength="40" ng-model="vm.domain.queryData.findingCodeDesc" name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].REPLACEMENT_FINDING}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Replacement_Finding', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPLACEMENT_FINDING}}</label>
                     <div id="replacementFindingCheckbox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.isReplacementFinding"></div>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Default_Mandatory_Replacement', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT}}</label>
                     <div id="defaultMandatoryReplacementCheckBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.isDfltReplacementFinding"></div>
                 </div>
             </div>

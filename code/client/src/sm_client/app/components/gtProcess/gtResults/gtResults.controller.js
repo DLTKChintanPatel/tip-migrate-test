@@ -1,4 +1,4 @@
-// LINT_TAG 2EF207A5273D1AAE072691289DCB653E5AC27B368FCCACF9B7EFF65E85B31AE
+// LINT_TAG 70AEF70A936DA66355B51D77EC5A465A3034E73D9BA2633C47B0D21DEE8763BA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,7 +28,7 @@ class GtResultsController extends GtProcessController {
 
     enableDisableShowHideFields(lookUpUIElementById, gtMasterRec, recordType, pmSchedList) {
         let gtTypeObj = this.domain.gtType;
-        if (this.domain.gtSelectRow.inspStatus == "S" || this.domain.gtSelectRow.inspStatus == "C") {
+        if (this.domain.gtSelectRow && (this.domain.gtSelectRow.inspStatus == "S" || this.domain.gtSelectRow.inspStatus == "C")) {
             if (gtTypeObj) {
                 lookUpUIElementById["startDate"].isReadOnly = gtTypeObj.lockCalStartdate == "T";
                 lookUpUIElementById["locationCode"].isRequiredIconVisible = gtTypeObj.issuedToValidate == 'V';
