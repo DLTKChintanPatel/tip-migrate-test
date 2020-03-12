@@ -27,8 +27,7 @@ Begin
 	update g_work_orders set work_order_revision = (select isnull(max(work_order_revision), 1) 
 	  from g_work_orders_audit 
 	  where g_work_orders.work_order = g_work_orders_audit.work_order
-      and g_work_orders.business_unit = g_work_orders_audit.business_unit
-	  and g_work_orders.work_order_revision is null)
+      and g_work_orders.business_unit = g_work_orders_audit.business_unit)
       where work_order_revision is null;
 
     execute update_end_step @p_update_filename = @filename;	
