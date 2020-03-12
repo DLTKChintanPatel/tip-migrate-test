@@ -1,4 +1,4 @@
-// LINT_TAG 2C38B4DEB15C66E6C29F2C17D76EFBDF3F95B78A1FAFAEEA39447B5BF68EAB42
+// LINT_TAG 78BB4D368A1D5936CD742B64FC4193E6F428496B7A71A614D73C28CDFDAD0546
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -97,6 +97,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 this.interfaceProfiles = data.data.interfaceProfileToBuDTO;
                 if (this.interfaceProfiles) {
                     this.domain.hasOracleInterfaceProfile = this.interfaceProfiles.filter(row => row.mrpType == "ORACLE").length;
+                    this.domain.hasDeltekInterfaceProfile = this.interfaceProfiles.filter(row => row.mrpType == "DELTEK").length;
                 }
             }
             this.getMrpTypes();
