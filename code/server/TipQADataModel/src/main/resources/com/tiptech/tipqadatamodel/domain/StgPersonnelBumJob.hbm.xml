@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgPersonnelBumJob" optimistic-lock="version" table="STG_PERSONNEL_BUM_JOB">
+        <comment></comment>
+        <id name="personnelBumJobId" type="long">
+            <column name="PERSONNEL_BUM_JOB_ID" precision="10" scale="0" not-null="true"/>
+            <generator class="native">
+                <param name="sequence">STG_PERSONNEL_BUM_JOB_SEQ_SEQ</param>
+            </generator>
+        </id>
+        <property name="personnelId" type="string">
+          <column name="PERSONNEL_ID" length="20" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+          <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="jobCode" type="string">
+          <column name="JOB_CODE" length="20" not-null="true"/>
+        </property>
+        <property name="rStatus" type="string">
+          <column name="R_STATUS" length="1" not-null="true" default="'A'"  />
+        </property>
+        <property name="transType" type="string">
+          <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
+        </property>
+        <property name="errorCode" type="java.lang.Integer">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsgClob" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "STG_PERSONNEL_BUM_JOB_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+    <database-object>
+        <create>
+
+            CREATE OR REPLACE TRIGGER STG_PERSONNEL_BUM_JOB_TRG
+            BEFORE INSERT ON STG_PERSONNEL_BUM_JOB
+            FOR EACH ROW
+            WHEN ((NEW.PERSONNEL_BUM_JOB_ID IS NULL) OR (NEW.PERSONNEL_BUM_JOB_ID &lt; 1))
+            BEGIN
+            :NEW.PERSONNEL_BUM_JOB_ID := STG_PERSONNEL_BUM_JOB_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+</hibernate-mapping>
+
