@@ -18,7 +18,7 @@
         </div>
         <div class="equal-margin" ng-hide="vm.userData.businessUnitObj.materialTransaction == 'F' ">
             <label>{{ vm.vari[0].HOST_TRANSACTION_TYPE_ID }}</label>
-            <input type="text" class="form-control input-sm" ng-disabled="vm.isDifferentBusinessUnit" ng-model="vm.record.hostTransactionTypeId" ng-change="vm.valueChanged()" name="none" autocomplete="off">
+            <input maxlength="20" type="text" class="form-control input-sm" ng-disabled="vm.isDifferentBusinessUnit" ng-model="vm.record.hostTransactionTypeId" ng-change="vm.valueChanged()" name="none" autocomplete="off">
         </div>
         <div class="equal-margin" ng-hide="vm.userData.businessUnitObj.materialTransaction == 'F' ">
             <label>{{ vm.vari[0].TRANSACTION_TYPE }}</label>
