@@ -7,13 +7,13 @@
                     <label style="float:right">{{ vm.vari[0].CUSTOMER}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
-                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.customerName" class="form-control" capitalize="true" ng-change="vm.markChanged()" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindFormModal()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.customerName" maxlength="80" class="form-control" capitalize="true" ng-change="vm.markChanged()" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindFormModal()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label style="float:right">{{ vm.vari[0].GAGE_NUMBER}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
-                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.toolNum" class="form-control" capitalize="true" ng-change="vm.markChanged()" name="none" autocomplete="off"><span ng-click="vm.openAssetNumberFindFormModal()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.toolNum" maxlength="32" class="form-control" capitalize="true" ng-change="vm.markChanged()" name="none" autocomplete="off"><span ng-click="vm.openAssetNumberFindFormModal()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -21,7 +21,7 @@
                     <label style="float:right">{{ vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
-                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.partNumber" class="form-control" capitalize="true" ng-change="vm.markChanged()" name="none" autocomplete="off"><span ng-click="vm.openPartNumberFindFormModal()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.partNumber" maxlength="50" class="form-control" capitalize="true" ng-change="vm.markChanged()" name="none" autocomplete="off"><span ng-click="vm.openPartNumberFindFormModal()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label style="float:right">{{ vm.vari[0].GAGE_NAME}}</label>
@@ -41,7 +41,7 @@
                     <label style="float:right">{{ vm.vari[0].CHARECTERISTIC}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6" ng-disabled="vm.domain.viewOnly">
-                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.characteristic" class="form-control" ng-change="vm.markChanged()" name="none" autocomplete="off">
+                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' maxlength="20" ng-model="vm.domain.selectedListRow.characteristic" class="form-control" ng-change="vm.markChanged()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">

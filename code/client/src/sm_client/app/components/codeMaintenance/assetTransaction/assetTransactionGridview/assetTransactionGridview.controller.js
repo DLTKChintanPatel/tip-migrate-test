@@ -63,8 +63,12 @@ class AssetTransactionGridViewController extends AssetTransactionController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady( e, true );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if (keys.length == 0 && self.domain.currentSelectedRecord == null) {

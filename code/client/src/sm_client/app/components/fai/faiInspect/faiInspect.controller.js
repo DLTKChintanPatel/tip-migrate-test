@@ -1,4 +1,4 @@
-// LINT_TAG 4F0A2DF8BDF3610D56B2E53F543F51A9E2C35AABB38823BCB8A02771785721EF
+// LINT_TAG 22499A3372AE38DA9C10F26CB1C666925C32AF0D075FDDE41BD467701DEF35AB
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -310,6 +310,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "reason",
+                "maxlength":         30,
                 "elementType":       "input",
                 "displayLabelID":    "PARTIAL_REASON",
                 "isVisible":         true,
@@ -334,6 +335,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "reasonForReactivation",
+                "maxlength":         60,
                 "elementType":       "input",
                 "displayLabelID":    "REACTIVATE_REASON",
                 "isVisible":         true,
@@ -589,6 +591,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "faiOrgCode",
+                "maxlength":         30,
                 "elementType":       "input",
                 "displayLabelID":    "FAI_SUPPLIER",
                 "isVisible":         true,
@@ -601,6 +604,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "poNumber",
+                "maxlength":         20,
                 "elementType":       "input",
                 "displayLabelID":    "PO_NUMBER",
                 "isVisible":         true,
