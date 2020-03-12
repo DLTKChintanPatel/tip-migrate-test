@@ -212,7 +212,7 @@ class TraceableResultController extends RIResultController {
                             self.domain.currentRITraceableResultResults = items;
                             if (!self.domain.firstRITraceableResultLoad) {
                                 self.domain.currentRITraceableResultIndex = 0;
-                                self.setRecord(self.domain.currentRITraceableResultResults[self.domain.currentRITraceableResultIndex]);
+                                self.domain.currentRITraceableResultRecord = self.domain.currentRITraceableResultResults[self.domain.currentRITraceableResultIndex];
                                 self.changeSelectedRow();
                             } else {
                                 self.domain.firstRITraceableResultLoad = false;
