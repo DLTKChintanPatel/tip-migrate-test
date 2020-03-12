@@ -1,4 +1,4 @@
-// LINT_TAG B9F42AAFA92164170CC94B0639E5CE33B2F9DD5DCB5F88B2CFF145B85AF3AEA2
+// LINT_TAG 4FA5F988078E2385BE430F53919639295FBAFBDB1F3B0A5A819F251D9C65BB23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -252,13 +252,14 @@ public class InterfaceERPService extends BaseBackgroundService {
 
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus())) {
                 status.setLastRunTime(dateUtils.getCurrentDBDate());
+                status.setNextStartTime(null);
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
                 agentStatusDAO.update(status);
             }
 
             response = processAgent(agentInfo);
             if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
-                response = interfaceToTipQaService.processAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE);
+                response = (interfaceToTipQaService.processAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE));
             }
 
         } catch (Exception e) {
