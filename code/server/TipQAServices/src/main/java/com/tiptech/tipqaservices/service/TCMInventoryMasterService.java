@@ -1,4 +1,4 @@
-// LINT_TAG 9FE85818C9CF2D68A101B13D5C00C6C261AEB1A5E3AB36E92D674F70785A4FB7
+// LINT_TAG D442DA26046767522C972F5E888E660833C69D96F4BD7F83B86F5A7432EF46DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,7 +49,37 @@ import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialInfoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialLabel;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmLabelDTO;
+import com.tiptech.tipqadatamodel.dto.TcmReQualificationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateGLotTransRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateGLotTransResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -862,7 +892,7 @@ public class TCMInventoryMasterService {
             inventory.setRevisedBy(request.getRequalificationRecord().getRequalifiedBy());
             inventory.setRevision(inventory.getRevision() + 1);
             inventory.setRequalificationPerformed(inventory.getRequalificationPerformed() + 1);
-            inventory.setDateRevised(new Date());
+            inventory.setDateRevised(dateUtils.getCurrentDBDate());
             inventory.setShelfLifeWipExpirationDate(request.getNewShelfLifeWipExpirationDate());
             inventory.setLifeLimitExpDate(request.getRequalificationRecord().getNewLifeLimitExpDate());
             tcmInventoryDAO.saveOrUpdateInventory(inventory, false);

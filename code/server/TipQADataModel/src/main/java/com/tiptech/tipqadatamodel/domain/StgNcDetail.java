@@ -1,11 +1,19 @@
-// LINT_TAG E828DD76CFECA44302F954C1E1CFEB52AB976BDDF7B45A41A77B487AE9C3258C
+// LINT_TAG 75410CCFB5EE3E6C738996BDD0732CF6F47212A29946609CF03B21AFE64E260C
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 import java.math.BigDecimal;
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
 
 public class StgNcDetail extends StgBase {
@@ -24,17 +32,49 @@ public class StgNcDetail extends StgBase {
     private Date ndate;
     private BigDecimal defectQty;
     private BigDecimal physicalQty;
-    private Long nclineMtsn;
-    private Long correctMtsn;
-    private Long causeMtsn;
-    private Long dispMtsn;
-    private Long closeMtsn;
     private String componentPn;
     private String componentSn;
     private Long attachmentGrp;
     private String processCode; 
     private String referenceDesignator;
     private String corrCode;
+
+    private String ncDesc;
+    private String correctiveActionDescription;
+    private String causeDescription;
+    private String dispDescription;
+    private String clsCommentsText;
+
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "NC_DESC", columnDefinition = "CLOB", nullable = true)
+    private Clob ncDescClob;
+
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "CA_DESC", columnDefinition = "CLOB", nullable = true)
+    private Clob correctiveActionDescriptionClob;
+
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "CAUSE_DESC", columnDefinition = "CLOB", nullable = true)
+    private Clob causeDescriptionClob;
+
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "DISP_DESC", columnDefinition = "CLOB", nullable = true)
+    private Clob dispDescriptionClob;
+
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "CLS_COMMENT", columnDefinition = "CLOB", nullable = true)
+    private Clob clsCommentsTextClob;
+
 
     public String getCorrCode() {
         return corrCode;
@@ -148,45 +188,6 @@ public class StgNcDetail extends StgBase {
         this.physicalQty = physicalQty;
     }
 
-    public Long getNclineMtsn() {
-        return nclineMtsn;
-    }
-
-    public void setNclineMtsn(Long nclineMtsn) {
-        this.nclineMtsn = nclineMtsn;
-    }
-
-    public Long getCorrectMtsn() {
-        return correctMtsn;
-    }
-
-    public void setCorrectMtsn(Long correctMtsn) {
-        this.correctMtsn = correctMtsn;
-    }
-
-    public Long getCauseMtsn() {
-        return causeMtsn;
-    }
-
-    public void setCauseMtsn(Long causeMtsn) {
-        this.causeMtsn = causeMtsn;
-    }
-
-    public Long getDispMtsn() {
-        return dispMtsn;
-    }
-
-    public void setDispMtsn(Long dispMtsn) {
-        this.dispMtsn = dispMtsn;
-    }
-
-    public Long getCloseMtsn() {
-        return closeMtsn;
-    }
-
-    public void setCloseMtsn(Long closeMtsn) {
-        this.closeMtsn = closeMtsn;
-    }
 
     public String getComponentPn() {
         return componentPn;
@@ -227,5 +228,94 @@ public class StgNcDetail extends StgBase {
     public void setReferenceDesignator(String referenceDesignator) {
         this.referenceDesignator = referenceDesignator;
     }
-    
+
+    public String getNcDesc() {
+        return ncDesc;
+    }
+
+    public void setNcDesc(String ncDesc) throws SQLException {
+        this.ncDesc = ncDesc;
+        this.ncDescClob = stringToClob(ncDesc);
+    }
+
+    public String getCorrectiveActionDescription() {
+        return correctiveActionDescription;
+    }
+
+    public void setCorrectiveActionDescription(String correctiveActionDescription) throws SQLException {
+        this.correctiveActionDescription = correctiveActionDescription;
+        this.correctiveActionDescriptionClob = stringToClob(correctiveActionDescription);
+    }
+
+    public String getCauseDescription() {
+        return causeDescription;
+    }
+
+    public void setCauseDescription(String causeDescription) throws SQLException {
+        this.causeDescription = causeDescription;
+        this.causeDescriptionClob = stringToClob(causeDescription);
+    }
+
+    public String getDispDescription() {
+        return dispDescription;
+    }
+
+    public void setDispDescription(String dispDescription) throws SQLException {
+        this.dispDescription = dispDescription;
+        this.dispDescriptionClob = stringToClob(dispDescription);
+    }
+
+    public String getClsCommentsText() {
+        return clsCommentsText;
+    }
+
+    public void setClsCommentsText(String clsCommentsText) throws SQLException {
+        this.clsCommentsText = clsCommentsText;
+        this.clsCommentsTextClob = stringToClob(clsCommentsText);
+    }
+
+    public Clob getNcDescClob() {
+        return ncDescClob;
+    }
+
+    public void setNcDescClob(Clob ncDescClob) throws SQLException {
+        this.ncDescClob = ncDescClob;
+        this.ncDesc = clobToString(ncDescClob);
+    }
+
+    public Clob getCorrectiveActionDescriptionClob() {
+        return correctiveActionDescriptionClob;
+    }
+
+    public void setCorrectiveActionDescriptionClob(Clob correctiveActionDescriptionClob) throws SQLException {
+        this.correctiveActionDescriptionClob = correctiveActionDescriptionClob;
+        this.correctiveActionDescription = clobToString(correctiveActionDescriptionClob);
+    }
+
+    public Clob getCauseDescriptionClob() {
+        return causeDescriptionClob;
+    }
+
+    public void setCauseDescriptionClob(Clob causeDescriptionClob) throws SQLException {
+        this.causeDescriptionClob = causeDescriptionClob;
+        this.causeDescription = clobToString(causeDescriptionClob);
+    }
+
+    public Clob getDispDescriptionClob() {
+        return dispDescriptionClob;
+    }
+
+    public void setDispDescriptionClob(Clob dispDescriptionClob) throws SQLException {
+        this.dispDescriptionClob = dispDescriptionClob;
+        this.dispDescription = clobToString(dispDescriptionClob);
+    }
+
+    public Clob getClsCommentsTextClob() {
+        return clsCommentsTextClob;
+    }
+
+    public void setClsCommentsTextClob(Clob clsCommentsTextClob) throws SQLException {
+        this.clsCommentsTextClob = clsCommentsTextClob;
+        this.clsCommentsText = clobToString(clsCommentsTextClob);
+    }
 }

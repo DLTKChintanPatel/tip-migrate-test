@@ -1,4 +1,4 @@
-// LINT_TAG A52061080E50AE960EE5CEC3C40ADF0E324BDB31C5CEC129BA6F59F3579531A6
+// LINT_TAG BB5FDA170E0AE370E80CDF36172C95167375894EADA0DC0C81274CD8B099E030
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2273,6 +2273,10 @@ public class BusinessUnitHelperDAO {
                 break;
             case "hosttoqa":
                 agentOptions = "{\"THostToQAOptions.Data\":{\"CreateMatchingOperation\":false,\"ActivateWorkOrderSNAssign\":false,\"NoOfDaysToPurge\":0,\"ActivateWOPickList\":false,\"ActivateWOBOM\":false,\"ActivateWORouting\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "crons":
+            case "reports":
+                agentOptions = null;
                 break;
             default:
                 agentOptions = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";

@@ -1,4 +1,4 @@
-// LINT_TAG 4823BF164F7AA60838B745B8E642AC2FD3C184D647BCB880DA160F528B570658
+// LINT_TAG A3287D9792C4508F44E297A9793C3EB1698DC77C1D7335BF8EAEB357501A52F0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -590,6 +590,22 @@ public class GWorkOrders  extends DomainBase {
         this.alternate = alternate;
     }
 
+    public String getPlanApprovalStatus() {
+        return planApprovalStatus;
+    }
+
+    public void setPlanApprovalStatus(String planApprovalStatus) {
+        this.planApprovalStatus = planApprovalStatus;
+    }
+
+    public String getPlanningApprovalType() {
+        return planningApprovalType;
+    }
+
+    public void setPlanningApprovalType(String planningApprovalType) {
+        this.planningApprovalType = planningApprovalType;
+    }
+
     public long getWorkOrderRevision() {
         return workOrderRevision;
     }
@@ -659,9 +675,11 @@ public class GWorkOrders  extends DomainBase {
                 ", planNumber=" + planNumber +
                 ", planRevision=" + planRevision +
                 ", alternate='" + alternate + '\'' +
-                ", planApprovalStatus='" + planApprovalStatus + '\'' +
-                ", planningApprovalType='" + planningApprovalType + '\'' +
+                ", planApprovalStatus='" + getPlanApprovalStatus() + '\'' +
+                ", planningApprovalType='" + getPlanningApprovalType() + '\'' +
                 ", workOrderRevision=" + workOrderRevision +
                 '}';
     }
+
+
 }

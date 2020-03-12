@@ -1,4 +1,4 @@
-// LINT_TAG 2FB628D4574E4EF08224C6BFDFB50ADBD0863CDC0450A04E25A7FB4D8540B588
+// LINT_TAG 81DC6CB7ACAE2FCAB8438A15ABC31838071E92EB68541F8CF219515F37C4A8A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -777,7 +777,7 @@ public class TrainingManagementService {
                     tmPersonnelToSkillRelFromDb.setRStatus("I");
                     try {
                         tmPersonnelToSkillRelFromDb.setDateModified(dateUtils.getCurrentDBDate());
-                    } catch (SQLException ex) {
+                    } catch (Exception ex) {
                         java.util.logging.Logger.getLogger(TrainingManagementService.class.getName()).log(Level.SEVERE, null, ex);
                     }
                     tmPersonnelToSkillRelFromDb.setWhoModified(userInfo.getLoginId());

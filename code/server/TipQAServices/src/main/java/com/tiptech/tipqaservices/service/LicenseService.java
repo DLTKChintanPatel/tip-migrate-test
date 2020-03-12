@@ -1,4 +1,4 @@
-// LINT_TAG 7C9494787D60B4CDDCB971FD26696FF257D227FF4A4842F17D5AA1331349218A
+// LINT_TAG DDB275495A82490457D56BB101F11392C08063DFC3ED900DC9FEFBE34D257CE9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.LicenseDAO;
 import com.tiptech.tipqadatamodel.domain.TipQALicenseInfo;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
@@ -45,6 +46,9 @@ public class LicenseService {
     @Autowired
     private LicenseDAO licenseDAO;
 
+    @Autowired
+    private DateUtils dateUtils;
+
     public LicenseResponseDTO verifyLicense(LicenseRequestDTO licenseRequestDTO, String absoluteContextPath) throws Exception {
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
         String client = licenseRequestDTO.getClient();
@@ -71,7 +75,7 @@ public class LicenseService {
         
         //0/2. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77);
+        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77, dateUtils.getCurrentDBDate());
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);
@@ -86,7 +90,7 @@ public class LicenseService {
         }
                   
         //1. The application shall warn user when license has reached the expiration date.
-        if (licenseInfo.isExpired()) {  //Warning and continue
+        if (licenseInfo.isExpired(dateUtils.getCurrentDBDate())) {  //Warning and continue
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
             resp = String.format("Warning: License is expired, Expiration date: %1s", licenseInfo.qaLicense.expiration);
             licenseResponseDTO.setMessage(resp);
@@ -169,7 +173,7 @@ public class LicenseService {
         
         //Before removing GAudit, verify License Validity by checking for matching Version and CompanyId. 
         // Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, false, isVersionAbove77);
+        resp = licenseInfo.verifyLicenseValidity(qaVersion, false, isVersionAbove77, dateUtils.getCurrentDBDate());
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);

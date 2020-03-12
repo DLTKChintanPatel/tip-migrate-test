@@ -1,4 +1,4 @@
-// LINT_TAG C7363A503AB4D98E72123B1317810DFD653EBA57D839062F96E22EA5BF0D49D7
+// LINT_TAG 5B6F0E2CCA3F0ADB84DC3EF06D91B68FC30FA4ED93A1E5BEB64326BF4EBB3415
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.util.AgentUtil;
@@ -54,6 +55,9 @@ public class AgentScheduleExecutor implements Runnable {
     
     @Autowired
     private InterfaceToTipQaService interfaceToTipqaService;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     private final InterfaceDAO interfaceDAO;
 
@@ -188,7 +192,8 @@ public class AgentScheduleExecutor implements Runnable {
                 scheduleInfo = AgentUtil.calculateSchedule(
                         agent.getNextStartTime().getTime(),
                         scheduleType,
-                        scheduleInterval
+                        scheduleInterval,
+                        dateUtils.getCurrentDBDate()
                 );
 
 

@@ -841,6 +841,8 @@ public class ShopFloorService {
                             && (Objects.equals(ins.getStepOrderSub(), specificInstructionToSave.getStepOrderSub()))
                             && (ins.getRouteCode() == null ? specificInstructionToSave.getRouteCode() == null : ins.getRouteCode().equals(specificInstructionToSave.getRouteCode()))
                             && (Objects.equals(ins.getRouteNumber(), specificInstructionToSave.getRouteNumber()))
+                            && (Objects.equals(ins.getPlanNumber(), specificInstructionToSave.getPlanNumber()))
+                            && (Objects.equals(ins.getPlanRevision(), specificInstructionToSave.getPlanRevision()))
                             ) {
                         filteredSpecificInstruction.add(ins);
                     }

@@ -1,4 +1,4 @@
-// LINT_TAG C778931139C06712BDCA5D916D8ECA9AB4785E85AA1E441F3379087CB642E76D
+// LINT_TAG 4F9EAAABEEE145B89A40B60EE935FE55E105D0B048A717FCEFED0EC4BF46BB50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,9 +32,9 @@ public class AgentUtil {
      * @param scheduleInterval         schedule interval
      * @return nextStartTime
      */
-    public static Date calculateNextRunTime(Date lastRunTime, String scheduleType, String scheduleInterval) throws Exception {
+    public static Date calculateNextRunTime(Date lastRunTime, String scheduleType, String scheduleInterval, Date currentDBDate) throws Exception {
         if (lastRunTime == null) {
-            lastRunTime = new Date();
+            lastRunTime = currentDBDate;
         }
 
         Date nextStartTime = null;

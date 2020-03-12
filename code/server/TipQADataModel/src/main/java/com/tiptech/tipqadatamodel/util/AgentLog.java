@@ -1,4 +1,4 @@
-// LINT_TAG E8244EED18AD27E995F59F87C5D4976264A024990EA59CDEBE8DD49A287B15E
+// LINT_TAG B5FED4FAD04D760B9790B0ABF34A8A840F964FAE8CC5E3D904BB2E178B849C5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -370,7 +370,7 @@ public class AgentLog {
             SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
             Date logDate = agentLogDTO.getLogDate();
             if (logDate == null) {
-                logDate = new Date();
+                logDate = dateUtils.getCurrentDBDate();
             }
             String logTraceToPrint = getLogTrace(agentLogDTO);
 
@@ -427,10 +427,11 @@ public class AgentLog {
         try {
 
             StringBuilder sb = new StringBuilder();
+            Date currentDbDate = dateUtils.getCurrentDBDate();
             for (AgentLogDTO agentLogDTO : agentLogDTOs) {
                 Date logDate = agentLogDTO.getLogDate();
                 if (logDate == null) {
-                    logDate = new Date();
+                    logDate = currentDbDate;
                 }
                 String logTraceToPrint = getLogTrace(agentLogDTO);
                 
@@ -442,7 +443,7 @@ public class AgentLog {
             AgentLogDTO agentLogDTO = agentLogDTOs.get(0);
             Date logDate = agentLogDTO.getLogDate();
             if (logDate == null) {
-                logDate = new Date();
+                logDate = currentDbDate;
             }
 
             if (Objects.isNull(agentLogDTO.getBusinessUnit()) ||

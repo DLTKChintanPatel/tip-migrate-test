@@ -1,4 +1,4 @@
-// LINT_TAG F60C1D86C037B975AE875CB16C615FA1092ECFBBF2B136A32F2C6C1E41DD93C6
+// LINT_TAG BF55E1D4321683B1CDA01443941321F1C76FE96FF29593DDA991CF1E4B7AC318
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.domain.TipQALicenseInfo;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,6 +53,9 @@ public class LicenseDAO extends BaseDAO {
     
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
     
     public TipQALicenseInfo getLicense(String businessUnit, String qaVersion, Boolean isVersionAbove77, String absoluteContextPath) throws Exception {
         String licenseInString = "";
@@ -68,7 +72,8 @@ public class LicenseDAO extends BaseDAO {
                     gSetup.getCompanyId(),
                     gSetup.getCompanyName(),
                     gSetup.getLocation(),
-                    gSetup.getNumUsers());
+                    gSetup.getNumUsers(),
+                    dateUtils.getCurrentDBDate());
         } else {  //For 7.8.x and up
             /** @TODO This is just for testing in 7.8x only, once we figure out encryption, will remove this. */
             //licenseInString = "{\"TQALicense\":{\"Version\":\"7.8.0\",\"Expiration\":\"2017-10-12T00:00:00.000Z\",\"InstanceID\":\"TIP_TEST\",\"SiteName\":\"Licensed for Test\",\"Location\":\"Waukesha, WI\",\"ModSeats\":50,\"PSSeats\":10,\"SFESeats\":10,\"IsNamedUser\":false,\"ModuleSet\":67108799,\"AC\":false,\"AM\":true,\"CA\":true,\"CH\":true,\"DM\":true,\"GT\":true,\"IP\":true,\"MES\":true,\"NC\":true,\"PS\":true,\"RI\":true,\"SFE\":true,\"SN\":true,\"SPC\":true,\"SPR\":true,\"SR\":true,\"TI\":true,\"TM\":true,\"IDeltek\":true,\"IGeneric\":true,\"IInfor\":true,\"IManu\":true,\"IMSDAX\":true,\"IOracle\":true,\"ISAP\":true}}";
