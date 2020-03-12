@@ -1,4 +1,4 @@
-// LINT_TAG 92685E7D9E0BCC08BA3104233FD8D6A43FC38F789510184725B6455E42C89A83
+// LINT_TAG 68B37A9C75355B4CDA0AD21D31DC58703D1E2BA011F9F982F881B0F9DD0029E9
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GHostTransactStatus;
@@ -33,7 +33,7 @@ public class MmmsrltInvttrnlnsrltCommon {
         if(!StringHelper.isNullorEmpty(trnQty)){
             sb.append("                <TRN_QTY>%trnQty%</TRN_QTY>");
         }
-        if(!StringHelper.isNullorEmpty(lotId)){
+        if((!StringHelper.isNullorEmpty(lotId)) && lotId.trim().length() > 0) {
             sb.append("                <LOT_ID>%lotId%</LOT_ID>");
         }
         if(!StringHelper.isNullorEmpty(mmmsrltInvttrnlnsrltCommonAccptQty)){
@@ -69,7 +69,7 @@ public class MmmsrltInvttrnlnsrltCommon {
         if(!StringHelper.isNullorEmpty(trnQty)) {
             xmlString = xmlString.replaceAll("%trnQty%", trnQty);
         }
-        if(!StringHelper.isNullorEmpty(lotId)) {
+        if((!StringHelper.isNullorEmpty(lotId)) && lotId.trim().length() > 0) {
             xmlString = xmlString.replaceAll("%lotId%", lotId);
         }
         if(!StringHelper.isNullorEmpty(mmmsrltInvttrnlnsrltCommonAccptQty)) {
