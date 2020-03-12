@@ -670,7 +670,7 @@ class GTMasterToolStatusController extends GTMasterController {
             },
             {
                 "id":                      "transOutDisplayMessage",
-                "elementType":             "textarea",
+                "elementType":             "textareaForTextSummary",
                 "displayLabelID":          "DISPLAY_THE_FOLLOWING_MESSAGE_ON_CHECK_TRANSFER_OUT",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -685,7 +685,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "isSummaryElement":        true
             }
         ];
 
