@@ -4,7 +4,7 @@
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>    
         </div> 
         <div class="col-md-4 co-md-6">
-            <input type="text" class="form-control" ng-model="vm.domain.queryObj.commodityCode" capitalize="true" name="none" autocomplete="off">
+            <input maxlength="81" type="text" class="form-control" ng-model="vm.domain.queryObj.commodityCode" capitalize="true" name="none" autocomplete="off">
             <span ng-click="vm.insertCommodityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>    
         </div> 
