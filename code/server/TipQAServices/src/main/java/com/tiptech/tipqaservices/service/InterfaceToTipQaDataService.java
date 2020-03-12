@@ -1,4 +1,4 @@
-// LINT_TAG 72916BFFD6A5C73D6A784EA7068850BAE01A33406A74A1722F48D1B67C9D7835
+// LINT_TAG AE7FFAC89582CB29A19D10468F1D2A542106C73B77705D042370ECB76513A8C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6877,29 +6877,27 @@ public class InterfaceToTipQaDataService {
                         String errorMsg = getValidationErrorMessage(createReqDto.getMessage());
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMsg, logs);
                         stgNonconformDAO.setStatusAndSaveStgNcHeader(stgNcHeader, "E", logId, logs, agentInfo,
-                                errorMsg, "InterfaceToTipQaDAO.processNonconformance Exception: ");
+                                errorMsg, "InterfaceToTipQaDAO.processNonconformance Exception: ", stgNcDetails, serials);
                         continue;
                     } else {
                         logMessage = "Saved " + logMessage;
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
                     }
-
-                    long ncsn = createReqDto.getNonconformance().getNcsn();
-
+                    Nonconform nonconform = createReqDto.getNonconformance();
                     if(!nclineCList.isEmpty()) {
-                        insertNclineC(businessUnit, ncsn, nclineCList);
+                        insertNclineC(businessUnit, nonconform.getNcsn(), nclineCList);
                     }
 
                     if(!nclineDList.isEmpty()) {
-                        insertNclineD(businessUnit, ncsn, nclineDList);
+                        insertNclineD(businessUnit, nonconform.getNcsn(), nclineDList);
                     }
 
                     if(!nclineClsList.isEmpty()) {
-                        insertNclineCls(businessUnit, ncsn, nclineClsList);
+                        insertNclineCls(businessUnit, nonconform.getNcsn(), nclineClsList);
                     }
 
                     stgNonconformDAO.setStatusAndSaveStgNcHeader(stgNcHeader, "C", logId, logs, agentInfo, null, 
-                            "InterfaceToTipQaDAO.processNonconformance Exception: ");
+                            "InterfaceToTipQaDAO.processNonconformance Exception: ", stgNcDetails, serials);
                     
                 } catch(Exception e) {
                     String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -6944,9 +6942,9 @@ public class InterfaceToTipQaDataService {
         });
         createReqDto.setSerialMaster(serialList);
         boolean isLotControlled = serials.stream().anyMatch(x ->
-                !StringHelper.isNullorEmpty(x.getDateCode()) ||
-                        !StringHelper.isNullorEmpty(x.getDateCode()) ||
-                        !StringHelper.isNullorEmpty(x.getDateCode()));
+                !StringHelper.isNullorEmpty(x.getLotCode()) ||
+                !StringHelper.isNullorEmpty(x.getHeatCode()) ||
+                !StringHelper.isNullorEmpty(x.getDateCode()));
         createReqDto.setIsLotControlled(isLotControlled);
         boolean isSerialized = serials.stream().anyMatch(x ->
                 !StringHelper.isNullorEmpty(x.getSerialNumber()));
@@ -6959,6 +6957,7 @@ public class InterfaceToTipQaDataService {
         copyProperties(stgNcDetail, ncline, getNullPropertyNames(stgNcDetail));
         ncline.setDispPn(stgNcDetail.getComponentPn());
         ncline.setDispPnSn(stgNcDetail.getComponentSn());
+        ncline.setIsTextRevised("T");
         ncline.setIsInvestTextRevised("F");
         ncline.setWcaCommentsEdited(true);
         return  ncline;
@@ -6967,8 +6966,8 @@ public class InterfaceToTipQaDataService {
     private NclineC getNcLineCFromStgNcDetail(StgNcDetail stgNcDetail){
         NclineC nclineC = new NclineC();
         copyProperties(stgNcDetail, nclineC, getNullPropertyNames(stgNcDetail));
-        nclineC.setIsCauseTextRevised("F");
-        nclineC.setIsCaTextRevised("F");
+        nclineC.setIsCauseTextRevised("T");
+        nclineC.setIsCaTextRevised("T");
         nclineC.setIsPopupRevised("F");
         nclineC.setIsCaAttachmentRevised("F");
         nclineC.setIsCauseAttachmentRevised("F");
@@ -6983,7 +6982,7 @@ public class InterfaceToTipQaDataService {
         nclineD.setDispPn(stgNcDetail.getComponentPn());
         nclineD.setDispPnSn(stgNcDetail.getComponentSn());
         nclineD.setIsInvestTextRevised("F");
-        nclineD.setIsTextRevised("F");
+        nclineD.setIsTextRevised("T");
         nclineD.setPopupComplete("F");
         nclineD.setIsPopupRevised("F");
         nclineD.setIsAttachmentRevised("F");
@@ -6996,7 +6995,7 @@ public class InterfaceToTipQaDataService {
     private NclineCls getNcLineClsFromStgNcDetail(StgNcDetail stgNcDetail){
         NclineCls nclineCls = new NclineCls();
         copyProperties(stgNcDetail, nclineCls, getNullPropertyNames(stgNcDetail));
-        nclineCls.setIsTextRevised("F");
+        nclineCls.setIsTextRevised("T");
         nclineCls.setPopupComplete("F");
         nclineCls.setIsPopupRevised("F");
         nclineCls.setIsAttachmentRevised("F");
