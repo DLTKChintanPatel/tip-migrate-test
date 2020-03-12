@@ -56,7 +56,7 @@ BEGIN
 			NULL;
 		END;
 		BEGIN
-		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL DROP COLUMN CLOSE_MTSN;';
+		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL DROP COLUMN CLOSE_MTSN';
 		EXCEPTION
 		  WHEN column_not_exists THEN
 			NULL;
