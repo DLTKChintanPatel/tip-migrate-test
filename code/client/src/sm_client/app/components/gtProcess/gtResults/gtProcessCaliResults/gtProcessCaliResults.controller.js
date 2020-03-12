@@ -125,7 +125,7 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     loadData() {
-        if (this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
             let params = {};
             params.gtsn = this.domain.gtSelectRow.gtsn;
             params.businessUnit = this.domain.gtSelectRow.businessUnit;
@@ -159,7 +159,7 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     getStandardToolNumbers() {
-        if (this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
             let params = {
                 "gtsn":         this.domain.gtSelectRow.gtsn,
                 "businessUnit": this.domain.gtSelectRow.businessUnit
@@ -178,7 +178,7 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     loadCalResults() {
-        if (this.domain.gtSelectRow.gtsn > 0) {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
             let bu = this.domain.gtSelectRow.businessUnit ? this.domain.gtSelectRow.businessUnit : this.userData.businessUnit;
             let params = {
                 "gtsn":         this.domain.gtSelectRow.gtsn,
@@ -1383,9 +1383,9 @@ class GtProcessCaliResultsController extends GtResultController {
                 } else {
                     if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                         super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                        this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                     }
                     this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                     if (!super.getGoingToState().includes("app.gtprocess")) {
                         this.clearStatusList();
                     }

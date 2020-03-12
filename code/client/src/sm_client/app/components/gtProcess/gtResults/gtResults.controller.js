@@ -28,7 +28,7 @@ class GtResultsController extends GtProcessController {
 
     enableDisableShowHideFields(lookUpUIElementById, gtMasterRec, recordType, pmSchedList) {
         let gtTypeObj = this.domain.gtType;
-        if (this.domain.gtSelectRow.inspStatus == "S" || this.domain.gtSelectRow.inspStatus == "C") {
+        if (this.domain.gtSelectRow && (this.domain.gtSelectRow.inspStatus == "S" || this.domain.gtSelectRow.inspStatus == "C")) {
             if (gtTypeObj) {
                 lookUpUIElementById["startDate"].isReadOnly = gtTypeObj.lockCalStartdate == "T";
                 lookUpUIElementById["locationCode"].isRequiredIconVisible = gtTypeObj.issuedToValidate == 'V';

@@ -117,7 +117,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     setScreenAccess(self) {
         self.screenViewOnly = false;
-        if (self.domain.gtSelectRow.inspStatus != "S") {
+        if ( self.domain.gtSelectRow && self.domain.gtSelectRow.inspStatus != "S") {
             if (self.domain.gtSelectRow.inspStatus == "C") {
                 if (self.userData.gtData.gtPwadmin.editClosedCal === "T" && self.domain.processChoice == "C") {
                     self.screenViewOnly = false;
@@ -1465,9 +1465,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 super.cleanup();
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                     super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                 }
-                this.domain.lockedByOther = false;
-                this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
+                this.domain.lockedByOther = false;          
                 doLogout = false;
                 break;
             }
