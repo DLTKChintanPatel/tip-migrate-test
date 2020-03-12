@@ -1,4 +1,4 @@
-// LINT_TAG AE7FFAC89582CB29A19D10468F1D2A542106C73B77705D042370ECB76513A8C3
+// LINT_TAG 9E6C90B48380CF6201C18FB8529A3D1F536DE8DEA45B8DF12E94A7C0B4F30518
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3221,7 +3221,7 @@ public class InterfaceToTipQaDataService {
                                         agentOptions.explodeBOM &&
                                         !StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator())) ||
                                         "T".equals(snBomLower.getTraceBySerialNumber()))) {
-                                    String llRefDesignator = agentOptions.explodeBOM ? "N/A" : null;
+                                    String llRefDesignator = agentOptions.explodeBOM && snBomLower.getLlRefDesignator() != null ? "N/A" : null;
                                     snBomLower.setLlRefDesignator(llRefDesignator);
                                     for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
                                         SnBomLower newSnBomLower = new SnBomLower();
