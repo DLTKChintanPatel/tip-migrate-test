@@ -455,19 +455,23 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         return property == "T" ? true : false;
     }
 
-    enableDisableMeasurmentReq () {
+    enableDisableMeasurmentReq (updateMeasurement = false) {
         if ( this.critRecord.measurementType == "A" ) {
         // if ( this.DataCapture == "A" ) {
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
             this.measurementShowDisable = false;
-            this.critRecord.measurementReq = "F";
+            if (updateMeasurement) {
+                this.critRecord.measurementReq = "F";
+            }
             this.critRecord.allowAttributeSpecs = "F";
             this.emptyCharecteristicFields();
         } else {
             this.measurementReqDisable = false;
             this.measurementShowDisable = true;
-            this.critRecord.measurementReq = "T";
+            if (updateMeasurement) {
+                this.critRecord.measurementReq = "T";
+            }
             this.critRecord.allowAttributeSpecs = "F";
             this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {

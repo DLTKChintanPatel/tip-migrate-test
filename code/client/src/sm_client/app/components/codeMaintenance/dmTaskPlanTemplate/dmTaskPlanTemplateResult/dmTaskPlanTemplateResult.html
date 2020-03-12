@@ -4,8 +4,7 @@
             <label>{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
         </div>
         <div class="col-sm-6 col-md-3 col-lg-3">
-            <input type="text" class="form-control" ng-model="vm.record.templateName" ng-disabled="!vm.domain.newRecord"
-                capitalize="true" name="none" autocomplete="off">
+            <input type="text" class="form-control" ng-model="vm.record.templateName" ng-disabled="!vm.domain.newRecord" capitalize="true" name="none" autocomplete="off" maxlength="10" />
         </div>
         <div class="col-sm-6 col-md-1 col-lg-1">
             <label>{{vm.vari[0].REVISED_BY}}</label>
@@ -25,8 +24,7 @@
             <label>{{vm.vari[0].DESCRIPTION}}</label>
         </div>
         <div class="col-sm-9 col-md-6 col-lg-6">
-            <input ng-change="vm.valueChanged()" type="text" class="form-control" ng-disabled="vm.isFieldReadOnly()"
-                ng-model="vm.record.templateDesc" name="none" autocomplete="off">
+            <input ng-change="vm.valueChanged()" type="text" class="form-control" ng-disabled="vm.isFieldReadOnly()" ng-model="vm.record.templateDesc" name="none" autocomplete="off" maxlength="50" />
         </div>
         <div class="col-sm-6 col-md-4 col-lg-4">
             <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"}, text: vm.vari[0].APPLIES_TO_DM}'

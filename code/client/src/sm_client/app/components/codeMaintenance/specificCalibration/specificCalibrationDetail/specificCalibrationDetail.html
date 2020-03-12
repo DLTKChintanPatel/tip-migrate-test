@@ -212,13 +212,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label ng-attr-title="{{vm.vari[0].ATTRIBUTE }}" class="fixed-length">
-                            <input type="radio" ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly"
+                            <input type="radio" ng-change="vm.enableDisableMeasurmentReq(true)" ng-disabled="vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.measurementType" value="A"> {{ vm.vari[0].ATTRIBUTE }}
                         </label>
                     </div>
                     <div class="col-sm-6">
                         <label ng-attr-title="{{vm.vari[0].VARIABLE }}" class="fixed-length">
-                            <input type="radio" ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly"
+                            <input type="radio" ng-change="vm.enableDisableMeasurmentReq(true)" ng-disabled="vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.measurementType" value="V"> {{ vm.vari[0].VARIABLE }}
                         </label>
                     </div>

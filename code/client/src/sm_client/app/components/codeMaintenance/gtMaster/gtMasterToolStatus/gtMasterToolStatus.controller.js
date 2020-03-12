@@ -1,4 +1,4 @@
-// LINT_TAG 90DD76FD4FC84AC255C85112C3495719B3F459890CFE31CE958B3FA3E53769E1
+// LINT_TAG 1F9362EE6BC0355611B05A4A589900118480ADC6A89E3ADD1E883DC9B6798C70
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -72,8 +72,8 @@ class GTMasterToolStatusController extends GTMasterController {
         } );
 
         this.activate();
-        var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane); 
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane);
     }
 
     warningMessOkClick() {
@@ -596,7 +596,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "toolLimitationCode",
@@ -631,7 +632,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "60"
             },
             {
                 "id":                      "dueDate",
@@ -668,7 +670,7 @@ class GTMasterToolStatusController extends GTMasterController {
             },
             {
                 "id":                      "transOutDisplayMessage",
-                "elementType":             "textarea",
+                "elementType":             "textareaForTextSummary",
                 "displayLabelID":          "DISPLAY_THE_FOLLOWING_MESSAGE_ON_CHECK_TRANSFER_OUT",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -683,7 +685,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "isSummaryElement":        true
             }
         ];
 
