@@ -1,4 +1,4 @@
-// LINT_TAG 9E6C90B48380CF6201C18FB8529A3D1F536DE8DEA45B8DF12E94A7C0B4F30518
+// LINT_TAG 486B79BAC29A5792886742C2781066D193C325BD713BEEB79380B9B27F988B46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3156,11 +3156,11 @@ public class InterfaceToTipQaDataService {
                                 }
 
                                 copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
-                                boolean explodeBom = ((!Objects.isNull(agentOptions) &&
+                                boolean explodeBom = !Objects.isNull(agentOptions) &&
                                         agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
                                         agentOptions.explodeBOM &&
-                                        !StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator())) ||
-                                        "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
+                                        (!StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator()) ||
+                                        "T".equals(snBomLower.getTraceBySerialNumber()));
                                 if(explodeBom) {
                                     snBomLower.setLlQuantity(BigDecimal.ONE);
                                 }
@@ -3216,11 +3216,10 @@ public class InterfaceToTipQaDataService {
                             for (Map.Entry<String, SnBomLower> entry : snBomLowerObjectMap.entrySet()) {
                                 snBomLower = entry.getValue();
                                 int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
-                                if (snBomLower != null && numberOfLowerToAdd > 0 && ((!Objects.isNull(agentOptions) &&
+                                if (snBomLower != null && numberOfLowerToAdd > 0 && !Objects.isNull(agentOptions) &&
                                         agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
                                         agentOptions.explodeBOM &&
-                                        !StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator())) ||
-                                        "T".equals(snBomLower.getTraceBySerialNumber()))) {
+                                        (!StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator()) || "T".equals(snBomLower.getTraceBySerialNumber()))) {
                                     String llRefDesignator = agentOptions.explodeBOM && snBomLower.getLlRefDesignator() != null ? "N/A" : null;
                                     snBomLower.setLlRefDesignator(llRefDesignator);
                                     for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
