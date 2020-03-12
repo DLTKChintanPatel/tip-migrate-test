@@ -21,7 +21,7 @@
         <div class="col-md-2 col-sm-2">
             <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
-                <input type="number" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.dataModified()" ng-model="vm.specificInstructionRecord.specInstOrder" class="form-control">
+                <input type="number" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.dataModified()" ng-model="vm.specificInstructionRecord.specInstOrder" class="form-control">
             </div>
         </div>
     </div>

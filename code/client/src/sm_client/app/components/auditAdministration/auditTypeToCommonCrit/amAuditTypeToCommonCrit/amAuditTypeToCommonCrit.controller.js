@@ -1,4 +1,4 @@
-// LINT_TAG B17D83164474ABB6B404EB3BDDF0787997CB1F5EE21635B5DE2D8AA6C3072715
+// LINT_TAG E43226A200E20BCAB6DA2755A973A4C5860D2C90FD29F0FE03CBA89E54EAF03A
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -186,14 +186,8 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
                                 // },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
-                                    const currentCritCodes = this.amAuditTypeToCommonCritListGridData.map(crit => crit.critCode);
-                                    if (currentCritCodes.includes(value)) {
-                                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                                        angular.element('#auditTypeCritWarningModal').modal('show');
-                                    } else {
-                                        options.data.critCode = value;
-                                        self.relationDataEdited = true;
-                                    }
+                                    options.data.critCode = value;
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
@@ -369,8 +363,22 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         }
     }
 
+    showWarningMessage(messageKey) {
+        this.warningMessage = this.getVariMessage(messageKey);
+        angular.element('#auditTypeCritWarningModal').modal('show');
+    }
+
+    hasDuplicateCritCode() {
+        const currentCritCodes = this.amAuditTypeToCommonCritListGridData.map(crit => crit.critCode);
+        return (new Set(currentCritCodes)).size !== currentCritCodes.length;
+    }
+
     saveAuditTypeToCommonCritData() {
-        this.saveAuditTypeToCommonCritList([ this.currentSelectedRecord ]);
+        if (this.hasDuplicateCritCode()) {
+            this.showWarningMessage("DUPLICATE_CRITERIA_EXISTS");
+        } else {
+            this.saveAuditTypeToCommonCritList([ this.currentSelectedRecord ]);
+        }
     }
 
     saveAuditTypeToCommonCritList(criteriaList) {

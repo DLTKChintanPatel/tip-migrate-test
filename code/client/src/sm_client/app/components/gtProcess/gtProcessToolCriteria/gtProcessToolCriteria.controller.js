@@ -1,4 +1,4 @@
-// LINT_TAG 47CB3A9459976B9F21E4C7D9F9C59668836F19A89481EBDB0C58A2F0BD695FAD
+// LINT_TAG FE8B7499E1B0C40E0204DD8EC6BF3B758E2F06278EA0E130ED5BF0A0DDD94B31
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -443,6 +443,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         }
                     }
                 };
+            }
+            if (e.parentType == 'dataRow' && e.dataField == 'actionCode') {
+                e.editorOptions.maxLength = 20;
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gtToolCriteriaGridContainer, self.gtToolCriteriaGenericName);

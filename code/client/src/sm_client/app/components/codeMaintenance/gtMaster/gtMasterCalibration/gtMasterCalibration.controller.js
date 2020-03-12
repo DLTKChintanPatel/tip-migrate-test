@@ -1,4 +1,4 @@
-// LINT_TAG F54AF930D5EEEE4223252F04FB0DDC3150A7BF0876DF976A30CD7835716CE65
+// LINT_TAG C9B191E337E3A73CADBCF986B9D53626E753630EC7185AA4EA082DB24608948F
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -79,8 +79,8 @@ class GTMasterCalibrationController extends GTMasterController {
         } );
 
         this.activate();
-        var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane); 
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane);
     }
 
     warningMessOkClick() {
@@ -461,7 +461,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               "81"
             },
             {
                 "id":                      "calIntOrExt",
@@ -607,7 +608,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "30"
             },
             {
                 "id":                      "freqChangeDate",
@@ -642,7 +644,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "drilldownClickEventName": "supplierDrillDownOpen"
+                "drilldownClickEventName": "supplierDrillDownOpen",
+                "maxlength":               "30"
             },
             {
                 "id":                      "siteCode",
