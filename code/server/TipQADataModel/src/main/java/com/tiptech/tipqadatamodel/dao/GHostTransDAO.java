@@ -1,4 +1,4 @@
-// LINT_TAG 498C1876667AB1374B6BC4C9B1D0B2D088C2AF014EAAC63E12D6D1035A529D2D
+// LINT_TAG 39C94DEA1C026AB02C19CC42C6B732F37F7ADD35671C9C456CCE1A909D280F7C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -90,7 +90,7 @@ public class GHostTransDAO extends BaseDAO{
         sql.append("    AND BUSINESS_UNIT = :businessUnit \n");
         sql.append("    AND TRANSTAT = 'R' \n");
         sql.append("    AND HOST_ORGANIZATION in :hostOrganization \n");
-        sql.append("ORDER BY TRANS_ID; \n");
+        sql.append("ORDER BY TRANS_ID \n");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), GHostTrans.class);
         query.setParameter("businessUnit", businessUnit);
@@ -114,7 +114,7 @@ public class GHostTransDAO extends BaseDAO{
         sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
         sql.append(" 	AND TRANSTAT = 'R' AND HOST_ORGANIZATION IN :hostOrganization AND (QTY_ACCEPTED > 0 or QTY_SCRAP > 0) \n");
         sql.append(" ORDER BY \n");
-        sql.append(" 	TRANS_ID; \n");
+        sql.append(" 	TRANS_ID \n");
         List<String> hostOrganizationList = new ArrayList<>();
         if (hostOrganization != null) {
             hostOrganizationList = Arrays.asList(hostOrganization.split(";"));

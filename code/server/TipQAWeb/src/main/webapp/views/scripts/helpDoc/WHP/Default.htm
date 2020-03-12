@@ -21,10 +21,10 @@ var gDefaultStartTopic = "Content/A_IntroductionTopics/TIPQAHomeScreen.htm";
         </script>
     </head>
     <frameset rows="28, *" border="1" framespacing="0">
-        <frame name="mctoolbar" title="Toolbar" src="Skin/Toolbar.htm" frameborder="0" scrolling="no" longdesc="Content/SkinSupport/mctoolbar_longdesc.htm" noresize="noresize" />
+        <frame name="mctoolbar" id="toolbar" title="Toolbar" src="Skin/Toolbar.htm" frameborder="0" scrolling="no" longdesc="Content/SkinSupport/mctoolbar_longdesc.htm" noresize="noresize" />
         <frameset border="4" framespacing="2" cols="200, *">
-            <frame name="navigation" title="Navigation" src="Skin/Navigation.htm" frameborder="0" scrolling="no" onresize="frames['navigation'].SetIFrameHeight();" longdesc="Content/SkinSupport/navigation_longdesc.htm" />
-            <frame name="body" title="Topic" frameborder="1" src="Skin/Blank.htm" longdesc="Content/SkinSupport/body_longdesc.htm" />
+            <frame name="navigation" id="nav" title="Navigation" src="Skin/Navigation.htm" frameborder="0" scrolling="no" onresize="frames['navigation'].SetIFrameHeight();" longdesc="Content/SkinSupport/navigation_longdesc.htm" />
+            <frame name="body" id="blank" title="Topic" frameborder="1" src="Skin/Blank.htm" longdesc="Content/SkinSupport/body_longdesc.htm" />
         </frameset>
     </frameset>
 </html>

@@ -39,6 +39,12 @@ public class TcmInventoryRequalification extends DomainBase {
     private String businessUnit;
     private long tcmInventoryRequalificationPk;
     private long tcmInventoryPk;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date newLifeLimitExpDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date currentLifeLimitExpDate;
 
     public TcmInventoryRequalification() {
     }
@@ -161,4 +167,19 @@ public class TcmInventoryRequalification extends DomainBase {
         this.attachmentGrp = attachmentGrp;
     }
 
+    public Date getNewLifeLimitExpDate() {
+        return newLifeLimitExpDate;
+    }
+
+    public void setNewLifeLimitExpDate(Date newLifeLimitExpDate) {
+        this.newLifeLimitExpDate = newLifeLimitExpDate;
+    }
+
+    public Date getCurrentLifeLimitExpDate() {
+        return currentLifeLimitExpDate;
+    }
+
+    public void setCurrentLifeLimitExpDate(Date currentLifeLimitExpDate) {
+        this.currentLifeLimitExpDate = currentLifeLimitExpDate;
+    }
 }

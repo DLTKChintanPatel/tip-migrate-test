@@ -103,6 +103,9 @@
         <property name="storageType" type="string">
             <column name="STORAGE_TYPE" length="7"/>
         </property>
+        <property name="lifeLimitExpDate" type="timestamp">
+            <column name="LIFE_LIMIT_EXP_DATE" length="8"/>
+        </property>
     </class>
 
   <database-object>

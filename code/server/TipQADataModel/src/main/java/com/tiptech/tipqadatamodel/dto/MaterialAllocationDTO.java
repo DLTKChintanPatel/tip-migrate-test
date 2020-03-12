@@ -29,6 +29,7 @@ public class MaterialAllocationDTO {
     private Date shelfLifeExpirationDate;
     private Long remainingRoomMinutes;
     private Date shelfLifeWipExpirationDate;
+    private Date lifeLimitExpDate;
     
     //G_WORK_ORDER
     private String partNumber;
@@ -83,5 +84,6 @@ public class MaterialAllocationDTO {
         this.suppressMatAllocToHost = element[i] != null ? ((String)element[i]) : "F";
         i++;
         this.llQuantity = (BigDecimal)element[i++];
+        this.lifeLimitExpDate = (Date) element[i++];
     }
 }

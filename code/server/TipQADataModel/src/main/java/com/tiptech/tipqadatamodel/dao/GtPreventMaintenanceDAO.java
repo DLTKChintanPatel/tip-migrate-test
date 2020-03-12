@@ -1,4 +1,4 @@
-// LINT_TAG EB03A98C66FA4A3C3BFC90CCCAD54E59328FCA7D12B663E4CBC155DCA6394FAD
+// LINT_TAG 95F99BCB6E04615CD21BDDEC1E2949DFAEE0C9BDFBA3088F04D4AC2E8D45FC11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -180,16 +180,15 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
         }
     }
     
-    public Boolean deleteGtPreventMaintenance(String businessUnit, String toolNum, String pmType, long gtPmSn) {
+    public Boolean deleteGtPreventMaintenance(String businessUnit, String toolNum, String pmType) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("DELETE FROM GT_PREVENT_MAINTENANCE WHERE BUSINESS_UNIT = :businessUnit AND TOOL_NUM = :toolNum AND PM_TYPE = :pmType AND GT_PM_SN = :gtPmSn");
+        sb.append("DELETE FROM GT_PREVENT_MAINTENANCE WHERE BUSINESS_UNIT = :businessUnit AND TOOL_NUM = :toolNum AND PM_TYPE = :pmType ");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("toolNum", toolNum);
         query.setParameter("pmType", pmType);
-        query.setParameter("gtPmSn", gtPmSn);
         query.executeUpdate();
         return true;
     }

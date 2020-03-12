@@ -28,27 +28,30 @@ public class OpenWOWaitingOperationRoutingRecordResponseDTO {
     private String selected;
     private String updated;
     private long opcodeRevision;
+    private long workOrderRevision;
 
     public OpenWOWaitingOperationRoutingRecordResponseDTO() {
+        super();
     }
     
     public OpenWOWaitingOperationRoutingRecordResponseDTO(Object[] element) {
         this.workOrder = (String) element[0];
         this.partNumber = (String) element[1];
         this.routeRev = (element[2] != null)?((BigDecimal)element[2]).longValueExact() : 0;
-        this.stepOrder = (element[3] != null)?((BigDecimal)element[3]).longValueExact() : 0;
-        this.stepOrderDesc = (String)element[4];
-        this.stepOrderSub  = (element[5] != null)?((BigDecimal)element[5]).longValueExact() : 0;
-        this.businessUnit  = (String)element[6];
-        this.operationCode = (String)element[7];
-        this.launchExternalType = (String)element[8];
-        this.opControlInspection = (String)element[9];
-        this.opControlManufacturing = (String)element[10];
-        this.opControlOsp = (String)element[11];
-        this.reworkStep = (String)element[12];
-        this.selected = (String)element[13];
-        this.updated = (String)element[14];
-        this.opcodeRevision = (element[15] != null)?((BigDecimal)element[15]).longValueExact() : 0;
+        this.workOrderRevision = (element[3] != null)?((Number)element[3]).longValue() : 1L;
+        this.stepOrder = (element[4] != null)?((BigDecimal)element[4]).longValueExact() : 0;
+        this.stepOrderDesc = (String)element[5];
+        this.stepOrderSub  = (element[6] != null)?((BigDecimal)element[6]).longValueExact() : 0;
+        this.businessUnit  = (String)element[7];
+        this.operationCode = (String)element[8];
+        this.launchExternalType = (String)element[9];
+        this.opControlInspection = (String)element[10];
+        this.opControlManufacturing = (String)element[11];
+        this.opControlOsp = (String)element[12];
+        this.reworkStep = (String)element[13];
+        this.selected = (String)element[14];
+        this.updated = (String)element[15];
+        this.opcodeRevision = (element[16] != null)?((BigDecimal)element[16]).longValueExact() : 0;
     }
 
     public String getWorkOrder() {
@@ -178,6 +181,12 @@ public class OpenWOWaitingOperationRoutingRecordResponseDTO {
     public void setOpcodeRevision(long opcodeRevision) {
         this.opcodeRevision = opcodeRevision;
     }
-    
-    
+
+    public long getWorkOrderRevision() {
+        return workOrderRevision;
+    }
+
+    public void setWorkOrderRevision(long workOrderRevision) {
+        this.workOrderRevision = workOrderRevision;
+    }
 }

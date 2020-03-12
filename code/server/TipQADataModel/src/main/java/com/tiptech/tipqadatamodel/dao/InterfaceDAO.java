@@ -1,4 +1,4 @@
-// LINT_TAG 30299BBF87522D78778E9FB130E5EC63973D4493B44723107324E68D2126EC2
+// LINT_TAG E24A2156890F1C01B81BABA67ABC5B3A30CB3502C682BF6C592DD3EABAC56583
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import java.util.Arrays;
 import javax.persistence.TemporalType;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -1019,9 +1020,17 @@ public class InterfaceDAO {
                 predicates.add(root.get("transtat").in(excludedStatuses).not());
             }
         }
+
         if(moduleCode != null) {
-            predicates.add(builder.in(root.get("moduleCode")).value(moduleCode));
+            if (moduleCode.contains(";")) {
+                List<String> moduleCodeList = new ArrayList<>();
+                moduleCodeList = Arrays.asList(moduleCode.split(";"));
+                predicates.add(builder.in(root.get("moduleCode")).value(moduleCodeList));
+            } else {
+                predicates.add(builder.in(root.get("moduleCode")).value(moduleCode));
+            }
         }
+
         predicates.add(builder.in(root.get(businessUnitField)).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<T> response = session.createQuery(criteria).list();

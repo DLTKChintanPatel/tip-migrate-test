@@ -1,4 +1,4 @@
-// LINT_TAG 2D2811F3F474AD5AE33551D7F6CC944044522FCB7FAEC2BD0E046253197AB390
+// LINT_TAG C0ABEC764A852156C5974BC16568572126999E03668C32F1D9390F52D0A523D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,27 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ImSetupResponseDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryGetMaxContainerDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryValidatePoResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TcmLabelDTO;
-import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
@@ -292,8 +272,8 @@ public class TCMInventoryMasterController {
     }
     
     @RequestMapping(value = "tcm/requalification", method = RequestMethod.PUT)
-    public BaseDTO requalifyInventory(@RequestBody TcmRequalificationRequestDTO request) throws Throwable {
-        BaseDTO response = new BaseDTO();
+    public TcmReQualificationResponseDTO requalifyInventory(@RequestBody TcmRequalificationRequestDTO request) throws Throwable {
+        TcmReQualificationResponseDTO response = new TcmReQualificationResponseDTO();
         try {
             if(request != null && request.validate()) {
                 tcmInventoryMasterService.requalifyInventory(request);
@@ -450,6 +430,4 @@ public class TCMInventoryMasterController {
         }
         return response;
     }
-    
-    
 }

@@ -19,6 +19,9 @@ public class RITransactListRequestDTO extends RequestDTO {
     boolean serialOnly;
     private boolean deleteMissing;
 
+    //For Skip RI
+    private Boolean userAcceptedAllWarnings;
+
     public RITransactListRequestDTO() {
     }
 
@@ -68,6 +71,14 @@ public class RITransactListRequestDTO extends RequestDTO {
 
     public void setDeleteMissing(boolean deleteMissing) {
         this.deleteMissing = deleteMissing;
+    }
+
+    public Boolean getUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(Boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
     }
 
     @Override
