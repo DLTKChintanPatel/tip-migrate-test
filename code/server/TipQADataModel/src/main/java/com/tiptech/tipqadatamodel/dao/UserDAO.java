@@ -1,4 +1,4 @@
-// LINT_TAG 6857F769D07DD0E5D1A3ED9DC48878D40DADD4A8F9503FA79B47F1E5428AEAEE
+// LINT_TAG 9EF4E3C8447F6700C863D2857E6DDA849DB106EC8BB1E8D6E95B9B15F90CBA5B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.chilkatsoft.CkGlobal;
@@ -443,6 +443,7 @@ public class UserDAO extends BaseDAO {
             loginid.setLoginId(item.getLoginid());
             loginid.setFirstName(item.getFirstname());
             loginid.setLastName(item.getLastname());
+            loginid.setEmail(item.getEmail());
             response.add(loginid);
         });
         return response;

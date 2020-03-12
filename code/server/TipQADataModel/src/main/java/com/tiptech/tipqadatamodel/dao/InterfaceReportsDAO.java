@@ -1,4 +1,4 @@
-// LINT_TAG F5E7DC2A4959AF86EA2AE8156CCC1D51D932610E6737651F3B26365CB26801B
+// LINT_TAG AC3AEEC15DBB0888180096398266C54CF188B27079BC98B4B0885657F1187690
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiWarningReportDTO;
+import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
@@ -144,8 +145,10 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
                     emailRecipients.add(email);
                 }
             }
+
+            TEmailOptions emailOptions = getEmailOptions(agentDetail.getBusinessUnit());
             
-            response = InterfaceReportsMailDAO.sendMail(jasperPrint, emailRecipients, dateUtils.getCurrentDBDate());
+            response = InterfaceReportsMailDAO.sendMail(jasperPrint, emailRecipients, dateUtils.getCurrentDBDate(), emailOptions);
             
         } catch (Exception ex) {
             ex.printStackTrace();
@@ -315,6 +318,15 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
 
         List<Object[]> poDetailList = query.list();
         return poDetailList;
+    }
+
+    private TEmailOptions getEmailOptions(String businessUnit) throws Exception {
+        AgentInfoDTO agentInfo = interfaceDao.getAgentInfo(businessUnit, "CRONS", "EMAIL", "CRONS");
+        TEmailOptions emailOptions = new TEmailOptions();
+        if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+        }
+        return emailOptions;
     }
 
 }
