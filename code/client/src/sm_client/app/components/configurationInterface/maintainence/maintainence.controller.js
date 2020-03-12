@@ -1,4 +1,4 @@
-// LINT_TAG FA861AB5C696CCC119A966BE8B1CAB9CEFC37404573281D1E5DD875DE54FF2E5
+// LINT_TAG E423BC6455EA7DD83186E23B62D2C409835EA97A9A6E30473312B99FB3D4F152
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -156,6 +156,9 @@ class maintainenceController extends configurationInterface {
             case "Personnel":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPersonnelData ? agentGridData.stgPersonnelData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPersonnelBumData ? agentGridData.stgPersonnelBumData : [];
+                if (this.queryData.mrpType === "TIPQA") {
+                    this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgPersonnelBumJobData ? agentGridData.stgPersonnelBumJobData : [];
+                }
                 break;
             case "POLine":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPoLineItemData ? agentGridData.stgPoLineItemData : [];
@@ -488,6 +491,15 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].PERSONNEL_BUM;
+                if (this.queryData.mrpType === "TIPQA") {
+                    agent = {
+                        "grid": "personnelBumJob"
+                    };
+                    this.agentGrids.push(agent);
+                    this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                    this.arrayOfGridColumns[agent.grid] = [];
+                    this.gridLabel[agent.grid] = this.vari[0].PERSONNEL_BUM_JOB;
+                }
                 break;
             case "POLine":
                 agent = {
@@ -863,6 +875,9 @@ class maintainenceController extends configurationInterface {
             case "Personnel":
                 saveRequest.stgPersonnelData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgPersonnelBumData = toBeSavedOrUpdatedRows[1];
+                if (this.queryData.mrpType === "TIPQA") {
+                    saveRequest.stgPersonnelBumJobData = toBeSavedOrUpdatedRows[2];
+                }
                 break;
             case "POLine":
                 saveRequest.stgPoLineItemData = toBeSavedOrUpdatedRows[0];
