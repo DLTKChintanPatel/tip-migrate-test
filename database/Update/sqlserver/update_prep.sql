@@ -83,3 +83,69 @@ BEGIN
     END
 END
 GO
+
+--
+-- function to determine if table already exists
+--
+IF EXISTS (select * from sysobjects where name = 'tableExists')
+  DROP FUNCTION tableExists;
+GO
+
+create function tableExists ( @tname nvarchar(30) )
+returns int
+as
+begin
+	declare @tid int;
+	declare @retval int;
+	select @tid = object_id from sys.tables where name = @tname;
+	if  @tid is not null 
+		set @retval = 1;
+	else
+		set @retval = 0;
+	return @retval
+end
+go
+
+--
+-- function to determine if column already exists in table
+--
+IF EXISTS (select * from sysobjects where name = 'columnExists')
+  DROP FUNCTION columnExists;
+GO
+
+create function columnExists ( @tname nvarchar(30), @cname nvarchar(30) )
+returns int
+as
+begin
+	declare @tid int;
+	declare @cnt int;
+	select @tid = object_id from sys.tables where name = @tname;
+	if  @tid is not null 
+		select @cnt = count(1) from sys.columns where object_id = @tid and name = @cname;
+	else
+		set @cnt = -1;
+	return @cnt;
+end
+go
+
+--
+-- function to determing if index already exists on table
+--
+IF EXISTS (select * from sysobjects where name = 'indexExists')
+  DROP FUNCTION indexExists;
+GO
+
+create function indexExists (  @tname nvarchar(30), @iname nvarchar(30) )
+returns int
+as
+begin
+declare @tid int;
+	declare @cnt int;
+	select @tid = object_id from sys.tables where name = @tname;
+	if  @tid is not null 
+		select @cnt = count(1) from sys.indexes where object_id = @tid and name = @iname;
+	else
+		set @cnt = -1;
+	return @cnt;
+end
+go
