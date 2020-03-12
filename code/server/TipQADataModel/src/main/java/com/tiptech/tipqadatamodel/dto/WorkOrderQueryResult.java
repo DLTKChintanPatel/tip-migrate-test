@@ -115,6 +115,10 @@ public class WorkOrderQueryResult extends BaseDTO{
     @Getter
     @Setter
     private String wOPlanningApprovalType;
+
+    @Getter
+    @Setter
+    private long workOrderRevision;
     
     //GItemMaster
     private String proprietary;
