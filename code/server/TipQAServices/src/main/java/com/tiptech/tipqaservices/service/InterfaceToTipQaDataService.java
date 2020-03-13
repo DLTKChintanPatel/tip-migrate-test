@@ -1,4 +1,4 @@
-// LINT_TAG 8EAA2B479507FC77EBC6113501125287B429B0A6590541101672E0109B7B8A72
+// LINT_TAG 3907175612C7896141C8BBAE0757BE0E1914AE852C361B88B4653495B74003
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6075,7 +6075,7 @@ public class InterfaceToTipQaDataService {
                 } else {
                     riRecord.setRStatus("A");
                 }
-                if(stgReceiverStock.getQtyStocked() == 0){
+                if ((BigDecimal.ZERO).compareTo(stgReceiverStock.getQtyStocked()) == 0){
                     errorMessage = "IRT-10 Stock Quantity is zero (RECEIVER_NUM: "+ stgReceiverStock.getReceiverNum() + ")";
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
                     saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
@@ -6117,12 +6117,12 @@ public class InterfaceToTipQaDataService {
     
     private boolean setQtyStockToRiRecord(RiRecord riRecord, StgReceiverStock stgReceiverStock, AgentInfoDTO agentInfo, long logId, String errorMessage, List<AgentLogDTO> logs) {
         boolean response = true;
-        long riQtyStocked = (riRecord.getQtyStocked() != null) ? riRecord.getQtyStocked().longValue() : 0;
-        long updatedRiQtyStocked;
+        BigDecimal riQtyStocked = (riRecord.getQtyStocked() != null) ? riRecord.getQtyStocked() : BigDecimal.ZERO;
+        BigDecimal updatedRiQtyStocked;
         if("I".equals(riRecord.getRStatus())){
-            updatedRiQtyStocked = riQtyStocked - stgReceiverStock.getQtyStocked();
-            if(updatedRiQtyStocked >= 0){
-                riRecord.setQtyStocked(BigDecimal.valueOf(updatedRiQtyStocked));
+            updatedRiQtyStocked = riQtyStocked.subtract(stgReceiverStock.getQtyStocked());
+            if(updatedRiQtyStocked.compareTo(BigDecimal.ZERO) >= 0) {
+                riRecord.setQtyStocked(updatedRiQtyStocked);
             } else {
                 errorMessage = "IRT-11 Quantity in Stock can not be less than zero (RECEIVER_NUM: " + stgReceiverStock.getReceiverNum() + ")";
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
@@ -6135,11 +6135,11 @@ public class InterfaceToTipQaDataService {
                 }
             }
         } else if("A".equals(riRecord.getRStatus())){
-            long riQtyAccepted = (riRecord.getQtyAccepted() != null) ? riRecord.getQtyAccepted().longValue() : 0;
-            if(riQtyAccepted > 0){
-                if(riQtyAccepted >= riQtyStocked + stgReceiverStock.getQtyStocked()){
-                    updatedRiQtyStocked = riQtyStocked + stgReceiverStock.getQtyStocked();
-                    riRecord.setQtyStocked(BigDecimal.valueOf(updatedRiQtyStocked));
+            BigDecimal riQtyAccepted = (riRecord.getQtyAccepted() != null) ? riRecord.getQtyAccepted() : BigDecimal.ZERO;
+            if(riQtyAccepted.compareTo(BigDecimal.ZERO) > 0){
+                updatedRiQtyStocked = riQtyStocked.add(stgReceiverStock.getQtyStocked());
+                if(riQtyAccepted.compareTo(updatedRiQtyStocked) >= 0) {
+                    riRecord.setQtyStocked(updatedRiQtyStocked);
                 } else {
                     errorMessage = "IRT-12 Quantity in Stock can not be greater than Accepted Quantity (RECEIVER_NUM: " + stgReceiverStock.getReceiverNum() + ")";
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
