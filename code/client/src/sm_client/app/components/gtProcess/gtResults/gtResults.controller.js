@@ -318,6 +318,38 @@ class GtResultsController extends GtProcessController {
         }
         return isReadOnly;
     }
+
+    navigateToNcRecordForCal() {
+        if (this.getUserCanViewPage(this, this.userData.menuAccessMap.NCfrmNcProcess65)) {
+            if (this.currentCalibRec.ncNumber) {
+                let ncsn = this.getSnFromNumber(this.currentCalibRec.ncNumber);
+                if (ncsn) {
+                    this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });
+                }
+            }
+        } else {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC;
+            angular.element( '#gtCalibResultsWarningModal' ).modal( 'show' );
+        }
+    }
+
+    navigateToNcRecordForPm() {
+        if (this.getUserCanViewPage(this, this.userData.menuAccessMap.NCfrmNcProcess65)) {
+            if (this.currentPrevMaintRec.ncNumber) {
+                let ncsn = this.getSnFromNumber(this.currentPrevMaintRec.ncNumber);
+                if (ncsn) {
+                    this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });
+                }
+            }
+        } else {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC;
+            angular.element( '#gtPrevMaintResultsWarningModal' ).modal( 'show' );
+        }
+    }
+
+    getUserCanViewPage ( thisScope, normalTab ) {
+        return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
+    }
 }
 
 export default GtResultsController;
