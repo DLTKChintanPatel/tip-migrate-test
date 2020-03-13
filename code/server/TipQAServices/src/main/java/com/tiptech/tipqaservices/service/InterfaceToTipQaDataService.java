@@ -1,4 +1,4 @@
-// LINT_TAG 6EFD234F820572E000485EC018425A8A6E5CA43B9A979E9D34902487D36D7EE3
+// LINT_TAG CDFB63CD34E3C56307CCC68B7454AD0A6FA592053B9BE3AC26E4F380C4C52280
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5864,12 +5864,13 @@ public class InterfaceToTipQaDataService {
 
     private void updateTmJobCode(String jobCode, String businessUnit) throws Exception {
         TmJobCode tmJobCode = trainingManagementDAO.getTmJobCode(jobCode, businessUnit);
-        if(tmJobCode == null) {
-            tmJobCode = new TmJobCode();
-            tmJobCode.setJobCode(jobCode);
-            tmJobCode.setRStatus("A");
-            tmJobCode.setBusinessUnit(businessUnit);
+        if(tmJobCode != null) {
+            return;
         }
+        tmJobCode = new TmJobCode();
+        tmJobCode.setJobCode(jobCode);
+        tmJobCode.setRStatus("A");
+        tmJobCode.setBusinessUnit(businessUnit);
         tmJobCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         tmJobCode.setDateRevised(dateUtils.getCurrentDBDate());
         trainingManagementDAO.saveUpdateObject(tmJobCode);
