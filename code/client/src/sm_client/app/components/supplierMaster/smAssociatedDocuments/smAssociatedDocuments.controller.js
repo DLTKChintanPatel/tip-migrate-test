@@ -1,4 +1,4 @@
-// LINT_TAG 38B60C2FA2DEA2FA2DD49D9026490EEC50C6C029505FEE741A54139392E39C04
+// LINT_TAG AE1CD14FBA2EA4671B8B0B66DFC8D84F887BB508B83D2C81E4A902F0FCFB7134
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -896,12 +896,14 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
         if ( this.fileRef.length > 0 ) {
             this.disableSubmitBtn = false;
+            let preparedFilePromises = [];
             Array.prototype.forEach.call( this.fileRef, fileObj => {
-                self.preparedFile( fileObj );
-            } );
-            self.fileCheckDone();
-            // self.smDocumentsSubmittalGridData = this.attachedDocuments;
-            // self.smDocumentsSubmittalGridConfig = self.getDocumentsSubmittalListGridConfig();
+                let preparedFilePromise = self.preparedFile( fileObj );
+                preparedFilePromises.push(preparedFilePromise);
+            });
+            Promise.all( preparedFilePromises ).then(() => {
+                self.fileCheckDone();
+            });
         }
     }
 
@@ -936,6 +938,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         attachmentUploadDTO.documentRevision = "";
         attachmentUploadDTO.dmReferenceDoc = "";
 
+        /*
         //converting Base64
         var reader = new FileReader();
         let self_ = this;
@@ -952,6 +955,28 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
         reader.readAsArrayBuffer( fileInfo );
         this.attachedDocuments.push( attachmentUploadDTO );
+        */
+        var item = fileInfo; // item is a file
+        var BYTES_PER_CHUNK = 1000 * 1024;
+        var start = 0;
+        var temp_end = start + BYTES_PER_CHUNK;
+        var end = parseInt(item.size);
+        if (temp_end > end) {
+            temp_end = end;
+        }
+        var content = ''; // to be filled by the content of the file
+        var uploading_file = item;
+        let self = this;
+        let defer = $.Deferred();
+        let promise = defer.promise();
+        let uploadDefer = $.Deferred();
+
+        self.upload(start, end, temp_end, content, uploading_file, uploadDefer).then(content => {
+            attachmentUploadDTO.document = window.btoa( content );
+            self.attachedDocuments.push( attachmentUploadDTO );
+            defer.resolve(true);
+        });
+        return promise;
     }
 
     submitAttachedDocs () {

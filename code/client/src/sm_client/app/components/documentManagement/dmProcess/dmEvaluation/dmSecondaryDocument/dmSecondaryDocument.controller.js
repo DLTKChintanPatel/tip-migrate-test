@@ -1,4 +1,4 @@
-// LINT_TAG 7E65482088BA2C1CAF40F875152BC7372441EE08B5218C14DFFB305443DA6AA2
+// LINT_TAG E9795996FC73BDF11E3108F22BD58E559E533AF85FD897295B9E40E980DE126E
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -103,7 +103,30 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         attachmentUploadDTO.filename = fileInfo.name;
         attachmentUploadDTO.businessUnit = this.userData.businessUnit;
         attachmentUploadDTO.documentStoredAs = "P";
+
+        var item = fileInfo; // item is a file
+        var BYTES_PER_CHUNK = 1000 * 1024;
+        var start = 0;
+        var temp_end = start + BYTES_PER_CHUNK;
+        var end = parseInt(item.size);
+        if (temp_end > end) {
+            temp_end = end;
+        }
+        var content = ''; // to be filled by the content of the file
+        var uploading_file = item;
         let self = this;
+        let defer = $.Deferred();
+        let promise = defer.promise();
+        let uploadDefer = $.Deferred();
+
+        self.upload(start, end, temp_end, content, uploading_file, uploadDefer).then(content => {
+            attachmentUploadDTO.document = window.btoa( content );
+            self.insertReqDto = attachmentUploadDTO;
+            self.insertSecondary(true);
+            defer.resolve(true);
+        });
+
+        /*let self = this;
         //converting Base64
         var reader = new FileReader();
         reader.onload = (function (evt) {
@@ -119,11 +142,13 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         });
         reader.readAsArrayBuffer(fileInfo);
         // this.documentNames.push(attachmentUploadDTO.filename);
+        */
+        return promise;
     }
 
     selectFilesForInsert() {
         this.attachedDocuments = [];
-        this.documentNames = [];
+        //this.documentNames = [];
         let self = this;
         // if ( this.checkInFileChooser == null ) {
         this.checkInFileChooser = document.createElement("INPUT");
