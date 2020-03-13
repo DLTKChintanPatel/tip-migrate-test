@@ -9775,4 +9775,5 @@ TOTAL_QTY_TO_TRANSACT = Total Quantity to Transact
 SELECTED_PN_TO_BE_UPDATED_IS_TRACEABLE_BY_IIN = The selected Part Number to be updated is Traceable by "Inventory Item Number" Please enter a valid "Inventory Item Number"
 RESTRICT_ACCESS_AUDIT_TRAIL = Restrict Access to Audit Trails
 RESTRICT_ACCESS_LABEL_PRINT = Restrict Access to Label Printing
-QUNATITY_ACCEPTED_MUST_BE_GREATER_THEN_OR_EQUAL_TO_STOCKED_QUANTITIES = Qunatity Accepted must be greater then or equal to Stocked Quantities
+QUNATITY_ACCEPTED_MUST_BE_GREATER_THEN_OR_EQUAL_TO_STOCKED_QUANTITIES = Quantity Accepted must be greater then or equal to Stocked Quantities
+WO_IS_NOT_SERIALIZED = Work Order is not Serialized
