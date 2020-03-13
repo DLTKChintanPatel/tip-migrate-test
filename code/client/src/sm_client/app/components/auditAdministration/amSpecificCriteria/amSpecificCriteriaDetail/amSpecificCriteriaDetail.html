@@ -70,7 +70,7 @@
             <input type="text" ng-model="vm.critRecord.critRev" ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}" tabindex="32003" readonly name="none" autocomplete="off"/>                
         </div>
         <div class="col-sm-3">
-            <button class="btn btn-primary" style="margin-top:19px" ng-click="vm.openAmSpecificCriteriaHistory()">{{ vm.vari[0].VIEW_HISTORY }}</button>
+            <button class="btn btn-primary" style="margin-top:19px" ng-click="vm.openAmSpecificCriteriaHistory()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{ vm.vari[0].VIEW_HISTORY }}</button>
         </div>
     </div>
     

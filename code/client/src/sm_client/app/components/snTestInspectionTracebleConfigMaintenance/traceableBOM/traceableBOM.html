@@ -97,6 +97,7 @@
                     <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" title="{{vm.vari[0].AUDIT_TRAIL}}" 
                         ng-click="vm.openAuditTrailModal()"
                         ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.recordEdited"
+                        ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'"
                     >
                         {{vm.vari[0].AUDIT_TRAIL}}
                     </button>
