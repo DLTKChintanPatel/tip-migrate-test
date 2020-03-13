@@ -1,4 +1,4 @@
-// LINT_TAG E317BD05168EE4025AE4E82B91FF3BC29E9CE26E2D5F724363DFB50464B97DFF
+// LINT_TAG EA81BA772C3F9260FDFA2B8907A0B5C33C1B06FE8EB11273DCC3B5283E598072
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,11 +45,12 @@ public class AcSecurityGroupDTO implements Serializable {
     private String allowQueryLbuCodeMaint;
     private String allowModifyAltOperation;
     private String limitUserToCurrOp;
-    private String restrictAcAuditTrail;
-    private String restrictAcLabelPrint;
+
     // from the EXT class
     private String performSkillOverride;
     private String allowAccessSupplierAudit;
+    private String restrictAcAuditTrail;
+    private String restrictAcLabelPrint;
 
     public AcSecurityGroupDTO() {
     }
