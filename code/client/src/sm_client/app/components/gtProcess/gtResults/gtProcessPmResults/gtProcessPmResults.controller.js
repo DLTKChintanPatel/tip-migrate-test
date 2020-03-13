@@ -565,13 +565,15 @@ class GtProcessPmResultsController extends GtResultController {
 
         },
         {
-            "id":             "ncNumber",
-            "elementType":    "input",
-            "displayLabelID": "NC_NUMBER",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSourceName": "currentPrevMaintRec",
-            "bindValue":      "ncNumber",
+            "id":                    "ncNumber",
+            "elementType":           "input",
+            "displayLabelID":        "NC_NUMBER",
+            "isVisible":             true,
+            "isReadOnly":            true,
+            "dataSourceName":        "currentPrevMaintRec",
+            "bindValue":             "ncNumber",
+            "externalLinkEventName": "navigateToNcRecordForPm",
+            "showSearch":            false,
         },
         {
             "id":             "ncStatus",

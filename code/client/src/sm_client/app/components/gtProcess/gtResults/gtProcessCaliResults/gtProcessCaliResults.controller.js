@@ -550,14 +550,16 @@ class GtProcessCaliResultsController extends GtResultController {
 
         },
         {
-            "id":             "ncNumber",
-            "elementType":    "input",
-            "displayLabelID": "NC_NUMBER",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSourceName": "currentCalibRec",
-            "bindValue":      "ncNumber",
-            "maxlength":      "10"
+            "id":                    "ncNumber",
+            "elementType":           "input",
+            "displayLabelID":        "NC_NUMBER",
+            "isVisible":             true,
+            "isReadOnly":            true,
+            "dataSourceName":        "currentCalibRec",
+            "bindValue":             "ncNumber",
+            "maxlength":             "10",
+            "externalLinkEventName": "navigateToNcRecordForCal",
+            "showSearch":            false,
         },
         {
             "id":             "ncStatus",
