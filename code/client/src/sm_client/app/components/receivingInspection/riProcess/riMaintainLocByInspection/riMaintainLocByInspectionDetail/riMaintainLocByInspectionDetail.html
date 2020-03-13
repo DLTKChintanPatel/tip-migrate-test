@@ -55,7 +55,7 @@
                 </div>
                 <div class="col-md-4 col-sm-4 has-feedback">
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="locationMRUList" ng-model="vm.domain.currentSelectedRecord.location" ng-change="vm.dataChanged()" ng-disabled="vm.domain.readOnly" capitalize="true" name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" list="locationMRUList" ng-model="vm.domain.currentSelectedRecord.location" ng-change="vm.dataChanged()" ng-disabled="vm.domain.readOnly" capitalize="true" name="none" autocomplete="off" maxlength="60"/>
                         <span ng-click="vm.openLocationFindForm()" ng-hide="vm.domain.readOnly" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -71,7 +71,7 @@
                 </div>
                 <div class="col-md-4 col-sm-4 has-feedback">
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="warehouseMRUList" ng-model="vm.domain.currentSelectedRecord.warehouse" ng-change="vm.dataChanged()" ng-disabled="vm.domain.readOnly" capitalize="true" name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" list="warehouseMRUList" ng-model="vm.domain.currentSelectedRecord.warehouse" ng-change="vm.dataChanged()" ng-disabled="vm.domain.readOnly" capitalize="true" name="none" autocomplete="off" maxlength="8"/>
                         <span ng-click="vm.openWarehouseFindForm()" ng-hide="vm.domain.readOnly" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

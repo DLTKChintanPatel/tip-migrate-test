@@ -36,10 +36,10 @@
                     <button type="button" ng-click="vm.addStandardRemarks()" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" class="btn btn-primary " ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px; font-size:12px" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)"><div class="fixed-length" style="width: 135px; font-size:12px">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'"><div class="fixed-length" style="width: 135px; font-size:12px">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length" style="width: 125px; font-size:12px">{{vm.vari[0].PRINT_LABEL}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcLabelPrint === 'T'" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length" style="width: 125px; font-size:12px">{{vm.vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}" ng-click="vm.openIpNcHistory()"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
@@ -132,13 +132,13 @@
                     <button type="button" class="btn btn-primary " ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"ng-disabled="!vm.canEditIP() || (vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion) || vm.domain.inspectDetails.ipRec.inspStatus == 'C'"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="!vm.canEditIP() || !vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcLabelPrint === 'T'" ng-disabled="!vm.canEditIP() || !vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
                     <button type="button" class="btn btn-primary " ng-click="vm.openIpNcHistory()" ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
-                    <button type="button" class="btn btn-primary " ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"><div class="fixed-length">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'"><div class="fixed-length">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
                 </div>
                 <div class="col-xs-12">
                         <div class="col-xs-12" style="padding-top:10px">

@@ -50,6 +50,18 @@
                             <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_ACCESS_TO_SUPPLIER_AUDIT}}</label>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAcAuditTrail"/>
+                            <label>{{vm.vari[0].RESTRICT_ACCESS_AUDIT_TRAIL}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAcLabelPrint"/>
+                            <label>{{vm.vari[0].RESTRICT_ACCESS_LABEL_PRINT}}</label>
+                        </div>
+                    </div>
                 </fieldset>
             </div>
         </div>

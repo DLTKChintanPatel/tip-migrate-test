@@ -38,7 +38,7 @@
                 </div>
             </div>
             <div class="col-sm-4 pull-right">
-                <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected() || vm.isPrintDisabled">
+                <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected() || vm.isPrintDisabled" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcLabelPrint === 'T'">
                     {{vm.vari[0].PRINT}}
                 </button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
@@ -1502,20 +1502,6 @@
     </div>
 </div>
 
-<!-- Yes No warning model -->
-<div class="modal2" id="warningMessageShopFloorYesNoModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessageYesNo}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clickNo()" ng-attr-title="{{vm.vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickYes()" ng-attr-title="{{vm.vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
 <!-- Yes No warning model for serial validation -->
 <div class="modal3" id="serialValidationYesNoModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">

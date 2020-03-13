@@ -1,4 +1,4 @@
-// LINT_TAG C055F57CF0632A691C8C7906670F16B4138A72DBE4999DED987C754E6FED5ABF
+// LINT_TAG 859AB7FC7C5F657827C1E09CD508B8502CE812CFEE861F516CB08A7D65077D9A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3695,10 +3695,27 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element("#warningModalParent").modal("show");
             } else {
                 if (data.data.isWorkOrderComplete == true) {
-                    this.workOrderCompletionParams = angular.copy(params);
-                    this.warningMessageYesNo = this.vari[0].ALL_OPERATIONS_ARE_NOW_COMPLETE_DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE;
-                    this.warningModalClickYes = this.workOrderCompleteFunction;
-                    angular.element('#warningMessageShopFloorYesNoModal').modal('show');
+                    let woParams = {
+                        "orderNum":     this.domain.selectedWorkOrderData.workOrder,
+                        "businessUnit": this.domain.selectedWorkOrderData.businessUnit
+                    };
+                    this.dataService.woCloseValidation(woParams).then(result => {
+                        log.info("woCloseValidation: ", result);
+                        let data = result.data;
+                        if (data.canClose == "Y") {
+                            this.domain.messageDialogBoxService.show("ALL_OPERATIONS_ARE_NOW_COMPLETE_DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                .then( response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        this.workOrderCompleteFunction(params);
+                                    }
+                                });
+                        } else {
+                            log.info("woCloseValidation: " + data.message);
+                            data.results.forEach( (line) => {
+                                log.info(line);
+                            });
+                        }
+                    });
                 } else {
                     this.setWorkOrderToWIPIfStatusIsREL();
                 }
@@ -3719,16 +3736,15 @@ class ShopFloorExecutionController extends ComponentController {
         this.warningModalClickYes();
     }
 
-    workOrderCompleteFunction() {
-        this.dataService.completeWorkOrderAfterCompeteAllWoSteps(this.workOrderCompletionParams).then(result => result.data)
-            .then(data => {
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#notWitnessedSnPrev').modal('show');
-                } else {
-                    this.domain.selectedWorkOrderData.workOrderStatus = 'CLS';
-                }
-            });
+    workOrderCompleteFunction(params) {
+        this.dataService.completeWorkOrderAfterCompeteAllWoSteps(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#notWitnessedSnPrev').modal('show');
+            } else {
+                this.domain.selectedWorkOrderData.workOrderStatus = 'CLS';
+            }
+        });
     }
 
     validateCompletionQty(completionQty) {
@@ -5687,7 +5703,7 @@ class ShopFloorExecutionController extends ComponentController {
             "partNumber":   this.domain.selectedWorkOrderData.partNumber,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getItemMaster(params).then(result => result.data)
+        return this.dataService.getItemMaster(params).then(result => result.data)
             .then(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -8680,7 +8696,7 @@ class ShopFloorExecutionController extends ComponentController {
         return serialNumbers;
     }
 
-    calculateTransaction () {
+    calculateTransaction() {
         let serialNumbers = this.getSelectedUlSerialNumbers();
         this.transactMaterialPartQuantity =
             serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
@@ -8721,7 +8737,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.createTransactOutBoundRecord();
         } else {
             if ((!this.isNullOrEmpty(lowerRecord.lotCode))
-                && (!this.isNullOrEmpty(this.currentSelectedTransactionModalRecord.lotNumber))
+                 && (!this.isNullOrEmpty(this.currentSelectedTransactionModalRecord.lotNumber))
                 && (lowerRecord.lotCode != this.currentSelectedTransactionModalRecord.lotNumber)) {
                 let originallowerRecord = angular.copy(lowerRecord);
                 originallowerRecord.issuedQuantity = this.transactMaterialPartQuantity;
@@ -8776,7 +8792,7 @@ class ShopFloorExecutionController extends ComponentController {
         lowerRecord.isModified = true;
     }
 
-    transactMaterialModalClickTransact () {
+    transactMaterialModalClickTransact() {
         if (this.currentSelectedTransactionModalRecord) {
             let params = {
                 "partNumber":   this.currentLowerRecord.llPartNumber,

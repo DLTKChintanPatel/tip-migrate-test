@@ -32,7 +32,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canAudit()" ng-click="vm.openAuditHistory()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canAudit()" ng-click="vm.openAuditHistory()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">
                     <i class="fa fa-history noMargin"></i>
                 </button>
             </div>

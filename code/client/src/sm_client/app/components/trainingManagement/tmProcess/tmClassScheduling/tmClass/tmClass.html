@@ -105,7 +105,7 @@
                     <div class="row">
                         <div class="col-md-6 col-sm-8 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTRUCTOR_ID}}">{{vm.vari[0].INSTRUCTOR_ID}}</label>
-                            <input type="text" maxlength="40" class="form-control" ng-model="vm.record.instructorId"
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.instructorId"
                                 ng-change="vm.domain.recordIsEdited()" capitalize="true" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                             <span ng-click="!vm.isScreenReadOnly() && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>

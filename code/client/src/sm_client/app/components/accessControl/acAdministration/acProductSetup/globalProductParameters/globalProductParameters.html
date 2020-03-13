@@ -19,7 +19,7 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].HISTORY}}" ng-if="!vm.domain.historyVisible" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.showHistory()">{{vm.vari[0].HISTORY}}</button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].HISTORY}}" ng-if="!vm.domain.historyVisible" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.showHistory()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{vm.vari[0].HISTORY}}</button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].CURRENT}}" ng-if="vm.domain.historyVisible" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.showCurrent()">{{vm.vari[0].CURRENT}}</button>
                 <button class="btn" title="Beginning" ng-if="vm.domain.historyVisible" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" ng-if="vm.domain.historyVisible" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>

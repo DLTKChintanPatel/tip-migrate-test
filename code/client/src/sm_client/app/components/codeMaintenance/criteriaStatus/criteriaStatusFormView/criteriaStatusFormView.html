@@ -114,7 +114,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right"><label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label></div>
                     <div class="col-sm-3"><input type="text" class="form-control" ng-model="vm.record.revision" ng-change="vm.dataModified()" readonly name="none" autocomplete="off"/></div>
-                    <button class="btn btn-primary" title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail()">{{ vm.vari[0].AUDIT_TRAIL}}</i></button>
+                    <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail()">{{ vm.vari[0].AUDIT_TRAIL}}</i></button>
                 </div>
             </fieldset>
         </div>

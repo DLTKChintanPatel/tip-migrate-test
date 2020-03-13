@@ -1,7 +1,8 @@
-// LINT_TAG 4AC2F0EF6B8D9FAE9452BA84E98F25F52D9112AD83D2F4695F23EC0EF8E8DAF5
+// LINT_TAG 23D5DEAA3940DF3B69443A8C8EC52C0485A8A1AA181F933B57A15F46DA197136
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../trainingManagement.controller';
+import lodash from 'lodash';
 
 class TmSetupController extends TrainingManagementController {
     constructor(tmsetupservice, dataService, $state, tmsetupdomain, $stateParams, $q, $scope) {
@@ -237,6 +238,17 @@ class TmSetupController extends TrainingManagementController {
         if (this.domain.currentSelectedRecord) {
             this.domain.currentSelectedRecord.revisionDateString = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
         }
+    }
+
+    validateNumberLen(field) {
+        if (field == 'Escalation' && lodash.get(this, "domain.currentSelectedRecord.escOverdue", null)) {
+            if (this.domain.currentSelectedRecord.escOverdue > 99999) {
+                this.domain.currentSelectedRecord.escOverdue = 99999;
+            } else if (this.domain.currentSelectedRecord.escOverdue < -99999) {
+                this.domain.currentSelectedRecord.escOverdue = -99999;
+            }
+        }
+        this.dataChanged();
     }
 }
 

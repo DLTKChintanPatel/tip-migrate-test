@@ -25,7 +25,7 @@
         <button class="btn" ng-disabled="!vm.pdService.canDelete || vm.pdService.canSave" ng-show="vm.pdService.currentlyActive" title="Delete" ng-click="vm.deletePO()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
         <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-click="vm.savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
         <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-click="vm.cancelPO()"><i class="glyphicon glyphicon-remove noMargin"></i></button>   </button>  
-        <button class="btn" ng-disabled="!vm.pdService.currentPOLine" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.displayAuditTrail()"><i class="fa fa-history"></i></button>
+        <button class="btn" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-disabled="!vm.pdService.currentPOLine" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.displayAuditTrail()"><i class="fa fa-history"></i></button>
         <!-- <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>                     -->
         <button class="btn btn-primary btn-xs" type="button" name="button" ng-hide="!vm.viewReactivateButton()" ng-click="vm.reactivatePO()">{{vm.vari[0].REACTIVATE}}</button>
     </div>

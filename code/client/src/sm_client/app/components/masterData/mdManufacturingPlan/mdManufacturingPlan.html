@@ -47,8 +47,8 @@
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}"
-                    ng-disabled="vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'"
-                    ng-click="vm.openAuditHistory()">
+                    ng-disabled="vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I' || vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'"
+                    ng-click="vm.openAuditHistory()"> 
                     <i class="fa fa-history noMargin"></i>
                 </button>
                 <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}"
