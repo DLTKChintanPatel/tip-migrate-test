@@ -33,6 +33,7 @@ public class CertificationLetterDTO {
     private String manufacturer;
     private Long certReportMtsn;
     private String gType;
+    private String certificateNum;
 
     public CertificationLetterDTO() {
     }
@@ -58,6 +59,7 @@ public class CertificationLetterDTO {
         this.manufacturer = (String) item[17];
         this.certReportMtsn = (item[18] != null) ? ((Number)item[18]).longValue() : null;
         this.gType = (String) item[19];
+        this.certificateNum = (String) item[20];
     }
 
     public CertificationLetterDTO(Long gtsn, String toolNum, String loginId, Long calMtsn, Date completeDate, Long tempature, Long humidity, String calPassFail, String calAdjReq, String modelNum, String manufacturerSn, String toolNumDesc, String invRefDoc, String poNumber, String category, String unitOfMeasure, String commRefNum, String manufacturer, Long certReportMtsn) {
@@ -241,5 +243,12 @@ public class CertificationLetterDTO {
     public void setCertReportMtsn(Long certReportMtsn) {
         this.certReportMtsn = certReportMtsn;
     }
-    
+
+    public String getCertificateNum() {
+        return certificateNum;
+    }
+
+    public void setCertificateNum(String certificateNum) {
+        this.certificateNum = certificateNum;
+    }
 }
