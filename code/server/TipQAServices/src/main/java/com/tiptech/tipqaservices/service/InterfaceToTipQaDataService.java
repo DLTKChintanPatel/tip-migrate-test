@@ -1,4 +1,4 @@
-// LINT_TAG 486B79BAC29A5792886742C2781066D193C325BD713BEEB79380B9B27F988B46
+// LINT_TAG 8EAA2B479507FC77EBC6113501125287B429B0A6590541101672E0109B7B8A72
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -290,6 +290,7 @@ import java.util.ListIterator;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -2988,7 +2989,7 @@ public class InterfaceToTipQaDataService {
                 
                 String[] propertiesToSkip = null;
 
-                SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
+                SnBomUpper  snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
 
                 Boolean newRecord = !(snBomUpper.getSnBomUpperPk() > 0L);
 
@@ -3087,10 +3088,13 @@ public class InterfaceToTipQaDataService {
                             if (stgBomlower.getLlPartRev() == null && "D".equals(stgBomlower.getTransType())) {
                                 stgBomlower.setLlPartRev(itemMasterForBom.getPartRevision());
                             }
-                            
+                            boolean refDegNA = !Objects.isNull(agentOptions) &&
+                                    agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
+                                    agentOptions.explodeBOM && StringHelper.isNullorEmpty(stgBomlower.getLlRefDesignator());
+
                             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                                         stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                                        stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
+                                    refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
 
                             if("D".equals(stgBomlower.getTransType())) {
                                 List<SnBomLower> snBomLowersToDelete = itemDAO.getSnBomLowersWithSameLLPart(
@@ -3112,14 +3116,14 @@ public class InterfaceToTipQaDataService {
 
                             if (!Objects.isNull(agentOptions) && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
                                     agentOptions.explodeBOM && stgBomlower.getLlRefDesignator() != null) {
-                                if (newRecord) {
+                                if (newLowerRecord) {
                                     snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                                             stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
                                             "N/A", hostItemId, stgBomlower.getLlPartRev());
                                     snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
                                 }
 
-                                if ("D".equals(stgBomlower.getTransType()) && !newRecord) {
+                                if ("D".equals(stgBomlower.getTransType()) && !newLowerRecord) {
                                     stgBomlower.setLlRefDesignator("N/A");
 
                                 }
@@ -3161,6 +3165,9 @@ public class InterfaceToTipQaDataService {
                                         agentOptions.explodeBOM &&
                                         (!StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator()) ||
                                         "T".equals(snBomLower.getTraceBySerialNumber()));
+                                if(refDegNA){
+                                    snBomLower.setLlRefDesignator("N/A");
+                                }
                                 if(explodeBom) {
                                     snBomLower.setLlQuantity(BigDecimal.ONE);
                                 }
@@ -3220,7 +3227,7 @@ public class InterfaceToTipQaDataService {
                                         agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
                                         agentOptions.explodeBOM &&
                                         (!StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator()) || "T".equals(snBomLower.getTraceBySerialNumber()))) {
-                                    String llRefDesignator = agentOptions.explodeBOM && snBomLower.getLlRefDesignator() != null ? "N/A" : null;
+                                    String llRefDesignator = agentOptions.explodeBOM ? "N/A" : null;
                                     snBomLower.setLlRefDesignator(llRefDesignator);
                                     for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
                                         SnBomLower newSnBomLower = new SnBomLower();
@@ -5976,8 +5983,9 @@ public class InterfaceToTipQaDataService {
     }
     
     void updateUlRevForExistingLowerLevelBom(Map<String, Boolean> processedLowerBomRecordMap, SnBomUpper snBomUpper, BigDecimal previousUlRev, Map<String, Integer> countMap) {
-        List<SnBomLower> snBomLowers = itemDAO.getBomLower(snBomUpper.getUlsn(), previousUlRev, snBomUpper.getBusinessUnit());
-
+        List<SnBomLower> snBomLowersFromDb = itemDAO.getBomLower(snBomUpper.getUlsn(), previousUlRev, snBomUpper.getBusinessUnit());
+        List<SnBomLower> snBomLowers = snBomLowersFromDb.stream().filter(data -> !data.getLlRefDesignator().equals("N/A")).collect(Collectors.toList());
+        snBomLowers.addAll(snBomLowersFromDb.stream().filter(data -> data.getLlRefDesignator().equals("N/A")).collect(Collectors.toList()));
         if (snBomUpper.getUlRev().compareTo(BigDecimal.ONE) == 0) {
             return ;
         }
@@ -5986,9 +5994,12 @@ public class InterfaceToTipQaDataService {
             String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, snBomLower.getHostItemid(), null, snBomLower);
 
             if (!processedLowerBomRecordMap.containsKey(bomLowerKey)) {
-                snBomLower.setUlRev(snBomUpper.getUlRev());
-                stgBomDAO.saveOrUpdate(snBomLower);
                 String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, null, snBomLower, snBomLower.getHostItemid());
+                snBomLower.setUlRev(snBomUpper.getUlRev());
+                if(countMap.containsKey(countingKey) && countMap.get(countingKey) <= 0) {
+                    continue;
+                }
+                stgBomDAO.saveOrUpdate(snBomLower);
                 if (countMap.containsKey(countingKey)) {
                     countMap.put(countingKey, countMap.get(countingKey) - 1);
                 }
