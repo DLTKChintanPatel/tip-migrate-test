@@ -4,7 +4,7 @@
             <label>{{vm.vari[0].WORK_ORDER_ALLOCATIONS}}</label>
         </div>
         <div class="col-md-4">
-            <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.screenIsViewOnly"
+            <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.screenIsViewOnly" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcLabelPrint === 'T'"
                 ng-click="vm.printMultipleLabel()">
                 {{vm.vari[0].PRINT_LABEL}}
             </button>

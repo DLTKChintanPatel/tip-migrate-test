@@ -4,7 +4,7 @@
             {{vm.vari[0].VIEW_TRANSACTIONS}}
         </div>
         <div class="col-md-4">
-            <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.screenIsViewOnly" ng-click="vm.printMaterialLabel()">
+            <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.screenIsViewOnly" ng-click="vm.printMaterialLabel()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcLabelPrint === 'T'">
                 {{vm.vari[0].PRINT_LABEL}}
             </button>
             <button class="btn btn-primary" ng-disabled="!vm.allowViewOverride()" ng-click="vm.showViewOverrideList()">
