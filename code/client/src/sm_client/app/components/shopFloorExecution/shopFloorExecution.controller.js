@@ -1,26 +1,20 @@
 // LINT_TAG 859AB7FC7C5F657827C1E09CD508B8502CE812CFEE861F516CB08A7D65077D9A
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../components.controller';
-import GridController, {
-    getGridInstance,
-    getToolBarConfig,
-    gridGetSelectedRowsDataAll,
-    gridRefresh,
-    initGridStateStoring
-} from '../grid/grid.controller';
 import lodash from 'lodash';
-import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
-import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
-import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
-import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
-import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
-import { runClockOff, runClockOn, runMultiClock } from '../common/sfeClock/sfeClock.controller';
-import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openAssetNumberFindForm } from '../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { openStandaloneSpcPastResultsDetails } from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
-import { openMaterialExpirationWarningMessages } from '../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
 import { openInventoryItemNumberFindForm } from '../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
+import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
+import { openMaterialExpirationWarningMessages } from '../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
+import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
+import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
+import { runClockOff, runClockOn, runMultiClock } from '../common/sfeClock/sfeClock.controller';
+import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
+import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
+import ComponentController from '../components.controller';
+import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, gridRefresh, initGridStateStoring } from '../grid/grid.controller';
+import { hideFirstPane, showFirstPane } from '../splitter/splitter';
+import { openStandaloneSpcPastResultsDetails } from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
 
 class ShopFloorExecutionController extends ComponentController {
     constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile) {
