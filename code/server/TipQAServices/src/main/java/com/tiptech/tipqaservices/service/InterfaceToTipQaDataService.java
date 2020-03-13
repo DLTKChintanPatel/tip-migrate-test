@@ -1,4 +1,4 @@
-// LINT_TAG 9F423B127D6E37F522438D6BF724436F8EB4DB3E1EEDFF1A5EB54C8BBC81D45D
+// LINT_TAG 6EFD234F820572E000485EC018425A8A6E5CA43B9A979E9D34902487D36D7EE3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,6 +95,7 @@ import com.tiptech.tipqadatamodel.dao.TmPersonnelBumAuditDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelBumDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -217,6 +218,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
+import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
@@ -618,6 +620,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private StgGageMasterDAO stgGageMasterDAO;
+
+    @Autowired
+    private TrainingManagementDAO trainingManagementDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -5706,7 +5711,7 @@ public class InterfaceToTipQaDataService {
                     if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())) {
                         processPersonnelBumJob(agentInfo, logId, logs, stgPersonnel.getPersonnelId(), tmPersonnel);
                     }
-                    //bum job end
+                    //bum job ends
                 }
 
                 if (!("T".equals(stgPersonnel.getTmAcRecord()))) {
@@ -5832,6 +5837,7 @@ public class InterfaceToTipQaDataService {
                     "Personnel Bum Job Record, Personnnel ID :" + personnelId + " Job Code :" + stgPersonnelBumJob.getJobCode(), logs);
             TmPersonnelBumJob tmPersonnelBumJob = tmPersonnelBumDAO.getTmPerjonnelBumJob(tmPersonnel.getPisn(),
                     stgPersonnelBumJob.getJobCode(), agentInfo.getBusinessUnit());
+
             if(tmPersonnelBumJob == null) { 
                 tmPersonnelBumJob = new TmPersonnelBumJob();
                 tmPersonnelBumJob.setPisn(tmPersonnel.getPisn());
@@ -5844,6 +5850,7 @@ public class InterfaceToTipQaDataService {
 
             boolean saveResult = true;
             try {
+                updateTmJobCode(stgPersonnelBumJob.getJobCode(), agentInfo.getBusinessUnit());
                 tmPersonnelBumDAO.saveOrUpdateTmPersonnelBumJob(tmPersonnelBumJob);
             }catch (Exception e) {
                 saveResult = false;
@@ -5853,6 +5860,20 @@ public class InterfaceToTipQaDataService {
             stgPersonnelBumJob.setrStatus(saveResult ? "C" : "E");
             tmPersonnelBumDAO.saveOrUpdateStgPersonnelBumJob(stgPersonnelBumJob, logId, agentInfo, logs);
         }
+    }
+
+    private void updateTmJobCode(String jobCode, String businessUnit) throws Exception {
+        TmJobCode tmJobCode = trainingManagementDAO.getTmJobCode(jobCode, businessUnit);
+        if(tmJobCode == null) {
+            tmJobCode = new TmJobCode();
+            tmJobCode.setJobCode(jobCode);
+            tmJobCode.setRStatus("A");
+            tmJobCode.setBusinessUnit(businessUnit);
+        }
+        tmJobCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        tmJobCode.setDateRevised(dateUtils.getCurrentDBDate());
+        trainingManagementDAO.saveUpdateObject(tmJobCode);
+
     }
     
     public Boolean insertOrUpdateTmPersonnel(TmPersonnel tmPersonnel, StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, Long logId, Boolean newRecord, List<AgentLogDTO> logs) throws Exception {
