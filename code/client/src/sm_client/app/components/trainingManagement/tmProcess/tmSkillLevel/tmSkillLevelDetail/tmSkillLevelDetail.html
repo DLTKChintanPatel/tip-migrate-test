@@ -14,7 +14,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skillDesc" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-attr-title="{{ vm.domain.selectedListRow.skillDesc }}" name="none" autocomplete="off">
+                    <input type="text" class="form-control" maxlength="50" ng-model="vm.domain.selectedListRow.skillDesc" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-attr-title="{{ vm.domain.selectedListRow.skillDesc }}" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
