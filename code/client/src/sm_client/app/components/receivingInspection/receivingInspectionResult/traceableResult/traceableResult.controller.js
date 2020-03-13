@@ -1,4 +1,4 @@
-// LINT_TAG B849AB7AE0DA5DED51C6075B6D7384CB658A286E00B47442E01A358F45FDB59
+// LINT_TAG 7137CB6F26A92A6087EC8A9C3B631C5D4C2C57F973CF02C9C84D6EC5EB7DD12A
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -358,6 +358,16 @@ class TraceableResultController extends RIResultController {
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "bindValue":      "qtyDestroyed",
             },
+            {
+                "id":             "qtyStocked",
+                "elementType":    "number",
+                "displayLabelID": "STOCKED",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue":      "qtyStocked",
+                "defaultValue":   0
+            }
         ];
         this.criticalView = [ {
             "id":                "additionalChanges",
@@ -445,10 +455,23 @@ class TraceableResultController extends RIResultController {
         }
     }
 
+    validateQtyAccepted(rows) {
+        let totQty = 0;
+        for (let i = 0; i < rows.length; i++) {
+            totQty += rows[i].qtySn;
+        }
+        let qtyStocked = (this.domain.modifiedRiIdentRec.riRecord.qtyStocked == null) ? 0 : this.domain.modifiedRiIdentRec.riRecord.qtyStocked;
+        if ((this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - totQty) < qtyStocked) {
+            this.showWarningMessages("QUNATITY_ACCEPTED_MUST_BE_GREATER_THEN_OR_EQUAL_TO_STOCKED_QUANTITIES");
+            return false;
+        }
+        return true;
+    }
+
     openTraceable() {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        if (selectedRows.length > 0) {
+        if (selectedRows.length > 0 && this.validateQtyAccepted(selectedRows)) {
             for (let selectedRow of selectedRows) {
                 let qty = selectedRow.qtySn;
                 this.decrementQtyBasedOnAction(selectedRow.action, qty);
