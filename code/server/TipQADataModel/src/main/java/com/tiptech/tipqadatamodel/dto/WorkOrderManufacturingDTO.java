@@ -1,10 +1,6 @@
-// LINT_TAG 25348F9E06E393E760201C28BE4BC73C16E69B7241CC5EB1EC3B48D79647E58D
+// LINT_TAG BF24409C142E72D5CAD639BE8F157F2CA775CEFCF280325E2EF10B8C900C75A8
 package com.tiptech.tipqadatamodel.dto;
 
-
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -12,25 +8,81 @@ import lombok.Setter;
  * and open the template in the editor.
  */
 
-@NoArgsConstructor
-@Getter
-@Setter
 public class WorkOrderManufacturingDTO {
-    public long planNumber;
-    public long planRevision;
-    public String alternate;
-    public String planApprovalStatus;
-    public String priorPlanOnHold;
-    public String mrpRouteRev;
-    public String message;
-    
+    private long planNumber;
+    private long planRevision;
+    private String alternate;
+    private String planApprovalStatus;
+    private String priorPlanOnHold;
+    private String mrpRouteRev;
+    private String message;
+
+    public WorkOrderManufacturingDTO() {
+    }
+
     public WorkOrderManufacturingDTO(String message) {
-        this.message = message;
+        this.setMessage(message);
     }
 
     @Override
     public String toString() {
-        return "WorkOrderManufacturingDTO{" + "planNumber=" + planNumber + ", planRevision=" + planRevision + ", alternate=" + alternate + ", planApprovalStatus=" + planApprovalStatus + ", priorPlanOnHold=" + priorPlanOnHold + ", mrpRouteRev=" + mrpRouteRev + ", message=" + message + '}';
+        return "WorkOrderManufacturingDTO{" + "planNumber=" + getPlanNumber() + ", planRevision=" + getPlanRevision() + ", alternate=" + getAlternate() + ", planApprovalStatus=" + getPlanApprovalStatus() + ", priorPlanOnHold=" + getPriorPlanOnHold() + ", mrpRouteRev=" + getMrpRouteRev() + ", message=" + getMessage() + '}';
     }
-    
+
+
+    public long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
+    }
+
+    public String getPlanApprovalStatus() {
+        return planApprovalStatus;
+    }
+
+    public void setPlanApprovalStatus(String planApprovalStatus) {
+        this.planApprovalStatus = planApprovalStatus;
+    }
+
+    public String getPriorPlanOnHold() {
+        return priorPlanOnHold;
+    }
+
+    public void setPriorPlanOnHold(String priorPlanOnHold) {
+        this.priorPlanOnHold = priorPlanOnHold;
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
 }

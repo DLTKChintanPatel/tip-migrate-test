@@ -1,4 +1,4 @@
-// LINT_TAG 46D089B871573177B3E95F0896A512F6AB82332767F379611B0CC18B904A1A28
+// LINT_TAG D3C56BB842DFA84C2405E359215C0077527AC01751D847AFC5522C79FA148D97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,11 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
 import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
@@ -15,49 +19,42 @@ import com.tiptech.tipqadatamodel.dto.WoPickListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoPickListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoSerialNumbersRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoSerialNumbersResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.dto.WorkOrderNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderNotesResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
-import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
-import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
-import com.tiptech.tipqaservices.dto.ItemMasterGetItemResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSfeWorkOrderPriorityListResponseDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterGetItemResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
-import com.tiptech.tipqaservices.service.ItemMasterService;
-import com.tiptech.tipqaservices.service.WorkOrderService;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
-import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
-import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
-import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
+import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaservices.service.WorkOrderService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
-import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
-import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
-import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
-import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
-import com.tiptech.tipqaservices.dto.GetSfeWorkOrderPriorityListResponseDTO;
-import java.util.ArrayList;
-import java.util.List;
-import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -71,6 +68,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.http.HttpServletRequest;
+import java.util.ArrayList;
+import java.util.List;
 
 @RestController(value = "WorkOrderControllerSN")
 public class WorkOrderController {
@@ -89,7 +90,7 @@ public class WorkOrderController {
     @Autowired
     private PushNotificationService pushNotificationService;
 
-    @RequestMapping(value = "/workorder/getserials", method = RequestMethod.PUT)
+   @RequestMapping(value = "/workorder/getserials", method = RequestMethod.PUT)
     public WorkOrderSerialsResponseDTO getWorkOrderSerials(@RequestBody WorkOrderRequestDTO woSerialsReqDTO, HttpServletRequest request) {
         String workOrder = woSerialsReqDTO.getWorkOrder();
         String businessUnit = woSerialsReqDTO.getBusinessUnit();
@@ -418,13 +419,13 @@ public class WorkOrderController {
         return response;
     }
     
-    @RequestMapping(value = "/wo/integration/WOComplete", method = RequestMethod.PUT)
-    public @ResponseBody WorkOrderCompleteResponse workOrder(@RequestBody WorkOrderCompleteRequest req) {
+    @RequestMapping(value = "wo/integration/WOComplete", method = RequestMethod.PUT)
+    public @ResponseBody WorkOrderCompleteResponse calculateWorkOrderComplete(@RequestBody WorkOrderCompleteRequest req) {
         WorkOrderCompleteResponse resp = new WorkOrderCompleteResponse(); 
         try {
             resp = workOrderService.calculateWorkOrderComplete(req);
         } catch (Exception e) {
-            logger.error("Exception occured during WO Complete verification", e);
+            logger.error("Exception occurred during WO Complete verification", e);
             
             StringBuilder sb = new StringBuilder(128);
             sb.append("Error with Work Order Complete check.  Please check the server logs. Error message: ");

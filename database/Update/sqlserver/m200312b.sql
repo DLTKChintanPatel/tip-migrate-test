@@ -10,7 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = '190312b'
+select @filename = '200312b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.11';
 if @res = 1
@@ -29,6 +29,10 @@ Begin
 	  where g_work_orders.work_order = g_work_orders_audit.work_order
       and g_work_orders.business_unit = g_work_orders_audit.business_unit)
       where work_order_revision is null;
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
 
     execute update_end_step @p_update_filename = @filename;	
 	
