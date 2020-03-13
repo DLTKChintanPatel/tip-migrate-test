@@ -39,7 +39,7 @@
                         <input type="text" ng-model="vm.caSupplierRecoveryPopupData.siteCode" class="form-control" readonly>
                     </div>
                     <div class="col-md-3">
-                        <button class="btn btn-md btn-primary" ng-click="vm.showAuditTrail('CA_SUPREC', vm.caSupplierRecoveryPopupData.casn, vm.caSupplierRecoveryPopupData.businessUnit)">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-primary" ng-click="vm.showAuditTrail('CA_SUPREC', vm.caSupplierRecoveryPopupData.casn, vm.caSupplierRecoveryPopupData.businessUnit)" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{vm.vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

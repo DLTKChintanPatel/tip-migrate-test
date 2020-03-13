@@ -1,7 +1,7 @@
 <div class="white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-sm-12 col-xs-12 pull-left"> 
-            <button class="btn btn-md btn-primary" ng-click="vm.openAuditTrail()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
+            <button class="btn btn-md btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-click="vm.openAuditTrail()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
         </div>
     </div>
     <div class="row margin-btn-rows">   

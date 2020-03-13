@@ -9,7 +9,7 @@
                         <div class="col-md-12 text-right">
                             <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromRiUIConfig"
                                 ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
-                            <button class="btn btn-primary" ng-disabled="vm.isFromRiUIConfig" ng-click="vm.viewAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                            <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-disabled="vm.isFromRiUIConfig" ng-click="vm.viewAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
                         </div>
                     </div>
                     <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRevisionView" ng-model="vm.revisionView">

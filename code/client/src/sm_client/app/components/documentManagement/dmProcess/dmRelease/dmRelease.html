@@ -22,7 +22,7 @@
                                 <input class="form-control input-sm" ng-disabled="true" ng-model="vm.domain.dmData.dmRecord.revision">
                             </div>
                             <div class="col-md-6">
-                                <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="" ng-click="vm.showAuditTrail('DM', vm.domain.dmData.dmRecord.dmsn, vm.domain.dmData.dmRecord.businessUnit)">
+                                <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="" ng-click="vm.showAuditTrail('DM', vm.domain.dmData.dmRecord.dmsn, vm.domain.dmData.dmRecord.businessUnit)">
                                     <!-- <i class="fa fa-history"></i> -->
                                     {{vm.vari[0].AUDIT_TRAIL}}
                                 </button>

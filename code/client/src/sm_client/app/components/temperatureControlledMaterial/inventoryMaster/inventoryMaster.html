@@ -14,7 +14,7 @@
                         ng-click="vm.openChangeStatusPrompt()">
                     {{vm.vari[0].CHANGE_STATUS}}
                 </button>
-                <button class="btn btn-md bg-primary" type="button" ng-click="vm.downloadReport('Label')">
+                <button class="btn btn-md bg-primary" type="button" ng-click="vm.downloadReport('Label')" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcLabelPrint === 'T'">
                     {{vm.vari[0].PRINT_LABEL}}
                 </button>
                 <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.disableCopyRecordBtn()" ng-click="vm.copyRecordBtnClicked()">
@@ -38,6 +38,7 @@
                 <button class="btn" title="Cancel" ng-disabled="vm.disableSaveOrCancel()" ng-click="vm.cancelChanges()"><i
                     class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"
+                        ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'"
                         ng-click="vm.showAuditTrail('TCM', vm.domain.currentSelectedIM.tcmInventoryPk, vm.userData.businessUnit)">
                     <i class="fa fa-history"></i></button>
                 <button class="btn btn-primary"

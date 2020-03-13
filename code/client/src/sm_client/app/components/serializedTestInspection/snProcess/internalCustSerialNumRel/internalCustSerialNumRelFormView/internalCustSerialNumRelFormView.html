@@ -168,7 +168,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-offset-4 col-md-6 col-sm-12">
-                        <button class="btn btn-default" ng-click="vm.openAuditTrail()" ng-disabled="!vm.domain.selectedListRow">{{ vm.vari[0].AUDIT_TRAIL }}</button>
+                        <button class="btn btn-default" ng-click="vm.openAuditTrail()" ng-disabled="!vm.domain.selectedListRow" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{ vm.vari[0].AUDIT_TRAIL }}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   

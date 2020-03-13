@@ -24,7 +24,7 @@
                     <input type="text" ng-model="vm.domain.selectedListRow.typeDesc"  ng-attr-title="{{vm.domain.selectedListRow.typeDesc}}" class="form-control" ng-disabled="true"  name="none" autocomplete="off">
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <button ng-if="!vm.domain.showIpTypeHistory" class="btn btn-md btn-sm" ng-click="vm.getHistoryList()"  ng-disabled="!vm.domain.selectedListRow || !(vm.domain.selectedListRow.typeRev > 1)">{{ vm.vari[0].HISTORY}}</button>    
+                    <button ng-if="!vm.domain.showIpTypeHistory" class="btn btn-md btn-sm" ng-click="vm.getHistoryList()"  ng-disabled="!vm.domain.selectedListRow || !(vm.domain.selectedListRow.typeRev > 1)" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{ vm.vari[0].HISTORY}}</button>    
                     <button ng-if="vm.domain.showIpTypeHistory" class="btn btn-md btn-sm" ng-click="vm.getIpTypeList()">{{ vm.vari[0].CURRENT}}</button>    
                 </div>
             </div>
