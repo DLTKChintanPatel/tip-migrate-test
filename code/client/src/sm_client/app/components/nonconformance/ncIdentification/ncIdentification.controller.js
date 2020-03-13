@@ -1,4 +1,4 @@
-// LINT_TAG C74F93016F7F6777FE1CC79D8A6B7003CE744AAE4E91417EA957F05F706B1F70
+// LINT_TAG C4AF2BBDC6E687722C0F200569EAEE1C4FD1D6A1799BED369F1CA06B42D61E55
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1870,7 +1870,7 @@ class NcIdentificationController extends NonconformanceController {
                 });
             } else if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
                 let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
-                return this.messageDialogBoxService.show(template.replace("%1%", this.getVariMessage('SERIAL_NUMBER')), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                return this.messageDialogBoxService.show(template.replace("%1%", this.getVariMessage('SERIAL_NUMBER')), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                     return false;
                 });
             }
@@ -4588,7 +4588,7 @@ class NcIdentificationController extends NonconformanceController {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             if (this.goingToStateWithoutSaving == "app.nonconformance.ncdiscrepancy" && this.ncRecord.ncStatus && this.ncRecord.ncStatus == "NEW") {
                                 let self = this;
-                                this.validateRequiredFields().then(success => {
+                                this.validateRequiredFields().then( () => {
                                     self.saveData();
                                 });
                                 //keeps from having duplicate warning messages.
@@ -5784,7 +5784,6 @@ class NcIdentificationController extends NonconformanceController {
 
     openAllocateDeallocateWorkOrderModal(workOrder, defaultAssigned) {
         this.tracebilityMode = 'WO';
-        angular.element("#allocateDeallocateTraceableModal").modal("show");
 
         let params = {
             "partNumber":   this.ncRecord.ncPn,
@@ -5815,6 +5814,7 @@ class NcIdentificationController extends NonconformanceController {
                     this.assignGridDataIndexMap = this.assignGridData.map(function (x) {
                         return x.serialnum;
                     });
+                    angular.element("#allocateDeallocateTraceableModal").modal("show");
                 } else {
                     this.traceGridData = data.data.serialAssignList;
                     this.traceGridDataIndexMap = this.traceGridData.map(function (x) {
@@ -5823,16 +5823,15 @@ class NcIdentificationController extends NonconformanceController {
                     this.assignGridData = [];
                     //Autoselect serial if only 1 is available
                     if (this.traceGridData && this.traceGridData.length == 1 && this.traceGridData[0].isScrapped == false && this.assignGridData.length == 0) {
-                        let serialToAutoSelect = this.traceGridData[0].serialnum;
-                        let elementIndex = this.traceGridDataIndexMap.indexOf(serialToAutoSelect);
-                        if (elementIndex > -1) {
-                            this.assignGridData.push(this.traceGridData[elementIndex]);
-                            this.traceGridData.splice(elementIndex, 1);
-                            this.assignGridDataIndexMap.push(this.traceGridDataIndexMap[elementIndex]);
-                            this.traceGridDataIndexMap.splice(elementIndex, 1);
-                            angular.element("#allocateDeallocateTraceableModal").modal("hide");
-                            this.saveAllocateDeallocateTraceable();
-                        }
+                        this.assignGridData = data.data.serialAssignList;
+                        this.assignGridDataIndexMap = this.assignGridData.map(function (x) {
+                            return x.serialnum;
+                        });
+                        this.traceGridData = [];
+                        this.traceGridDataIndexMap = [];
+                        this.saveAllocateDeallocateTraceable();
+                    } else {
+                        angular.element("#allocateDeallocateTraceableModal").modal("show");
                     }
                 }
             }
@@ -6512,7 +6511,7 @@ class NcIdentificationController extends NonconformanceController {
                     this.warningMessage = ncData.message;
                     angular.element('#warningMessNcIdent').modal('show');
                 } else {
-                    let self = this;
+                    //let self = this;
                     if (this.ncRecord.ncsn) {
                         this.domain.setNcData(ncData);
                         this.ncData = this.domain.getNcData();

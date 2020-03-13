@@ -1,4 +1,4 @@
-// LINT_TAG 96FEA9AA7BD52FCFB10953737DCD982D117B39B5E91E96FC81FC3B136EB08685
+// LINT_TAG FF27EBD2F88159F092578A1D8B49DA149543F7021F49D6AA258AF54A2E8BE19B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -137,7 +137,7 @@ class MaterialAllocationController extends ComponentController {
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
-                    self.workingQty = self.domain.currentUpperSelectedRecord.workingQty;
+                    self.initWorkingQty();
                 } else {
                     e.component.selectRows(this.domain.currentUpperSelectedRecord, false);
                 }
@@ -147,7 +147,7 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
-            this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
+            this.initWorkingQty();
             if (this.domain.currentUpperSelectedRecord &&
                 this.domain.currentUpperSelectedRecord.lowerGridData &&
                 this.domain.currentUpperSelectedRecord.lowerGridData.length > 0) {
@@ -204,6 +204,20 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onRowClick = (e) => {
         };
         return gridConfig;
+    }
+
+    initWorkingQty () {
+        if (this.workingQty) {
+            if (this.domain.currentUpperSelectedRecord && this.domain.currentUpperSelectedRecord.workingQty) {
+                this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
+            } else if (this.domain.currentUpperSelectedRecord && this.workingQty <= this.domain.currentUpperSelectedRecord.orderQty) {
+                this.domain.currentUpperSelectedRecord.workingQty = this.workingQty;
+            } else if (this.domain.currentUpperSelectedRecord) {
+                this.domain.currentUpperSelectedRecord.workingQty = this.domain.currentUpperSelectedRecord.orderQty;
+            }
+        } else if (this.domain.currentUpperSelectedRecord) {
+            this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
+        }
     }
 
     getExpireWarining(record) {
@@ -902,18 +916,16 @@ class MaterialAllocationController extends ComponentController {
     }
 
     validateWorkingQty () {
-        if (this.workingQty && this.workingQty > 0) {
-            if (this.workingQty > this.domain.selectedWorkOrderData.orderQty) {
-                this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    $('#workingQty').focus();
-                });
-            } else {
-                this.domain.selectedWorkOrderData.workingQty = this.workingQty;
-            }
-        } else {
+        if (this.domain.selectedWorkOrderData && this.workingQty > this.domain.selectedWorkOrderData.orderQty) {
+            this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#workingQty').focus();
+            });
+        } else if (this.workingQty === 0) {
             this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#workingQty').focus();
             });
+        } else if (this.domain.selectedWorkOrderData) {
+            this.domain.selectedWorkOrderData.workingQty = this.workingQty;
         }
     }
 
@@ -932,7 +944,7 @@ class MaterialAllocationController extends ComponentController {
     }
 
     assignSerials() {
-        if (this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] === undefined) {
+        if (this.domain.currentUpperSelectedRecord && this.domain.currentUpperSelectedRecord.workOrder && this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] === undefined) {
             let params = {
                 "workOrder":    this.domain.currentUpperSelectedRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
@@ -943,17 +955,21 @@ class MaterialAllocationController extends ComponentController {
                 } else {
                     //                this.assigned = data.gSerialAssignList;
                     let unassigned = data.gSerialAssignList.filter(item => item.partNumber == this.domain.currentUpperSelectedRecord.partNumber);
-                    this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] = [];
-                    this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] = unassigned.map(item => item.serialnum);
-                    let scrapped = {};
-                    for (let item of unassigned) {
-                        scrapped[item.serialnum] = item.isScrapped;
+                    if (unassigned.length > 0) {
+                        this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] = [];
+                        this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] = unassigned.map(item => item.serialnum);
+                        let scrapped = {};
+                        for (let item of unassigned) {
+                            scrapped[item.serialnum] = item.isScrapped;
+                        }
+                        this.domain.scrappedMap[this.domain.currentUpperSelectedRecord.workOrder] = scrapped;
+                        this.actuallyDoAssignSerial();
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage('WO_IS_NOT_SERIALIZED'), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
-                    this.domain.scrappedMap[this.domain.currentUpperSelectedRecord.workOrder] = scrapped;
-                    this.actuallyDoAssignSerial();
                 }
             });
-        } else {
+        } else if (this.domain.currentUpperSelectedRecord && this.domain.currentUpperSelectedRecord.workOrder) {
             this.actuallyDoAssignSerial();
         }
     }

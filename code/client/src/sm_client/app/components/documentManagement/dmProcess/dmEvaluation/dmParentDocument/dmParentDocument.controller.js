@@ -1,4 +1,4 @@
-// LINT_TAG E7038B698DB495BD891FA3C67F6461A6AE711E2E922AF8AF349ABB710F182D73
+// LINT_TAG 8B56A173710D7B663947C08A9DEE6B5FEB65700FB38785F5CACDBD9A773F4669
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1041,7 +1041,30 @@ class DmParentDocumentController extends dmEvaluationController {
         attachmentUploadDTO.filename = originalName || fileInfo.name;
         attachmentUploadDTO.businessUnit = this.userData.businessUnit;
         attachmentUploadDTO.documentStoredAs = "P";
+
+        var item = fileInfo; // item is a file
+        var BYTES_PER_CHUNK = 1000 * 1024;
+        var start = 0;
+        var temp_end = start + BYTES_PER_CHUNK;
+        var end = parseInt(item.size);
+        if (temp_end > end) {
+            temp_end = end;
+        }
+        var content = ''; // to be filled by the content of the file
+        var uploading_file = item;
         let self = this;
+        let defer = $.Deferred();
+        let promise = defer.promise();
+        let uploadDefer = $.Deferred();
+
+        self.upload(start, end, temp_end, content, uploading_file, uploadDefer).then(content => {
+            attachmentUploadDTO.attachment = window.btoa( content );
+            self.checkInReqDto = attachmentUploadDTO;
+            self.checkIn(true);
+            defer.resolve(true);
+        });
+
+        /*let self = this;
         //converting Base64
         var reader = new FileReader();
         reader.onload = (function (evt) {
@@ -1057,6 +1080,8 @@ class DmParentDocumentController extends dmEvaluationController {
         });
         reader.readAsArrayBuffer(fileInfo);
         // this.documentNames.push(attachmentUploadDTO.filename);
+        */
+        return promise;
     }
 
     // DDD: Made changes as Badri Asked in the validation to Prevent Message from Yes No message.

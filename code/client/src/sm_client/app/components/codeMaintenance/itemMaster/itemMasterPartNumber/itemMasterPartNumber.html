@@ -3,62 +3,62 @@
         <div class="col-md-9 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-12">
-                    <label>{{vm.vari[0].PART_NUMBER}} </label> <span> <input type="text" id="partNumber" maxlength="50" ng-blur="vm.validatePnWhenCreation()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.gitemMasterPk > 0" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partNumber" capitalize="true" name="partNumber" autocomplete="off"/></span>
+                    <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}} </label> <span> <input type="text" id="partNumber" maxlength="50" ng-blur="vm.validatePnWhenCreation()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.gitemMasterPk > 0" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partNumber" capitalize="true" name="partNumber" autocomplete="off"/></span>
                 </div>  
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12">
-                            <label>{{vm.vari[0].PART_REVISION}} </label> <span><input type="text" maxlength="10" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partRevision" capitalize="true" name="none" autocomplete="off"></span>
+                            <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}} </label> <span><input type="text" maxlength="10" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partRevision" capitalize="true" name="none" autocomplete="off"></span>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12">
-                            <label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.partIsOnHold" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].ON_HOLD}}</span></label>
+                            <label ng-mouseenter="vm.openHelpInfo('On_Hold_chkbx', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.partIsOnHold" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].ON_HOLD}}</span></label>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 has-feedback">
-                            <label>{{vm.vari[0].BUYER}} </label> <span><input type="text" maxlength="12" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partBuyer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.showInfoDrilldownFrom(vm.itemMasterRecord.partBuyer, vm.vari[0].BUYER, vm.enums.INFO_DRILLDOWN_TYPE.BUYER)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span></span>
+                            <label ng-mouseenter="vm.openHelpInfo('Buyer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUYER}} </label> <span><input type="text" maxlength="12" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partBuyer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.showInfoDrilldownFrom(vm.itemMasterRecord.partBuyer, vm.vari[0].BUYER, vm.enums.INFO_DRILLDOWN_TYPE.BUYER)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span></span>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 has-feedback">
-                            <label>{{vm.vari[0].PLANNER}} </label> <span><input type="text" maxlength="12" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partPlanner" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.showInfoDrilldownFrom(vm.itemMasterRecord.partPlanner, vm.vari[0].PLANNER, vm.enums.INFO_DRILLDOWN_TYPE.PLANNER)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span></span>
+                            <label ng-mouseenter="vm.openHelpInfo('Planner', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PLANNER}} </label> <span><input type="text" maxlength="12" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partPlanner" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.showInfoDrilldownFrom(vm.itemMasterRecord.partPlanner, vm.vari[0].PLANNER, vm.enums.INFO_DRILLDOWN_TYPE.PLANNER)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span></span>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-12">
-                        <label>{{vm.vari[0].DESCRIPTION }} </label> <textarea class="form-control" maxlength="240" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" cols="3" rows="5" ng-model="vm.itemMasterRecord.partDesc"></textarea>
+                        <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION }} </label> <textarea class="form-control" maxlength="240" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" cols="3" rows="5" ng-model="vm.itemMasterRecord.partDesc"></textarea>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].PRODUCT_GROUP }} </label> <span><input ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" maxlength="16" type="text" class="form-control" ng-model="vm.itemMasterRecord.prodGroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProdGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label ng-mouseenter="vm.openHelpInfo('Product_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRODUCT_GROUP }} </label> <span><input ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" maxlength="16" type="text" class="form-control" ng-model="vm.itemMasterRecord.prodGroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProdGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].PRODUCT_SUB_GROUP }} </label> <span><input ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" maxlength="10" type="text" class="form-control" ng-model="vm.itemMasterRecord.productSubgroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label ng-mouseenter="vm.openHelpInfo('Product_Sub_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRODUCT_SUB_GROUP }} </label> <span><input ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" maxlength="10" type="text" class="form-control" ng-model="vm.itemMasterRecord.productSubgroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].DRAWING_NUMBER }} </label> <span><input ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled" ng-change="vm.dataChanged()" type="text" maxlength="30" class="form-control" ng-model="vm.itemMasterRecord.drawingNumber" capitalize="true" name="none" autocomplete="off"></span>
+                            <label ng-mouseenter="vm.openHelpInfo('Drawing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DRAWING_NUMBER }} </label> <span><input ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled" ng-change="vm.dataChanged()" type="text" maxlength="30" class="form-control" ng-model="vm.itemMasterRecord.drawingNumber" capitalize="true" name="none" autocomplete="off"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL }} </label> 
+                            <label ng-mouseenter="vm.openHelpInfo('Moisture_Sensitivity_Lvl', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL }} </label> 
                             <span>
                                 <select class="form-control" ng-model="vm.itemMasterRecord.mslLevel" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()">
                                     <option ng-repeat="select in vm.mslLevelArray" value="{{select}}">{{select}}</option>
@@ -72,27 +72,27 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="row margin-btn-rows has-feedback">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].PART_CRITICALITY_CODE }} </label> <span><input type="text" maxlength="15" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control"  ng-model="vm.itemMasterRecord.partCriticalityCode" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openPartCriticalityForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label ng-mouseenter="vm.openHelpInfo('Part_Criticality', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_CRITICALITY_CODE }} </label> <span><input type="text" maxlength="15" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control"  ng-model="vm.itemMasterRecord.partCriticalityCode" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openPartCriticalityForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].UNIT_OF_MEASURE }} </label> <span><input type="text" maxlength="4" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.unitOfMeasure" name="none" autocomplete="off"></span>
+                            <label ng-mouseenter="vm.openHelpInfo('Unit_of_Measure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UNIT_OF_MEASURE }} </label> <span><input type="text" maxlength="4" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.unitOfMeasure" name="none" autocomplete="off"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].COMMODITY_CODE }} </label> <span><input type="text" maxlength="81" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.commRefNum" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openCommodityCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE }} </label> <span><input type="text" maxlength="81" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.commRefNum" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openCommodityCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].RECEIVING_OPPORUNITY_COUNT }} </label> <span><input type="number" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"  max="9999" min="0" class="form-control"  ng-model="vm.itemMasterRecord.recevingOpportunityCount"></span>
+                            <label ng-mouseenter="vm.openHelpInfo('Receiving_Opportunity_Count', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVING_OPPORUNITY_COUNT }} </label> <span><input type="number" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"  max="9999" min="0" class="form-control"  ng-model="vm.itemMasterRecord.recevingOpportunityCount"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].PART_STANDARD_COST }} </label>
+                            <label ng-mouseenter="vm.openHelpInfo('Part_Standard_Cost', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_STANDARD_COST }} </label>
                              <span>
                                 <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.partStdCost" class="form-control margin-btn-rows" />
                             </span>
@@ -100,7 +100,7 @@
                     </div>
                     <div class="row margin-btn-rows" style="margin-top: 30px">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].END_USE_PART_NUMBER}} </label><span><input type="text"
+                            <label ng-mouseenter="vm.openHelpInfo('End_Use_Part_Model_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].END_USE_PART_NUMBER}} </label><span><input type="text"
                                     class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                     ng-model="vm.itemMasterRecord.modelNumber" name="none" maxlength="50" autocomplete="off"></span>
                         </div>
@@ -109,7 +109,7 @@
                         <div class="col-md-12 col-sm-12">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12 col-sm-12">
-                                    <label>{{vm.vari[0].ITEM_CLASS_CODE}} </label><span><input type="text"
+                                    <label ng-mouseenter="vm.openHelpInfo('Item_Class_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ITEM_CLASS_CODE}} </label><span><input type="text"
                                             class="form-control" ng-disabled="vm.isScreenReadOnly"
                                             ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.classCode"
                                             capitalize="true" name="none" maxlength="6" autocomplete="off"></span>
@@ -117,7 +117,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12 col-sm-12">
-                                    <label>{{vm.vari[0].INVENTORY_CODE}} </label><span><input type="text"
+                                    <label ng-mouseenter="vm.openHelpInfo('Inventory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INVENTORY_CODE}} </label><span><input type="text"
                                             class="form-control"
                                             ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled"
                                             ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.invCode"
@@ -126,7 +126,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12 col-sm-12 has-feedback">
-                                    <label>{{vm.vari[0].PART_GROUP}} </label><span><input type="text"
+                                    <label ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_GROUP}} </label><span><input type="text"
                                             class="form-control"
                                             ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled"
                                             ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.partGroup"
@@ -138,7 +138,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12 col-sm-12 has-feedback">
-                                    <label>{{vm.vari[0].FACTORY_CODE}} </label><span><input type="text"
+                                    <label ng-mouseenter="vm.openHelpInfo('Factory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FACTORY_CODE}} </label><span><input type="text"
                                             class="form-control" ng-disabled="vm.isScreenReadOnly"
                                             ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.factoryCode"
                                             capitalize="true" name="none" autocomplete="off"><span
@@ -152,7 +152,7 @@
 
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].ROUTE_CODE}} </label><span><input id="routeCode" type="text"
+                            <label ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE}} </label><span><input id="routeCode" type="text"
                                     ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
                                     ng-model="vm.itemMasterRecord.routeCodeSn" capitalize="true" name="routeCode"
                                     maxlength="32" autocomplete="off"><span ng-click="vm.openRouteFindForm()"
@@ -163,14 +163,14 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].ROUTING_NUMBER}} </label><span><input id="routeNumber" type="number" max="999999999" min="0"
+                            <label ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}} </label><span><input id="routeNumber" type="number" max="999999999" min="0"
                                     ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
                                     ng-model="vm.itemMasterRecord.routeNumber"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].NATIONAL_STOCK_NUMBER}} </label><span><input type="text"
+                            <label ng-mouseenter="vm.openHelpInfo('N_Stock_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NATIONAL_STOCK_NUMBER}} </label><span><input type="text"
                                     maxlength="15" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
                                     ng-model="vm.itemMasterRecord.nationalStockNumber" capitalize="true" name="none"
                                     autocomplete="off"></span>
@@ -223,13 +223,13 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-10">
-                                <label>{{vm.vari[0].LIFE_CYCLE_DURATION }} </label><br>
+                                <label ng-mouseenter="vm.openHelpInfo('Life_Cycle_Duration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LIFE_CYCLE_DURATION }} </label><br>
                                 <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.lifeCycleDuration" class="form-control margin-btn-rows" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
-                                <label>{{vm.vari[0].SHELF_LIFE_DAYS}} </label><br>
+                                <label ng-mouseenter="vm.openHelpInfo('Shelf_Life_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHELF_LIFE_DAYS}} </label><br>
                                 <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLife" class="form-control margin-btn-rows" />
                             </div>
                             <div class="col-md-6 col-sm-6">
@@ -383,17 +383,17 @@
                 <span style="padding:0 !important">{{vm.vari[0].REVISION}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].REVISED_BY }} </label>  <span><input type="text" maxlength="8" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.whoModified" readonly name="none" autocomplete="off">
+                        <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY }} </label>  <span><input type="text" maxlength="8" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.whoModified" readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].DATE_REVISED }} </label>  <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.dateModified" readonly name="none" autocomplete="off"></span>
+                        <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED }} </label>  <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.dateModified" readonly name="none" autocomplete="off"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].BUSINESS_UNIT }} </label> <span><input type="text" maxlength="3" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.businessUnit" readonly name="none" autocomplete="off"></span>
+                        <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT }} </label> <span><input type="text" maxlength="3" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.businessUnit" readonly name="none" autocomplete="off"></span>
                     </div>
                 </div>
             </div>
@@ -401,31 +401,31 @@
                 <span style="padding:0 !important">{{vm.vari[0].TRACE_BY}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6">
-                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceBySerialNumber" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].SERIAL_NUMBER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceBySerialNumber" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByHeatCode" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].HEAT_CODE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_groupe', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByHeatCode" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].HEAT_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByLotCode" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].LOT_CODE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByLotCode" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].LOT_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByTraceCode" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].TRACE_CODE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByTraceCode" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].TRACE_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByDateCode" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].DATE_CODE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByDateCode" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].DATE_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByWorkOrder" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].WORK_ORDER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByWorkOrder" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].WORK_ORDER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByReceiverNumber" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByReceiverNumber" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].RECEIVER_NUMBER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByUid" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].UID}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByUid" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].UID}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByShelfLife" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].SHELF_LIFE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Shelf_Life_Time_Sensitive', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByShelfLife" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].SHELF_LIFE}}</label>
                     </div>
                     <div class="col-md-12 col-sm-12">
                         <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByInventoryItemNumber" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
@@ -437,22 +437,22 @@
                     <span style="padding:0 !important">{{vm.vari[0].ITEM_TYPE }}</span>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6">
-                            <label><input type="radio" value="E"
+                            <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" value="E"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.itemType">{{vm.vari[0].ENGINEERING}}</label>
                         </div>
                         <div class="col-md-6 col-sm-6">
-                            <label><input type="radio" value="M"
+                            <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" value="M"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.itemType">{{vm.vari[0].MANUFACTURING}}</label>
                         </div>
                         <div class="col-md-6 col-sm-6">
-                            <label><input type="radio" value="P"
+                            <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" value="P"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.itemType">{{vm.vari[0].PHANTOM}}</label>
                         </div>
                         <div class="col-md-6 col-sm-6">
-                            <label><input type="radio" value="R"
+                            <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" value="R"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.itemType">{{vm.vari[0].REPAIR}}</label>
                         </div>
@@ -461,44 +461,44 @@
                 <div class="margin-betn-divs">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label><span><input type="checkbox"
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to_FRACAS', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.appliesToFracas" ng-true-value="'T'"
                                         ng-false-value="'F'"> {{vm.vari[0].APPLIES_TO_FRACAS}}</span></label>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label><span><input type="checkbox"
+                            <label ng-mouseenter="vm.openHelpInfo('Configuration_Record', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.configurationRequired" ng-true-value="'T'"
                                         ng-false-value="'F'">{{vm.vari[0].CONFIGURATION_RECORD_REQUIRED}}</span></label>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label><span><input type="checkbox"
+                            <label ng-mouseenter="vm.openHelpInfo('Line_Replaceable_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.lineReplaceableUnit" ng-true-value="'T'"
                                         ng-false-value="'F'"> {{vm.vari[0].LINE_REPLACEABLE_UNIT}}</span></label>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label><span><input type="checkbox"
+                            <label ng-mouseenter="vm.openHelpInfo('Hazmat_Controlled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.hazmatControlled" ng-true-value="'T'"
                                         ng-false-value="'F'"> {{vm.vari[0].HAZMAT_CONTROLLED}}</span></label>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label>{{vm.vari[0].MSDS_NUMBER}}</label> <span><input type="text"
+                            <label ng-mouseenter="vm.openHelpInfo('MSDS_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MSDS_NUMBER}}</label> <span><input type="text"
                                     ng-disabled="vm.isScreenReadOnly" maxlength="10" 
                                         ng-change="vm.dataChanged()" class="form-control"
                                         ng-model="vm.itemMasterRecord.msdsNumber" capitalize="true" name="none"
                                         autocomplete="off"></span>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label><span><input type="checkbox"
+                            <label ng-mouseenter="vm.openHelpInfo('COTS_Item', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.cotsItem" ng-true-value="'T'"
                                         ng-false-value="'F'"> {{vm.vari[0].COTS_ITEM}}</span></label>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label><span><input type="checkbox"
+                            <label ng-mouseenter="vm.openHelpInfo('Customer_Reportable', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.customerReportable" ng-true-value="'T'"
                                         ng-false-value="'F'"> {{vm.vari[0].CUSTOMER_REPORTABLE}}</span></label>
@@ -506,7 +506,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label><span><input type="checkbox"
+                            <label ng-mouseenter="vm.openHelpInfo('Software_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.softwareRequired" ng-true-value="'T'"
                                         ng-false-value="'F'"> {{vm.vari[0].SOFTWARE_REQUIRED}}</span></label>
@@ -516,17 +516,17 @@
                                 <span style="padding:0 !important">{{vm.vari[0].SOFTWARE_TYPE}}</span>
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-4 col-sm-4">
-                                        <label><span><input type="radio" value="N"
+                                        <label ng-mouseenter="vm.openHelpInfo('Software_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="radio" value="N"
                                                     ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                                     ng-model="vm.itemMasterRecord.softwareType"> {{vm.vari[0].N_A}}</span></label>
                                     </div>
                                     <div class="col-md-4 col-sm-4">
-                                        <label><span><input type="radio" value="C"
+                                        <label ng-mouseenter="vm.openHelpInfo('Software_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="radio" value="C"
                                                     ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                                     ng-model="vm.itemMasterRecord.softwareType"> {{vm.vari[0].CSC}}</span></label>
                                     </div>
                                     <div class="col-md-4 col-sm-4">
-                                        <label><span><input type="radio" value="I"
+                                        <label ng-mouseenter="vm.openHelpInfo('Software_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="radio" value="I"
                                                     ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                                     ng-model="vm.itemMasterRecord.softwareType">{{vm.vari[0].CSCI}}</span></label>
                                     </div>
