@@ -181,10 +181,10 @@
                         <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="traceByUid" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByUid"></div> {{vm.vari[0].UID}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label><div id="traceByShelfLife" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByShelfLife"></div> {{vm.vari[0].SHELF_LIFE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Shelf_Life_Time_Sensitive', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="traceByShelfLife" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByShelfLife"></div> {{vm.vari[0].SHELF_LIFE}}</label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label style="padding-right:10px;">{{vm.vari[0].SHELF_LIFE_DAYS}} </label>
+                        <label style="padding-right:10px;" ng-mouseenter="vm.openHelpInfo('Shelf_Life_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHELF_LIFE_DAYS}} </label>
                         <span class="col-md-6 col-sm-6"><input type="number" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.shelfLife"></span>
                     </div>
                     <div class="col-md-12 col-sm-12">
