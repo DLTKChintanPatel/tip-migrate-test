@@ -5,7 +5,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-offset-md-3 col-md-3 col-sm-3">
-                        <button class="btn btn-md btn-default" ng-click="vm.openAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-default" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-click="vm.openAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}} </label>  

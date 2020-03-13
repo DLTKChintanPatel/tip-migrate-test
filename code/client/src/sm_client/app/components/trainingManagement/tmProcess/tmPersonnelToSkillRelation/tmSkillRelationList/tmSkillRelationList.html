@@ -1,7 +1,7 @@
 <div id="tmSkillRelationList" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <button class="btn btn-default" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.domain.selectedListRow || !vm.selectedSkillRowData" ng-click="vm.loadAuditTrailData()"> {{vm.vari[0].AUDIT_TRAIL}} </button>
+            <button class="btn btn-default" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.domain.selectedListRow || !vm.selectedSkillRowData" ng-click="vm.loadAuditTrailData()"> {{vm.vari[0].AUDIT_TRAIL}} </button>
         </div>
         <div class="col-md-4">
             <fieldset class="scheduler-border">

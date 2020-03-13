@@ -165,7 +165,7 @@
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;display: block;">&nbsp;</label>
-                            <button class="btn btn-primary ng-binding" ng-disabled="vm.isScreenReadOnly" ng-click="vm.openGTCommonCriteriaHistory()">{{
+                            <button class="btn btn-primary ng-binding" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-disabled="vm.isScreenReadOnly" ng-click="vm.openGTCommonCriteriaHistory()">{{
                                 vm.vari[0].AUDIT_TRAIL }}</button>
                         </div>
                     </div>

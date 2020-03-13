@@ -471,7 +471,7 @@
             <input type="text" ng-model="vm.critRecord.critRev" ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly name="none" autocomplete="off"/>                
         </div>
         <div class="col-sm-3">
-            <button class="btn btn-primary" ng-click="vm.openProgramToNotificationRelationHistory()">{{ vm.vari[0].AUDIT_TRAIL }}</button>
+            <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-click="vm.openProgramToNotificationRelationHistory()">{{ vm.vari[0].AUDIT_TRAIL }}</button>
         </div>
     </div>
 </div>

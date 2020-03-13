@@ -130,7 +130,7 @@
                         <input type="text" class="form-control" ng-model="vm.operationRecord.businessUnit" readonly name="none" autocomplete="off">    
                     </div>
                     <div class="col-md-3" style="padding-top: 20px">
-                        <button class="btn btn-md btn-primary" ng-click="vm.openAuditTrailModal()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-click="vm.openAuditTrailModal()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
             </div>

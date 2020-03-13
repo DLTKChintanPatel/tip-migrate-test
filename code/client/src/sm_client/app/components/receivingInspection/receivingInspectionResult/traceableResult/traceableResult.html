@@ -53,7 +53,7 @@
             <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="!vm.allowGenerateNc() || vm.fieldReadOnly" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
             <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="(vm.getInspStatus() != 'S' && !(vm.getInspStatus() == 'C' && vm.domain.riPwAdmin.editClosedInsp == 'T')) || this.fieldReadOnly || !vm.canCreateConfig" ng-click="vm.clickConfiguration()">{{vm.vari[0].CONFIGURATION}}</button>
             <button type="button" class="btn btn-primary" style="margin: 1px; width: 15em" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly" ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
-            <button type="button" class="btn btn-primary" style="margin: 1px;" ng-click="vm.viewAuditTrail()"> {{vm.vari[0].AUDIT_TRAIL}} </button>
+            <button type="button" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" class="btn btn-primary" style="margin: 1px;" ng-click="vm.viewAuditTrail()"> {{vm.vari[0].AUDIT_TRAIL}} </button>
         </div>
         <div class="col-md-6 text-right">
             <button type="button" class="btn" title="Beginning" ng-disabled="vm.domain.currentRITraceableResultResults.length==0 || vm.domain.currentRITraceableResultIndex == 0" ng-click="vm.firstTraceRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>

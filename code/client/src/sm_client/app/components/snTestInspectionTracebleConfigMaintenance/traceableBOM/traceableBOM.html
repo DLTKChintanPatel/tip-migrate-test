@@ -94,7 +94,7 @@
                     <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.partDesc" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-2">
-                    <button class="btn btn-primary" title="{{vm.vari[0].AUDIT_TRAIL}}" 
+                    <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" title="{{vm.vari[0].AUDIT_TRAIL}}" 
                         ng-click="vm.openAuditTrailModal()"
                         ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.recordEdited"
                     >
