@@ -1,4 +1,4 @@
-// LINT_TAG 5BA6C68FC7131605FE7E4A8F00BA93B99BF6FA960219C2A9DCB5DA3AF85E73AD
+// LINT_TAG A2EDA80B203553672318D84C0EC638DFA5454A218129FB869B35FA92C5621FD7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -442,23 +442,20 @@ public class StgBomDAO {
         String llPartNumber = null;
         String llOrder = null;
         String llPartRev = null;
-        boolean hasRefDeg = false;
 
         if (stgBomLower != null) {
             llPartNumber = stgBomLower.getLlPartNumber();
             llOrder = stgBomLower.getLlOrder() == null ? null: stgBomLower.getLlOrder().toString();
             llPartRev = stgBomLower.getLlPartRev();
-            hasRefDeg = stgBomLower.getLlRefDesignator() != null;
         } else {
             llPartNumber = snBomLower.getLlPartNumber();
             llOrder = snBomLower.getLlOrder() == null ? null: snBomLower.getLlOrder().toString();
             llPartRev = snBomLower.getLlPnRev();
-            hasRefDeg = snBomLower.getLlRefDesignator() != null;
         }
 
 
         String key = snBomUpper.getBusinessUnit() + snBomUpper.getUlsn() + snBomUpper.getUlRev() +
-                llPartNumber + llOrder +  hostItemId + llPartRev + (hasRefDeg ? "hasDeg" : "");
+                llPartNumber + llOrder +  hostItemId + llPartRev;
         return key;
     }
 }

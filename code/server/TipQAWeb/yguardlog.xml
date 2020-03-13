@@ -39169,7 +39169,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="void setLlRefDesignator(java.lang.String)"/>
   <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="java.lang.String getLlComponentFindNumber()"/>
   <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="java.lang.Long getLifeCycleDuration()"/>
-  <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="java.lang.Long getTotalIssuedQuantity()"/>
+  <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="java.lang.BigDecimal getTotalIssuedQuantity()"/>
   <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="java.lang.String getLlSerialNumber()"/>
   <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="void setConcatenatedUid(java.lang.String)"/>
   <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="void setShelfLifeWipExpiration(java.util.Date)"/>
@@ -39183,7 +39183,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="java.lang.String getLineReplaceableUnit()"/>
   <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="void setTraceByWorkOrder(java.lang.String)"/>
   <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="void setLlsn(long)"/>
-  <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="void setTotalIssuedQuantity(java.lang.Long)"/>
+  <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="void setTotalIssuedQuantity(java.lang.BigDecimal)"/>
   <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="java.lang.String getSoftwareRequired()"/>
   <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="void setBusinessUnit(java.lang.String)"/>
   <method class="com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO" name="java.lang.String getTraceByShelfLife()"/>

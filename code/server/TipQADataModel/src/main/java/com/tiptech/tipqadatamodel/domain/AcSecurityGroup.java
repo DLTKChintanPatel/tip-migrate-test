@@ -1,4 +1,4 @@
-// LINT_TAG 35146C68A7E2C608E658BC4F74EC88C8B6119A1B0B6D545489C95A53AED8556
+// LINT_TAG E8E796731FA12479462A04597BF705D639BDBCCF0EBAA2E139334FFBCAD24FEB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -39,6 +39,8 @@ public class AcSecurityGroup extends DomainBase {
     private String allowQueryLbuCodeMaint;
     private String allowModifyAltOperation;
     private String limitUserToCurrOp;
+    private String restrictAcAuditTrail;
+    private String restrictAcLabelPrint;
     // one-to-ont
     private AcSecurityGroupExt acSecurityGroupExt;
 
@@ -348,4 +350,19 @@ public class AcSecurityGroup extends DomainBase {
         this.acSecurityGroupExt = acSecurityGroupExt;
     }
 
+    public String getRestrictAcAuditTrail() {
+        return restrictAcAuditTrail;
+    }
+
+    public void setRestrictAcAuditTrail(String restrictAcAuditTrail) {
+        this.restrictAcAuditTrail = restrictAcAuditTrail;
+    }
+
+    public String getRestrictAcLabelPrint() {
+        return restrictAcLabelPrint;
+    }
+
+    public void setRestrictAcLabelPrint(String restrictAcLabelPrint) {
+        this.restrictAcLabelPrint = restrictAcLabelPrint;
+    }
 }
