@@ -2,11 +2,11 @@
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].COMMON_CRITERIA_CODE }}</label>
-                <input type="text" id="critCode" ng-disabled="!vm.domain.recordCreationInProcess" ng-model="vm.domain.selectedListRow.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off"/>
+                <input type="text" id="critCode" ng-disabled="!vm.domain.recordCreationInProcess" ng-model="vm.domain.selectedListRow.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off" maxlength="20"/>
             </div>
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
-                <input type="text" ng-model="vm.domain.selectedListRow.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"/>
+                <input type="text" ng-model="vm.domain.selectedListRow.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off" maxlength="30"/>
             </div>
             <div class="col-md-3">
                 <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label><span ng-show="vm.isRequired" class="required">*</span>
@@ -38,7 +38,7 @@
             </div>
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
-                <input type="text" ng-model="vm.domain.selectedListRow.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"  name="none" autocomplete="off"/>
+                <input type="text" ng-model="vm.domain.selectedListRow.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"  name="none" autocomplete="off" maxlength="20"/>
             </div>
         </div>
         <div class="row margin-btn-rows">   
@@ -243,7 +243,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
-                                <input type="text" ng-model="vm.domain.selectedListRow.machineDataTestName" ng-disabled="vm.domain.selectedListRow.machineCapable != 'T'" ng-change="vm.dataChanged()" capitalize="true" class="form-control"/>
+                                <input type="text" ng-model="vm.domain.selectedListRow.machineDataTestName" ng-disabled="vm.domain.selectedListRow.machineCapable != 'T'" ng-change="vm.dataChanged()" capitalize="true" class="form-control" maxlength="40"/>
                             </div>
                         </div>
                         <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
@@ -266,7 +266,7 @@
                         </div>
                         <div>
                             <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
-                            <input type="text" ng-model="vm.domain.selectedListRow.machineDataDeviceId" ng-disabled="vm.domain.selectedListRow.machineCapable != 'T'" ng-change="vm.enableDisableMeasurmentReq()" class="form-control"/>
+                            <input type="text" ng-model="vm.domain.selectedListRow.machineDataDeviceId" ng-disabled="vm.domain.selectedListRow.machineCapable != 'T'" ng-change="vm.enableDisableMeasurmentReq()" class="form-control" maxlength="40"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -286,7 +286,7 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}">{{vm.vari[0].UNIT_OF_MEASURE }}</label>
-                                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" ng-model="vm.domain.selectedListRow.units2" class="form-control"  name="none" autocomplete="off"/> 
+                                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" ng-model="vm.domain.selectedListRow.units2" class="form-control"  name="none" autocomplete="off" maxlength="4"/> 
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
@@ -296,7 +296,7 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
-                                        <input type="text" ng-model="vm.domain.selectedListRow.gdtDescription" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" class="form-control" name="none" autocomplete="off"/> 
+                                        <input type="text" ng-model="vm.domain.selectedListRow.gdtDescription" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" class="form-control" name="none" autocomplete="off" maxlength="30"/> 
                                     </div>
                                 </div>
                             </div>
@@ -427,7 +427,7 @@
                             </label> 
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.preloadQtyType != 'S'" ng-model="vm.domain.selectedListRow.numberRowsPerPiece" class="form-control"  name="none" autocomplete="off"/>
+                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.preloadQtyType != 'S'" ng-model="vm.domain.selectedListRow.numberRowsPerPiece" class="form-control"  name="none" autocomplete="off" maxlength="10"/>
                         </div>
                     </div>          
                 </div>
@@ -504,31 +504,31 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM }}</label>
-                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.specMinDisable" ng-model="vm.domain.selectedListRow.specMin" class="form-control"  name="none" autocomplete="off"/>                      
+                            <input type="number" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.specMinDisable" ng-model="vm.domain.selectedListRow.specMin" class="form-control"  name="none" autocomplete="off" maxlength="7"/>                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEGATIVE_TOLERANCE}}">{{vm.vari[0].NEGATIVE_TOLERANCE }}</label>
-                            <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' || vm.negativeToleranceDisable" ng-model="vm.domain.selectedListRow.negativeTolerance" class="form-control"  name="none" autocomplete="off"/>                      
+                            <input type="number" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' || vm.negativeToleranceDisable" ng-model="vm.domain.selectedListRow.negativeTolerance" class="form-control"  name="none" autocomplete="off" maxlength="7"/>                      
                         </div>
                     </div>    
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TARGET}}">{{vm.vari[0].TARGET }}</label>
-                            <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.targetDisable"  ng-model="vm.domain.selectedListRow.target" class="form-control"  name="none" autocomplete="off"/>                      
+                            <input type="number" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.targetDisable"  ng-model="vm.domain.selectedListRow.target" class="form-control"  name="none" autocomplete="off" maxlength="7"/>                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BILETERAL_TOLERANCE}}">{{vm.vari[0].BILETERAL_TOLERANCE }}</label>
-                            <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.bilateralToleranceDisable" ng-model="vm.domain.selectedListRow.bilateralTolerance" class="form-control"  name="none" autocomplete="off"/>                      
+                            <input type="number" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.bilateralToleranceDisable" ng-model="vm.domain.selectedListRow.bilateralTolerance" class="form-control"  name="none" autocomplete="off" maxlength="7"/>                      
                         </div>
                     </div>      
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM }}</label>
-                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.specMaxDisable" ng-model="vm.domain.selectedListRow.specMax" class="form-control"  name="none" autocomplete="off"/>                      
+                            <input type="number" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.specMaxDisable" ng-model="vm.domain.selectedListRow.specMax" class="form-control"  name="none" autocomplete="off" maxlength="7"/>                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POSITIVE_TOLERANCE}}">{{vm.vari[0].POSITIVE_TOLERANCE }}</label>
-                            <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.positiveToleranceDisable" ng-model="vm.domain.selectedListRow.positiveTolerance" class="form-control"  name="none" autocomplete="off"/>                      
+                            <input type="number" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.positiveToleranceDisable" ng-model="vm.domain.selectedListRow.positiveTolerance" class="form-control"  name="none" autocomplete="off" maxlength="7"/>                      
                         </div>
                     </div>  
                 </div>
