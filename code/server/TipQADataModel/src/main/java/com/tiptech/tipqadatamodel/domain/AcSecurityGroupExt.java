@@ -11,6 +11,8 @@ public class AcSecurityGroupExt {
 
     private long acSecurityGroupPk;
     private String performSkillOverride;
+    private String restrictAcAuditTrail;
+    private String restrictAcLabelPrint;
     // one-to-one
     @JsonIgnore
     private AcSecurityGroup acSecurityGroup;
@@ -51,5 +53,21 @@ public class AcSecurityGroupExt {
 
     public void setAllowAccessSupplierAudit(String allowAccessSupplierAudit) {
         this.allowAccessSupplierAudit = allowAccessSupplierAudit;
+    }
+
+    public String getRestrictAcAuditTrail() {
+        return restrictAcAuditTrail;
+    }
+
+    public void setRestrictAcAuditTrail(String restrictAcAuditTrail) {
+        this.restrictAcAuditTrail = restrictAcAuditTrail;
+    }
+
+    public String getRestrictAcLabelPrint() {
+        return restrictAcLabelPrint;
+    }
+
+    public void setRestrictAcLabelPrint(String restrictAcLabelPrint) {
+        this.restrictAcLabelPrint = restrictAcLabelPrint;
     }
 }

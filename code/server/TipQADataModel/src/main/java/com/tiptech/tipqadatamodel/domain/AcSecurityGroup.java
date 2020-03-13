@@ -39,8 +39,7 @@ public class AcSecurityGroup extends DomainBase {
     private String allowQueryLbuCodeMaint;
     private String allowModifyAltOperation;
     private String limitUserToCurrOp;
-    private String restrictAcAuditTrail;
-    private String restrictAcLabelPrint;
+
     // one-to-ont
     private AcSecurityGroupExt acSecurityGroupExt;
 
@@ -350,19 +349,4 @@ public class AcSecurityGroup extends DomainBase {
         this.acSecurityGroupExt = acSecurityGroupExt;
     }
 
-    public String getRestrictAcAuditTrail() {
-        return restrictAcAuditTrail;
-    }
-
-    public void setRestrictAcAuditTrail(String restrictAcAuditTrail) {
-        this.restrictAcAuditTrail = restrictAcAuditTrail;
-    }
-
-    public String getRestrictAcLabelPrint() {
-        return restrictAcLabelPrint;
-    }
-
-    public void setRestrictAcLabelPrint(String restrictAcLabelPrint) {
-        this.restrictAcLabelPrint = restrictAcLabelPrint;
-    }
 }
