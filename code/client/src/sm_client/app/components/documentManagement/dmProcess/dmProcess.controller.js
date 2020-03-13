@@ -1,4 +1,4 @@
-// LINT_TAG D0F064F88F4FA955C266232FED592F9E72106CCCC7F241D03B6D25B9CAD67338
+// LINT_TAG B1FAF33599946FDC06553F836C97EDD389240D845B3433AA98776D01A1BFD86B
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -451,18 +451,21 @@ class dmProcessController extends ComponentController {
         let self = this;
         let defer = $.Deferred();
         let promise = defer.promise();
+        let uploadDefer = $.Deferred();
 
-        upload().then(function(content) {
+        self.upload(start, end, temp_end, content, uploading_file, uploadDefer).then(content => {
+            //function(content) {
             attachmentUploadDTO.document = window.btoa( content );
             self.attachedDocuments.push( attachmentUploadDTO );
             self.documentNames.push(attachmentUploadDTO.filename);
             defer.resolve(true);
-        }).catch(function() {
+        /*}).catch(function() {
             console.log('File Not Loaded - Error');
             defer.resolve(false);
+        }*/
         });
 
-        function upload() {
+        /*function upload() {
             if (start < end) {
                 return new Promise(function (resolve, reject) {
                     var chunk = uploading_file.slice(start, temp_end);
@@ -489,8 +492,42 @@ class dmProcessController extends ComponentController {
                 uploading_file = null;
                 return Promise.resolve(content); //All done
             }
-        }
+        } */
         return promise;
+    }
+
+    upload(start, end, temp_end, content, uploading_file, defer) {
+        var BYTES_PER_CHUNK = 1000 * 1024;
+        let self = this;
+        if (start < end) {
+            //return new Promise(function (resolve, reject) {
+            var chunk = uploading_file.slice(start, temp_end);
+            var reader = new FileReader();
+            reader.readAsArrayBuffer(chunk);
+            reader.onload = function(e) {
+                if (e.target.readyState == 2) {
+                    //content += new TextDecoder("utf-8").decode(e.target.result);
+                    var bytes = new Uint8Array( e.target.result );
+                    var len = bytes.byteLength;
+                    for ( var i = 0; i < len; i++ ) {
+                        content += String.fromCharCode( bytes[i] );
+                    }
+                    start = temp_end;
+                    temp_end = start + BYTES_PER_CHUNK;
+                    if (temp_end > end) {
+                        temp_end = end;
+                    }
+                    self.upload(start, end, temp_end, content, uploading_file, defer);
+                }
+            };
+            //});
+        } else {
+            uploading_file = null;
+            //return Promise.resolve(content); //All done
+            defer.resolve(content);
+            //return content;
+        }
+        return defer.promise();
     }
 
     validateDocument() {
