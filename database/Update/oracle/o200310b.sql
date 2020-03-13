@@ -1,18 +1,21 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
-    mods by: mwi
-       date: 03/12/2020
-   versions: 
-      issue: 
-       desc: Populate null work order revisions
+   Copyright (C) TIP Technologies, Inc. 1989-2017
+    mods by: Dhaivat
+       date: 03/09/2020
+   versions: 7.10
+      issue: 38940
+       desc: Add new columns in IM_MATERIAL_ALLOCATION, TCM_TRANSACTION tables.
+      
 */
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o190312b';
+  filename := 'o200310b';
   res := update_begin_step(filename, '10.0.0.11');
   if res = 1 then
     Begin
@@ -25,13 +28,21 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate 
-	  'update g_work_orders set work_order_revision = (select nvl(max(work_order_revision), 1) 
-	  from g_work_orders_audit 
-	  where g_work_orders.work_order = g_work_orders_audit.work_order
-      and g_work_orders.business_unit = g_work_orders_audit.business_unit)
-	  where work_order_revision is null';  
 
+	  BEGIN
+	    Execute Immediate 'ALTER TABLE IM_MATERIAL_ALLOCATION ADD LIFE_LIMIT_EXP_DATE DATE';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
+	  BEGIN
+	    Execute Immediate 'ALTER TABLE TCM_TRANSACTION ADD LIFE_LIMIT_EXP_DATE DATE';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

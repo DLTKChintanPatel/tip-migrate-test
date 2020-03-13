@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtCalibrationLetter" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
@@ -28,7 +29,7 @@
 	<parameter name="performedBy" class="java.lang.String"/>
 	<parameter name="calibrationDate" class="java.util.Date"/>
 	<parameter name="calibrationResult" class="java.lang.String"/>
-	<parameter name="certNumber" class="java.lang.Long"/>
+	<parameter name="certNumber" class="java.lang.String"/>
 	<parameter name="gType" class="java.lang.String"/>
 	<parameter name="unitOfMeasure" class="java.lang.String"/>
 	<parameter name="procedureUsed" class="java.lang.String"/>
@@ -251,7 +252,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$P{performedBy}]]></textFieldExpression>
 				</textField>
-				<textField isBlankWhenNull="true">
+				<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
 					<reportElement x="126" y="117" width="100" height="15" uuid="df491139-c2e2-4a63-a547-74f3f235e26e">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>

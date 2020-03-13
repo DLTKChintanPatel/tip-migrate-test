@@ -126,6 +126,12 @@
         <property name="limitUserToCurrOp" type="string">
             <column length="1" name="LIMIT_USER_TO_CURR_OP" not-null="true"/>
         </property>
+        <property name="restrictAcAuditTrail" type="string">
+            <column length="1" name="RESTRICT_ACCESS_AUDIT_TRAIL" not-null="true" default="'F'"/>
+        </property>
+        <property name="restrictAcLabelPrint" type="string">
+            <column length="1" name="RESTRICT_ACCESS_LABEL_PRINT" not-null="true" default="'F'"/>
+        </property>
         <one-to-one name="acSecurityGroupExt" cascade="save-update" />
 
     </class>

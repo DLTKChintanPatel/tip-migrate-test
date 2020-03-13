@@ -1,4 +1,4 @@
-// LINT_TAG B9F42AAFA92164170CC94B0639E5CE33B2F9DD5DCB5F88B2CFF145B85AF3AEA2
+// LINT_TAG F1FF90C5E5C80B0C5264891AB228477BD64069310D2D18C8B3696052528EDB45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,12 +23,14 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-import java.util.*;
+
 import javax.servlet.ServletContext;
-import org.hibernate.query.NativeQuery;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author muntasir
@@ -235,10 +237,10 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
 
             status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-            String scheduleType = AgentUtil.getScheduleType(agentInfo);
-            String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
-            
-            if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) || EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
+
+            if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) ||
+                    EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
+
                 String message = AgentUtil.getAgentStatusMessage(status,agentInfo);
                 agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     message);
@@ -248,20 +250,18 @@ public class InterfaceERPService extends BaseBackgroundService {
                 return false;
             }
 
-            status.setLastRunTime(dateUtils.getCurrentDBDate());
-
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus())) {
-                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate()));
+                status.setLastRunTime(dateUtils.getCurrentDBDate());
+                status.setNextStartTime(null);
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
+                agentStatusDAO.update(status);
             }
-            agentStatusDAO.update(status);
-
 
             response = processAgent(agentInfo);
-
             if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
-                response = interfaceToTipQaService.processAgent(agentInfo) && response;
+                response = (interfaceToTipQaService.processAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE));
             }
+
         } catch (Exception e) {
             String stackTraceMessage = "";
             stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(e);           
@@ -269,12 +269,13 @@ public class InterfaceERPService extends BaseBackgroundService {
                     "Failed to process Agent " + agentInfo.getAgentType(), stackTraceMessage);
         } finally {
             if (status != null && EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus())) {
+                String scheduleType = AgentUtil.getScheduleType(agentInfo);
+                String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
+                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate()));
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
                 agentStatusDAO.update(status);
             }
         }
-
-
         return response;
     }
 

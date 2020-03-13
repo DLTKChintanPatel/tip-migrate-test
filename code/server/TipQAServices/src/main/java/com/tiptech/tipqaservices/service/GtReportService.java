@@ -387,7 +387,7 @@ public class GtReportService {
         parameters.put("performedBy", gtsnRecord.getLoginId());
         parameters.put("calibrationDate", gtsnRecord.getCompleteDate());
         parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
-        parameters.put("certNumber", gtsnRecord.getGtsn());
+        parameters.put("certNumber", gtsnRecord.getCertificateNum());
         parameters.put("gType", gtsnRecord.getgType());
         parameters.put("unitOfMeasure", gtsnRecord.getUnitOfMeasure());
         parameters.put("procedureUsed", gtsnRecord.getCommRefNum());

@@ -9770,3 +9770,6 @@ NEW_LIFE_LIMIT_EXP_DATE = New Life Limit Expiration Date
 CURRENT_LIFE_LIMIT_EXP_DATE = Current Life Limit Expiration Date
 HOST_VENDOR_STATUS = Host Vendor Status
 HOST_SERIAL_ASSIGNMENTS = Host Serial Assignments
+RESTRICT_ACCESS_AUDIT_TRAIL = Restrict Access to Audit Trails
+RESTRICT_ACCESS_LABEL_PRINT = Restrict Access to Label Printing
+QUNATITY_ACCEPTED_MUST_BE_GREATER_THEN_OR_EQUAL_TO_STOCKED_QUANTITIES = Qunatity Accepted must be greater then or equal to Stocked Quantities
