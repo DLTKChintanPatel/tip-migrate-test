@@ -1,4 +1,4 @@
-// LINT_TAG 72F0C29F7B167F6FE31BBBE820BF8A9B6051E25479367603699F112D9FCBC7CA
+// LINT_TAG FF27EBD2F88159F092578A1D8B49DA149543F7021F49D6AA258AF54A2E8BE19B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -208,14 +208,14 @@ class MaterialAllocationController extends ComponentController {
 
     initWorkingQty () {
         if (this.workingQty) {
-            if (this.domain.currentUpperSelectedRecord.workingQty) {
+            if (this.domain.currentUpperSelectedRecord && this.domain.currentUpperSelectedRecord.workingQty) {
                 this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
-            } else if (this.workingQty <= this.domain.currentUpperSelectedRecord.orderQty) {
+            } else if (this.domain.currentUpperSelectedRecord && this.workingQty <= this.domain.currentUpperSelectedRecord.orderQty) {
                 this.domain.currentUpperSelectedRecord.workingQty = this.workingQty;
-            } else {
+            } else if (this.domain.currentUpperSelectedRecord) {
                 this.domain.currentUpperSelectedRecord.workingQty = this.domain.currentUpperSelectedRecord.orderQty;
             }
-        } else {
+        } else if (this.domain.currentUpperSelectedRecord) {
             this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
         }
     }
@@ -916,7 +916,7 @@ class MaterialAllocationController extends ComponentController {
     }
 
     validateWorkingQty () {
-        if (this.workingQty > this.domain.selectedWorkOrderData.orderQty) {
+        if (this.domain.selectedWorkOrderData && this.workingQty > this.domain.selectedWorkOrderData.orderQty) {
             this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#workingQty').focus();
             });
@@ -924,7 +924,7 @@ class MaterialAllocationController extends ComponentController {
             this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#workingQty').focus();
             });
-        } else {
+        } else if (this.domain.selectedWorkOrderData) {
             this.domain.selectedWorkOrderData.workingQty = this.workingQty;
         }
     }
@@ -944,7 +944,7 @@ class MaterialAllocationController extends ComponentController {
     }
 
     assignSerials() {
-        if (this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] === undefined) {
+        if (this.domain.currentUpperSelectedRecord && this.domain.currentUpperSelectedRecord.workOrder && this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] === undefined) {
             let params = {
                 "workOrder":    this.domain.currentUpperSelectedRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
@@ -955,17 +955,21 @@ class MaterialAllocationController extends ComponentController {
                 } else {
                     //                this.assigned = data.gSerialAssignList;
                     let unassigned = data.gSerialAssignList.filter(item => item.partNumber == this.domain.currentUpperSelectedRecord.partNumber);
-                    this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] = [];
-                    this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] = unassigned.map(item => item.serialnum);
-                    let scrapped = {};
-                    for (let item of unassigned) {
-                        scrapped[item.serialnum] = item.isScrapped;
+                    if (unassigned.length > 0) {
+                        this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] = [];
+                        this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] = unassigned.map(item => item.serialnum);
+                        let scrapped = {};
+                        for (let item of unassigned) {
+                            scrapped[item.serialnum] = item.isScrapped;
+                        }
+                        this.domain.scrappedMap[this.domain.currentUpperSelectedRecord.workOrder] = scrapped;
+                        this.actuallyDoAssignSerial();
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage('WO_IS_NOT_SERIALIZED'), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
-                    this.domain.scrappedMap[this.domain.currentUpperSelectedRecord.workOrder] = scrapped;
-                    this.actuallyDoAssignSerial();
                 }
             });
-        } else {
+        } else if (this.domain.currentUpperSelectedRecord && this.domain.currentUpperSelectedRecord.workOrder) {
             this.actuallyDoAssignSerial();
         }
     }
