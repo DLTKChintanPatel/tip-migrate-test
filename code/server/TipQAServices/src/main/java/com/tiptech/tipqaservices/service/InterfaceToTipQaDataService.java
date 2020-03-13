@@ -1,4 +1,4 @@
-// LINT_TAG CDFB63CD34E3C56307CCC68B7454AD0A6FA592053B9BE3AC26E4F380C4C52280
+// LINT_TAG 73ED14386E66EBFD8E2F19DD3294BCACC06CBF6C487BC89D65D7F42A7195F01C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5827,11 +5827,6 @@ public class InterfaceToTipQaDataService {
                                         TmPersonnel tmPersonnel) throws Exception {
 
         List<StgPersonnelBumJob> stgPersonnelBumJobList = tmPersonnelBumDAO.getPersonnelBumJobs(personnelId, agentInfo.getBusinessUnit());
-        if(stgPersonnelBumJobList.isEmpty()) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    "Personnel record: " + personnelId + " No TM Personnel BUM Job Record found", logs);
-            return;
-        }
         for(StgPersonnelBumJob stgPersonnelBumJob : stgPersonnelBumJobList) {
             agentLog.addAgentLogDetails(agentInfo, logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Personnel Bum Job Record, Personnnel ID :" + personnelId + " Job Code :" + stgPersonnelBumJob.getJobCode(), logs);
