@@ -1,4 +1,4 @@
-// LINT_TAG 96FEA9AA7BD52FCFB10953737DCD982D117B39B5E91E96FC81FC3B136EB08685
+// LINT_TAG 72F0C29F7B167F6FE31BBBE820BF8A9B6051E25479367603699F112D9FCBC7CA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -137,7 +137,7 @@ class MaterialAllocationController extends ComponentController {
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
-                    self.workingQty = self.domain.currentUpperSelectedRecord.workingQty;
+                    self.initWorkingQty();
                 } else {
                     e.component.selectRows(this.domain.currentUpperSelectedRecord, false);
                 }
@@ -147,7 +147,7 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
-            this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
+            this.initWorkingQty();
             if (this.domain.currentUpperSelectedRecord &&
                 this.domain.currentUpperSelectedRecord.lowerGridData &&
                 this.domain.currentUpperSelectedRecord.lowerGridData.length > 0) {
@@ -204,6 +204,20 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onRowClick = (e) => {
         };
         return gridConfig;
+    }
+
+    initWorkingQty () {
+        if (this.workingQty) {
+            if (this.domain.currentUpperSelectedRecord.workingQty) {
+                this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
+            } else if (this.workingQty <= this.domain.currentUpperSelectedRecord.orderQty) {
+                this.domain.currentUpperSelectedRecord.workingQty = this.workingQty;
+            } else {
+                this.domain.currentUpperSelectedRecord.workingQty = this.domain.currentUpperSelectedRecord.orderQty;
+            }
+        } else {
+            this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
+        }
     }
 
     getExpireWarining(record) {
@@ -902,18 +916,16 @@ class MaterialAllocationController extends ComponentController {
     }
 
     validateWorkingQty () {
-        if (this.workingQty && this.workingQty > 0) {
-            if (this.workingQty > this.domain.selectedWorkOrderData.orderQty) {
-                this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    $('#workingQty').focus();
-                });
-            } else {
-                this.domain.selectedWorkOrderData.workingQty = this.workingQty;
-            }
-        } else {
+        if (this.workingQty > this.domain.selectedWorkOrderData.orderQty) {
+            this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#workingQty').focus();
+            });
+        } else if (this.workingQty === 0) {
             this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#workingQty').focus();
             });
+        } else {
+            this.domain.selectedWorkOrderData.workingQty = this.workingQty;
         }
     }
 
