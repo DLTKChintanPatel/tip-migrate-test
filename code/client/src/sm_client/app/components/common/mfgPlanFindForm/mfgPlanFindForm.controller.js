@@ -1,25 +1,39 @@
-// LINT_TAG 619CD827911C60E64DFBD825173CCA01C71D4F37B0DE342478D1789F63E4432E
+// LINT_TAG 2EABA6104ABEF59CC417916D0A99A5C0FADE5061706DF69520C8F5850F4E014
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
-var parentScope = {};
+import ComponentController from '../../components.controller';
 
-class MfgPlanFindFormController {
+var parentScope = {};
+var ffo;
+
+class MfgPlanFindFormController extends ComponentController {
     constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
-        this.name = 'mfgPlanFindForm';
+        //this.name = 'mfgPlanFindForm';
+        super( 'mfgPlanFindForm', dataService, $state, $q, $scope );
         this.timeout = $timeout;
         this.dataService = dataService;
         this.mfgPlanListGridContainer = 'mfgPlanListGridContainer';
-        this.userData = this.dataService.getUser().getUserData();
+        //this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.initialize();
+        this.setupDone = false;
+        ffo = this;
+        //this.initialize();
     }
 
     initialize() {
-        this.mfgPlanListGridConfig = this.getMfgPlanListGridConfig();
+        this.userData = this.dataService.getUser().getUserData();
+        if (!this.vari) {
+            this.vari = this.dataService.returnLanguage();
+        }
+        if ( !this.setupDone ) {
+            this.mfgPlanListGridConfig = this.getMfgPlanListGridConfig();
+        }
         this.mfgPlanListGridData = [];
         this.findForm = {};
+        this.findForm.routingReleased = true;
+        this.mfgPlanRowData = {};
     }
 
     isNullOrEmpty(field) {
@@ -135,9 +149,11 @@ class MfgPlanFindFormController {
 }
 
 export function openMfgPlanFindForm(pageScope) {
-    angular.element('#mfgPlanQuery').modal('show');
-    angular.element('#mfgPlanQueryTab').trigger('click');
     parentScope = pageScope;
+    ffo.initialize();
+
+    angular.element( '#mfgPlanQuery' ).modal( 'show' );
+    angular.element('#mfgPlanQueryTab').trigger('click');
 }
 
 export default MfgPlanFindFormController;
