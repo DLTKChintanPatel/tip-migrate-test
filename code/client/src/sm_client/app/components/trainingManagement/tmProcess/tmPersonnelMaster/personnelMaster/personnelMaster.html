@@ -3,7 +3,7 @@
         <fieldset class="scheduler-border">
             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
             <div class="col-md-2 col-sm-6">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.auditTrailBtnClicked()">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" data-dismiss="modal" ng-click="vm.auditTrailBtnClicked()">{{vm.vari[0].AUDIT_TRAIL}}</button>
             </div>
             <div class="col-md-2 col-sm-6">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
@@ -36,7 +36,7 @@
                 <div class="col-md-2 col-sm-6 has-feedback">
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.loginid" ng-change="vm.loginIdValModified()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off"><span ng-click="!vm.isScreenReadOnly() && vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 45px);top: 20px" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="8" class="form-control" ng-model="vm.record.loginid" ng-change="vm.loginIdValModified()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off"><span ng-click="!vm.isScreenReadOnly() && vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 45px);top: 20px" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -44,7 +44,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
-                        <input type="text" class="form-control"  ng-model="vm.record.firstname" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                        <input type="text" class="form-control" maxlength="80" ng-model="vm.record.firstname" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -52,7 +52,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
-                        <input type="text" class="form-control"  ng-model="vm.record.lastname" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                        <input type="text" class="form-control" maxlength="80" ng-model="vm.record.lastname" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -60,7 +60,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.email" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                        <input type="text" class="form-control" maxlength="100" ng-model="vm.record.email" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>

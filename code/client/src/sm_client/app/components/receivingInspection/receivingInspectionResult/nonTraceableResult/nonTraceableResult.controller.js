@@ -1,4 +1,4 @@
-// LINT_TAG D26388BE4C68079A7763A5B9EE161B12BEC06505DD2614A091146028F8C1671E
+// LINT_TAG DBF70A1A114310D04FE322EEE89FADE4AE43AD491AFEE761FF68F17D16D98F06
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -544,6 +544,12 @@ class NonTraceableResultController extends RIResultController {
         } else if ((this.domain.modifiedRiIdentRec.riRecord[current] + this.quantities[change]) < 0) {
             this.warningModalOpened = true;
             this.showWarningMessages("NEW_LESS_THEN_ZERO").then(()=>{
+                this.warningModalOpened = false;
+            });
+            this.quantities[change] = this.previousQuantity[change];
+        } else if (current === 'qtyAccepted' && (parseFloat(this.domain.modifiedRiIdentRec.riRecord[current]) + parseFloat(this.quantities[change])) < this.domain.modifiedRiIdentRec.riRecord.qtyStocked) {
+            this.warningModalOpened = true;
+            this.showWarningMessages("QUNATITY_ACCEPTED_MUST_BE_GREATER_THEN_OR_EQUAL_TO_STOCKED_QUANTITIES").then(()=>{
                 this.warningModalOpened = false;
             });
             this.quantities[change] = this.previousQuantity[change];

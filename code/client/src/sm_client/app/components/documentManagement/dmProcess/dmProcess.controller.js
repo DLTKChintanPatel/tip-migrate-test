@@ -1,4 +1,4 @@
-// LINT_TAG D0F064F88F4FA955C266232FED592F9E72106CCCC7F241D03B6D25B9CAD67338
+// LINT_TAG ECA2AA612F82DD53AB3461632CF8701636E4F84EAE25D699C39C8F43BCDBA9F2
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -451,18 +451,21 @@ class dmProcessController extends ComponentController {
         let self = this;
         let defer = $.Deferred();
         let promise = defer.promise();
+        let uploadDefer = $.Deferred();
 
-        upload().then(function(content) {
+        self.upload(start, end, temp_end, content, uploading_file, uploadDefer).then(content => {
+            //function(content) {
             attachmentUploadDTO.document = window.btoa( content );
             self.attachedDocuments.push( attachmentUploadDTO );
             self.documentNames.push(attachmentUploadDTO.filename);
             defer.resolve(true);
-        }).catch(function() {
+        /*}).catch(function() {
             console.log('File Not Loaded - Error');
             defer.resolve(false);
+        }*/
         });
 
-        function upload() {
+        /*function upload() {
             if (start < end) {
                 return new Promise(function (resolve, reject) {
                     var chunk = uploading_file.slice(start, temp_end);
@@ -489,7 +492,7 @@ class dmProcessController extends ComponentController {
                 uploading_file = null;
                 return Promise.resolve(content); //All done
             }
-        }
+        } */
         return promise;
     }
 

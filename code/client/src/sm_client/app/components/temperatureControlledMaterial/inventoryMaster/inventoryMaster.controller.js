@@ -567,6 +567,7 @@ class InventoryMasterController extends ComponentController {
                                 self.updateCurrentImAfterRequalification('shelfLifeExpirationDate', self.domain.newShelfLifeExpirationDate);
                                 self.updateCurrentImAfterRequalification('shelfLifeWipExpirationDate', self.domain.newShelfLifeWipExpirationDate);
                                 self.updateCurrentImAfterRequalification('remainingRoomMinutes', self.domain.newRemainingRoomMinutes);
+                                self.updateCurrentImAfterRequalification('lifeLimitExpDate', self.domain.newLifeLimitExpDate);
                                 self.updateCurrentImAfterRequalification('dateRevised', new Date());
                                 self.updateCurrentImAfterRequalification('revision', self.domain.currentSelectedIM.revision + 1);
                                 self.domain.clearRequalificationData();

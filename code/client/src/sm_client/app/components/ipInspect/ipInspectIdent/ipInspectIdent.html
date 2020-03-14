@@ -19,7 +19,7 @@
                 <input type="number" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.revision" />
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" style="margin-top:25px">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" style="margin-top:25px" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{vm.vari[0].AUDIT_TRAIL}}</button>
             </div>
         </div>
         <div>

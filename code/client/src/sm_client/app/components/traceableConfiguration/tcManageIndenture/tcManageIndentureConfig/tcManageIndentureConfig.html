@@ -51,7 +51,7 @@
                 <div class="row">
                     <div class='col-md-2 col-sm-6 col-xs-12'>
                         <div class='form-group'>
-                            <button style="margin-top: 25px" class="btn btn-primary btn-block" type="button" name="button" ng-click="">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                            <button style="margin-top: 25px" class="btn btn-primary btn-block" type="button" name="button" ng-click="" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{vm.vari[0].AUDIT_TRAIL}}</button>
                         </div>
                     </div>
                     <div class='col-md-3 col-sm-6 col-xs-12'>

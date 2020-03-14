@@ -97,7 +97,7 @@
         <div class="row">
             <div class="col-xs-9 h4">
                 <label for="">{{vm.vari[0].NONCONFORMANCE_DISPOSITION_MANAGER}}</label>
-                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#auditTrail" ng-click="vm.auditTrailButtonClick()">Audit
+                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#auditTrail" ng-click="vm.auditTrailButtonClick()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">Audit
                     Trail</button>
             </div>
         </div>

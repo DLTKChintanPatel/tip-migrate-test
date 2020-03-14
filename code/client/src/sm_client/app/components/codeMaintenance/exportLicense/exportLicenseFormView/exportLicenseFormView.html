@@ -99,7 +99,7 @@
     </div>
     <div class="row">
         <div class="equal-margin col-md-2 col-sm-6">
-            <button class="btn btn-md  btn-primary" ng-click="vm.auditTrail()">{{ vm.vari[0].AUDIT_TRAIL }}</button>
+            <button class="btn btn-md  btn-primary" ng-click="vm.auditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{ vm.vari[0].AUDIT_TRAIL }}</button>
         </div>
         <div class="equal-margin col-md-3 col-sm-6">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>

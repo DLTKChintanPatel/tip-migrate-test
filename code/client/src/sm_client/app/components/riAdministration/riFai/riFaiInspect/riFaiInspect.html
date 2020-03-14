@@ -23,7 +23,7 @@
                         <label class="pull-right" ng-attr-title="{{vm.vari[0].REACTIVATE_REASON}}">{{vm.vari[0].REACTIVATE_REASON}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text" class="form-control" ng-model="vm.domain.currentRecord.reasonForReactivation" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.domain.currentRecord.reasonForReactivation" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly" name="none" autocomplete="off" maxlength="60">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -54,7 +54,7 @@
                                 </div>
                                 <div class="col-md-4 col-sm-6">
                                     <input type="text" class="form-control" ng-model="vm.domain.currentRecord.reason" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly"
-                                        name="none" autocomplete="off">
+                                        name="none" autocomplete="off" maxlength="30">
                                 </div>
                             </div>
                         </div>
@@ -65,7 +65,7 @@
                         <label class="pull-right" ng-attr-title="{{vm.vari[0].FAI_SUPPLIER}}">{{vm.vari[0].FAI_SUPPLIER}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.currentRecord.faiOrgCode"
+                        <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentRecord.faiOrgCode"
                             ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly" name="none" autocomplete="off">
                     </div>
                 </div>

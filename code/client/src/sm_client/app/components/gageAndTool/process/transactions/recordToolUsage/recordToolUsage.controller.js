@@ -161,6 +161,7 @@ class RecordToolUsageController extends ComponentController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
+                                    self.updateAssetList();
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.domain.recordToolEdited = true;
                                 }
@@ -229,6 +230,7 @@ class RecordToolUsageController extends ComponentController {
     }
 
     assetNumberFindFormGridClickOK(selectedRows) {
+        this.updateAssetList();
         if (selectedRows && selectedRows[0].toolNum) {
             this.selectedRecordTool.toolNumber = selectedRows[0].toolNum;
             this.selectedRecordTool.description = selectedRows[0].toolNumDesc;
@@ -236,6 +238,10 @@ class RecordToolUsageController extends ComponentController {
         }
 
         angular.element('#assetNumberQuery').modal('hide');
+    }
+
+    updateAssetList() {
+        this.gridAssetList = this.gridData ? this.gridData.map(x => x.toolNumber) : [];
     }
 
     addRecordTool() {
@@ -272,15 +278,20 @@ class RecordToolUsageController extends ComponentController {
 
     saveRecordToolChanges() {
         if (this.selectedRecordTool.toolNumber) {
-            let params = {
-                "workOrder":     this.domain.workOrder,
-                "operationCode": this.domain.operationCode,
-                "stepOrder":     this.domain.stepOrder,
-                "stepOrderSub":  this.domain.subStepOrder,
-                "toolNum":       this.selectedRecordTool.toolNumber,
-                "businessUnit":  this.userData.businessUnit
-            };
-            this.saveRecordTool(params);
+            if (!this.gridAssetList.includes(this.selectedRecordTool.toolNumber)) {
+                let params = {
+                    "workOrder":     this.domain.workOrder,
+                    "operationCode": this.domain.operationCode,
+                    "stepOrder":     this.domain.stepOrder,
+                    "stepOrderSub":  this.domain.subStepOrder,
+                    "toolNum":       this.selectedRecordTool.toolNumber,
+                    "businessUnit":  this.userData.businessUnit
+                };
+                this.saveRecordTool(params);
+            } else {
+                let warningMessage = this.vari[0].DUPLICATE_RECORD;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         } else {
             let warningMessage = this.vari[0].ENTER_VALID_TOOL_NUMBER;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -321,6 +332,7 @@ class RecordToolUsageController extends ComponentController {
                 } else {
                     this.selectedRecordTool = {};
                 }
+                this.updateAssetList();
             }
         }
     }

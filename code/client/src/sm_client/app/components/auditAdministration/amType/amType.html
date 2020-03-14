@@ -38,7 +38,7 @@
                     <input type="text" class="form-control" ng-attr-title="{{vm.domain.currentSelectedRecord.revDate}}" ng-value="vm.domain.currentSelectedRecord.revDate" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <button class="btn btn-default" ng-hide="vm.domain.showHistory" title="{{vm.vari[0].HISTORY}}" ng-click="vm.toggleHistory()">{{vm.vari[0].HISTORY}}</button>
+                    <button class="btn btn-default" ng-hide="vm.domain.showHistory || vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" title="{{vm.vari[0].HISTORY}}" ng-click="vm.toggleHistory()">{{vm.vari[0].HISTORY}}</button>
                     <button class="btn btn-primary" ng-hide="!vm.domain.showHistory" title="{{vm.vari[0].CURRENT}}" ng-click="vm.toggleHistory()">{{vm.vari[0].CURRENT}}</button>
                 </div>
             </div>

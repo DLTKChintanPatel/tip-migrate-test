@@ -74,7 +74,7 @@
         <div class='col-sm-12'>
             <button class="btn btn-primary" ng-click="vm.onclickExceptions()" ng-disabled="vm.deviceApproved || vm.traceableconfigurationdomain.snPwadmin.allowDevhistPriorConfig == 'F'">{{ vm.vari[0].CHECK_FOR_EXCEPTIONS }}</button>
             <button class="btn btn-primary" ng-click="vm.onclickApproval()" ng-disabled="vm.approveDeviceHistoryButtonDisabled">{{vm.approveDeviceHistoryButtonLabel}}</button>
-            <button class="btn btn-primary" ng-click="vm.openDeviceApprHistoryModal()" >{{vm.vari[0].AUDIT_TRAIL}}</button>
+            <button class="btn btn-primary" ng-click="vm.openDeviceApprHistoryModal()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{vm.vari[0].AUDIT_TRAIL}}</button>
             <button class="btn btn-primary pull-right" ng-click="vm.onclickClear()">{{ vm.vari[0].CLEAR }}</button>
         </div>
     </div>

@@ -15,7 +15,7 @@
         </div>
         <div class="col-sm-3 col-md-3">
             <button class="btn" ng-attr-title="{{vm.vari[0].ALL_BUSINESS_UNITS}}" ng-click="vm.allBusinessUnit()">{{vm.vari[0].ALL_BUSINESS_UNITS}}</button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.currentBusinessUnitAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.currentBusinessUnitAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{vm.vari[0].AUDIT_TRAIL}}</button>
         </div>
         <div class="col-sm-1 col-md-1 text-right">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>

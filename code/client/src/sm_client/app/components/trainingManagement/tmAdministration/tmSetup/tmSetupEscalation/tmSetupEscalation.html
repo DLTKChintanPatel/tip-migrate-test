@@ -25,7 +25,7 @@
                     <div class="col-md-4">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ESCALATION}}">{{vm.vari[0].ESCALATION}}</label>
-                            <input type="number" ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-model="vm.domain.currentSelectedRecord.escOverdue" ng-change="vm.dataChanged()">
+                            <input type="number" ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-keydown="($event.keyCode >= 96 && $event.keyCode <=105) || $event.keyCode == 189" ng-model="vm.domain.currentSelectedRecord.escOverdue" ng-change="vm.validateNumberLen('Escalation')">
                         </div>
                     </div>
                 </div>

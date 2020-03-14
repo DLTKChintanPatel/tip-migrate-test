@@ -79,6 +79,7 @@ class inventoryController extends InventoryMasterController {
                 self.record.poReleaseNum = 0;
                 self.record.receivedBy = this.userData.loginId;
                 self.record.requalificationPerformed = 0;
+                self.record.lifeLimitDays = 0;
                 self.record.revision = 1;
                 self.record.revisedBy = this.userData.loginId;
                 self.record.inventoryStatus = this.domain.defaultForNewStatus;

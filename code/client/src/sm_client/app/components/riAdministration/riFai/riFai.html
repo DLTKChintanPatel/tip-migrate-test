@@ -30,7 +30,7 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canCancelFai()" ng-click="vm.cancelFaiChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canViewAudits()" ng-click="vm.showAuditTrail('RI_FAI', vm.domain.selectedRow.riFirstArticleId, vm.domain.selectedRow.businessUnit)">
+            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-disabled="!vm.canViewAudits()" ng-click="vm.showAuditTrail('RI_FAI', vm.domain.selectedRow.riFirstArticleId, vm.domain.selectedRow.businessUnit)">
                 <i class="fa fa-history"></i>
             </button>
             <!-- <button class="btn" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-disabled="!vm.canDownload()" ng-click="vm.downloadReport()">

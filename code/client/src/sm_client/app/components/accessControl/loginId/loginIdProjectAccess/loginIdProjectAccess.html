@@ -19,7 +19,7 @@
         <div class="col-sm-12 col-md-8">
             <button class="btn" title="New" ng-disabled="!vm.domain.currentSelectedLoginIdRecord.loginid || vm.domain.isScreenReadOnly" ng-click="vm.addProjectAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button class="btn" title="Delete" ng-disabled="!vm.domain.currentSelectedLoginIdRecord.loginid || vm.domain.isScreenReadOnly" ng-click="vm.deleteProjectAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn btn-md  btn-primary" ng-click="vm.openAuditTrailModal()" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}">{{ vm.vari[0].AUDIT_TRAIL }}</button>
+            <button class="btn btn-md  btn-primary" ng-click="vm.openAuditTrailModal()" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{ vm.vari[0].AUDIT_TRAIL }}</button>
             <button class="btn btn-md  btn-primary" ng-click="vm.openAllBusinessUnitsModal()" ng-attr-title="{{vm.vari[0].ALL_BUSINESS_UNITS}}">{{ vm.vari[0].ALL_BUSINESS_UNITS }}</button>
         </div>
     </div>
