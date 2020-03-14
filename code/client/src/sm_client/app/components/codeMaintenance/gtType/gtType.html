@@ -19,7 +19,7 @@
                         <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                         <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                         <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable || vm.domain.accessType != 'E' " ng-click="vm.createNewGTType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.domain.gtTypeListGridData.length == 0 || vm.domain.screenIsViewOnly || !vm.domain.gtType || !(vm.domain.gtType.gtTypePk >0)" ng-click="vm.deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || !(vm.domain.gttypelistGridData.length > 0) || vm.domain.screenIsViewOnly || !vm.domain.gtType || !(vm.domain.gtType.gtTypePk >0)" ng-click="vm.deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.screenIsViewOnly" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                         <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.screenIsViewOnly" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
                     </div>
