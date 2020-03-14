@@ -1,4 +1,4 @@
-// LINT_TAG F999661D475D29726F83E8ECA396335FC908FB1E06DDC7AA96473C1020C7A679
+// LINT_TAG CF2F4537DD04BB87D5DF49B6F8278C11BDA5AD02908DB212E11686ECD1DB2419
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -12,7 +12,7 @@ class dmActionHistoryController extends dmProcessController {
         super.activate();
         this.stateName = $state.current.name;
         this.domain = dmprocessdomain;
-        this.ncActionHistoryService = dmActionHistoryService;
+        this.dmActionHistoryService = dmActionHistoryService;
         this.warningMessage = "";
         this.$scope = $scope;
         this.$compile = $compile;
@@ -71,7 +71,7 @@ class dmActionHistoryController extends dmProcessController {
                 "dmsn":         this.domain.dmData.dmRecord.dmsn,
                 "businessUnit": this.userData.businessUnit
             };
-            this.ncActionHistoryService.getDmDocumentActionList( params ).then( data =>{
+            this.dmActionHistoryService.getDmDocumentActionList( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     angular.element( "#warningMessDmAction" ).modal( "show" );
@@ -91,7 +91,7 @@ class dmActionHistoryController extends dmProcessController {
     getActionHistoryGridConfig ( self ) {
         this.screenIsViewOnly = true;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.ncActionHistoryService.getActionHistoryGridColumns( this.vari[0], self, self.$scope, self.$compile );
+        gridConfig.columns = this.dmActionHistoryService.getActionHistoryGridColumns( this.vari[0], self, self.$scope, self.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = "300px";
