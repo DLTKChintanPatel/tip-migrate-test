@@ -1,4 +1,4 @@
-// LINT_TAG C4AF2BBDC6E687722C0F200569EAEE1C4FD1D6A1799BED369F1CA06B42D61E55
+// LINT_TAG DD51EB9EE1F5F2BFBD14871F81EC05DCFEFD6B4212E3D13FE07E7DA139F8EEC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3128,7 +3128,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "ncPartCriticality",
-            "elementType":             "dropdown",
+            "elementType":             "dropdownOper",
             "displayLabelID":          "PART_CRITICALITY",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -3807,7 +3807,26 @@ class NcIdentificationController extends NonconformanceController {
 
         let self = this;
         this.ncRecord.fracasIdentifierList = [ "" ];
-        this.ncRecord.partCriticalityList = [ "" ];
+
+        this.ncRecord.partCriticalityList = [ {
+            "id":   '',
+            "name": ''
+        } ];
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "rstatus":      'A'
+        };
+        this.dataService.listPartCriticalities(params).then(result => result.data).then(data => {
+            if (data.partCriticalityList) {
+                data.partCriticalityList.forEach(code => {
+                    let item = {
+                        "id":   code.partCriticalityCode,
+                        "name": `${code.partCriticalityCode} - ${code.partCriticalityDesc}`
+                    };
+                    this.ncRecord.partCriticalityList.push(item);
+                });
+            }
+        });
 
         if (!super.objectIsEmpty(this.ncData)) {
             if (this.ncData.gfracasIdentifierList) {
@@ -3815,11 +3834,16 @@ class NcIdentificationController extends NonconformanceController {
                     self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
                 });
             }
-            if (this.ncData.gpartCriticalityList) {
-                this.ncData.gpartCriticalityList.forEach(function (code) {
-                    self.ncRecord.partCriticalityList.push(code.partCriticalityCode);
-                });
-            }
+            // self.ncRecord.partCriticalityList = [];
+            // if (this.ncData.gpartCriticalityList) {
+            //     this.ncData.gpartCriticalityList.forEach(function (code) {
+            //         let item = {
+            //             "id": code.partCriticalityCode,
+            //             "name": `${code.partCriticalityCode} - ${code.partCriticalityDesc}`
+            //         };
+            //         self.ncRecord.partCriticalityList.push(item);
+            //     });
+            // }
         } else {
             let params = {
                 "rStatus":      "A",
