@@ -1,4 +1,4 @@
-// LINT_TAG CF2F4537DD04BB87D5DF49B6F8278C11BDA5AD02908DB212E11686ECD1DB2419
+// LINT_TAG 6D4E2EF22B3C2EE6E39BD7DFC50695241D59545037F46891045C2ECBE978D154
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -167,7 +167,7 @@ class dmActionHistoryController extends dmProcessController {
         this.domain.setSelectedListRow(rowData);
         this.changeSelectedRow();
         let params = {
-            "mtsn":         rowData.dmsn,
+            "mtsn":         rowData.agingMtsn,
             "businessUnit": this.userData.businessUnit
         };
         this.currentActionHistoryComments = '';
