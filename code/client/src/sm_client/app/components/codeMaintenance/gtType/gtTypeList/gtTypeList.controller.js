@@ -95,9 +95,10 @@ class gtTypeListController extends gtTypeController {
             $log.info('onSelectionChanged', e);
             superOnRowScroll(e);
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            //superOnContentReady(e);
+            superOnContentReady(e);
             let dataGrid = e.component;
             if (this.domain.gttypelistGridData && this.domain.gttypelistGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
