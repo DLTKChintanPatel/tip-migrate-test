@@ -541,7 +541,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
             "viewingDoc":          false
         };
         this.resultRemarksAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.domain.viewOnlyUser,
             "moduleType":          "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
