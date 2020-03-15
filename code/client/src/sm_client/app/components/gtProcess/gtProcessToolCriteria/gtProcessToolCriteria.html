@@ -2,16 +2,16 @@
     <div id="GtInspectInspect" class="white-bk" style="margin-bottom: 40px">
         <div class="row">
             <div style='display:inline-block; margin-left:15px;'> 
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.domain.recordEdited" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.userData.gtData.gtPwadmin.insertCriteria != 'T' || vm.domain.recordEdited" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.domain.viewOnlyUser || vm.domain.recordEdited" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.domain.viewOnlyUser || vm.userData.gtData.gtPwadmin.insertCriteria != 'T' || vm.domain.recordEdited" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
                 <button class="btn" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.selectedCriteria || !vm.selectedCriteria.gtCalResultPk || !vm.selectedCriteria.businessUnit" ng-click="vm.showAuditTrail('GT_CAL_RESULT', vm.selectedCriteria.gtCalResultPk, vm.selectedCriteria.businessUnit)">
                     <i class="fa fa-history"></i>
                 </button>
                 <!-- <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button> -->
                 <!-- <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button> -->
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || !vm.hasCurrentSkillValidationPassed()" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || !vm.hasCurrentSkillValidationPassed()" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.gtRecordToolsClick()" data-toggle="modal" data-target="#gtProcessRecordTools"> {{ vm.vari[0].RECORD_TOOLS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.domain.viewOnlyUser || !vm.hasCurrentSkillValidationPassed()" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.domain.viewOnlyUser || !vm.hasCurrentSkillValidationPassed()" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled=" vm.domain.viewOnlyUser" ng-click="vm.gtRecordToolsClick()" data-toggle="modal" data-target="#gtProcessRecordTools"> {{ vm.vari[0].RECORD_TOOLS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-attr-title="{{vm.vari[0].VIEW_OVERRIDE}}" ng-click="vm.openSkillLevelOverride()" ng-disabled="!vm.selectedCriteria">{{vm.vari[0].VIEW_OVERRIDE}}</button>
             </div>
         </div>
