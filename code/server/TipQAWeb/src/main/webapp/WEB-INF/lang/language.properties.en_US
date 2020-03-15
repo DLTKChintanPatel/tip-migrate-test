@@ -9777,3 +9777,4 @@ RESTRICT_ACCESS_AUDIT_TRAIL = Restrict Access to Audit Trails
 RESTRICT_ACCESS_LABEL_PRINT = Restrict Access to Label Printing
 QUNATITY_ACCEPTED_MUST_BE_GREATER_THEN_OR_EQUAL_TO_STOCKED_QUANTITIES = Quantity Accepted must be greater then or equal to Stocked Quantities
 WO_IS_NOT_SERIALIZED = Work Order is not Serialized
+INVALID_NOTIFICATION_TEMPLATE = Invalid Notification Template
