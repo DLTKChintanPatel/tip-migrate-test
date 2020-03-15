@@ -243,25 +243,70 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     };
 
     var convertToBase64 = function () {
-        var reader = new FileReader();
+        // var reader = new FileReader();
 
-        reader.onload = ( function ( evt ) {
-            var binary = '';
-            var bytes = new Uint8Array( evt.target.result );
-            var len = bytes.byteLength;
-            for ( var i = 0; i < len; i++ ) {
-                binary += String.fromCharCode( bytes[i] );
-            }
+        // reader.onload = ( function ( evt ) {
+        //     var binary = '';
+        //     var bytes = new Uint8Array( evt.target.result );
+        //     var len = bytes.byteLength;
+        //     for ( var i = 0; i < len; i++ ) {
+        //         binary += String.fromCharCode( bytes[i] );
+        //     }
 
-            attachmentUploadDTO.attachment = window.btoa( binary );//base64js.fromByteArray(bytes);
-            uploadFile();
-        } );
+        //     attachmentUploadDTO.attachment = window.btoa( binary );//base64js.fromByteArray(bytes);
+        //     uploadFile();
+        // } );
 
-        if (fileRef) {
-            reader.readAsArrayBuffer(fileRef);
-        } else if (fileData) {
-            reader.readAsArrayBuffer(fileData);
+        // if (fileRef) {
+        //     reader.readAsArrayBuffer(fileRef);
+        // } else if (fileData) {
+        //     reader.readAsArrayBuffer(fileData);
+        // }
+
+        var item = fileRef ? fileRef : fileData; // item is a file
+        var BYTES_PER_CHUNK = 1000 * 1024;
+        var start = 0;
+        var temp_end = start + BYTES_PER_CHUNK;
+        var end = parseInt(item.size);
+        if (temp_end > end) {
+            temp_end = end;
         }
+        var content = ''; // to be filled by the content of the file
+        var uploading_file = item;
+        var uploadDefer = $.Deferred();
+
+        var upload = function (start, end, temp_end, content, uploading_file, defer) {
+            var BYTES_PER_CHUNK = 1000 * 1024;
+            if (start < end) {
+                var chunk = uploading_file.slice(start, temp_end);
+                var reader = new FileReader();
+                reader.readAsArrayBuffer(chunk);
+                reader.onload = function(e) {
+                    if (e.target.readyState == 2) {
+                        var bytes = new Uint8Array( e.target.result );
+                        var len = bytes.byteLength;
+                        for ( var i = 0; i < len; i++ ) {
+                            content += String.fromCharCode( bytes[i] );
+                        }
+                        start = temp_end;
+                        temp_end = start + BYTES_PER_CHUNK;
+                        if (temp_end > end) {
+                            temp_end = end;
+                        }
+                        upload(start, end, temp_end, content, uploading_file, defer);
+                    }
+                };
+            } else {
+                uploading_file = null;
+                defer.resolve(content);
+            }
+            return defer.promise();
+        };
+
+        upload(start, end, temp_end, content, uploading_file, uploadDefer).then(content => {
+            attachmentUploadDTO.attachment = window.btoa( content );
+            uploadFile();
+        });
     };
 
     thisScope.$watch( function ( scope ) {
