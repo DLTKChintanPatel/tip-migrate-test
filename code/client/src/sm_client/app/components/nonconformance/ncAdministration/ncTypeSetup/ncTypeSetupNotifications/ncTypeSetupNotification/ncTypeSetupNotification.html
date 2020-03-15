@@ -6,8 +6,8 @@
                     <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.ncType.notiTempltReassigned"
-                        ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
+                    <input id="notificationTemplate" type="text" class="form-control" ng-model="vm.domain.ncType.notiTempltReassigned"
+                        ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.validateNotificationTemplate()"/>
                     <span ng-click="vm.openNotificationTemplateFindForm()"
                         ng-hide="vm.screenIsViewOnly"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
