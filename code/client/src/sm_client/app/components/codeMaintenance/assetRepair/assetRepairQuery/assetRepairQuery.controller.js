@@ -98,7 +98,7 @@ class AssetRepairQueryController extends AssetRepairController {
             //attachmentGrp: this.record.,
             //gtype: this.record.,
             "categoryCode":     this.record.categoryCode,
-            "poNumber":         this.record.poNumber,
+            "purchaseOrder":    this.record.purchaseOrder,
             "replaceByToolNum": this.record.replaceByToolNum,
             //purchaseOrder: this.record.,
             //ncRequired: this.record.,
