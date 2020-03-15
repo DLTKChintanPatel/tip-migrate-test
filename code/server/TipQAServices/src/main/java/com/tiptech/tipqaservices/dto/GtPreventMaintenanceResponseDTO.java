@@ -1,4 +1,4 @@
-// LINT_TAG BEF21BDD6315720B370BA6437198D1437AB416F77A8AEC00A4BBF581D77BA3BE
+// LINT_TAG 335C3A904B091CF069795A90B1022C7FFFD43D109883E8E14C9E179214314461
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,7 @@ public class GtPreventMaintenanceResponseDTO extends BaseDTO{
     private String pmMaintUpdated;
     private BigDecimal pmIntervalsDue;
     private BigDecimal pmLastIntervalCompleted;
+    private long gtPreventMaintenancePk;
 
     /**
      * @return the toolNum
@@ -468,6 +469,12 @@ public class GtPreventMaintenanceResponseDTO extends BaseDTO{
     public void setPmLastIntervalCompleted(BigDecimal pmLastIntervalCompleted) {
         this.pmLastIntervalCompleted = pmLastIntervalCompleted;
     }
-    
-    
+
+    public long getGtPreventMaintenancePk() {
+        return gtPreventMaintenancePk;
+    }
+
+    public void setGtPreventMaintenancePk(long gtPreventMaintenancePk) {
+        this.gtPreventMaintenancePk = gtPreventMaintenancePk;
+    }
 }
