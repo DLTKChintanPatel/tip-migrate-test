@@ -1,4 +1,4 @@
-// LINT_TAG B90BA96FB5076CD298B25C2C474353CB4E6EDA3A1FF4015305E319877A9236CF
+// LINT_TAG D6455C0ED1A59BBE4EB86A213CC32010E19CCE6D52311985345EB033D6FE667A
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -76,13 +76,16 @@ class ActivationController extends CaTypeController {
     }
 
     validateNotificationTemplate() {
+        if (!this.domain.currentSelectedRecord.caTypeExt.notiTempltReassigned) {
+            return;
+        }
         let params = {
             "moduleType":   'CA',
             "businessUnit": this.userData.businessUnit
         };
         return this.dataService.getNotificationTemplates(params).then(result => result.data).then(data => {
             if (data.message) {
-                this.showWarningMessage(data.message);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
                 for (let item of templateList) {
