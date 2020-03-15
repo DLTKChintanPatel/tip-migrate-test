@@ -23,11 +23,15 @@ class GtProcessController extends ComponentController {
         this.$q = $q;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.domain.viewOnlyUser = false;
         $log.info("userData: ", this.userData);
         this.procedureCodeGridContainer = this.enums.PROCEDURE_CODE_LIST_GRID_CONTAINER;
         // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
         //     this.domain.userData = angular.copy(this.userData);
         // }
+        if ( this.userData.menuAccessMap.GTfrmGTCalibration231 && this.userData.menuAccessMap.GTfrmGTCalibration231.accessType == 'V' ) {
+            this.domain.viewOnlyUser = true;
+        }
         this.getNcPwadmin();
         this.activate();
     }

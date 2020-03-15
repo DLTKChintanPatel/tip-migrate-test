@@ -53,6 +53,10 @@ class issuedToUpdateController extends ComponentController {
         this.domain.header.lastName = this.userData.lastName;
         this.domain.header.deptNum = this.userData.deptNum;
         this.domain.header.workShift = this.userData.workShift;
+        this.viewOnly = false;
+        if ( this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233 && this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233.accessType != "E") {
+            this.viewOnly = true;
+        }
         this.init();
         this.domain.requestingEmployee = {
             ...this.domain.header
@@ -470,7 +474,7 @@ class issuedToUpdateController extends ComponentController {
         editorConfig.readOnly = 'false';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.queryData.commentsOutText',
-            "readOnly": 'false',
+            "readOnly": this.viewOnly,
             "disabled": 'false'
         };
         return editorConfig;

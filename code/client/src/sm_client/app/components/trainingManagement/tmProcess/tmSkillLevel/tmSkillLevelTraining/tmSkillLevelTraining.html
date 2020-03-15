@@ -51,10 +51,10 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TRAINING_TYPE}}">{{vm.vari[0].TRAINING_TYPE}} </label>  
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TRAINING_TYPE}}">{{vm.vari[0].TRAINING_TYPE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.trainingType" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" capitalize="true" name="none" autocomplete="off"><span ng-click="!vm.isTmSkillLevelViewOnly() && vm.openTrainingTypeModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control required-field" ng-model="vm.domain.selectedListRow.trainingType" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" capitalize="true" name="none" autocomplete="off"><span ng-click="!vm.isTmSkillLevelViewOnly() && vm.openTrainingTypeModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
