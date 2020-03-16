@@ -1,4 +1,4 @@
-// LINT_TAG 77D3687756CA9CA04C946E0EE239F1C23276A4FB24426081855AD59BAC80DDE9
+// LINT_TAG 2082B028B8C51C6E8CB64A0EA6DE5D7D29F1D0E2922F9BEE73450D43B3115D5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +26,9 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-import java.util.*;
+
+import java.util.ArrayList;
+import java.util.List;
 import javax.servlet.ServletContext;
 import org.hibernate.query.NativeQuery;
 
@@ -57,7 +59,11 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     @Autowired
     private DateUtils dateUtils;
-    
+
+    @Autowired
+    private InterfacePurgeRecordService interfacePurgeRecordService;
+
+
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
 
@@ -256,7 +262,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
             agentStatusDAO.update(status);
 
-            purgeRecordsForAgent(agentInfo);
+            interfacePurgeRecordService.purgeRecordsForAgent(agentInfo);
             response = processAgent(agentInfo);
 
             if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
@@ -535,106 +541,4 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
 
-    private void purgeRecordsForAgent(AgentInfoDTO agentInfo) {
-        agentInfo.getAgentType();
-        List<String> tables = null;  // TODO: get the only the header tables
-        for(String table: tables) {
-            purgeRecords(table);
-        }
-    }
-
-    private void purgeRecords(String tableName) {
-        StringBuilder sb = new StringBuilder();
-        //        Map<String, List<String>> tableRelations = getRelatedTables(tableName);
-        sb.append(" DELETE FROM ").append(tableName);
-        sb.append(" WHERE R_STATUS = 'C'");
-        sb.append(" AND BUSINESS_UNIT = :businessUnit");
-        List<String> joinColumns = getJoinColumns(tableName);
-        List<String> relatedTables = getChildTables(tableName);
-        if(!relatedTables.isEmpty()) {
-            sb.append(" AND NOT EXISTS(");
-            sb.append(getConcatedChildSql(relatedTables, tableName, joinColumns));
-            sb.append(")");
-        }
-
-        for(String table : relatedTables) {
-            purgeRecords(table);
-        }
-    }
-
-    private String getWhereClause(String tableName, String parentTableName, List<String> parentJoinColumns) {
-        StringBuilder sb = new StringBuilder();
-        String firstCol = parentJoinColumns.get(0);
-        sb.append(" SELECT ").append(tableName).append(".").append(firstCol).append(" FROM ").append(tableName);
-        sb.append(" WHERE BUSINESS_UNIT = :businessUnit");
-        parentJoinColumns.forEach(column -> {
-            sb.append(" AND ").append(tableName).append(".").append(column);
-            sb.append(" = ").append(parentTableName).append(".").append(column);
-        });
-
-        List<String> childTables = getChildTables(tableName);
-        if(childTables == null || childTables.isEmpty()) {
-            sb.append(" AND R_STATUS = 'E'");
-        } else {
-            sb.append(" AND R_STATUS = 'E' OR EXISTS (");
-            List<String> joinColumns = getJoinColumns(tableName);
-            sb.append(getConcatedChildSql(childTables, tableName, joinColumns));
-            sb.append("))");
-        }
-
-        return sb.toString();
-    }
-
-    private String getConcatedChildSql(List<String> childTables, String tableName, List<String> joinColumns) {
-        List<String> childTableSqls = new ArrayList<>();
-        childTables.forEach(table -> {
-            childTableSqls.add(getWhereClause(table, tableName, joinColumns));
-        });
-
-        return String.join(" Union ", childTableSqls);
-    }
-
-    private List<String> getChildTables(String tableName) {
-        List<String> tables= new ArrayList<>();
-        // todo: add more header/parent tables of the inbound agents
-        switch (tableName) {
-            case "STG_BOM_UPPER":
-                tables.add("STG_BOM_LOWER");
-                break;
-            case "STG_WORK_ORDER":
-                tables.add("STG_BOM_UPPER");
-                tables.add("STG_WO_PICK_LIST");
-                tables.add("STG_WORK_ORDER_ROUTE_HEADER");
-                tables.add("STG_WORK_ORDER_CUSTOMER");
-                break;
-            case "STG_WORK_ORDER_ROUTE_HEADER":
-                tables.add("STG_WORK_ORDER_OPERATION_STEPS");
-                break;
-            default:
-                break;
-        }
-
-        return tables;
-    }
-
-    private List<String> getJoinColumns(String tableName) {
-        List<String> columns = new ArrayList<>();
-        // todo: add more header/parent tables of the inbound agents
-        switch (tableName) {
-            case "STG_BOM_UPPER":
-                columns.add("BOM_UPPER_ID");
-                break;
-            case "STG_WORK_ORDER":
-                columns.add("WORK_ORDER");
-                columns.add("BUSINESS_UNIT");
-                break;
-            case "STG_WORK_ORDER_ROUTE_HEADER":
-                columns.add("WORK_ORDER_ROUTE_HEADER_ID");
-                break;
-            default:
-                break;
-        }
-
-        return columns;
-    }
 }
