@@ -43,7 +43,7 @@ class gaApprovalsService {
         return this.dataService.getWoApprovalValidationResult(request).then(result => result.data);
     }
 
-    getApprovalsGridColumns(lang, $scope, $compile) {
+    getApprovalsGridColumns(lang, $scope, $compile, planItem) {
         let defaultColumnConfig = {
             "allowFiltering": false,
             "allowGrouping":  false,
@@ -54,7 +54,7 @@ class gaApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang.REVISION,
+                "caption":   planItem == 'WORK ORDER' ? lang.CHANGE_NUM : lang.REVISION,
                 ...defaultColumnConfig
             },
             {

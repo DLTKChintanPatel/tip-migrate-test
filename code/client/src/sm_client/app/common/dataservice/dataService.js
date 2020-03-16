@@ -8542,6 +8542,18 @@ class DataService {
         return this.doPut('sf/getSfeBatchRecords', params);
     }
 
+    workInstChangeEvent(params) {
+        return this.doPut('workInstChangeEvent', params);
+    }
+
+    workInstCancelEvent(params) {
+        return this.doPut('workInstCancelEvent', params);
+    }
+
+    workInstAtChangeEvent(params) {
+        return this.doPut('workInstAtChangeEvent', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

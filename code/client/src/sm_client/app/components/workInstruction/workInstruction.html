@@ -16,6 +16,9 @@
                 <div class="row">
                     <div ng-hide="vm.domain.workInstructions.queryType == 'routing'" class="col-sm-12  has-feedback">
                         <label>{{vm.vari[0].WORK_ORDER}}</label>
+                        <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
+                            {{vm.vari[0].HEADER}}
+                        </button>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" ng-disabled="true" list="workOrderMRUList" ng-model="vm.domain.workInstructions.header.workOrder" capitalize="true" name="none" autocomplete="off"/>
                             <!-- <datalist id="workOrderMRUList">
@@ -28,6 +31,9 @@
                     </div>
                     <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="col-sm-12  has-feedback">
                         <label>{{vm.vari[0].ROUTE_CODE}}</label>
+                        <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
+                            {{vm.vari[0].HEADER}}
+                        </button>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType != 'routing'" list="routeCodeMRUList" ng-model="vm.domain.workInstructions.header.routeCode" capitalize="true" name="none" autocomplete="off"/>
                             <datalist id="routeCodeMRUList">
@@ -73,9 +79,27 @@
                     <button class="btn btn-default" ng-disabled="false" title="Refresh" ng-click="vm.refresh(vm.domain.workInstructions.queryType)">
                         <i class="glyphicon glyphicon-refresh "></i>
                     </button>
-                    <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
-                        {{vm.vari[0].HEADER}}
+                    <button class="btn btn-primary" type="button" ng-disabled="!vm.massUpdateAllowed()" title="{{vm.vari[0].MASS_UPDATE}}" ng-click="vm.massUpdate()">
+                        {{vm.vari[0].MASS_UPDATE}}
                     </button>
+                    <button class="btn btn-primary" ng-disabled="vm.changeEventEnabled()" 
+                        ng-if="vm.domain.workInstructions.queryType != 'routing' && (vm.domain.workInstructions.selectedWo &&
+                        vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.changeEvent()">
+                        {{vm.vari[0].CHANGE_EVENT}}
+                    </button>
+                    <!-- <button class="btn btn-primary" ng-disabled="vm.cancelEventEnabled()"
+                        ng-if="vm.domain.workInstructions.queryType != 'routing' && (vm.domain.workInstructions.selectedWo &&
+                        vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.cancelEvent()">
+                        {{vm.vari[0].CANCEL}}
+                    </button> -->
+                    <button class="btn btn-primary" ng-disabled="vm.changeReportEnabled()" ng-click="vm.changeReport()"
+                        ng-if="vm.domain.workInstructions.queryType != 'routing' && (vm.domain.workInstructions.selectedWo &&
+                        vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.changeEvent()">
+                        {{vm.vari[0].CHANGE_REPORT}}
+                    </button>
+                    <!-- <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
+                        {{vm.vari[0].HEADER}}
+                    </button> -->
                 </div>
                 <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="row" style="margin-top: 10px; margin-bottom: 10px;">
                     <div class="col-sm-12">
@@ -85,16 +109,24 @@
                         </div>
                     </div>
                 </div>
+                <div ng-hide="vm.domain.workInstructions.queryType == 'routing'" class="row" style="margin-top: 10px; margin-bottom: 10px;">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].CHANGE_EVENT_NUMBER}}</label>
+                        <div>
+                            <input type="number" class="form-control input" id="changeEventNum"  ng-disabled="true" ng-model="vm.domain.workInstructions.header.changeEventNum" />
+                        </div>
+                    </div>
+                </div>
                 <div class="row" style="margin-left: 5px;">
                     <!-- <button class="btn btn-default" ng-disabled="false" title="" ng-click="">
                         <i class="glyphicon glyphicon-tasks "></i>
                     </button> -->
                 </div>
-                <div ng-if="vm.displayDetail" class="row" style="margin-left: -5px;margin-top: 5px;">
+                <!-- <div ng-if="vm.displayDetail" class="row" style="margin-left: -5px;margin-top: 5px;">
                     <button class="btn btn-primary" type="button" ng-disabled="!vm.massUpdateAllowed()" title="{{vm.vari[0].MASS_UPDATE}}" ng-click="vm.massUpdate()">
                         {{vm.vari[0].MASS_UPDATE}}
                     </button>
-                </div>
+                </div> -->
             </div>
         </div>
         <div class="row" ng-hide="vm.domain.workInstructions.queryType != 'workOrder' || !vm.displayDetail">
@@ -166,6 +198,130 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Change Report model -->
+<div class="modal" id="changeEventSelectModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                <div class="row">
+                    <div class="col-md-6">
+                        {{vm.vari[0].CHANGE_EVENT_NUMBER}}
+                    </div>
+                    <div class="col-md-2">
+                        <select ng-model="vm.changeEventReportNum"  class="form-control input" id="changeEventSelect" ng-options="num for num in vm.changeEventReportNumList"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length">{{vm.vari[0].CANCEL }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Traveler Report model -->
+<div class="modal" id="travelerReportModal" tabindex="-1" role="dialog">
+    <div class="modal-lg;tab-pane" role="document" style="margin-top: 31px;margin-left: 160px; margin-right: 160px; margin-bottom: 300px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>{{vm.vari[0].TRAVELER_REPORT}}</h5>
+                <div class="row">
+                    <div class="col-md-4">
+                        {{vm.vari[0].CHANGE_EVENT_NUMBER}}
+                        <select style="width: 60px;" ng-change="vm.changeEventNumChanged()" ng-model="vm.changeEventReportNum"  class="form-control input" id="changeEventSelect" ng-options="num for num in vm.changeEventReportNumList"></select>
+                    </div>
+                    <div class="pull-right">
+                        <!-- <label>
+                            <div dx-check-box='{value: false, text: vm.vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}' ng-model="vm.printOneReportForEachSerial" class="dx-check-box-font-fix"></div>
+                        </label> -->
+                        <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelTravelerReport()">{{vm.vari[0].CANCEL}}</button>
+                        <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.processTravelerReport()">{{vm.vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.serialNumber" ng-readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].PART_NUMBER}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.partNumber" ng-readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].PART_REVISION}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.partRevision" ng-readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].WORK_ORDER}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.workOrder" ng-readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].WORK_CENTER}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.workCenter" ng-readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].PROJECT}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.project" ng-readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label>{{vm.vari[0].ROUTING_TEMPLATE_USED}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.woRoutingTemplate" ng-readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-8">
+                        <label>{{vm.vari[0].SELECT_STEPS_TO_INCLUDE_IN_TRAVELER_REPORT}}</label>
+                        <div class="col-sm-12">
+                                <tipgrid 
+                                gridcontainer="vm.opGridContainer" 
+                                gridconfig="vm.travelerReportGridConfig" 
+                                results="vm.opGridData" 
+                                gridcanedit="vm.sfeOperationsgridCanEdit"
+                                stategenericname="vm.sfeOperationsGenericName"
+                                lang="vm.vari[0]"
+                                securitygroups= "vm.securityGroups"
+                                savestate="vm.saveGridConfigOkClick"
+                                deletestate="vm.onGridConfigDeleteClick"
+                                pagescope="vm">
+                            </tipgrid> 
+                        </div>
+                    </div>  
+                </div>
+            </div>    
         </div>
     </div>
 </div>

@@ -6,8 +6,8 @@ import { getGridInstance, initGridStateStoring } from '../../../grid/grid.contro
 import $log from 'hlog';
 
 class WorkInstructionSpecificInstructionsListController extends WorkInstructionSpecificInstructionsController {
-    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
-        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state, $stateParams, $q, $scope, $timeout, $compile );
+    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
+        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService );
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
 
@@ -35,6 +35,10 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
             if (self.domain.workInstructions.specificInstructionList) {
                 self.specificListGridData = self.domain.workInstructions.specificInstructionList;
             }
+        });
+
+        $scope.$on('OP_STEP_LIST_CHANGED', function(event, arg) {
+            self.scope.$parent.vm.scope.$parent.vm.opStepListGridData = self.domain.workInstructions.opListGridData;
         });
 
         $scope.$on( 'tip:logout', () => {
