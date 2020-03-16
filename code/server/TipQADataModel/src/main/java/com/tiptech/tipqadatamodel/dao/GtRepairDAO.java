@@ -75,7 +75,19 @@ public class GtRepairDAO extends BaseDAO{
         if (req.getRepairSn()!=0) {
                 cr.add(Restrictions.like("repairSn", req.getRepairSn()));
             }
-        
+
+        if (req.getNcsn()!= null) {
+            cr.add(Restrictions.like("ncsn", req.getNcsn()));
+        }
+
+        if (req.getRepairStartDate()!= null) {
+            cr.add(Restrictions.eq("repairStartDate", req.getRepairStartDate()));
+        }
+
+        if (req.getRepairEndDate()!= null) {
+            cr.add(Restrictions.eq("repairEndDate", req.getRepairEndDate()));
+        }
+
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
          if (!StringHelper.isNullorEmpty(req.getWorkOrder())) {
@@ -100,13 +112,17 @@ public class GtRepairDAO extends BaseDAO{
                 cr.add(Restrictions.eq("purchaseOrder", req.getPurchaseOrder()));
             }
         }
-          
-            if (!StringHelper.isNullorEmpty(req.getNcRequired())) {
+
+          if (!StringHelper.isNullorEmpty(req.getNcRequired())) {
             if (req.getNcRequired().contains("%") || req.getNcRequired().contains("_")) {
                 cr.add(Restrictions.like("ncRequired", req.getNcRequired()));
             } else {
                 cr.add(Restrictions.eq("ncRequired", req.getNcRequired()));
             }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getReplaceAction())) {
+            cr.add(Restrictions.eq("replaceAction", req.getReplaceAction()));
         }
             
         if (!StringHelper.isNullorEmpty(req.getRStatus())) {
