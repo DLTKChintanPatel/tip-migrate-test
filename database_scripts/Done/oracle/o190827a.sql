@@ -11,6 +11,7 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  COUNT_INDEXES INTEGER;
 BEGIN
   filename := 'o190827a';
   res := update_begin_step(filename, '7.10.11');
@@ -31,8 +32,14 @@ BEGIN
 	  Execute Immediate
 	  'Update G_DLL_CODETYPES set DESC_LENGTH = 255 where CODE_NAME = ''Causes''';
 	  
-	  Execute Immediate
-	  'DROP INDEX GDLLCODES001';
+	  SELECT COUNT ( * )
+		 INTO COUNT_INDEXES
+		 FROM USER_INDEXES
+		WHERE INDEX_NAME = 'SN_CUSTOM_DATA001';
+	   IF COUNT_INDEXES > 0
+	   THEN
+		  EXECUTE IMMEDIATE 'DROP INDEX GDLLCODES001';
+		END IF;
 	  
 	  Execute Immediate
 	  'CREATE UNIQUE INDEX GDLLCODES001 ON G_DLL_CODES (CODETYPE_SN, CODE_ID, BUSINESS_UNIT, PARENT_PK)';
