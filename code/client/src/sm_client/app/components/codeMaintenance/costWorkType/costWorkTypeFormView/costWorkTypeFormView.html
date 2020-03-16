@@ -26,7 +26,7 @@
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"/>
+            <input type="text" class="form-control input-sm" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"/>
         </div>
     </div>
 </div>
