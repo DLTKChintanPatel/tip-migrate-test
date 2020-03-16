@@ -1,4 +1,4 @@
-// LINT_TAG CE44991D159F7C3D7A1D72D4E8F2446750E9209F3F108A395AC6D81265B8717E
+// LINT_TAG B21C6C3D17E88226ED1941DD975C2627180975F6C436DBA4D90478D3ED082407
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -299,6 +299,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             if (data.message) {
                 this.showWarningMessages(data.message);
             } else {
+                this.domain.currentRICriteriaIndex = 0;
                 this.domain.currentRICriteriaIndex = 0;
                 this.domain.currentSelectedRICriteria = {};
                 this.domain.actualCriteriaGridData = data.riCriteriaRecords ? data.riCriteriaRecords : [];
@@ -2745,7 +2746,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 "dataField":    'measure',
                 "caption":      lang.VARIABLE_ACTUAL,
                 "cellTemplate": function ( container, options ) {
-                    container[0].innerText = options.data.measure;
+                    if (options.data.minDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.measure).toFixed(options.data.minDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.measure;
+                    }
                     if ( options.data.retrievalMethod == 'Formula' ) {
                         container.addClass('readonly');
                     } else {
@@ -2907,6 +2912,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     } else {
                         gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
                     }
+                    gridData[i].minDecimalPrecision = rows[0].minDecimalPrecision == null ? 2 : rows[0].minDecimalPrecision;
                 }
                 this.customDataCalcGridData = gridData;
                 this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
