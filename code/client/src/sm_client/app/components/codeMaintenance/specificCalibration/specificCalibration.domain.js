@@ -1,4 +1,4 @@
-// LINT_TAG EC578A86D7A0F8E72AB301CDBA0DBBF542E2D3C40877B88828BBC48C09734FFB
+// LINT_TAG 3A09CF45CECE79837DD222CA10005506E89DAA51F41C92A9179A24CFF3B3349A
 'use strict';
 import $log from 'hlog';
 
@@ -25,8 +25,6 @@ class SpecificCalibrationDomain {
         this.headerData = {};
 
         this.modifiedCritRecord = null;
-
-        this.ipSetup = null;
 
         this.query = {
             "critCode":          null,
