@@ -172,6 +172,9 @@
     <property name="planApprovalStatus" type="string">
       <column length="8" name="PLAN_APPROVAL_STATUS"/>
     </property>
+    <property name="changeEventNum" type="long">
+      <column name="CHANGE_EVENT_NUM" precision="10" scale="0" />
+    </property>
   </class>
 
   <database-object>

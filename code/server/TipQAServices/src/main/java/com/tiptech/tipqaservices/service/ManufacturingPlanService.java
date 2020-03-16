@@ -2060,7 +2060,7 @@ public class ManufacturingPlanService {
                                  request.getgPlanningApprovalType(),
                                  userInfo.getLoginId(),
                                  session);
-                         rivision = String.valueOf(gWorkOrderResponse.getRouteRev());
+                         rivision = String.valueOf(gWorkOrderResponse.getChangeEventNum());
                          gPlanAppr.setApprovedBy(gWorkOrderResponse.getWhoModifiedRouting());
                          gPlanAppr.setTransactedBy(gWorkOrderResponse.getWhoModifiedRouting());
                          gPlanAppr.setItemValue(String.valueOf(gWorkOrderResponse.getWorkOrder()));

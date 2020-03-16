@@ -89,6 +89,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String warehouse;
     private String taskName;
     private String planningGroup;
+    private long changeEventNum;
 
     @Getter
     @Setter
@@ -645,5 +646,14 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setWoPlanningApprovalType(String woPlanningApprovalType) {
         this.woPlanningApprovalType = woPlanningApprovalType;
+    }
+
+	public long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+
+    public void setChangeEventNum(long changeEventNum) {
+        this.changeEventNum = changeEventNum;
     }
 }

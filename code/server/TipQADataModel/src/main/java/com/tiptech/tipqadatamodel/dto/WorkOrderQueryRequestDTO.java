@@ -105,6 +105,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String priority;
     private String taskName;
     private String planningGroup;
+    private Long changeEventNum;
     
     public String getBusinessUnit() {
         return businessUnit;
@@ -550,5 +551,14 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public void setAlternate(String alternate) {
         this.alternate = alternate;
+    }
+
+   public Long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+
+    public void setChangeEventNum(Long changeEventNum) {
+        this.changeEventNum = changeEventNum;
     }
 }

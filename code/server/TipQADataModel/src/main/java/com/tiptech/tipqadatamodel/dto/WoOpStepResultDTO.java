@@ -71,6 +71,7 @@ public class WoOpStepResultDTO {
     private String operationDesc;
     private long planNumber;
     private long planRevision;
+    private long changeEventNum;
     
     private String planApprovalStatus;
     
@@ -123,8 +124,9 @@ public class WoOpStepResultDTO {
         this.planNumber = element[40] == null ? 0L : ((BigDecimal) element[40]).longValue();
         this.planRevision = element[41] == null ? 0L : ((BigDecimal) element[41]).longValue();
         this.planApprovalStatus = (String) element[42];
-        this.operationDesc = (String) element[43];
-        this.preventIfPriorIncomplete = ((element[44] != null) ? ((String)element[44]) : "F");
+        this.changeEventNum = element[43] == null ? 0L : ((BigDecimal) element[43]).longValue();
+        this.operationDesc = (String) element[44];
+        this.preventIfPriorIncomplete = ((element[45] != null) ? ((String)element[45]) : "F");
     }
 
     public long getGWorkOrderOperStepsPk() {
@@ -485,6 +487,14 @@ public class WoOpStepResultDTO {
 
     public void setPlanApprovalStatus(String planApprovalStatus) {
         this.planApprovalStatus = planApprovalStatus;
+    }
+
+    public long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(long changeEventNum) {
+        this.changeEventNum = changeEventNum;
     }
 
     @Override

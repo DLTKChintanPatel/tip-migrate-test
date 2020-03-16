@@ -1,4 +1,4 @@
-// LINT_TAG 255A5605F283B5F8873097CCF71DEAF5FF84033A4845902AF3809CCF3A7D36C1
+// LINT_TAG 13E9F310F7E88363529C2F5C4D3C91F4AEAB113443B2443C6405C7F535B6F4AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.StgNcSerial;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBumJob;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
@@ -83,6 +84,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgDepartment> stgDepartmentsData;
     private List<StgPersonnel> stgPersonnelData;
     private List<StgPersonnelBum> stgPersonnelBumData;
+    private List<StgPersonnelBumJob> stgPersonnelBumJobData;
     private List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderData;
     private List<StgReceiverDates> stgReceiverDatesData;
     private List<StgReceiverStock> stgReceiverStockData;
@@ -96,6 +98,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgNcDetail> stgNcDetailData;
     private List<StgNcSerial> stgNcSerialData;
     private List<StgGageMaster> stgGageMasterData;
+
 
     public List<StgNcHeader> getStgNcHeaderData() {
         return stgNcHeaderData;
@@ -459,4 +462,14 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     public void setgHostSerialAssignments(List<GHostSerialAssignments> gHostSerialAssignments) {
         this.gHostSerialAssignments = gHostSerialAssignments;
     }
+
+    public List<StgPersonnelBumJob> getStgPersonnelBumJobData() {
+        return stgPersonnelBumJobData;
+    }
+
+    public void setStgPersonnelBumJobData(List<StgPersonnelBumJob> stgPersonnelBumJobData) {
+        this.stgPersonnelBumJobData = stgPersonnelBumJobData;
+    }
+
+
 }

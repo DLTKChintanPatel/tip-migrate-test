@@ -1940,7 +1940,8 @@ public class ShopFloorDAO extends BaseDAO {
                 + "EXT.APPROVAL_MTSN, \n"
                 + "EXT.ATTACH_GRP_APPR,"
                 + "A.MRP_ROUTE_REV,\n"
-                + "A.ALTERNATE\n"
+                + "A.ALTERNATE, \n"
+                + "A.CHANGE_EVENT_NUM"
                 + " FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
         sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
@@ -1993,6 +1994,7 @@ public class ShopFloorDAO extends BaseDAO {
             snSpecInstructions.setAttachGrpAppr( item[23] == null ? null : ((Number) item[23]).longValue());
             snSpecInstructions.setMrpRouteRev((String) item[24]);
             snSpecInstructions.setAlternate((String) item[25]);
+            snSpecInstructions.setChangeEventNum( item[26] == null ? null : ((Number) item[26]).longValue());
             
             specificInstructions.add(snSpecInstructions);
         }
@@ -2121,7 +2123,7 @@ public class ShopFloorDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(SfeBatchRecords.class, conditions, session);
-    }
+}
     
     public List<SfeBatchToSerialNums> getSerialNumbersListPerBatch(long batchRecordPk) {
         Session session = sessionFactory.getCurrentSession();

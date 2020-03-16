@@ -92,6 +92,7 @@ public class GWorkOrders  extends DomainBase {
     private long planNumber;
     private long planRevision;
     private String alternate;
+    private long changeEventNum;
 
     @Getter
     @Setter
@@ -613,6 +614,15 @@ public class GWorkOrders  extends DomainBase {
     public void setWorkOrderRevision(long workOrderRevision) {
         this.workOrderRevision = workOrderRevision;
     }
+
+    public long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(long changeEventNum) {
+        this.changeEventNum = changeEventNum;
+    }
+
 
     @Override
     public String toString() {

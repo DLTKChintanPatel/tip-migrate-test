@@ -1,4 +1,4 @@
-// LINT_TAG C188907201CCDA2B029D053B472E2AB0A7887672F82F83ED47D09E4D2C8DE819
+// LINT_TAG 4592BB57B15766BBF381EE1A156272A22565E26E3D82543A16B8CE32A67C6B54
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -11,16 +11,18 @@ public class AcSecurityGroupExt {
 
     private long acSecurityGroupPk;
     private String performSkillOverride;
+    private String allowAccessSupplierAudit;
     private String restrictAcAuditTrail;
     private String restrictAcLabelPrint;
     // one-to-one
     @JsonIgnore
     private AcSecurityGroup acSecurityGroup;
-    private String allowAccessSupplierAudit;
 
     public AcSecurityGroupExt() {
         this.performSkillOverride = "F";
         this.allowAccessSupplierAudit = "F";
+        this.restrictAcAuditTrail = "F";
+        this.restrictAcLabelPrint = "F";
     }
 
     public long getAcSecurityGroupPk() {
@@ -37,14 +39,6 @@ public class AcSecurityGroupExt {
 
     public void setPerformSkillOverride(String performSkillOverride) {
         this.performSkillOverride = performSkillOverride;
-    }
-
-    public AcSecurityGroup getAcSecurityGroup() {
-        return acSecurityGroup;
-    }
-
-    public void setAcSecurityGroup(AcSecurityGroup acSecurityGroup) {
-        this.acSecurityGroup = acSecurityGroup;
     }
 
     public String getAllowAccessSupplierAudit() {
@@ -70,4 +64,15 @@ public class AcSecurityGroupExt {
     public void setRestrictAcLabelPrint(String restrictAcLabelPrint) {
         this.restrictAcLabelPrint = restrictAcLabelPrint;
     }
+
+    // one-to-one
+    public AcSecurityGroup getAcSecurityGroup() {
+        return acSecurityGroup;
+    }
+
+    public void setAcSecurityGroup(AcSecurityGroup acSecurityGroup) {
+        this.acSecurityGroup = acSecurityGroup;
+    }
+
+
 }
