@@ -15,7 +15,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].MANUFACTURER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Manufacturer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUFACTURER}}</label>
                     <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.manufacturer"
                         maxlength='25'  name="none" autocomplete="off"/>
                 </div>
@@ -24,7 +24,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.manufacturerDesc" maxlength='40'  name="none" autocomplete="off"/>
                 </div>
             </div>
@@ -32,7 +32,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].CITY}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('City', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CITY}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.city" maxlength='30'  name="none" autocomplete="off"/>
                 </div>
             </div>
@@ -40,7 +40,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].STATE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('State', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STATE}}</label>
                     <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.state"
                         maxlength='2'  name="none" autocomplete="off"/>
                 </div>
@@ -49,7 +49,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].ZIP_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Zip', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ZIP_CODE}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.zip" maxlength='20'  name="none" autocomplete="off"/>
                 </div>
             </div>
@@ -57,7 +57,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].COUNTRY_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Country', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTRY_CODE}}</label>
                     <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.country"
                         maxlength='30'  name="none" autocomplete="off"/>
                     <span ng-click="vm.openCountryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -68,7 +68,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Issuing_Agency_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
                     <select class="form-control" ng-model="vm.domain.queryData.issuingAgencyCode" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" ng-options="option for option in vm.issuingAgencyCodeOptions"></select>
                 </div>
@@ -77,7 +77,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Enterprise_Identifier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
                     <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.enterpriseIdentifier"
                         maxlength='40'  name="none" autocomplete="off"/>
                 </div>

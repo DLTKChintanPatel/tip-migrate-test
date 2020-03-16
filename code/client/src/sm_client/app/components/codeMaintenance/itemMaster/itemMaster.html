@@ -5,7 +5,7 @@
         <div class="col-md-7 col-sm-6">
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-3">
-                    <label >{{vm.vari[0].PART_NUMBER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-5 col-sm-4">
                     <input type="text"  ng-model="vm.domain.headerData.partNumber" class="form-control" ng-class="{'tip-red-background': vm.domain.selectedListRow.partIsOnHold == 'T'}" readonly name="none" autocomplete="off">
@@ -18,7 +18,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-3">
-                    <label >{{vm.vari[0].DESCRIPTION}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-5 col-sm-4">
                     <input type="text"  ng-model="vm.domain.headerData.partDesc" class="form-control" readonly name="none" autocomplete="off">
@@ -145,7 +145,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label for="partNumber" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-6">
                         <input type="text" class="form-control input-sm" size="20"  id="partNumber" readonly ng-model="vm.currentHoldRecord.partNumber" name="partNumber" name="partNumber" autocomplete="off">
@@ -247,13 +247,13 @@
 
                 <div class="row">
                     <div class="col-sm-2">
-                        <label for="revision">{{vm.vari[0].REVISION}}</label>
+                        <label for="revision" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="revision" readonly ng-model="vm.currentHoldRecord.revision" name="revision" name="revision" autocomplete="off">
                     </div>
                     <div class="col-md-2">
-                        <label for="whoModified">{{vm.vari[0].REVISED_BY}}</label>
+                        <label for="whoModified" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="whoModified" readonly ng-model="vm.currentHoldRecord.whoModified" name="whoModified" name="whoModified" autocomplete="off">
@@ -262,7 +262,7 @@
                         </span>
                     </div>
                     <div class="col-md-2">
-                        <label for="dateModified">{{vm.vari[0].DATE_REVISED}}</label>
+                        <label for="dateModified" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="dateModified" readonly ng-model="vm.dateModified" name="dateModified" name="dateModified" autocomplete="off">
@@ -271,7 +271,7 @@
 
                 <div class="row">
                     <div class="col-sm-2">
-                        <label for="businessUnit">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <label for="businessUnit" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="businessUnit" readonly ng-model="vm.currentHoldRecord.businessUnit" name="businessUnit" name="businessUnit" autocomplete="off">
@@ -310,7 +310,7 @@
                         </span>
                     </div>
                     <div class="col-sm-2">
-                        <label for="dateReleased">{{vm.vari[0].DATE_RELEASED}}</label>
+                        <label for="dateReleased" ng-mouseenter="vm.openHelpInfo('Date_Released', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_RELEASED}}</label>
                     </div>
                     <div class="col-sm-2 " >
                         <input type="text" class="form-control input-sm" size="10" id="dateReleased" readonly ng-model="vm.dateReleased" name="dateReleased" name="dateReleased" autocomplete="off">

@@ -7,13 +7,13 @@
                     <span style="padding:0 !important">{{vm.vari[0].AUTO_GENERATE_SERIAL_NUMBERS }}</span>
                     <div class="row">
                         <div class="col-md-4 col-sm-4">
-                            <label><span><input type="radio" value="O" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.autoGenSerialNumber" >{{vm.vari[0].OFF}}</span></label>
+                            <label ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="radio" value="O" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.autoGenSerialNumber" >{{vm.vari[0].OFF}}</span></label>
                         </div>
                         <div class="col-md-4 col-sm-4">
-                            <label><span><input type="radio" value="S" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.autoGenSerialNumber" >{{vm.vari[0].FROM_SCREEN}}</span></label>
+                            <label ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="radio" value="S" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.autoGenSerialNumber" >{{vm.vari[0].FROM_SCREEN}}</span></label>
                         </div>
                         <div class="col-md-4 col-sm-4">
-                            <label><span><input type="radio" value="I" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.autoGenSerialNumber" >{{vm.vari[0].FROM_INTERFACE}}</span></label>
+                            <label ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="radio" value="I" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.autoGenSerialNumber" >{{vm.vari[0].FROM_INTERFACE}}</span></label>
                         </div>
                     </div>
                 </div>
@@ -23,13 +23,13 @@
                     <span style="padding:0 !important">{{vm.vari[0].SERIAL_NUMBER_UNIQUENESS_CONTROL }}</span>
                     <div class="row">
                         <div class="col-md-4 col-sm-4">
-                            <label><span><input type="radio" value="P" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemmasterdomain.snSetupObj.snUniqueOrSnPn == 'S'" ng-model="vm.itemMasterRecord.serialNumberUniqueness" >{{vm.vari[0].PART_SERIAL_NUMBER}}</span></label>
+                            <label ng-mouseenter="vm.openHelpInfo('Serial_Number_Unqns', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="radio" value="P" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemmasterdomain.snSetupObj.snUniqueOrSnPn == 'S'" ng-model="vm.itemMasterRecord.serialNumberUniqueness" >{{vm.vari[0].PART_SERIAL_NUMBER}}</span></label>
                         </div>
                         <div class="col-md-4 col-sm-4">
-                            <label><span><input type="radio" value="S" ng-change="vm.dataChanged(); " ng-disabled="vm.isScreenReadOnly || vm.itemmasterdomain.snSetupObj.snUniqueOrSnPn == 'P'" ng-model="vm.itemMasterRecord.serialNumberUniqueness" >{{vm.vari[0].SERIAL_NUMBER_UNIQUE}}</span></label>
+                            <label ng-mouseenter="vm.openHelpInfo('Serial_Number_Unqns', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="radio" value="S" ng-change="vm.dataChanged(); " ng-disabled="vm.isScreenReadOnly || vm.itemmasterdomain.snSetupObj.snUniqueOrSnPn == 'P'" ng-model="vm.itemMasterRecord.serialNumberUniqueness" >{{vm.vari[0].SERIAL_NUMBER_UNIQUE}}</span></label>
                         </div>
                         <div class="col-md-4 col-sm-4">
-                            <label><span><input type="radio" value="F" ng-change="vm.dataChanged(); vm.itemMasterRecord.serialNumberUniqueness !='F'? (itemMasterRecord.partFamily = ''):'' " ng-disabled="vm.isScreenReadOnly || vm.itemmasterdomain.snSetupObj.snUniqueOrSnPn == 'S'" ng-model="vm.itemMasterRecord.serialNumberUniqueness" >{{vm.vari[0].PART_FAMILY}}</span></label>
+                            <label ng-mouseenter="vm.openHelpInfo('Serial_Number_Unqns', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="radio" value="F" ng-change="vm.dataChanged(); vm.itemMasterRecord.serialNumberUniqueness !='F'? (itemMasterRecord.partFamily = ''):'' " ng-disabled="vm.isScreenReadOnly || vm.itemmasterdomain.snSetupObj.snUniqueOrSnPn == 'S'" ng-model="vm.itemMasterRecord.serialNumberUniqueness" >{{vm.vari[0].PART_FAMILY}}</span></label>
                         </div>
                     </div>
                 </div>
@@ -39,27 +39,27 @@
             <div class="col-md-6 col-sm-12">
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}} </label> <span> <input type="text" maxlength="40" id="startSn" class="form-control" ng-change="vm.dataChanged()"  ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.startingSerialNumber" capitalize="true" name="startSn" autocomplete="off"></span>
+                        <label ng-mouseenter="vm.openHelpInfo('Starting_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STARTING_SERIAL_NUMBER}} </label> <span> <input type="text" maxlength="40" id="startSn" class="form-control" ng-change="vm.dataChanged()"  ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.startingSerialNumber" capitalize="true" name="startSn" autocomplete="off"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].LAST_SERIAL_NUMBER_USED}} </label><span> <input type="text" maxlength="40" id="lastSn" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.lastSerialNumberUsed" capitalize="true" name="lastSn" autocomplete="off"></span>
+                        <label ng-mouseenter="vm.openHelpInfo('Last_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_SERIAL_NUMBER_USED}} </label><span> <input type="text" maxlength="40" id="lastSn" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.lastSerialNumberUsed" capitalize="true" name="lastSn" autocomplete="off"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].ENDING_SERIAL_NUMBER}} </label><span> <input type="text" maxlength="40" id="endSn" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.endingSerialNumber" capitalize="true" name="endSn" autocomplete="off"></span>
+                        <label ng-mouseenter="vm.openHelpInfo('Ending_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENDING_SERIAL_NUMBER}} </label><span> <input type="text" maxlength="40" id="endSn" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.endingSerialNumber" capitalize="true" name="endSn" autocomplete="off"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12 has-feedback">
-                        <label>{{vm.vari[0].PART_FAMILY}} </label><span> <input type="text" maxlength="50" ng-blur="vm.validatePnFamily()" id="partFamily" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.serialNumberUniqueness != 'F'"  ng-model="vm.itemMasterRecord.partFamily" capitalize="true" name="partFamily" autocomplete="off"><span ng-click="vm.openPartFind()" ng-hide="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                        <label ng-mouseenter="vm.openHelpInfo('Part_Family', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_FAMILY}} </label><span> <input type="text" maxlength="50" ng-blur="vm.validatePnFamily()" id="partFamily" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.serialNumberUniqueness != 'F'"  ng-model="vm.itemMasterRecord.partFamily" capitalize="true" name="partFamily" autocomplete="off"><span ng-click="vm.openPartFind()" ng-hide="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].SN_PATTERN_FORMAT}} </label><span> <input type="text" maxlength="40" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.patternNumber" name="none" capitalize="true" autocomplete="off"></span>
+                        <label ng-mouseenter="vm.openHelpInfo('SN_Pattern_Format', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_PATTERN_FORMAT}} </label><span> <input type="text" maxlength="40" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.patternNumber" name="none" capitalize="true" autocomplete="off"></span>
                     </div>
                 </div>
             </div>
@@ -68,27 +68,27 @@
             <span style="padding:0 !important">{{vm.vari[0].SERIAL_NUMBER_MANAGEMENT_PERIPHERAL }}</span>
             <div class="row margin-btn-rows">
                 <div class="col-md-7 col-sm-7">
-                    <label><span><input type="checkbox" ng-change="vm.dataChanged(); vm.promptCustSnInforChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.promptCustSnInfo" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT}}</span></label>
+                    <label ng-mouseenter="vm.openHelpInfo('Prompt_for_Customer_SN_during', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox" ng-change="vm.dataChanged(); vm.promptCustSnInforChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.promptCustSnInfo" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT}}</span></label>
                 </div>
                 <div class="col-md-7 col-sm-7">
-                    <label><span><input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.promptCustSnInfo == 'F'" ng-model="vm.itemMasterRecord.allowQtyGreaterThanOne" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].ALLOW_QUANTITIES_GREATER_THAN_ONE}}</span></label>
+                    <label ng-mouseenter="vm.openHelpInfo('Allow_Qty_GreaterThan_1', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.promptCustSnInfo == 'F'" ng-model="vm.itemMasterRecord.allowQtyGreaterThanOne" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].ALLOW_QUANTITIES_GREATER_THAN_ONE}}</span></label>
                 </div>
                 <div class="col-md-7 col-sm-7">
-                    <label><span><input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.manageByAssetNumber" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].MANAGE_BY_ASSET_NUMBER}}</span></label>
+                    <label ng-mouseenter="vm.openHelpInfo('Manage_By_Asset_Num', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.manageByAssetNumber" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].MANAGE_BY_ASSET_NUMBER}}</span></label>
                 </div>
                 <div class="col-md-7 col-sm-7">
-                    <label><span><input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.externallyManaged" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].EXTERNALLY_MANAGED}}</span></label>
+                    <label ng-mouseenter="vm.openHelpInfo('Externally_Managed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.externallyManaged" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].EXTERNALLY_MANAGED}}</span></label>
                 </div>
                 <div class="col-md-7 col-sm-7">
-                    <label><span><input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.allowSnSpecialChars" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].ALLOW_SPECIAL_CHARACTER_SC_TO_BE_EMBEDDED_IN_A_SERIAL_NUMBER}}</span></label>
+                    <label ng-mouseenter="vm.openHelpInfo('Allow_Special_Character_in_a_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.allowSnSpecialChars" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].ALLOW_SPECIAL_CHARACTER_SC_TO_BE_EMBEDDED_IN_A_SERIAL_NUMBER}}</span></label>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-7 col-sm-7">
-                    <label><span><input type="checkbox" ng-change="vm.dataChanged(); vm.lowerLevelConfigChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.allowDupLlForAQty" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].ALLOW_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_A_SET_NUMBER_OF_LOWER_LEVEL_CONFIGURATIONS }}</span></label>
+                    <label ng-mouseenter="vm.openHelpInfo('Allow_Unique_Serial_LL_Configs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox" ng-change="vm.dataChanged(); vm.lowerLevelConfigChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.allowDupLlForAQty" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].ALLOW_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_A_SET_NUMBER_OF_LOWER_LEVEL_CONFIGURATIONS }}</span></label>
                 </div>
                 <div class="col-md-5 col-sm-5">
-                    <label>{{vm.vari[0].MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER }} 
+                    <label ng-mouseenter="vm.openHelpInfo('Max_Num_Allowed_Per_SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER }} 
                         <span>
                         <div dx-number-box="{min:-9999999999, max:9999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly || vm.itemMasterRecord.allowDupLlForAQty ==\'F\''}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.allowDupLlForQty" class="form-control margin-btn-rows"></div>
                     </span>
