@@ -1,4 +1,4 @@
-// LINT_TAG 6A4A5B408B95D8E05EAE0684DBAC60B341FEE1B4525B8BFF11A66E42598337D2
+// LINT_TAG F8F35AB9FD3649DA719FD74B1FBC3D7790C2EF85978FD669667D41A64B2A1781
 
 'use strict';
 import $log from 'hlog';
@@ -313,7 +313,8 @@ class ItemMasterController extends ComponentController {
                     });
                 }
             }
-        } else if (record.autoGenSerialNumber && record.autoGenSerialNumber != "O" && !record.startingSerialNumber) {
+        } else if (record.autoGenSerialNumber && record.autoGenSerialNumber != "O" && !record.startingSerialNumber &&
+                    record.serialNumberUniqueness != "F") {
             error = true;
             this.messageDialogBoxService.show("ENTER_VALID_SERIAL_NUMBER", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER" );
