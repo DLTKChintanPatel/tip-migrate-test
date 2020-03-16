@@ -3,7 +3,7 @@
         <div class="col-md-6">
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].MANUFACTURER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Manufacturer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUFACTURER}}</label>
                     <span class="required">*</span>
                     <input type="text" id="manufacturer" class="form-control" capitalize="true" ng-model="vm.record.manufacturer" ng-disabled='!vm.domain.newRecord'
                         ng-change="vm.valueChanged()" maxlength='25'  name="manufacturer" autocomplete="off"/>
@@ -12,7 +12,7 @@
 
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.manufacturerDesc" ng-disabled='vm.isFieldReadOnly()'
                         ng-change="vm.valueChanged()" maxlength='40'  name="none" autocomplete="off"/>
                 </div>
@@ -20,7 +20,7 @@
 
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].ADDRESS}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDRESS}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.add1" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='80'  name="none" autocomplete="off"/>
                     <input type="text" class="form-control" style="margin-top:5px" ng-model="vm.record.add2" ng-disabled="vm.isFieldReadOnly()"
@@ -38,7 +38,7 @@
 
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].CITY}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('City', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CITY}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.city" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='30'  name="none" autocomplete="off"/>
                 </div>
@@ -46,7 +46,7 @@
 
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].PROVINCE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Province', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROVINCE}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.province" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='25'  name="none" autocomplete="off"/>
                 </div>
@@ -54,7 +54,7 @@
 
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].COUNTY}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('County', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTY}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.county" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='25'  name="none" autocomplete="off"/>
                 </div>
@@ -62,7 +62,7 @@
 
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].STATE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('State', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STATE}}</label>
                     <input type="text" class="form-control" capitalize="true" ng-model="vm.record.state" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='2'  name="none" autocomplete="off"/>
                 </div>
@@ -70,7 +70,7 @@
 
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].ZIP_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Zip', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ZIP_CODE}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.zip" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='20'  name="none" autocomplete="off"/>
                 </div>
@@ -78,7 +78,7 @@
 
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].COUNTRY}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Country', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTRY}}</label>
                     <span class="required">*</span>
                     <input type="text" id="countryCode" class="form-control" capitalize="true" ng-model="vm.record.country" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='30'  name="countryCode" autocomplete="off"/>
@@ -90,14 +90,14 @@
         <div class="col-md-6">
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled="true"
                         ng-change="vm.valueChanged()" maxlength='3'  name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].PHONE_NUMBER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Phone', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PHONE_NUMBER}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.phone" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='32'  name="none" autocomplete="off"/>
                 </div>
@@ -105,7 +105,7 @@
 
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].FAX_NUMBER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Fax', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FAX_NUMBER}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.fax" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='32'  name="none" autocomplete="off"/>
                 </div>
@@ -113,7 +113,7 @@
 
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Enterprise_Identifier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
                     <input type="text" class="form-control" capitalize="true" ng-model="vm.record.enterpriseIdentifier" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='40'  name="none" autocomplete="off"/>
                 </div>
@@ -121,42 +121,42 @@
 
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Issuing_Agency_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
                     <select class="form-control" ng-model="vm.record.issuingAgencyCode" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" ng-options="option for option in vm.issuingAgencyCodeOptions"></select>
                 </div>
             </div>
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].WWW_ADDRESS}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('WWW_Add', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WWW_ADDRESS}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.www" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='80'  name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].CAGE_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Cage_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CAGE_CODE}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.cageCode" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='5'  name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].DODAAC}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Issuing_Agency_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DODAAC}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.doDaac" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='25'  name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].DUNS}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Issuing_Agency_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DUNS}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.duns" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='12'  name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].CAOADP}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Issuing_Agency_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CAOADP}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.caoAdp" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/>
                 </div>

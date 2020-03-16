@@ -4,43 +4,43 @@
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</label>
             <hr class="sqm-hr">
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
                 <input type="text" class="form-control uppercase" ng-model="vm.operationCode" maxlength="15" capitalize="true" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-model="vm.operationDesc" maxlength="60" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
             </div>
             <div class=" equal-margin has-feedback">
-                <label>{{vm.vari[0].ROUTE_CODE }}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE }}</label>
                 <input type="text" ng-model="vm.routeCode" maxlength="32" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="none" autocomplete="off"/><span ng-click="vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
-                <label>{{vm.vari[0].OPERATION_METHOD }}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Operation_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_METHOD }}</label>
                 <select ng-model="vm.launchExternalType" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.operationMethodSet()"></select>
             </div>
             <div >
                 <div id="reworkStepChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.reworkStep"></div><label>{{vm.vari[0].REWORK_STEP}}</label>
             </div>
             <div>
-                <div id="useForFaiChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.useForFaiProcessing" ></div><label>{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
+                <div id="useForFaiChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.useForFaiProcessing" ></div><label ng-mouseenter="vm.openHelpInfo('Use_for_FAI_Processing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
             </div>
             <div class="equal-margin">
-                <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL }}</label>
+                <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}" ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CONTROL }}</label>
                 <hr class="sqm-hr">
             </div>
 
             <div>
-                <div id="opControlFromHostChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlFromHost" ></div><label> {{vm.vari[0].FROM_HOST}}</label>
+                <div id="opControlFromHostChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlFromHost" ></div><label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].FROM_HOST}}</label>
             </div>
             <div >
-                <div id="opControlMftrChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlManufacturing" ></div><label> {{vm.vari[0].MANUFACTURING}}</label>
+                <div id="opControlMftrChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlManufacturing" ></div><label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].MANUFACTURING}}</label>
             </div>
             <div >
-                <div id="opControlInspChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlInspection" ></div><label> {{vm.vari[0].INSPECTION}}</label>
+                <div id="opControlInspChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlInspection" ></div><label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].INSPECTION}}</label>
             </div>
             <div>
-                <div id="opControlOspChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlOsp" ></div><label> {{vm.vari[0].OSP}}</label>
+                <div id="opControlOspChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlOsp" ></div><label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].OSP}}</label>
             </div>
             <div>
                 <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
