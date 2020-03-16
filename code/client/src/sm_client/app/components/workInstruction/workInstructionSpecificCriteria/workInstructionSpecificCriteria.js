@@ -1,4 +1,4 @@
-// LINT_TAG 9E2CA38814C35849BDEE9CAC0F4C18FE4A855C8CA489C7776F5A34A55AD06A15
+// LINT_TAG 86F31228937874EECB619C4171F43FC83AFA41D064667566DFD92AD638DEFF89
 
 'use strict';
 import angular from 'angular';
@@ -24,14 +24,14 @@ import 'angular-ui-sortable';
 import template from './workInstructionSpecificCriteria.html!text';
 import controller from '../../codeMaintenance/specificCriteria/specificCriteriaState.controller';
 
-let workInstructionSpecificCriteriaComponent = function(){
+let workInstructionSpecificCriteriaComponent = function() {
     return {
         template,
         controller,
-        restrict: 'E',
-        controllerAs: 'vm',
-        scope: {},
-        bindToController: true
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
     };
 };
 
@@ -43,21 +43,21 @@ let workInstructionSpecificCriteria = angular.module('workInstructionSpecificCri
     specificCriteriaDetail.name,
     specificCriteriaUsage.name,
     // specificCriteriaQuery.name,
-    'operationfindform','processcodefindform',
-    'partnumberfindform','customerfindform',
+    'operationfindform', 'processcodefindform',
+    'partnumberfindform', 'customerfindform',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.workinstruction.workinstructionspecificcriteria', {
-                abstract: true,
-                url: '/workinstructionspecificcriteria',
-                template: '<workinstructionspecificcriteria></workinstructionspecificcriteria>'
+                "abstract": true,
+                "url":      '/workinstructionspecificcriteria',
+                "template": '<workinstructionspecificcriteria></workinstructionspecificcriteria>'
             });
     })
-.directive('workinstructionspecificcriteria', workInstructionSpecificCriteriaComponent)
-.factory('specificcriteriadomain', specificCriteriaDomain.factory)
-.factory('specificcriteriaservice', specificCriteriaService.factory);
+    .directive('workinstructionspecificcriteria', workInstructionSpecificCriteriaComponent)
+    .factory('specificcriteriadomain', specificCriteriaDomain.factory)
+    .factory('specificcriteriaservice', specificCriteriaService.factory);
 
 export default workInstructionSpecificCriteria;

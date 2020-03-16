@@ -1,4 +1,4 @@
-// LINT_TAG 7C7382D355BDEECA4D4E915AB9BA86FBD7B01A41AEF989EAF2E465A8C1FA1A71
+// LINT_TAG 31CD07A3F811477809DD5F80CA2DAF50318EE52B2F58831CAB95CA631B11EF81
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -6,8 +6,8 @@ import {  gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConf
 import $log from 'hlog';
 
 class WorkInstructionSpecificInstructionsDataController extends WorkInstructionSpecificInstructionsController {
-    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsDataservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
-        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsDataservice, $state, $stateParams, $q, $scope, $timeout, $compile );
+    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsDataservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
+        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsDataservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService );
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
 
@@ -88,6 +88,10 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
+        });
+
+        $scope.$on('OP_STEP_LIST_CHANGED', function(event, arg) {
+            self.scope.$parent.vm.scope.$parent.vm.opStepListGridData = self.domain.workInstructions.opListGridData;
         });
 
         $scope.$on( 'tip:logout', () => {

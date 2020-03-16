@@ -1,4 +1,4 @@
-// LINT_TAG 3CCCF448F074DB592198EFEF5071CCE5420904616CCD501E08E3C5C8464B7F47
+// LINT_TAG 321F6166BCCC2297502F8191A659BFFFC1A38C83BDAB526A273E48179BE1BF4D
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -95,6 +95,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             self.specificcriteriadomain.selectedListRow = {};
             self.specificcriteriadomain.modifiedCritRecord = null;
             self.updateHeaderInfo();
+        });
+
+        $scope.$on('OP_STEP_LIST_CHANGED', function(event, arg) {
+            self.scope.$parent.vm.scope.$parent.vm.opStepListGridData = self.workinstructiondomain.workInstructions.opListGridData;
         });
 
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];

@@ -190,7 +190,7 @@ class GaApprovalsController extends ComponentController {
 
     getApprovalsGridConfig ( vari ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.gaApprovalsService.getApprovalsGridColumns(vari, this.$scope, this.$compile);
+        gridConfig.columns = this.gaApprovalsService.getApprovalsGridColumns(vari, this.$scope, this.$compile, this.planItem);
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 300;
         gridConfig.bindingOptions = {

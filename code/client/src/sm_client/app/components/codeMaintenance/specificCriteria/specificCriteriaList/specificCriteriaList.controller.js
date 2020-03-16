@@ -1,4 +1,4 @@
-// LINT_TAG 6A4B08876D440803F80B242953666C2EB05540A924DBA24F4B1BBFE4BD2D1E70
+// LINT_TAG 36B42A208FDDE6DC94D7EEDEE47E703ED70B391A7F1BFF97C55FF9B96BDB7B91
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -100,6 +100,10 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             self.performQueryForWorkInsSpecCrit().then(() =>{
                 self.loadListData();
             });
+        });
+
+        $scope.$on('OP_STEP_LIST_CHANGED', function(event, arg) {
+            self.scope.$parent.vm.scope.$parent.vm.opStepListGridData = self.workinstructiondomain.workInstructions.opListGridData;
         });
     }
 
