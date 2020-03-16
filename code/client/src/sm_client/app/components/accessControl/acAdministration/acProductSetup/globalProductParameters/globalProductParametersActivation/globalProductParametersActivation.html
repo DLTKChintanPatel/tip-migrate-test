@@ -33,7 +33,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MAX_RECORD_COUNT}}">{{vm.vari[0].MAX_RECORD_COUNT}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                            <input type="number" id="maxRecordCount" class="form-control" ng-disabled="vm.domain.viewOnly " ng-change="vm.domain.recordIsEdited()" ng-blur="vm.validateMaxRecordCount()" ng-model="vm.domain.currentSelectedRecord.maxRecordCount">
+                            <input type="number" id="maxRecordCount" class="form-control"  onKeyPress="if(this.value.length==5) return false;" min="-1" max="9999" ng-disabled="vm.domain.viewOnly " ng-change="vm.domain.recordIsEdited()" ng-blur="vm.validateMaxRecordCount()" ng-model="vm.domain.currentSelectedRecord.maxRecordCount">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
