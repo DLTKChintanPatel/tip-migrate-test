@@ -7,7 +7,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPERATOR}}">{{vm.vari[0].OPERATOR}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.operator" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="8" class="form-control"  ng-model="vm.domain.selectedListRow.operator" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -55,7 +55,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}">{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.custSerialNumber" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="40" class="form-control"  ng-model="vm.domain.selectedListRow.custSerialNumber" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -63,7 +63,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SALES_ORDER_NUMBER}}">{{vm.vari[0].SALES_ORDER_NUMBER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.salesOrderNum" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="20" class="form-control"  ng-model="vm.domain.selectedListRow.salesOrderNum" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off">
                 </div>
             </div>
             <!-- <div class="row margin-btn-rows">
@@ -87,7 +87,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSET_IDENTIFIER}}">{{vm.vari[0].ASSET_IDENTIFIER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.assetId" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="10" class="form-control"  ng-model="vm.domain.selectedListRow.assetId" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -107,7 +107,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.project" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isInternalCustSerialNumRelViewOnly() && vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" maxlength="50" class="form-control"  ng-model="vm.domain.selectedListRow.project" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isInternalCustSerialNumRelViewOnly() && vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -115,7 +115,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.contract" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isInternalCustSerialNumRelViewOnly() && vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" maxlength="130" class="form-control"  ng-model="vm.domain.selectedListRow.contract" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isInternalCustSerialNumRelViewOnly() && vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -131,7 +131,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.customerNumber" ng-disabled="vm.userData.restrictCustomer" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isInternalCustSerialNumRelViewOnly() && vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" maxlength="30" class="form-control"  ng-model="vm.domain.selectedListRow.customerNumber" ng-disabled="vm.userData.restrictCustomer" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isInternalCustSerialNumRelViewOnly() && vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -147,7 +147,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.locateCode" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isInternalCustSerialNumRelViewOnly() && vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" maxlength="60" class="form-control"  ng-model="vm.domain.selectedListRow.locateCode" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isInternalCustSerialNumRelViewOnly() && vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -168,7 +168,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-offset-4 col-md-6 col-sm-12">
-                        <button class="btn btn-default" ng-click="vm.openAuditTrail()" ng-disabled="!vm.domain.selectedListRow">{{ vm.vari[0].AUDIT_TRAIL }}</button>
+                        <button class="btn btn-default" ng-click="vm.openAuditTrail()" ng-disabled="!vm.domain.selectedListRow" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{ vm.vari[0].AUDIT_TRAIL }}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   

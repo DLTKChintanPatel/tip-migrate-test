@@ -3,7 +3,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label><span class="required">*</span>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}" ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER}}</label><span class="required">*</span>
                     <input type="text" maxlength="30" class="form-control uppercase" ng-disabled="vm.screenViewOnly || vm.generalDataObj.GCustomerPk != 0" ng-change="vm.dataModified()" ng-model="vm.generalDataObj.customerNumber" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-if="!vm.screenViewOnly" ng-hide="vm.screenViewOnly || vm.generalDataObj.GCustomerPk != 0"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -11,7 +11,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NAME}}">{{vm.vari[0].CUSTOMER_NAME}}</label><span class="required">*</span>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NAME}}" ng-mouseenter="vm.openHelpInfo('Customer_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER_NAME}}</label><span class="required">*</span>
                     <input type="text" maxlength="80" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.generalDataObj.customerName" name="none" autocomplete="off">
                 </div>
             </div>
@@ -19,7 +19,7 @@
         <div class="row">
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}" ng-mouseenter="vm.openHelpInfo('Enterprise_Identifier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
                     <input type="text" maxlength="10" class="form-control uppercase" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.generalDataObj.enterpriseIdentifier" name="none" autocomplete="off">
                 </div>
             </div>
@@ -27,7 +27,7 @@
         <div class="row">
             <div class="col-md-2 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_CUSTOMER_ID}}">{{vm.vari[0].HOST_CUSTOMER_ID}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_CUSTOMER_ID}}" ng-mouseenter="vm.openHelpInfo('Host_Customer_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HOST_CUSTOMER_ID}}</label>
                     <input type="text" maxlength="20" class="form-control" ng-model="vm.generalDataObj.hostCustomerId" readonly name="none" autocomplete="off">
                 </div>
             </div>
@@ -35,7 +35,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_FRACAS}}">{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_FRACAS}}" ng-mouseenter="vm.openHelpInfo('Applies_to_FRACAS', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
                     <input type="checkbox" ng-change="vm.dataModified()" ng-model="vm.generalDataObj.appliesToFracas" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenViewOnly">
                 </div>
             </div>
@@ -43,7 +43,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.generalDataObj.businessUnit" readonly name="none" autocomplete="off">
                 </div>
             </div>
@@ -51,7 +51,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATA_CUSTOMER_LAST_LOGGED_IN}}">{{vm.vari[0].DATA_CUSTOMER_LAST_LOGGED_IN}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATA_CUSTOMER_LAST_LOGGED_IN}}" ng-mouseenter="vm.openHelpInfo('Date_Last_Logged_In', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATA_CUSTOMER_LAST_LOGGED_IN}}</label>
                     <input type="date" class="form-control" ng-model="vm.generalDataObj.dateLastLogin" readonly>
                 </div>
             </div>
@@ -59,7 +59,7 @@
         <div class="row">
             <div class="col-md-2 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY_CODE}}">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY_CODE}}" ng-mouseenter="vm.openHelpInfo('Issuing_Agency_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
                     <select ng-change="vm.dataModified()" ng-model="vm.generalDataObj.issuingAgencyCode" ng-disabled="vm.screenViewOnly" class="form-control" ng-options="temp.id as temp.id for temp in vm.agencyCodeList"></select>
                 </div>
             </div>

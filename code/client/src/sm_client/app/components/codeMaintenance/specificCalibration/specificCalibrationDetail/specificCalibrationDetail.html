@@ -49,7 +49,7 @@
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER
                     }}</label>
                 <input type="number" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.critCodeOrder" class="form-control"
-                    ng-change="vm.dataChanged()" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}" />
+                    ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" />
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -178,7 +178,7 @@
                             </div>
                             <div class="col-sm-4">
                                 <label class="wrap-lablel" style="width:160px;display: block;">&nbsp;</label>
-                                <button class="btn btn-primary ng-binding" ng-click="vm.openSpecificCalibrationHistory()">{{
+                                <button class="btn btn-primary ng-binding" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-click="vm.openSpecificCalibrationHistory()">{{
                                     vm.vari[0].AUDIT_TRAIL }}</button>
                             </div>
                         </div>

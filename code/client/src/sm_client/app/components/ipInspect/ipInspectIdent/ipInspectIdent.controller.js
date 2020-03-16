@@ -1,4 +1,4 @@
-// LINT_TAG B3CC41F78B2705AA0D328EB793231CB08D5BFBC41A48583AA4EF22E47461E67B
+// LINT_TAG F118FCBCC571A5743890B1564D8705BC4FC24DF5BE85D9856E5AA5D34F81986F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -123,7 +123,7 @@ class IpInspectIdentController extends IpInspectController {
                 if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0) {
                     this.unlockIP( false );
                     this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe("IP" + this.domain.inspectDetails.ipRec.ipsn + this.userData.businessUnit, this);     
+                    this.notificationService.unsubscribe("IP" + this.domain.inspectDetails.ipRec.ipsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -139,7 +139,7 @@ class IpInspectIdentController extends IpInspectController {
                 super.cleanup();
                 this.unlockIP( true );
                 if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0) {
-                    this.notificationService.unsubscribe("IP" + this.domain.inspectDetails.ipRec.ipsn + this.userData.businessUnit, this);     
+                    this.notificationService.unsubscribe("IP" + this.domain.inspectDetails.ipRec.ipsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -418,6 +418,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                "partCriticalityCode",
+                "maxlength":         15,
                 "elementType":       "searchableinput",
                 "displayLabelID":    "PART_CRITICALITY",
                 "isVisible":         true,
@@ -431,6 +432,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                      "commRefNum",
+                "maxlength":               81,
                 "elementType":             "searchableinput",
                 "displayLabelID":          "COMMODITY_CODE",
                 "isVisible":               true,
@@ -480,6 +482,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                "productSubgroup",
+                "maxlength":         10,
                 "elementType":       "searchableinput",
                 "displayLabelID":    "PRODUCT_SUB_GROUP",
                 "isVisible":         true,
@@ -544,6 +547,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                      "workOrder",
+                "maxlength":               50,
                 "elementType":             "searchableinput",
                 "displayLabelID":          "WORK_ORDER",
                 "isVisible":               true,
@@ -637,6 +641,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                      "workCenter",
+                "maxlength":               30,
                 "elementType":             "searchableinput",
                 "displayLabelID":          "WORK_CENTER",
                 "isVisible":               true,
@@ -679,6 +684,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                      "programCode",
+                "maxlength":               20,
                 "elementType":             "searchableinput",
                 "displayLabelID":          "PROGRAM_CODE",
                 "isVisible":               true,
@@ -721,6 +727,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                "customerNumber",
+                "maxlength":         30,
                 "elementType":       "searchableinput",
                 "displayLabelID":    "CUSTOMER_NUM",
                 "isVisible":         true,
@@ -766,6 +773,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                "fracasIdentifier",
+                "maxlength":         15,
                 "elementType":       "searchableinput",
                 "displayLabelID":    "FRACAS_IDENTIFIER",
                 "isVisible":         true,
@@ -815,6 +823,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                "partPlanner",
+                "maxlength":         12,
                 "elementType":       "searchableinput",
                 "displayLabelID":    "PLANNER",
                 "isVisible":         true,
@@ -884,6 +893,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                      "workSupervisor",
+                "maxlength":               8,
                 "elementType":             "searchableinput",
                 "displayLabelID":          "WORK_SUPERVISOR",
                 "isVisible":               true,
@@ -916,6 +926,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                "mfgPartNumber",
+                "maxlength":         50,
                 "elementType":       "searchableinput",
                 "displayLabelID":    "MFG_PART_NUMBER",
                 "isVisible":         true,
@@ -929,6 +940,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                "supplierPartNumber",
+                "maxlength":         50,
                 "elementType":       "searchableinput",
                 "displayLabelID":    "SUPPLIER_PART_NUMBER",
                 "isVisible":         true,

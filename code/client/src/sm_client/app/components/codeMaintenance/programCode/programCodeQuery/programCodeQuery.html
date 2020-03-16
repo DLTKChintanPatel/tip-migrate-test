@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}" ng-mouseenter="vm.openHelpInfo('Program', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROGRAM_CODE}}</label>
                 <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.programCode" name="none" autocomplete="off">
             </div>
         </div>
@@ -19,7 +19,7 @@
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.programDesc" name="none" autocomplete="off">
             </div>
         </div>
@@ -31,7 +31,7 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Applies_to_FRACAS', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
                                 <div id="appliesToFracas" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"></div>
                             </div>
                         </div>
@@ -41,7 +41,7 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Auto_Generated_TraceCodes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS}}</label>
                                 <div id="useAutogenTraceInRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useAutogenTraceInRi"></div> 
                             </div>
                         </div>
@@ -51,7 +51,7 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Use_Program_to_NCR', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM}}</label>
                                 <div id="useProgramMrbAppr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useProgramMrbAppr"></div>
                             </div>
                         </div>

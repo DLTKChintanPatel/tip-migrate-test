@@ -6,10 +6,10 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-12">
                         <div class="margin-btn-rows" style="margin-top:2px;margin-bottom: 30px"> 
-                            <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.proprietary" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].PROPRITERY_EXPORT_RESTRICTED}}</span></label>
+                            <label ng-mouseenter="vm.openHelpInfo('Proprietary_Export_Restricted', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.proprietary" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].PROPRITERY_EXPORT_RESTRICTED}}</span></label>
                         </div>
                         <div class="margin-btn-rows has-feedback">
-                            <label>{{vm.vari[0].COUNTRY_CODE}} </label><span><input type="text" maxlength="3" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.countryCode" capitalize="true" name="none" autocomplete="off"><span ng-hide="vm.isScreenReadOnly" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label ng-mouseenter="vm.openHelpInfo('Country', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTRY_CODE}} </label><span><input type="text" maxlength="3" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.countryCode" capitalize="true" name="none" autocomplete="off"><span ng-hide="vm.isScreenReadOnly" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                         <div class="margin-btn-rows has-feedback">
                             <label>{{vm.vari[0].TCM_OVER_CONSUMPTION_VALIDATION }} </label> 
@@ -22,10 +22,10 @@
                     </div>
                     <div class="col-md-6 col-sm-12">
                         <div class="margin-btn-rows">
-                            <label>{{vm.vari[0].TARIFF_CODE}} </label><span><input type="text" maxlength="20" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.tariffCode" name="none" autocomplete="off"></span>
+                            <label ng-mouseenter="vm.openHelpInfo('Tariff_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TARIFF_CODE}} </label><span><input type="text" maxlength="20" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.tariffCode" name="none" autocomplete="off"></span>
                         </div>
                         <div class="margin-btn-rows has-feedback">
-                            <label>{{vm.vari[0].DESIGN_AUTHORITY}} </label><span><input type="text" maxlength="10" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.designAuthority" capitalize="true" name="none" autocomplete="off"><span ng-hide = "vm.isScreenReadOnly" ng-click="vm.openDesignAuthFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label ng-mouseenter="vm.openHelpInfo('Design_Authority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESIGN_AUTHORITY}} </label><span><input type="text" maxlength="10" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.designAuthority" capitalize="true" name="none" autocomplete="off"><span ng-hide = "vm.isScreenReadOnly" ng-click="vm.openDesignAuthFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                         <div class="margin-btn-rows has-feedback">
                             <div ng-hide="vm.itemMasterRecord.tcmOverConsumptionVld == 'N'">
@@ -43,22 +43,22 @@
                 <span style="padding:0 !important">{{vm.vari[0].PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseOpenIp" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].OPEN_IP_TRANSACTION_EXIST}}</span></label>
+                        <label ng-mouseenter="vm.openHelpInfo('Prevent_Associated_WO_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseOpenIp" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].OPEN_IP_TRANSACTION_EXIST}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseOpenNc" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].OPEN_NCS_EXIST}}</span></label>
+                        <label ng-mouseenter="vm.openHelpInfo('Prevent_Associated_WO_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseOpenNc" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].OPEN_NCS_EXIST}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseMissingConfig" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST}}</span></label>
+                        <label ng-mouseenter="vm.openHelpInfo('Prevent_Associated_WO_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseMissingConfig" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseIncompConfig" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].INCOMPLETE_CONFIGURATIONS_EXIST}}</span></label>
+                        <label ng-mouseenter="vm.openHelpInfo('Prevent_Associated_WO_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseIncompConfig" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].INCOMPLETE_CONFIGURATIONS_EXIST}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseDeviceConfig" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED}}</span></label>
+                        <label ng-mouseenter="vm.openHelpInfo('Prevent_Associated_WO_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseDeviceConfig" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseRoutedQty" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE}}</span></label>
+                        <label ng-mouseenter="vm.openHelpInfo('Prevent_Associated_WO_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseRoutedQty" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE}}</span></label>
                     </div>
                 </div>
             </div>
@@ -103,19 +103,19 @@
                 <span style="padding:0 !important">{{vm.vari[0].RI_PLANNING}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6">
-                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemMake" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].MAKE}}</span></label>
+                        <label ng-mouseenter="vm.openHelpInfo('RI_Planning_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemMake" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].MAKE}}</span></label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemBuy" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].BUY}}</span></label>
+                        <label ng-mouseenter="vm.openHelpInfo('RI_Planning_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemBuy" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].BUY}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemCfeGfe" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].CFE_GFE}}</span></label>
+                        <label ng-mouseenter="vm.openHelpInfo('RI_Planning_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemCfeGfe" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].CFE_GFE}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.inspRequired" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].INSPECTION_REQUIRED}}</span></label>
+                        <label ng-mouseenter="vm.openHelpInfo('RI_Planning_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.inspRequired" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].INSPECTION_REQUIRED}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.riPlanningRequired" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].RI_PLANNING_REQUIRED}}</span></label>
+                        <label ng-mouseenter="vm.openHelpInfo('RI_Planning_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.riPlanningRequired" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].RI_PLANNING_REQUIRED}}</span></label>
                     </div>
                 </div>
             </div>

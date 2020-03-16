@@ -1,17 +1,19 @@
-// LINT_TAG 46C682B078211465F82073DDC045D66271A24D4E807D8F4F783CC9A3F1EEDD7A
+// LINT_TAG 90BB2F57795C9144B0842E80107C3AC22FD012F03B5CC05DFBE6FC75A64C1236
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class ncTypeSetupNotificationController extends ncTypeSetupController {
-    constructor(ncTypeSetupNotificationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
+    constructor(ncTypeSetupNotificationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('ncTypeSetupNotification', dataService, nctypesetupdomain, ncTypeSetupNotificationService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = nctypesetupdomain;
+        this.timeout = $timeout;
         this.ncTypeSetupNotificationService = ncTypeSetupNotificationService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
@@ -47,6 +49,33 @@ class ncTypeSetupNotificationController extends ncTypeSetupController {
             this.domain.ncType.notiTempltReassigned = template.description;
             this.dataModified();
         }
+    }
+
+    validateNotificationTemplate() {
+        if (!this.domain.ncType.notiTempltReassigned) {
+            return;
+        }
+        let params = {
+            "moduleType":   'NC',
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getNotificationTemplates(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
+                for (let item of templateList) {
+                    if (this.domain.ncType.notiTempltReassigned == item.description) {
+                        return;
+                    }
+                }
+                this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.timeout(() => {
+                        $('#notificationTemplate').focus();
+                    }, 0);
+                });
+            }
+        });
     }
 
     cleanup ( eventType, event ) {

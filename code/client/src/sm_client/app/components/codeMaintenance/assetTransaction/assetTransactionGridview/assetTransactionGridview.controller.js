@@ -1,4 +1,4 @@
-// LINT_TAG 6DE441631D53F06014AC3A1C45D3E52D107B970D33894CD5FF59556F190A7832
+// LINT_TAG 5F635B79758FBA0C7B4BF815183E2BCA4EFFCBC54E16C47753A2E9BAF7AD0A08
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller';
@@ -63,8 +63,12 @@ class AssetTransactionGridViewController extends AssetTransactionController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady( e, true );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if (keys.length == 0 && self.domain.currentSelectedRecord == null) {

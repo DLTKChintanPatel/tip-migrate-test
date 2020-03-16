@@ -34,7 +34,7 @@
                                     <label for="CommonCriteria">{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control input-sm " style="text-transform: uppercase" list="commonCriteriaMRUList" ng-model="vm.findForm.critCode" capitalize="true" name="none" autocomplete="off"/>
+                                    <input maxlength="20" type="text" class="form-control input-sm " style="text-transform: uppercase" list="commonCriteriaMRUList" ng-model="vm.findForm.critCode" capitalize="true" name="none" autocomplete="off"/>
                                     <datalist id="commonCriteriaMRUList">
                                         <option ng-repeat="mruData in vm.commonCriteriaMRUValues" value="{{mruData}}"></option>
                                     </datalist>
@@ -45,7 +45,7 @@
                                     <label for="CommonCriteria">{{vm.vari[0].DESCRIPTION}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control input-sm " ng-model="vm.findForm.critDesc"  name="none" autocomplete="off"/>
+                                    <input maxlength="30" type="text" class="form-control input-sm " ng-model="vm.findForm.critDesc"  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row" ng-if="vm.moduleType != 'AM'">

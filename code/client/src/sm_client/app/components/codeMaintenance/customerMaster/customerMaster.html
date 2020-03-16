@@ -1,7 +1,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-1 col-sm-1">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}" ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER}}</label>
         </div>
         <div class="col-md-2 col-sm-2">
             <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.customerNumber" readonly name="none" autocomplete="off">
@@ -10,7 +10,7 @@
             <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.customerName" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-1 col-sm-1">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-md-2 col-sm-2">
             <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off">

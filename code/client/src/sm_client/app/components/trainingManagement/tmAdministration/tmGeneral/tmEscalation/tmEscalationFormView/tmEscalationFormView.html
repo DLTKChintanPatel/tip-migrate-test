@@ -20,7 +20,7 @@
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12 has-feedback">
             <label>{{vm.vari[0].LAST_ESCALATION_ID}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.lastEscLoginid" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" tolowercase="true" name="none" autocomplete="off"/>
+            <input type="text" class="form-control" maxlength="8" ng-model="vm.record.lastEscLoginid" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" tolowercase="true" name="none" autocomplete="off"/>
             <span ng-click="!vm.domain.isScreenReadOnly && vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
