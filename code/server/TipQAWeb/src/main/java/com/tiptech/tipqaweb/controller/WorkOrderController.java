@@ -1,4 +1,4 @@
-// LINT_TAG D3C56BB842DFA84C2405E359215C0077527AC01751D847AFC5522C79FA148D97
+// LINT_TAG 17E7A8C45DA96795632A2E3E6EE3DE48DD09E866C00E6EA839D8F9F67859003
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,33 +7,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
-import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
-import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoOpStepRelResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WoPickListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoPickListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WoSerialNumbersRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoSerialNumbersResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
-import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
-import com.tiptech.tipqadatamodel.dto.WorkOrderNotesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderNotesResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
-import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
@@ -54,7 +28,13 @@ import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.WorkOrderService;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -90,7 +70,7 @@ public class WorkOrderController {
     @Autowired
     private PushNotificationService pushNotificationService;
 
-   @RequestMapping(value = "/workorder/getserials", method = RequestMethod.PUT)
+    @RequestMapping(value = "/workorder/getserials", method = RequestMethod.PUT)
     public WorkOrderSerialsResponseDTO getWorkOrderSerials(@RequestBody WorkOrderRequestDTO woSerialsReqDTO, HttpServletRequest request) {
         String workOrder = woSerialsReqDTO.getWorkOrder();
         String businessUnit = woSerialsReqDTO.getBusinessUnit();
@@ -532,6 +512,54 @@ public class WorkOrderController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GetSfeWorkOrderPriorityListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/workInstChangeEvent", method = RequestMethod.PUT)
+    public WorkInstChangeEventResponseDTO workInstChangeEvent(@RequestBody WorkInstChangeEventRequestDTO req) {
+        WorkInstChangeEventResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.workInstChangeEvent(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkInstChangeEventResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/workInstCancelEvent", method = RequestMethod.PUT)
+    public WorkInstChangeEventResponseDTO workInstCancelEvent(@RequestBody WorkInstChangeEventRequestDTO req) {
+        WorkInstChangeEventResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.workInstCancelEvent(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkInstChangeEventResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/workInstAtChangeEvent", method = RequestMethod.PUT)
+    public WorkInstChangeEventResponseDTO workInstAtChangeEvent(@RequestBody WorkInstChangeEventRequestDTO req) {
+        WorkInstChangeEventResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.workInstAtChangeEvent(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkInstChangeEventResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

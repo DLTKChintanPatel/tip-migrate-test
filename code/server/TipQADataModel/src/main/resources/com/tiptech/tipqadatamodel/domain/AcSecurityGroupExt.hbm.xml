@@ -19,6 +19,12 @@
             <column length="1" name="ALLOW_ACCESS_SUPPLIER_AUDIT" not-null="true">
             </column>
         </property>
+        <property name="restrictAcAuditTrail" type="string">
+            <column length="1" name="RESTRICT_ACCESS_AUDIT_TRAIL" not-null="true" default="'F'"/>
+        </property>
+        <property name="restrictAcLabelPrint" type="string">
+            <column length="1" name="RESTRICT_ACCESS_LABEL_PRINT" not-null="true" default="'F'"/>
+        </property>
     </class>
 
   <database-object>

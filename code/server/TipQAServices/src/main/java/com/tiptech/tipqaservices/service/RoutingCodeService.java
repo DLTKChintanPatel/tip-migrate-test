@@ -344,7 +344,7 @@ public class RoutingCodeService {
             op.setMrpRouteRev(routeOld.getMrpRouteRev());
             op.setAlternate(routeOld.getAlternate());
 
-            routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
+            routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, false);
         }
        
         response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeOld.getRouteCode(), routeOld.getRouteRev(), routeOld.getRoutingSequenceId(), businessUnitList, "A",

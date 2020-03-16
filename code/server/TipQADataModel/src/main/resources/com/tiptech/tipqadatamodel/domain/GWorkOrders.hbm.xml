@@ -244,6 +244,10 @@
         <property name="workOrderRevision" type="long">
             <column name="WORK_ORDER_REVISION" precision="10" scale="0"/>
         </property>
+        <property name="changeEventNum" type="java.lang.Long">
+            <column name="CHANGE_EVENT_NUM" precision="10" scale="0"/>
+        </property>
+        
     </class>
 
   <database-object>

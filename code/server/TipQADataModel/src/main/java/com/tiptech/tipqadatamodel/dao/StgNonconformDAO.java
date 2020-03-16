@@ -1,4 +1,4 @@
-// LINT_TAG 67DBF23881931D4F5538C1993580EA80627F90542E8898DFF330174369E18EA3
+// LINT_TAG BAC2C1E9C4EDF2A135B401937E884DC87930C26348BFD268227BDA1A052DDC4A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
@@ -85,15 +85,15 @@ public class StgNonconformDAO extends BaseDAO{
         return result;
     }
 
-    public void setStatusAndSaveStgNcHeader(StgNcHeader stgNcHeader, String status, long logId,
-            List<AgentLogDTO> logs, AgentInfoDTO agentInfo, String errorMsg, String logExtraMessage)
+    public void setStatusAndSaveStgNc(StgNcHeader stgNcHeader, String status, long logId,
+                                      List<AgentLogDTO> logs, AgentInfoDTO agentInfo, String errorMsg, String logExtraMessage)
             throws SQLException {
-        setStatusAndSaveStgNcHeader(stgNcHeader, status,logId,  logs, agentInfo, errorMsg, logExtraMessage, null, null);
+        setStatusAndSaveStgNc(stgNcHeader, status,logId,  logs, agentInfo, errorMsg, logExtraMessage, null, null);
     }
     
-    public void setStatusAndSaveStgNcHeader(StgNcHeader stgNcHeader, String status, long logId,
-            List<AgentLogDTO> logs, AgentInfoDTO agentInfo, String errorMsg, String logExtraMessage,
-            List<StgNcDetail> ncDetails, List<StgNcSerial> ncSerials)
+    public void setStatusAndSaveStgNc(StgNcHeader stgNcHeader, String status, long logId,
+                                      List<AgentLogDTO> logs, AgentInfoDTO agentInfo, String errorMsg, String logExtraMessage,
+                                      List<StgNcDetail> ncDetails, List<StgNcSerial> ncSerials)
             throws SQLException {
         stgNcHeader.setrStatus(status);
         if("E".equals(status)) {

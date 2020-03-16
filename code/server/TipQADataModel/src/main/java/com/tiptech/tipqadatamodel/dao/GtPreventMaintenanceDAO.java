@@ -1,4 +1,4 @@
-// LINT_TAG 95F99BCB6E04615CD21BDDEC1E2949DFAEE0C9BDFBA3088F04D4AC2E8D45FC11
+// LINT_TAG D6208960F24FD4C1C584D25B14EA9097DE2B76BFE99E5696E07E3DFB8898B6AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,12 +13,6 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -32,6 +26,13 @@ import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -144,13 +145,13 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
     }
     
      public void saveOrUpdateGtPreventMaint(GtPreventMaintenance gtPreventMaintenance, boolean isNewRecord) {
-        Transaction transaction = null;
+        Transaction transaction = null;Session session = sessionFactory.openSession();
         ZNextId zNextId = null;
         if(gtPreventMaintenance.getGtPreventMaintenancePk() == 0 && isNewRecord){
             zNextId = getNext("GT_PREVENT_MAINTENANCE", gtPreventMaintenance.getBusinessUnit(), "GT_PM_SN");
             gtPreventMaintenance.setGtPmSn(zNextId.getNextId());
         }
-        Session session = sessionFactory.openSession();
+
         try {
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
@@ -233,4 +234,14 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
         return pmRecords;
     }
 
+    public GtPreventMaintenance getGtPreventMaintenanceWithPk(long gtPreventMaintenancePk) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGtPreventMaintenanceWithPk(session, gtPreventMaintenancePk);
+    }
+
+    public GtPreventMaintenance getGtPreventMaintenanceWithPk(Session session, long gtPreventMaintenancePk) {
+        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
+        cr.add(Restrictions.eq("gtPreventMaintenancePk", gtPreventMaintenancePk));
+        return (GtPreventMaintenance)cr.uniqueResult();
+    }
 }
