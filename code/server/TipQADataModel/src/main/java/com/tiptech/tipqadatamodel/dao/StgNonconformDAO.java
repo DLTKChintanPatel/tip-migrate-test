@@ -1,4 +1,4 @@
-// LINT_TAG B29495FE0DD85828497A4DAB309A9174A75FF43903761216F212E51D8FA18A16
+// LINT_TAG BAC2C1E9C4EDF2A135B401937E884DC87930C26348BFD268227BDA1A052DDC4A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
@@ -21,6 +21,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -83,11 +84,17 @@ public class StgNonconformDAO extends BaseDAO{
         List<StgNcDetail> result = session.createQuery(criteria).getResultList();
         return result;
     }
-    
-    public String setStatusAndSaveStgNcHeader(StgNcHeader stgNcHeader, String status, long logId, 
-            List<AgentLogDTO> logs, AgentInfoDTO agentInfo, String errorMsg, String logExtraMessage) 
+
+    public void setStatusAndSaveStgNc(StgNcHeader stgNcHeader, String status, long logId,
+                                      List<AgentLogDTO> logs, AgentInfoDTO agentInfo, String errorMsg, String logExtraMessage)
             throws SQLException {
-        String errorMessage = null;
+        setStatusAndSaveStgNc(stgNcHeader, status,logId,  logs, agentInfo, errorMsg, logExtraMessage, null, null);
+    }
+    
+    public void setStatusAndSaveStgNc(StgNcHeader stgNcHeader, String status, long logId,
+                                      List<AgentLogDTO> logs, AgentInfoDTO agentInfo, String errorMsg, String logExtraMessage,
+                                      List<StgNcDetail> ncDetails, List<StgNcSerial> ncSerials)
+            throws SQLException {
         stgNcHeader.setrStatus(status);
         if("E".equals(status)) {
             stgNcHeader.setErrorMsg(errorMsg);
@@ -96,16 +103,49 @@ public class StgNonconformDAO extends BaseDAO{
             stgNcHeader.setErrorMsg(null);
             stgNcHeader.setErrorCode(EnumTypes.AGENT_STAT.SUCCESS.getValue());
         }
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
         try {
-            saveOrUpdate(stgNcHeader);
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(stgNcHeader);
+            if(ncDetails != null) {
+                for( StgNcDetail detail : ncDetails)  {
+                    detail.setrStatus(status);
+                    if("E".equals(status)) {
+                        detail.setErrorMsg(errorMsg);
+                        detail.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
+                    } else if("C".equals(status)) {
+                        detail.setErrorMsg(null);
+                        detail.setErrorCode(EnumTypes.AGENT_STAT.SUCCESS.getValue());
+                    }
+                    session.saveOrUpdate(detail);
+                }
+            }
+            if(ncSerials != null) {
+                for( StgNcSerial serial : ncSerials)  {
+                    serial.setrStatus(status);
+                    if("E".equals(status)) {
+                        serial.setErrorMsg(errorMsg);
+                        serial.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
+                    } else if("C".equals(status)) {
+                        serial.setErrorMsg(null);
+                        serial.setErrorCode(EnumTypes.AGENT_STAT.SUCCESS.getValue());
+                    }
+                    session.saveOrUpdate(serial);
+                }
+            }
+            tx.commit();
         } catch (Exception ex) {
-            errorMessage = ex.getMessage();
+            tx.rollback();
             String stackTrace =  AgentUtil.getStackTraceMessage(ex);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     logExtraMessage + ex.getMessage(), logs, stackTrace);
             logger.error(ex);
+            throw ex;
+        } finally {
+            session.close();
         }
-        return errorMessage;
     }
 
     public List<StgNcDetail> getStgDetails(List<Long> headerIds) {

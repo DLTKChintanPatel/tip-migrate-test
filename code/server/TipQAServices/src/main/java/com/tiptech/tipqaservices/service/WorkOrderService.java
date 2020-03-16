@@ -1,4 +1,4 @@
-// LINT_TAG D2D565EE07A9363B8D7DA94C74831A5360FE36FE48A022E885DD8040F8D6A15E
+// LINT_TAG 80293B66A68B42FBF05A13BCB15CAF788261871A5B01EA18797AD845BF88AED2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,15 +6,78 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.*;
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
-import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderHasRepairRequestDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
+import com.tiptech.tipqadatamodel.dao.SfePriorityDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.TransactionDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
+import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
+import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultTextDTO;
+import com.tiptech.tipqadatamodel.dto.WoPickListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoPickListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WoSerialNumbersRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoSerialNumbersResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
+import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderNotesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
+import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
@@ -140,6 +203,9 @@ public class WorkOrderService {
     
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private ValidationService validationService;
     
     @Autowired
     private SfePriorityDAO sfePriorityDAO;
@@ -947,9 +1013,9 @@ public class WorkOrderService {
         return response;
     }
 
-    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest workOrderCompleteRequest) {
-        if(isNull(workOrderCompleteRequest)) {
-            throw new IllegalArgumentException(objToString(workOrderCompleteRequest, WorkOrderCompleteRequest.class));
+    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req) {
+        if(isNull(req)) {
+            throw new IllegalArgumentException(objToString(req, WorkOrderCompleteRequest.class));
         }
         String defaultScrapOperation;
         Long routeRev;
@@ -962,131 +1028,156 @@ public class WorkOrderService {
         BigDecimal orderQtyIPAccept;
         BigDecimal orderQtyIPScrap;
 
-        WorkOrderCompleteResponse workOrderCompleteResponse = new WorkOrderCompleteResponse();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(workOrderCompleteRequest.getBusinessUnit());
-        SnSetupDTO snSetup = snSetupDAO.getSnSetup(workOrderCompleteRequest.getBusinessUnit());
+        WorkOrderCompleteResponse response = new WorkOrderCompleteResponse();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup(req.getBusinessUnit());
         if(isNull(snSetup)) {
             throw new IllegalArgumentException(objToString(snSetup, SnSetupDTO.class));
         }
 
         defaultScrapOperation = snSetup.getDfltScrapOpCode();
 
-        GWorkOrders gWorkOrders = (GWorkOrders)workOrderDAO.getGWorkOrder(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
+        GWorkOrders gWorkOrders = (GWorkOrders)workOrderDAO.getGWorkOrder(req.getOrderNum(), req.getBusinessUnit());
         routeRev = gWorkOrders.getRouteRev();
         orderQty = gWorkOrders.getOrderQty();
 
-        gBusinessUnit = (GBusinessUnit)businessUnitDAO.getGBusinessUnit(workOrderCompleteRequest.getBusinessUnit());
+        gBusinessUnit = (GBusinessUnit)businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         if(isNull(gBusinessUnit)) {
             throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
         }
 
-        gItemMaster = itemDAO.getItemMasterWithMatchingWorkOrder(workOrderCompleteRequest.getOrderNum(), businessUnits);
+        gItemMaster = itemDAO.getItemMasterWithMatchingWorkOrder(req.getOrderNum(), businessUnits);
         if(isNull(gItemMaster)) {
             gItemMaster = new GItemMaster();
         }
 
+        boolean activateSkillLevelWoClose = false;
+        if ("T".equals(gBusinessUnit.getActivateSkillLevelWoClose()) && StringUtils.isNotBlank(gBusinessUnit.getSkillLevelWoClose()) ) {
+            activateSkillLevelWoClose = true;
+        }
+
+        // per Jim Wright, if UsePrvntWoDfltInInt == 'T' then user the gItemMaster settings (if they exist) else use the busUnit settings
+        boolean prvntWoCloseOpenNc = "T".equals(gBusinessUnit.getPrvntWoCloseOpenNc());
+        boolean prvntWoCloseOpenIp = "T".equals(gBusinessUnit.getPrvntWoCloseOpenIp());
+        boolean prvntWoCloseMissingConfig = "T".equals(gBusinessUnit.getPrvntWoCloseMissingConfig());
+        boolean prvntWoCloseIncompConfig = "T".equals(gBusinessUnit.getPrvntWoCloseIncompConfig());
+        boolean prvntWoCloseDeviceConfig = "T".equals(gBusinessUnit.getPrvntWoCloseDeviceConfig());
+        boolean prvntWoCloseRoutedQty = "T".equals(gBusinessUnit.getPrvntWoCloseRoutedQty());
+        boolean configurationRequired = "T".equals(gItemMaster.getConfigurationRequired());
+        if (TRUE_FLAG.equals(gBusinessUnit.getUsePrvntWoDfltInInt())) {
+            // use gItemMaster settings if they exist
+            prvntWoCloseOpenNc = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseOpenNc()) ? "T".equals(gItemMaster.getPrvntWoCloseOpenNc()) : "T".equals(gBusinessUnit.getPrvntWoCloseOpenNc()));
+            prvntWoCloseOpenIp = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseOpenIp()) ? "T".equals(gItemMaster.getPrvntWoCloseOpenIp()) : "T".equals(gBusinessUnit.getPrvntWoCloseOpenIp()));
+            prvntWoCloseMissingConfig = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseMissingConfig()) ? "T".equals(gItemMaster.getPrvntWoCloseMissingConfig()) : "T".equals(gBusinessUnit.getPrvntWoCloseMissingConfig()));
+            prvntWoCloseIncompConfig = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseIncompConfig()) ? "T".equals(gItemMaster.getPrvntWoCloseIncompConfig()) : "T".equals(gBusinessUnit.getPrvntWoCloseIncompConfig()));
+            prvntWoCloseDeviceConfig = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseDeviceConfig()) ? "T".equals(gItemMaster.getPrvntWoCloseDeviceConfig()) : "T".equals(gBusinessUnit.getPrvntWoCloseDeviceConfig()));
+            prvntWoCloseRoutedQty = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseRoutedQty()) ? "T".equals(gItemMaster.getPrvntWoCloseRoutedQty()) : "T".equals(gBusinessUnit.getPrvntWoCloseRoutedQty()));
+        }
+
+        // Check for Skill Level
+        if (activateSkillLevelWoClose) {
+            List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(userInfo.getLoginId(), gWorkOrders.getBusinessUnit());
+            String match = validationService.validateSkillLevel(gSkillsToEmpList, gBusinessUnit.getSkillLevelWoClose());
+            boolean userHasSkills = ((match.compareTo("")) == 0);
+            if (!userHasSkills) {
+                response.setCanClose("N");
+                response.getResults().add("User does not have skill require: " + gBusinessUnit.getSkillLevelWoClose());
+            }
+        }
+
         // Check for open NCs 
-        if((gBusinessUnit.getPrvntWoCloseOpenNc().equals(TRUE_FLAG)) && (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseOpenNc()))) {
-            BigDecimal openNcCount = inspectionDAO.getNonConformCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
+        if(prvntWoCloseOpenNc) {
+            BigDecimal openNcCount = inspectionDAO.getNonConformCount(req.getOrderNum(), req.getBusinessUnit());
             if(isNull(openNcCount)) {
                 throw new IllegalArgumentException(objToString(openNcCount, BigDecimal.class));
             }
             if(openNcCount.compareTo(BigDecimal.ZERO) == 1) {
-                workOrderCompleteResponse.setCanClose("N");
-                workOrderCompleteResponse.getResults().add("There are " + openNcCount.toPlainString() + " Open Nonconformance(s)");
+                response.setCanClose("N");
+                response.getResults().add("There are " + openNcCount.toPlainString() + " Open Nonconformance(s)");
             }
         }
         // Check for open IPs
-        if((gBusinessUnit.getPrvntWoCloseOpenIp().equals(TRUE_FLAG)) && (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseOpenIp()))) {
-            int inspectionsInProgress = inspectionDAO.getOpenInspectionCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
+        if(prvntWoCloseOpenIp) {
+            int inspectionsInProgress = inspectionDAO.getOpenInspectionCount(req.getOrderNum(), req.getBusinessUnit());
             if(inspectionsInProgress > 0) {
-                workOrderCompleteResponse.setCanClose("N");
-                workOrderCompleteResponse.getResults().add("There are " + inspectionsInProgress + " Open IP Inspection(s)");
+                response.setCanClose("N");
+                response.getResults().add("There are " + inspectionsInProgress + " Open IP Inspection(s)");
             }
         }
         // Check for missing configurations associated to the work order
         if(isNull(gBusinessUnit.getPrvntWoCloseMissingConfig())) {
             throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
         }
-        if((gBusinessUnit.getPrvntWoCloseMissingConfig().equals(TRUE_FLAG))
-                && (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseMissingConfig()))
-                && (TRUE_FLAG.equals(gItemMaster.getConfigurationRequired()))) {
+        if(prvntWoCloseMissingConfig && configurationRequired) {
 
-            BigDecimal configCount = itemDAO.getSnUpperLevelSumUlQuantity(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
+            BigDecimal configCount = itemDAO.getSnUpperLevelSumUlQuantity(req.getOrderNum(), req.getBusinessUnit());
             if(configCount == null || configCount.longValue() == 0) {
-                BigDecimal scrapCount = itemDAO.getSnUpperLevelConfigScrapCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, "", "");
+                BigDecimal scrapCount = itemDAO.getSnUpperLevelConfigScrapCount(req.getOrderNum(), req.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, "", "");
                 if(isNull(scrapCount)) {
                     throw new IllegalArgumentException(objToString(scrapCount, BigDecimal.class));
                 }
                 if(0 == scrapCount.compareTo(BigDecimal.ZERO)) {
-                    workOrderCompleteResponse.setCanClose("N");
-                    workOrderCompleteResponse.getResults().add("The Part Number associated to the Work Order requires a Traceable Configuration and none is on file");
+                    response.setCanClose("N");
+                    response.getResults().add("The Part Number associated to the Work Order requires a Traceable Configuration and none is on file");
                 }
             } else {
                 if(isNull(orderQty)) {
                     throw new IllegalArgumentException(objToString(orderQty, BigDecimal.class));
                 }
                 if(configCount.longValue() < orderQty.longValue()) {
-                    workOrderCompleteResponse.setCanClose("N");
-                    workOrderCompleteResponse.getResults().add("The Part Number associated to the Work Order requires a Traceable Configuration whose quantity matches the Work Order quantity and none is on file");
+                    response.setCanClose("N");
+                    response.getResults().add("The Part Number associated to the Work Order requires a Traceable Configuration whose quantity matches the Work Order quantity and none is on file");
                 }
             }
         }
 
         // Check for incomplete configurations associated to the work order
-        if(isNull(gBusinessUnit.getPrvntWoCloseIncompConfig())) {
-            throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
-        }
-        if((gBusinessUnit.getPrvntWoCloseIncompConfig().equals(TRUE_FLAG)) && (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseIncompConfig()))) {
+        if(prvntWoCloseIncompConfig) {
             //First check and see if any non-serialized configuration have been created for this work order that are not marked complete
-            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), "F", "");
+            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(req.getOrderNum(), req.getBusinessUnit(), "F", "");
             if(isNull(configCount)) {
                 throw new IllegalArgumentException(objToString(configCount, BigDecimal.class));
             }
             if(configCount.longValue() == 0) {
                 // no incomplete configurations were found for the work order, so now lets check the individual Serial Numbers assigned to the work 
                 // order and the Part Number from the work order that are not marked complete and have not been scrapped.   
-                configCount = itemDAO.getSnUpperLevelConfigScrapCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, "F", "");
+                configCount = itemDAO.getSnUpperLevelConfigScrapCount(req.getOrderNum(), req.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, "F", "");
             }
             if(isNull(configCount)) {
                 throw new IllegalArgumentException(objToString(configCount, BigDecimal.class));
             }
             if(configCount.longValue() > 0) {
-                workOrderCompleteResponse.setCanClose("N");
-                workOrderCompleteResponse.getResults().add("The Work Order has " + configCount.toPlainString() + " incomplete Traceable Configuration(s)");
+                response.setCanClose("N");
+                response.getResults().add("The Work Order has " + configCount.toPlainString() + " incomplete Traceable Configuration(s)");
             }
         }
 
         // Check for non device approved non-serialized configurations associated to the work order
-        if(isNull(gBusinessUnit.getPrvntWoCloseDeviceConfig())) {
-            throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
-        }
-        if((gBusinessUnit.getPrvntWoCloseDeviceConfig().equals(TRUE_FLAG)) && (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseDeviceConfig()))) {
-            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), "", "F");
+        if(prvntWoCloseDeviceConfig) {
+            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(req.getOrderNum(), req.getBusinessUnit(), "", "F");
             if(isNull(configCount)) {
                 throw new IllegalArgumentException(objToString(configCount, BigDecimal.class));
             }
             if(configCount.longValue() == 0) {
-                configCount = itemDAO.getSnUpperLevelConfigScrapCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, "", "F");
+                configCount = itemDAO.getSnUpperLevelConfigScrapCount(req.getOrderNum(), req.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, "", "F");
             }
             if(isNull(configCount)) {
                 throw new IllegalArgumentException(objToString(configCount, BigDecimal.class));
             }
             if(configCount.longValue() > 0) {
-                workOrderCompleteResponse.setCanClose("N");
-                workOrderCompleteResponse.getResults().add("The Work Order has " + configCount + " Traceable Configuration(s) that are not Device-Approved");
+                response.setCanClose("N");
+                response.getResults().add("The Work Order has " + configCount + " Traceable Configuration(s) that are not Device-Approved");
             }
         }
 
         // Check for Routed Operations do not have full Order Quantity completed           
 
-        if((TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseRoutedQty()))
-                && (routeRev > 0)) {
-            logger.debug("WO NUM : " + workOrderCompleteRequest.getOrderNum() + ", BUSINESS UNIT : " + workOrderCompleteRequest.getBusinessUnit() + ", ROUTE_REV : " + routeRev);
+        if(prvntWoCloseRoutedQty && (routeRev > 0)) {
+            logger.debug("WO NUM : " + req.getOrderNum() + ", BUSINESS UNIT : " + req.getBusinessUnit() + ", ROUTE_REV : " + routeRev);
             List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList
                     = workOrderDAO.getGWorkOrderOperationSteps(
-                            workOrderCompleteRequest.getOrderNum(),
-                            workOrderCompleteRequest.getBusinessUnit(),
+                            req.getOrderNum(),
+                            req.getBusinessUnit(),
                             routeRev);
 
             for(GWorkOrderOperationSteps gWorkOrderOperationSteps : gWorkOrderOperationStepsList) {
@@ -1100,18 +1191,18 @@ public class WorkOrderService {
                 orderQtyIPAccept = new BigDecimal(0L);
                 orderQtyIPScrap = new BigDecimal(0L);
 
-                orderQtySN = orderQtySN.add((BigDecimal)transactionDAO.getSnTransHistDateCodeQty(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub()));
-                orderQtySNScrapped = orderQtySNScrapped.add((BigDecimal)transactionDAO.getSnTransHistScrappedSerialNumbers(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode()));
-                orderQtyIP = orderQtyIP.add((BigDecimal)transactionDAO.getIpTransactionTotQty(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub()));
-                IpRecord ipRecord = (IpRecord)inspectionDAO.getOneIpRecord(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub());
+                orderQtySN = orderQtySN.add((BigDecimal)transactionDAO.getSnTransHistDateCodeQty(req.getOrderNum(), req.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub()));
+                orderQtySNScrapped = orderQtySNScrapped.add((BigDecimal)transactionDAO.getSnTransHistScrappedSerialNumbers(req.getOrderNum(), req.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode()));
+                orderQtyIP = orderQtyIP.add((BigDecimal)transactionDAO.getIpTransactionTotQty(req.getOrderNum(), req.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub()));
+                IpRecord ipRecord = (IpRecord)inspectionDAO.getOneIpRecord(req.getOrderNum(), req.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub());
                 if(ipRecord != null) {
                     orderQtyIPAccept = orderQtyIPAccept.add(ipRecord.getQtyAccepted());
                     orderQtyIPScrap = orderQtyIPScrap.add(ipRecord.getQtyScrap());
                 }
                 String tempLaunchtType = gWorkOrderOperationSteps.getLaunchExternalType();
                 if(!"N".equals(tempLaunchtType) && (orderQtySN.longValue() + orderQtySNScrapped.longValue() + orderQtyIP.longValue() + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQty.longValue()) {
-                    workOrderCompleteResponse.setCanClose("N");
-                    workOrderCompleteResponse.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
+                    response.setCanClose("N");
+                    response.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
                     break;
                 }
                 if("N".equals(tempLaunchtType)) {
@@ -1125,19 +1216,19 @@ public class WorkOrderService {
                             ? new BigDecimal(0L)
                             :gWorkOrders.getOrderQty();
                     if(mfgQty.compareTo(workOrderQty.subtract(scrapQty)) < 0) {
-                        workOrderCompleteResponse.setCanClose("N");
-                        workOrderCompleteResponse.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
+                        response.setCanClose("N");
+                        response.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
                         break;
                     }
                 }
             }
         }
 
-        if("N".equals(workOrderCompleteResponse.getCanClose())) {
-            workOrderCompleteResponse.getResults().add(0, "Cannot Close This Work Order due to the following reasons:");
+        if("N".equals(response.getCanClose())) {
+            response.getResults().add(0, "Cannot Close This Work Order due to the following reasons:");
         }
-        logger.debug("WorkOrderCompleteResponse : " + workOrderCompleteResponse);
-        return workOrderCompleteResponse;
+        logger.debug("WorkOrderCompleteResponse : " + response);
+        return response;
     }
 
     public WorkOrderOperationResponseDTO getWorkOrderOperationStepsRecord(GetGWorkOrderOperationStepsListRequestDTO request) throws Exception  {

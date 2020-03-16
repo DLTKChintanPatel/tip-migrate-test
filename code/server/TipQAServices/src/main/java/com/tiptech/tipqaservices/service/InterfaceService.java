@@ -1,4 +1,4 @@
-// LINT_TAG 1EB0A9914AA5D77E89947FA7711B34C0E535AFF57221C90B662D12D177C787AB
+// LINT_TAG 314EC5C3EB744047901C36E24F61B8A51C77FE1AC10E16444A69B5A8F5F1503B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.domain.StgNcSerial;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBumJob;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
@@ -310,7 +311,7 @@ public class InterfaceService {
             Date nextStartTime = null;
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus())) {
                 try{
-                      nextStartTime = AgentUtil.calculateNextRunTime(null, request.getScheduleType(), request.getScheduleInterval());
+                      nextStartTime = AgentUtil.calculateNextRunTime(null, request.getScheduleType(), request.getScheduleInterval(), dateUtils.getCurrentDBDate());
                       
                 }catch(Exception ex){
                     isChangeStatus = false;
@@ -611,6 +612,10 @@ public class InterfaceService {
                 columnsSet2 = getAgentMaintenanceGridColumns(StgPersonnelBum.class, "personnelBum");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
+                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                    columnsSet3 = getAgentMaintenanceGridColumns(StgPersonnelBumJob.class, "personnelBumJob");
+                    classes.add(columnsSet3);
+                }
                 break;
             case "POLine":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgPoLineItem.class,"poLineItem");
@@ -873,6 +878,17 @@ public class InterfaceService {
                 ignoredColumns = new ArrayList() {
                     {
                         add("businessUnit");
+                    }
+                };
+                break;
+            case "personnelBumJob":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                        add("hostOrganization");
                     }
                 };
                 break;
@@ -1376,7 +1392,11 @@ public class InterfaceService {
                 };
                 break;
             case "bomUpperLevel":
-                nonEditableColumns = new ArrayList();
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("bomUpperId");
+                    }
+                };
                 break;
             case "bomLowerLevel":
                 nonEditableColumns = new ArrayList() {
@@ -1464,6 +1484,16 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("personnelBumId");
+                        add("errorCode");
+                        add("errorMsg");
+                        add("personnelId");
+                    }
+                };
+                break;
+            case "personnelBumJob":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("personnelBumJobId");
                         add("errorCode");
                         add("errorMsg");
                         add("personnelId");
@@ -1927,7 +1957,7 @@ public class InterfaceService {
         return filterStgWorkOrderOperationStepList;
     }
 
-    public List<StgPersonnelBum> filterStgBumDataByHostMrp(List<StgPersonnelBum> stgPersonnelBums, List<StgPersonnel> stgPersonnels) {
+    public List<StgPersonnelBum> filterStgBumDataByPersonnelId(List<StgPersonnelBum> stgPersonnelBums, List<StgPersonnel> stgPersonnels) {
         List<StgPersonnelBum> filteredPersonnelBumList = new ArrayList<>();
         for(StgPersonnel stgPersonnel: stgPersonnels) {
             for(StgPersonnelBum stgPersonnelBum : stgPersonnelBums) {
@@ -1940,6 +1970,21 @@ public class InterfaceService {
             }
         }
         return filteredPersonnelBumList;
+    }
+
+    private List<StgPersonnelBumJob> filterStgBumJobDataByPersonnelId(List<StgPersonnelBumJob> stgPersonnelBumJobs, List<StgPersonnel> stgPersonnels) {
+        List<StgPersonnelBumJob> filteredPersonnelBumJobList = new ArrayList<>();
+        for(StgPersonnel stgPersonnel: stgPersonnels) {
+            for(StgPersonnelBumJob stgPersonnelBumJob : stgPersonnelBumJobs) {
+                if(
+                        stgPersonnel.getPersonnelId() != null &&
+                        stgPersonnel.getPersonnelId().equals(stgPersonnelBumJob.getPersonnelId())
+                ) {
+                    filteredPersonnelBumJobList.add(stgPersonnelBumJob);
+                }
+            }
+        }
+        return filteredPersonnelBumJobList;
     }
 
     private List<StgReceiverDates> filterStgReceiverDatesDataByHostMrp(List<StgReceiverDates> receiverDates, List<StgReceiver> receivers) {
@@ -2015,9 +2060,14 @@ public class InterfaceService {
                 case "Personnel":
                     List<StgPersonnel> stgPersonnelData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPersonnel.class, businessUnit, hostMrpType, statuses, boundType, null);
                     List<StgPersonnelBum> stgPersonnelBumData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPersonnelBum.class, businessUnit, null, statuses, boundType, null);
-                    stgPersonnelBumData = filterStgBumDataByHostMrp(stgPersonnelBumData, stgPersonnelData);
+                    stgPersonnelBumData = filterStgBumDataByPersonnelId(stgPersonnelBumData, stgPersonnelData);
                     gridResults.setStgPersonnelData(stgPersonnelData);
                     gridResults.setStgPersonnelBumData(stgPersonnelBumData);
+                    if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                        List<StgPersonnelBumJob> stgPersonnelBumJobData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPersonnelBumJob.class, businessUnit, null, statuses, boundType, null);
+                        stgPersonnelBumJobData = filterStgBumJobDataByPersonnelId(stgPersonnelBumJobData, stgPersonnelData);
+                        gridResults.setStgPersonnelBumJobData(stgPersonnelBumJobData);
+                    }
                     break;
                 case "POLine":
                     List<StgPoLineItem> stgPoLineItemData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPoLineItem.class, businessUnit, hostMrpType, statuses, boundType, null);
@@ -2187,6 +2237,9 @@ public class InterfaceService {
                 case "Personnel":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgPersonnelData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgPersonnelBumData());
+                    if(req.getSavedOrUpdatedObj().getStgPersonnelBumJobData() != null) {
+                        objects.addAll(req.getSavedOrUpdatedObj().getStgPersonnelBumJobData());
+                    }
                     break;
                 case "POLine":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgPoLineItemData());

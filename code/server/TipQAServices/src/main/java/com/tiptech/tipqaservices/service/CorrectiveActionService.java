@@ -1,4 +1,4 @@
-// LINT_TAG 8416C226B77294377C4AF1ED68DEA23834C241E9800CDFC5CAFA4B161870BAB6
+// LINT_TAG C5C5A8EB73B7C06AA525F496DA560319B3914031DE8B6DF79C641A943F88D765
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -521,7 +521,7 @@ public class CorrectiveActionService extends BaseDAO {
         columns.add("CALINE_CLS_HIST.REVISED_DATE");
         String template = curr.getOp().getTemplate();
         List vals = curr.getValues();
-        Date today = org.apache.commons.lang3.time.DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+        Date today = org.apache.commons.lang3.time.DateUtils.truncate(dateUtils.getCurrentDBDate(), java.util.Calendar.DAY_OF_MONTH);
         List<String> dateres = queryService.processDate(dates, curr.getOp(), vals, today, "QBCAdateMod", 0);
         //
         String temp = "";

@@ -1,4 +1,4 @@
-// LINT_TAG A4ECFF0867D9050CE3368CD50085E3DDA4CFB6654B34513E946EFDBBAAE674D6
+// LINT_TAG F027724BD2B7DCEB3F1DC68AE7B1FAD9B66732705E18E43A393650AE0BC1E881
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1897,6 +1897,8 @@ public class ManufacturingPlanService {
             }
 
             manufacturingPlanDAO.saveOrUpdateObjects(objectsToSaveOrUpdate);
+        } else {
+            workOrderStringList = new ArrayList<>();
         }
         return workOrderStringList;
     }

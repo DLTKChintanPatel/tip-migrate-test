@@ -1,4 +1,4 @@
-// LINT_TAG 83CDB03EE4AA0566085FB53DD9862B3F65357983A3AF16130C75185FA58C3FF9
+// LINT_TAG 2A8DA1AD94281AF3B219A020E5EA5939DBD636073AC32A9AEA8B45A499E78713
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -333,7 +332,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
 
-                        Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord));
+                        Boolean shouldInsertUpper = !("BILL".equals(typeRecord) && "A".equals(transType));
 
                         Boolean isAlreadyInserted = Objects.equals(stgBomUpper.getUlPartNumber(), lastStgUpperProcessed.getUlPartNumber())
                                 && Objects.equals(stgBomUpper.getUlPartRev(), lastStgUpperProcessed.getUlPartRev())
@@ -2580,13 +2579,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgVendor.setvType(vType);
                         stgVendor.setSubtierType("P");
 
-
-                        if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(new Date()) <=0 ) {
+                        Date currentDbDate = dateUtils.getCurrentDBDate();
+                        if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(currentDbDate) <=0 ) {
                             stgVendor.setTransType("D");
                         }
                         stgVendor.setrStatus("A");
                         stgVendor.setHostLastModifiedDate(hostRecordDate);
-                        stgVendor.setHostLastImportDate(dateUtils.getDateTime());
+                        stgVendor.setHostLastImportDate(currentDbDate);
                         stgVendor.setHostMrpType(agentInfo.getMrpType());
                         stgVendor.setHostOrganization(queryResult[0].toString());
                         response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logs);
@@ -2675,8 +2674,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Vendor Site Record: " + vendorSiteId, logs);
-
-                        if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(new Date()) <=0 ) {
+                        Date currentDbDate = dateUtils.getCurrentDBDate();
+                        if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(currentDbDate) <=0 ) {
                             vendorSites.setTransType("D");
                         }
                         vendorSites.setrStatus("A");

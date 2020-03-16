@@ -1,4 +1,4 @@
-// LINT_TAG 7DBC7F563894E00D57E2EA5E261E309667C25AF7E3164569EB76D3B9B9D2BFE1
+// LINT_TAG 4EE581E726163A0B4F0FA4F8D68A5E01259D117892682EB8801A95792CF77797
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3806,7 +3806,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(getCaResponsePendingSql(req));
         if(!req.isReportOptionResponse()) {
-            query.setParameter("today", new Date());
+            query.setParameter("today", dateUtils.getCurrentDBDate());
         }
         query.setParameter("dateStart", req.getDateCreatedFrom());
         query.setParameter("dateEnd", req.getDateCreatedTo());

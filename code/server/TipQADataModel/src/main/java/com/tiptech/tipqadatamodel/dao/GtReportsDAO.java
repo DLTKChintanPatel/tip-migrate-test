@@ -1,4 +1,4 @@
-// LINT_TAG EE0195D7AB83E909243846E4FDA64E6A40AC4F3CC2EF07681FFF49D2D5F467C1
+// LINT_TAG 5948152A4297810F6A55AF4B89D12B8CE635A65126FE898008512957F35DEC39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1154,6 +1154,8 @@ public class GtReportsDAO {
     public StringBuilder calibrationScheduleConditions(GtCalibrationScheduleDTO req) {
         StringBuilder sql = new StringBuilder(1024);
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        Date currentDbDate = dateUtils.getCurrentDBDate();
+
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             df = new SimpleDateFormat("dd/MMM/yyyy");
         }
@@ -1247,9 +1249,9 @@ public class GtReportsDAO {
             sql.append(" AND PREVENT_TOOLS_FROM_REPORT = 'F' \n");
         }
         if("P".equals(req.getReportSelection())) {
-            String date = new SimpleDateFormat("dd-MM-yyyy").format(new Date());
+            String date = new SimpleDateFormat("dd-MM-yyyy").format(currentDbDate);
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                date = new SimpleDateFormat("dd/MMM/yyyy").format(new Date());
+                date = new SimpleDateFormat("dd/MMM/yyyy").format(currentDbDate);
             }
             sql.append(" AND GT_MASTER.CAL_DUE_DATE < " + date + " \n");
         }
@@ -1286,7 +1288,7 @@ public class GtReportsDAO {
         sql.append(" GT_CAL_RECORD.CAL_ADJ_REQ, GT_MASTER.MODEL_NUM, GT_MASTER.MANUFACTURER_SN, \n");
         sql.append(" GT_MASTER.TOOL_NUM_DESC, GT_MASTER.INV_REF_DOC, GT_MASTER.PO_NUMBER, \n");
         sql.append(" GT_MASTER.CATEGORY, GT_MASTER.UNIT_OF_MEASURE, GT_CAL_RECORD.COMM_REF_NUM, \n");
-        sql.append(" GT_MASTER.MANUFACTURER, GT_TYPE.CERT_REPORT_MTSN, GT_MASTER.GTYPE  FROM  GT_CAL_RECORD LEFT JOIN \n");
+        sql.append(" GT_MASTER.MANUFACTURER, GT_TYPE.CERT_REPORT_MTSN, GT_MASTER.GTYPE, GT_CAL_RECORD.CERTIFICATE_NUM  FROM  GT_CAL_RECORD LEFT JOIN \n");
         sql.append(" GT_MASTER ON  (GT_CAL_RECORD.TOOL_NUM=GT_MASTER.TOOL_NUM)  AND   \n");
         sql.append(" (GT_CAL_RECORD.BUSINESS_UNIT=GT_MASTER.BUSINESS_UNIT)  LEFT JOIN GT_TYPE ON   \n");
         sql.append(" (GT_MASTER.GTYPE=GT_TYPE.GTYPE)  AND  (GT_MASTER.BUSINESS_UNIT=GT_TYPE.BUSINESS_UNIT)   \n");
@@ -1493,6 +1495,7 @@ public class GtReportsDAO {
     public StringBuilder pmScheduleConditions(GtPmScheduleDTO req) {
         StringBuilder sql = new StringBuilder(1024);
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        Date currentDbDate = dateUtils.getCurrentDBDate();
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             df = new SimpleDateFormat("dd/MMM/yyyy");
         }
@@ -1578,9 +1581,9 @@ public class GtReportsDAO {
             sql.append(" AND PREVENT_TOOLS_FROM_REPORT = 'F' \n");
         }
         if("P".equals(req.getReportSelection())) {
-            String date = new SimpleDateFormat("dd-MM-yyyy").format(new Date());
+            String date = new SimpleDateFormat("dd-MM-yyyy").format(currentDbDate);
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                date = new SimpleDateFormat("dd/MMM/yyyy").format(new Date());
+                date = new SimpleDateFormat("dd/MMM/yyyy").format(currentDbDate);
             }
             sql.append(" AND GT_MASTER.CAL_DUE_DATE < " + date + " \n");
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 9CA594BC2A291A01E0CE30BC53A8D37A78B42562271D9E3685C96C1A55EC619D
+// LINT_TAG E79DE7242DB73C5726756BA0909189405D30ACA59CEA7F90CD0297F048E2D81B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -220,7 +220,6 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.aspect.AspectUtils;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
@@ -354,8 +353,6 @@ import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -365,6 +362,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -381,9 +381,7 @@ public class CommonCodeMaintController {
 
     @Autowired
     private FactoryService factoryService;
-    @Autowired
-    private AspectUtils aspectUtils;
-    
+
     
     @RequestMapping(value = "gt/getGtPwadmin", method = RequestMethod.PUT)
     public GtPwadminResponseDTO getGtPwadmin(@RequestBody GtPwadminRequestDTO req) {
@@ -1531,7 +1529,6 @@ public class CommonCodeMaintController {
                 response = commonCodeMaintService.getAssetLimitation(req);
                
             }
-             aspectUtils.getFieldNamesAndValues(req, response,"");
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetLimitationResponseListDTO();

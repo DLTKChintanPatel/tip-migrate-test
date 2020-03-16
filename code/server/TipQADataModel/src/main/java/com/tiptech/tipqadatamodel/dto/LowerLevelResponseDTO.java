@@ -1,4 +1,4 @@
-// LINT_TAG 97523F6FF3555DBC83B6B267B564A184E0C41AD66F851F2CB8172FE1CAE864CF
+// LINT_TAG 646746864B9A0463730E7C194939213EC60347F14AF78009BE3045A543EF70C8
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -108,7 +108,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String externallyManaged;
 
     // pick lists
-    private Long totalIssuedQuantity;
+    private BigDecimal totalIssuedQuantity;
     private List<String> serialNumList;
     private List<String> lotCodeList;
     private List<String> dateCodeList;
@@ -218,7 +218,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.stepOrderSub = queryResult[83] != null ? ((BigDecimal) queryResult[83]).longValue() : null;
         this.tcmOverConsumptionValid = (String) queryResult[84];
         this.temperatureControlledItem = (String) queryResult[85];
-        this.totalIssuedQuantity = queryResult[86] != null ? ((BigDecimal) queryResult[86]).longValue() : null;
+        this.totalIssuedQuantity = queryResult[86] != null ? (BigDecimal) queryResult[86] : null;
         this.issuedQuantity = queryResult[87] != null ? (BigDecimal) queryResult[87] : null;
         this.isDeleted = false;
         this.isModified = false;
@@ -953,11 +953,11 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.shelfLifeWipExpiration = shelfLifeWipExpiration;
     }
 
-    public Long getTotalIssuedQuantity() {
+    public BigDecimal getTotalIssuedQuantity() {
         return totalIssuedQuantity;
     }
 
-    public void setTotalIssuedQuantity(Long totalIssuedQuantity) {
+    public void setTotalIssuedQuantity(BigDecimal totalIssuedQuantity) {
         this.totalIssuedQuantity = totalIssuedQuantity;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 33A91CE3B9BD100AA391F11DB6ECF4212CE22EBA8040EB4E8C2E1CE08B128C07
+// LINT_TAG 16798E5DB40BED67C41FC7DA04A418EBB82B9F37E3F365ED73DCE766B35CDADD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private String markNoNaAppr;
     private boolean userAcceptedAllWarnings;
     private String apprGroup;
+    private boolean fromInterface;
 
     public String getApprGroup() {
         return apprGroup;
@@ -74,8 +75,8 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
         return locateCode;
     }
 
-    public void setEnableApprovalByLocateCode(Boolean enableApprovalByLocateCode) {
-        this.enableApprovalByLocateCode = enableApprovalByLocateCode;
+    public  void setLocateCode(String locateCode) {
+        this.locateCode = locateCode;
     }
 
     public String getGroupId() {
@@ -157,7 +158,15 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
         this.userAcceptedAllWarnings = userAcceptedAllWarnings;
     }
-    
+
+    public boolean isFromInterface() {
+        return fromInterface;
+    }
+
+    public void setFromInterface(boolean fromInterface) {
+        this.fromInterface = fromInterface;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

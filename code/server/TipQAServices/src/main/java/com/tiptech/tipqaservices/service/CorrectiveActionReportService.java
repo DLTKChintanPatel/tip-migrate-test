@@ -1,4 +1,4 @@
-// LINT_TAG F19C7DE86A8B87F594A8C772C3E0CE39754002090FD88F8F5F00145A218D86C7
+// LINT_TAG 2E9E507E90E97FB552BA0160424F4651C75C40746ACFBF1066182DEF23A8B866
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -241,7 +241,7 @@ public class CorrectiveActionReportService {
 
                     String body = pr.getCaHeaderMessage();
 
-                    Date today = new Date();
+                    Date today = dateUtils.getCurrentDBDate();
 
                     javax.mail.Session msession
                             = NotificationService.createEmailSession(
@@ -1444,7 +1444,7 @@ public class CorrectiveActionReportService {
 
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
         
-        parameters.put("date", new Date().toString());
+        parameters.put("date", dateUtils.getCurrentDBDate().toString());
         parameters.put("dateRange", simpleDateFormat.format(request.getDateOfActionFrom()) + " to "
                 + simpleDateFormat.format(request.getDateOfActionTo()));
         parameters.put("groupByName", groupByMap.get("groupHeader"));
@@ -1535,7 +1535,7 @@ public class CorrectiveActionReportService {
 
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
         
-        parameters.put("date", new Date().toString());
+        parameters.put("date", dateUtils.getCurrentDBDate().toString());
         parameters.put("dateRange", simpleDateFormat.format(request.getCaDateCreatFrom()) + " to "
                 + simpleDateFormat.format(request.getCaDateCreatTo()));
         parameters.put("reportHeader", "CA Listing");

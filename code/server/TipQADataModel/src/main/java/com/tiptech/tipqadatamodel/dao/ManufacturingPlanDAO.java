@@ -1,4 +1,4 @@
-// LINT_TAG 36F78400FB3833D5078AC72D510D87635B01761938F427A1F1A2899176C0833A
+// LINT_TAG CFB7D742720EE452B7CE69D3F2BBB71FAADAB95923AF136E60DB69FC471B9712
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -32,7 +32,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -805,7 +804,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         changeRecord.setWhoModified(whoModified);
                         changeRecord.setChanged("T");
                         session.merge(changeRecord);
-                    } catch (SQLException ex) {
+                    } catch (Exception ex) {
                     }
                 }
             }
@@ -820,7 +819,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         changeRecord.setWhoModified(whoModified);
                         changeRecord.setChanged("T");
                         session.merge(changeRecord);
-                    } catch (SQLException ex) {
+                    } catch (Exception ex) {
                     }
                 }
             }
@@ -835,7 +834,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         changeRecord.setWhoModified(whoModified);
                         changeRecord.setChanged("T");
                         session.merge(changeRecord);
-                    } catch (SQLException ex) {
+                    } catch (Exception ex) {
                     }
                 }
             }

@@ -1,4 +1,4 @@
-// LINT_TAG C0F6502DF277F3BFD104A51E1ED325C1D4E1836755A435399CE8DC0D8D28A365
+// LINT_TAG 1E44D03D9EB3A35E0381A69D128451B126F20A02D0632786621BED94B6ABB14F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,7 +129,7 @@ public class AssetManagementService {
         String validationResult = "";
         boolean doContinue = true;
         GtMaster tool = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
-        Date currentDate = new Date();
+        Date currentDate = dateUtils.getCurrentDBDate();
         if (isNull(tool)) {
             validationResult = String.format("Tool number %s doesn't exist in GT Master.", req.getToolNum());
             doContinue = false;

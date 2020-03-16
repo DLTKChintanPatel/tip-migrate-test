@@ -1,7 +1,8 @@
-// LINT_TAG 58BADD8814D931CB0D9E995E0196CAA03707BD54E88D7D213E91DAB6C3B8B9D4
+// LINT_TAG 6D86CB8F46E9B4378989C3C7B2CA232E43C087008835FD0281B2F4B266F8F5F1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ServiceRegistry;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.NodeStatus;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -27,6 +28,9 @@ import java.util.Objects;
 public class ServiceRegistryDAO {
     private final static Logger logger = LogManager.getLogger(ServiceRegistryDAO.class);
     private final SessionFactory sessionFactory;
+
+    @Autowired
+    DateUtils dateUtils;
 
     @Autowired
     public ServiceRegistryDAO(
@@ -65,7 +69,7 @@ public class ServiceRegistryDAO {
             throw new IllegalArgumentException();
         }
 
-        time = new Date();
+        time = dateUtils.getCurrentDBDate();
         entity.setUpdatedAt(time);
         session.update(entity);
 
@@ -80,7 +84,7 @@ public class ServiceRegistryDAO {
         Query<ServiceRegistry> query;
         Session session;
 
-        lowerBound = new Date().getTime() - delMinutes * 60000;
+        lowerBound = dateUtils.getCurrentDBDate().getTime() - delMinutes * 60000;
 
         criteriaBuilder = sessionFactory.getCriteriaBuilder();
         criteriaQuery = criteriaBuilder.createQuery(ServiceRegistry.class);

@@ -1,4 +1,4 @@
-// LINT_TAG 323EB90D1E7A1DC8D90C5477FF6CA9B4AC51948CCAD57103050EDEF39C55FA8A
+// LINT_TAG 7E48936AF5EF8C26266B7DC1FD6CBD5DF6D3309C4AEE198079F097677666BF63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -771,7 +771,7 @@ public class QueryService {
         }
         int varCnt = 0;
 
-        Date today = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+        Date today = DateUtils.truncate(dateUtils.getCurrentDBDate(), java.util.Calendar.DAY_OF_MONTH);
 
         ObjectMapper objectMapper = new ObjectMapper();
         JsonNode node = objectMapper.readTree(conditions);

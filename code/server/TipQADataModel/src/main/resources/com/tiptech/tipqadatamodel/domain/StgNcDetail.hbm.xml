@@ -68,11 +68,6 @@
                     total physical quantity for all defect line items cannot exceed the number of nonconforming parts on the nonconformance.</comment>
             </column>
         </property>
-        <property name="nclineMtsn" type="java.lang.Long">
-            <column name="NCLINE_MTSN" precision="10" scale="0">
-                <comment>A numerical value used to reference the Nonconformance Description memo field.</comment>
-            </column>
-        </property>
         <property name="lineNumber" type="java.lang.Long">
             <column name="LINE_NUMBER" precision="10" scale="0">
                 <comment>PO Line Number: The number of the line item on the purchase order associated with a material receipt (Purchase Order Line Number from Host).</comment>
@@ -81,26 +76,6 @@
         <property name="corrCode" type="string">
             <column length="4" name="CORR_CODE">
                 <comment>Corrective Action Code: An alpha numeric user-defined code for the Corrective Actions utilized by the site.</comment>
-            </column>
-        </property>
-        <property name="correctMtsn" type="java.lang.Long">
-            <column name="CORRECT_MTSN" precision="10" scale="0">
-                <comment>A numerical value used to reference the Corrective Action memo field.</comment>
-            </column>
-        </property>
-        <property name="causeMtsn" type="java.lang.Long">
-            <column name="CAUSE_MTSN" precision="10" scale="0">
-                <comment>A numerical value used to reference the Cause memo field</comment>
-            </column>
-        </property>
-        <property name="dispMtsn" type="java.lang.Long">
-            <column name="DISP_MTSN" precision="10" scale="0">
-                <comment>A numerical value used to reference the Disposition Comments memo field.</comment>
-            </column>
-        </property>
-        <property name="closeMtsn" type="java.lang.Long">
-            <column name="CLOSE_MTSN" precision="10" scale="0">
-                <comment>A numerical value used to reference the Close memo.</comment>
             </column>
         </property>
         <property name="componentPn" type="string">
@@ -145,6 +120,21 @@
         </property>
         <property name="errorMsgClob" type="clob">
             <column name="ERROR_MSG"/>
+        </property>
+        <property name="ncDescClob" type="clob">
+            <column name="NC_DESC"/>
+        </property>
+        <property name="correctiveActionDescriptionClob" type="clob">
+            <column name="CA_DESC"/>
+        </property>
+        <property name="causeDescriptionClob" type="clob">
+            <column name="CAUSE_DESC"/>
+        </property>
+        <property name="dispDescriptionClob" type="clob">
+            <column name="DISP_DESC"/>
+        </property>
+        <property name="clsCommentsTextClob" type="clob">
+            <column name="CLS_COMMENT"/>
         </property>
     </class>
 

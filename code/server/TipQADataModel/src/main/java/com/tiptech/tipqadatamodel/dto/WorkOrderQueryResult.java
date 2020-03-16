@@ -1,4 +1,4 @@
-// LINT_TAG 92BF384623173BC15C2EF5E22D5ADE4D64A953FAE6650D2AAB4E78964C2DEFA0
+// LINT_TAG 16BAA1A4D59288CF503C7D5D398BEA76C467AEA63DDE22DADC995FE2CC858E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,7 +115,11 @@ public class WorkOrderQueryResult extends BaseDTO{
     
     @Getter
     @Setter
-    private String wOPlanningApprovalType;
+    private String woPlanningApprovalType;
+    
+    @Getter
+    @Setter
+    private long workOrderRevision;
     
     //GItemMaster
     private String proprietary;
@@ -588,9 +592,66 @@ public class WorkOrderQueryResult extends BaseDTO{
         this.planningGroup = planningGroup;
     }
 
-    public long getChangeEventNum() {
+    public Long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
+    }
+
+    public String getManufacturingPlanRequired() {
+        return manufacturingPlanRequired;
+    }
+
+    public void setManufacturingPlanRequired(String manufacturingPlanRequired) {
+        this.manufacturingPlanRequired = manufacturingPlanRequired;
+    }
+
+    public String getPlanApprovalStatus() {
+        return planApprovalStatus;
+    }
+
+    public void setPlanApprovalStatus(String planApprovalStatus) {
+        this.planApprovalStatus = planApprovalStatus;
+    }
+
+    public String getPlanningApprovalType() {
+        return planningApprovalType;
+    }
+
+    public void setPlanningApprovalType(String planningApprovalType) {
+        this.planningApprovalType = planningApprovalType;
+    }
+
+    public String getWoPlanningApprovalType() {
+        return woPlanningApprovalType;
+    }
+
+    public void setWoPlanningApprovalType(String woPlanningApprovalType) {
+        this.woPlanningApprovalType = woPlanningApprovalType;
+    }
+
+	public long getChangeEventNum() {
         return changeEventNum;
     }
+
 
     public void setChangeEventNum(long changeEventNum) {
         this.changeEventNum = changeEventNum;

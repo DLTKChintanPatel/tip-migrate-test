@@ -1,4 +1,4 @@
-// LINT_TAG 31FA7A805D9CA80362E748527D0E1B7A5D75C5BE379C521F944B63D88C7DB27B
+// LINT_TAG AF36E70BA94CC680EC312C688637DF8E5757EF28BCAB09355635BCA1CA3F50B9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -853,16 +853,16 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 for(GHostTransDisp transDisp: entry.getValue()) {
                     if(transDisp.getDisposition() != null && transDisp.getQuantity() != null) {
                         if(transDisp.getDisposition().equals("A")) {
-                            acceptedQty.add(transDisp.getQuantity());
+                            acceptedQty = acceptedQty.add(transDisp.getQuantity());
                             acceptedRecord = transDisp;
                         } else if(transDisp.getDisposition().equals("N")) {
-                            mrbQty.add(transDisp.getQuantity());
+                            mrbQty = mrbQty.add(transDisp.getQuantity());
                             acceptedRecord = transDisp;
                         } else if(transDisp.getDisposition().equals("R")) {
-                            rejectQty.add(transDisp.getQuantity());
+                            rejectQty = rejectQty.add(transDisp.getQuantity());
                             rejectedRecord = transDisp;
                         } else if(transDisp.getDisposition().equals("S")) {
-                            scrapQty.add(transDisp.getQuantity());
+                            scrapQty = scrapQty.add(transDisp.getQuantity());
                             scrapedRecord = transDisp;
                         }
                     }
