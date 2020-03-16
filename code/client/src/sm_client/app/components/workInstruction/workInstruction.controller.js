@@ -1,4 +1,4 @@
-// LINT_TAG 70E0D18AB72577A8034E739ED3FC5A9008A31B3A2E4ECAEAD1FD8530487CB4C2
+// LINT_TAG 19ABF3476E7EB4968D04560CCFA69E5F5B7447B83D2D27703E3ECA5DEAB6290
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -7,11 +7,13 @@ import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFind
 import ComponentController from '../components.controller';
 import { openMassUpdateRoute } from './workInstructionModals/massUpdateRoute/massUpdateRoute.controller';
 import { openMassUpdateWorkOrder } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.controller';
+import GridController, { gridDoubleClick } from '../grid/grid.controller';
+import { getGridInstance, initGridStateStoring } from '../grid/grid.controller';
 
 class WorkInstructionController extends ComponentController {
-    constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+    constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
         super( 'workInstruction', dataService, $state, $q, $scope, workinstructiondomain );
-
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.domain = workinstructiondomain;
         this.workInstructionService = workInstructionService;
@@ -25,7 +27,7 @@ class WorkInstructionController extends ComponentController {
         this.scope = $scope;
 
         if (this.displayDetail == null) {
-            this.displayDetail = true;
+            this.displayDetail = false;
         }
 
         if ( !this.domain.workInstructions ) {
@@ -47,7 +49,7 @@ class WorkInstructionController extends ComponentController {
         // set moduleSetup parameter
         this.workInstructionService.getCanUserModifyWorkOrder(this.userData.businessUnit, this.userData.loginId)
             .then(result => {
-                this.domain.screenIsViewOnly = !result;
+                //this.domain.screenIsViewOnly = !result;
                 this.domain.moduleSetupCanEdit = result;
             });
     }
@@ -106,6 +108,7 @@ class WorkInstructionController extends ComponentController {
                     this.domain.workInstructions.header.planNumber = angular.copy(this.domain.workInstructions.selectedWo.planNumber);
                     this.domain.workInstructions.header.planRevision = angular.copy(this.domain.workInstructions.selectedWo.planRevision);
                     this.domain.workInstructions.header.approvalStatus = angular.copy(this.domain.workInstructions.selectedWo.planApprovalStatus);
+                    this.domain.workInstructions.header.changeEventNum = angular.copy(this.domain.workInstructions.selectedWo.changeEventNum);
                     this.domain.planningApprovalType = angular.copy( (this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW' || !this.domain.workInstructions.selectedWo.woplanningApprovalType) ? this.domain.workInstructions.selectedWo.planningApprovalType : this.domain.workInstructions.selectedWo.woplanningApprovalType);
                 }
                 break;
@@ -187,6 +190,7 @@ class WorkInstructionController extends ComponentController {
                     deferred.reject(false);
                 } else {
                     this.domain.workInstructions.opListGridData = data.data.woOpStepList;
+                    this.scope.$broadcast('OP_STEP_LIST_CHANGED');
                     // this.navigateToOpStepTab();
                     deferred.resolve(true);
                 }
@@ -456,6 +460,276 @@ class WorkInstructionController extends ComponentController {
 
     toggleHeader() {
         this.displayDetail = !this.displayDetail;
+    }
+
+    changeEventEnabled() {
+        let disabled = true;
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
+            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "APPROVED")) {
+            disabled = false;
+        }
+        return disabled;
+    }
+
+    changeEvent() {
+        let warningMessage = this.vari[0].DO_YOU_WISH_TO_INIT_CHANGE_EVENT;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.initChangeEvent();
+                }
+            });
+    }
+
+    initChangeEvent() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "qryResult":    this.domain.workInstructions.selectedWo
+        };
+        this.dataService.workInstChangeEvent( params )
+            .then( data => {
+                data = data.data;
+                $log.info( 'workInstruction: ', data );
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
+                } else {
+                    this.domain.workInstructions.selectedWo = data.workOrder;
+                    this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
+                    this.getWoStepRelation(this.domain.workInstructions.selectedWo);
+                    this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
+                    this.setHeader();
+                    this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+                }
+            } );
+    }
+
+    cancelEventEnabled() {
+        let disabled = true;
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
+            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
+            disabled = false;
+        }
+        return disabled;
+    }
+
+    cancelEvent() {
+        let warningMessage = this.vari[0].DO_YOU_WISH_TO_CANCEL_CHANGE_EVENT;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.initCancelEvent();
+                }
+            });
+    }
+
+    initCancelEvent() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "qryResult":    this.domain.workInstructions.selectedWo
+        };
+        this.dataService.workInstCancelEvent( params )
+            .then( data => {
+                data = data.data;
+                $log.info( 'workInstruction: ', data );
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
+                } else {
+                    if (data.workOrder) {
+                        this.domain.workInstructions.selectedWo = data.workOrder;
+                        this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
+                        this.getWoStepRelation(this.domain.workInstructions.selectedWo);
+                        this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
+                        this.setHeader();
+                        this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+                    }
+                }
+            } );
+    }
+
+    changeReportEnabled() {
+        let disabled = true;
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
+            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.changeEventNum > 0)) {
+            disabled = false;
+        }
+        return disabled;
+    }
+
+    changeReport() {
+        this.changeEventReportNumList = [];
+        for (var i = 0;i <= this.domain.workInstructions.selectedWo.changeEventNum; i++) {
+            this.changeEventReportNumList.push(i);
+        }
+        this.changeEventReportNum = angular.copy(this.domain.workInstructions.selectedWo.changeEventNum);
+
+        this.opGridContainer = 'sfeOperationsGridContainer';
+        this.sfeOperationsGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
+        this.opGridData = angular.copy(this.domain.workInstructions.opListGridData);
+        this.travelerReportGridConfig = this.getTravelerReportGridConfig();
+
+        angular.element( '#travelerReportModal' ).modal( 'show' );
+    }
+
+    getTravelerReportGridConfig(self) {
+        let travelerReportGridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        travelerReportGridConfig['columns'] =  [
+            {
+                "alignment":    'center',
+                "dataField":    'operationStatus',
+                "caption":      this.vari[0].OPERATION_STATUS,
+                "cellTemplate": function (container, options) {
+                    if ((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)) {
+                        container.addClass('tip-purple-background');
+                    } else if ((options.data.openNcCount + options.data.closedNcCount) > 0 ) {
+                        container.addClass('tip-red-background');
+                    } else if (options.data.operationStatus == "W" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
+                        container.addClass('tip-light-blue-background');
+                    } else if (options.data.operationStatus == "C" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
+                        container.addClass('tip-green-background');
+                    } else if (options.data.operationStatus == "S" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
+                        container.addClass('tip-yellow-background');
+                    } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )) {
+                        container.addClass('tip-orange-background');
+                    }
+                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   this.vari[0].STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   this.vari[0].SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   this.vari[0].STEP_ORDER_DESC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   this.vari[0].OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'altOperation',
+                "caption":   this.vari[0].OPERATION_METHOD
+            }
+        ];
+        travelerReportGridConfig['height'] = 400;
+        //travelerReportGridConfig['width'] = 600;
+        travelerReportGridConfig['bindingOptions'] = {
+            "dataSource": 'vm.results',
+        };
+        travelerReportGridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.travelerReportSelectedSteps = e.selectedRowsData;
+        };
+        travelerReportGridConfig.selection = {
+            "mode": 'multiple'
+        };
+        travelerReportGridConfig['stateStoring'] = initGridStateStoring(this, this.domain.opGridContainer, this.domain.sfeOperationsGenericName);
+
+        return travelerReportGridConfig;
+    }
+
+    changeEventNumChanged() {
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "workOrder":      this.domain.workInstructions.selectedWo.workOrder,
+            "changeEventNum": this.changeEventReportNum,
+        };
+        this.dataService.workInstAtChangeEvent( params )
+            .then( data => {
+                data = data.data;
+                $log.info( 'workInstruction: ', data );
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
+                } else {
+                    this.opGridData = angular.copy(data.opSteps);
+                }
+            } );
+    }
+
+    processTravelerReport() {
+        // if (!this.domain.travelerReportSelectedSteps || this.domain.travelerReportSelectedSteps.length <= 0) {
+        //     let warningMessage = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_OPERATION_STEP;
+        //     this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        //         angular.element('#travelerReportModal').modal('hide');
+        //     });
+        //     return;
+        // }
+        let form = this.constructDownloadForm();
+        form.submit();
+        document.body.removeChild( form );
+        return;
+    }
+
+    cancelTravelerReport() {
+        angular.element('#travelerReportModal').modal('hide');
+    }
+
+    constructDownloadForm () {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "workOrderTravelerReport";
+        var form = document.createElement( "form" );
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm( form );
+
+        document.body.appendChild( form );
+
+        return form;
+    }
+    addFieldsToDownloadForm ( form ) {
+        let params = this.prepParamsForReport();
+
+        Object.keys( params ).forEach( function ( key ) {
+            var value = params[key];
+
+            var hiddenField = document.createElement( "input" );
+            hiddenField.setAttribute( "type", "hidden" );
+            hiddenField.setAttribute( "name", key );
+            hiddenField.setAttribute( "value", value );
+
+            form.appendChild( hiddenField );
+        } );
+    }
+
+    prepParamsForReport () {
+        let params = {};
+        params.workOrder = this.domain.workInstructions.selectedWo.workOrder ? this.domain.workInstructions.selectedWo.workOrder : "";
+        params.businessUnit = this.domain.workInstructions.selectedWo.businessUnit;
+        params.partNumber = this.domain.workInstructions.selectedWo.partNumber ? this.domain.workInstructions.selectedWo.partNumber : "";
+        params.schCompleteDate = this.domain.workInstructions.selectedWo.schCompleteDate ? this.domain.workInstructions.selectedWo.schCompleteDate : "";
+        params.partRevision = this.domain.workInstructions.selectedWo.partRevision ? this.domain.workInstructions.selectedWo.partRevision : "";
+        params.project = this.domain.workInstructions.selectedWo.project ? this.domain.workInstructions.selectedWo.project : "";
+        params.jobdate = this.domain.workInstructions.selectedWo.jobdate ? this.domain.workInstructions.selectedWo.jobdate : "";
+        params.workCenter = this.domain.workInstructions.selectedWo.workCenter ? this.domain.workInstructions.selectedWo.workCenter : "";
+        params.serialNmber = "";
+        params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
+        params.woRoutingTemplate = this.domain.workInstructions.selectedWo.woRoutingTemplate ? this.domain.workInstructions.selectedWo.woRoutingTemplate : "";
+        params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
+        params.changeEventNum = this.domain.workInstructions.selectedWo.changeEventNum;
+        return params;
+    }
+
+    getSelectedWorkOrderSteps() {
+        let workOrderStepsString = "";
+        var i;
+        for (i = 0; i < this.travelerReportSelectedSteps.length; i++) {
+            workOrderStepsString += this.travelerReportSelectedSteps[i].stepOrder + " ";
+        }
+        return workOrderStepsString;
     }
 }
 

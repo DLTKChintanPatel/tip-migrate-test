@@ -43,7 +43,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-hide="vm.domain.routingData.routeCode.rstatus != 'I'" ng-click="vm.reactivateRouting()">
+                <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-hide="vm.domain.routingData.routeCode.rstatus != 'I'" ng-click="vm.reactivateRoutingInit()">
                     {{vm.vari[0].REACTIVATE}}
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}" ng-disabled="!vm.domain.selectedRouting" ng-click="vm.openAuditHistory()">

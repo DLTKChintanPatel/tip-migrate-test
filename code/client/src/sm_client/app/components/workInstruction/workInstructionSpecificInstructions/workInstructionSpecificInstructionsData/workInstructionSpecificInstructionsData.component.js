@@ -3,15 +3,15 @@
 import template from './workInstructionSpecificInstructionsData.html!text';
 import controller from './workInstructionSpecificInstructionsData.controller';
 
-let workInstructionSpecificInstructionsDataComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let workInstructionSpecificInstructionsDataComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default workInstructionSpecificInstructionsDataComponent;

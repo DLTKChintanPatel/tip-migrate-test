@@ -354,6 +354,12 @@ class mdRoutingController extends masterDataController {
             });
     }
 
+    reactivateRoutingInit() {
+        this.continueModelGen = this.reactivateRouting;
+        this.warningMessage = this.vari[0].REACTIVATE_ROUTING;
+        angular.element('#yesRoutingWarningModal').modal('show');
+    }
+
     reactivateRouting() {
         let params = {
             "businessUnit": this.userData.businessUnit,

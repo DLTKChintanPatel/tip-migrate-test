@@ -1,4 +1,4 @@
-// LINT_TAG EBE5C28DEB5ECF1ECBACF86F2126BF2493AA5321FFD840870CBDBE2498535DC3
+// LINT_TAG FA418F56C3F491AA3316A81F0CD06E7E57FE262B82D8740CD2984925125A84D8
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -6,13 +6,14 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class SpecificCriteriaReviewController extends SpecificCriteriaController {
-    constructor(specificCriteriaReviewService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(specificCriteriaReviewService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain) {
         super('specificCriteriaReview', dataService, specificcriteriadomain, specificCriteriaReviewService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         // this.domain.clear();
         this.specificCriteriaReviewService = specificCriteriaReviewService;
+        this.workinstructiondomain = workinstructiondomain;
         this.parentScope = $scope.$parent.$parent.vm;
         this.specificcriteriadomain = specificcriteriadomain;
         this.$state = $state;
@@ -62,6 +63,10 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
             self.specificcriteriadomain.selectedListRow = {};
             self.specificcriteriadomain.modifiedCritRecord = null;
             self.updateHeaderInfo();
+        });
+
+        $scope.$on('OP_STEP_LIST_CHANGED', function(event, arg) {
+            self.scope.$parent.vm.scope.$parent.vm.opStepListGridData = self.workinstructiondomain.workInstructions.opListGridData;
         });
 
         this.isDataModified = false;

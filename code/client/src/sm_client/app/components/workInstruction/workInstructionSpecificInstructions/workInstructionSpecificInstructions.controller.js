@@ -1,4 +1,4 @@
-// LINT_TAG 587979A100AAF3FCF1503891B5626A9931D1F08AB1908467B5877783E96AA315
+// LINT_TAG F5204B41564FDAD37129EB51A175DCB67EB93F1977BD7DE1361F1BC76510EB2D
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -8,8 +8,8 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
 class WorkInstructionSpecificInstructionsController extends WorkInstructionController {
-    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
-        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout, $compile );
+    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
+        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService );
         this.domain = workinstructiondomain;
         this.scope = $scope;
         this.$timeout = $timeout;
@@ -180,7 +180,8 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
         || (this.domain.workInstructions.queryType == 'workOrder'
         && record.workOrder == header.workOrder)
-        && (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus != 'C' && this.domain.canEditCurrentOperationStep))
+        && (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus != 'C' && this.domain.canEditCurrentOperationStep)
+        && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         );
     }
 

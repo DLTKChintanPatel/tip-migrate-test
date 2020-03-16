@@ -38,7 +38,7 @@
                 </div>
             </div>
             <div class="col-sm-4 pull-right">
-                <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected() || vm.isPrintDisabled" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcLabelPrint === 'T'">
+                <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected() || vm.isPrintDisabled">
                     {{vm.vari[0].PRINT}}
                 </button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
