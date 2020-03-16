@@ -133,6 +133,30 @@ public class WorkOrderDAO extends BaseDAO {
         return responseList;
     }
 
+    public List<GWorkOrderOperationSteps> getGWorkOrderOperationStepsPerChange(String workOrder, String businessUnit, long changeEventNum) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
+        sql.append("where STEP_SN in (select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos");
+        sql.append(" where (WORK_ORDER = :WORK_ORDER)");
+        sql.append(" and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', '')))");
+        sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
+        sql.append(" and (CHANGE_EVENT_NUM <= :CHANGE_EVENT_NUM)");
+        sql.append(" group by GROUP_ID) ");
+        sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) and (R_STATUS = 'A')");
+        sql.append("order by STEP_ORDER, STEP_ORDER_SUB");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(GWorkOrderOperationSteps.class);
+        query.setParameter("WORK_ORDER", workOrder);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("CHANGE_EVENT_NUM", changeEventNum);
+        List<GWorkOrderOperationSteps> responseList = query.list();
+
+        return responseList;
+    }
+
     public List<GWorkOrderOperationSteps> getHandheldWOOperationAndStepOrderSub(String workOrder, String businessUnit, long stepOrder) {
         StringBuilder sql = new StringBuilder(2048);
         //sql.append("select WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, ROUTE_REV ");

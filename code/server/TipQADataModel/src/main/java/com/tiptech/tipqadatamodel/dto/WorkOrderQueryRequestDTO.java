@@ -1,4 +1,4 @@
-// LINT_TAG 4AFF6B22DDBE090B746598591CE2187AACB6A273B9A3A9A2BFCF5314DE607068
+// LINT_TAG E95C7987174991E7E5294B0AA362AA74AC9C65FF6C72F1B95CAE66B244A1B157
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,6 +105,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String priority;
     private String taskName;
     private String planningGroup;
+    private Long changeEventNum;
     
     public String getBusinessUnit() {
         return businessUnit;
@@ -526,5 +527,13 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     }
     public void setPlanningGroup(String planningGroup) {
         this.planningGroup = planningGroup;
+    }
+
+    public Long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(Long changeEventNum) {
+        this.changeEventNum = changeEventNum;
     }
 }

@@ -6,83 +6,15 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
-import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.dao.InspectionDAO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
-import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
-import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
-import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
-import com.tiptech.tipqadatamodel.dao.OperationDAO;
-import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
-import com.tiptech.tipqadatamodel.dao.SfePriorityDAO;
-import com.tiptech.tipqadatamodel.dao.SnProcDAO;
-import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
-import com.tiptech.tipqadatamodel.dao.TransactionDAO;
-import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
-import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GWarehouse;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
-import com.tiptech.tipqadatamodel.domain.IpRecord;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.SnBomLower;
-import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
-import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
-import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
-import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
-import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
-import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoOpStepRelResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
-import com.tiptech.tipqadatamodel.dto.WoOpStepResultTextDTO;
-import com.tiptech.tipqadatamodel.dto.WoPickListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoPickListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WoSerialNumbersRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoSerialNumbersResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
-import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
-import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderNotesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderNotesResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
+import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
-import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
-import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
@@ -681,7 +613,9 @@ public class WorkOrderService {
 
                         GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                         BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
-                        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                        gWorkOrderOperationSteps.setChangeEventNum(workOrderNew.getChangeEventNum());
+                        gWorkOrderOperationSteps.setStepSn(0L);
+                        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
                     }
                 }
             }
@@ -1312,28 +1246,29 @@ public class WorkOrderService {
             workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
             workOrder.setWhoModifiedRouting(userInfo.getLoginId());
             workOrderDAO.saveGWorkOrders(workOrder);
+            //updated -- should not increase rev if change event is happened.
             //update operation steps
             for(GWorkOrderOperationSteps opStep : opSteps) {
                 List<SnSpecInstructions> specInstructions = shopFloorDAO.getWorkinstructionListForWorkOrder(workOrder.getWorkOrder(), workOrder.getPlanNumber(), workOrder.getPlanRevision(), businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
                 //new record at rev
-                opStep.setStepSn(0L);
-                opStep.setRouteRev(workOrder.getRouteRev());
-                opStep.setChangeEventNum(workOrder.getChangeEventNum());
+//                opStep.setStepSn(0L);
+//                opStep.setRouteRev(workOrder.getRouteRev());
+//                opStep.setChangeEventNum(workOrder.getChangeEventNum());
                 opStep.setPlanApprovalStatus("NEW");
-                workOrderDAO.saveGWorkOrderOperationSteps(opStep, true);
+                workOrderDAO.saveGWorkOrderOperationSteps(opStep, false);
                 //update specific instructions
                 for(SnSpecInstructions specInstruction : specInstructions) {
                     SnSpecInstructions spec = shopFloorDAO.getSpecificInstructionByPk(specInstruction.getSnSpecInstructionsPk());
-                    spec.setRStatus("I");
-                    shopFloorDAO.saveOrUpdateSpecificInstruction(spec, false, null);
-                    // set only record to inactive and create new record for history
-                    spec.setRStatus("A");
-                    long nextSn = shopFloorDAO.getNextSpecificInstructionSn(userInfo.getBusinessUnit());
-                    spec.setSpecInstSn(nextSn);
+//                    spec.setRStatus("I");
+//                    shopFloorDAO.saveOrUpdateSpecificInstruction(spec, false, null);
+//                    // set only record to inactive and create new record for history
+//                    spec.setRStatus("A");
+//                    long nextSn = shopFloorDAO.getNextSpecificInstructionSn(userInfo.getBusinessUnit());
+//                    spec.setSpecInstSn(nextSn);
                     spec.setPlanApprovalStatus("NEW");
-                    spec.setChangeEventNum(workOrder.getChangeEventNum());
-                    spec.setSpecInstRev(spec.getSpecInstRev() + 1L);
-                    shopFloorDAO.saveOrUpdateSpecificInstruction(spec, true, null);
+//                    spec.setChangeEventNum(workOrder.getChangeEventNum());
+//                    spec.setSpecInstRev(spec.getSpecInstRev() + 1L);
+                    shopFloorDAO.saveOrUpdateSpecificInstruction(spec, false, null);
                 }
             }
             // set return object
@@ -1362,6 +1297,8 @@ public class WorkOrderService {
                 workOrderDAO.workInstCancelOpStep(req.getQryResult().getWorkOrder(), req.getQryResult().getChangeEventNum(), businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
                 //todo delete work inst and reactivate old ones
 
+                //cancel event has been defered based on new requirements
+
                 //set return object
                 req.getQryResult().setChangeEventNum(workOrder.getChangeEventNum());
                 req.getQryResult().setPlanApprovalStatus("APPROVED");
@@ -1371,6 +1308,13 @@ public class WorkOrderService {
                 response.setWorkOrder(req.getQryResult());
             }
         }
+        return response;
+    }
+
+    public WorkInstChangeEventResponseDTO workInstAtChangeEvent(WorkInstChangeEventRequestDTO req)  {
+        WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
+        List<GWorkOrderOperationSteps> opSteps = workOrderDAO.getGWorkOrderOperationStepsPerChange(req.getWorkOrder(), req.getBusinessUnit(),req.getChangeEventNum());
+        response.setOpSteps(opSteps);
         return response;
     }
 }

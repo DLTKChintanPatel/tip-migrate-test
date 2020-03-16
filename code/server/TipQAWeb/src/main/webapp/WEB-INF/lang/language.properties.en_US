@@ -9772,4 +9772,5 @@ HOST_SERIAL_ASSIGNMENTS = Host Serial Assignments
 DO_YOU_WISH_TO_INIT_CHANGE_EVENT = Do You Wish to Initiate a Change Event for this Work Order?
 CHANGE_REPORT = Change Report
 DO_YOU_WISH_TO_CANCEL_CHANGE_EVENT = Do You Wish to Cancel the Change Event for this Work Order?
-
+CHANGE_NUM = Change Number
+CHANGE_EVENT_NUMBER = Change Event Number
