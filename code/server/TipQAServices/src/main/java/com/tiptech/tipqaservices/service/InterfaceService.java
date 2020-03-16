@@ -1,4 +1,4 @@
-// LINT_TAG 6D27E02F6279BD3450D4B39BAD7F3CD2A7845D8F23161B71C6111AB2FFD334B9
+// LINT_TAG 314EC5C3EB744047901C36E24F61B8A51C77FE1AC10E16444A69B5A8F5F1503B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1392,7 +1392,11 @@ public class InterfaceService {
                 };
                 break;
             case "bomUpperLevel":
-                nonEditableColumns = new ArrayList();
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("bomUpperId");
+                    }
+                };
                 break;
             case "bomLowerLevel":
                 nonEditableColumns = new ArrayList() {
