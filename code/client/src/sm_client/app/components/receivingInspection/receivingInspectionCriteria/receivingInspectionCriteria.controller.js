@@ -1,4 +1,4 @@
-// LINT_TAG B21C6C3D17E88226ED1941DD975C2627180975F6C436DBA4D90478D3ED082407
+// LINT_TAG 9E7AB7FCAAB36D483876179EE59DFE2F54450DA561DFC247C17436A07A365BC7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2746,7 +2746,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 "dataField":    'measure',
                 "caption":      lang.VARIABLE_ACTUAL,
                 "cellTemplate": function ( container, options ) {
-                    if (options.data.minDecimalPrecision != null) {
+                    if (options.data.measure != null && options.data.minDecimalPrecision != null) {
                         container[0].innerText = Number(options.data.measure).toFixed(options.data.minDecimalPrecision);
                     } else {
                         container[0].innerText = options.data.measure;

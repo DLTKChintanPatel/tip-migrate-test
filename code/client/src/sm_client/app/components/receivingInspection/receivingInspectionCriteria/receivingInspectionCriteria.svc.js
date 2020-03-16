@@ -1,4 +1,4 @@
-// LINT_TAG F430C0DA197AE8684D790514CB55FBF24925DE48DDA1A4E8D68D8854D08789F4
+// LINT_TAG 73F3FA44095DCC3F054ECAC62342D8483D2868952F9207A52EC33C263D9799B5
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -175,7 +175,7 @@ class ReceivingInspectionCriteriaService {
             "dataField":    'measure',
             "caption":      lang.VARIABLE_ACTUAL,
             "cellTemplate": function ( container, options ) {
-                if (options.data.minDecimalPrecision != null) {
+                if (options.data.measure != null && options.data.minDecimalPrecision != null) {
                     container[0].innerText = Number(options.data.measure).toFixed(options.data.minDecimalPrecision);
                 } else {
                     container[0].innerText = options.data.measure;
