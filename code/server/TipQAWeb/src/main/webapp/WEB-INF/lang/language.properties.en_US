@@ -9770,3 +9770,4 @@ NEW_LIFE_LIMIT_EXP_DATE = New Life Limit Expiration Date
 CURRENT_LIFE_LIMIT_EXP_DATE = Current Life Limit Expiration Date
 HOST_VENDOR_STATUS = Host Vendor Status
 HOST_SERIAL_ASSIGNMENTS = Host Serial Assignments
+NOT_AUTHORIZED_NC = User does not have access to view NC Module.
