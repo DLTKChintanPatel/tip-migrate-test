@@ -79,15 +79,17 @@ class AssetRepairQueryController extends AssetRepairController {
 
     queryData() {
         $log.info( 'queryData' );
+        let repairStartDate = this.dateToFrmtDate(this.record.repairStartDate);
+        let repairEndDate = this.dateToFrmtDate(this.record.repairEndDate);
         let params = {
             //toolClass: this.domain.queryData.toolClass,
             //toolClassDesc: this.domain.queryData.toolClassDesc,
             // status: this.domain.active == true ? "A" : "I",
             "toolNum":          this.record.toolNum,
             "workOrder":        this.record.workOrder,
-            "repairStartDate":  this.record.repairStartDate,
+            "repairStartDate":  repairStartDate,
             "repairHrs":        this.record.repairHrs,
-            "repairEndDate":    this.record.repairEndDate,
+            "repairEndDate":    repairEndDate,
             "repairCost":       this.record.repairCost,
             "repairCode":       this.record.repairCode,
             "loginid":          this.record.loginid,
@@ -107,8 +109,8 @@ class AssetRepairQueryController extends AssetRepairController {
             //toolClassDesc: ,
             //categoryCode: ,
             //poNumber:
-            "ncRequired":       this.record.ncRequired,
-            "replaceAction":    this.record.replaceAction,
+            "ncRequired":       this.record.ncRequired ==  true ? 'T' : this.record.ncRequired == false ? 'F' : null,
+            "replaceAction":    this.record.replaceAction == true ? 'T' : this.record.replaceAction == false ? 'F' : null,
             "businessUnit":     this.userData.businessUnit,
         };
         this.dataService.listAssetRepair( params )
