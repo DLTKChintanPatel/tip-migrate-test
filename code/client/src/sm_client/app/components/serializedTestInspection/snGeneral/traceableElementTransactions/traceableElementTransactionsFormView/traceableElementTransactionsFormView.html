@@ -3,7 +3,7 @@
         <fieldset class="scheduler-border">
             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
             <div class="col-md-2 col-sm-6">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-click="vm.openAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-click="vm.openAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{vm.vari[0].AUDIT_TRAIL}}</button>
             </div>
             <div class="col-md-2 col-sm-6">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
@@ -25,7 +25,7 @@
             <div class="row">
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.serialnum" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.serialnum" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <div class="col-md-6 col-sm-6">
@@ -40,56 +40,56 @@
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATOR}}">{{vm.vari[0].OPERATOR}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.operator" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="text" maxlength="8" class="form-control" ng-model="vm.record.operator" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CODE}}">{{vm.vari[0].DATE_CODE}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.dateCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.dateCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HEAT_CODE}}">{{vm.vari[0].HEAT_CODE}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.heatCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.heatCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUEUE_HOURS }}">{{vm.vari[0].QUEUE_HOURS }}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.queTimeHrs" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="number"  class="form-control" ng-model="vm.record.queTimeHrs" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOT_CODE}}">{{vm.vari[0].LOT_CODE}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.lotCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.lotCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRACE_CODE}}">{{vm.vari[0].TRACE_CODE}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.traceCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="text" maxlength="60" class="form-control" ng-model="vm.record.traceCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION }}">{{vm.vari[0].PART_REVISION
                         }}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.partRev" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.partRev" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.partNumber" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openPartNumberFindFormModal('PN')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.partNumber" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openPartNumberFindFormModal('PN')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_PART_REV}}">{{vm.vari[0].INSPECTION_PART_REV}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.inspectPartRevision" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.inspectPartRevision" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.workOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkOrderFindFormModal('WO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.workOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkOrderFindFormModal('WO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.operation" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openOperationFindFormModal('OC')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="15" class="form-control" ng-model="vm.record.operation" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openOperationFindFormModal('OC')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-2 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE_REVISION }}">{{vm.vari[0].OPERATION_CODE_REVISION
@@ -100,7 +100,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREV_WO}}">{{vm.vari[0].PREV_WO}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.prevWorkOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.prevWorkOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION}}">{{vm.vari[0].DATE_OF_OPERATION}}</label>
@@ -136,13 +136,13 @@
                 </div>
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT }}">{{vm.vari[0].WORK_SHIFT}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.workShift" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openWorkShiftForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.workShift" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openWorkShiftForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.workCenter" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="30" class="form-control" ng-model="vm.record.workCenter" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <fieldset class="scheduler-border">
@@ -168,17 +168,17 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.factoryCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.factoryCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_OPERATION}}">{{vm.vari[0].NEXT_OPERATION}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.nextOperation" ng-disabled ="true"  name="none" autocomplete="off">
+                    <input type="text" maxlength="15" class="form-control" ng-model="vm.record.nextOperation" ng-disabled ="true"  name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.locateCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="60" class="form-control" ng-model="vm.record.locateCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}">{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
@@ -255,7 +255,7 @@
                     <div class="row">
                         <div class="col-md-12 col-sm-12 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
-                            <input type="text"  class="form-control" ng-model="vm.record.defectnum" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
+                            <input type="text" maxlength="8" class="form-control" ng-model="vm.record.defectnum" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
                                 ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openDefectCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
@@ -273,21 +273,21 @@
                             <div class="row">
                                 <div class="col-md-12 col-sm-12 has-feedback">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                                    <input type="text"  class="form-control" ng-model="vm.record.component" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
+                                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.component" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
                                         ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openPartNumberFindFormModal('COMP')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12 col-sm-12 has-feedback">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                                    <input type="text"  class="form-control" ng-model="vm.record.compvend" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
+                                    <input type="text" maxlength="30" class="form-control" ng-model="vm.record.compvend" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
                                         ng-change="vm.dataModified()" name="none" autocomplete="off"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6 col-sm-12">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
-                                    <input type="text"  class="form-control" ng-model="vm.record.siteCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
+                                    <input type="text" maxlength="15" class="form-control" ng-model="vm.record.siteCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
                                         ng-change="vm.dataModified()" name="none" autocomplete="off">
                                 </div>
                             </div>
@@ -297,14 +297,14 @@
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REFERENCE_DESIGNATOR}}">{{vm.vari[0].REFERENCE_DESIGNATOR}}</label>
-                            <input type="text"  class="form-control" ng-model="vm.record.designate" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
+                            <input type="text" maxlength="255" class="form-control" ng-model="vm.record.designate" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
                                 ng-change="vm.dataModified()" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATOR_RESPONSIBLE}}">{{vm.vari[0].OPERATOR_RESPONSIBLE}}</label>
-                            <input type="text"  class="form-control" ng-model="vm.record.operresp" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
+                            <input type="text" maxlength="8" class="form-control" ng-model="vm.record.operresp" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
                                 ng-change="vm.dataModified()" name="none" autocomplete="off">
                         </div>
                     </div>
@@ -373,11 +373,11 @@
             <div class="row">
                 <div class="col-md-4">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STORED_UID}}">{{vm.vari[0].STORED_UID}}</label>
-                    <input type="text"  class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.storedUid" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="text" maxlength="90" class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.storedUid" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
                 <div class="col-md-4">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONCATENATED_UID}}">{{vm.vari[0].CONCATENATED_UID}}</label>
-                    <input type="text"  class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.concatenatedUid" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="text" maxlength="90" class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.concatenatedUid" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row">

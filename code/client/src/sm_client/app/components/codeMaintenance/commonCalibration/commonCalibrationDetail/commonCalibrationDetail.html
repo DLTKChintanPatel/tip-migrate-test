@@ -165,7 +165,7 @@
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;display: block;">&nbsp;</label>
-                            <button class="btn btn-primary ng-binding" ng-disabled="vm.isScreenReadOnly" ng-click="vm.openGTCommonCriteriaHistory()">{{
+                            <button class="btn btn-primary ng-binding" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-disabled="vm.isScreenReadOnly" ng-click="vm.openGTCommonCriteriaHistory()">{{
                                 vm.vari[0].AUDIT_TRAIL }}</button>
                         </div>
                     </div>
@@ -203,13 +203,13 @@
             <div class="row margin-btn-rows">
                 <div class="col-sm-6">
                     <label ng-attr-title="{{vm.vari[0].ATTRIBUTE }}" class="fixed-length">
-                        <input type="radio" ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly"
+                        <input type="radio" ng-change="vm.enableDisableMeasurmentReq(true)" ng-disabled="vm.isScreenReadOnly"
                             ng-model="vm.critRecord.measurementType" value="A"> {{ vm.vari[0].ATTRIBUTE }}
                     </label>
                 </div>
                 <div class="col-sm-6">
                     <label ng-attr-title="{{vm.vari[0].VARIABLE }}" class="fixed-length">
-                        <input type="radio" ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly"
+                        <input type="radio" ng-change="vm.enableDisableMeasurmentReq(true)" ng-disabled="vm.isScreenReadOnly"
                             ng-model="vm.critRecord.measurementType" value="V"> {{ vm.vari[0].VARIABLE }}
                     </label>
                 </div>

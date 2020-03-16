@@ -16,7 +16,7 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].ASSET_NUMBER}}</label>
-                        <input type="text" class="form-control  has-feedback" maxlength="32" ng-model="vm.domain.queryData.toolNum" ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span
+                        <input type="text" class="form-control  has-feedback" maxlength="32" ng-model="vm.domain.queryData.toolNum" ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off" capitalize="true"><span
                             ng-click="vm.openAssetFindFormQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -25,7 +25,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].SKILL_LEVEL}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.skillLevel"
-                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openSkillLevelFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off" capitalize="true"><span ng-click="vm.openSkillLevelFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -33,7 +33,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.classification"
-                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
+                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off" capitalize="true">
                              
                     </div>
                     <div class="col-sm-6 form-group has-feedback">

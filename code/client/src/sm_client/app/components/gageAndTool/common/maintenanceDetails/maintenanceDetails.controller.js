@@ -1,4 +1,4 @@
-// LINT_TAG 5DD0CF55F8959CE66B30CF7FB4CB6E698BD6048ED39BF00B84E07E124363A345
+// LINT_TAG DAF46B791872E5CF13B8BFE123CDC3F45C873C9A2E774D6B2D692E74B7FD68A6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -59,9 +59,14 @@ class MaintenanceDetailsController {
 
     saveData() {
         if (this.curInterval) {
+            if (!childScope.selectedRecord.gtPreventMaintenancePk) {
+                this.warningMessage = "DANGER DANGER WILL ROBINSON";
+                angular.element("#warningMess").modal('show');
+            }
             let params = {
-                "gtIntervalResult": childScope.selectedRecord,
-                "currentInterval":  this.curInterval
+                "gtIntervalResult":       childScope.selectedRecord,
+                "currentInterval":        this.curInterval,
+                "gtPreventMaintenancePk": childScope.selectedRecord.gtPreventMaintenancePk
             };
             this.dataService.saveOrUpdateGtIntervalResult(params).then(data =>{
                 $log.info("saveOrUpdateGtIntervalResult results: ", data);
@@ -93,9 +98,10 @@ class MaintenanceDetailsController {
             "dataSource": 'vm.results'
         };
         gridConfig['height'] = 200;
-
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             let self = this;
             if (self.maintenanceDetailsUpperGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
@@ -134,9 +140,10 @@ class MaintenanceDetailsController {
             "dataSource": 'vm.results'
         };
         gridConfig['height'] = 200;
-
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             let self = this;
             if (self.maintenanceDetailsMiddleGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
@@ -164,9 +171,10 @@ class MaintenanceDetailsController {
         };
         gridConfig['height'] = 200;
         let self = this;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-
+            superOnContentReady(e);
             if (self.maintenanceDetailsLowerGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRelationLower;

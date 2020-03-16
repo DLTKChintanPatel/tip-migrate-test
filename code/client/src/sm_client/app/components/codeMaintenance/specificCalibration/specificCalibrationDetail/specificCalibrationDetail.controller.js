@@ -1,4 +1,4 @@
-// LINT_TAG B0BFAA4F32CBA866C4A9100C37546221FE9442D4553284ABF9479367D7A32C6B
+// LINT_TAG EC6697CD1B2C0562E2BED91718F495E9D9C7CEAF5CC344E3835CA021A84E9B45
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -455,19 +455,23 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         return property == "T" ? true : false;
     }
 
-    enableDisableMeasurmentReq () {
+    enableDisableMeasurmentReq (updateMeasurement = false) {
         if ( this.critRecord.measurementType == "A" ) {
         // if ( this.DataCapture == "A" ) {
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
             this.measurementShowDisable = false;
-            this.critRecord.measurementReq = "F";
+            if (updateMeasurement) {
+                this.critRecord.measurementReq = "F";
+            }
             this.critRecord.allowAttributeSpecs = "F";
             this.emptyCharecteristicFields();
         } else {
             this.measurementReqDisable = false;
             this.measurementShowDisable = true;
-            this.critRecord.measurementReq = "T";
+            if (updateMeasurement) {
+                this.critRecord.measurementReq = "T";
+            }
             this.critRecord.allowAttributeSpecs = "F";
             this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {

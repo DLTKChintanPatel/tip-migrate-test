@@ -2,11 +2,11 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE }}</label>
-            <input type="text" id="critCode" ng-disabled="!vm.specificcriteriadomain.recordCreationInProcess" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off"/>
+            <input type="text" maxlength="20" id="critCode" ng-disabled="!vm.specificcriteriadomain.recordCreationInProcess" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off"/>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
-            <input type="text" ng-model="vm.critRecord.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"/>
+            <input type="text" maxlength="30" ng-model="vm.critRecord.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"/>
         </div>
         <div class="col-md-3">
             <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label><span ng-show="vm.isRequired" class="required">*</span>
@@ -49,12 +49,12 @@
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
-            <input type="text" ng-model="vm.critRecord.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>
+            <input type="text" maxlength="20" ng-model="vm.critRecord.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPONENT_PART_NUMBER}}">{{vm.vari[0].COMPONENT_PART_NUMBER }}</label>
             <div class="input-group" style="width: 100%;">
-                <input type="text" ng-model="vm.critRecord.componentPartNumber" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>
+                <input maxlength="50" type="text" ng-model="vm.critRecord.componentPartNumber" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>
                 <span ng-click="!vm.isScreenReadOnly && vm.componentPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>  
         </div>
@@ -147,7 +147,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                        <input type="number" ng-model="vm.critRecord.percentQty" ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
+                        <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="number" ng-model="vm.critRecord.percentQty" ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -283,7 +283,7 @@
                         </div>
                         <div class="col-sm-12" >
                             <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                            <input type="number" ng-model="vm.critRecord.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
+                            <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="number" ng-model="vm.critRecord.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
                         </div>
                     </div>
                 </div>
@@ -388,7 +388,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                        <input type="number" ng-change="vm.dataChanged()" id="minDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.minimumDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
+                        <input max="9" min="0" onkeypress="if(this.value.length == 1) return false;" type="number" ng-change="vm.dataChanged()" id="minDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.minimumDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -644,7 +644,7 @@
             <input type="text" ng-model="vm.critRecord.critRev" ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly name="none" autocomplete="off"/>                
         </div>
         <div class="col-sm-3">
-            <button class="btn btn-primary" ng-click="vm.openIpCriteriaHistory()">{{ vm.vari[0].AUDIT_TRAIL }}</button>
+            <button class="btn btn-primary" ng-click="vm.openIpCriteriaHistory()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{ vm.vari[0].AUDIT_TRAIL }}</button>
         </div>
     </div>
 </div>

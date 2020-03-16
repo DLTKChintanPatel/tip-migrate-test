@@ -11,7 +11,7 @@
             </div>
             <div class="row">
                 <input id="lotCodeInput" class="form-control" ng-class="{'required-field': vm.domain.newRecord}"  capitalize="true" ng-disabled="!vm.domain.newRecord || vm.domain.copyRecordWIP"
-                       type="text"
+                       type="text" maxlength="50"
                        ng-model="vm.record.lotCode" style="width:80%" name="lotCodeInput" autocomplete="off">
             </div>
         </div>
@@ -22,7 +22,7 @@
             </div>
             <div class="row">
                 <input id="containerInput" ng-change="vm.dataChanged()" class="form-control col-xs-10" ng-class="{'required-field': vm.domain.newRecord}" type="text"
-                       ng-model="vm.record.container"
+                       ng-model="vm.record.container"  maxlength="50"
                        ng-disabled="vm.disableField()"
                        style="width:70%" name="containerInput" autocomplete="off">
                 <button class="btn btn-default col-xs-2" ng-if="vm.record.lotCode && vm.domain.newRecord"
@@ -37,7 +37,7 @@
                 <span class="required" ng-show="vm.showToolNumAsterisk()">*</span>
             </div>
             <div class="row">
-                <input id="toolNumInput" ng-disabled="vm.disableFldBasedOnCondition()"
+                <input id="toolNumInput" ng-disabled="vm.disableFldBasedOnCondition()" maxlength="50"
                        ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.showToolNumAsterisk()}" type="text" ng-model="vm.record.toolNum"
                        style="width:80%" name="toolNumInput" autocomplete="off"><span
                 ng-hide="vm.disableFldBasedOnCondition()"
@@ -56,7 +56,7 @@
             <div class="row">
                 <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged || vm.partNumberOnly" id="woInput"
                         ng-change="vm.dataChanged();vm.clearWorkOrderFields();" class="form-control" type="text"
-                        ng-model="vm.record.workOrder"
+                        ng-model="vm.record.workOrder"  maxlength="50"
                         ng-blur="vm.findWoOnBlur()"
                         style="width:80%" name="woInput" autocomplete="off"><span
                 ng-hide="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged"
@@ -73,7 +73,7 @@
                 <input capitalize="true" id="receiverNumberFld"
                         ng-disabled="vm.disableFldBasedOnConditionForReceiver() || vm.record.workOrder || vm.poNumChanged || vm.partNumberOnly"
                         class="form-control" type="text"
-                        ng-blur="vm.findReceiverOnBlur()"
+                        ng-blur="vm.findReceiverOnBlur()" maxlength="50"
                         ng-change="vm.clearReveiverFields();"
                         ng-model="vm.record.receiverNumber" style="width:80%" name="none" autocomplete="off">
                         <span
@@ -91,7 +91,7 @@
             <div class="row">
                 <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber || vm.partNumberOnly" id="poNumberInput"
                        ng-change="vm.dataChanged(); vm.enableDisableWoRecFld();vm.clearPoNumberFields(); " class="form-control required-field" type="text"
-                       ng-model="vm.record.poNumber"
+                       ng-model="vm.record.poNumber" maxlength="50"
                        ng-blur="vm.getDataByPoNumber()"
                        style="width:80%" name="poNumberInput" autocomplete="off"><span
                 ng-hide="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber"
@@ -110,7 +110,7 @@
             <div class="row">
                 <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber" class="form-control required-field"
                         ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poReleaseNum"
-                        ng-blur="vm.getDataByPoNumber()"
+                        ng-blur="vm.getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%">
             </div>
         </div>
@@ -122,7 +122,7 @@
             <div class="row">
                 <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber"
                         class="form-control required-field" ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poLine"
-                        ng-blur="vm.getDataByPoNumber()"
+                        ng-blur="vm.getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%">
             </div>
         </div>
@@ -347,6 +347,7 @@
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="!vm.allowEditRemainingRoomMins() || vm.disableEditRecord()" type="number" ng-model="vm.record.remainingRoomMinutes"
+                max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                 ng-change="vm.dataChanged()" style="width:80%">
             </div>
         </div>
@@ -365,7 +366,6 @@
         <div class="col-xs-4">
             <div class="row">
                 <label>{{vm.vari[0].LIFE_LIMIT_EXPIRATION_DATE}}</label>
-                <span class="required" ng-show="vm.domain.newRecord && vm.record.requireManufactureDate == 'T'">*</span>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.lifeLimitExpDate"
@@ -456,7 +456,7 @@
             <div class="row">
                 <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
-                       ng-model="vm.record.certificateNumber"
+                       ng-model="vm.record.certificateNumber" maxlength="50"
                        style="width:80%" name="none" autocomplete="off">
             </div>
         </div>
@@ -467,7 +467,7 @@
             <div class="row">
                 <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
-                       ng-model="vm.record.preReleaseNumber"
+                       ng-model="vm.record.preReleaseNumber"  maxlength="50"
                        style="width:80%" name="none" autocomplete="off">
             </div>
         </div>

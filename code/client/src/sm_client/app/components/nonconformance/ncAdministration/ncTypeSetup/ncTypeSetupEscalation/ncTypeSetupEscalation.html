@@ -89,9 +89,9 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12 col-sm-12 has-feedback">
                                     <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
-                                    <input type="text" class="form-control"
+                                    <input id="notiTempltWarnUser" type="text" class="form-control"
                                         ng-model="vm.domain.ncType.notiTempltWarnUser" ng-change="vm.dataModified()"
-                                        ng-disabled="vm.screenIsViewOnly" />
+                                        ng-disabled="vm.screenIsViewOnly" ng-blur="vm.validateNotificationTemplate('notiTempltWarnUser')"/>
                                     <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
                                         ng-hide="vm.screenIsViewOnly"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -184,9 +184,9 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12 col-sm-12 has-feedback">
                                     <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
-                                    <input type="text" class="form-control"
+                                    <input id="notiTempltEscalation" type="text" class="form-control"
                                         ng-model="vm.domain.ncType.notiTempltEscalation" ng-change="vm.dataModified()"
-                                        ng-disabled="vm.screenIsViewOnly" />
+                                        ng-disabled="vm.screenIsViewOnly" ng-blur="vm.validateNotificationTemplate('notiTempltEscalation')" />
                                     <span ng-click="vm.openNotificationTemplateFindForm('notiTempltEscalation')"
                                         ng-hide="vm.screenIsViewOnly"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"

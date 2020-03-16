@@ -65,15 +65,15 @@
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].PART_NUMBER}}</label>
-            <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="partNumber" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="partNumber" autocomplete="off" maxlength="50"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].PART_REVISION}}</label>
-            <input type="text" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="none" autocomplete="off">
+            <input type="text" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="none" autocomplete="off" maxlength="10">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].SUPPLIER}}</label>
-            <input id="supplier" type="text" ng-model="vm.domain.headerData.supplier" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes('main')" name="supplier" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input id="supplier" type="text" ng-model="vm.domain.headerData.supplier" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes('main')" name="supplier" autocomplete="off" maxlength="30"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].SITE_CODE}}</label>
@@ -95,7 +95,7 @@
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].CUSTOMER}}</label>
-            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="vm.userData.restrictCustomer || !vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off"><span ng-click="(!vm.userData.restrictCustomer && vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openHeaderCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="vm.userData.restrictCustomer || !vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off" maxlength="30"><span ng-click="(!vm.userData.restrictCustomer && vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openHeaderCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
 </div>

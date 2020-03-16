@@ -14,7 +14,7 @@
                         <label>{{vm.vari[0].DESCRIPTION}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6 col-xs-6  ">
-                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeDesc" name="none" autocomplete="off"/>
+                        <input maxlength="40" type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeDesc" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -28,7 +28,7 @@
                         <label>{{vm.vari[0].ADMINISTRATOR}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6  ">
-                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeAdmin" name="none" autocomplete="off"/>
+                        <input maxlength="8" type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeAdmin" name="none" autocomplete="off"/>
                     </div>
                 </div>
             </fieldset>

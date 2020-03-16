@@ -1,4 +1,4 @@
-// LINT_TAG 8E4FD29704141B68ED9AE539E0F0509C9D81408655B33A7C9FEBC8630215DE27
+// LINT_TAG A94D061E7C684C34973171E546800DAE71CE2B17784E4A4EFDC2E9FD1DD5C95
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -318,7 +318,7 @@ class RISkipLotController extends ReceivingInspectionController {
         // }
         if (this.misc.labelPrint) {
             if (this.domain.riSetup.prmptBfLblPrint == "T" && !this.printWarned) {
-                this.warningMessage = this.vari[0].INSPECT_REMARKS_SOFT;
+                this.warningMessage = this.vari[0].PRINT_A_LABEL; // Not sure if this is correct meesage but INSPECT_REMARKS_SOFT is definately a wrong one
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                     if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.printWarned = true;

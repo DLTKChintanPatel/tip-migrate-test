@@ -25,21 +25,21 @@ class gtTypeCommentsController extends gtTypeController {
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.commentAttachmentSetting.attachmentGrp = 0;
             self.domain.gtType.isAttachmentModified = "F";
-            self.domain.gtType.isCommentRevised = "F";
+            self.domain.gtType.commentsTextEdited = false;
             self.loadCommentData(self.domain.gtType);
         } );
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.commentAttachmentSetting.attachmentGrp = 0;
             self.domain.gtType.isAttachmentModified = "F";
-            self.domain.gtType.isCommentRevised = "F";
+            self.domain.gtType.commentsTextEdited = false;
             self.loadCommentData(self.domain.gtType);
         } );
 
         $scope.$on( 'SAVE_DATA_GT_TYPE', function ( event, arg ) {
             self.commentAttachmentSetting.attachmentGrp = 0;
             self.domain.gtType.isAttachmentModified = "F";
-            self.domain.gtType.isCommentRevised = "F";
+            self.domain.gtType.commentsTextEdited = false;
             self.loadCommentData(self.domain.gtType);
         } );
     }
@@ -54,7 +54,7 @@ class gtTypeCommentsController extends gtTypeController {
     initAttachmentBars () {
         this.commentAttachmentSetting = {
             "isViewOnly":          this.screenIsViewOnly,
-            "moduleType":          "NC",
+            "moduleType":          "GT",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -71,7 +71,7 @@ class gtTypeCommentsController extends gtTypeController {
         this.commentAttachmentSetting.attachmentGrp = gtType.attachmentGrp;
         if (gtType && gtType.commentsMtsn > 0) {
             let memoRequestDto = {
-                "moduleType":   "NC",
+                "moduleType":   "GT",
                 "rStatus":      "A",
                 "mtsn":         gtType.commentsMtsn,
                 "businessUnit": gtType.businessUnit
@@ -97,7 +97,7 @@ class gtTypeCommentsController extends gtTypeController {
 
     commentChanged() {
         this.domain.gtType.commentText = this.commentsForType;
-        this.domain.gtType.isCommentRevised = "T";
+        this.domain.gtType.commentsTextEdited = true;
         this.dataModified();
     }
 

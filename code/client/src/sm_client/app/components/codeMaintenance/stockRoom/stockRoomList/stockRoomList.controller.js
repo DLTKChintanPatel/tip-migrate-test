@@ -1,4 +1,4 @@
-// LINT_TAG 1835509EF42182CF1A07D9DDA9A5FAA9947E679AAF15126DBC88CFF869549DA6
+// LINT_TAG AD8EF68975F40EAB1D75836B1B7D3555BFDC145BC1AF26A98BA4488D5B55E737
 'use strict';
 import $log from 'hlog';
 import StockRoomController from '../stockRoom.controller';
@@ -17,8 +17,8 @@ class StockRoomListController extends StockRoomController {
         this.stockRoomService = stockroomservice;
         this.domain = stockroomdomain;
 
-        this.STOCK_ROOM_LIST_GENERIC_NAME = "stockRoomListGenericName";
-        this.STOCK_ROOM_LIST_GRID_CONTAINER = "stockRoomGridContainer";
+        this.gridListContainer = this.enums.STOCK_ROOM_LIST_GENERIC_NAME;
+        this.gridListGenericName = this.enums.STOCK_ROOM_LIST_GRID_CONTAINER;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;

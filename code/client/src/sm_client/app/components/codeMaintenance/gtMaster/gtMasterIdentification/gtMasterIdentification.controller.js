@@ -1,4 +1,4 @@
-// LINT_TAG 2CF8F4E6EF6BEDBFD34E3225371758F58C8EA4B825F4BFA2E266D3F4E582107
+// LINT_TAG 82BA35641A8402EA21DB87637A805669DA3E9A70D700E73C59736474C7A98F73
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -81,8 +81,8 @@ class GTMasterIdentificationController extends GTMasterController {
         } );
 
         this.activate();
-        var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane); 
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane);
     }
 
     warningMessOkClick() {
@@ -791,7 +791,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "4"
             },
             {
                 "id":                      "stockRoom",
@@ -808,7 +809,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "2"
             },
             {
                 "id":                      "custodian",
@@ -824,7 +826,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "30"
             },
             {
                 "id":                      "toolNum",
@@ -841,7 +844,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "32"
             },
             {
                 "id":                      "toolNumDesc",
@@ -857,7 +861,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "40"
             },
             {
                 "id":                      "gaugeIdentity",
@@ -873,7 +878,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20",
             },
             {
                 "id":                      "cmsNumber",
@@ -889,7 +895,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "3"
             },
             {
                 "id":                      "testStationNum",
@@ -905,7 +912,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "32"
             },
             {
                 "id":                      "natoStockroomNumber",
@@ -921,7 +929,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "nationalStockroomNumber",
@@ -937,7 +946,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "otherStockroomNumber",
@@ -953,7 +963,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "location",
@@ -988,7 +999,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "40"
             },
             {
                 "id":                      "category",
@@ -1026,7 +1038,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "isDrilldown":             true,
-                "drilldownClickEventName": "partNumberDrillDownOpen"
+                "drilldownClickEventName": "partNumberDrillDownOpen",
+                "maxlength":               "50"
             },
             {
                 "id":                      "modelNum",
@@ -1042,7 +1055,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "50"
             },
             {
                 "id":                      "rangeNum",
@@ -1058,7 +1072,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "50"
             },
             {
                 "id":                      "subdivided",
@@ -1074,7 +1089,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "accuracy",
@@ -1090,7 +1106,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "25"
             },
             {
                 "id":                      "wearTolerrance",
@@ -1106,7 +1123,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "fixedAssetNumber",
@@ -1122,7 +1140,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "firmwareRevision",
@@ -1138,7 +1157,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "gtStatusCode",
@@ -1174,7 +1194,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "60"
             },
             {
                 "id":                      "dateService",
@@ -1209,7 +1230,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "8"
             },
             {
                 "id":                      "skillLevel",
@@ -1226,7 +1248,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "10"
             },
             {
                 "id":                      "toolNumCost",
@@ -1242,7 +1265,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "15"
             },
             {
                 "id":                      "fedSupplyCode",
@@ -1297,7 +1321,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               "25"
             },
             {
                 "id":                      "manufacturerSn",
@@ -1313,7 +1338,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "environmentNum",
@@ -1329,7 +1355,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "7"
             },
             {
                 "id":                      "associatedTo",
@@ -1345,7 +1372,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "lastActivityDate",
@@ -1457,7 +1485,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "4"
             },
             {
                 "id":                      "weight",
@@ -1473,7 +1502,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "10"
             },
             {
                 "id":                      "toolClass",
@@ -1508,7 +1538,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "30"
             },
             {
                 "id":                      "industrialSecClass",
@@ -1564,7 +1595,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               "20"
             },
             {
                 "id":                      "lineNumber",
@@ -1580,7 +1612,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "10"
             },
             {
                 "id":                      "purchaseDate",
@@ -1616,7 +1649,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "130"
             },
             {
                 "id":                      "owningDepartment",
@@ -1633,7 +1667,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "contractAuthDoc",
@@ -1649,7 +1684,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "owningOrganization",
@@ -1666,7 +1702,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "30"
             },
             {
                 "id":                      "contractPostDate",
@@ -1749,7 +1786,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "invRefDocDate",

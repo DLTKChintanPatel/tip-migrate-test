@@ -26,7 +26,7 @@
             <input type="text" ng-model="vm.domain.currentBuRecord.dateRevised" class="form-control" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-2 col-sm-2">
-            <button ng-if="!vm.domain.showBuHistory" class="btn btn-deafult" ng-click="vm.getBusinessUnitHistoryList()" ng-disabled="!vm.domain.currentBuRecord || !vm.domain.currentBuRecord.gbusinessUnitPk">{{vm.vari[0].HISTORY}}</button>
+            <button ng-if="!vm.domain.showBuHistory" class="btn btn-deafult" ng-click="vm.getBusinessUnitHistoryList()" ng-disabled="!vm.domain.currentBuRecord || !vm.domain.currentBuRecord.gbusinessUnitPk" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{vm.vari[0].HISTORY}}</button>
             <button ng-if="vm.domain.showBuHistory" class="btn btn-deafult" ng-click="vm.getBusinessUnitList()">{{vm.vari[0].CURRENT}}</button>
         </div>
     </div>

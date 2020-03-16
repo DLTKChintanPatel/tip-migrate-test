@@ -5,7 +5,8 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button ng-disabled="vm.isScreenReadOnly || !vm.domain.currentSelectedRecord.childWorkOrder" class="btn btn-md btn-primary ng-binding" ng-click="vm.printSheet()">{{vm.vari[0].PRINT_SHEET}}</button>
+                <button ng-disabled="vm.isScreenReadOnly || !vm.domain.currentSelectedRecord.childWorkOrder" class="btn btn-md btn-primary ng-binding" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcLabelPrint === 'T'" 
+                 ng-click="vm.printSheet()">{{vm.vari[0].PRINT_SHEET}}</button>
                 <button ng-disabled="vm.isScreenReadOnly || !vm.domain.canSubmit" class="btn btn-md btn-primary ng-binding" ng-click="vm.submitData()">{{vm.vari[0].SUBMIT}}</button>
                 <button ng-disabled="vm.isScreenReadOnly || vm.cancelButtonDisabled()" class="btn btn-md btn-primary ng-binding" ng-click="vm.cancelAllChanges()">{{vm.vari[0].CANCEL}}</button>
             </div>

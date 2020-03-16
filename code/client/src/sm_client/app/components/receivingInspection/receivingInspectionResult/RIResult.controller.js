@@ -1,4 +1,4 @@
-// LINT_TAG 2F429A451B4E6CC76C789317BA57E0626B448D88FEDD1CF7085A5BE3C1F6813E
+// LINT_TAG 49CE317BF54B6838D3BCBD6EB62AA0352D9DA4C4879031C6FD97A941394360C9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -778,7 +778,7 @@ class RIResultController extends ReceivingInspectionController {
         
         if (this.resultAcceptedWarnings.length == 0 && this.isInspectionComplete) {
             this.resultAcceptedWarnings = [];
-            this.validateRiResult(fai);
+            // this.validateRiResult(fai);  //All validation already happens at the server, so we don't need to validate now
         }
         this.faiSave = fai ? true : false;
         let params = {

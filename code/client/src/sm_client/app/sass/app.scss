@@ -4553,7 +4553,7 @@ span.left-menu-icon {
 // }
 
 .icon-position-1 {
-    left: calc(100% - 46px);
+    left: calc(100% - 46px) !important;
     line-height: 34px;
 }
 

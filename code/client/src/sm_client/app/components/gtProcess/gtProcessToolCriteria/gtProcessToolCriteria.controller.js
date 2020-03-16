@@ -1,4 +1,4 @@
-// LINT_TAG 47CB3A9459976B9F21E4C7D9F9C59668836F19A89481EBDB0C58A2F0BD695FAD
+// LINT_TAG 1758ABEEE3E065C4E1E82C4F1F9390254C5CFB8BA369DA28C519EEF72A1E13EA
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -117,7 +117,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     setScreenAccess(self) {
         self.screenViewOnly = false;
-        if (self.domain.gtSelectRow.inspStatus != "S") {
+        if ( self.domain.gtSelectRow && self.domain.gtSelectRow.inspStatus != "S") {
             if (self.domain.gtSelectRow.inspStatus == "C") {
                 if (self.userData.gtData.gtPwadmin.editClosedCal === "T" && self.domain.processChoice == "C") {
                     self.screenViewOnly = false;
@@ -444,6 +444,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     }
                 };
             }
+            if (e.parentType == 'dataRow' && e.dataField == 'actionCode') {
+                e.editorOptions.maxLength = 20;
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gtToolCriteriaGridContainer, self.gtToolCriteriaGenericName);
         gridConfig.onToolbarPreparing = (e) => {
@@ -538,7 +541,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
             "viewingDoc":          false
         };
         this.resultRemarksAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.domain.viewOnlyUser,
             "moduleType":          "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -1462,9 +1465,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 super.cleanup();
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                     super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                 }
                 this.domain.lockedByOther = false;
-                this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             }

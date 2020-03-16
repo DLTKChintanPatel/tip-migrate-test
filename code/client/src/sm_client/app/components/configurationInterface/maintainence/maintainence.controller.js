@@ -1,4 +1,4 @@
-// LINT_TAG F109ABA215C6ECEC834D2B6F48D47302100D01E2D19F391011E8067B50377348
+// LINT_TAG B75DFDB316F2E1554EC018CB5E36ACD64F3251E68F093496AC704FC1899D6A7C
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -30,7 +30,15 @@ class maintainenceController extends configurationInterface {
         });
 
         $scope.$on('SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
-            this.saveAgentGridMaintenanceData(false, false);
+            let promises = [];
+            for (let i = 0; i < this.agentGrids.length; i++) {
+                let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]);
+                let promise = dataGrid.saveEditData();
+                promises.push(promise);
+            }
+            Promise.all(promises).then(data => {
+                this.saveAgentGridMaintenanceData(false, false);
+            });
         });
 
         $scope.$on('CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
@@ -111,7 +119,8 @@ class maintainenceController extends configurationInterface {
                 this.distributeAgentGridData({});
             } else {
                 if (data.data.gridData) {
-                    let agentGridData = data.data.gridData;
+                    this.domain.recordEdited = false;
+                    let agentGridData = this.processGridData(data.data.gridData);
                     this.distributeAgentGridData(agentGridData);
                 }
             }
@@ -156,6 +165,9 @@ class maintainenceController extends configurationInterface {
             case "Personnel":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPersonnelData ? agentGridData.stgPersonnelData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPersonnelBumData ? agentGridData.stgPersonnelBumData : [];
+                if (this.queryData.mrpType === "TIPQA") {
+                    this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgPersonnelBumJobData ? agentGridData.stgPersonnelBumJobData : [];
+                }
                 break;
             case "POLine":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPoLineItemData ? agentGridData.stgPoLineItemData : [];
@@ -212,7 +224,7 @@ class maintainenceController extends configurationInterface {
                     : [];
                 this.agentMaintenanceGrid[
                     this.agentGrids[1].grid
-                ] = agentGridData.gHostTransDispData ||  [];
+                ] = agentGridData.gHostTransDispData || [];
                 break;
             case "Operation":
                 if (boundType === "out") {
@@ -304,7 +316,7 @@ class maintainenceController extends configurationInterface {
             "mode":          'cell',
             "allowUpdating": !this.screenIsViewOnly,
         };
-        if ( agent != this.agentGrids[0].grid ) {
+        if (agent != this.agentGrids[0].grid) {
             gridConfig.columnChooser = {
                 "visible": false,
                 "enabled": false
@@ -314,30 +326,26 @@ class maintainenceController extends configurationInterface {
             "mode": 'multiple'
         };
         let self = this;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
-            if ( agent === this.agentGrids[0].grid ) {
-                let columnChooserView = e.component.getView( "columnChooserView" );
-                if ( !columnChooserView._popupContainer ) {
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            if (agent === this.agentGrids[0].grid) {
+                let columnChooserView = e.component.getView("columnChooserView");
+                if (!columnChooserView._popupContainer) {
                     columnChooserView._initializePopupContainer();
                     columnChooserView.render();
-                    columnChooserView._popupContainer.on( "shown", function ( f ) {
-                        console.info( 'colum chooser open event' );
-                        self.initDragging( e.component, self );
-                    } );
+                    columnChooserView._popupContainer.on("shown", function (f) {
+                        console.info('colum chooser open event');
+                        self.initDragging(e.component, self);
+                    });
                 } else {
-                    self.initDragging( e.component, self );
+                    self.initDragging(e.component, self);
                 }
             }
         };
 
-        gridConfig.onRowUpdated = () => {
+        gridConfig.onRowUpdated = (e) => {
+            e.data.isEdited = true;
             this.domain.recordEdited = true;
-        };
-        gridConfig['onEditorPreparing'] = (e) => {
-            if (e.row && e.row.data) {
-                //e.component.selectRowsByIndexes([ e.row.dataIndex ]);
-            }
         };
         return gridConfig;
     }
@@ -488,6 +496,15 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].PERSONNEL_BUM;
+                if (this.queryData.mrpType === "TIPQA") {
+                    agent = {
+                        "grid": "personnelBumJob"
+                    };
+                    this.agentGrids.push(agent);
+                    this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                    this.arrayOfGridColumns[agent.grid] = [];
+                    this.gridLabel[agent.grid] = this.vari[0].PERSONNEL_BUM_JOB;
+                }
                 break;
             case "POLine":
                 agent = {
@@ -793,7 +810,9 @@ class maintainenceController extends configurationInterface {
         for (let i = 0; i < this.agentGrids.length; i++) {
             let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]);
             let rows = dataGrid.getSelectedRowsData();
-            let validationResult = this.getUpdatedRowsValidationResult(rows);
+            let editedRows = this.agentMaintenanceGrid[this.agentGrids[i].grid].filter(row => row.isEdited);
+            let rowsToValidate = (fromResend || fromPurge) ? rows : editedRows;
+            let validationResult = this.getUpdatedRowsValidationResult(rowsToValidate);
             if (validationResult) {
                 let warningMessage = this.vari[0].INVALID_DATA_AGENT_MAINTENANCE.replace('%type%', validationResult.type).replace('%value%', validationResult.value).replace('%data%', validationResult.validData);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -821,9 +840,9 @@ class maintainenceController extends configurationInterface {
                     }
                 }
                 toBeSavedOrUpdatedRows.push(updatedRows);
-                continue;
+            } else {
+                toBeSavedOrUpdatedRows.push(editedRows);
             }
-            toBeSavedOrUpdatedRows.push(rows);
         }
         let boundType = this.getBoundType();
         switch (this.queryData.agentType) {
@@ -846,7 +865,7 @@ class maintainenceController extends configurationInterface {
             case "Customer":
                 saveRequest.stgCustomerData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgCustomerSitesData = toBeSavedOrUpdatedRows[1];
-                if (this.queryData.mrpType === "ORACLE" || this.queryData.mrpType === "TIPQA" ) {
+                if (this.queryData.mrpType === "ORACLE" || this.queryData.mrpType === "TIPQA") {
                     saveRequest.stgCustomerSiteContactsData = toBeSavedOrUpdatedRows[2];
                 }
                 break;
@@ -863,6 +882,9 @@ class maintainenceController extends configurationInterface {
             case "Personnel":
                 saveRequest.stgPersonnelData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgPersonnelBumData = toBeSavedOrUpdatedRows[1];
+                if (this.queryData.mrpType === "TIPQA") {
+                    saveRequest.stgPersonnelBumJobData = toBeSavedOrUpdatedRows[2];
+                }
                 break;
             case "POLine":
                 saveRequest.stgPoLineItemData = toBeSavedOrUpdatedRows[0];
@@ -1052,45 +1074,45 @@ class maintainenceController extends configurationInterface {
         return null;
     }
 
-    initDragging ( gridInstance, self ) {
-        $( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ).draggable( {
+    initDragging(gridInstance, self) {
+        $(".dx-treeview-node-container").find('.dx-treeview-node').draggable({
             "cursor": "move",
             "helper": 'clone',
             "scroll": true,
-            "start":  function ( event, ui ) {
-                var $originalRow = $( this ),
+            "start":  function (event, ui) {
+                var $originalRow = $(this),
                     $clonedRow = ui.helper;
                 var $originalRowCells = $originalRow.children(),
                     $clonedRowCells = $clonedRow.children();
-                for ( var i = 0; i < $originalRowCells.length; i++ ) {
+                for (var i = 0; i < $originalRowCells.length; i++) {
                     $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
                 }
                 $clonedRow
-                    .width( $originalRow.width() )
-                    .addClass( 'drag-helper' );
+                    .width($originalRow.width())
+                    .addClass('drag-helper');
             }
-        } );
+        });
 
-        $( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ).droppable( {
+        $(".dx-treeview-node-container").find('.dx-treeview-node').droppable({
             "hoverClass": 'column-chooser-drop-hover',
-            "drop":       function ( event, ui ) {
+            "drop":       function (event, ui) {
                 gridInstance.beginUpdate();
-                let columnChooserView = gridInstance.getView( "columnChooserView" );
+                let columnChooserView = gridInstance.getView("columnChooserView");
                 let visibleColumns = columnChooserView._columnsController._columns;
-                let draggingRowKey = self.getColumnIndex( visibleColumns, ui.draggable.data( "itemId" ) );
-                let targetRowKey = self.getColumnIndex( visibleColumns, $( event.target ).data( "itemId" ) );
+                let draggingRowKey = self.getColumnIndex(visibleColumns, ui.draggable.data("itemId"));
+                let targetRowKey = self.getColumnIndex(visibleColumns, $(event.target).data("itemId"));
 
                 let draggingIndex = null;
                 let targetIndex = null;
-                let dragginColumn = gridInstance.columnOption( ui.draggable.data( "itemId" ) );
-                let targetColumn = gridInstance.columnOption( $( event.target ).data( "itemId" ) );
+                let dragginColumn = gridInstance.columnOption(ui.draggable.data("itemId"));
+                let targetColumn = gridInstance.columnOption($(event.target).data("itemId"));
 
                 draggingIndex = draggingRowKey;
                 targetIndex = targetRowKey;
-                var draggingDirection = ( targetColumn.visibleIndex < dragginColumn.visibleIndex ) ? 1 : -1;
-                var moveTo = angular.copy( visibleColumns[targetColumn.visibleIndex] );
-                for ( var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++ ) {
-                    if ( ( visibleColumns[dataIndex].visibleIndex > Math.min( targetColumn.visibleIndex, dragginColumn.visibleIndex ) ) && ( visibleColumns[dataIndex].visibleIndex < Math.max( targetColumn.visibleIndex, dragginColumn.visibleIndex ) ) ) {
+                var draggingDirection = (targetColumn.visibleIndex < dragginColumn.visibleIndex) ? 1 : -1;
+                var moveTo = angular.copy(visibleColumns[targetColumn.visibleIndex]);
+                for (var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++) {
+                    if ((visibleColumns[dataIndex].visibleIndex > Math.min(targetColumn.visibleIndex, dragginColumn.visibleIndex)) && (visibleColumns[dataIndex].visibleIndex < Math.max(targetColumn.visibleIndex, dragginColumn.visibleIndex))) {
                         let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
                         visibleColumns[dataIndex].visibleIndex = updatedIndex;
                     }
@@ -1098,23 +1120,47 @@ class maintainenceController extends configurationInterface {
                 visibleColumns[targetIndex].visibleIndex = visibleColumns[targetIndex].visibleIndex + draggingDirection;
                 visibleColumns[draggingIndex].visibleIndex = moveTo.visibleIndex;
                 let allOptions = gridInstance.option();
-                allOptions.customizeColumns( visibleColumns, true );
-                columnChooserView._updateList( true );
+                allOptions.customizeColumns(visibleColumns, true);
+                columnChooserView._updateList(true);
                 gridInstance.option("columns", visibleColumns);
 
                 gridInstance.endUpdate();
 
                 gridInstance.refresh();
             }
-        } );
+        });
     }
 
-    getColumnIndex ( columns, dataIndex ) {
-        for ( let i = 0; i < columns.length; i++ ) {
-            if ( columns[i].index == dataIndex ) {
+    getColumnIndex(columns, dataIndex) {
+        for (let i = 0; i < columns.length; i++) {
+            if (columns[i].index == dataIndex) {
                 return i;
             }
         }
+    }
+
+    processGridData(data) {
+        let allStageTableNames = Object.keys(data);
+        let stgTablesForCurrentAgent = [];
+        allStageTableNames.forEach(element => {
+            if (data[element] != null) {
+                stgTablesForCurrentAgent.push({
+                    "tableName": element,
+                    "tableData": data[element]
+                });
+            }
+        });
+        stgTablesForCurrentAgent.forEach(table => {
+            table.tableData.forEach(record => {
+                if (record.rStatus) {
+                    record.agentStat = record.rStatus === 'E' ? 'FAILURE' : 'SUCCESS';
+                } else if (record.transtat) {
+                    record.agentStat = record.transtat === 'E' ? 'FAILURE' : 'SUCCESS';
+                }
+            });
+            data[table.tableName] = table.tableData;
+        });
+        return data;
     }
 }
 

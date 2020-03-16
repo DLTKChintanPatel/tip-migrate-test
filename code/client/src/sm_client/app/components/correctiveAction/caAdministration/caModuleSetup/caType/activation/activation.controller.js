@@ -1,4 +1,4 @@
-// LINT_TAG 81C12D7A8236037610A521BCCE781AB81DC6471BF11A3318C0BFC1006CA5B6A
+// LINT_TAG D6455C0ED1A59BBE4EB86A213CC32010E19CCE6D52311985345EB033D6FE667A
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -12,6 +12,7 @@ class ActivationController extends CaTypeController {
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.activationService = activationService;
         this.parentScope = $scope.$parent.$parent;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -72,6 +73,33 @@ class ActivationController extends CaTypeController {
             this.domain.currentSelectedRecord.caTypeExt.notiTempltReassigned = template.description;
             this.dataModified();
         }
+    }
+
+    validateNotificationTemplate() {
+        if (!this.domain.currentSelectedRecord.caTypeExt.notiTempltReassigned) {
+            return;
+        }
+        let params = {
+            "moduleType":   'CA',
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getNotificationTemplates(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
+                for (let item of templateList) {
+                    if (this.domain.currentSelectedRecord.caTypeExt.notiTempltReassigned == item.description) {
+                        return;
+                    }
+                }
+                this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.timeout(() => {
+                        $('#notificationTemplate').focus();
+                    }, 0);
+                });
+            }
+        });
     }
 
     changedTypeStyle() {

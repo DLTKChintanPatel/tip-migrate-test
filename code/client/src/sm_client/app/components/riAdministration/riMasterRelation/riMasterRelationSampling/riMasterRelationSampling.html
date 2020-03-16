@@ -4,7 +4,7 @@
             <div class="row margin-btn-rows" style="margin-bottom: 5px">
                 <div class=" col-md-12 col-sm-12">
                     <div class="pull-right">
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].AUDIT_TRIAL}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedListRow"
+                        <button class="btn btn-default" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" ng-attr-title="{{vm.vari[0].AUDIT_TRIAL}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedListRow"
                             ng-click="vm.getSamplingHistory()">
                             {{ vm.vari[0].AUDIT_TRAIL }}
                         </button>

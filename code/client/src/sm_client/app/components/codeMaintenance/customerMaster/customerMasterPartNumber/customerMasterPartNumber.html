@@ -42,7 +42,7 @@
                     <fieldset class="scheduler-border">
                         <div class="col-xs-12 col-sm-6 col-md-4">
                             <div class="col-xs-12">
-                                <label>{{vm.vari[0].CUSTOMER}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER}}</label>
                             </div> 
                             <div class="col-sm-12 col-md-4">
                                 <input id="custNum" maxlength="30" type="text" class="form-control" ng-model="vm.dispData.customerNumber" readonly>
@@ -62,7 +62,7 @@
                         </div>
                         <div class="col-xs-12 col-sm-6 col-md-3"> 
                             <div class="col-sm-12">
-                                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                             </div> 
                             <div class="col-sm-12">
                                 <input id="relBusUnit" type="text" class="form-control" ng-model="vm.dispData.businessUnit" readonly>
@@ -87,7 +87,7 @@
                                     <fieldset class="scheduler-border">
                                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CUST_SN_UNIQUE_CONTROL}}">{{vm.vari[0].CUST_SN_UNIQUE_CONTROL}}</legend>
                                         <label class="radio-label"><input type="radio" ng-model="vm.dispData.serialNumberUniqueness" ng-disabled="vm.dispData.ro || vm.dispData.autoGenSerialNumber == 'O'" value='P' ng-change="vm.dataChanged()">{{vm.vari[0].PART_SERIAL_NUMBER}}</label>
-                                        <label class="radio-label"><input type="radio" ng-model="vm.dispData.serialNumberUniqueness" ng-disabled="vm.dispData.ro || vm.dispData.autoGenSerialNumber == 'O'" value='F' ng-change="vm.dataChanged()">{{vm.vari[0].PART_FAMILY}}</label>
+                                        <label class="radio-label"><input type="radio" ng-model="vm.dispData.serialNumberUniqueness" ng-disabled="vm.dispData.ro || vm.dispData.autoGenSerialNumber == 'O'" value='F' ng-change="vm.dataChanged()" ng-mouseenter="vm.openHelpInfo('Part_Family', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_FAMILY}}</label>
                                     </fieldset>
                                 </div>
                                 <div class="col-sm-12">
@@ -95,21 +95,21 @@
                                         {{vm.vari[0].AUTOGEN_CUST_SN_DURING_SN_ASSIGN}}
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
-                                    <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Starting_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
                                     <input id="startSer" type="text" maxlength="40" class="form-control" ng-model="vm.dispData.startingSerialNumber" ng-disabled="vm.dispData.serRo || vm.dispData.autoGenSerialNumber == 'O'" ng-change="vm.dataChanged()">
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
-                                    <label>{{vm.vari[0].LAST_SERIAL_NUMBER_USED}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Last_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_SERIAL_NUMBER_USED}}</label>
                                     <input id="lastSer" type="text" maxlength="40" class="form-control" ng-model="vm.dispData.lastSerialNumberUsed" ng-disabled="vm.dispData.serRo || vm.dispData.autoGenSerialNumber == 'O'" ng-change="vm.dataChanged()">
                                 </div>    
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
-                                    <label>{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Ending_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
                                     <input id="endSer" type="text" maxlength="40" class="form-control" ng-model="vm.dispData.endingSerialNumber" ng-disabled="vm.dispData.serRo || vm.dispData.autoGenSerialNumber == 'O'" ng-change="vm.dataChanged()">
                                     
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <div class="col-xs-12">
-                                        <label>{{vm.vari[0].PART_FAMILY}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Part_Family', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_FAMILY}}</label>
                                     </div>
                                     <div class="col-xs-12">
                                         <input id="partFam" type="text" maxlength="50" class="form-control" ng-model="vm.dispData.partFamily" ng-disabled="vm.dispData.ro || vm.dispData.autoGenSerialNumber == 'O'" ng-blur="vm.partFamChanged()">
@@ -117,7 +117,7 @@
                                     </div>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
-                                    <label>{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('SN_Pattern_Format', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                                     <input id="patFormat" type="text" maxlength="40" class="form-control" ng-model="vm.dispData.patternNumber" ng-disabled="vm.dispData.serRo || vm.dispData.autoGenSerialNumber == 'O'" ng-change="vm.dataChanged()">
                                 </div>
                             </fieldset>
@@ -145,28 +145,28 @@
                                     <fieldset class="scheduler-border">
                                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CUST_SN_UNIQUE_CONTROL}}">{{vm.vari[0].SERIAL_NUMBER_UNIQUENESS_CONTROL}}</legend>
                                         <label class="radio-label"><input type="radio" ng-model="vm.dispData.pSerialNumberUniqueness" ng-disabled="true" value='P'>{{vm.vari[0].PART_SERIAL_NUMBER}}</label>
-                                        <label class="radio-label"><input type="radio" ng-model="vm.dispData.pSerialNumberUniqueness" ng-disabled="true" value='S'>{{vm.vari[0].SERIAL_NUMBER_UNIQUE}}</label>
-                                        <label class="radio-label"><input type="radio" ng-model="vm.dispData.pSerialNumberUniqueness" ng-disabled="true" value='F'>{{vm.vari[0].PART_FAMILY}}</label>
+                                        <label class="radio-label"><input type="radio" ng-model="vm.dispData.pSerialNumberUniqueness" ng-disabled="true" value='S' ng-mouseenter="vm.openHelpInfo('Serial_Number_Unqns', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIAL_NUMBER_UNIQUE}}</label>
+                                        <label class="radio-label"><input type="radio" ng-model="vm.dispData.pSerialNumberUniqueness" ng-disabled="true" value='F' ng-mouseenter="vm.openHelpInfo('Part_Family', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_FAMILY}}</label>
                                     </fieldset>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
-                                    <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Starting_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
                                     <input id="roStartSer" maxlength="40" type="text" class="form-control" ng-model="vm.dispData.pStartingSerialNumber" readOnly>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
-                                    <label>{{vm.vari[0].LAST_SERIAL_NUMBER_USED}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Last_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_SERIAL_NUMBER_USED}}</label>
                                     <input id="roLastSer" maxlength="40" type="text" class="form-control" ng-model="vm.dispData.pLastSerialNumberUsed" readOnly>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
-                                    <label>{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Ending_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
                                     <input id="roEndSer" maxlength="40" type="text" class="form-control" ng-model="vm.dispData.pEndingSerialNumber" readOnly>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
-                                    <label>{{vm.vari[0].PART_FAMILY}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Part_Family', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_FAMILY}}</label>
                                     <input id="roPartFam" maxlength="50" type="text" class="form-control" ng-model="vm.dispData.pPartFamily" readOnly>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
-                                    <label>{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('SN_Pattern_Format', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                                     <input id="roPatFormat" maxlength="40" type="text" class="form-control" ng-model="vm.dispData.pPatternNumber" readonly>
                                 </div>
                             </fieldset>
