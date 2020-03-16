@@ -568,7 +568,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.ncLineItem.causeDescription = ( this.ncLineItem.causeDescription || '' ) + '\n' + ( this.ncData.ncCauseCodes[i].causeLongDesc || '' );
             }
         }
-        this.ncLineItem.isTextRevised = 'T';
+        this.ncLineItem.isCauseTextRevised = 'T';
     }
 
     getCorrCodeDesc() {
@@ -577,7 +577,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.ncLineItem.correctiveActionDescription = ( this.ncLineItem.correctiveActionDescription || '' ) + '\n' + ( this.ncData.ncCaCodes[i].correctLongDesc || '' );
             }
         }
-        this.ncLineItem.isTextRevised = 'T';
+        this.ncLineItem.isCaTextRevised = 'T';
     }
 
     loadMemosForLine (  ) {
@@ -1410,7 +1410,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     cancleDisable() {
-        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' ; 
+        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' ;
         return isDisable;
     }
 }
