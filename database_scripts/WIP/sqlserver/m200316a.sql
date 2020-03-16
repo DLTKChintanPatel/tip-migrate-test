@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 03/12/2020
+       date: 03/16/2020
    versions: 10.0.0.11
       issue: TQ-2209
        desc: Add STG_PERSONNEL_BUM_JOB table
@@ -12,7 +12,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200312a'
+select @filename = 'm200316a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.11';
 if @res = 1

@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 03/12/2020
+       date: 03/16/2020
    versions: 10.0.0.11
       issue: TQ-2209
        desc: Add STG_PERSONNEL_BUM_JOB table
@@ -18,7 +18,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200312a';
+  filename := 'o200316a';
   res := update_begin_step(filename, '10.0.0.11');
   if res = 1 then
     Begin
