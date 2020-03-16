@@ -95,6 +95,7 @@ import com.tiptech.tipqadatamodel.dao.TmPersonnelBumAuditDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelBumDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -195,6 +196,7 @@ import com.tiptech.tipqadatamodel.domain.StgNcSerial;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBumJob;
 import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
@@ -216,10 +218,12 @@ import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
+import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -617,6 +621,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private StgGageMasterDAO stgGageMasterDAO;
+
+    @Autowired
+    private TrainingManagementDAO trainingManagementDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -5662,7 +5669,7 @@ public class InterfaceToTipQaDataService {
                     // Overwrite settings will not affect this field
                     tmPersonnel.setFirstInitial(stgPersonnel.getMiddleInitial());
 
-                    savePersonnelOrAcids = insertToTmPersonnel(tmPersonnel, stgPersonnel, agentInfo, logId, newRecord, logs);
+                    savePersonnelOrAcids = insertOrUpdateTmPersonnel(tmPersonnel, stgPersonnel, agentInfo, logId, newRecord, logs);
 
                     TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
                     applyOverwriteSettings(logId, agentInfo, tmPersonnel, tmPersonnelAudit,
@@ -5705,6 +5712,12 @@ public class InterfaceToTipQaDataService {
 
                     }
                     //BUM ENDS
+
+                    //bum job starts. Only for tipqa
+                    if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())) {
+                        processPersonnelBumJob(agentInfo, logId, logs, stgPersonnel.getPersonnelId(), tmPersonnel);
+                    }
+                    //bum job ends
                 }
 
                 if (!("T".equals(stgPersonnel.getTmAcRecord()))) {
@@ -5815,14 +5828,65 @@ public class InterfaceToTipQaDataService {
         }
         return response;
     }
+
+    private void processPersonnelBumJob(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs,String personnelId,
+                                        TmPersonnel tmPersonnel) throws Exception {
+
+        List<StgPersonnelBumJob> stgPersonnelBumJobList = tmPersonnelBumDAO.getPersonnelBumJobs(personnelId, agentInfo.getBusinessUnit());
+        for(StgPersonnelBumJob stgPersonnelBumJob : stgPersonnelBumJobList) {
+            agentLog.addAgentLogDetails(agentInfo, logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Personnel Bum Job Record, Personnnel ID :" + personnelId + " Job Code :" + stgPersonnelBumJob.getJobCode(), logs);
+            TmPersonnelBumJob tmPersonnelBumJob = tmPersonnelBumDAO.getTmPerjonnelBumJob(tmPersonnel.getPisn(),
+                    stgPersonnelBumJob.getJobCode(), agentInfo.getBusinessUnit());
+
+            if(tmPersonnelBumJob == null) { 
+                tmPersonnelBumJob = new TmPersonnelBumJob();
+                tmPersonnelBumJob.setPisn(tmPersonnel.getPisn());
+                tmPersonnelBumJob.setOrigBusinessUnit(agentInfo.getBusinessUnit());
+            }
+            copyProperties(stgPersonnelBumJob, tmPersonnelBumJob);
+            if("D".equals(stgPersonnelBumJob.getTransType())) {
+                tmPersonnelBumJob.setRStatus("I");
+            }
+
+            boolean saveResult = true;
+            try {
+                updateTmJobCode(stgPersonnelBumJob.getJobCode(), agentInfo.getBusinessUnit());
+                tmPersonnelBumDAO.saveOrUpdateTmPersonnelBumJob(tmPersonnelBumJob);
+            }catch (Exception e) {
+                saveResult = false;
+                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), e.getMessage() , stgPersonnelBumJob);
+                logger.error("InteraceToTipqaDataService.processPersonnelBumJob Exception : " ,e);
+            }
+            stgPersonnelBumJob.setrStatus(saveResult ? "C" : "E");
+            tmPersonnelBumDAO.saveOrUpdateStgPersonnelBumJob(stgPersonnelBumJob, logId, agentInfo, logs);
+        }
+    }
+
+    private void updateTmJobCode(String jobCode, String businessUnit) throws Exception {
+        TmJobCode tmJobCode = trainingManagementDAO.getTmJobCode(jobCode, businessUnit);
+        if(tmJobCode != null) {
+            return;
+        }
+        tmJobCode = new TmJobCode();
+        tmJobCode.setJobCode(jobCode);
+        tmJobCode.setRStatus("A");
+        tmJobCode.setBusinessUnit(businessUnit);
+        tmJobCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        tmJobCode.setDateRevised(dateUtils.getCurrentDBDate());
+        trainingManagementDAO.saveUpdateObject(tmJobCode);
+
+    }
     
-    public Boolean insertToTmPersonnel(TmPersonnel tmPersonnel, StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, Long logId, Boolean newRecord, List<AgentLogDTO> logs) throws Exception {
+    public Boolean insertOrUpdateTmPersonnel(TmPersonnel tmPersonnel, StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, Long logId, Boolean newRecord, List<AgentLogDTO> logs) throws Exception {
         Boolean saveResult = true;
         String errorMessage = null;
         Long maxPisn = tmPersonnelDAO.getMaxPisn();
-        tmPersonnel.setPisn(maxPisn + 1);
-        tmPersonnel.setRevision((newRecord) ? 1L : tmPersonnel.getRevision() + 1);
-        
+        if(newRecord) {
+            tmPersonnel.setPisn(maxPisn + 1);
+        }
+        tmPersonnel.setRevision(tmPersonnel.getRevision()+1L);
+
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {

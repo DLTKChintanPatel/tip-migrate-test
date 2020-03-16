@@ -1,6 +1,5 @@
-// LINT_TAG 299FE17F8FFD00587ABEBA9CD8AC30DC07125A363DE97B9302C5E16A0F2DD33E
+// LINT_TAG F40F111665769D32FC0E7C2932D5938E3E8D8ED65EC77DA9DEA60F2A1AA1BB0A
 package com.tiptech.tipqadatamodel.dao;
-import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -8,7 +7,6 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -119,7 +117,7 @@ public class StgPersonnelDAO extends BaseDAO{
 
     public TmPersonnel getTmPersonnel(String loginid, String personnelId) throws Exception{
         List<QueryCondition> conditions = new ArrayList();
-        if(!StringHelper.isNullorEmpty(loginid)) {
+        if(loginid != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
         } else {
             conditions.add(new QueryCondition(ConditionType.NULL, "loginid", null));
