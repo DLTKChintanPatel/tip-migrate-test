@@ -1,4 +1,4 @@
-// LINT_TAG 7D4F41BA2F5E4B6038C2E0BCC9F6C2A67B30763635D462871FEE5E64CBB105AF
+// LINT_TAG ABD8E7CD11D3E171EDE414FCFEE6F07F18697C66E93FA1491152551A8F1F9493
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -249,6 +249,8 @@ import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
@@ -6837,7 +6839,6 @@ public class InterfaceToTipQaDataService {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "NcType not available.", logs);
                         continue;
                     }
-
                     List<StgNcSerial> serials = stgNonconformDAO.getStgSerialsForHeader(stgNcHeader.getHeaderId());
                     NcCreateAndUpdateRequestDTO createReqDto = getNcCreateRequest(stgNcHeader, businessUnit, logId, agentInfo, serials);
                     List<StgNcDetail> stgNcDetails = stgNonconformDAO.getStgDetails(stgNcHeader.getHeaderId());
@@ -6846,6 +6847,8 @@ public class InterfaceToTipQaDataService {
                     List<NclineC> nclineCList = new ArrayList<>();
                     List<NclineD> nclineDList = new ArrayList<>();
                     List<NclineCls> nclineClsList = new ArrayList<>();
+                    int maxProcess = stgNcDetails.stream().mapToInt(x -> Integer.parseInt(x.getDetailType()))
+                                                          .max().orElse(0);
                     for(StgNcDetail stgNcDetail :  stgNcDetails) {
                         switch (stgNcDetail.getDetailType()) {
                             case "1":
@@ -6886,38 +6889,74 @@ public class InterfaceToTipQaDataService {
                        !StringHelper.isNullorEmpty(createReqDto.getMessage())) {
                         String errorMsg = getValidationErrorMessage(createReqDto.getMessage());
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMsg, logs);
-                        stgNonconformDAO.setStatusAndSaveStgNcHeader(stgNcHeader, "E", logId, logs, agentInfo,
+                        stgNonconformDAO.setStatusAndSaveStgNc(stgNcHeader, "E", logId, logs, agentInfo,
                                 errorMsg, "InterfaceToTipQaDAO.processNonconformance Exception: ", stgNcDetails, serials);
+                        logger.error(errorMsg);
                         continue;
                     } else {
                         logMessage = "Saved " + logMessage;
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
                     }
                     Nonconform nonconform = createReqDto.getNonconformance();
-                    if(!nclineCList.isEmpty()) {
-                        insertNclineC(businessUnit, nonconform.getNcsn(), nclineCList);
+                    long ncsn = nonconform.getNcsn();
+                    boolean shouldProcessToNext = true;
+                    if(maxProcess > 0) {
+                        nonconform = processNcToNextStatus(businessUnit, ncsn, logId, agentInfo, logs);
+                        shouldProcessToNext = nonconform != null;
                     }
 
-                    if(!nclineDList.isEmpty()) {
-                        insertNclineD(businessUnit, nonconform.getNcsn(), nclineDList);
+                    if("T".equals(ncType.getActivateNca())) {
+                        if (!nclineCList.isEmpty()) {
+                            insertNclineC(businessUnit, ncsn, nclineCList);
+                        }
+                        if(shouldProcessToNext && maxProcess > 1) {
+                            nonconform = processNcToNextStatus(businessUnit, ncsn, logId, agentInfo, logs);
+                            shouldProcessToNext = nonconform != null;
+                        }
+                    } else {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                "The  \"Waiting Corrective Action\" is inactive in the NcType: " + ncType.getTypeCode(), logs);
                     }
 
-                    if(!nclineClsList.isEmpty()) {
-                        insertNclineCls(businessUnit, nonconform.getNcsn(), nclineClsList);
+                    if("T".equals(ncType.getActivateDis())) {
+                        if(!nclineDList.isEmpty()) {
+                            insertNclineD(businessUnit, ncsn, nclineDList);
+                        }
+                        if(shouldProcessToNext && maxProcess > 2) {
+                            nonconform = processNcToNextStatus(businessUnit, ncsn, logId, agentInfo, logs);
+                            shouldProcessToNext = nonconform != null;
+                        }
+                    } else {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                "The  \"Waiting Disposition\" is inactive in the NcType: " + ncType.getTypeCode(), logs);
                     }
 
-                    stgNonconformDAO.setStatusAndSaveStgNcHeader(stgNcHeader, "C", logId, logs, agentInfo, null, 
+                    if("T".equals(ncType.getActivateCls())) {
+                        if(!nclineClsList.isEmpty()) {
+                            insertNclineCls(businessUnit, ncsn, nclineClsList);
+                        }
+                        if(shouldProcessToNext && maxProcess > 3) {
+                            nonconform = processNcToNextStatus(businessUnit, ncsn, logId, agentInfo, logs);
+                            shouldProcessToNext = nonconform != null;
+                        }
+                    } else {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                "The  \"Waiting Closure\" is inactive in the NcType: " + ncType.getTypeCode(), logs);
+                    }
+
+                    stgNonconformDAO.setStatusAndSaveStgNc(stgNcHeader, "C", logId, logs, agentInfo, null,
                             "InterfaceToTipQaDAO.processNonconformance Exception: ", stgNcDetails, serials);
                     
                 } catch(Exception e) {
                     String stackTrace =  AgentUtil.getStackTraceMessage(e);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processNonconformance Exception: " + e.getMessage(), logs, stackTrace);
-                    stgNonconformDAO.setStatusAndSaveStgNcHeader(stgNcHeader, "E", logId, logs, agentInfo, 
+                    stgNonconformDAO.setStatusAndSaveStgNc(stgNcHeader, "E", logId, logs, agentInfo,
                             e.getMessage(), "InterfaceToTipQaDAO.processNonconformance Exception: ");
                     logger.error(e);
                 }
             }
+            response = true;
         } catch(Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -6928,6 +6967,26 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Nonconformance");
         }
         return response;
+    }
+
+    private Nonconform processNcToNextStatus(String businessUnit, long ncsn, long logId,
+              AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
+        NcProcessToNextStatusRequestDTO nextStateDto = new NcProcessToNextStatusRequestDTO();
+        nextStateDto.setNcsn(ncsn);
+        nextStateDto.setBusinessUnit(businessUnit);
+        nextStateDto.setNcWhoResp(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        nextStateDto.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        nextStateDto.setUserAcceptedAllWarnings(true);
+        nextStateDto.setFromInterface(true);
+        NcProcessToNextStatusResponseDTO statusChangeResponse = nonconformanceService.processToNextNcState(nextStateDto);
+        if(StringHelper.isNullorEmpty(statusChangeResponse.getMessage())) {
+            return statusChangeResponse.getNcRecord();
+        } else {
+            String errorMsg = PropertyUtil.getString(statusChangeResponse.getMessage());
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMsg, logs);
+            logger.error(errorMsg);
+            return  null;
+        }
     }
 
     private NcCreateAndUpdateRequestDTO getNcCreateRequest(StgNcHeader stgNcHeader, String businessUnit, long logId,
