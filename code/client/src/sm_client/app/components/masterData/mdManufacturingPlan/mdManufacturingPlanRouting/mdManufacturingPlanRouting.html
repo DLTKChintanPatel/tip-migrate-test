@@ -21,7 +21,7 @@
                 {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
             </button>
         </div>
-        <div class="col-md-2">
+        <div class="col-md-2" ng-if="vm.displayDetail">
             <div class="pull-right">
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowCreate()" ng-click="vm.createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
