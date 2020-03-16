@@ -578,7 +578,9 @@ class WOOpStepRelController extends WorkInstructionController {
                         } else {
                             this.domain.current.gridResults[this.domain.current.recordIndex] = data.data.workOrder;
                         }
+                        let manufacturingPlanRequired = angular.copy(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);
                         this.domain.workInstructions.selectedWo = data.data.workOrder;
+                        this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
                         this.convertDates(this.domain.workInstructions.selectedWo);
                         this.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                         this.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
