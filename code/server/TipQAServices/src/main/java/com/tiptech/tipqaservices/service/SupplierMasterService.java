@@ -1,4 +1,4 @@
-// LINT_TAG 27383767FCB64864BCE87A469A138B2B2B0536FD85B9BCAE7F3A1912E78CA69
+// LINT_TAG 9913DFEFF62BC7BA3EC5F276BA12BC924265B8A4BCFD94C1D808CE1BFAEBC39A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2102,7 +2102,7 @@ public class SupplierMasterService {
             gDmVendorRel.setSiteCode( req.getSiteCode() );
             gDmVendorRel.setSupplier( req.getSupplier() );
             gDmVendorRel.setWhoModified( req.getOwner() );
-            gDmVendorRel.setDateModified( new Date() );
+            gDmVendorRel.setDateModified(dateUtils.getCurrentDBDate());
 
             gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel, session );
 

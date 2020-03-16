@@ -1,4 +1,4 @@
-// LINT_TAG B4891BDECA6E11978967C493FDBF3850EB9A329F9FB2EA54FAEA741F326AB1B3
+// LINT_TAG BFD8B5047839429D5953B1901ADD8EA54580339DC9BE8FA4E6A1115496D65AB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +43,10 @@ public class SupplierPerformanceCaService {
     
     @Autowired
     SrSetupDAO srSetupDao;
-    
+
+    @Autowired
+    DateUtils dateUtils;
+
     @Autowired
     private SupplierPerformanceCaDAO supplierPerformanceCaDAO;
     
@@ -111,9 +114,11 @@ public class SupplierPerformanceCaService {
             2. If CA's Followup Date is past Followup Action Due Date */
         
         /* Demerit Total Qty = size of caTransactions with isLateResponse = true (List<SupplierCaTransaction>) */
+
+        Date currentDbDate = dateUtils.getCurrentDBDate();
         if (srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0) {
             demerit.setLateResponse(new BigDecimal(resultListLateResponse.stream()
-                    .filter(lr -> lr.isLateResponse())
+                    .filter(lr -> lr.isLateResponse(currentDbDate))
                     .count()));
         }
                 

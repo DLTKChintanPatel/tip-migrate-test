@@ -1,4 +1,4 @@
-// LINT_TAG 73ED14386E66EBFD8E2F19DD3294BCACC06CBF6C487BC89D65D7F42A7195F01C
+// LINT_TAG 7D4F41BA2F5E4B6038C2E0BCC9F6C2A67B30763635D462871FEE5E64CBB105AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -294,6 +294,7 @@ import java.util.ListIterator;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -2995,7 +2996,7 @@ public class InterfaceToTipQaDataService {
                 
                 String[] propertiesToSkip = null;
 
-                SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
+                SnBomUpper  snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
 
                 Boolean newRecord = !(snBomUpper.getSnBomUpperPk() > 0L);
 
@@ -3094,10 +3095,13 @@ public class InterfaceToTipQaDataService {
                             if (stgBomlower.getLlPartRev() == null && "D".equals(stgBomlower.getTransType())) {
                                 stgBomlower.setLlPartRev(itemMasterForBom.getPartRevision());
                             }
-                            
+                            boolean refDegNA = !Objects.isNull(agentOptions) &&
+                                    agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
+                                    agentOptions.explodeBOM && StringHelper.isNullorEmpty(stgBomlower.getLlRefDesignator());
+
                             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                                         stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                                        stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
+                                    refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
 
                             if("D".equals(stgBomlower.getTransType())) {
                                 List<SnBomLower> snBomLowersToDelete = itemDAO.getSnBomLowersWithSameLLPart(
@@ -3119,14 +3123,14 @@ public class InterfaceToTipQaDataService {
 
                             if (!Objects.isNull(agentOptions) && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
                                     agentOptions.explodeBOM && stgBomlower.getLlRefDesignator() != null) {
-                                if (newRecord) {
+                                if (newLowerRecord) {
                                     snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                                             stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
                                             "N/A", hostItemId, stgBomlower.getLlPartRev());
                                     snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
                                 }
 
-                                if ("D".equals(stgBomlower.getTransType()) && !newRecord) {
+                                if ("D".equals(stgBomlower.getTransType()) && !newLowerRecord) {
                                     stgBomlower.setLlRefDesignator("N/A");
 
                                 }
@@ -3163,11 +3167,14 @@ public class InterfaceToTipQaDataService {
                                 }
 
                                 copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
-                                boolean explodeBom = ((!Objects.isNull(agentOptions) &&
+                                boolean explodeBom = !Objects.isNull(agentOptions) &&
                                         agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
                                         agentOptions.explodeBOM &&
-                                        !StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator())) ||
-                                        "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
+                                        (!StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator()) ||
+                                        "T".equals(snBomLower.getTraceBySerialNumber()));
+                                if(refDegNA){
+                                    snBomLower.setLlRefDesignator("N/A");
+                                }
                                 if(explodeBom) {
                                     snBomLower.setLlQuantity(BigDecimal.ONE);
                                 }
@@ -3223,11 +3230,10 @@ public class InterfaceToTipQaDataService {
                             for (Map.Entry<String, SnBomLower> entry : snBomLowerObjectMap.entrySet()) {
                                 snBomLower = entry.getValue();
                                 int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
-                                if (snBomLower != null && numberOfLowerToAdd > 0 && ((!Objects.isNull(agentOptions) &&
+                                if (snBomLower != null && numberOfLowerToAdd > 0 && !Objects.isNull(agentOptions) &&
                                         agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
                                         agentOptions.explodeBOM &&
-                                        !StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator())) ||
-                                        "T".equals(snBomLower.getTraceBySerialNumber()))) {
+                                        (!StringHelper.isNullorEmpty(snBomLower.getLlRefDesignator()) || "T".equals(snBomLower.getTraceBySerialNumber()))) {
                                     String llRefDesignator = agentOptions.explodeBOM ? "N/A" : null;
                                     snBomLower.setLlRefDesignator(llRefDesignator);
                                     for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
@@ -6041,8 +6047,9 @@ public class InterfaceToTipQaDataService {
     }
     
     void updateUlRevForExistingLowerLevelBom(Map<String, Boolean> processedLowerBomRecordMap, SnBomUpper snBomUpper, BigDecimal previousUlRev, Map<String, Integer> countMap) {
-        List<SnBomLower> snBomLowers = itemDAO.getBomLower(snBomUpper.getUlsn(), previousUlRev, snBomUpper.getBusinessUnit());
-
+        List<SnBomLower> snBomLowersFromDb = itemDAO.getBomLower(snBomUpper.getUlsn(), previousUlRev, snBomUpper.getBusinessUnit());
+        List<SnBomLower> snBomLowers = snBomLowersFromDb.stream().filter(data -> !data.getLlRefDesignator().equals("N/A")).collect(Collectors.toList());
+        snBomLowers.addAll(snBomLowersFromDb.stream().filter(data -> data.getLlRefDesignator().equals("N/A")).collect(Collectors.toList()));
         if (snBomUpper.getUlRev().compareTo(BigDecimal.ONE) == 0) {
             return ;
         }
@@ -6051,9 +6058,12 @@ public class InterfaceToTipQaDataService {
             String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, snBomLower.getHostItemid(), null, snBomLower);
 
             if (!processedLowerBomRecordMap.containsKey(bomLowerKey)) {
-                snBomLower.setUlRev(snBomUpper.getUlRev());
-                stgBomDAO.saveOrUpdate(snBomLower);
                 String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, null, snBomLower, snBomLower.getHostItemid());
+                snBomLower.setUlRev(snBomUpper.getUlRev());
+                if(countMap.containsKey(countingKey) && countMap.get(countingKey) <= 0) {
+                    continue;
+                }
+                stgBomDAO.saveOrUpdate(snBomLower);
                 if (countMap.containsKey(countingKey)) {
                     countMap.put(countingKey, countMap.get(countingKey) - 1);
                 }
@@ -6129,7 +6139,7 @@ public class InterfaceToTipQaDataService {
                 } else {
                     riRecord.setRStatus("A");
                 }
-                if(stgReceiverStock.getQtyStocked() == 0){
+                if ((BigDecimal.ZERO).compareTo(stgReceiverStock.getQtyStocked()) == 0){
                     errorMessage = "IRT-10 Stock Quantity is zero (RECEIVER_NUM: "+ stgReceiverStock.getReceiverNum() + ")";
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
                     saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
@@ -6171,12 +6181,12 @@ public class InterfaceToTipQaDataService {
     
     private boolean setQtyStockToRiRecord(RiRecord riRecord, StgReceiverStock stgReceiverStock, AgentInfoDTO agentInfo, long logId, String errorMessage, List<AgentLogDTO> logs) {
         boolean response = true;
-        long riQtyStocked = (riRecord.getQtyStocked() != null) ? riRecord.getQtyStocked().longValue() : 0;
-        long updatedRiQtyStocked;
+        BigDecimal riQtyStocked = (riRecord.getQtyStocked() != null) ? riRecord.getQtyStocked() : BigDecimal.ZERO;
+        BigDecimal updatedRiQtyStocked;
         if("I".equals(riRecord.getRStatus())){
-            updatedRiQtyStocked = riQtyStocked - stgReceiverStock.getQtyStocked();
-            if(updatedRiQtyStocked >= 0){
-                riRecord.setQtyStocked(BigDecimal.valueOf(updatedRiQtyStocked));
+            updatedRiQtyStocked = riQtyStocked.subtract(stgReceiverStock.getQtyStocked());
+            if(updatedRiQtyStocked.compareTo(BigDecimal.ZERO) >= 0) {
+                riRecord.setQtyStocked(updatedRiQtyStocked);
             } else {
                 errorMessage = "IRT-11 Quantity in Stock can not be less than zero (RECEIVER_NUM: " + stgReceiverStock.getReceiverNum() + ")";
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
@@ -6189,11 +6199,11 @@ public class InterfaceToTipQaDataService {
                 }
             }
         } else if("A".equals(riRecord.getRStatus())){
-            long riQtyAccepted = (riRecord.getQtyAccepted() != null) ? riRecord.getQtyAccepted().longValue() : 0;
-            if(riQtyAccepted > 0){
-                if(riQtyAccepted >= riQtyStocked + stgReceiverStock.getQtyStocked()){
-                    updatedRiQtyStocked = riQtyStocked + stgReceiverStock.getQtyStocked();
-                    riRecord.setQtyStocked(BigDecimal.valueOf(updatedRiQtyStocked));
+            BigDecimal riQtyAccepted = (riRecord.getQtyAccepted() != null) ? riRecord.getQtyAccepted() : BigDecimal.ZERO;
+            if(riQtyAccepted.compareTo(BigDecimal.ZERO) > 0){
+                updatedRiQtyStocked = riQtyStocked.add(stgReceiverStock.getQtyStocked());
+                if(riQtyAccepted.compareTo(updatedRiQtyStocked) >= 0) {
+                    riRecord.setQtyStocked(updatedRiQtyStocked);
                 } else {
                     errorMessage = "IRT-12 Quantity in Stock can not be greater than Accepted Quantity (RECEIVER_NUM: " + stgReceiverStock.getReceiverNum() + ")";
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
@@ -6941,29 +6951,27 @@ public class InterfaceToTipQaDataService {
                         String errorMsg = getValidationErrorMessage(createReqDto.getMessage());
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMsg, logs);
                         stgNonconformDAO.setStatusAndSaveStgNcHeader(stgNcHeader, "E", logId, logs, agentInfo,
-                                errorMsg, "InterfaceToTipQaDAO.processNonconformance Exception: ");
+                                errorMsg, "InterfaceToTipQaDAO.processNonconformance Exception: ", stgNcDetails, serials);
                         continue;
                     } else {
                         logMessage = "Saved " + logMessage;
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
                     }
-
-                    long ncsn = createReqDto.getNonconformance().getNcsn();
-
+                    Nonconform nonconform = createReqDto.getNonconformance();
                     if(!nclineCList.isEmpty()) {
-                        insertNclineC(businessUnit, ncsn, nclineCList);
+                        insertNclineC(businessUnit, nonconform.getNcsn(), nclineCList);
                     }
 
                     if(!nclineDList.isEmpty()) {
-                        insertNclineD(businessUnit, ncsn, nclineDList);
+                        insertNclineD(businessUnit, nonconform.getNcsn(), nclineDList);
                     }
 
                     if(!nclineClsList.isEmpty()) {
-                        insertNclineCls(businessUnit, ncsn, nclineClsList);
+                        insertNclineCls(businessUnit, nonconform.getNcsn(), nclineClsList);
                     }
 
                     stgNonconformDAO.setStatusAndSaveStgNcHeader(stgNcHeader, "C", logId, logs, agentInfo, null, 
-                            "InterfaceToTipQaDAO.processNonconformance Exception: ");
+                            "InterfaceToTipQaDAO.processNonconformance Exception: ", stgNcDetails, serials);
                     
                 } catch(Exception e) {
                     String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -7008,9 +7016,9 @@ public class InterfaceToTipQaDataService {
         });
         createReqDto.setSerialMaster(serialList);
         boolean isLotControlled = serials.stream().anyMatch(x ->
-                !StringHelper.isNullorEmpty(x.getDateCode()) ||
-                        !StringHelper.isNullorEmpty(x.getDateCode()) ||
-                        !StringHelper.isNullorEmpty(x.getDateCode()));
+                !StringHelper.isNullorEmpty(x.getLotCode()) ||
+                !StringHelper.isNullorEmpty(x.getHeatCode()) ||
+                !StringHelper.isNullorEmpty(x.getDateCode()));
         createReqDto.setIsLotControlled(isLotControlled);
         boolean isSerialized = serials.stream().anyMatch(x ->
                 !StringHelper.isNullorEmpty(x.getSerialNumber()));
@@ -7023,6 +7031,7 @@ public class InterfaceToTipQaDataService {
         copyProperties(stgNcDetail, ncline, getNullPropertyNames(stgNcDetail));
         ncline.setDispPn(stgNcDetail.getComponentPn());
         ncline.setDispPnSn(stgNcDetail.getComponentSn());
+        ncline.setIsTextRevised("T");
         ncline.setIsInvestTextRevised("F");
         ncline.setWcaCommentsEdited(true);
         return  ncline;
@@ -7031,8 +7040,8 @@ public class InterfaceToTipQaDataService {
     private NclineC getNcLineCFromStgNcDetail(StgNcDetail stgNcDetail){
         NclineC nclineC = new NclineC();
         copyProperties(stgNcDetail, nclineC, getNullPropertyNames(stgNcDetail));
-        nclineC.setIsCauseTextRevised("F");
-        nclineC.setIsCaTextRevised("F");
+        nclineC.setIsCauseTextRevised("T");
+        nclineC.setIsCaTextRevised("T");
         nclineC.setIsPopupRevised("F");
         nclineC.setIsCaAttachmentRevised("F");
         nclineC.setIsCauseAttachmentRevised("F");
@@ -7047,7 +7056,7 @@ public class InterfaceToTipQaDataService {
         nclineD.setDispPn(stgNcDetail.getComponentPn());
         nclineD.setDispPnSn(stgNcDetail.getComponentSn());
         nclineD.setIsInvestTextRevised("F");
-        nclineD.setIsTextRevised("F");
+        nclineD.setIsTextRevised("T");
         nclineD.setPopupComplete("F");
         nclineD.setIsPopupRevised("F");
         nclineD.setIsAttachmentRevised("F");
@@ -7060,7 +7069,7 @@ public class InterfaceToTipQaDataService {
     private NclineCls getNcLineClsFromStgNcDetail(StgNcDetail stgNcDetail){
         NclineCls nclineCls = new NclineCls();
         copyProperties(stgNcDetail, nclineCls, getNullPropertyNames(stgNcDetail));
-        nclineCls.setIsTextRevised("F");
+        nclineCls.setIsTextRevised("T");
         nclineCls.setPopupComplete("F");
         nclineCls.setIsPopupRevised("F");
         nclineCls.setIsAttachmentRevised("F");

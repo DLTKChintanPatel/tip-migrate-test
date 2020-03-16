@@ -3,15 +3,12 @@
 /TipQABase/target/
 /TipQABase/TipQAServices/target/
 TipQABase/.idea/
+*.iml
 TipQABase/*/.settings/
 TipQABase/*/.project
 TipQABase/*/.factorypath
 TipQABase/*/.classpath
 TipQABase/.settings/
-TipQABase/TipQAServices/TipQAServices.iml
-TipQABase/TipQABase.iml
-TipQABase/TipQAWeb/TipQAWeb.iml
-TipQABase/TipQADataModel/TipQADataModel.iml
 TipQABase/.project
 TipQABase/TipQAWeb/nb-configuration.xml  
 DbUpdater/DBUpdaterApplication/target/

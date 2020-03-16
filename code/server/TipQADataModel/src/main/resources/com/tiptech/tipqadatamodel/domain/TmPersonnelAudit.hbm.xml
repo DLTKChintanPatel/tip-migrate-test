@@ -138,6 +138,15 @@
     <property name="tmPersonnelPk" type="java.lang.Long">
       <column name="TM_PERSONNEL_PK" precision="10" scale="0"/>
     </property>
+    <property name="hostLastImportDate" type="timestamp">
+      <column name="HOST_LAST_IMPORT_DATE" length="23"/>
+    </property>
+    <property name="hostMrpType" type="string">
+      <column length="12" name="HOST_MRP_TYPE" />
+    </property>
+    <property name="hostOrganization" type="string">
+      <column length="10" name="HOST_ORGANIZATION"/>
+    </property>
   </class>
 
   <database-object>

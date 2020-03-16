@@ -1,4 +1,4 @@
-// LINT_TAG 8C97F470C2D70A0636B04E450B305564E165B993F83BC148262A1A182AA5E6FE
+// LINT_TAG 597F04B8C94D9B6E9E151EC7B2D2A855CD4F4992EE30303DD880CC24CAB6DE34
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -923,7 +923,7 @@ public class UserService {
                     if(dateNeeded.after(today)) {
                         strPwErrorMessage = "PASSWORD_MINIMUM_TIME";
                     }
-                } catch (SQLException e) {
+                } catch (Exception e) {
                     strPwErrorMessage = "PASSWORD_DATABASE_FAILURE";
                 }
             }

@@ -1,4 +1,4 @@
-// LINT_TAG D646293FCC26664669FC8D61CCA6339F805D3DD8E92F207844E5BE0F87D68817
+// LINT_TAG 7BB358BA2FA381D9804B55936DECDF74D8E3751FE684B80809A54FB0DF6125B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,11 +47,13 @@ public class SupplierRatingAgentService {
     
     @Autowired
     SupplierPerformanceCronDAO supplierPerformanceCronDAO;
-     
+
     @Autowired
     SupplierRatingCallable supplierRatingCallable;
-    
-    
+
+    @Autowired
+    DateUtils dateUtils;
+
    /** call startCron() from any controller to start the background processing **/
     
     public void startCron(SupplierPerformanceRequestDTO data) throws Exception{
@@ -107,7 +109,7 @@ public class SupplierRatingAgentService {
             } else if ((SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.PREVIOUS.equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns)) ||
                       ("P".equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns))){
                 
-                Date lastMonth = DateUtils.getPreviousMonthYear(new Date());
+                Date lastMonth = DateUtils.getPreviousMonthYear(dateUtils.getCurrentDBDate());
                 year = String.format("%04d", DateUtils.getYearFromDate(lastMonth));
                 month = String.format("%02d", DateUtils.getMonthFromDate(lastMonth));
                 data.setRatingMonth(month);
@@ -211,7 +213,7 @@ public class SupplierRatingAgentService {
             } else if ((SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.PREVIOUS.equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns)) ||
                       ("P".equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns))){
                 
-                Date lastMonth = DateUtils.getPreviousMonthYear(new Date());
+                Date lastMonth = DateUtils.getPreviousMonthYear(dateUtils.getCurrentDBDate());
                 year = String.format("%04d", DateUtils.getYearFromDate(lastMonth));
                 month = String.format("%02d", DateUtils.getMonthFromDate(lastMonth));
                 data.setRatingMonth(month);

@@ -226,7 +226,7 @@ public class SupplierCaTransaction {
         this.caStatus = caStatus;
     }
     
-    public Boolean isLateResponse() {
+    public Boolean isLateResponse(Date currentDbDate) {
         Boolean result = false; 
         Date baseDate = null;
         if(!isNull(caExtension)) {
@@ -241,7 +241,7 @@ public class SupplierCaTransaction {
                     result = DateUtils.truncate(dateResponseReceived).after(DateUtils.truncate(baseDate));
                 }
                 else {
-                    Date currDate = new Date();
+                    Date currDate = currentDbDate;
                     result = DateUtils.truncate(currDate).after(DateUtils.truncate(baseDate));
                 }
             }
@@ -252,7 +252,7 @@ public class SupplierCaTransaction {
             }
         } else if(isNull(processDateCca)) {    //Supplierr has not reponded yet and CA is still sitting at status WCA
             if (!isNull(baseDate)) {
-                Date currDate = new Date();
+                Date currDate = currentDbDate;
                 result = DateUtils.truncate(currDate).after(DateUtils.truncate(baseDate));
             }
         }

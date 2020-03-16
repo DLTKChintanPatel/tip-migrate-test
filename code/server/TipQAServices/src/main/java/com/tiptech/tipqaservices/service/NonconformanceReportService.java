@@ -1,4 +1,4 @@
-// LINT_TAG 267854A03657F350908B5E845F522A716D47BE3C031237D8FF0F31E99D54D7BC
+// LINT_TAG 136FBA2BECF82A16A28AE9E29350B57CF0F1A4581C1504E9EA8B2C5E0F7B32A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -284,7 +284,7 @@ public class NonconformanceReportService {
 
                     String body = pr.getNcHeaderMessage();
 
-                    Date today = new Date();
+                    Date today = dateUtils.getCurrentDBDate();
 
                     javax.mail.Session msession
                             = NotificationService.createEmailSession(

@@ -1,4 +1,4 @@
-// LINT_TAG 3B87307246603FEFC06180C2C79C9AF391317DA158BCFA468DA7FCC56AA575BC
+// LINT_TAG 1E92041FE0E60433D959B651DFEDFC4FBDD54A391830DA1BA637A27FACCB5B7B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -26,6 +26,7 @@ import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
@@ -277,6 +278,7 @@ public class TCMWORelationsService {
                 .add("TCM_WO_RELATION.BUSINESS_UNIT IN (:businessUnits)");
         WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO();
         try(Session session = factory.openSession()) {
+            Date currentDate = dateUtils.getCurrentDBDate();
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("workOrder", parentWorkOrder);
             query.setParameter("rStatus", active ? "A" : "I");
@@ -288,7 +290,7 @@ public class TCMWORelationsService {
                 results.add(new MaterialInfoQueryResultDTO(raw));
             }
 
-            result = new WOMaterialInfoResponseDTO(parentWorkOrder);
+            result = new WOMaterialInfoResponseDTO(parentWorkOrder, currentDate);
 
             if ((long) results.size() < 1) {
                 return result;
@@ -378,7 +380,7 @@ public class TCMWORelationsService {
                 results.add(new MaterialInfoQueryResultDTO(raw));
             }
 
-            result = new WOMaterialInfoResponseDTO(parentWorkOrder);
+            result = new WOMaterialInfoResponseDTO(parentWorkOrder, dateUtils.getCurrentDBDate());
 
             if ((long) results.size() < 1) {
                 return result;

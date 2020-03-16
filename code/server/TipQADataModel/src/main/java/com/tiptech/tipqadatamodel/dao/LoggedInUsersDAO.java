@@ -1,4 +1,4 @@
-// LINT_TAG 2BE82DADB7184B8F52788789FA319565E8EBAF804779F88FC00C1B6BD6F892B0
+// LINT_TAG 8070A04116C1A57F6B588BB4F7DD00C4B05F26DB3003791A12384903631CD7B7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
@@ -69,7 +69,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         try {
             Criteria cr = session.createCriteria(GLoggedInUsers.class);
-            Date date = new Date();
+            Date date = dateUtils.getCurrentDBDate();
             cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
             cr.add(Restrictions.eq("loginid", request.getLoginid()));
             cr.add(Restrictions.eq("sessionId", request.getSessionId()));

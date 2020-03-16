@@ -1,4 +1,4 @@
-// LINT_TAG F0CB07923209019442D70A0973F38A0E31E8F616BA76F56B16E59EE4282B645B
+// LINT_TAG E16E665455577B4B447481111A11BA80D715C6A805AD0D95E62B28C8F503BB32
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -157,606 +157,606 @@ public class RiRecord  extends DomainBase implements Cloneable {
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateSourceInspDue;
-     
+
     public RiRecord() {
         super();
         this.isSerialized = "F";
     }
 
-	
+
     public long getRiRecordPk() {
         return this.riRecordPk;
     }
-    
+
     public void setRiRecordPk(long riRecordPk) {
         this.riRecordPk = riRecordPk;
     }
     public long getRisn() {
         return this.risn;
     }
-    
+
     public void setRisn(long risn) {
         this.risn = risn;
     }
     public String getReceiverNum() {
         return this.receiverNum;
     }
-    
+
     public void setReceiverNum(String receiverNum) {
         this.receiverNum = receiverNum;
     }
     public String getPartNumber() {
         return this.partNumber;
     }
-    
+
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
     }
     public String getPartRevision() {
         return this.partRevision;
     }
-    
+
     public void setPartRevision(String partRevision) {
         this.partRevision = partRevision;
     }
     public String getSupplier() {
         return this.supplier;
     }
-    
+
     public void setSupplier(String supplier) {
         this.supplier = supplier;
     }
     public String getManufacturer() {
         return this.manufacturer;
     }
-    
+
     public void setManufacturer(String manufacturer) {
         this.manufacturer = manufacturer;
     }
     public String getPoNumber() {
         return this.poNumber;
     }
-    
+
     public void setPoNumber(String poNumber) {
         this.poNumber = poNumber;
     }
     public Long getLineNumber() {
         return this.lineNumber;
     }
-    
+
     public void setLineNumber(Long lineNumber) {
         this.lineNumber = lineNumber;
     }
     public String getRStatus() {
         return this.RStatus;
     }
-    
+
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
     }
     public String getCommRefNum() {
         return this.commRefNum;
     }
-    
+
     public void setCommRefNum(String commRefNum) {
         this.commRefNum = commRefNum;
     }
     public String getInspRequired() {
         return this.inspRequired;
     }
-    
+
     public void setInspRequired(String inspRequired) {
         this.inspRequired = inspRequired;
     }
     public BigDecimal getLotQty() {
         return this.lotQty;
     }
-    
+
     public void setLotQty(BigDecimal lotQty) {
         this.lotQty = lotQty;
     }
     public BigDecimal getQtyOpen() {
         return this.qtyOpen;
     }
-    
+
     public void setQtyOpen(BigDecimal qtyOpen) {
         this.qtyOpen = qtyOpen;
     }
     public BigDecimal getQtyAccepted() {
         return this.qtyAccepted;
     }
-    
+
     public void setQtyAccepted(BigDecimal qtyAccepted) {
         this.qtyAccepted = qtyAccepted;
     }
     public BigDecimal getQtyRejected() {
         return this.qtyRejected;
     }
-    
+
     public void setQtyRejected(BigDecimal qtyRejected) {
         this.qtyRejected = qtyRejected;
     }
     public BigDecimal getQtyScrap() {
         return this.qtyScrap;
     }
-    
+
     public void setQtyScrap(BigDecimal qtyScrap) {
         this.qtyScrap = qtyScrap;
     }
     public BigDecimal getQtyMrb() {
         return this.qtyMrb;
     }
-    
+
     public void setQtyMrb(BigDecimal qtyMrb) {
         this.qtyMrb = qtyMrb;
     }
     public String getInspBy() {
         return this.inspBy;
     }
-    
+
     public void setInspBy(String inspBy) {
         this.inspBy = inspBy;
     }
     public Date getDateRec() {
         return this.dateRec;
     }
-    
+
     public void setDateRec(Date dateRec) {
         this.dateRec = dateRec;
     }
     public Date getDateInsp() {
         return this.dateInsp;
     }
-    
+
     public void setDateInsp(Date dateInsp) {
         this.dateInsp = dateInsp;
     }
     public Date getDateCompleted() {
         return this.dateCompleted;
     }
-    
+
     public void setDateCompleted(Date dateCompleted) {
         this.dateCompleted = dateCompleted;
     }
     public Date getDueDate() {
         return this.dueDate;
     }
-    
+
     public void setDueDate(Date dueDate) {
         this.dueDate = dueDate;
     }
     public String getDrawingRev() {
         return this.drawingRev;
     }
-    
+
     public void setDrawingRev(String drawingRev) {
         this.drawingRev = drawingRev;
     }
     public String getLotNumber() {
         return this.lotNumber;
     }
-    
+
     public void setLotNumber(String lotNumber) {
         this.lotNumber = lotNumber;
     }
     public String getCountry() {
         return this.country;
     }
-    
+
     public void setCountry(String country) {
         this.country = country;
     }
     public BigDecimal getSampleSize() {
         return this.sampleSize;
     }
-    
+
     public void setSampleSize(BigDecimal sampleSize) {
         this.sampleSize = sampleSize;
     }
     public String getWorkOrder() {
         return this.workOrder;
     }
-    
+
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
     }
     public String getLocation() {
         return this.location;
     }
-    
+
     public void setLocation(String location) {
         this.location = location;
     }
     public String getWarehouse() {
         return this.warehouse;
     }
-    
+
     public void setWarehouse(String warehouse) {
         this.warehouse = warehouse;
     }
     public String getIitype() {
         return this.iitype;
     }
-    
+
     public void setIitype(String iitype) {
         this.iitype = iitype;
     }
     public String getWdsProject() {
         return this.wdsProject;
     }
-    
+
     public void setWdsProject(String wdsProject) {
         this.wdsProject = wdsProject;
     }
     public BigDecimal getPurchPrice() {
         return this.purchPrice;
     }
-    
+
     public void setPurchPrice(BigDecimal purchPrice) {
         this.purchPrice = purchPrice;
     }
     public String getInspPriority() {
         return this.inspPriority;
     }
-    
+
     public void setInspPriority(String inspPriority) {
         this.inspPriority = inspPriority;
     }
     public Date getShelfLifeExpire() {
         return this.shelfLifeExpire;
     }
-    
+
     public void setShelfLifeExpire(Date shelfLifeExpire) {
         this.shelfLifeExpire = shelfLifeExpire;
     }
     public Long getTimeSpent() {
         return this.timeSpent;
     }
-    
+
     public void setTimeSpent(Long timeSpent) {
         this.timeSpent = timeSpent;
     }
     public String getPartGroup() {
         return this.partGroup;
     }
-    
+
     public void setPartGroup(String partGroup) {
         this.partGroup = partGroup;
     }
     public String getSnPattern() {
         return this.snPattern;
     }
-    
+
     public void setSnPattern(String snPattern) {
         this.snPattern = snPattern;
     }
     public BigDecimal getQtyStocked() {
         return this.qtyStocked;
     }
-    
+
     public void setQtyStocked(BigDecimal qtyStocked) {
         this.qtyStocked = qtyStocked;
     }
     public Long getLotResultMtsn() {
         return this.lotResultMtsn;
     }
-    
+
     public void setLotResultMtsn(Long lotResultMtsn) {
         this.lotResultMtsn = lotResultMtsn;
     }
     public String getCurrentOperation() {
         return this.currentOperation;
     }
-    
+
     public void setCurrentOperation(String currentOperation) {
         this.currentOperation = currentOperation;
     }
     public String getCurrentOperDesc() {
         return this.currentOperDesc;
     }
-    
+
     public void setCurrentOperDesc(String currentOperDesc) {
         this.currentOperDesc = currentOperDesc;
     }
     public String getFactoryCode() {
         return this.factoryCode;
     }
-    
+
     public void setFactoryCode(String factoryCode) {
         this.factoryCode = factoryCode;
     }
     public String getHostOrderNumber() {
         return this.hostOrderNumber;
     }
-    
+
     public void setHostOrderNumber(String hostOrderNumber) {
         this.hostOrderNumber = hostOrderNumber;
     }
     public String getFromHost() {
         return this.fromHost;
     }
-    
+
     public void setFromHost(String fromHost) {
         this.fromHost = fromHost;
     }
     public BigDecimal getOrigLotQty() {
         return this.origLotQty;
     }
-    
+
     public void setOrigLotQty(BigDecimal origLotQty) {
         this.origLotQty = origLotQty;
     }
     public Long getSrcsn() {
         return this.srcsn;
     }
-    
+
     public void setSrcsn(Long srcsn) {
         this.srcsn = srcsn;
     }
     public Date getSrcDateInserted() {
         return this.srcDateInserted;
     }
-    
+
     public void setSrcDateInserted(Date srcDateInserted) {
         this.srcDateInserted = srcDateInserted;
     }
     public String getInspStatus() {
         return this.inspStatus;
     }
-    
+
     public void setInspStatus(String inspStatus) {
         this.inspStatus = inspStatus;
     }
     public String getInspOrigin() {
         return this.inspOrigin;
     }
-    
+
     public void setInspOrigin(String inspOrigin) {
         this.inspOrigin = inspOrigin;
     }
     public String getIsSerialized() {
         return this.isSerialized;
     }
-    
+
     public void setIsSerialized(String isSerialized) {
         this.isSerialized = isSerialized;
     }
-    
+
     public BigDecimal getSrcTotalQtyRcvd() {
         return this.srcTotalQtyRcvd;
     }
-    
+
     public void setSrcTotalQtyRcvd(BigDecimal srcTotalQtyRcvd) {
         this.srcTotalQtyRcvd = srcTotalQtyRcvd;
     }
     public BigDecimal getSrcRmainQtyAcpt() {
         return this.srcRmainQtyAcpt;
     }
-    
+
     public void setSrcRmainQtyAcpt(BigDecimal srcRmainQtyAcpt) {
         this.srcRmainQtyAcpt = srcRmainQtyAcpt;
     }
     public String getSrcFullyReceived() {
         return this.srcFullyReceived;
     }
-    
+
     public void setSrcFullyReceived(String srcFullyReceived) {
         this.srcFullyReceived = srcFullyReceived;
     }
     public long getAttachmentGrp() {
         return this.attachmentGrp;
     }
-    
+
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
     public String getBusinessUnit() {
         return this.businessUnit;
     }
-    
+
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
     public String getSerializedDateCd() {
         return this.serializedDateCd;
     }
-    
+
     public void setSerializedDateCd(String serializedDateCd) {
         this.serializedDateCd = serializedDateCd;
     }
     public String getStartedBy() {
         return this.startedBy;
     }
-    
+
     public void setStartedBy(String startedBy) {
         this.startedBy = startedBy;
     }
     public String getWhoModified() {
         return this.whoModified;
     }
-    
+
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
     }
     public Date getDateModified() {
         return this.dateModified;
     }
-    
+
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
     }
     public String getReinspect() {
         return this.reinspect;
     }
-    
+
     public void setReinspect(String reinspect) {
         this.reinspect = reinspect;
     }
     public String getUsedInZ14Samp() {
         return this.usedInZ14Samp;
     }
-    
+
     public void setUsedInZ14Samp(String usedInZ14Samp) {
         this.usedInZ14Samp = usedInZ14Samp;
     }
     public String getUsedInAutoSamp() {
         return this.usedInAutoSamp;
     }
-    
+
     public void setUsedInAutoSamp(String usedInAutoSamp) {
         this.usedInAutoSamp = usedInAutoSamp;
     }
     public Long getReleaseNum() {
         return this.releaseNum;
     }
-    
+
     public void setReleaseNum(Long releaseNum) {
         this.releaseNum = releaseNum;
     }
     public String getAutoReceiver() {
         return this.autoReceiver;
     }
-    
+
     public void setAutoReceiver(String autoReceiver) {
         this.autoReceiver = autoReceiver;
     }
     public long getRevision() {
         return this.revision;
     }
-    
+
     public void setRevision(long revision) {
         this.revision = revision;
     }
     public String getIsTextRevised() {
         return this.isTextRevised;
     }
-    
+
     public void setIsTextRevised(String isTextRevised) {
         this.isTextRevised = isTextRevised;
     }
     public String getIsAttachmentRevised() {
         return this.isAttachmentRevised;
     }
-    
+
     public void setIsAttachmentRevised(String isAttachmentRevised) {
         this.isAttachmentRevised = isAttachmentRevised;
     }
     public String getHasDateCodes() {
         return this.hasDateCodes;
     }
-    
+
     public void setHasDateCodes(String hasDateCodes) {
         this.hasDateCodes = hasDateCodes;
     }
     public Long getAuditCommentsMtsn() {
         return this.auditCommentsMtsn;
     }
-    
+
     public void setAuditCommentsMtsn(Long auditCommentsMtsn) {
         this.auditCommentsMtsn = auditCommentsMtsn;
     }
     public String getProgramCode() {
         return this.programCode;
     }
-    
+
     public void setProgramCode(String programCode) {
         this.programCode = programCode;
     }
     public String getPartBuyer() {
         return this.partBuyer;
     }
-    
+
     public void setPartBuyer(String partBuyer) {
         this.partBuyer = partBuyer;
     }
     public String getIsKeyDataModified() {
         return this.isKeyDataModified;
     }
-    
+
     public void setIsKeyDataModified(String isKeyDataModified) {
         this.isKeyDataModified = isKeyDataModified;
     }
     public String getIssuingAgencyCode() {
         return this.issuingAgencyCode;
     }
-    
+
     public void setIssuingAgencyCode(String issuingAgencyCode) {
         this.issuingAgencyCode = issuingAgencyCode;
     }
     public String getEnterpriseIdentifier() {
         return this.enterpriseIdentifier;
     }
-    
+
     public void setEnterpriseIdentifier(String enterpriseIdentifier) {
         this.enterpriseIdentifier = enterpriseIdentifier;
     }
     public String getSiteCode() {
         return this.siteCode;
     }
-    
+
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
     }
     public String getHasInspectorAttach() {
         return this.hasInspectorAttach;
     }
-    
+
     public void setHasInspectorAttach(String hasInspectorAttach) {
         this.hasInspectorAttach = hasInspectorAttach;
     }
     public String getDrawingNumber() {
         return this.drawingNumber;
     }
-    
+
     public void setDrawingNumber(String drawingNumber) {
         this.drawingNumber = drawingNumber;
     }
     public String getAdditionalChanges() {
         return this.additionalChanges;
     }
-    
+
     public void setAdditionalChanges(String additionalChanges) {
         this.additionalChanges = additionalChanges;
     }
     public Long getRiFirstArticleId() {
         return this.riFirstArticleId;
     }
-    
+
     public void setRiFirstArticleId(Long riFirstArticleId) {
         this.riFirstArticleId = riFirstArticleId;
     }
     public String getMfgProcessRef() {
         return this.mfgProcessRef;
     }
-    
+
     public void setMfgProcessRef(String mfgProcessRef) {
         this.mfgProcessRef = mfgProcessRef;
     }
     public String getHostOrganization() {
         return this.hostOrganization;
     }
-    
+
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
     }
     public Long getHostPoKey() {
         return this.hostPoKey;
     }
-    
+
     public void setHostPoKey(Long hostPoKey) {
         this.hostPoKey = hostPoKey;
     }
     public String getIsLotControlled() {
         return this.isLotControlled;
     }
-    
+
     public void setIsLotControlled(String isLotControlled) {
         this.isLotControlled = isLotControlled;
     }
     public String getUseInvtAbbrv() {
         return this.useInvtAbbrv;
     }
-    
+
     public void setUseInvtAbbrv(String useInvtAbbrv) {
         this.useInvtAbbrv = useInvtAbbrv;
     }
@@ -764,210 +764,210 @@ public class RiRecord  extends DomainBase implements Cloneable {
     public String getIsLotSerial() {
         return this.isLotSerial;
     }
-    
+
     public void setIsLotSerial(String isLotSerial) {
         this.isLotSerial = isLotSerial;
     }
     public String getPurchDetailViewed() {
         return this.purchDetailViewed;
     }
-    
+
     public void setPurchDetailViewed(String purchDetailViewed) {
         this.purchDetailViewed = purchDetailViewed;
     }
     public Long getPurchNotesMtsn() {
         return this.purchNotesMtsn;
     }
-    
+
     public void setPurchNotesMtsn(Long purchNotesMtsn) {
         this.purchNotesMtsn = purchNotesMtsn;
     }
     public long getPurchAttachmentGrp() {
         return this.purchAttachmentGrp;
     }
-    
+
     public void setPurchAttachmentGrp(long purchAttachmentGrp) {
         this.purchAttachmentGrp = purchAttachmentGrp;
     }
     public BigDecimal getQtyDestroyed() {
         return this.qtyDestroyed;
     }
-    
+
     public void setQtyDestroyed(BigDecimal qtyDestroyed) {
         this.qtyDestroyed = qtyDestroyed;
     }
     public String getArdNumber() {
         return this.ardNumber;
     }
-    
+
     public void setArdNumber(String ardNumber) {
         this.ardNumber = ardNumber;
     }
     public String getMfgPartNumber() {
         return this.mfgPartNumber;
     }
-    
+
     public void setMfgPartNumber(String mfgPartNumber) {
         this.mfgPartNumber = mfgPartNumber;
     }
     public Long getHostInspId() {
         return this.hostInspId;
     }
-    
+
     public void setHostInspId(Long hostInspId) {
         this.hostInspId = hostInspId;
     }
     public String getWhoResp() {
         return this.whoResp;
     }
-    
+
     public void setWhoResp(String whoResp) {
         this.whoResp = whoResp;
     }
     public String getCountryOfMelt() {
         return this.countryOfMelt;
     }
-    
+
     public void setCountryOfMelt(String countryOfMelt) {
         this.countryOfMelt = countryOfMelt;
     }
     public Date getDateCreated() {
         return this.dateCreated;
     }
-    
+
     public void setDateCreated(Date dateCreated) {
         this.dateCreated = dateCreated;
     }
     public String getSupplierPartNumber() {
         return this.supplierPartNumber;
     }
-    
+
     public void setSupplierPartNumber(String supplierPartNumber) {
         this.supplierPartNumber = supplierPartNumber;
     }
     public String getPartFamily() {
         return this.partFamily;
     }
-    
+
     public void setPartFamily(String partFamily) {
         this.partFamily = partFamily;
     }
     public String getUnitOfMeasure() {
         return this.unitOfMeasure;
     }
-    
+
     public void setUnitOfMeasure(String unitOfMeasure) {
         this.unitOfMeasure = unitOfMeasure;
     }
     public String getAutoReceivedMethod() {
         return this.autoReceivedMethod;
     }
-    
+
     public void setAutoReceivedMethod(String autoReceivedMethod) {
         this.autoReceivedMethod = autoReceivedMethod;
     }
     public String getPartCriticalityCode() {
         return this.partCriticalityCode;
     }
-    
+
     public void setPartCriticalityCode(String partCriticalityCode) {
         this.partCriticalityCode = partCriticalityCode;
     }
     public Long getStepOrder() {
         return this.stepOrder;
     }
-    
+
     public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
     }
     public String getStepOrderDesc() {
         return this.stepOrderDesc;
     }
-    
+
     public void setStepOrderDesc(String stepOrderDesc) {
         this.stepOrderDesc = stepOrderDesc;
     }
     public String getSalesOrderNumber() {
         return this.salesOrderNumber;
     }
-    
+
     public void setSalesOrderNumber(String salesOrderNumber) {
         this.salesOrderNumber = salesOrderNumber;
     }
     public String getSalesOrderLineNumber() {
         return this.salesOrderLineNumber;
     }
-    
+
     public void setSalesOrderLineNumber(String salesOrderLineNumber) {
         this.salesOrderLineNumber = salesOrderLineNumber;
     }
     public String getHostMrpType() {
         return this.hostMrpType;
     }
-    
+
     public void setHostMrpType(String hostMrpType) {
         this.hostMrpType = hostMrpType;
     }
     public Date getHostLastImportDate() {
         return this.hostLastImportDate;
     }
-    
+
     public void setHostLastImportDate(Date hostLastImportDate) {
         this.hostLastImportDate = hostLastImportDate;
     }
     public String getCustomerNumber() {
         return this.customerNumber;
     }
-    
+
     public void setCustomerNumber(String customerNumber) {
         this.customerNumber = customerNumber;
     }
     public String getPurchasingUom() {
         return this.purchasingUom;
     }
-    
+
     public void setPurchasingUom(String purchasingUom) {
         this.purchasingUom = purchasingUom;
     }
     public String getInventoryUom() {
         return this.inventoryUom;
     }
-    
+
     public void setInventoryUom(String inventoryUom) {
         this.inventoryUom = inventoryUom;
     }
     public BigDecimal getPtiUomConvFactor() {
         return this.ptiUomConvFactor;
     }
-    
+
     public void setPtiUomConvFactor(BigDecimal ptiUomConvFactor) {
         this.ptiUomConvFactor = ptiUomConvFactor;
     }
     public String getPtiUomConvMethod() {
         return this.ptiUomConvMethod;
     }
-    
+
     public void setPtiUomConvMethod(String ptiUomConvMethod) {
         this.ptiUomConvMethod = ptiUomConvMethod;
     }
     public String getPtiInvUomConvRounding() {
         return this.ptiInvUomConvRounding;
     }
-    
+
     public void setPtiInvUomConvRounding(String ptiInvUomConvRounding) {
         this.ptiInvUomConvRounding = ptiInvUomConvRounding;
     }
     public String getContract() {
         return this.contract;
     }
-    
+
     public void setContract(String contract) {
         this.contract = contract;
     }
     public Long getReceiptLine() {
         return this.receiptLine;
     }
-    
+
     public void setReceiptLine(Long receiptLine) {
         this.receiptLine = receiptLine;
     }
