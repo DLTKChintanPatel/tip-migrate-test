@@ -1,4 +1,4 @@
-// LINT_TAG E423BC6455EA7DD83186E23B62D2C409835EA97A9A6E30473312B99FB3D4F152
+// LINT_TAG B75DFDB316F2E1554EC018CB5E36ACD64F3251E68F093496AC704FC1899D6A7C
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -30,7 +30,15 @@ class maintainenceController extends configurationInterface {
         });
 
         $scope.$on('SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
-            this.saveAgentGridMaintenanceData(false, false);
+            let promises = [];
+            for (let i = 0; i < this.agentGrids.length; i++) {
+                let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]);
+                let promise = dataGrid.saveEditData();
+                promises.push(promise);
+            }
+            Promise.all(promises).then(data => {
+                this.saveAgentGridMaintenanceData(false, false);
+            });
         });
 
         $scope.$on('CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
@@ -111,6 +119,7 @@ class maintainenceController extends configurationInterface {
                 this.distributeAgentGridData({});
             } else {
                 if (data.data.gridData) {
+                    this.domain.recordEdited = false;
                     let agentGridData = this.processGridData(data.data.gridData);
                     this.distributeAgentGridData(agentGridData);
                 }
@@ -334,13 +343,9 @@ class maintainenceController extends configurationInterface {
             }
         };
 
-        gridConfig.onRowUpdated = () => {
+        gridConfig.onRowUpdated = (e) => {
+            e.data.isEdited = true;
             this.domain.recordEdited = true;
-        };
-        gridConfig['onEditorPreparing'] = (e) => {
-            if (e.row && e.row.data) {
-                //e.component.selectRowsByIndexes([ e.row.dataIndex ]);
-            }
         };
         return gridConfig;
     }
@@ -805,7 +810,9 @@ class maintainenceController extends configurationInterface {
         for (let i = 0; i < this.agentGrids.length; i++) {
             let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]);
             let rows = dataGrid.getSelectedRowsData();
-            let validationResult = this.getUpdatedRowsValidationResult(rows);
+            let editedRows = this.agentMaintenanceGrid[this.agentGrids[i].grid].filter(row => row.isEdited);
+            let rowsToValidate = (fromResend || fromPurge) ? rows : editedRows;
+            let validationResult = this.getUpdatedRowsValidationResult(rowsToValidate);
             if (validationResult) {
                 let warningMessage = this.vari[0].INVALID_DATA_AGENT_MAINTENANCE.replace('%type%', validationResult.type).replace('%value%', validationResult.value).replace('%data%', validationResult.validData);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -833,9 +840,9 @@ class maintainenceController extends configurationInterface {
                     }
                 }
                 toBeSavedOrUpdatedRows.push(updatedRows);
-                continue;
+            } else {
+                toBeSavedOrUpdatedRows.push(editedRows);
             }
-            toBeSavedOrUpdatedRows.push(rows);
         }
         let boundType = this.getBoundType();
         switch (this.queryData.agentType) {
