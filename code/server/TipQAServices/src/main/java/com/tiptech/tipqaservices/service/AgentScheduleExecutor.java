@@ -1,4 +1,4 @@
-// LINT_TAG 5B6F0E2CCA3F0ADB84DC3EF06D91B68FC30FA4ED93A1E5BEB64326BF4EBB3415
+// LINT_TAG EA383D6E28F72C07062509655745BAC2791FC6F3A4C7FA655A099A55F6A911AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,12 +62,20 @@ public class AgentScheduleExecutor implements Runnable {
     private final InterfaceDAO interfaceDAO;
 
     private static Map<String, Future<?>> threadMap = new HashMap<>();
-
+    private static boolean alreadyInitialized = false;
     @Autowired
     public AgentScheduleExecutor(
             InterfaceDAO interfaceDAO
     ) {
         this.interfaceDAO = interfaceDAO;
+        try{
+            if(!alreadyInitialized) {
+                interfaceDAO.initializeAgentStatus(InetAddress.getLocalHost().getHostName());
+                alreadyInitialized = true;
+            }
+        } catch (Exception e) {
+            logger.error("AgentScheduleExecutor Initialization Exception: " , e);
+        }
     }
 
     @Override

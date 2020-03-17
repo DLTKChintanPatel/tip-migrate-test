@@ -1,4 +1,4 @@
-// LINT_TAG 2B4A992A76E6FC98FF310FCE95FB356065A49FB7A113B90CEA78FBAD6D85BC50
+// LINT_TAG 18336E2BEA87340814B6E0B1EE844E241D57C3F62EDB4AB7FD92115B15E73C28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -463,6 +463,34 @@ public class InterfaceDAO {
         }    
         return response;
     }
+
+    public void initializeAgentStatus(String agentServer) {
+        try {
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" UPDATE G_AGENT_STATUS_V SET AGENT_STATUS = \n" +
+                    "CASE \n" +
+                    "\tWHEN AGENT_STATUS = :RunOnce THEN :Stopped \n" +
+                    "\tWHEN AGENT_STATUS = :Running THEN :Active \n" +
+                    "END\n" +
+                    "WHERE AGENT_STATUS IN(:RunOnce, :Running) " +
+                    "AND AGENT_SERVER = :serverName ");
+
+            Session session = sessionFactory.getCurrentSession();
+
+            SQLQuery query = session.createSQLQuery(sql.toString());
+
+            query.setParameter("RunOnce", EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
+            query.setParameter("Running", EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
+            query.setParameter("Stopped", EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
+            query.setParameter("Active", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
+            query.setParameter("serverName", agentServer);
+            query.executeUpdate();
+
+        } catch(Exception e) {
+            logger.error("InterfaceDAO.initializeAgentStatus Exception: " , e);
+        }
+    }
+
 
     public List<AgentInfoDTO> getAgentsInfoByServer(EnumTypes.MRP_TYPE mrpType, String agentServer, Long agentStatusPk) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList<>();
