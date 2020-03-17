@@ -1,4 +1,4 @@
-// LINT_TAG 7D1487DF89B45FB1AF8A76BABAABD1357CF308F4BF5591AFCEEF81E9C862C4F8
+// LINT_TAG 8741F313E2BB08E42E051A03B194FA1A7A7E7BA117FA27E2C5ADA2763B256350
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,9 +45,12 @@ public class AcSecurityGroupDTO implements Serializable {
     private String allowQueryLbuCodeMaint;
     private String allowModifyAltOperation;
     private String limitUserToCurrOp;
+
     // from the EXT class
     private String performSkillOverride;
     private String allowAccessSupplierAudit;
+    private String restrictAcAuditTrail;
+    private String restrictAcLabelPrint;
 
     public AcSecurityGroupDTO() {
     }
@@ -298,5 +301,21 @@ public class AcSecurityGroupDTO implements Serializable {
 
     public void setAllowAccessSupplierAudit(String allowAccessSupplierAudit) {
         this.allowAccessSupplierAudit = allowAccessSupplierAudit;
-    } 
+    }
+
+    public String getRestrictAcAuditTrail() {
+        return restrictAcAuditTrail;
+    }
+
+    public void setRestrictAcAuditTrail(String restrictAcAuditTrail) {
+        this.restrictAcAuditTrail = restrictAcAuditTrail;
+    }
+
+    public String getRestrictAcLabelPrint() {
+        return restrictAcLabelPrint;
+    }
+
+    public void setRestrictAcLabelPrint(String restrictAcLabelPrint) {
+        this.restrictAcLabelPrint = restrictAcLabelPrint;
+    }
 }

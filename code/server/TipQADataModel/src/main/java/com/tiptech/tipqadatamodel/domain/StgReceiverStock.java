@@ -1,12 +1,14 @@
-// LINT_TAG 26A193F0504762E09A4AD5B17AA95E8A0074F31B3B26BD86F49684375DCE467A
+// LINT_TAG 4A944CA730A385D7152C6B943D0362ABECDE23E8DC620C46A9F2023CDCD4A27F
 
 package com.tiptech.tipqadatamodel.domain;
 
 
+import java.math.BigDecimal;
+
 public class StgReceiverStock extends StgMasterBase{
     private long stgReceiverStockId;
     private String receiverNum;
-    private long qtyStocked;
+    private BigDecimal qtyStocked;
 
     public StgReceiverStock() {
     }
@@ -27,11 +29,11 @@ public class StgReceiverStock extends StgMasterBase{
         this.receiverNum = receiverNum;
     }
 
-    public long getQtyStocked() {
+    public BigDecimal getQtyStocked() {
         return qtyStocked;
     }
 
-    public void setQtyStocked(long qtyStocked) {
+    public void setQtyStocked(BigDecimal qtyStocked) {
         this.qtyStocked = qtyStocked;
     }
 }

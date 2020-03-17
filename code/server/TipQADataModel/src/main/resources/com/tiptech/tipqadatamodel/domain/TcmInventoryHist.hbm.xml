@@ -160,12 +160,12 @@
         <property name="supplier" type="string">
             <column length="30" name="SUPPLIER"/>
         </property>
-        <property name="lifeLimitDays" type="java.lang.Long">
-            <column name="LIFE_LIMIT_DAYS" precision="10" scale="0" default='0'/>
-        </property>
-        <property name="lifeLimitExpDate" type="timestamp">
-            <column name="LIFE_LIMIT_EXP_DATE" length="8"/>
-        </property>
+<!--        <property name="lifeLimitDays" type="java.lang.Long">-->
+<!--            <column name="LIFE_LIMIT_DAYS" precision="10" scale="0" default='0'/>-->
+<!--        </property>-->
+<!--        <property name="lifeLimitExpDate" type="timestamp">-->
+<!--            <column name="LIFE_LIMIT_EXP_DATE" length="8"/>-->
+<!--        </property>-->
     </class>
 
   <database-object>

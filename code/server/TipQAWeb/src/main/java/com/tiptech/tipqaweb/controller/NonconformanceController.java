@@ -1,4 +1,4 @@
-// LINT_TAG 29170065C93AB446D5A63326280310F7B0735E8F033965C121C76EC268FC6A5F
+// LINT_TAG 9587E79C188863AAF9EEF41117804A8D7976A723B31C38B9730C28B93FE3A72
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1891,7 +1891,7 @@ public class NonconformanceController {
     public @ResponseBody BaseDTO getNcValidateDispositionCodes(@RequestBody NonconformanceGetRequestDTO req) {
         BaseDTO response = null;
         try {
-            response = nonconformanceService.getNcValidateDispositionCodes(req.getNcsn(),req.getBusinessUnit());
+            response = nonconformanceService.getNcValidateDispositionCodes(req.getNcsn(),req.getBusinessUnit(), false);
         } catch (Exception e) {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);

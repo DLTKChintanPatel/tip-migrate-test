@@ -1,4 +1,4 @@
-// LINT_TAG FBFC15731349FF0A210E4BB1C4CD0C78B705E7E14938A515624B66C288BA7449
+// LINT_TAG 1672673B5D02B4E3F7D7E8B8EF0B6937D698D3706D99CA9D27FD13BF0E43FE52
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -55,6 +55,7 @@ public class GWorkOrderOperationSteps  extends DomainBase {
      private long planNumber;
      private long planRevision;
      private String planApprovalStatus;
+     private long changeEventNum;
 
     public GWorkOrderOperationSteps() {
     }
@@ -506,6 +507,14 @@ public class GWorkOrderOperationSteps  extends DomainBase {
 
     public void setPlanApprovalStatus(String planApprovalStatus) {
         this.planApprovalStatus = planApprovalStatus;
+    }
+
+    public long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(long changeEventNum) {
+        this.changeEventNum = changeEventNum;
     }
 }
 

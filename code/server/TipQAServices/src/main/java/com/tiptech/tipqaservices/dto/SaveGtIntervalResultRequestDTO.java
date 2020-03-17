@@ -1,4 +1,4 @@
-// LINT_TAG 779F2F87CC0A5CC8DB2485C55579D4B54DCC3B76EB470E7C3F682E431512A669
+// LINT_TAG CB1AA00422D752B6AF0A6AA6B4AE55BCC47ABF2B45DB9F0DCA7D1BBD44736C43
 
 package com.tiptech.tipqaservices.dto;
 
@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 public class SaveGtIntervalResultRequestDTO {
     private GtIntervalResult gtIntervalResult;
     private BigDecimal currentInterval;
+    private long gtPreventMaintenancePk;
     
     public GtIntervalResult getGtIntervalResult(){
         return gtIntervalResult;
@@ -23,5 +24,13 @@ public class SaveGtIntervalResultRequestDTO {
     
     public void setCurrentInterval(BigDecimal currentInterval){
         this.currentInterval = currentInterval;
+    }
+
+    public long getGtPreventMaintenancePk() {
+        return gtPreventMaintenancePk;
+    }
+
+    public void setGtPreventMaintenancePk(long gtPreventMaintenancePk) {
+        this.gtPreventMaintenancePk = gtPreventMaintenancePk;
     }
 }

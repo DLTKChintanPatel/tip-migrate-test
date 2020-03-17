@@ -1,4 +1,4 @@
-// LINT_TAG 76966C006465E79A7BCC68F689D69DD6E14C7417571F6D6A7D6535EF7B920BBA
+// LINT_TAG AE69E68DB6B2737181CEB6A847C7E25E3160A487612320215E63AEF55C257F85
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -38,6 +38,7 @@ public class SnSpecInstructions extends DomainBase {
     private Long routeNumber;
     private String mrpRouteRev;
     private String alternate;
+    private long changeEventNum;
 
     // ext fields
     private Long planNumber;
@@ -302,5 +303,13 @@ public class SnSpecInstructions extends DomainBase {
 
     public void setAlternate(String alternate) {
         this.alternate = alternate;
+    }
+
+    public long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(long changeEventNum) {
+        this.changeEventNum = changeEventNum;
     }
 }

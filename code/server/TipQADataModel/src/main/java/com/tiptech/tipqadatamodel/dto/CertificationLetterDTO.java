@@ -1,4 +1,4 @@
-// LINT_TAG E49BBDCD4ED3E25ADA1FC1D0EC1941E4CFA4ADEBB6408A7BD7CCE083AE141F3A
+// LINT_TAG B477BD63772246E6F0BD85230492E13110C69BF3B9660E86C4F599BFF2EF9AA8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ public class CertificationLetterDTO {
     private String manufacturer;
     private Long certReportMtsn;
     private String gType;
+    private String certificateNum;
 
     public CertificationLetterDTO() {
     }
@@ -58,6 +59,7 @@ public class CertificationLetterDTO {
         this.manufacturer = (String) item[17];
         this.certReportMtsn = (item[18] != null) ? ((Number)item[18]).longValue() : null;
         this.gType = (String) item[19];
+        this.certificateNum = (String) item[20];
     }
 
     public CertificationLetterDTO(Long gtsn, String toolNum, String loginId, Long calMtsn, Date completeDate, Long tempature, Long humidity, String calPassFail, String calAdjReq, String modelNum, String manufacturerSn, String toolNumDesc, String invRefDoc, String poNumber, String category, String unitOfMeasure, String commRefNum, String manufacturer, Long certReportMtsn) {
@@ -241,5 +243,12 @@ public class CertificationLetterDTO {
     public void setCertReportMtsn(Long certReportMtsn) {
         this.certReportMtsn = certReportMtsn;
     }
-    
+
+    public String getCertificateNum() {
+        return certificateNum;
+    }
+
+    public void setCertificateNum(String certificateNum) {
+        this.certificateNum = certificateNum;
+    }
 }

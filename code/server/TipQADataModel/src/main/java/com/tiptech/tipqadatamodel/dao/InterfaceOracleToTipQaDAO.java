@@ -1,4 +1,4 @@
-// LINT_TAG 16885812D6FDD9CADD3CC01093A76A8D1852C4299FD44E1476CEF2891B1C89B0
+// LINT_TAG BBDFFFD054062B06D1EFE4E15E809ED9C5FEC784255147B5409A0FCF9997CBC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -332,7 +332,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
 
-                        Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord));
+                        Boolean shouldInsertUpper = !("BILL".equals(typeRecord) && "A".equals(transType));
 
                         Boolean isAlreadyInserted = Objects.equals(stgBomUpper.getUlPartNumber(), lastStgUpperProcessed.getUlPartNumber())
                                 && Objects.equals(stgBomUpper.getUlPartRev(), lastStgUpperProcessed.getUlPartRev())

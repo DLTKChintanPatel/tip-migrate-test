@@ -1,4 +1,4 @@
-// LINT_TAG E9B283112D1FDAD4333B71B5E8085AC98E60B19B25EE1904096C61F7EA586907
+// LINT_TAG 7F4919E19C40CD0B5B03BB8C1DC00388D9370DDCDB88E8C8BE384F53BABBABD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,7 @@ public class WoOpStepResultDTO {
     private String operationDesc;
     private long planNumber;
     private long planRevision;
+    private long changeEventNum;
     
     private String planApprovalStatus;
     
@@ -123,8 +124,9 @@ public class WoOpStepResultDTO {
         this.planNumber = element[40] == null ? 0L : ((BigDecimal) element[40]).longValue();
         this.planRevision = element[41] == null ? 0L : ((BigDecimal) element[41]).longValue();
         this.planApprovalStatus = (String) element[42];
-        this.operationDesc = (String) element[43];
-        this.preventIfPriorIncomplete = ((element[44] != null) ? ((String)element[44]) : "F");
+        this.changeEventNum = element[43] == null ? 0L : ((BigDecimal) element[43]).longValue();
+        this.operationDesc = (String) element[44];
+        this.preventIfPriorIncomplete = ((element[45] != null) ? ((String)element[45]) : "F");
     }
 
     public long getGWorkOrderOperStepsPk() {
@@ -485,6 +487,14 @@ public class WoOpStepResultDTO {
 
     public void setPlanApprovalStatus(String planApprovalStatus) {
         this.planApprovalStatus = planApprovalStatus;
+    }
+
+    public long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(long changeEventNum) {
+        this.changeEventNum = changeEventNum;
     }
 
     @Override

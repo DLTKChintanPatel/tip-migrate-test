@@ -1,4 +1,4 @@
-// LINT_TAG C848CDE19B8822246BFF445DEE2F89336E232EA495F61661E3EA9ED16297E954
+// LINT_TAG F597C37651AAC608F18EBFB87EE02F2524DAA8890F99B75D7F17D0A87F6F30D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,10 +9,9 @@ package com.tiptech.tipqadatamodel.util;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
@@ -101,7 +100,7 @@ public class ProjectAccess {
         return CreateProjectSQL(projectField, projectAccessType, loginId, businessUnit, leftProjectDigits, includeNullProjects, sub, false);
     }
 
-    public SQLQuery ProjAccessDataBind ( SQLQuery query, String loginId, String businessUnit ) {
+    public NativeQuery ProjAccessDataBind (NativeQuery query, String loginId, String businessUnit ) {
         query.setParameter( "loginId", loginId );
         query.setParameter( "businessUnit", businessUnit );
 

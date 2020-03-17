@@ -18,7 +18,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o200306b';
+  filename := 'o200312a';
   res := update_begin_step(filename, '10.0.0.11');
   if res = 1 then
     Begin
@@ -32,67 +32,66 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 		BEGIN
-		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL DROP COLUMN  NCLINE_MTSN;';
+		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL DROP COLUMN NCLINE_MTSN';
 		EXCEPTION
 		  WHEN column_not_exists THEN
 			NULL;
 		END;
 		BEGIN
-		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL DROP COLUMN  CORRECT_MTSN;';
+		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL DROP COLUMN CORRECT_MTSN';
 		EXCEPTION
 		  WHEN column_not_exists THEN
 			NULL;
 		END;
 		BEGIN
-		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL DROP COLUMN  CAUSE_MTSN;';
+		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL DROP COLUMN CAUSE_MTSN';
 		EXCEPTION
 		  WHEN column_not_exists THEN
 			NULL;
 		END;
 		BEGIN
-		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL DROP COLUMN  DISP_MTSN;';
+		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL DROP COLUMN DISP_MTSN';
 		EXCEPTION
 		  WHEN column_not_exists THEN
 			NULL;
 		END;
 		BEGIN
-		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL DROP COLUMN  CLOSE_MTSN;';
+		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL DROP COLUMN CLOSE_MTSN';
 		EXCEPTION
 		  WHEN column_not_exists THEN
 			NULL;
 		END;
 		
-		
 		BEGIN
-		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL ADD NC_DESC CLOB;';
+		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL ADD NC_DESC CLOB';
 		EXCEPTION
 		  WHEN column_exists THEN
 			NULL;
 		END;
 		
 		BEGIN
-		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL ADD NC_DESC CLOB;';
+		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL ADD NC_DESC CLOB';
 		EXCEPTION
 		  WHEN column_exists THEN
 			NULL;
 		END;
 		
 		BEGIN
-		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL ADD NC_DESC CLOB;';
+		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL ADD NC_DESC CLOB';
 		EXCEPTION
 		  WHEN column_exists THEN
 			NULL;
 		END;
 		
 		BEGIN
-		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL ADD NC_DESC CLOB;';
+		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL ADD NC_DESC CLOB';
 		EXCEPTION
 		  WHEN column_exists THEN
 			NULL;
 		END;
 		
 		BEGIN
-		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL ADD NC_DESC CLOB;';
+		  Execute Immediate 'ALTER TABLE STG_NC_DETAIL ADD NC_DESC CLOB';
 		EXCEPTION
 		  WHEN column_exists THEN
 			NULL;

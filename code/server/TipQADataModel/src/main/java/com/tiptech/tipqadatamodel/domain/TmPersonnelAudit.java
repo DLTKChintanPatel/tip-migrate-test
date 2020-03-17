@@ -1,4 +1,4 @@
-// LINT_TAG F4DB1C2FDF23F7F0036897B80DF23DFF6EF24FC10B7A4D32021B81742CBA05C9
+// LINT_TAG 932B3AE4D291D0BE6C0A75135CC06FCA0E8C5D433A8E22377621A45086E55FBB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -54,6 +54,9 @@ public class TmPersonnelAudit  extends DomainBase {
      private Clob commentsText;
      private Long tmPersonnelPk;
      private String commentsTextString;
+     private Date hostLastImportDate;
+     private String hostMrpType;
+     private String hostOrganization;
 
     public TmPersonnelAudit() {
     }
@@ -295,9 +298,29 @@ public class TmPersonnelAudit  extends DomainBase {
         this.commentsTextString = commentsTextString;
     }
 
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
 
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
 
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
 
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
 }
 
 

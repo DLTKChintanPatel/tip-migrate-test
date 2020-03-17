@@ -1,4 +1,4 @@
-// LINT_TAG FADAEB5D5163737D8006C888D96A8F107251E1CB07B24B4DCAB38D08FAC884CA
+// LINT_TAG 8DCA0BD0687347B882364E4977907C2C6DA66839E8698FD0FD2FFFE1EA7B73A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,14 +23,14 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import javax.servlet.ServletContext;
 import java.util.ArrayList;
 import java.util.List;
-import javax.servlet.ServletContext;
-import org.hibernate.query.NativeQuery;
 
 /**
  * @author muntasir
@@ -241,10 +241,10 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
 
             status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-            String scheduleType = AgentUtil.getScheduleType(agentInfo);
-            String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
-            
-            if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) || EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
+
+            if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) ||
+                    EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
+
                 String message = AgentUtil.getAgentStatusMessage(status,agentInfo);
                 agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     message);
@@ -254,11 +254,11 @@ public class InterfaceERPService extends BaseBackgroundService {
                 return false;
             }
 
-            status.setLastRunTime(dateUtils.getCurrentDBDate());
-
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus())) {
-                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate()));
+                status.setLastRunTime(dateUtils.getCurrentDBDate());
+                status.setNextStartTime(null);
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
+                agentStatusDAO.update(status);
             }
             agentStatusDAO.update(status);
 
@@ -269,8 +269,9 @@ public class InterfaceERPService extends BaseBackgroundService {
             response = processAgent(agentInfo);
 
             if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
-                response = interfaceToTipQaService.processAgent(agentInfo) && response;
+                response = (interfaceToTipQaService.processAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE));
             }
+
         } catch (Exception e) {
             String stackTraceMessage = "";
             stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(e);           
@@ -278,12 +279,13 @@ public class InterfaceERPService extends BaseBackgroundService {
                     "Failed to process Agent " + agentInfo.getAgentType(), stackTraceMessage);
         } finally {
             if (status != null && EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus())) {
+                String scheduleType = AgentUtil.getScheduleType(agentInfo);
+                String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
+                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate()));
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
                 agentStatusDAO.update(status);
             }
         }
-
-
         return response;
     }
 
