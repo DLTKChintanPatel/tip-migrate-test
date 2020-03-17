@@ -1,4 +1,4 @@
-// LINT_TAG EC6697CD1B2C0562E2BED91718F495E9D9C7CEAF5CC344E3835CA021A84E9B45
+// LINT_TAG A11E98801FEABAFDD7A811CA56CCF5A2EF0EE78030A457C2006D25012199902A
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -407,8 +407,6 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             //this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
-            this.methodChanged();
-            this.inspectLevelChanged();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
                 this.loadInstructionMemoText();
             }
@@ -527,8 +525,6 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 this.levelList = data.inspectionLevelList;
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
-                this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
-                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode" );
                 deferred.resolve();
             }
         } );
@@ -537,9 +533,6 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
 
     classCodeChanged () {
         this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
-        if ( this.critRecord.planCode == "1916" ) {
-            this.dependentListPopulateDefault();
-        }
         this.dataChanged();
     }
 
@@ -548,121 +541,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.dataChanged();
     }
 
-    methodChanged () {
-        if ( this.critRecord.planCode == "1916" ) {
-            if ( !this.critRecord.classification || !this.getFieldValue( "classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList ) ) {
-                this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
-                this.okExecute = "methodReset";
-                angular.element( "#specificCalibrationDetailWarningModal" ).modal( "show" );
-                return;
-            }
-        }
-        this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
-        this.getAqlSampleListByPlanCode();
-        this.enableDisableBasedOnPlanCode();
-        this.dependentListPopulateDefault();
-        this.dataChanged();
-    }
-
-    // frequencyChanged ( val ) {
-    //     console.log( val );
-    //     if ( this.critRecord.frequency < 0 || this.critRecord.frequency > 9999 ) {
-    //         return false;
-    //     }
-    //     this.dataChanged();
-    // }
-
     resetMethod () {
-        let sampMethod = this.specificcalibrationdomain.ipSetup.sampMthdDflt ? this.specificcalibrationdomain.ipSetup.sampMthdDflt : "";
-        $log.info( "resetMethod: ", sampMethod );
-        this.critRecord.planCode = sampMethod;
-        this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
-    }
-
-    inspectLevelChanged () {
-        $log.info( "inspectLevelChanged" );
-        this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
-        this.dataChanged();
-    }
-
-    dependentListPopulateDefault () {
-        // dependent on planCode and classification
-        let cls = this.critRecord.classification;
-        let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
-        let pcode = this.critRecord.planCode;
-        let tarr;
-        switch ( pcode ) {
-            case "1916": {
-                let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
-                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
-                tarr = this.levelList.filter( item => item.planCode == "1916" );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
-
-                switch ( level ) {
-                    case 'Minor':
-                        this.critRecord.inspectionLevel = this.specificcalibrationdomain.ipSetup.initMinorSampLvl1916;
-                        break;
-                    case 'Major':
-                        this.critRecord.inspectionLevel = this.specificcalibrationdomain.ipSetup.initMajorSampLvl1916;
-                        break;
-                    case 'Critical':
-                        tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                        this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
-                        this.critRecord.inspectionLevel = "1916-VII";
-                        break;
-                    default:
-                        break;
-                }
-
-                this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
-                break;
-            }
-            case "Z14":
-            default:
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
-                tarr = this.levelList.filter( item => item.planCode == pcode );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
-                break;
-        }
-    }
-
-    enableDisableBasedOnPlanCode () {
-        this.aqlDisable = false;
-        this.inspectionLevelDisable = false;
-        this.percentQtyDisable = false;
-        if ( this.critRecord.planCode == "%" || this.critRecord.planCode == "F" ) {
-            this.aqlDisable = true;
-            this.inspectionLevelDisable = true;
-            this.percentQtyDisable = false;
-        } else if ( this.critRecord.planCode == "Z14" ) {
-            if ( this.specificcalibrationdomain.ipSetup.lockoutZCritAql == "T" ) {
-                this.aqlDisable = true;
-                this.critRecord.aql = null;
-            } else {
-                this.aqlDisable = false;
-            }
-
-            if ( this.specificcalibrationdomain.ipSetup.lockoutZCritInspLevel == "T" ) {
-                this.inspectionLevelDisable = true;
-            } else {
-                this.inspectionLevelDisable = false;
-            }
-        } else if ( this.critRecord.planCode == "1916" ) {
-            let cls = this.critRecord.classification;
-            let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
-            switch ( level ) {
-                case 'Minor':
-                case 'Major':
-                case 'Critical':
-                    this.aqlDisable = true;
-                    this.percentQtyDisable = true;
-                    break;
-                default:
-                    this.aqlDisable = false;
-                    this.percentQtyDisable = false;
-                    break;
-            }
-        }
     }
 
     defaultPreloadDataCaptureInfo () {
@@ -721,28 +600,6 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             deferred.resolve();
         }
 
-        return deferred.promise;
-    }
-
-    getAqlSampleListByPlanCode () {
-        var deferred = this.$q.defer();
-        if ( this.critRecord && this.critRecord.planCode && this.critRecord.businessUnit ) {
-            let params = {
-                "businessUnit": this.critRecord.businessUnit,
-                "planCode":     this.critRecord.planCode
-            };
-            this.specificCalibrationDetailService.getAqlSampleList( params ).then( data =>{
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    angular.element( "#specificCalibrationDetailWarningModal" ).modal( "show" );
-                    deferred.reject();
-                } else {
-                    this.aqlArrayList = [];
-                    this.aqlArrayList =  data.aqlSampleList;
-                    deferred.resolve();
-                }
-            } );
-        }
         return deferred.promise;
     }
 
@@ -851,15 +708,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.specificcalibrationdomain.toolNum = "";
         this.critRecord = {};
         this.critRecord.measurementType = "A";
-        this.critRecord.planCode = this.specificcalibrationdomain.ipSetup.sampMthdDflt ? this.specificcalibrationdomain.ipSetup.sampMthdDflt : "";
-        this.critRecord.aql = this.specificcalibrationdomain.ipSetup.aqlDflt ? this.specificcalibrationdomain.ipSetup.aqlDflt : "";
-        this.critRecord.inspectionLevel = this.specificcalibrationdomain.ipSetup.inspLevelDflt ? this.specificcalibrationdomain.ipSetup.inspLevelDflt : "";
-        this.critRecord.units2 = this.specificcalibrationdomain.ipSetup.defUnits ? this.specificcalibrationdomain.ipSetup.defUnits : "";
-        this.critRecord.classification = this.specificcalibrationdomain.ipSetup.dfltClassification ? this.specificcalibrationdomain.ipSetup.dfltClassification : "";
-        this.critRecord.firstarticle = this.specificcalibrationdomain.ipSetup.dfltFirstarticle == "T" ? "T" : "F";
-        this.critRecord.lotByLot = this.specificcalibrationdomain.ipSetup.dfltLotByLot == "T" ? "T" : "F";
-        this.critRecord.rework = this.specificcalibrationdomain.ipSetup.dfltRework == "T" ? "T" : "F";
-        this.critRecord.engineering = this.specificcalibrationdomain.ipSetup.dfltEngineering == "T" ? "T" : "F";
+        this.critRecord.units2 = "";
+        this.critRecord.classification = "";
         this.critRecord.partNumber = null;
         this.critRecord.operationCode = null;
         this.critRecord.processCode = null;
@@ -879,7 +729,6 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.critRecord.isReviewTextRevised = "F";
         this.critRecord.prvntIfPriorCritIncmp = "F";
         this.critRecord.passFailRequired = "F";
-        this.critRecord.ipCriteriaPk = 0;
         this.critRecord.critSn = 0;
         this.critRecord.appliesToPmNewArticle = "F";
         this.critRecord.appliesToPmQuarterly = "F";
@@ -893,7 +742,6 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.critRecord.businessUnit = this.userData.businessUnit;
         //this.critRecord.periodType = "N";
         this.critRecord.accountability = "C";
-        this.critRecord.critStatus = this.getCritStatusBasedOnParams();
         this.critRecord.toleranceType = "T";
         // this.critRecord.dateExpires = null;
         // this.dateExpires = null;
@@ -910,35 +758,11 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
         this.updateHeaderInfo( this.critRecord );
-        if ( this.critRecord.planCode ) {
-            this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
-            this.getAqlSampleListByPlanCode();
-            this.enableDisableBasedOnPlanCode();
-            this.dependentListPopulateDefault();
-            this.inspectLevelChanged();
-        }
         if ( this.critRecord.classification ) {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         }
         this.updateButtons();
         this.dataChanged();
-    }
-
-    getCritStatusBasedOnParams () {
-        let critStatus = "";
-        if ( this.specificcalibrationdomain.ipSetup.reqCritApproval === "F" ) {
-            critStatus = "A";
-        } else {
-            if ( this.specificcalibrationdomain.ipSetup.reqNewCritReadyAppr === "F" ) {
-                critStatus = "W";
-                this.critRecord.completedBy = this.userData.loginId;
-                this.critRecord.isCompletedByModified = "T";
-            } else {
-                critStatus = "N";
-            }
-        }
-
-        return critStatus;
     }
 
     handleTolearenceTypeSelection () {

@@ -26,7 +26,6 @@ class SpecificCalibrationController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
-        this.getIpSetup();
     }
 
     showWarningMessage(msg, decision) {
@@ -37,22 +36,6 @@ class SpecificCalibrationController extends ComponentController {
         let mySaveDisabled = this.domain.saveDataDisable || this.domain.requiredToolChanged;
         $log.info('mySaveDisabled', mySaveDisabled);
         return mySaveDisabled;
-    }
-
-    getIpSetup () {
-        if (  !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
-            this.dataService.getIpSetup( {} ).then( data => {
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
-                } else {
-                    this.domain.ipSetup = data.data.ipSetup;
-                }
-            } );
-        }
-    }
-    isReviewApprovalEnabled () {
-        return this.domain.ipSetup && this.domain.ipSetup.reqCritApproval === 'T';
     }
 
     setRecord ( record, scope ) {

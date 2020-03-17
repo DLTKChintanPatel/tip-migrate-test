@@ -1,4 +1,4 @@
-// LINT_TAG 5A3661D6398CD0EC0B27938D174FBC8B9A0473B6233C920DD775A9466B05E9E9
+// LINT_TAG FA52E1D6C2E06491FA693862E30C39CB0295090ECB5AAEB5B1F745D48B117ABC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2152,16 +2152,16 @@ class IpInspectController extends ComponentController {
             this.ipTraceGridConfig = this.getTraceGridConfig( this.vari[0], false );
             this.ipTraceGridData = [];
             this.ipTraceGridData = angular.copy( this.domain.ipDto.serialList );
-            if ( this.domain.locus == 'SFE' ) {
-                if ( this.ipTraceGridData.length == 0 ) {
-                    this.ipTraceGridData.push( { "quantity": this.domain.woInfo.orderQty } );
-                }
-            } else {
-                //TODO what to do for standalone IP
-                if ( this.ipTraceGridData.length == 0 ) {
-                    this.ipTraceGridData.push( { "quantity": this.newRec.lotQty } );
-                }
-            }
+            // if ( this.domain.locus == 'SFE' ) {
+            //     if ( this.ipTraceGridData.length == 0 ) {
+            //         this.ipTraceGridData.push( { "quantity": this.domain.woInfo.orderQty } );
+            //     }
+            // } else {
+            //     //TODO what to do for standalone IP
+            //     if ( this.ipTraceGridData.length == 0 ) {
+            //         this.ipTraceGridData.push( { "quantity": this.newRec.lotQty } );
+            //     }
+            // }
             $log.info( "traceability: ", this.ipTraceGridData );
         }
         angular.element( '#ipTraceabilityModal' ).modal( 'show' );
@@ -2339,6 +2339,21 @@ class IpInspectController extends ComponentController {
     }
 
     saveTraceable () {
+        let qtySum = 0;
+        for (let item of this.ipTraceGridData) {
+            qtySum += item.quantity;
+        }
+        if ( this.domain.locus == 'SFE' ) {
+            if (qtySum > this.domain.woInfo.orderQty) {
+                this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_WO'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+        } else {
+            if (qtySum > this.newRec.lotQty) {
+                this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+        }
         this.domain.ipDto.serialList = [];
         this.domain.ipDto.serialList = angular.copy( this.ipTraceGridData );
         this.domain.ipDto.serialList.forEach( function(elem) {

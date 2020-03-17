@@ -292,7 +292,7 @@ class SpecificInstructionController extends ComponentController {
 
     disableAddToPlan () {
         let isDisable = (
-            (this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord))
+            (this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) || !this.domain.currentSelectedSpecificInstructionRecord.businessUnit)
         || (this.objectIsEmpty(this.mdManufacturingPlanDomain))
         || (this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord))
         || (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"));

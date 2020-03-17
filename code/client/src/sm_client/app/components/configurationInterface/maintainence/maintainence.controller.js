@@ -1,4 +1,4 @@
-// LINT_TAG B75DFDB316F2E1554EC018CB5E36ACD64F3251E68F093496AC704FC1899D6A7C
+// LINT_TAG 622C8A7F92D322AD9A827015D9771FC378B80178941868218850F8CE6F4C0FEA
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -351,7 +351,7 @@ class maintainenceController extends configurationInterface {
     }
 
     getBoundType() {
-        let interfaceType = this.queryData.interfaceType ? this.queryData.interfaceType : "";
+        let interfaceType = this.queryData && this.queryData.interfaceType ? this.queryData.interfaceType : "";
         if (interfaceType.includes("QATO")) {
             return "out";
         } else if (interfaceType.includes("TOQA")) {
@@ -757,7 +757,7 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
-                this.gridLabel[agent.grid] = this.vari[0].GAGE;
+                this.gridLabel[agent.grid] = this.vari[0].GAGE_MASTER;
                 break;
             case "VendorApproval":
                 agent = {
@@ -832,7 +832,7 @@ class maintainenceController extends configurationInterface {
                     } else if (fromPurge && ((rows[j].rStatus && rows[j].rStatus == 'E')
                         || (rows[j].transtat && rows[j].transtat == 'E'))) {
                         if (rows[j].rStatus) {
-                            rows[j].rStatus = 'C';
+                            rows[j].rStatus = 'D';
                         } else if (rows[j].transtat) {
                             rows[j].transtat = 'C';
                         }

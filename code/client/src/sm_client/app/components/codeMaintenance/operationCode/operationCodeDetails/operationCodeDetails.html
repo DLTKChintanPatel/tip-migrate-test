@@ -2,7 +2,7 @@
     <div class="row">   
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" autocomplete="off">    
             </div>
             <div>
@@ -11,19 +11,19 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</label>
                 </div>
                 <div class="equal-margin">
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
                     <input type="text" id="operationCodeField" class="form-control uppercase" ng-model="vm.operationRecord.operationCode" maxlength="15" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.revision > 0"  name="operationCodeField" autocomplete="off" capitalize="true">
                 </div>
                 <div class="equal-margin">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="60" class="form-control" ng-model="vm.operationRecord.operationDesc" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.isPlanApproved" name="none" autocomplete="off">
                 </div>
                 <div class=" equal-margin has-feedback">
-                    <label>{{vm.vari[0].ROUTE_CODE }}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE }}</label>
                     <input type="text" maxlength="32" ng-model="vm.operationRecord.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.screenIsViewOnly || vm.isPlanApproved" ng-change="vm.dataModified()"  capitalize="true" name="none" autocomplete="off"/><span ng-click="!vm.screenIsViewOnly && vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                 </div>
                 <div class="equal-margin">
-                    <label>{{vm.vari[0].OPERATION_METHOD }}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Operation_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_METHOD }}</label>
                     <select ng-model="vm.operationRecord.launchExternalType" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.operationMethodChanged();"></select>
                 </div>
                 <div >
@@ -40,16 +40,16 @@
                 </div>
     
                 <div>
-                    <input type="checkbox" ng-model="vm.operationRecord.opControlFromHost"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].FROM_HOST}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.opControlFromHost"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].FROM_HOST}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.opControlManufacturing" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].MANUFACTURING}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.opControlManufacturing" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].MANUFACTURING}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.opControlInspection"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].INSPECTION}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.opControlInspection"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].INSPECTION}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" ng-model="vm.operationRecord.opControlOsp" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].OSP}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.opControlOsp" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].OSP}}</label>
                 </div>
                 <div>
                     <div>
@@ -65,7 +65,7 @@
         </div>
         <div class="col-md-4 col-sm-4">  
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" maxlength="8" class="form-control" ng-model="vm.operationRecord.whoModified" readonly name="none" autocomplete="off">    
             </div>
             <div>
@@ -77,13 +77,13 @@
                     <input type="checkbox" ng-model="vm.operationRecord.warnOfOpenNc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.allowProWOpennc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.allowProWOpennc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Allow_Process_with_Open_NCs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.limitConfigAccess" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].LIMIT_ACCESS_TO_CONFIGURATION_RECORDS}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.limitConfigAccess" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Limit_Access_to_Config_recs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LIMIT_ACCESS_TO_CONFIGURATION_RECORDS}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.preventIfPriorIncomplete"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.preventIfPriorIncomplete"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Prevent_Processing_if_Prior_Ops', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.allowProcessPreReleaseTcm"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION}}</label>
@@ -100,7 +100,7 @@
             </div> -->
             <div class="equal-margin">
                 <hr class="sqm-hr ">
-                <label>{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label>
+                <label ng-mouseenter="vm.openHelpInfo('DM_Template_Toolbar', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label>
             </div>
             <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved"></attachmentbar>
             <div class="equal-margin">
@@ -122,11 +122,11 @@
             <div class="equal-margin">
                 <div class="row">
                     <div class="col-sm-3">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}">{{vm.vari[0].REVISION}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
                         <input type="number" class="form-control" ng-model="vm.operationRecord.revision" readonly>    
                     </div>
                     <div class="col-sm-3">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                         <input type="text" class="form-control" ng-model="vm.operationRecord.businessUnit" readonly name="none" autocomplete="off">    
                     </div>
                     <div class="col-md-3" style="padding-top: 20px">
@@ -152,7 +152,7 @@
                     <input type="checkbox" ng-model="vm.operationRecord.appliesToNc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].NC_IDENTIFICATION_TAB}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.useAsDevhistRec" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.useAsDevhistRec" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Use_Device_History_for_IP___SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
                 </div>
             </div>
             <div>   
@@ -161,26 +161,26 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].SN_SPECIFIC}}">{{vm.vari[0].SN_SPECIFIC}}</label>
                 </div>
                 <div>
-                    <label>{{vm.vari[0].DISPLAY_ORDER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
                     <input type="number" class="form-control" ng-model="vm.operationRecord.operationOrder" ng-disabled="vm.screenIsViewOnly|| vm.isPlanApproved" ng-change="vm.dataModified()"/>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.passFail" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].PASS_OR_FAILED_STATUS_USED}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.passFail" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Pass_Fail_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASS_OR_FAILED_STATUS_USED}}</label>
                 </div>
             </div>
             <div>
                 <div class="equal-margin">
                     <hr class="sqm-hr ">
-                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].TOOL_USAGE_CONTROL}}</label>                
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Tool_Usage_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_USAGE_CONTROL}}</label>                
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.operationRecord.reqToolUsage" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.requiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Tool_Usage_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.operationRecord.reqToolUsage" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.requiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                         </div>
                         <div class="col-sm-12" >
-                            <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
+                            <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}" ng-mouseenter="vm.openHelpInfo('Tool_Usage_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
                             <input type="number" ng-model="vm.operationRecord.minToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isPlanApproved || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
                         </div>
                     </div>
@@ -238,7 +238,7 @@
             </div>
             <div class="modal-body">
                 <div class="col-md-6">
-                    <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER }}" >
+                    <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER }}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         <input type="radio"  ng-change="vm.handleAssetType()" ng-model="vm.searchOnAssetType" ng-checked="vm.searchOnAssetType" value="assetNumber"> {{ vm.vari[0].ASSET_NUMBER }}
                     </label>                      
                 </div>

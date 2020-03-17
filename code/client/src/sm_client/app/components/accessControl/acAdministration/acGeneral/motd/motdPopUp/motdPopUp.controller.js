@@ -1,9 +1,9 @@
-// LINT_TAG F9D64C475F39681F7915DC1258F40876C72BFF25F88935B43F10238EF521CD32
+// LINT_TAG 8AC77D54967970486D7E75B1836BDBFF86853E37F2F86F1548BD62667C7750B
 'use strict';
 import $log from 'hlog';
 
 //var parentScope = {};
-var motdChildScope = {};
+var motdChildScope;
 var motdList = [];
 import { getDefaultHtmlEditorConfig } from '../../../../../components.controller';
 

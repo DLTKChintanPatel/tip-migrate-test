@@ -53,11 +53,15 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeCode" readonly name="none" autocomplete="off">
         </div>
-        <div class="col-md-3">
+        <div class="col-md-2">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_REVISION}}">{{vm.vari[0].ROUTE_REVISION}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeRev" readonly name="none" autocomplete="off">
+        </div>
+        <div class="col-md-2">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeNumber" readonly name="none" autocomplete="off">
         </div>
@@ -65,19 +69,27 @@
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.mrpRouteRev" readonly name="none" autocomplete="off">
         </div>
+        <div class="col-md-2">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.planNumber" readonly name="none" autocomplete="off">
+        </div>
     </div>
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-5">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeDesc" readonly name="none" autocomplete="off">
         </div>
-        <div class="col-md-3">
+        <div class="col-md-2">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.alternate" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION}}">{{vm.vari[0].HOST_ORGANIZATION}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.hostOrganization" readonly name="none" autocomplete="off">
+        </div>
+        <div class="col-md-2">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.planRevision" readonly name="none" autocomplete="off">
         </div>
     </div>
 </div>
