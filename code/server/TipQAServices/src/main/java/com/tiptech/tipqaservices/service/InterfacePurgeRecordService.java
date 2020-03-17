@@ -1,4 +1,4 @@
-// LINT_TAG 9E843C1D08678A94A9F558265CDBB70332E62D2029ADEAF915C0B92D2A5CFE65
+// LINT_TAG 797EE7D6023D73BF0BDBC0F2982C859DC2E7DF23311A2C09C4B058997177BF71
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -124,6 +124,9 @@ public class InterfacePurgeRecordService {
                 break;
             case SPECIFIC_CRITERIA:
                 tableList.add("STG_SPECIFIC_CRITERIA");
+                break;
+            case SN_CONFIG:
+                tableList.add("STG_SN_CONFIG");
                 break;
             default:
                 break;
