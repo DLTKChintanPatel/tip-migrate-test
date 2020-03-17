@@ -1,4 +1,4 @@
-// LINT_TAG B66A929322AB0ACF5C5EBAF49E9583A8846F74489A3232A099C17B5E3E9D21EF
+// LINT_TAG 872C1A12B03892E9FC86103F657B81EE82F4FA1D9127E94D54584A0BB9EBAEC3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4129,6 +4129,9 @@ public class InspectionService {
                 long reviewMtsn = this.saveMemoText(ipCriteria.getReviewText(), ipCriteria.getBusinessUnit(), ipCriteria.getReviewCommentsMtsn());
                 ipCriteria.setReviewCommentsMtsn(reviewMtsn);
             }
+
+            Long instMtsnForHist = this.getMtsnForMemoHist("IP", ipCriteria.getBusinessUnit(), ipCriteria.getInstMtsn());
+            Long reviewMtsnForHist = this.getMtsnForMemoHist("IP", ipCriteria.getBusinessUnit(), ipCriteria.getReviewCommentsMtsn());
            
             if("F".equals(ipSetup.getReqCritApproval())){
                 ipCriteria.setDateApproved(now);
@@ -4214,7 +4217,7 @@ public class InspectionService {
                 ipCriteria.setWhoModified(userInfo.getLoginId());
             }
             if(request.isIsCreating()){
-                inspectionDAO.saveIpCriteriaAndHist(ipCriteria, true);
+                inspectionDAO.saveIpCriteriaAndHist(ipCriteria, true, instMtsnForHist, reviewMtsnForHist);
             }
             else if(request.isIsUpdating()){
                 /*if(!isNull(ipCriteria.getIsApprovedByModified()) && ipCriteria.getIsApprovedByModified().equals("T")){
@@ -4227,7 +4230,7 @@ public class InspectionService {
                     ipCriteria.setCritStatus("W");
                     ipCriteria.setIsCompletedByModified("F");
                 }*/
-                inspectionDAO.saveIpCriteriaAndHist(ipCriteria, false);
+                inspectionDAO.saveIpCriteriaAndHist(ipCriteria, false, instMtsnForHist, reviewMtsnForHist);
             }
             ipCriteria.setIsReviewTextRevised("F");
             ipCriteria.setIsInstTextRevised("F");
@@ -4273,7 +4276,23 @@ public class InspectionService {
                 ipCritRecord.setCritDate(dateUtils.getCurrentDBDate());
                 ipCritRecord.setIsInstTextRevised("F");
                 ipCritRecord.setIsReviewTextRevised("F");
-                inspectionDAO.saveIpCriteriaAndHist(ipCritRecord, true);
+
+                if (ipCritRecord.getInstMtsn() != null && ipCritRecord.getInstMtsn() > 0) {
+                    MemoRequestDTO memoReq = new MemoRequestDTO("IP", "A", ipCritRecord.getInstMtsn(), ipCritRecord.getBusinessUnit());
+                    MemoResponseDTO memoRes = this.memoService.getMemoText(memoReq, ipCritRecord.getBusinessUnit(), false);
+                    ipCritRecord.setInstMtsn(this.saveMemoText(memoRes.getText(), ipCritRecord.getBusinessUnit(), null));
+                }
+
+                if (ipCritRecord.getReviewCommentsMtsn() != null && ipCritRecord.getReviewCommentsMtsn() > 0) {
+                    MemoRequestDTO memoReq = new MemoRequestDTO("IP", "A", ipCritRecord.getReviewCommentsMtsn(), ipCritRecord.getBusinessUnit());
+                    MemoResponseDTO memoRes = this.memoService.getMemoText(memoReq, ipCritRecord.getBusinessUnit(), false);
+                    ipCritRecord.setReviewCommentsMtsn(this.saveMemoText(memoRes.getText(), ipCritRecord.getBusinessUnit(), null));
+                }
+
+                Long instMtsnForHist = this.getMtsnForMemoHist("IP", ipCritRecord.getBusinessUnit(), ipCritRecord.getInstMtsn());
+                Long reviewMtsnForHist = this.getMtsnForMemoHist("IP", ipCritRecord.getBusinessUnit(), ipCritRecord.getReviewCommentsMtsn());
+
+                inspectionDAO.saveIpCriteriaAndHist(ipCritRecord, true, instMtsnForHist, reviewMtsnForHist);
                 ipCritList.add(ipCritRecord);
             }
             response.setIpCritList(ipCritList);
@@ -4421,7 +4440,10 @@ public class InspectionService {
                 ipCommonCriteria.setReviewCommentsMtsn(reviewMtsn);
                 requestData.setIsReviewTextRevised("F");
             }
-            
+
+            Long instMtsnForHist = this.getMtsnForMemoHist("IP", ipCommonCriteria.getBusinessUnit(), ipCommonCriteria.getInstMtsn());
+            Long reviewMtsnForHist = this.getMtsnForMemoHist("IP", ipCommonCriteria.getBusinessUnit(), ipCommonCriteria.getReviewCommentsMtsn());
+
             IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
             if("F".equals(ipSetup.getReqCritApproval())){
                 ipCommonCriteria.setDateApproved(now);
@@ -4497,7 +4519,7 @@ public class InspectionService {
 //            if (request.isIsCreating()) {
 //                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());
 //            } else if(request.isIsUpdating()){
-                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());
+                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList(), instMtsnForHist, reviewMtsnForHist);
 //            }
 
             org.springframework.beans.BeanUtils.copyProperties(ipCommonCriteria, requestData);
@@ -4626,6 +4648,9 @@ public class InspectionService {
         
         IpCriteriaHist histRecord = new IpCriteriaHist();
         copyProperties( criteria, histRecord );
+
+        histRecord.setInstMtsn(this.getMtsnForMemoHist("IP", histRecord.getBusinessUnit(), histRecord.getInstMtsn()));
+
         session.save(histRecord);
         
         criteria.setIsInstTextRevised("F");    
@@ -5679,5 +5704,9 @@ public class InspectionService {
             java.util.logging.Logger.getLogger(InspectionService.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         return response;
+    }
+
+    private Long getMtsnForMemoHist(String moduleType, String businessUnit, Long mtsn) throws IOException {
+        return (mtsn == null || mtsn == 0) ? 0L : this.memoService.copyMemoForHistRecord(moduleType, businessUnit, mtsn);
     }
 }
