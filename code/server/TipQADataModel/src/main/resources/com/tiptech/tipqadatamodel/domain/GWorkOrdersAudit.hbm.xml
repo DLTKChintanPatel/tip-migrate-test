@@ -248,7 +248,7 @@
             <column name="WORK_ORDER_REVISION" precision="10" scale="0" not-null="true">
             </column>
         </property>
-        <property name="changeEventNum" type="Long">
+        <property name="changeEventNum" type="long">
             <column name="CHANGE_EVENT_NUM" precision="10" scale="0" default="0"/>
         </property>
     </class>
