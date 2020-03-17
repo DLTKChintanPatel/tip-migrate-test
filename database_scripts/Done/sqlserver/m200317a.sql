@@ -1,11 +1,11 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
-    mods by: Riley
-       date: 03/16/2020
+    mods by: Enosis
+       date: 03/17/2020
    versions: 10.0.0.11
-      issue: 39455
-       desc: Adding Change Event to work instructions
+      issue: Ontime 39321
+       desc: Renaming column name of STG_GAGE_MASTER table
 */
 
 DECLARE @filename varchar(10)
