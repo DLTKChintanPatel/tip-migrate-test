@@ -1,4 +1,4 @@
-// LINT_TAG AE01C4F9DBB75134C3EAA6778611F16B977C5D1D63CE8E3CA79F6FD21BEBA5FC
+// LINT_TAG 12C0E6CBFFB60640C32F91020793207C1E52789199DBE59A36191EC54E323578
 'use strict';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
@@ -18,7 +18,7 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
         this.record = {};
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtOverdueToolsRpt245.accessType || this.userData.gtData.gtAccessMap.GTfrmGtOverdueToolsRpt245.accessType != 'E';
+        // this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtOverdueToolsRpt245.accessType || this.userData.gtData.gtAccessMap.GTfrmGtOverdueToolsRpt245.accessType != 'E';
         this.activate();
     }
 
