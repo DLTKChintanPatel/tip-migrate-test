@@ -6107,7 +6107,7 @@ public class ReceivingInspectionService {
                 gHostTrans.setReceiptLine(riRecord.getReceiptLine());
                 if(!"T".equals(bu.getUseCauseCodePaymentDisp()) || transactList.isEmpty()) {
                     logger.log( Level.DEBUG, "save gHostTrans data" );
-                    gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
+                    inspectionDAO.saveGHostTrans( gHostTrans );
                 } else {
                     saveGHostTransPerNcline(gHostTrans, riRecord);
                 }
@@ -6159,7 +6159,7 @@ public class ReceivingInspectionService {
                 return;
             } else if("C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
                 logger.log(Level.DEBUG, "save gHostTrans data");
-                gHostTransPk = inspectionDAO.saveGHostTrans(gHostTrans);
+                inspectionDAO.saveGHostTrans(gHostTrans);
             }
         }
         //logger.log( Level.DEBUG, "gHostTransPk: " + gHostTransPk );
