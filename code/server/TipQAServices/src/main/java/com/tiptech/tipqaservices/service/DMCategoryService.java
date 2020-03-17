@@ -1,4 +1,4 @@
-// LINT_TAG 48EDFC26332A4C1B3A55AA8A52A4B9589AA1EF1AC514AF91CE3CE63589732B09
+// LINT_TAG C6B9809560BB20AD3330ADBCC354131729081F5B6394CF74014D2E58D036AC52
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -189,20 +189,24 @@ public class DMCategoryService {
         DmCatToAprovals dcta = request.getDmCatToAprovals();
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(dcta.getBusinessUnit());
+
+        DmCatToAprovals dmCatToAprovals = dmCategoryDAO.getDMCatToApprovalRecord(dcta.getDmCategory(), dcta.getApprovalGroup(), dcta.getBusinessUnit());
+        if(dmCatToAprovals != null && (dmCatToAprovals.getDmCatToAprovalsPk() != dcta.getDmCatToAprovalsPk())) {
+            response.setMessage("DUPLICATE_RECORD_EXIST");
+            return response;
+        }
         
         dmCategoryDAO.saveOrUpdate(dcta);
 
         //Get again
-        List<DmCatToAprovals> list = dmCategoryDAO.getDMCatToApprovalList(
-                businessUnits, dcta.getDmCategory());
+        DmCatToAprovals record = dmCategoryDAO.getDMCatToApprovalRecord(dcta.getDmCategory(), dcta.getApprovalGroup(), dcta.getBusinessUnit());
 
-        if (list.isEmpty()) {
+        if (record == null) {
             response.setMessage("ERROR");
             return response;
         }
 
-        DmCatToAprovals updated = list.get(0);
-        response.setDmCatToAprovals(updated);
+        response.setDmCatToAprovals(record);
         return response;
     }
     
