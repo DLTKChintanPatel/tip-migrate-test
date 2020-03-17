@@ -248,8 +248,8 @@
             <column name="WORK_ORDER_REVISION" precision="10" scale="0" not-null="true">
             </column>
         </property>
-        <property name="changeEventNum" type="java.lang.Long">
-            <column name="CHANGE_EVENT_NUM" precision="10" scale="0"/>
+        <property name="changeEventNum" type="Long">
+            <column name="CHANGE_EVENT_NUM" precision="10" scale="0" default="0"/>
         </property>
     </class>
 

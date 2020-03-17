@@ -101,7 +101,7 @@
       </column>
     </property>
     <property name="changeEventNum" type="long">
-      <column name="CHANGE_EVENT_NUM" precision="10" scale="0">
+      <column name="CHANGE_EVENT_NUM" precision="10" scale="0" default="0">
       </column>
     </property>
   </class>
