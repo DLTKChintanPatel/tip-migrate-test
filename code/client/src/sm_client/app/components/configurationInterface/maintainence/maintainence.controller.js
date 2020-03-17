@@ -1,4 +1,4 @@
-// LINT_TAG B75DFDB316F2E1554EC018CB5E36ACD64F3251E68F093496AC704FC1899D6A7C
+// LINT_TAG 9EC77A4588BE9A9DE15DB1B08FF5B8D70D8C0D2C795F7042F38E0B36A9973ACE
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -757,7 +757,7 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
-                this.gridLabel[agent.grid] = this.vari[0].GAGE;
+                this.gridLabel[agent.grid] = this.vari[0].GAGE_MASTER;
                 break;
             case "VendorApproval":
                 agent = {
