@@ -1,4 +1,4 @@
-// LINT_TAG 684082A71BE5026107525185E53E6693A8FBBEB27ED796973C1AF68F66B3E42C
+// LINT_TAG FADAEB5D5163737D8006C888D96A8F107251E1CB07B24B4DCAB38D08FAC884CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -428,7 +428,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Stated Purging Record");
             interfacePurgeRecordService.purgeRecordsForAgent(agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  "Completed Purging Record" ,true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  "Completed Purging Record");
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceERPService.purgeInterfaceRecords Exception: " + e.getMessage());
