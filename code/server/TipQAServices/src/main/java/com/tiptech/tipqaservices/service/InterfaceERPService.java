@@ -1,4 +1,4 @@
-// LINT_TAG 2082B028B8C51C6E8CB64A0EA6DE5D7D29F1D0E2922F9BEE73450D43B3115D5A
+// LINT_TAG 7438471C33100F82F7F3298D74BAD03C93BB4F951E7E9FE00F83150EECF6C1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -262,7 +262,8 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
             agentStatusDAO.update(status);
 
-            interfacePurgeRecordService.purgeRecordsForAgent(agentInfo);
+           // interfacePurgeRecordService.purgeRecordsForAgent(agentInfo);
+            purgeInterfaceRecords(agentInfo);
             response = processAgent(agentInfo);
 
             if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
@@ -419,6 +420,20 @@ public class InterfaceERPService extends BaseBackgroundService {
 
         return response;
     }
+
+    private void purgeInterfaceRecords(AgentInfoDTO agentInfo) throws Exception {
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Stated Purging Record");
+            interfacePurgeRecordService.purgeRecordsForAgent(agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  "Completed Purging Record" ,true);
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceERPService.purgeInterfaceRecords Exception: " + e.getMessage());
+            logger.error(e);
+        }
+    }
+
 
     Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
