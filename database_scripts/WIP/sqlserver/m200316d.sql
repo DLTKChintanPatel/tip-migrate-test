@@ -1,14 +1,12 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
-<<<<<<< HEAD
     mods by: Riley
        date: 03/16/2020
    versions: 10.0.0.11
       issue: 
        desc: Adding Change Event to work instructions
 */
-
 
 DECLARE @filename varchar(10)
 DECLARE @res int
@@ -28,7 +26,6 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-<<<<<<< HEAD
 	set @ex = dbo.columnExists('G_WORK_ORDERS', 'CHANGE_EVENT_NUM');
 	if @ex < 1
 	begin
