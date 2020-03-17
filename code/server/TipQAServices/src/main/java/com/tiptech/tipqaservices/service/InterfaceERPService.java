@@ -1,4 +1,4 @@
-// LINT_TAG 464A5FE749C2EB4B46DAD6D70AE5FD65A6610753E34180017EF5A1BBB04B1E5C
+// LINT_TAG 8DCA0BD0687347B882364E4977907C2C6DA66839E8698FD0FD2FFFE1EA7B73A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,7 +59,11 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     @Autowired
     private DateUtils dateUtils;
-    
+
+    @Autowired
+    private InterfacePurgeRecordService interfacePurgeRecordService;
+
+
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
 
@@ -256,8 +260,14 @@ public class InterfaceERPService extends BaseBackgroundService {
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
                 agentStatusDAO.update(status);
             }
+            agentStatusDAO.update(status);
 
+            // purge record only for Inbound Agents
+            if(agentInfo.getInterfaceType().contains("TOQA")) {
+                purgeInterfaceRecords(agentInfo);
+            }
             response = processAgent(agentInfo);
+
             if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
                 response = (interfaceToTipQaService.processAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE));
             }
@@ -414,6 +424,20 @@ public class InterfaceERPService extends BaseBackgroundService {
 
         return response;
     }
+
+    private void purgeInterfaceRecords(AgentInfoDTO agentInfo) throws Exception {
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Stated Purging Record");
+            interfacePurgeRecordService.purgeRecordsForAgent(agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  "Completed Purging Record");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceERPService.purgeInterfaceRecords Exception: " + e.getMessage());
+            logger.error(e);
+        }
+    }
+
 
     Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;

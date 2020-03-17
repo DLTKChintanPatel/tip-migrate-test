@@ -1284,7 +1284,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.PLANNING_APPROVAL_TYPE as A, \n ");
         sb.append("G_PROJECT_TASK.TASK_NAME, \n ");
         sb.append("G_WORK_ORDERS.PLANNING_GROUP, \n ");
-        sb.append("G_WORK_ORDERS.PLANNING_GROUP, \n ");
+        sb.append("G_WORK_ORDERS.WORK_ORDER_REVISION, \n ");
         sb.append("G_WORK_ORDERS.CHANGE_EVENT_NUM \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
@@ -1733,7 +1733,8 @@ public class WorkOrderDAO extends BaseDAO {
             record.setTaskName((String) element[63]);
             record.setPlanningGroup((String) element[64]);
 			record.setWorkOrderRevision((element[65] != null) ? ((Number) element[65]).longValue() : 0L);
-			record.setChangeEventNum((element[65] != null) ? ((BigDecimal) element[65]).longValue() : 0);            response.add(record);
+			record.setChangeEventNum((element[66] != null) ? ((BigDecimal) element[66]).longValue() : 0);
+			response.add(record);
         }
         return response;
     }
