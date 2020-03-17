@@ -1,4 +1,4 @@
-// LINT_TAG 9EC77A4588BE9A9DE15DB1B08FF5B8D70D8C0D2C795F7042F38E0B36A9973ACE
+// LINT_TAG DB17E9260995E0656D164B4FC98AEBE07DDB061ABFC531C526577E1DBF9A89C8
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -351,7 +351,7 @@ class maintainenceController extends configurationInterface {
     }
 
     getBoundType() {
-        let interfaceType = this.queryData.interfaceType ? this.queryData.interfaceType : "";
+        let interfaceType = this.queryData && this.queryData.interfaceType ? this.queryData.interfaceType : "";
         if (interfaceType.includes("QATO")) {
             return "out";
         } else if (interfaceType.includes("TOQA")) {
