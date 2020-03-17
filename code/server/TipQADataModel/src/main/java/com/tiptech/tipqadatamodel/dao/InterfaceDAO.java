@@ -1,4 +1,4 @@
-// LINT_TAG 18336E2BEA87340814B6E0B1EE844E241D57C3F62EDB4AB7FD92115B15E73C28
+// LINT_TAG 19DE5A0A0DF1380580D14F560E462EE844E825A41FB89F0179C994C6DC0A53E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1074,4 +1074,25 @@ public class InterfaceDAO {
             return null;
         }
     }
+
+    public void executePurgeRecordQuery (Session session, String sql, AgentInfoDTO agentInfo, boolean isParentTableQuery,
+                                   boolean childTableExist, boolean purgeByDate, Date purgeDate) {
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameter("businessUnit", agentInfo.getBusinessUnit());
+        if(isParentTableQuery) {
+            if(purgeByDate) {
+                query.setParameter("lastImportDate", purgeDate);
+            }
+
+            if(childTableExist)  {
+                List<String> activeOrErrorRStausList = new ArrayList<>();
+                activeOrErrorRStausList.add("A");
+                activeOrErrorRStausList.add("E");
+                activeOrErrorRStausList.add("P");
+                query.setParameterList("errorOrActiveRstatusList", activeOrErrorRStausList);
+            }
+        }
+        query.executeUpdate();
+    }
+
 }
