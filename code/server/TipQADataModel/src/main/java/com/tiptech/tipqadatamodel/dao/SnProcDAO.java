@@ -1958,7 +1958,7 @@ public class SnProcDAO extends BaseDAO {
             serialAssign.setCustSnAttachmentGrp(0L);
             serialAssign.setIsCustSnTextRevised("F");
             serialAssign.setIsCustSnAttachmentRevised("F");
-            
+            serialAssign.setFromHost("T");
             try {
                 this.saveGSerialAssign(serialAssign, false);
             } catch (Throwable e) {
