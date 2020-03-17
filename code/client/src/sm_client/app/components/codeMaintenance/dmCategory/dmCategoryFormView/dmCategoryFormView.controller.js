@@ -1,4 +1,4 @@
-// LINT_TAG E4A76BC946CB07245FC7680B5AF3033186EB4714BBF257567F06EB7DAC8E5640
+// LINT_TAG 5C470DCBD61C33AFB020D665C1065C15DDA1886EFBDA5522CF0B618C99A64D28
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -362,13 +362,20 @@ class DMCategoryFormViewController extends DMCategoryController {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'approvalGroup') {
                     col.editCellTemplate = (container, options) => {
-                        let templtet = `<div class="row"><div class="col-sm-11"><input type="text" class="form-control"`;
-                        templtet += `class="form-control input-sm" ng-change="vm.gridValueChanged()"`;
-                        templtet += `ng-model="vm.customEditField.approvalGroup"/>`;
-                        templtet += `</div><div class="col-sm-1 text-center">`;
-                        templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click="vm.openFindForm(${options.rowIndex})">`;
-                        templtet += `</i></div>`;
-                        container.append(self.$compile(templtet)(self.scope));
+                        $('<div>')
+                            .appendTo(container)
+                            .dxTextBox({
+                                "value":          self.customEditField.approvalGroup,
+                                "onValueChanged": (e) => {
+                                    self.customEditField.approvalGroup = e.value;
+                                    self.gridValueChanged('approvalGroup', self.customEditField.approvalGroup);
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                        style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click = "vm.openFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        container.append(self.$compile(template)(self.scope));
                     };
                 }
             });
@@ -448,6 +455,8 @@ class DMCategoryFormViewController extends DMCategoryController {
                 self.formMode == self.enums.FROM_MODE_NEW) {
                 var selectedRows = e.selectedRowKeys;
                 e.component.deselectRows(selectedRows);
+            } else {
+                this.currentRecordIndex = this.visibleItems.indexOf(e.selectedRowKeys[0]);
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -524,6 +533,7 @@ class DMCategoryFormViewController extends DMCategoryController {
 
     deleteRecord() {
         let datagrid = getGridInstance(this.gridParameters.containerName);
+        this.currentSelectedRecord = datagrid.getKeyByRowIndex(this.currentRecordIndex);
         datagrid.saveEditData().done((e) => {
             datagrid.deleteRow(this.currentRecordIndex);
         });
@@ -638,6 +648,7 @@ class DMCategoryFormViewController extends DMCategoryController {
                 } else {
                     //this.curr.0
                     this.setApprovalsBrowseModeBtnState();
+                    this.scope.$broadcast('DM_CATEGORY_RECORD_CHANGED');
                     d.resolve();
                 }
             });
@@ -828,12 +839,20 @@ class DMCategoryFormViewController extends DMCategoryController {
     //**Find Form Related */
 
     openFindForm(index) {
+        this.openFindFormIndex = index;
         openPersonApprovalGroupModal(this, "DM_CATEGORY_APPROVALS_NOTIFICATION");
     }
 
     reassignPersonGroup(data) {
-        this.customEditField.approvalGroup = data;
-        this.gridValueChanged('approvalGroup', data);
+        if (data) {
+            let dxdatagrid = getGridInstance(this.gridParameters.containerName);
+            this.currentSelectedRecord = dxdatagrid.getKeyByRowIndex(this.openFindFormIndex);
+            this.currentRecordIndex = this.openFindFormIndex;
+            this.currentSelectedRecord.approvalGroup = data;
+            this.customEditField.approvalGroup = data;
+            dxdatagrid.cellValue(this.currentRecordIndex, 'approvalGroup', data);
+            this.gridValueChanged('approvalGroup', data);
+        }
     }
 
     /*End Approval Grid */
