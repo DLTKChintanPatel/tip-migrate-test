@@ -1,4 +1,4 @@
-// LINT_TAG F62A93E051BCD8D5981FE1DA631988FB9AACB13AC00B80BF5433A8E21272659F
+// LINT_TAG DB7E04F1DEC66EB240E5B9E0A34B3A113251BF887910E9AE40AA601E78950378
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -105,6 +105,18 @@ public class InterfacePurgeRecordService {
             case RECEIVER_STOCK:
                 tableList.add("STG_RECEIVER_STOCK");
                 break;
+            case NONCONFORMANCE:
+                tableList.add("STG_NC_HEADER");
+                break;
+            case GT_MASTER:
+                tableList.add("STG_GAGE_MASTER");
+                break;
+            case GT_CALIBRATION:
+                tableList.add("STG_GT_CAL_RECORD");
+                break;
+            case SPECIFIC_CRITERIA:
+                tableList.add("STG_SPECIFIC_CRITERIA");
+                break;
             default:
                 break;
         }
@@ -174,6 +186,12 @@ public class InterfacePurgeRecordService {
             case "STG_PERSONNEL":
                 columns.add("PERSONNEL_ID");
                 break;
+            case "STG_NC_HEADER":
+                columns.add("HEADER_ID");
+                break;
+            case "STG_NC_DETAIL":
+                columns.add("DETAIL_ID");
+                break;
             default:
                 break;
         }
@@ -213,6 +231,12 @@ public class InterfacePurgeRecordService {
             case "STG_PERSONNEL":
                 tables.add("STG_PERSONNEL_BUM");
                 tables.add("STG_PERSONNEL_BUM_JOB");
+                break;
+            case "STG_NC_HEADER":
+                tables.add("STG_NC_DETAIL");
+                break;
+            case "STG_NC_DETAIL":
+                tables.add("STG_NC_SERIAL");
                 break;
             default:
                 break;
