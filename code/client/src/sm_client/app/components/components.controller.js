@@ -1,4 +1,4 @@
-// LINT_TAG 77574901F4B5DD77DBCBB7CDDD722814FF6DC08801DA9C870DBE873A82651654
+// LINT_TAG 35C20C03052A4B07E993528EE935B8BB4D6AC9A814B02F213EF1237E963B1F74
 /**
  * Base controller class
  */
@@ -435,6 +435,9 @@ class ComponentController {
                     if (temp[i]) {
                         temp[i].savedReadOnly = temp[i].isReadOnly ? true : false;
                         temp[i].isReadOnly = true;
+                        if (temp[i].attachmentSettings) {
+                            temp[i].attachmentSettings.isViewOnly = true;
+                        }
                     }
                 }
             }

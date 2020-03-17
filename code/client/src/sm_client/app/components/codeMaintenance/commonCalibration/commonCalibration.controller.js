@@ -24,8 +24,6 @@ class CommonCalibrationController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
-        this.getIpSetup();
     }
 
     isSaveDisabled () {
@@ -52,27 +50,10 @@ class CommonCalibrationController extends ComponentController {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
-    getIpSetup () {
-        if (  !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
-            this.dataService.getIpSetup( {} ).then( data => {
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( "#commonCalibrationParentWarningModal" ).modal( "show" );
-                } else {
-                    this.domain.ipSetup = data.data.ipSetup;
-                }
-            } );
-        }
-    }
-
     //determineAccess() {
     //    this.domain.editAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';
     //    this.domain.viewAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'V' || this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';
     //}
-
-    isReviewApprovalEnabled () {
-        return this.domain.ipSetup && this.domain.ipSetup.reqCritApproval === 'T';
-    }
 
     setRecord ( record, scope ) {
         this.domain.modifiedCritRecord = null;

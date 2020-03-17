@@ -1,4 +1,4 @@
-// LINT_TAG 98AB59B5DEFD5D818349D2C82F15A6A56F78EF82464104DE24AE257B783E917D
+// LINT_TAG E7BFF7BEA7B668B4E3858ED8AC3CBD5E92527E44CBD7480C73B5A26DE1D695C0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3132,11 +3132,11 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmGblRouterRpt119 ? this.userData.menuAccessMap.NCfrmGblRouterRpt119.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcHistoryRpt119'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcListingRpt119'),
                                         "name":       lang.NC_LISTING,
                                         "url":        "app.ncreports.ncreportslisting",
                                         "parentName": "app.ncreports.ncreportslisting",
-                                        "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcHistoryRpt119 ? this.userData.menuAccessMap.NCfrmNcHistoryRpt119.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcListingRpt119 ? this.userData.menuAccessMap.NCfrmNcListingRpt119.accessType : "N"
                                     }
                                 ]
                             }

@@ -26,8 +26,6 @@ class CommonCalibrationDomain {
 
         this.modifiedCritRecord = null;
 
-        this.ipSetup = null;
-
         this.query = {
             "critCode":          null,
             "skillLevel":        null,
