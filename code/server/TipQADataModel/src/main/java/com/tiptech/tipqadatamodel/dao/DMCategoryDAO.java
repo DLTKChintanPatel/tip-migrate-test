@@ -1,4 +1,4 @@
-// LINT_TAG 3D49FCD10D8AFC74F184319F6378CC0AD72A961101C00F0E586816EF29996B69
+// LINT_TAG B18AF5FAEE38B80DE036AFFAA86F6BBB31D744356A0438F094C8A8815F86F75F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -263,5 +263,14 @@ public class DMCategoryDAO extends BaseDAO {
         }
 
         return dmCategoryReturnList;
+    }
+
+    public DmCatToAprovals getDMCatToApprovalRecord(String dmCategory, String approvalGroup, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmCategory", dmCategory));
+        conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        DmCatToAprovals response = querySingle(DmCatToAprovals.class, conditions);
+        return response;
     }
 }
