@@ -1,4 +1,4 @@
-// LINT_TAG 2C1258D627F5BB4974C586CD9CEE047041533215010E41D587E583FF29598BC8
+// LINT_TAG 293A7DD2B0E39130082CB5A664EA2CA8C2970EACA84EA6068A890F51B764F543
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1372,12 +1372,27 @@ class IpInspectInspectController extends IpInspectController {
             }).catch(err => {
                 this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
-            this.getMemoText(this.selectedCriteria.instructionsMTSN).then(data => {
-                this.timeout(() => {
-                    this.selectedCriteria.instructions = data;
-                }, 0);
-            }).catch(err => {
-                this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+
+            let params = {
+                "critType":        this.selectedCriteria.critType,
+                "critSN":          this.selectedCriteria.critSN,
+                "critCode":        this.selectedCriteria.critCode,
+                "critRev":         this.selectedCriteria.critRev,
+                "businessUnit":    this.userData.businessUnit,
+                "reqCritApproval": this.domain.ipSetup.reqCritApproval,
+                "memoRequestDTO":  {
+                    "moduleType":   "IP",
+                    "rStatus":      "A",
+                    "mtsn":         this.selectedCriteria.instructionsMTSN,
+                    "businessUnit": this.userData.businessUnit
+                }
+            };
+            this.dataService.getIpInspectionDetailsMemo(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.selectedCriteria.instructions = data.data.memoHtml;
+                }
             });
         }
     }
