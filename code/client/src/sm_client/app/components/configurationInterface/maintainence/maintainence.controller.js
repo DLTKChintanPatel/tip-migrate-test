@@ -1,4 +1,4 @@
-// LINT_TAG DB17E9260995E0656D164B4FC98AEBE07DDB061ABFC531C526577E1DBF9A89C8
+// LINT_TAG 622C8A7F92D322AD9A827015D9771FC378B80178941868218850F8CE6F4C0FEA
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -832,7 +832,7 @@ class maintainenceController extends configurationInterface {
                     } else if (fromPurge && ((rows[j].rStatus && rows[j].rStatus == 'E')
                         || (rows[j].transtat && rows[j].transtat == 'E'))) {
                         if (rows[j].rStatus) {
-                            rows[j].rStatus = 'C';
+                            rows[j].rStatus = 'D';
                         } else if (rows[j].transtat) {
                             rows[j].transtat = 'C';
                         }
