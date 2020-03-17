@@ -1,4 +1,4 @@
-// LINT_TAG 3E1332A5019BB566DE03727D24470BBDEC3AFDD7C6A066163CC1429CBB3D1967
+// LINT_TAG 3DC1B86226F5947F562A1DE2694C775E42E0EA08E5691EB4E59E6FBD454A0807
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,16 +15,7 @@ import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultRecordDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -39,6 +30,17 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -111,6 +113,7 @@ public class RiMasterDAO extends BaseDAO {
         if("T".equals(activateSupplierBySitecode)) {
             predicates.add(builder.equal(root.get("siteCode"), siteCode));
         }
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<RiMaster> list = session.createQuery(criteria).getResultList();
         
