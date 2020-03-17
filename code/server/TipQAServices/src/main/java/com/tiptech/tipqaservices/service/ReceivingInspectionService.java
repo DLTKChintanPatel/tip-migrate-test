@@ -1,4 +1,4 @@
-// LINT_TAG 2B088E967E652F9CD1AC894291702C5BA93E2C1C21786B273141C1B3C9EA060E
+// LINT_TAG 510D4DB780B6F8FDEAB166080B498E2A5719C6BAA43F7C1A99F55852656937F2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5464,7 +5464,7 @@ public class ReceivingInspectionService {
         response.setRiRecord(riRecord);
 
         // updateRelation riMaster
-        riMaster.setLotsSkipped(riMaster.getLotsSkipped() + 1);
+        riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
         riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
         riMaster.setLastSkipSn(riRecord.getRisn());
         riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
@@ -6031,7 +6031,6 @@ public class ReceivingInspectionService {
     
     public void saveGHostTables (BigDecimal riRecordQtyAccepted, BigDecimal riRecordQtyRejected, BigDecimal riRecordQtyMrb, BigDecimal riRecordQtyScrap, BigDecimal riRecordQtyDestroyed, RiRecord riRecord, List<RiTransact> transactList, RiRecord oldRecord, List<InterfaceProfileToBuDTO> webInterfaceProfiles, GBusinessUnit bu, String hostOrderNumber) throws IllegalAccessException, InvocationTargetException, Exception {
         List<String> buList = new ArrayList<String>();
-        long gHostTransPk = 0;
         buList.add(riRecord.getBusinessUnit());
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
@@ -6057,7 +6056,7 @@ public class ReceivingInspectionService {
         gHostTrans.setQtyMrb(riRecordQtyMrb);
         gHostTrans.setQtyScrap(riRecordQtyScrap);
         gHostTrans.setQtyDestroyed(riRecordQtyDestroyed);
-        if(!StringHelper.isNullorEmpty(riRecord.getInspBy())) {
+        if(!isNullorEmpty(riRecord.getInspBy())) {
             gHostTrans.setPersonnelId(userDAO.getPersonnelId(riRecord.getInspBy()));
         }
         gHostTrans.setInspId( riRecord.getRisn() );
