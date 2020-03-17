@@ -2,8 +2,8 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="792" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
-	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.x" value="95"/>
+	<property name="ireport.y" value="14"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
@@ -101,12 +101,12 @@
 			</band>
 			<band height="57">
 				<rectangle>
-					<reportElement x="40" y="2" width="373" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762">
+					<reportElement x="1" y="2" width="373" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762">
 						<printWhenExpression><![CDATA[new Boolean($F{isNewSupplier} == true)]]></printWhenExpression>
 					</reportElement>
 				</rectangle>
 				<textField isBlankWhenNull="true">
-					<reportElement x="40" y="7" width="108" height="15" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e">
+					<reportElement x="1" y="7" width="108" height="15" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e">
 						<printWhenExpression><![CDATA[new Boolean($F{isNewSupplier} == true)]]></printWhenExpression>
 					</reportElement>
 					<textElement textAlignment="Center">
@@ -115,19 +115,19 @@
 					<textFieldExpression><![CDATA[$P{groupByName}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="148" y="7" width="113" height="20" uuid="9075ec2b-ae18-4a4f-8220-caa5634399d5">
+					<reportElement x="109" y="7" width="113" height="20" uuid="9075ec2b-ae18-4a4f-8220-caa5634399d5">
 						<printWhenExpression><![CDATA[new Boolean($F{isNewSupplier} == true)]]></printWhenExpression>
 					</reportElement>
 					<textFieldExpression><![CDATA[$F{vNumber}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="298" y="7" width="115" height="20" uuid="b02e6377-31ee-4497-9bec-2d25dcab0719">
+					<reportElement x="259" y="7" width="115" height="20" uuid="b02e6377-31ee-4497-9bec-2d25dcab0719">
 						<printWhenExpression><![CDATA[new Boolean($F{isNewSupplier} == true)]]></printWhenExpression>
 					</reportElement>
 					<textFieldExpression><![CDATA[$F{vName}]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy">
-					<reportElement positionType="Float" x="437" y="22" width="100" height="29" uuid="624bf091-e823-4c4b-8994-173331913448">
+					<reportElement positionType="Float" x="430" y="22" width="100" height="29" uuid="624bf091-e823-4c4b-8994-173331913448">
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 						<printWhenExpression><![CDATA[new Boolean($F{isNewSupplier} == true)]]></printWhenExpression>
@@ -141,7 +141,7 @@
 					<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy">
-					<reportElement positionType="Float" x="635" y="22" width="57" height="29" uuid="564872db-74e9-448e-98dd-cb14d3c195a3">
+					<reportElement positionType="Float" x="623" y="22" width="60" height="29" uuid="564872db-74e9-448e-98dd-cb14d3c195a3">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<printWhenExpression><![CDATA[new Boolean($F{isNewSupplier} == true)]]></printWhenExpression>
 					</reportElement>
@@ -154,7 +154,7 @@
 					<textFieldExpression><![CDATA["Date Taken"]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy">
-					<reportElement positionType="Float" x="707" y="22" width="55" height="29" uuid="08e36479-5e96-47e7-ae65-3a8acd468099">
+					<reportElement positionType="Float" x="692" y="22" width="60" height="29" uuid="08e36479-5e96-47e7-ae65-3a8acd468099">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<printWhenExpression><![CDATA[new Boolean($F{isNewSupplier} == true)]]></printWhenExpression>
 					</reportElement>
@@ -179,7 +179,7 @@
 					<textFieldExpression><![CDATA["Asset Number"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement positionType="Float" x="549" y="22" width="71" height="29" uuid="8c6dcbed-9107-4335-8f00-675b36fbde27">
+					<reportElement positionType="Float" x="541" y="22" width="71" height="29" uuid="8c6dcbed-9107-4335-8f00-675b36fbde27">
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 						<printWhenExpression><![CDATA[new Boolean($F{isNewSupplier} == true)]]></printWhenExpression>
 					</reportElement>
@@ -192,7 +192,7 @@
 					<textFieldExpression><![CDATA["Employee"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement positionType="Float" x="211" y="31" width="215" height="20" uuid="dc2ab46d-9adf-45e4-877b-a64dcea66031">
+					<reportElement positionType="Float" x="208" y="31" width="215" height="20" uuid="dc2ab46d-9adf-45e4-877b-a64dcea66031">
 						<printWhenExpression><![CDATA[new Boolean($F{isNewSupplier} == true)]]></printWhenExpression>
 					</reportElement>
 					<box>
@@ -237,7 +237,7 @@
 				<textFieldExpression><![CDATA["By "+$P{groupByName}]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="-15" y="46" width="782" height="1" uuid="5cd1223e-e426-4175-8cb0-7620954288d4"/>
+				<reportElement x="1" y="46" width="751" height="1" uuid="5cd1223e-e426-4175-8cb0-7620954288d4"/>
 				<graphicElement>
 					<pen lineWidth="2.0"/>
 				</graphicElement>
@@ -246,28 +246,28 @@
 	</title>
 	<detail>
 		<band height="25" splitType="Stretch">
-			<textField isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="-11" y="0" width="211" height="20" uuid="c36e63db-5e66-47ba-aafe-0b227e0bcb5c"/>
 				<textFieldExpression><![CDATA[$F{toolNum}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="211" y="0" width="215" height="20" uuid="eed93291-cf6f-47ef-b2f0-dfeb9aa115d0"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="208" y="0" width="215" height="20" uuid="eed93291-cf6f-47ef-b2f0-dfeb9aa115d0"/>
 				<textFieldExpression><![CDATA[$F{toolDesc}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="437" y="0" width="96" height="20" uuid="bea05f5c-0368-483c-9eed-b5ae4afa9a74"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="430" y="0" width="100" height="20" uuid="bea05f5c-0368-483c-9eed-b5ae4afa9a74"/>
 				<textFieldExpression><![CDATA[$F{stockRoomLoc}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="635" y="5" width="57" height="20" uuid="34b15001-32f4-4c0d-89a9-2c89ffed0fde"/>
+			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
+				<reportElement x="623" y="0" width="60" height="20" uuid="34b15001-32f4-4c0d-89a9-2c89ffed0fde"/>
 				<textFieldExpression><![CDATA[$F{dateTaken}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="707" y="0" width="55" height="20" uuid="024fa21b-4cc4-4060-9eee-8734de40983a"/>
+			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
+				<reportElement x="692" y="0" width="60" height="20" uuid="024fa21b-4cc4-4060-9eee-8734de40983a"/>
 				<textFieldExpression><![CDATA[$F{dateDue}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="549" y="0" width="71" height="20" uuid="09483f6b-1629-42be-b6a2-97fd1bb25480"/>
+				<reportElement x="541" y="0" width="71" height="20" uuid="09483f6b-1629-42be-b6a2-97fd1bb25480"/>
 				<textFieldExpression><![CDATA[$F{employee}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -289,7 +289,7 @@
 				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="-9" y="9" width="804" height="1" uuid="f107d1cf-0c77-4798-b6f4-ac4303f98947"/>
+				<reportElement x="1" y="9" width="750" height="1" uuid="f107d1cf-0c77-4798-b6f4-ac4303f98947"/>
 				<graphicElement>
 					<pen lineWidth="2.0"/>
 				</graphicElement>
