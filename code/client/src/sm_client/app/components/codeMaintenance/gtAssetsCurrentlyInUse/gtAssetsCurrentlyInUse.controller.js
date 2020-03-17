@@ -1,4 +1,4 @@
-// LINT_TAG F9AE822C940057F12E2F9E6C7AE881953D3ADEC9EBA8B3C8E582D5ECDA605095
+// LINT_TAG 611CD2143BB33880E7A8D04C2BE589C8713B31F908287103494507BB4058B3EA
 'use strict';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
@@ -22,7 +22,6 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.record = {};
-        this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtCurrInUseRpt245 || this.userData.gtData.gtAccessMap.GTfrmGtCurrInUseRpt245.accessType != 'E';
         this.activate();
     }
 
@@ -133,7 +132,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
 
     toolTypeFindFormGridClickOK(row) {
         angular.element( '#toolTypeFindFormQuery' ).modal( 'hide' );
-        if (row && row.length > 0 && !this.screenIsViewOnly) {
+        if (row && row.length > 0) {
             this.record.gtype = row[0].gtype;
         }
     }
@@ -145,7 +144,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
 
     stockRoomFindFormGridClickOK(row) {
         angular.element( '#stockRoomFindFormQuery' ).modal( 'hide' );
-        if (row && row.length > 0 && !this.screenIsViewOnly) {
+        if (row && row.length > 0) {
             this.record.stockRoom = row[0].stockRoom;
         }
     }
@@ -157,7 +156,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
 
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
-        if (rows && rows.length > 0 && !this.screenIsViewOnly) {
+        if (rows && rows.length > 0) {
             this.record.employee = rows[0].loginId;
         }
     }
@@ -168,7 +167,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
     }
 
     factoryFindFormGridClickOK ( selectedRow ) {
-        if (selectedRow && selectedRow.length > 0 && !this.screenIsViewOnly) {
+        if (selectedRow && selectedRow.length > 0) {
             this.record.factoryCode = selectedRow[0].factoryCode;
         }
         angular.element( '#factoryQuery' ).modal( 'hide' );
@@ -181,7 +180,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
 
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
-        if (selectedRow && selectedRow.supplierNumber && !this.screenIsViewOnly) {
+        if (selectedRow && selectedRow.supplierNumber) {
             this.record.supplier = selectedRow.supplierNumber;
             this.supplierChanged();
         }
@@ -211,7 +210,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
 
     locationFindFormGridClickOK(data) {
         angular.element('#locationQuery').modal('hide');
-        if (data && data.length > 0 && this.record.transaction == 'E' && !this.screenIsViewOnly) {
+        if (data && data.length > 0 && this.record.transaction == 'E') {
             this.record.locationCode = data[0].locateCode;
         }
     }
@@ -222,7 +221,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
     }
 
     stockRoomLocFindFormGridClickOK(rows) {
-        if (rows && rows.length > 0 && !this.screenIsViewOnly) {
+        if (rows && rows.length > 0) {
             this.record.stockRoomLocation = rows[0].location;
         }
         angular.element( '#stockRoomFamilyQuery' ).modal( 'hide' );
@@ -258,7 +257,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
     }
 
     assetNumberFindFormGridClickOK(rows) {
-        if (rows && rows.length > 0 && !this.screenIsViewOnly) {
+        if (rows && rows.length > 0) {
             this.record.toolNum = rows[0].toolNum;
         }
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
@@ -270,7 +269,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
     }
 
     workCenterFindFormGridClickOK(row) {
-        if (row && row.length > 0 && this.record.transaction == 'E' && !this.screenIsViewOnly) {
+        if (row && row.length > 0 && this.record.transaction == 'E') {
             this.record.workCenter = row[0].workCenter;
         }
         angular.element( '#workCenterQuery' ).modal( 'hide' );
