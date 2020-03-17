@@ -368,8 +368,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
             //this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
-            this.methodChanged();
-            this.inspectLevelChanged();
             if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                 this.loadInstructionMemoText();
             }
@@ -564,9 +562,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
 
     classCodeChanged() {
         this.populateDescriptionField("classificationCodeDesc", "description", "classification", this.assetClasificationRecords);
-        // if (this.critRecord.planCode == "1916") {
-        //     this.classificationCodeDesc = ;
-        // }
         this.dataChanged();
     }
 
@@ -575,121 +570,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.dataChanged();
     }
 
-    methodChanged() {
-        if (this.critRecord.planCode == "1916") {
-            if (!this.critRecord.classification || !this.getFieldValue("classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList)) {
-                this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
-                this.okExecute = "methodReset";
-                angular.element("#commonCalibrationDetailWarningModal").modal("show");
-                return;
-            }
-        }
-        this.populateDescriptionField("methodDesc", "planName", "planCode", this.methodList);
-        // this.getAqlSampleListByPlanCode();
-        this.enableDisableBasedOnPlanCode();
-        this.dependentListPopulateDefault();
-        this.dataChanged();
-    }
-
-    // frequencyChanged ( val ) {
-    //     console.log( val );
-    //     if ( this.critRecord.frequency < 0 || this.critRecord.frequency > 9999 ) {
-    //         return false;
-    //     }
-    //     this.dataChanged();
-    // }
-
     resetMethod() {
-        let sampMethod = this.commoncalibrationdomain.ipSetup.sampMthdDflt ? this.commoncalibrationdomain.ipSetup.sampMthdDflt : "";
-        $log.info("resetMethod: ", sampMethod);
-        this.critRecord.planCode = sampMethod;
-        this.populateDescriptionField("methodDesc", "planName", "planCode", this.methodList);
-    }
-
-    inspectLevelChanged() {
-        $log.info("inspectLevelChanged");
-        this.populateDescriptionField("inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList);
-        this.dataChanged();
-    }
-
-    dependentListPopulateDefault() {
-        // dependent on planCode and classification
-        let cls = this.critRecord.classification;
-        let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
-        let pcode = this.critRecord.planCode;
-        let tarr;
-        switch (pcode) {
-            case "1916": {
-                let tempArray = this.classCodeList.filter(item => item.classCriticalityCode);
-                this.generateElementArrayFromObjects(tempArray, this.classCodeElementArrayList, "classification");
-                tarr = this.levelList.filter(item => item.planCode == "1916");
-                this.generateElementArrayFromObjects(tarr, this.inspectionLevelList, "inspectionLevel");
-
-                switch (level) {
-                    case 'Minor':
-                        this.critRecord.inspectionLevel = this.commoncalibrationdomain.ipSetup.initMinorSampLvl1916;
-                        break;
-                    case 'Major':
-                        this.critRecord.inspectionLevel = this.commoncalibrationdomain.ipSetup.initMajorSampLvl1916;
-                        break;
-                    case 'Critical':
-                        tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
-                        this.generateElementArrayFromObjects(tarr, this.inspectionLevelList, "inspectionLevel");
-                        this.critRecord.inspectionLevel = "1916-VII";
-                        break;
-                    default:
-                        break;
-                }
-
-                this.populateDescriptionField("inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList);
-                break;
-            }
-            case "Z14":
-            default:
-                this.generateElementArrayFromObjects(this.classCodeList, this.classCodeElementArrayList, "classification");
-                tarr = this.levelList.filter(item => item.planCode == pcode);
-                this.generateElementArrayFromObjects(tarr, this.inspectionLevelList, "inspectionLevel");
-                break;
-        }
-    }
-
-    enableDisableBasedOnPlanCode() {
-        this.aqlDisable = false;
-        this.inspectionLevelDisable = false;
-        this.percentQtyDisable = false;
-        if (this.critRecord.planCode == "%" || this.critRecord.planCode == "F") {
-            this.aqlDisable = true;
-            this.inspectionLevelDisable = true;
-            this.percentQtyDisable = false;
-        } else if (this.critRecord.planCode == "Z14") {
-            if (this.commoncalibrationdomain.ipSetup.lockoutZCritAql == "T") {
-                this.aqlDisable = true;
-                this.critRecord.aql = null;
-            } else {
-                this.aqlDisable = false;
-            }
-
-            if (this.commoncalibrationdomain.ipSetup.lockoutZCritInspLevel == "T") {
-                this.inspectionLevelDisable = true;
-            } else {
-                this.inspectionLevelDisable = false;
-            }
-        } else if (this.critRecord.planCode == "1916") {
-            let cls = this.critRecord.classification;
-            let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
-            switch (level) {
-                case 'Minor':
-                case 'Major':
-                case 'Critical':
-                    this.aqlDisable = true;
-                    this.percentQtyDisable = true;
-                    break;
-                default:
-                    this.aqlDisable = false;
-                    this.percentQtyDisable = false;
-                    break;
-            }
-        }
     }
 
     defaultPreloadDataCaptureInfo() {
@@ -907,23 +788,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
         }
         this.updateButtons();
         this.dataChanged();
-    }
-
-    getCritStatusBasedOnParams() {
-        let critStatus = "";
-        if (this.commoncalibrationdomain.ipSetup.reqCritApproval === "F") {
-            critStatus = "A";
-        } else {
-            if (this.commoncalibrationdomain.ipSetup.reqNewCritReadyAppr === "F") {
-                critStatus = "W";
-                this.critRecord.completedBy = this.userData.loginId;
-                this.critRecord.isCompletedByModified = "T";
-            } else {
-                critStatus = "N";
-            }
-        }
-
-        return critStatus;
     }
 
     handleTolearenceTypeSelection() {
