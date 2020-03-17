@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.IpMeasurementDetailSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IpAbbreviatedCriteriaDTO;
@@ -256,6 +257,7 @@ public class IpInspectionReportService {
                     attachmentFileNamesForCriteriaSubReport.add(attachment.getFilename());
                 }
                 ipCriteriaRecord.setAttachmentList(attachmentFileNamesForCriteriaSubReport);
+                ipCriteriaRecord.setInstructions(StringHelper.filterMemoTextForPdf(ipCriteriaRecord.getInstructions()));
                 List<IpNumResult> ipNumResultRecords = inspectionDAO.getIpNumResultByCrit(ipRecord.getIpsn(),
                         ipRecord.getBusinessUnit(), ipCriteria.getCritCode(), ipCriteria.getCritSN(), ipCriteria.getCritType());
                 List <IpMeasurementDetailSubReportDTO> measurementDetailDataSource = new ArrayList<>();
