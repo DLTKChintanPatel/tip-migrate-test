@@ -55,7 +55,6 @@ import com.tiptech.tipqadatamodel.dto.ViewDpmResultsResponse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
@@ -93,14 +92,6 @@ import com.tiptech.tipqaservices.dto.TraceElementStatusQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceElementStatusUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.ViewDPMResultsQueryRequestDTO;
-import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
-import java.io.IOException;
-import java.security.InvalidParameterException;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -110,6 +101,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.io.IOException;
+import java.security.InvalidParameterException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import static java.util.Objects.isNull;
 
 @Service(value = "TestInspectService")
 @Scope("singleton")
@@ -852,6 +854,7 @@ public class TestInspectService {
                 gSerialAssignRec.setDateModified(dateUtils.getCurrentDBDate());
                 gSerialAssignRec.setWhoModified(userInfo.getLoginId());
                 gSerialAssignRec.setRevision(1);
+                gSerialAssignRec.setFromHost("F");
                 gSerialAssignDAO.updateGSerialAssign(gSerialAssignRec);
                 gSerialAssignRec.setIsCustSnTextRevised("F");
                 gSerialAssignRec.setIsCustSnAttachmentRevised("F");
