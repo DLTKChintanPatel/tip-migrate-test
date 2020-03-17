@@ -1,4 +1,4 @@
-// LINT_TAG 850C989DD08992B0506BA47B220D539CB4896AB0689DA1722ABB97B9EB8FD1DD
+// LINT_TAG F62A93E051BCD8D5981FE1DA631988FB9AACB13AC00B80BF5433A8E21272659F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -44,34 +44,68 @@ public class InterfacePurgeRecordService {
     }
 
     private List<String> getTableNames(String agentType) {
-        List<String> tableList;
+        List<String> tableList = new ArrayList<>();
         switch (EnumTypes.BACKGROUND_AGENT.getType(agentType)) {
             case ASL:
-                tableList = new ArrayList<String>() {
-                    {
-                        add("STG_ASL");
-                        add("STG_ASL_STATUS");
-                    }
-                };
+                tableList.add("STG_ASL");
+                tableList.add("STG_ASL_STATUS");
                 break;
-
-            case WORK_ORDER:
-                tableList = new ArrayList<String>(){
-                        {
-                            add("STG_WORK_ORDER");
-                        }
-                };
+            case BOM:
+                tableList.add("STG_BOM_UPPER");
+                break;
+            case COMMODITY:
+                tableList.add("STG_COMM_CODE");
+                break;
+            case CONTRACT:
+                tableList.add("STG_PROJECT");
+                break;
+            case CUSTOMER:
+                tableList.add("STG_CUSTOMER");
+                break;
+            case ITEM_MASTER:
+                tableList.add("STG_ITEM_MASTER");
+                break;
+            case PO_LINE:
+                tableList.add("STG_CLAUSE_CODE");
+                tableList.add("STG_PO_LINE_ITEM");
                 break;
             case RECEIVER:
-                tableList = new ArrayList<String>() {
-                    {
-                        add("STG_LOCATION_CODES");
-                        add("STG_RECEIVER");
-                    }
-                };
+                tableList.add("STG_LOCATION_CODES");
+                tableList.add("STG_RECEIVER");
+                break;
+            case REPAIR_ORDER:
+                tableList.add("STG_REPAIR_ORDER");
+                break;
+            case ROUTING:
+                tableList.add("STG_ROUTE_CODE");
+                tableList.add("STG_OPERATION");
+                break;
+            case VENDOR:
+                tableList.add("STG_VENDOR");
+                break;
+            case WORK_ORDER:
+                tableList.add("STG_WORK_ORDER");
+                break;
+            case DEPARTMENT:
+                tableList.add("STG_DEPARTMENT");
+                break;
+            case OPERATION:
+                tableList.add("STG_OPERATION");
+                break;
+            case WORK_CENTER:
+                tableList.add("STG_WORK_CENTER");
+                break;
+            case PERSONNEL:
+                tableList.add("STG_PERSONNEL");
+                break;
+            case INVENTORY:
+                tableList.add("STG_SN_TRANSACTIONS");
+                tableList.add("STG_LOT_TRANSACTIONS");
+                break;
+            case RECEIVER_STOCK:
+                tableList.add("STG_RECEIVER_STOCK");
                 break;
             default:
-                tableList = new ArrayList<>();
                 break;
         }
         return tableList;
@@ -112,7 +146,6 @@ public class InterfacePurgeRecordService {
         }
     }
 
-    //todo: refactor to single string
     private List<String> getJoinColumns(String tableName) {
         List<String> columns = new ArrayList<>();
         // todo: add more header/parent tables of the inbound agents
@@ -129,6 +162,18 @@ public class InterfacePurgeRecordService {
             case "STG_RECEIVER":
                 columns.add("RECEIVER_NUM");
                 break;
+            case "STG_CUSTOMER":
+                columns.add("CUSTOMER_NUMBER");
+                break;
+            case "STG_PO_LINE_ITEM":
+                columns.add("PO_NUMBER");
+                break;
+            case "STG_VENDOR":
+                columns.add("V_NUMBER");
+                break;
+            case "STG_PERSONNEL":
+                columns.add("PERSONNEL_ID");
+                break;
             default:
                 break;
         }
@@ -137,7 +182,6 @@ public class InterfacePurgeRecordService {
 
     private List<String> getChildTables(String tableName) {
         List<String> tables= new ArrayList<>();
-        // todo: add more header/parent tables of the inbound agents
         switch (tableName) {
             case "STG_BOM_UPPER":
                 tables.add("STG_BOM_LOWER");
@@ -155,6 +199,20 @@ public class InterfacePurgeRecordService {
                 tables.add("STG_PO_DISTRIBUTIONS");
                 tables.add("STG_SERIAL_NUM");
                 tables.add("STG_RECEIVER_DATES");
+                break;
+            case "STG_CUSTOMER":
+                tables.add("STG_CUSTOMER_SITES");
+                tables.add("STG_CUSTOMER_SITE_CONTACTS");
+                break;
+            case "STG_PO_LINE_ITEM":
+                tables.add("STG_PO_LINE_ITEM_CLAUSE");
+                break;
+            case "STG_VENDOR":
+                tables.add("STG_VENDOR_SITES");
+                break;
+            case "STG_PERSONNEL":
+                tables.add("STG_PERSONNEL_BUM");
+                tables.add("STG_PERSONNEL_BUM_JOB");
                 break;
             default:
                 break;
