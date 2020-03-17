@@ -214,7 +214,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Out Asset Type"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["In Asset Type"]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement x="272" y="28" width="277" height="1" uuid="72f7b6ae-6083-4ba6-a478-286561f7540a"/>
