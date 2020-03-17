@@ -100,6 +100,10 @@
         <comment>The alternate revision version of the routing</comment>
       </column>
     </property>
+    <property name="changeEventNum" type="long">
+      <column name="CHANGE_EVENT_NUM" precision="10" scale="0">
+      </column>
+    </property>
   </class>
 
   <database-object>

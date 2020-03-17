@@ -1,4 +1,4 @@
-// LINT_TAG F5999102AC4E0738AF00D8009CF6FAC08FD2D04A745426996F6F960FA656FF4E
+// LINT_TAG E3E2653D385014DF5A09517D6DCE545BC392433D0A19E432E9AF23948FA12B5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -344,7 +344,7 @@ public class RoutingCodeService {
             op.setMrpRouteRev(routeOld.getMrpRouteRev());
             op.setAlternate(routeOld.getAlternate());
 
-            routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
+            routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, false);
         }
        
         response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeOld.getRouteCode(), routeOld.getRouteRev(), routeOld.getRoutingSequenceId(), businessUnitList, "A",

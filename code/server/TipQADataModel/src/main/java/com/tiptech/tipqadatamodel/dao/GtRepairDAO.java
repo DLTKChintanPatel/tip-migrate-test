@@ -1,4 +1,4 @@
-// LINT_TAG 847431376C76FAC3236DDC4B86F9680856F3943C2D010C67F96834B10EE0DEC5
+// LINT_TAG EFC9AB06E2A4B1E6557944DEFA456E90ADCF4C487DA350D24DDE68EE46FB3E77
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,7 +75,19 @@ public class GtRepairDAO extends BaseDAO{
         if (req.getRepairSn()!=0) {
                 cr.add(Restrictions.like("repairSn", req.getRepairSn()));
             }
-        
+
+        if (req.getNcsn()!= null) {
+            cr.add(Restrictions.like("ncsn", req.getNcsn()));
+        }
+
+        if (req.getRepairStartDate()!= null) {
+            cr.add(Restrictions.eq("repairStartDate", req.getRepairStartDate()));
+        }
+
+        if (req.getRepairEndDate()!= null) {
+            cr.add(Restrictions.eq("repairEndDate", req.getRepairEndDate()));
+        }
+
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
          if (!StringHelper.isNullorEmpty(req.getWorkOrder())) {
@@ -100,13 +112,17 @@ public class GtRepairDAO extends BaseDAO{
                 cr.add(Restrictions.eq("purchaseOrder", req.getPurchaseOrder()));
             }
         }
-          
-            if (!StringHelper.isNullorEmpty(req.getNcRequired())) {
+
+          if (!StringHelper.isNullorEmpty(req.getNcRequired())) {
             if (req.getNcRequired().contains("%") || req.getNcRequired().contains("_")) {
                 cr.add(Restrictions.like("ncRequired", req.getNcRequired()));
             } else {
                 cr.add(Restrictions.eq("ncRequired", req.getNcRequired()));
             }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getReplaceAction())) {
+            cr.add(Restrictions.eq("replaceAction", req.getReplaceAction()));
         }
             
         if (!StringHelper.isNullorEmpty(req.getRStatus())) {

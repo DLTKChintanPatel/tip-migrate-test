@@ -1,4 +1,4 @@
-// LINT_TAG 45F00FE71EA85E36239A3F6A1F446CB9C0875E178711113F6BA5BC9834975EF3
+// LINT_TAG C2763F0E46EED16E31D29D58AEC69560CD126763ADEE2AFAEC9D499BA7D10EE9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1479,8 +1479,7 @@ public class NonconformanceService {
         }
         List<String> businessUnitList;
         if(fromInterface) {
-            businessUnitList = new ArrayList<>();
-            businessUnitList.add(businessUnit);
+            businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         } else {
             businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
         }
@@ -3795,7 +3794,16 @@ public class NonconformanceService {
 
         List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
         NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        if(ncPwadmin == null && req.isFromInterface()) {
+            ncPwadmin = new NcPwadmin();
+        }
+        List<String> businessUnitList;
+        if (req.isFromInterface()) {
+            businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        } else {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        }
         NcTypeHistDTO ncTypeHistObj = ncTypeDAO.getNcTypeHistRecord(nonconformObj.getNcType(), nonconformObj.getNcTypeRev().longValue(), businessUnitList);
         AcIdsBum acIdsBumObj = businessUnitDAO.getAcIdsBum(req.getLoginId(), req.getBusinessUnit());
         List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, ncTypeHistObj.getTypeCode(), ncTypeHistObj.getUseCcToTypeRel());
@@ -3818,7 +3826,7 @@ public class NonconformanceService {
                 break;
             case WCA:
                 nonconformObj = processNcToWCA(nonconformObj, acIdsBumObj, response, ncTypeHistObj, ncCauseCodes);
-                this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString());
+                this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString(), req.isFromInterface());
                 break;
             case WPD:
                 nonconformObj = processNcToWPD(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
@@ -3837,16 +3845,16 @@ public class NonconformanceService {
                 break;
             case WCL:
                 nonconformObj = processNcToWCL(nonconformObj, acIdsBumObj, response, ncTypeHistObj, ncCauseCodes);
-                this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString());
+                this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString(), req.isFromInterface());
                 break;
             case CLS:
                 //do not allow lose if disposition codes prevent it.
-                BaseDTO validDispCode = getNcValidateDispositionCodes(nonconformObj.getNcsn(), nonconformObj.getBusinessUnit());
+                BaseDTO validDispCode = getNcValidateDispositionCodes(nonconformObj.getNcsn(), nonconformObj.getBusinessUnit(), req.isFromInterface());
                 if(!isNullorEmpty(validDispCode.getMessage())){
                     response.setMessage(validDispCode.getMessage());
                 } else {
                     nonconformObj = processNcToCLS(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req, ncCauseCodes);
-                    this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString());
+                    this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString(), req.isFromInterface());
                 }
                 break;
             default:
@@ -3862,7 +3870,7 @@ public class NonconformanceService {
         }
 
         if(isNullorEmpty(response.getMessage()) && doSave){
-            Nonconform nonconformRes = updateNc(nonconformObj , null, true, "PROCESS", "", true);
+            Nonconform nonconformRes = updateNc(nonconformObj , null, true, "PROCESS", "", true, req.isFromInterface());
 
             if (NonconformanceStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
                 doMrbUploadHold(nonconformRes);   //JPC 12/27/15
@@ -3898,7 +3906,7 @@ public class NonconformanceService {
         }
     }
     
-    private void resetRiMasterRelSkipLot(List<GCauseCodes> ncCauseCodes, Nonconform ncRec, String oldStatus) throws Exception{
+    private void resetRiMasterRelSkipLot(List<GCauseCodes> ncCauseCodes, Nonconform ncRec, String oldStatus, boolean fromInterface) throws Exception{
         RiSetup riSetup = riSetupDAO.getSiConfig(ncRec.getBusinessUnit());
         if(!isNull(riSetup) && !isNullorEmpty(ncRec.getNcSupplier()) && !isNullorEmpty(ncRec.getNcPn()) && "T".equals(riSetup.getSkipLotMrb()) && ("WCA".equals(ncRec.getNcStatus()) || "WCL".equals(ncRec.getNcStatus()) || "CLS".equals(ncRec.getNcStatus()))){
             HashMap<String, GCauseCodes> causeCodeMap = new HashMap<>();
@@ -3922,6 +3930,7 @@ public class NonconformanceService {
             }
             RiMaster riMaster = riMasterDAO.getRiMasterForSkipLot( partNumber,  supplier,  partRevision,  siteCode,  partFamily, ncRec.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode());
             if(!isNull(riMaster)){
+                String loginId = !fromInterface ? userInfo.getLoginId() : EnumTypes.LOG_MESSAGE.SYSTEM.getValue();
                 if("WCA".equals(ncRec.getNcStatus())){
                     nclineList = nonconformanceDAO.getNclines(ncRec.getNcsn(), ncRec.getBusinessUnit());
                     for(Ncline ncline: nclineList){
@@ -3930,7 +3939,7 @@ public class NonconformanceService {
                             if(!isNull(gCauseCodes) && "T".equals(gCauseCodes.getResetSkipLot()) && "T".equals(gCauseCodes.getUpdateSkipLotWca())){
                                 riMaster.setLotsSkipped(0L);
                                 riMaster.setQualLotsCompl(0L);
-                                riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
+                                riMasterDAO.saveRiMaster(riMaster, loginId);
                                 break;
                             }
                         }
@@ -3948,7 +3957,7 @@ public class NonconformanceService {
                                     if(!isNull(gCauseCodes) && "T".equals(gCauseCodes.getResetSkipLot()) &&  "WCL".equals(ncRec.getNcStatus()) ? "T".equals(gCauseCodes.getUpdateSkipLotWcl()) : "T".equals(gCauseCodes.getUpdateSkipLotCls())){
                                         riMaster.setLotsSkipped(0L);
                                         riMaster.setQualLotsCompl(0L);
-                                        riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
+                                        riMasterDAO.saveRiMaster(riMaster, loginId);
                                         break;
                                     }
                                 }
@@ -3961,7 +3970,7 @@ public class NonconformanceService {
                                     if(!isNull(gCauseCodes) && "T".equals(gCauseCodes.getResetSkipLot()) &&  "WCL".equals(ncRec.getNcStatus()) ? "T".equals(gCauseCodes.getUpdateSkipLotWcl()) : "T".equals(gCauseCodes.getUpdateSkipLotCls())){
                                         riMaster.setLotsSkipped(0L);
                                         riMaster.setQualLotsCompl(0L);
-                                        riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
+                                        riMasterDAO.saveRiMaster(riMaster, loginId);
                                         break;
                                     }
                                 }
@@ -3974,7 +3983,7 @@ public class NonconformanceService {
                                     if(!isNull(gCauseCodes) && "T".equals(gCauseCodes.getResetSkipLot()) && "WCL".equals(ncRec.getNcStatus()) ? "T".equals(gCauseCodes.getUpdateSkipLotWcl()) : "T".equals(gCauseCodes.getUpdateSkipLotCls())){
                                         riMaster.setLotsSkipped(0L);
                                         riMaster.setQualLotsCompl(0L);
-                                        riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
+                                        riMasterDAO.saveRiMaster(riMaster, loginId);
                                         break;
                                     }
                                 }
@@ -4054,14 +4063,20 @@ public class NonconformanceService {
         return fetched;
     }
 
-    public Nonconform updateNc(Nonconform updates, String agingMemo, boolean updateEscalation, String subscriptionNotificationType, String ccLoginId, boolean doNotification) throws Exception {
+    public Nonconform updateNc(Nonconform updates, String agingMemo, boolean updateEscalation, String subscriptionNotificationType,
+                               String ccLoginId, boolean doNotification) throws Exception {
+        return  updateNc(updates, agingMemo, updateEscalation, subscriptionNotificationType, ccLoginId, doNotification, false);
+    }
+
+    public Nonconform updateNc(Nonconform updates, String agingMemo, boolean updateEscalation, String subscriptionNotificationType,
+                   String ccLoginId, boolean doNotification, boolean fromInterface) throws Exception {
 
         Nonconform fetched = nonconformanceDAO.getNonconformance(updates.getNcsn(), updates.getBusinessUnit());
         updates.setRevision(fetched.getRevision()); //lgh: trust the database over what was passed in. Set before we compare values.
 
         long revision = fetched.getRevision() + 1; //lgh: trust the database over what was passed in.
         updates.setNonconformPk(fetched.getNonconformPk());
-
+        String loginId = fromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId();
         String previousResp = fetched.getNcWhoResp();
         String previousStatus = fetched.getNcStatus();
         String[] ignorePropertiesArr = getNullPropertyNames(updates);
@@ -4074,7 +4089,7 @@ public class NonconformanceService {
 
         fetched.setRevision(revision);
         fetched.setDateModified(dateUtils.getCurrentDBDate());
-        fetched.setWhoModified(userInfo.getLoginId());
+        fetched.setWhoModified(loginId);
         if (updateEscalation) {
             if (updates.getNextEscDate() == null) {
                 fetched.setNextEscDate(null);
@@ -4089,7 +4104,7 @@ public class NonconformanceService {
         if (!previousStatus.equals(fetched.getNcStatus()) || !previousResp.equals(fetched.getNcWhoResp())) {
             agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(),
                                     fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
-                                    agingMemo, userInfo.getLoginId(), fetched.getBusinessUnit());
+                                    agingMemo, loginId, fetched.getBusinessUnit());
         }
 
         if (doNotification) {
@@ -4242,7 +4257,12 @@ public class NonconformanceService {
         if(isNull(acIdsBumObj) || isNull(response)) {
         }
         NcProcessToNextStatusResponseDTO ncProcessToNextStatusResponseDTO = new NcProcessToNextStatusResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(aNonconformance.getBusinessUnit());
+        List<String> businessUnitList;
+        if(req.isFromInterface()) {
+            businessUnitList = businessUnitService.getBusinessUnitList(aNonconformance.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(aNonconformance.getBusinessUnit());
+        }
         List<String> dispositionList = new ArrayList<>();
         if(aNonconformance.getNcStatus().equals("WD")){
             List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
@@ -4537,7 +4557,7 @@ public class NonconformanceService {
         if(isNull(acIdsBumObj)) {
         }
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
-            if(isTaskPlansCompleted(aNonconformance)){
+            if(isTaskPlansCompleted(aNonconformance, req.isFromInterface())){
                 boolean clsOpen = isPventClsWOpenCaOk(aNonconformance, ncTypeHistObj);
                 boolean phyAcct = isPhysicalAccountabilityOk(aNonconformance, ncTypeHistObj);
                 if ( clsOpen && (phyAcct || (!phyAcct && req.getUserAcceptedAllWarnings()))) {
@@ -5457,8 +5477,13 @@ public class NonconformanceService {
         return true;
     }
 
-    public boolean isTaskPlansCompleted(Nonconform nonconformance) throws Exception{
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(nonconformance.getBusinessUnit());
+    public boolean isTaskPlansCompleted(Nonconform nonconformance, boolean fromInterface) throws Exception{
+        List<String> businessUnits;
+        if(fromInterface) {
+            businessUnits = businessUnitService.getBusinessUnitList(nonconformance.getBusinessUnit());
+        } else {
+            businessUnits  = businessUnitService.getChildParentBusinessUnitList(nonconformance.getBusinessUnit());
+        }
         List<TaskPlanDataDTO> taskplanList = nonconformanceTaskDAO.getTaskPlanDataForSQM(businessUnits, nonconformance.getNcsn() , null, null, null);
         for(TaskPlanDataDTO taskPlanData : taskplanList){
             if(taskPlanData.getTaskPlanType().equalsIgnoreCase("B") && (isNull(taskPlanData.getDateCompleted()) || isNull(taskPlanData.getDateInspected()))){
@@ -6694,9 +6719,15 @@ public class NonconformanceService {
         return response;
     }
     
-    public BaseDTO getNcValidateDispositionCodes(long ncsn, String businessUnit) {
+    public BaseDTO getNcValidateDispositionCodes(long ncsn, String businessUnit, boolean fromInterface) {
         BaseDTO response = new BaseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnitList;
+        if(fromInterface) {
+            businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+        } else {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        }
+
         Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
         List<NcLineDataDTO> ncLines = nonconformanceLineDAO.getOrderedNCLineDispositions(ncsn, businessUnit);
         for(NcLineDataDTO line : ncLines){

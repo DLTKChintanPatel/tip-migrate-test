@@ -1,4 +1,4 @@
-// LINT_TAG 514762F774524398E85C3C6B0C02FBC9F4FFE089FCD75D475C29E4DC87797A0F
+// LINT_TAG 9796C6C49C110CA637EC49446FBFA15F3F5597ADEBD1A8D7D07BB2B176428F15
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -273,7 +273,7 @@ public class NonconformanceTaskService {
         //  nonconformanceService.processNcToCLS
         Nonconform ncResponse = null;
         if(nonconformanceService.hastaskPlan(ncRecord, ncTypeHist)){
-            if(nonconformanceService.isTaskPlansCompleted(ncRecord)){
+            if(nonconformanceService.isTaskPlansCompleted(ncRecord, false)){
                 if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
                     ncRecord.setNcWhoResp(ncRecord.getNcInspector());
                 }

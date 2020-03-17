@@ -1,4 +1,4 @@
-// LINT_TAG FA45A6E186F7516081C7F3059D6FF70EBD09FD419A54F6A78E1CB1E77A70FD5A
+// LINT_TAG 8538A5D16875B52F87D04B1D2CE532E224B0D8A5CEC2130C6FBCC06AB0556763
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -885,7 +885,7 @@ public class ShopFloorService {
                 if (!isNull(operationStep)) {
                     operationStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
                     operationStep.setWhoModifiedStep(userInfo.getLoginId());
-                    workOrderDAO.saveGWorkOrderOperationSteps(operationStep);
+                    workOrderDAO.saveGWorkOrderOperationSteps(operationStep, false);
                 }
             }
             
@@ -2309,7 +2309,7 @@ public class ShopFloorService {
             batchRecord = shopFloorDAO.getBatchRecordByBatchNumberAndSnsn(request.getBatchNumber(), request.getCurrentWoOperationStep().getStepSn(),
                     request.getCurrentWoOperationStep().getBusinessUnit());
         }
-        for(int i = 0; i< request.getSerialNumbers().size(); i++) {
+        for(int i = 0; i< request.getSerialNumbers().size(); i++){
 //            SnTransHist  snTransHistRecord = new SnTransHist();
             //snProcDAO.saveSnTransCurr also create SnTransHist record so removed below line
 //            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
@@ -2393,8 +2393,8 @@ public class ShopFloorService {
         Date now = dateUtils.getCurrentDBDate();
         if(request.getBatchNumber() != null) {
             snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", request.getBatchNumber());
-            //Update SnCustomData
-            if(snTransHistSn != null) {
+        //Update SnCustomData
+        if(snTransHistSn != null) {
                 customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), null, request.getBatchNumber());
                 SfeBatchRecords batchRecord = shopFloorDAO.getBatchRecordByBatchNumberAndSnsn(request.getBatchNumber(), 
                         request.getCurrentWoOperationStep().getStepSn(), 
@@ -2425,7 +2425,7 @@ public class ShopFloorService {
                             batchRecord.setDateModified(now);
                             batchRecord.setRevision(batchRecord.getRevision()+1);
                             shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
-                        }
+        }
                     }
                 }
             } else {
@@ -3558,30 +3558,30 @@ public class ShopFloorService {
                     for (TimeLapseOperationDataResponseDTO timeLapseOperationData: timeLapseEventData.getTimeLapseOperationDataList()) {
                         Date endDate = getElementDateValue(request.getWorkOrder(), request.getBusinessUnit(), operation.getOperationCode(), operation.getStepOrder(), operation.getStepOrderSub(), element.getElementId(), timeLapseOperationData.getBatchNumber());
                         TimeLapseOperationDataRowDTO dateTimeRow = timeLapseOperationData.getDateTimeRow();
-                        if(dateTimeRow != null){
-                            WorkOrderOperationsResponseDTO dateTimeOperation = operationList.stream()
-                                    .filter(x -> x.getGOperationPk() == dateTimeRow.getgOperationPk() && x.getStepOrder() == dateTimeRow.getStepOrder() && x.getStepOrderSub() == dateTimeRow.getSubStepOrder())
-                                    .findFirst()
-                                    .orElse(null);
+                    if(dateTimeRow != null){
+                        WorkOrderOperationsResponseDTO dateTimeOperation = operationList.stream()
+                                .filter(x -> x.getGOperationPk() == dateTimeRow.getgOperationPk() && x.getStepOrder() == dateTimeRow.getStepOrder() && x.getStepOrderSub() == dateTimeRow.getSubStepOrder())
+                                .findFirst()
+                                .orElse(null);
 
                             if (dateTimeOperation != null && !"W".equals(dateTimeOperation.getOperationStatus()) && timeLapseOperationData.getCompletionDate() != null && endDate == null) {
-                                response.setShowTimeLapseWarning(true);
+                            response.setShowTimeLapseWarning(true);
                                 if (!eventAdded) {
                                     eventAdded = true;
-                                    eventList.add(timeLapseEventData);
-                                }
-                            }
+                            eventList.add(timeLapseEventData);
                         }
-
-                        if(endDate == null && !nonCompletableTimeLapseOpStepKeys.contains(operation.getGWorkOrderOperStepsPk())) {
+                    }
+                        }
+                    
+                    if(endDate == null && !nonCompletableTimeLapseOpStepKeys.contains(operation.getGWorkOrderOperStepsPk())) {
                             NonCompletableOpStepBatchDTO nonCompletableOpStepBatchDTO = new NonCompletableOpStepBatchDTO();
                             nonCompletableOpStepBatchDTO.setGworkOrderOperStepsPk(operation.getGWorkOrderOperStepsPk());
                             nonCompletableOpStepBatchDTO.setBatchNumber(timeLapseOperationData.getBatchNumber());
                             nonCompletableTimeLapseOpStepKeys.add(nonCompletableOpStepBatchDTO);
-                        }
                     }
                 }
             }
+        }
         }
 
         response.setTimeLapseEventsData(eventList);
@@ -3867,7 +3867,7 @@ public class ShopFloorService {
                             batchSerialNumRel.setrStatus("A");
                             serialNums.add(batchSerialNumRel);
                             dto.setSerialNumbersAssociatedToBatch(serialNums);
-                        }
+}
                     }
                     shopFloorDAO.updateOrSaveSfeBatchRecords(newBatchRecord, true, serialNums, null); 
                     dto.setBatchReocord(newBatchRecord);

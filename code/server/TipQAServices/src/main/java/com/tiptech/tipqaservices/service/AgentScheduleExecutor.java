@@ -1,4 +1,4 @@
-// LINT_TAG 5B6F0E2CCA3F0ADB84DC3EF06D91B68FC30FA4ED93A1E5BEB64326BF4EBB3415
+// LINT_TAG 6269DFC53563E676542D98FC04310C893999EB729BF7A1C02DA83965A058FB2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentScheduleDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -62,12 +61,20 @@ public class AgentScheduleExecutor implements Runnable {
     private final InterfaceDAO interfaceDAO;
 
     private static Map<String, Future<?>> threadMap = new HashMap<>();
-
+    private static boolean alreadyInitialized = false;
     @Autowired
     public AgentScheduleExecutor(
             InterfaceDAO interfaceDAO
     ) {
         this.interfaceDAO = interfaceDAO;
+        try{
+            if(!alreadyInitialized) {
+                interfaceDAO.initializeAgentStatus(InetAddress.getLocalHost().getHostName());
+                alreadyInitialized = true;
+            }
+        } catch (Exception e) {
+            logger.error("AgentScheduleExecutor Initialization Exception: " , e);
+        }
     }
 
     @Override
@@ -102,43 +109,8 @@ public class AgentScheduleExecutor implements Runnable {
         }
         
         AgentScheduleDTO scheduleInfo = null;
-        List<InterfaceProfileToBuDTO> webInterfaceProfiles = interfaceDAO.getInterfaceProfilesForList(EnumTypes.MRP_TYPE.getAllMRPTypes());
-        if (webInterfaceProfiles == null || webInterfaceProfiles.isEmpty()) {
-            return;
-        }
-        boolean isValidWebAgent = false;
         for (AgentInfoDTO agent : agents) {    
             try {
-                /** 
-                 * Logic to see if this is a Web Agent vs a thick client agent.
-                 * GD is using both web and thick client software now for different business units - hence this check would solve
-                 * and ensure Web does not update the thick client software schedule.
-                 */
-                isValidWebAgent = false;
-                for(InterfaceProfileToBuDTO webInterfaceProfile: webInterfaceProfiles) {
-                    if(agent.getBusinessUnit() != null && agent.getMrpType() != null && agent.getMrpVersion() != null &&
-                            agent.getBusinessUnit().equalsIgnoreCase(webInterfaceProfile.getBusinessUnit()) &&
-                            agent.getMrpType().equalsIgnoreCase(webInterfaceProfile.getMrpType()) &&
-                            agent.getMrpVersion().equalsIgnoreCase(webInterfaceProfile.getMrpVersion())
-                            ) {
-                        isValidWebAgent = true;
-                        break;
-                    }
-
-                    if (!isValidWebAgent
-                            && agent.getBusinessUnit().equalsIgnoreCase(webInterfaceProfile.getBusinessUnit())
-                            && ("CRONS".equals(agent.getInterfaceType()) || "REPORTS".equals(agent.getInterfaceType()))) {
-                        /**
-                         * Case where this is a web BU. Then we need to let the
-                         * Web CRONS and Reports take over
-                         */
-                        isValidWebAgent = true;
-                        break;
-                    }
-                }
-                if(!isValidWebAgent) {
-                    continue;
-                }
                 String scheduleType = AgentUtil.getScheduleType (agent);
                 String scheduleInterval = AgentUtil.getScheduleInterval (agent);
                 AgentProcessRequestDTO c = new AgentProcessRequestDTO(

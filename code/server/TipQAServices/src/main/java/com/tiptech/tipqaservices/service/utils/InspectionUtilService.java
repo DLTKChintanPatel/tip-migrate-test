@@ -1,4 +1,4 @@
-// LINT_TAG BDBB6915C1CE6FEFA5C3A3154FDDCBCC561DEAC7790BF9EB059DD21E9C57719A
+// LINT_TAG 12CD9935D60FC7EFBA4E89A2091ED16473E2C6E5BC452E71A2BFBFCB300B5761
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,7 +120,7 @@ public class InspectionUtilService {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
         }
 
-        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
     }
 
     private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty) throws Exception {
@@ -238,7 +238,7 @@ public class InspectionUtilService {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
         }
 
-        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
     }
 
     public void updateWOAndWOOperationStepRecordsForNonSerializedIP(String businessUnit, String masterBusinessUnit, Long ncsn,IpRecord ipInspection, String loginId)throws Exception{

@@ -1,4 +1,4 @@
-// LINT_TAG E6E292869F4C8D7DA46781D45C10AB2B8E3E7B985061420F5D1E36B45E11161D
+// LINT_TAG A776B4CCAF71E52B8EC0A1A49BFFF79C993EA3A8D821C9EAF54D9E3E3022B3E4
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -84,6 +84,7 @@ public class GWorkOrdersAudit extends DomainBase{
     private String planApprovalStatus;
     private String planningApprovalType;
     private long workOrderRevision;
+    private long changeEventNum;
     
     public GWorkOrdersAudit() {
         super();
@@ -583,6 +584,14 @@ public class GWorkOrdersAudit extends DomainBase{
 
     public void setWorkOrderRevision(long workOrderRevision) {
         this.workOrderRevision = workOrderRevision;
+    }
+
+  public long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(long changeEventNum) {
+        this.changeEventNum = changeEventNum;
     }
 
     @Override
