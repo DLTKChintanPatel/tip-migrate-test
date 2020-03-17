@@ -1,4 +1,4 @@
-// LINT_TAG 2EABA6104ABEF59CC417916D0A99A5C0FADE5061706DF69520C8F5850F4E014
+// LINT_TAG 96668C0A2992555960941E1868929058479F954BAE982238AB29D44C6E38E2C8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,13 +22,14 @@ class MfgPlanFindFormController extends ComponentController {
         //this.initialize();
     }
 
-    initialize() {
+    setup() {
         this.userData = this.dataService.getUser().getUserData();
         if (!this.vari) {
             this.vari = this.dataService.returnLanguage();
         }
         if ( !this.setupDone ) {
             this.mfgPlanListGridConfig = this.getMfgPlanListGridConfig();
+            this.setupDone = true;
         }
         this.mfgPlanListGridData = [];
         this.findForm = {};
@@ -150,7 +151,7 @@ class MfgPlanFindFormController extends ComponentController {
 
 export function openMfgPlanFindForm(pageScope) {
     parentScope = pageScope;
-    ffo.initialize();
+    ffo.setup();
 
     angular.element( '#mfgPlanQuery' ).modal( 'show' );
     angular.element('#mfgPlanQueryTab').trigger('click');
