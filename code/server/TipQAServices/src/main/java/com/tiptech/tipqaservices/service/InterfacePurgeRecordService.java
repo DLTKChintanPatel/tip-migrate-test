@@ -1,4 +1,4 @@
-// LINT_TAG DB7E04F1DEC66EB240E5B9E0A34B3A113251BF887910E9AE40AA601E78950378
+// LINT_TAG 5F37AA5557C30C780949BCFBFDEA92D947FD247A8A2EE46D49FF09D0A64DF60
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -160,7 +160,6 @@ public class InterfacePurgeRecordService {
 
     private List<String> getJoinColumns(String tableName) {
         List<String> columns = new ArrayList<>();
-        // todo: add more header/parent tables of the inbound agents
         switch (tableName) {
             case "STG_BOM_UPPER":
                 columns.add("BOM_UPPER_ID");
@@ -265,11 +264,15 @@ public class InterfacePurgeRecordService {
     private void purgeParentRecords(Session session, String tableName, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
         StringBuilder sql = new StringBuilder(1024);
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                "Purging Records From " + tableName , logs);
+                "Purging Successfully Processed Records From " + tableName +" which are older than "+ getPurgeRecordDate(agentInfo) , logs);
 
         sql.append(" DELETE FROM ").append(tableName);
         sql.append(" WHERE  ( R_STATUS = 'D'  OR (R_STATUS = 'C' AND HOST_LAST_IMPORT_DATE < :lastImportDate) ) ");
-        sql.append(" AND BUSINESS_UNIT = :businessUnit");
+        if("STG_PERSONNEL".equals(tableName)) {
+            sql.append(" AND DFLT_BUSINESS_UNIT = :businessUnit ");
+        } else {
+            sql.append(" AND BUSINESS_UNIT = :businessUnit ");
+        }
         List<String> joinColumns = getJoinColumns(tableName);
         List<String> relatedTables = getChildTables(tableName);
         if(!relatedTables.isEmpty()) {
@@ -294,7 +297,7 @@ public class InterfacePurgeRecordService {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("DELETE FROM ").append(tableName).append(" WHERE ");
         sql.append(joinColumnsOn).append(" NOT IN ( ");
-        sql.append(" SELECT ").append(joinColumnsOn).append(" FROM ").append(parentTable).append(" )");
+        sql.append(" SELECT ").append(joinColumnsOn).append(" FROM ").append(parentTable).append(" WHERE BUSINESS_UNIT = :businessUnit ) ");
         sql.append(" AND BUSINESS_UNIT = :businessUnit ");
 
         List<String> relatedTables = getChildTables(tableName);
