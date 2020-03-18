@@ -998,6 +998,22 @@ public class GtTypeDOA extends BaseDAO {
         gtTypeExtHist.setGtTypeHist(gtTypeHist);
         session.save(gtTypeHist);
     }
+
+    public Boolean deleteGtTypeRecord(String gtype, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append("FROM GT_TYPE \n");
+        sb.append("WHERE GTYPE = :gtype \n");
+        sb.append("AND BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("gtype", gtype);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
     
     public Boolean saveOrUpdateAcGtAccessOnly(Session session, AcGtAccess acGtAccess, String login) {
         ZNextId zNextId = null;
