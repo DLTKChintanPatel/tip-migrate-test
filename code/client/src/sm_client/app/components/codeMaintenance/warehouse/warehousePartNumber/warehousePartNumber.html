@@ -4,7 +4,7 @@
             <div class="col-md-4">
                 <div class="row">
                     <div class="col-md-6">
-                        <label>{{vm.vari[0].PART_NUMBER_FILTER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Filter', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER_FILTER}}</label>
                     </div>
                     <div class="col-md-6">
                         <input type="text" class="form-control" ng-model="vm.domain.partNumberFilter" ng-change="vm.onFilterChange()" name="none" autocomplete="off"/>
@@ -18,20 +18,20 @@
             </div>
             <div class="col-md-6">
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                    <label class="wrap-label equal-margin">{{
+                    <label class="wrap-label equal-margin" ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{
                         vm.vari[0].ITEM_TYPE
                         }}</label>
                     <div class="row equal-margin">
                         <div class="col-sm-4">
-                            <label><input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="E" /> {{
+                            <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="E" /> {{
                                 vm.vari[0].ENGINEERING }}</label>
                         </div>
                         <div class="col-sm-4">
-                            <label><input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="M" /> {{
+                            <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="M" /> {{
                                 vm.vari[0].MANUFACTURING }}</label>
                         </div>
                         <div class="col-sm-4">
-                            <label><input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="R" /> {{
+                            <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="R" /> {{
                                 vm.vari[0].REPAIR }}</label>
                         </div>
                     </div>
@@ -63,20 +63,20 @@
                     <div class="col-md-12">
                         <div class="row">
                             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                                <label class="wrap-label equal-margin">{{
+                                <label class="wrap-label equal-margin" ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{
                                     vm.vari[0].DEFAULT_ITEM_TYPE
                                     }}</label>
                                 <div class="row equal-margin">
                                     <div class="col-sm-4">
-                                        <label><input type="radio" ng-model="vm.massUpdate.itemType" value="E" /> {{
+                                        <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.massUpdate.itemType" value="E" /> {{
                                             vm.vari[0].ENGINEERING }}</label>
                                     </div>
                                     <div class="col-sm-4">
-                                        <label><input type="radio" ng-model="vm.massUpdate.itemType" value="M" /> {{
+                                        <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.massUpdate.itemType" value="M" /> {{
                                             vm.vari[0].MANUFACTURING }}</label>
                                     </div>
                                     <div class="col-sm-4">
-                                        <label><input type="radio" ng-model="vm.massUpdate.itemType" value="R" /> {{
+                                        <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.massUpdate.itemType" value="R" /> {{
                                             vm.vari[0].REPAIR }}</label>
                                     </div>
                                 </div>
@@ -84,7 +84,7 @@
                         </div>
                         <div class="row">
                             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                                <label class="wrap-label equal-margin">{{
+                                <label class="wrap-label equal-margin" ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{
                                     vm.vari[0].TRACE_BY
                                     }}</label>
                                 <div class="row equal-margin container">
