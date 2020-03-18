@@ -88,7 +88,7 @@ public class WorkOrderDAO extends BaseDAO {
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("changeEventNum", changeEventNum));
-        cr.addOrder(Order.desc("routeRev"));
+        cr.addOrder(Order.desc("workOrderRevision"));
         List<GWorkOrdersAudit> gWorkOrdersList = cr.list();
         return gWorkOrdersList;
     }
