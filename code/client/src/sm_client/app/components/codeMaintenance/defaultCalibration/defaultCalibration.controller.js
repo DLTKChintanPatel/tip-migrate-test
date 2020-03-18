@@ -17,22 +17,8 @@ class DefaultCalibrationController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
-        this.getIpSetup();
     }
 
-    getIpSetup () {
-        if (  !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
-            this.dataService.getIpSetup( {} ).then( data => {
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( "#defaultCalibrationParentWarningModal" ).modal( "show" );
-                } else {
-                    this.domain.ipSetup = data.data.ipSetup;
-                }
-            } );
-        }
-    }
     isReviewApprovalEnabled () {
         return this.domain.ipSetup && this.domain.ipSetup.reqCritApproval === 'T';
     }

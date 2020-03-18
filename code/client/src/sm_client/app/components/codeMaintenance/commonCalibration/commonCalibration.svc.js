@@ -7,10 +7,6 @@ class commonCalibrationService {
         this.dataService = dataService;
     }
 
-    getIpSetup(params) {
-        return this.dataService.getIpSetup(params).then(data => data.data);
-    }
-
     queryCommonCalibration(params) {
         return this.dataService.queryCommonCalibration(params).then(data => data.data);
     }

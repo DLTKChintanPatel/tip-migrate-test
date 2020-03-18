@@ -1,4 +1,4 @@
-// LINT_TAG 57B53607B67EC0BE60AF9CB98A2E609BFE5B5D060927473BC4CB9DBFBC5553A
+// LINT_TAG ABD7F4E05C15728E91A362799F9ACB2917045825217706592FBBE3A570EFD0C2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -599,34 +599,38 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     saveAndNavBack ( continueWithoutResultComment, continueWithoutAssignTo ) {
-        let dataGrid = getGridInstance( this.ncTaskPlanGridContainer );
-        dataGrid.saveEditData().then( () => {
-            this.saveTaskPlans( false, false, continueWithoutResultComment, continueWithoutAssignTo, true ).then( () => {
-                if ( this.validFail == false ) {
-                    if ( this.ncRecord.ncStatus == 'CLS' ) {
-                        let params = {
-                            "ncsn":     this.ncRecord.ncsn,
-                            "ncNumber": this.ncRecord.ncnumber
-                        };
-                        this.ncTaskPlanService.getNcData( params ).then( result =>{
-                            this.domain.setNcData( result );
-                            this.updateWithNcRecord(result.ncRecord);
-                            // this.$state.go('app.nonconformance.ncclosure');
+        if (!this.recordIsViewOnly) {
+            let dataGrid = getGridInstance( this.ncTaskPlanGridContainer );
+            dataGrid.saveEditData().then( () => {
+                this.saveTaskPlans( false, false, continueWithoutResultComment, continueWithoutAssignTo, true ).then( () => {
+                    if ( this.validFail == false ) {
+                        if ( this.ncRecord.ncStatus == 'CLS' ) {
+                            let params = {
+                                "ncsn":     this.ncRecord.ncsn,
+                                "ncNumber": this.ncRecord.ncnumber
+                            };
+                            this.ncTaskPlanService.getNcData( params ).then( result =>{
+                                this.domain.setNcData( result );
+                                this.updateWithNcRecord(result.ncRecord);
+                                // this.$state.go('app.nonconformance.ncclosure');
+                                let params = {
+                                    "currentNumber": this.currentNumber
+                                };
+                                super.navigateToPage( 'ncclosure', params );
+                            } );
+                        } else {
+                            angular.element( '#warningMessNcTask' ).modal( 'hide' );
                             let params = {
                                 "currentNumber": this.currentNumber
                             };
-                            super.navigateToPage( 'ncclosure', params );
-                        } );
-                    } else {
-                        angular.element( '#warningMessNcTask' ).modal( 'hide' );
-                        let params = {
-                            "currentNumber": this.currentNumber
-                        };
-                        this.$state.go( this.fromState, params );
+                            this.$state.go( this.fromState, params );
+                        }
                     }
-                }
+                } );
             } );
-        } );
+        } else {
+            this.$state.go( this.fromState );
+        }
     }
 
     cancelAndNavBack () {

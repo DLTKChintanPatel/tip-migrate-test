@@ -3,7 +3,7 @@
         <div class="col-sm-7">
             <div class="row equal-margin">
                 <div class="col-md-10 col-sm-12">
-                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.shortDesc" name="none" autocomplete="off"/>
                 </div>
             </div>
@@ -14,7 +14,7 @@
                         <div class="col-sm-6">
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].AM_CRITERIA_RESULTS_TEXT}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AM_CRITERIA_RESULTS_TEXT}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox1" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToAmCriteriaValue" class="dx-check-box-font-fix"></div>
@@ -22,7 +22,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].AM_RESULTS_TAB_REMARKS}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AM_RESULTS_TAB_REMARKS}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox2" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToAmResultValue" class="dx-check-box-font-fix"></div>
@@ -30,7 +30,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].CH_PRODUCT_TAB_COMMENTS}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_PRODUCT_TAB_COMMENTS}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox3" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToChProductValue" class="dx-check-box-font-fix"></div>
@@ -38,7 +38,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].CH_COMPLAINT_TAB_DESCRIPTION}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_COMPLAINT_TAB_DESCRIPTION}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox4" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToChComplaintValue" class="dx-check-box-font-fix"></div>
@@ -46,7 +46,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].CH_EVALUATION_TAB_COMMENTS}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_EVALUATION_TAB_COMMENTS}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox5" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToChEvalValue" class="dx-check-box-font-fix"></div>
@@ -54,7 +54,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].CH_CAUSE_TAB_DESCRIPTION}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_CAUSE_TAB_DESCRIPTION}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox6" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToChCauseValue" class="dx-check-box-font-fix"></div>
@@ -62,7 +62,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].CH_CLOSURE_TAB_COMMENTS}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_CLOSURE_TAB_COMMENTS}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox7" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToChCloseValue" class="dx-check-box-font-fix"></div>
@@ -70,7 +70,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].CA_DISCREPANCY}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_DISCREPANCY}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox16" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCaDiscrepancyValue" class="dx-check-box-font-fix"></div>
@@ -78,7 +78,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].CA_FOLLOWUP}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_FOLLOWUP}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox18" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCaFollowupValue" class="dx-check-box-font-fix"></div>
@@ -88,7 +88,7 @@
                         <div class="col-sm-6">
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].GT_CRITERIA_RESULTS_TEXT}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_CRITERIA_RESULTS_TEXT}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox8" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToGtCriteriaValue" class="dx-check-box-font-fix"></div>
@@ -96,7 +96,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].GT_RESULTS_TAB_REMARKS}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_RESULTS_TAB_REMARKS}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox9" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToGtResultValue" class="dx-check-box-font-fix"></div>
@@ -104,7 +104,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].SN_TEST_INSPECTION}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_TEST_INSPECTION}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox10" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSnTestInspValue" class="dx-check-box-font-fix"></div>
@@ -112,7 +112,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].IP_CRITERIA_RESULTS_TEXT}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IP_CRITERIA_RESULTS_TEXT}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox11" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToIpCriteriaValue" class="dx-check-box-font-fix"></div>
@@ -120,7 +120,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].IP_RESULTS_TAB_REMARKS}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IP_RESULTS_TAB_REMARKS}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox12" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToIpResultValue" class="dx-check-box-font-fix"></div>
@@ -128,7 +128,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].IP_FAI_SCOPE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IP_FAI_SCOPE}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox13" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToIpFaiScopeValue" class="dx-check-box-font-fix"></div>
@@ -136,7 +136,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].RI_CRITERIA_RESULTS_TEXT}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RI_CRITERIA_RESULTS_TEXT}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox14" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToRiCriteriaValue" class="dx-check-box-font-fix"></div>
@@ -144,7 +144,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].RI_RESULTS_TAB_REMARKS}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RI_RESULTS_TAB_REMARKS}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox15" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToRiResultValue" class="dx-check-box-font-fix"></div>
@@ -152,7 +152,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-10 text-right">
-                                    <label>{{vm.vari[0].CA_CAUSE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_CAUSE}}</label>
                                 </div>
                                 <div class="col-sm-2">
                                     <div id="queryTabCheckBox17" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCaCauseValue" class="dx-check-box-font-fix"></div>

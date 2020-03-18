@@ -240,6 +240,11 @@ class mdRoutingListController extends mdRoutingController {
                 "alignment": 'center',
                 "dataField": 'planNumber',
                 "caption":   lang.PLAN_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planRevision',
+                "caption":   lang.PLAN_REVISION
             }
         ];
         return columns;
