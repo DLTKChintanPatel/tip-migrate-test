@@ -1,4 +1,4 @@
-// LINT_TAG 4FEE6E68C065FD9A61DE301C698FBD6B9F5E29124B9BE36465C54E8D9506222B
+// LINT_TAG A4790048A5C8F478E8E596919900AD7D096E21284CBDD6CD1F63350BEBBA7DF5
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -192,6 +192,11 @@ class optionsController extends configurationInterface {
                     }
                     this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
                     this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
+
+                    this.domain.originalGridData.forEach((agent)=> {
+                        agent.interfaceOptions = this.queryData.interfaceOptions;
+                    });
+
                     this.formatPropertiesForUI();
                 }
             });
