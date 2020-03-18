@@ -1,4 +1,4 @@
-// LINT_TAG 1758ABEEE3E065C4E1E82C4F1F9390254C5CFB8BA369DA28C519EEF72A1E13EA
+// LINT_TAG 9D1A3DCD257542047BE9E1C7DF6EE49A95459DC726D30FE068B19D36C460F748
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -335,36 +335,34 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         }
                     };
                 } else if (e.dataField == "measure") {
-                    // e.editorOptions.onKeyDown = (args) => {
-                    //     if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                    //         var selKey = e.component.getSelectedRowKeys();
-                    //         e.setValue(args.event.target.value);
-                    //         e.component.saveEditData().done(() => {
-                    //             if (selKey.length) {
-                    //                 var currentKey = selKey[0];
-                    //                 // self.onMeasurementChange(currentKey, args.event.target.value);
-                    //                 var index = e.component.getRowIndexByKey(currentKey);
-                    //                 if (args.event.keyCode == 38) {
-                    //                     e.component.cancelEditData();
-                    //                     index--;
-                    //                     if (index >= 0) {
-                    //                         e.component.selectRowsByIndexes([ index ]);
-                    //                     }
-                    //                 } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
-                    //                     index++;
-                    //                     if (index < (e.component.totalCount() - 1)) {
-                    //                         e.component.selectRowsByIndexes([ index ]);
-                    //                         $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
-                    //                         e.component.focus(e.component.getCellElement(index, e.dataField));
-                    //                         e.component.editCell(index, e.dataField);
-                    //                     }
-                    //                 }
-                    //             }
-                    //         });
-                    //         args.event.preventDefault();
-                    //         args.event.stopPropagation();
-                    //     }
-                    // };
+                    e.editorOptions.onKeyDown = (args) => {
+                        if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
+                            e.setValue(args.event.target.value);
+                            e.component.saveEditData().done(() => {
+                                let index = e.component.getRowIndexByKey(e.row.key);
+                                self.onMeasurementChange(e.row.key, args.event.target.value);
+                                if (args.event.keyCode == 38) {
+                                    e.component.cancelEditData();
+                                    index--;
+                                } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
+                                    e.component.cancelEditData();
+                                    index++;
+                                }
+                                if (index >= 0 && index < e.component.totalCount()) {
+                                    this.timeout(() => {
+                                        e.component.beginUpdate();
+                                        e.component.selectRowsByIndexes([ index ]);
+                                        $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
+                                        e.component.focus(e.component.getCellElement(index, e.dataField));
+                                        e.component.editCell(index, e.dataField);
+                                        e.component.endUpdate();
+                                    }, 0);
+                                }
+                            });
+                            args.event.preventDefault();
+                            args.event.stopPropagation();
+                        }
+                    };
                 }
                 e.editorOptions.onValueChanged = function (args) {
                     if (self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
@@ -465,6 +463,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 } else {
                     rowData.passFail = 'F';
                 }
+            } else {
+                rowData.passFail = '';
             }
         } else {
             //Per Jim Criteria with Target only(without min and max) always PASS

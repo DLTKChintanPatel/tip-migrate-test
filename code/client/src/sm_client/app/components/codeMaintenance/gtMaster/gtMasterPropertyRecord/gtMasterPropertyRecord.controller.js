@@ -72,8 +72,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
         } );
 
         this.activate();
-        var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane); 
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane);
     }
 
     warningMessOkClick() {
@@ -489,6 +489,17 @@ class GTMasterPropertyRecordController extends GTMasterController {
         }
     }
 
+    updateExtendedCost() {
+        if (!this.dataLoading) {
+            if (this.domain.gtMaster.cost && this.domain.gtMaster.toolQuantity) {
+                this.domain.gtMaster.extendedCost = this.domain.gtMaster.cost * this.domain.gtMaster.toolQuantity;
+            } else {
+                this.domain.gtMaster.extendedCost = null;
+            }
+            this.domain.recordIsEdited();
+        }
+    }
+
     defaultUiFields() {
         this.GTDrawerView = [
 
@@ -606,7 +617,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isReadOnly":              false,
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "toolQuantity",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEventName":       "updateExtendedCost",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -619,10 +630,10 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "displayLabelID":          "COST",
                 "isVisible":               true,
                 "drawRedBorder":           false,
-                "isReadOnly":              true,
+                "isReadOnly":              false,
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "cost",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEventName":       "updateExtendedCost",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,

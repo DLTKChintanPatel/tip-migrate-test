@@ -1,4 +1,4 @@
-// LINT_TAG 638A45D3B09DFDFEF4908E2EC689149C1B1BCFEF0C29C047A30A7AE626FAAFC0
+// LINT_TAG 70C4E893BF15CD02334EE79413D7CBAC26A21BAD976C774FC68D035551027042
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -21,7 +21,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
         this.record = {};
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtCalibHistRpt239.accessType || this.userData.gtData.gtAccessMap.GTfrmGtCalibHistRpt239.accessType != 'E';
+        // this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtCalibHistRpt239.accessType || this.userData.gtData.gtAccessMap.GTfrmGtCalibHistRpt239.accessType != 'E';
         this.activate();
     }
 

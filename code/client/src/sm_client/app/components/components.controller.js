@@ -1,4 +1,4 @@
-// LINT_TAG 35C20C03052A4B07E993528EE935B8BB4D6AC9A814B02F213EF1237E963B1F74
+// LINT_TAG CDEA47AE51F91613FF1F908088050A71F99799507781B4763C32CA956FF88AB0
 /**
  * Base controller class
  */
@@ -1302,6 +1302,7 @@ class ComponentController {
             this.initAuditTrailGridConfigs();
             this.initAuditTrailGridData();
             this.initAuditTrailMemoAttach();
+            this.currentResultRemarkMemoText = "";
             setTimeout(() => {
                 for (let i = 0; i < this.allAuditTrails.length; i++) {
                     let gridInstanceTmp = getGridInstance(this.auditTrailGridContainers[i]);
@@ -1349,7 +1350,7 @@ class ComponentController {
         this.auditTrailGridHeaders = [];
         this.auditTrailGridHeaderStrings = {};
         for (let i = 0; i < this.allAuditTrails.length; i++) {
-            this.auditTrailGridHeaders[i] = this.allAuditTrails[i].tableName.toUpperCase();
+            this.auditTrailGridHeaders[i] = this.vari[0][this.allAuditTrails[i].tableName];
         }
     }
 
@@ -1423,6 +1424,7 @@ class ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.loadAuditGridMemoAttach(e);
+            this.loadAuditResultRemark(e.selectedRowsData[0]);
         };
 
         return gridConfig;
@@ -1926,6 +1928,21 @@ class ComponentController {
             //return content;
         }
         return defer.promise();
+    }
+
+    loadAuditResultRemark(data) {
+        if (data.resultMtsn != null && data.resultMtsn > 0) {
+            let params = {
+                "businessUnit": data.businessUnit,
+                "moduleType":   this.auditTrailModule,
+                "mtsn":         data.resultMtsn
+            };
+            this.dataService.getMemoText(params).then(res => {
+                if (res.data) {
+                    this.currentResultRemarkMemoText = res.data.text;
+                }
+            });
+        }
     }
 }
 

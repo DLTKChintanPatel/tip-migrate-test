@@ -5,6 +5,21 @@
 <!--<script src="./assets/layouts/layout/scripts/demo.min.js"></script> -->
 <!--<script src="./scripts/sortable.js"></script>-->
 <script>
+        function makeValidFloatingPointData (arg, left, right) {
+            let originalData = arg.value;
+            let integerVal = "", partialVal ="";
+            let indexOfPoint = originalData.indexOf(".");
+            let list = originalData.split(".");
+            if(indexOfPoint != 0){
+                integerVal = list[0].substr(0, Math.min(left, list[0].length));
+            }
+            if(indexOfPoint !=-1 && (indexOfPoint + 1) != originalData.length) {
+                partialVal = list[1].substr(0, Math.min(right, list[1].length));
+            }
+            let finalData = indexOfPoint != -1 ? integerVal + "." + partialVal : integerVal;
+            arg.value = finalData;
+        }
+        
         function openTab(evt, idName, specificTab) {
             console.log(evt, idName);
             var i, tabcontent, tablinks;

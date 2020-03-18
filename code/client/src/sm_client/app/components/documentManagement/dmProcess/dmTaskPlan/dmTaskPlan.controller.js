@@ -1,4 +1,4 @@
-// LINT_TAG 2F5ECABB578F305D499741F9EFA7504F314ECE523AC8D1B4F7B87A14DBCB2DB8
+// LINT_TAG 6AC4DC44F511EB8E4CEF496FA76318D3FC1B98ACFAEBCEC3F8E87D84A2A32AF6
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -193,7 +193,7 @@ class DmTaskPlanController extends dmProcessController {
             if (refreshColumnOnly) {
                 return;
             }
-            var self1 = this;
+            var self1 = self;
             $.each(columns, function (index, col) {
                 if (self1.dmType.consolidateTaskPlan == 'T') {
                     if (col.dataField === 'ncLetter') {
@@ -230,9 +230,9 @@ class DmTaskPlanController extends dmProcessController {
                             });
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
                         template += `</i>`;
-                        cellElement.append(self.$compile(template)(self.scope));
+                        cellElement.append(self.$compile(template)(self.dmscope));
                     };
                 }
             });
@@ -261,7 +261,7 @@ class DmTaskPlanController extends dmProcessController {
             $log.info( 'onSelectionChanged', e );
 
             if ( e.currentDeselectedRowKeys[0] ) {
-                if ( e.currentDeselectedRowKeys[0].isResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T" ) {
+                if ( e.currentDeselectedRowKeys[0].isTaskResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T" ) {
                     this.saveTaskPlans( true );
                 }
             }
@@ -347,7 +347,7 @@ class DmTaskPlanController extends dmProcessController {
             // if(this.selectedRowIndex !== currentRow){
             // gridSelectRows(this.dmTaskPlanGridContainer, e.key, false);
             // }
-            e.cancel = true;
+            //e.cancel = true;
             let editAccess = true;
             let clickedRow = e.data;
             // let hasSkillz = clickedRow && !clickedRow.skillLevel;
@@ -531,7 +531,7 @@ class DmTaskPlanController extends dmProcessController {
         if ( row ) {
             this.updateMemoText( row );
             this.dispoTaskInsAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
-            this.taskResultsAttachSettings.attachmentGrp = row.attachGrpResult;
+            this.taskResultsAttachSettings.attachmentGrp = row.attachGrpTaskResult;
             this.selectedRowIndex = gridGetRowIndexByKey( this.dmTaskPlanGridContainer, row );
         }
         if ( this.isNulllOrEmpty( this.dmTaskPlanGridData ) ) {
@@ -746,6 +746,10 @@ class DmTaskPlanController extends dmProcessController {
         // }
 
         $log.info( 'saveTaskPlans' );
+        this.dmTaskPlanGridData.forEach(row => {
+            row.dateActionDue = this.dateToFrmtDateDetailed(row.dateActionDue);
+            row.dateExtended = this.dateToFrmtDateDetailed(row.dateExtended);
+        });
         let request = {
             "businessUnit": this.userData.businessUnit,
             "sn":           this.domain.dmData.dmRecord.dmsn,
@@ -872,7 +876,7 @@ class DmTaskPlanController extends dmProcessController {
         $log.info( 'updateResultText ' );
         let row = this.getSelectedRow();
         if ( row != null ) {
-            row.isResultTextRevised = 'T';
+            row.isTaskResultTextRevised = 'T';
             row.resultsText = angular.copy(this.resultsText);
         }
     }
@@ -888,7 +892,7 @@ class DmTaskPlanController extends dmProcessController {
     resetRevisionFlag () {
         for ( var i = 0; this.dmTaskPlanGridData && i < this.dmTaskPlanGridData.length; i++ ) {
             this.dmTaskPlanGridData[i].isTaskPlanTextRevised = 'F';
-            this.dmTaskPlanGridData[i].isResultTextRevised = 'F';
+            this.dmTaskPlanGridData[i].isTaskResultTextRevised = 'F';
         }
     }
 
@@ -905,7 +909,7 @@ class DmTaskPlanController extends dmProcessController {
     saveResultAttachments ( attachmentGrp ) {
         let row = this.getSelectedRow();
         if ( row != null ) {
-            row.attachGrpResult = attachmentGrp;
+            row.attachGrpTaskResult = attachmentGrp;
             this.isRowUpdated = true;
             this.saveTaskPlans( true );
             this.isRowUpdated = false;

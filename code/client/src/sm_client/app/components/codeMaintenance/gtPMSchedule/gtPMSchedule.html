@@ -50,6 +50,7 @@
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CATEGORY_CODE}}">{{vm.vari[0].PROCESS_CATEGORY_CODE}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.category" name="none" autocomplete="off">
+                                        <span ng-click="vm.openCategoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -194,7 +195,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.reportOption" value="P"/>
-                                        <label>{{vm.vari[0].PM_ALL_GAGES_TOOLS}}</label>
+                                        <label>{{vm.vari[0].ALL_GAGES_ASSETS}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -255,3 +256,4 @@
 <tipassetstatusfindform lang="vm.vari[0]" pagescope="vm"></tipassetstatusfindform>
 <tipstockroomlocfindform lang="vm.vari[0]" pagescope="vm"></tipstockroomlocfindform>    
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+<tipassetcategoryfindform lang="vm.vari[0" pagescope="vm"></tipassetcategoryfindform>

@@ -1,4 +1,4 @@
-// LINT_TAG C83DF966EA8009AF7CD3643670EE899BABE4813AFB4917FB5DDE508B72378F7A
+// LINT_TAG 5EA125FA8D6E87FAB1446CB606D70E0A35FB9E1917FBA760AD6A4AE6362CBD3D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,7 @@ import procedureCodeFindForm  from '../../common/procedureCodeFindForm/procedure
 import assetStatusFindForm  from '../../common/assetStatusFindForm/assetStatusFindForm';
 import assetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFindForm';
 import stockRoomLocFindForm  from '../../common/stockRoomLocFindForm/stockRoomLocFindForm';
+import assetCategoryFindForm from '../../common/assetCategoryFindForm/assetCategoryFindForm';
 
 let gtPMSchedule = angular.module( 'app.gtpmschedule', [
     'ui.router',
@@ -24,7 +25,8 @@ let gtPMSchedule = angular.module( 'app.gtpmschedule', [
     procedureCodeFindForm.name,
     assetStatusFindForm.name,
     assetNumberFindForm.name,
-    stockRoomLocFindForm.name
+    stockRoomLocFindForm.name,
+    assetCategoryFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

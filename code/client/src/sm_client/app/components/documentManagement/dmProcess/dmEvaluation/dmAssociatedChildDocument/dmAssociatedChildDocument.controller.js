@@ -1,4 +1,4 @@
-// LINT_TAG 4B66BCE471F986B3320B48C47FA32F7F2E84A273DDFDDC761F1B31C31C543996
+// LINT_TAG 86B3C38564D26881E54C1E94A135DCF76782F70517FFF02BE3D07044C96146E4
 'use strict';
 
 import $log from 'hlog';
@@ -37,6 +37,9 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         this.userData = this.dataService.getUser().getUserData();
         this.gridContainer = "dmAssociatedChildDocument";
         this.todayDate = new Date();
+        this.domain.documentBean = {
+            "parentDocument": this.domain.dmData && this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.parentDocument : 'F'
+        };
         if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.screenViewOnly == false) {
             this.relationIsScreenReadOnly = false;
         } else {
@@ -592,6 +595,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
 
     dataUpdated() {
         this.domain.saveDataDisable = false;
+        this.domain.documentBean.parentDocument = this.domain.dmData.dmRecord.parentDocument;
     }
 
     cancelChanges() {
@@ -649,6 +653,19 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
+    }
+
+    hasDuplicateChildRelation() {
+        const childDmsnList = this.gridData.map(rel => rel.dmsn);
+        return (new Set(childDmsnList)).size !== childDmsnList.length;
+    }
+
+    saveChildRelations() {
+        if (this.hasDuplicateChildRelation()) {
+            this.showWarningMessage("A_DUPLICATE_RECORD_EXISTS_IN_DATABASE");
+        } else {
+            this.saveRelationChanges();
+        }
     }
 }
 

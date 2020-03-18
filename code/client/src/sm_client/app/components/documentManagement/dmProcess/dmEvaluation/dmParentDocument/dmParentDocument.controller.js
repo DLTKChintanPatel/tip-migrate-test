@@ -1,4 +1,4 @@
-// LINT_TAG 8B56A173710D7B663947C08A9DEE6B5FEB65700FB38785F5CACDBD9A773F4669
+// LINT_TAG 57A00BD4FC8E2F687B09D60CD448F47257071FDF062127C90C75E7D5AB9D4480
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -27,6 +27,7 @@ import TreeListController from '../../../../treeList/treeList.controller';
 import NodeViewController from '../../../../nodeView/nodeView.controller';
 import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { openFracasIdentifierFindForm } from '../../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
+import lodash from 'lodash';
 
 class DmParentDocumentController extends dmEvaluationController {
     constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, dmtypedomain ) {
@@ -669,18 +670,19 @@ class DmParentDocumentController extends dmEvaluationController {
         if (params.dmsn == "") {
             params.dmsn = 0;
         }
+        params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
         if (this.validateFields()) {
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
                 if (data.data.message && data.data.message != "AUTO_PROCESS") {
-                    this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element("#warningMess").modal("show");
+                    this.handleValidationErrors(data.data.message);
                 } else if (data.data.dmDocument) {
                     if (!this.domain.dmData.dmRecord.dmsn) {
                         this.domain.dmResults.push(data.data.dmDocument);
                         this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
                         this.domain.selectedListRow = data.data.dmDocument;
                     }
-                    this.domain.dmData.dmRecord = data.data.dmDocument;
+                    this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord,
+                        data.data.dmDocument);
                     this.dmDocumentToKeywordList = data.data.dmDocumentToKeywordList;
                     //Original copy for use
                     this.domain.dmData.keyword = angular.copy(this.dmDocumentToKeywordList);
@@ -695,6 +697,63 @@ class DmParentDocumentController extends dmEvaluationController {
                     }
                 }
             });
+        }
+    }
+
+    handleValidationErrors(message) {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            let savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let validData = true;
+            let str = "";
+            let errorMsg = "";
+            for (let i = 0; i < errors.length; i++) {
+                if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
+                    validData = false;
+                    let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
+
+                    // element.drawRedBorder = true;
+                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", this.vari[0][element.displayLabelID]) + '\n';
+                    // if (this.focusId == "") {
+                    //     this.focusId = errors[i].fieldName;
+                    // }
+                } else {
+                    savedDataWarningMsgs.push( errors[i].fieldName );
+                }
+            }
+
+            if (!validData) {
+                // If there are Errors, user cannot continue.
+                savedDataWarningMsgs = [];
+                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
+                    this.showNextWarningMessage(savedDataWarningMsgs);
+                }
+            }
+        }
+    }
+
+    showNextWarningMessage(savedDataWarningMsgs) {
+        if (savedDataWarningMsgs.length) {
+            let fieldName = savedDataWarningMsgs.pop();
+            let errorMsg = this.vari[0].YES_NO_VARIABLE;
+            errorMsg = errorMsg.replace("%1%", this.vari[0][this.getElementByBindValueForValidationOnly(fieldName).displayLabelID]);
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.showNextWarningMessage(savedDataWarningMsgs);
+                    }
+                });
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.saveData();
         }
     }
 
@@ -1893,6 +1952,25 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
+    getElementByBindValueForValidationOnly(bindValue) {
+        if (bindValue == "factoryCode") {
+            return this.lookUpUIElementById["8"];
+        }
+        if (bindValue == "project") {
+            return this.lookUpUIElementById["18"];
+        }
+        if (bindValue == "contract") {
+            return this.lookUpUIElementById["19"];
+        }
+        if (bindValue == "priorityRating") {
+            return this.lookUpUIElementById["20"];
+        }
+        if (bindValue == "dmCategory") {
+            return this.lookUpUIElementById["25"];
+        }
+        return {};
+    }
+
     drawAsterisks() {
         if (this.domain.dmData && this.domain.dmData.dmType && !this.isFromUIConfiguration) {
             if (this.domain.dmData.dmRecord.dmStatus === "WE") {
@@ -1956,67 +2034,91 @@ class DmParentDocumentController extends dmEvaluationController {
 
     validateFields() {
         let isValid = true;
+        let errorMsg = "";
+        let str = "" ;
         if (this.lookUpUIElementById["1"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.docTitle)) {
+            str = this.vari[0].ENTER_VALID_VARIABLE;
+            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["1"].displayLabelID]) + '\n';
             this.lookUpUIElementById["1"].drawRedBorder = true;
             isValid = false;
         } else {
             this.lookUpUIElementById["1"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["3"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.documentIdentifier)) {
+            str = this.vari[0].ENTER_VALID_VARIABLE;
+            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["3"].displayLabelID]) + '\n';
             this.lookUpUIElementById["3"].drawRedBorder = true;
             isValid = false;
         } else {
             this.lookUpUIElementById["3"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["16"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.dmReferenceDoc)) {
+            str = this.vari[0].ENTER_VALID_VARIABLE;
+            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["16"].displayLabelID]) + '\n';
             this.lookUpUIElementById["16"].drawRedBorder = true;
             isValid = false;
         } else {
             this.lookUpUIElementById["16"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["4"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.documentRevision)) {
+            str = this.vari[0].ENTER_VALID_VARIABLE;
+            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["4"].displayLabelID]) + '\n';
             this.lookUpUIElementById["4"].drawRedBorder = true;
             isValid = false;
         } else {
             this.lookUpUIElementById["4"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["5"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.docAuthor)) {
+            str = this.vari[0].ENTER_VALID_VARIABLE;
+            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["5"].displayLabelID]) + '\n';
             this.lookUpUIElementById["5"].drawRedBorder = true;
             isValid = false;
         } else {
             this.lookUpUIElementById["5"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["7"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.owner)) {
+            str = this.vari[0].ENTER_VALID_VARIABLE;
+            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["7"].displayLabelID]) + '\n';
             this.lookUpUIElementById["7"].drawRedBorder = true;
             isValid = false;
         } else {
             this.lookUpUIElementById["7"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["25"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.dmCategory)) {
+            str = this.vari[0].ENTER_VALID_VARIABLE;
+            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["25"].displayLabelID]) + '\n';
             this.lookUpUIElementById["25"].drawRedBorder = true;
             isValid = false;
         } else {
             this.lookUpUIElementById["25"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["8"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.factoryCode)) {
+            str = this.vari[0].ENTER_VALID_VARIABLE;
+            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["8"].displayLabelID]) + '\n';
             this.lookUpUIElementById["8"].drawRedBorder = true;
             isValid = false;
         } else {
             this.lookUpUIElementById["8"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["19"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.contract)) {
+            str = this.vari[0].ENTER_VALID_VARIABLE;
+            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["19"].displayLabelID]) + '\n';
             this.lookUpUIElementById["19"].drawRedBorder = true;
             isValid = false;
         } else {
             this.lookUpUIElementById["19"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["18"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.project)) {
+            str = this.vari[0].ENTER_VALID_VARIABLE;
+            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["18"].displayLabelID]) + '\n';
             this.lookUpUIElementById["18"].drawRedBorder = true;
             isValid = false;
         } else {
             this.lookUpUIElementById["18"].drawRedBorder = false;
         }
-
+        if (!isValid) {
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
         return isValid;
     }
 

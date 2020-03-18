@@ -1,4 +1,4 @@
-// LINT_TAG 5384DBBF742308DE9E294FA47CEFE31978CA068A1FD2D890E37E8E52DFCB9C10
+// LINT_TAG F1FE087E340F2B478E616D86DA946C49F63317B333B0734021259D94A20E7D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -359,9 +359,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 "maxlength":               20,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
 
             },
             {
@@ -1547,7 +1547,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     lookUpPO() {
         this.isPoValid = true;
-        if (!this.caData.caTypes || !this.caRecord || this.caData.caTypes.poNumberValidate === "O" || this.caData.caTypes.poNumberValidate === "D") {
+        if (!this.caData.caTypes || !this.caRecord || this.caType.poNumberValidate === "O" || this.caType.poNumberValidate === "D") {
             return this.isPoValid;
         }
         console.log('ngblur');
@@ -1565,37 +1565,61 @@ class CaIdentificationController extends CorrectiveActionController {
                     if (message) {
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
+                            angular.element('#warningMessCaIdent').modal('show');
+                            this.poValidationFailure();
                         } else {
-                            this.warningMessage = this.vari[0][message];
+                            if (this.caType.poNumberValidate === 'L') {
+                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                    .then(response => {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                            this.poValidationSuccess();
+                                        } else {
+                                            this.poValidationFailure();
+                                            this.isPoValid = true;
+                                        }
+                                    });
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                                angular.element('#warningMessCaIdent').modal('show');
+                                this.poValidationFailure();
+                            }
                         }
-                        angular.element('#warningMessCaIdent').modal('show');
-                        if (!this.userData.restrictSupplier) {
-                            this.caRecord.caSupplier = "";
-                            this.caRecord.siteCode = "";
-                            this.lookUpUIElementById.caSupplier.isReadOnly = false;
-                            this.lookUpUIElementById.siteCode.isReadOnly = false;
-                        }
-                        this.isPoValid = false;
                     } else {
-                        this.caRecord.caPn = data.partNumber;
-                        this.caRecord.mfgPartNumber = data.mfgPartNumber;
-                        this.caRecord.caCommodity = data.commRefNum;
-                        this.caRecord.caPnRev = data.partRevision;
-                        this.caRecord.partDescription = data.partDesc;
-                        this.caRecord.mslLevel = data.mslLevel;
-                        this.caRecord.caBuyer = data.partBuyer;
-                        this.caRecord.caModelNumber = data.modelNumber;
-                        this.caRecord.caPartCriticality = data.partCriticalityCode;
-                        this.caRecord.caSupplier = data.supplier;
-                        this.caRecord.siteCode = data.siteCode;
-                        this.updateSiteCode();
-                        // data.siteCode? this.caRecord.siteCodeList = [data.siteCode] : [];
-                        this.lookUpUIElementById.caSupplier.isReadOnly = true;
-                        this.lookUpUIElementById.siteCode.isReadOnly = true;
+                        this.poValidationSuccess();
                     }
                     return data;
                 });
         }
+    }
+
+    poValidationFailure() {
+        if (!this.userData.restrictSupplier) {
+            this.caRecord.caSupplier = "";
+            this.caRecord.siteCode = "";
+            this.lookUpUIElementById.caSupplier.isReadOnly = false;
+            this.lookUpUIElementById.siteCode.isReadOnly = false;
+        }
+        this.isPoValid = false;
+    }
+
+    poValidationSuccess() {
+        this.caRecord.caPn = data.partNumber;
+        this.caRecord.mfgPartNumber = data.mfgPartNumber;
+        this.caRecord.caCommodity = data.commRefNum;
+        this.caRecord.caPnRev = data.partRevision;
+        this.caRecord.partDescription = data.partDesc;
+        this.caRecord.mslLevel = data.mslLevel;
+        this.caRecord.caBuyer = data.partBuyer;
+        this.caRecord.caModelNumber = data.modelNumber;
+        this.caRecord.caPartCriticality = data.partCriticalityCode;
+        this.caRecord.caSupplier = data.supplier;
+        this.caRecord.siteCode = data.siteCode;
+        this.updateSiteCode();
+        // data.siteCode? this.caRecord.siteCodeList = [data.siteCode] : [];
+        this.lookUpUIElementById.caSupplier.isReadOnly = true;
+        this.lookUpUIElementById.siteCode.isReadOnly = true;
+        this.isPoValid = true;
     }
 
     updateViews() {
@@ -1727,7 +1751,7 @@ class CaIdentificationController extends CorrectiveActionController {
                             }
                         });
                 }
-            } else {
+            } else if (this.caType.poNumberValidate != 'L') {
                 this.warningMessage = this.vari[0].PART_NOT_FOUND;
                 angular.element('#warningMessCaIdent').modal('show');
             }
@@ -2255,8 +2279,18 @@ class CaIdentificationController extends CorrectiveActionController {
             self.caType.forceLotQty = self.lookUpUIElementById.caLotQty.forceRequired ? "T" : "F";
             self.caType.forceInspectQty = self.lookUpUIElementById.caQtyInsp.forceRequired ? "T" : "F";
             self.caType.forceNcQty = self.lookUpUIElementById.caQtyNc.forceRequired ? "T" : "F";
+            self.caType.poNumberValidate = self.lookUpUIElementById.caPo.validationType;
             self.caTypeDomain.recordEdited = true;
             self.caTypeDomain.saveDataDisable = false;
+            if (self.caType.poNumberValidate === 'V') {
+                self.lookUpUIElementById.caPo.isRequired = true;
+                self.lookUpUIElementById.caLn.isRequired = true;
+                self.lookUpUIElementById.releaseNum.isRequired = true;
+            } else {
+                self.lookUpUIElementById.caPo.isRequired = false;
+                self.lookUpUIElementById.caLn.isRequired = false;
+                self.lookUpUIElementById.releaseNum.isRequired = false;
+            }
         }
     }
 
