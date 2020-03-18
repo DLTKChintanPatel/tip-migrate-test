@@ -1,4 +1,4 @@
-// LINT_TAG BBDFFFD054062B06D1EFE4E15E809ED9C5FEC784255147B5409A0FCF9997CBC2
+// LINT_TAG B74C4ED33D516C69AC096DB623333B06BD5E9629B71305933590D75E4085CD7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,24 +55,24 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.io.IOException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
-
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import static java.util.Objects.isNull;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
@@ -81,8 +81,8 @@ import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.hibernate.query.NativeQuery;
-import org.springframework.beans.BeanUtils;
+
+import static java.util.Objects.isNull;
 
 
 /**
@@ -102,7 +102,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private StgBomDAO stgBomDAO;
-
 
     @Autowired
     private StgCommCodeDAO stgCommCodeDAO;
@@ -2547,7 +2546,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             "Vendor agent Error: 'Agent Organization ID ' is null");
                         return false;
                     }
-                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
+                    List<String> operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                     if(operatingUnits.isEmpty()) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: 'Organization Code' is invalid");
@@ -2633,7 +2632,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             "Vendor agent Error: 'Agent Organization ID ' is null");
                         return false;
                     }
-                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
+                    List<String> operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                     if(operatingUnits.isEmpty()) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: 'Organization Code' is invalid");
@@ -2726,7 +2725,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             "Vendor agent Error: 'Agent Organization ID ' is null");
                         return false;
                     }
-                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
+                    List<String> operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                     query.setParameterList("operatingUnits" ,operatingUnits);
 
                     if (!isNull(lastRan)) {
@@ -3298,6 +3297,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         categorySetName.add("S");
                         query.setParameterList("categorySetName", categorySetName);
                     }
+                    List<String> organizationIds = new ArrayList<String>();
+                    List<String> operatingUnits = new ArrayList<String>();
                     if (!isNull(agentOptions.attachmentOrganization)) {
                         organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.attachmentOrganization.split((";")));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.attachmentOrganization.split(";"));
@@ -3393,7 +3394,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    List<String> organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     if (organizationIds.isEmpty()) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "PoLine agent Error: 'Organization Code' is invalid");
@@ -3577,6 +3578,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         categorySetName.add("S");
                         query.setParameterList("categorySetName", categorySetName);
                     }
+                    List<String> organizationIds = new ArrayList<String>();
+                    List<String> operatingUnits = new ArrayList<String>();
                     if (!isNull(agentOptions.attachmentOrganization)) {
                         organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.attachmentOrganization.split((";")));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.attachmentOrganization.split(";"));
@@ -4791,7 +4794,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     sessionORA= sessionFactoryORA.openSession();
                     SQLQuery query = sessionORA.createSQLQuery(sql.toString());
                     query.setParameterList("SUBINVETORIES", agentOptions.subInventories.split(";"));
-                    organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    List<String> organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     if (organizationIds.isEmpty()) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "SnTransaction agent Error: 'Organization ID' is null ");
@@ -4947,7 +4950,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     sessionORA = sessionFactoryORA.openSession();
                     SQLQuery query = sessionORA.createSQLQuery(sql.toString());
                     query.setParameterList("SUBINVETORIES", agentOptions.subInventories.split(";"));
-                    organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    List<String> organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     if (organizationIds.isEmpty()) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "LotTransaction agent Error: 'Organization Id' is null ");
