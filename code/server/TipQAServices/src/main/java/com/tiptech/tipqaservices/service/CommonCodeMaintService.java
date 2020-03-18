@@ -3012,7 +3012,7 @@ public class CommonCodeMaintService {
         } else if(!isNull(gtCommCrit)) {
             copyProperties(gtCommCrit, newGtCommCrit);
         } else {
-            response.setMessage("CA_TYPE_NOT_FOUND");
+            response.setMessage("CRITERIA_RECORD_NOT_FOUND");
             return response;
         }
         String[] excluded = {"gtCommCritPk", "businessUnit", "whoModified"};
@@ -3077,7 +3077,7 @@ public class CommonCodeMaintService {
         } else if(!isNull(gtCalCriteria)) {
             copyProperties(gtCalCriteria, newgtCalCriteria);
         } else {
-            response.setMessage("CA_TYPE_NOT_FOUND");
+            response.setMessage("CRITERIA_RECORD_NOT_FOUND");
             return response;
         }
         String[] excluded = {"gtCalCriteriaPk", "businessUnit", "whoModified"};

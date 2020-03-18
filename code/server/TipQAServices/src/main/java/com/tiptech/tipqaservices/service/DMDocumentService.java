@@ -2062,7 +2062,8 @@ public class DMDocumentService {
             dmTypeExt.setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
         }
         if("T".equals(dmTypeExt.getUseEmailForDm())) {
-            notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned(), req.getComments(), false);
+//            notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned(), req.getComments(), false);
+            notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned(), req.getComments(), false, req.getNewDmWhoResp(), req.getEmailResp());
         }
         
         return response;

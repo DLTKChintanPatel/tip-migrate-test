@@ -872,6 +872,20 @@ public class NotificationTemplateService {
                     }
                 }
             }
+
+            if (StringUtils.isNotEmpty(ccLoginId)) {
+                if (TipUtils.isApprovalGroup(ccLoginId)) {
+                    approvalGroupLogins(session, ccLoginId, dmRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, true, MODULE_NAME.DM);
+                } else {
+                    ccLogins.add(ccLoginId);
+                    AcIds acIds = businessUnitDAO.getAcIds(session, ccLoginId);
+                    if (acIds != null && StringUtils.isNotEmpty(acIds.getEmail())) {
+                        emailByLogin.put(ccLoginId,acIds.getEmail());
+                        String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+                        nameByLogin.put(ccLoginId, fullName);
+                    }
+                }
+            }
             
             ccLogins.removeAll(primaryLogins);
             

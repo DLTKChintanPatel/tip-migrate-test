@@ -1,4 +1,4 @@
-// LINT_TAG 3A9F673464A37468E4633F2FED2BB63EF052F54C63A9FC70FB5AEC248CE22187
+// LINT_TAG B3DDEA1EA0AD15BCD4981869AD113B6F5476624A54A3E3BDE400103C8884A681
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,17 +37,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.lang.reflect.Field;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
-import static java.util.Objects.isNull;
-import java.util.Random;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -63,10 +52,23 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.lang.reflect.Field;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
+import java.util.Objects;
+import java.util.Random;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -673,6 +675,9 @@ public class SnProcDAO extends BaseDAO {
         if ( gSerialAssign.getIsCustSnTextRevised() == null ) {
             gSerialAssign.setIsCustSnTextRevised( "F" );
         }
+        if(gSerialAssign.getFromHost() == null) {
+            gSerialAssign.setFromHost("F");
+        }
 
         if ( updateRev ) {
             gSerialAssign.setRevision( getMaxRev( gSerialAssign ) );
@@ -705,7 +710,9 @@ public class SnProcDAO extends BaseDAO {
         if ( gSerialAssign.getIsCustSnTextRevised() == null ) {
             gSerialAssign.setIsCustSnTextRevised( "F" );
         }
-
+        if(gSerialAssign.getFromHost() == null) {
+            gSerialAssign.setFromHost("F");
+        }
         if ( updateRev ) {
             gSerialAssign.setRevision( getMaxRev( gSerialAssign ) );
         }
@@ -1951,7 +1958,6 @@ public class SnProcDAO extends BaseDAO {
             serialAssign.setCustSnAttachmentGrp(0L);
             serialAssign.setIsCustSnTextRevised("F");
             serialAssign.setIsCustSnAttachmentRevised("F");
-            
             try {
                 this.saveGSerialAssign(serialAssign, false);
             } catch (Throwable e) {
