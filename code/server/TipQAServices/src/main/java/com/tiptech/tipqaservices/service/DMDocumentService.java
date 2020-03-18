@@ -1,5 +1,5 @@
-// LINT_TAG 58643739695C2AAD97971A8381B524320B7E08873624E8394132138A7816AA03
-// LINT_TAG 3EC85591BA0F4041AF12C542FC27DBCA2614E0BA2029FBDACE851DDCED73BAFE
+// LINT_TAG BAA55C9586949223001EF65609F089C3E1C9D0EF149AFB0C05835D0EFD7F5353
+// LINT_TAG F2DE5BDE75EF9F6812A5B55CA6744A3D989A0F24645364C8CA8650CF46CE4FC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1178,7 +1178,10 @@ public class DMDocumentService {
      
      public Long saveDmDocumentAttach(DmCreateAttachmentDTO attach) throws SQLException, Exception{
         byte[] bytes = attach.getDocument();
-        Blob blob = new javax.sql.rowset.serial.SerialBlob( bytes );
+        Blob blob = null;
+        if (bytes != null) {
+            blob = new javax.sql.rowset.serial.SerialBlob( bytes );
+        }
         DmRepository repository = new DmRepository(0, attach.getFilename(), dateUtils.getCurrentDBDate(), blob, attach.getBusinessUnit(), attach.getDocumentStoredAs());
         Long dmrsn = dmRepositoryDAO.saveDmRepositoryRec( repository );
         return dmrsn;
@@ -2547,8 +2550,8 @@ public class DMDocumentService {
             return response;
         }
         if(req.isIsDeleting()){
-            dmDocument.setDateModifiedSecondary(dateUtils.getCurrentDBDate());
-            dmDocument.setWhoModifiedSecondary(userInfo.getLoginId());
+            dmDocument.setDateModifiedSecondary(null);
+            dmDocument.setWhoModifiedSecondary(null);
             dmDocument.setDmrsnSecondary(0);
             dmDocument.setFilenameSecondary(""); 
             dmDocument.setDateCreateSecondary(null);
@@ -2558,13 +2561,12 @@ public class DMDocumentService {
             //only set date create on first insert 
             if(isNullorEmpty(dmDocument.getFilenameSecondary())){
                 dmDocument.setDateCreateSecondary(dateUtils.getCurrentDBDate());
-            } else {
-                //only set who modifed on update
-                dmDocument.setDateModifiedSecondary(dateUtils.getCurrentDBDate());
-                dmDocument.setWhoModifiedSecondary(userInfo.getLoginId());
             }
+                //only set who modifed on update
+            dmDocument.setDateModifiedSecondary(dateUtils.getCurrentDBDate());
+            dmDocument.setWhoModifiedSecondary(userInfo.getLoginId());
             dmDocument.setDmrsnSecondary(saveDmDocumentAttach(saveDocumentDto));
-            dmDocument.setFilenameSecondary(req.getFilename());        
+            dmDocument.setFilenameSecondary(req.getFilename());
         }
         
         //update aging
