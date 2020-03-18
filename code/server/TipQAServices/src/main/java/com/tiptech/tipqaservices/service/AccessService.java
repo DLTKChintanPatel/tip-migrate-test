@@ -273,10 +273,12 @@ public class AccessService {
         GtAllPwadminRespDTO response = new GtAllPwadminRespDTO();
         List<GtPwadmin> gtPwadminList = securityDAO.getGtPwadminList(request.getBusinessUnit(), request.getSecurityGroupList());
         boolean isGtMotdEnabled = false;
-        for(GtPwadmin gtPwadmin: gtPwadminList){
-            if("T".equals(gtPwadmin.getModSpecificMotd())){
-                isGtMotdEnabled = true;
-                break;
+        if(!isNull(gtPwadminList)) {
+            for (GtPwadmin gtPwadmin : gtPwadminList) {
+                if ("T".equals(gtPwadmin.getModSpecificMotd())) {
+                    isGtMotdEnabled = true;
+                    break;
+                }
             }
         }
         response.setGtPwadminList(gtPwadminList);
