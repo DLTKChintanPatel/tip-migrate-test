@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].INSPECTION_LEVEL}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Inspection_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTION_LEVEL}}</label>
                 <input id="inspectionLevel" type="text" capitalize="true" class="form-control" ng-model="vm.record.inspectionLevel"
                     ng-disabled='!vm.domain.newRecord' ng-change="vm.valueChanged()" maxlength='20'  name="inspectionLevel" autocomplete="off"/>
             </div>
@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].DESCRIPTION}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.inspLevelName" ng-disabled='vm.isFieldReadOnly()'
                     ng-change="vm.valueChanged()" maxlength='40'  name="none" autocomplete="off"/>
             </div>
@@ -20,7 +20,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
         </div>
@@ -28,7 +28,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].REVISED_BY}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.revisedBy" ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
         </div>
@@ -36,7 +36,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].DATE_REVISED}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.dateRevised" ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
         </div>

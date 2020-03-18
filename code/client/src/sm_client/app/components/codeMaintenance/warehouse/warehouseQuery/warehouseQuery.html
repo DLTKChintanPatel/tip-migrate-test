@@ -18,7 +18,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].WAREHOUSE}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Warehouse', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WAREHOUSE}}</label>
                 <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.warehouse" maxlength='8'  name="none" autocomplete="off"/>
             </div>
         </div>
@@ -26,7 +26,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
                 <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.location" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -34,7 +34,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].COUNTRY}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Country', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTRY}}</label>
                 <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.country" maxlength='3'  name="none" autocomplete="off"/>
             </div>
         </div>
