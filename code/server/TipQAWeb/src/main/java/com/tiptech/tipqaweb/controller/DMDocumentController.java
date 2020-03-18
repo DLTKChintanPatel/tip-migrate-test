@@ -1,4 +1,4 @@
-// LINT_TAG D98D1951B75CB37D4B10DE89FC45E19147474C96A4085B8E1EF7348577B58123
+// LINT_TAG D05D1AEDDAB6AE0023C0C8F24937C9021E7AD55A52FD9AEA359D00D484BE15EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -345,7 +345,7 @@ public class DMDocumentController {
         DMTypeRespListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = dmDocumentService.getDmTypeDocumentList(req);
+                response = dmDocumentService.getDMTypesToCreate(req);
             }
 
         } catch (Exception e) {
