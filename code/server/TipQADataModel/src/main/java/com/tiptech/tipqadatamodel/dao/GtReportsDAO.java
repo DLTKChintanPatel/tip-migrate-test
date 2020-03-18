@@ -1,4 +1,4 @@
-// LINT_TAG 2532489D5746C151A51381DC24D744ED44347389DC1A30BAE782F1CE4C21FA05
+// LINT_TAG 27878669919F5B0C6C6C17D06AC43B230276968DE8ED6BA71BE81CB1B6DAD664
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1125,13 +1125,12 @@ public class GtReportsDAO {
         //Order
         sql.append(" Order By GT_MASTER.LOCATION, GT_MASTER.GTYPE, GT_MASTER.STOCK_ROOM, \n");
         if("D".equals(req.getOrderBy())){
-           sql.append(" GT_MASTER.CAL_DUE_DATE, \n");  
+           sql.append(" GT_MASTER.CAL_DUE_DATE, GT_MASTER.TOOL_NUM, GT_MASTER.STATUS_CODE_LOGIN\n");
         } else if ("A".equals(req.getOrderBy())){
-            sql.append(" GT_MASTER.TOOL_NUM, \n");
+            sql.append(" GT_MASTER.TOOL_NUM, GT_MASTER.STATUS_CODE_LOGIN\n");
         } else if ("G".equals(req.getOrderBy())){
-            sql.append(" GT_MASTER.STATUS_CODE_LOGIN, \n");
+            sql.append(" GT_MASTER.STATUS_CODE_LOGIN, GT_MASTER.TOOL_NUM \n");
         }
-        sql.append(" GT_MASTER.STATUS_CODE_LOGIN, GT_MASTER.TOOL_NUM \n");  
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1231,9 +1230,9 @@ public class GtReportsDAO {
         }
         if(!isNullorEmpty(req.getWorkCenter())) {
             if(req.getWorkCenter().contains("%")){
-                sql.append(" AND  (GT_MASTER.WORK_CENTER LIKE '" + req.getWorkCenter() + "') \n");
+                sql.append(" AND  (GT_TOOL_USE.WORK_CENTER LIKE '" + req.getWorkCenter() + "') \n");
             } else {
-                sql.append(" AND  (GT_MASTER.WORK_CENTER = '" + req.getWorkCenter() + "') \n");
+                sql.append(" AND  (GT_TOOL_USE.WORK_CENTER = '" + req.getWorkCenter() + "') \n");
             }
             
         }
