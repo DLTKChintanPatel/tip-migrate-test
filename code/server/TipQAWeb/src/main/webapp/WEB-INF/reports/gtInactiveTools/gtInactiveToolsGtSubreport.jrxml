@@ -9,7 +9,7 @@
 	</queryString>
 	<field name="toolNum" class="java.lang.String"/>
 	<field name="toolNumDesc" class="java.lang.String"/>
-	<field name="lastActivityDate" class="java.lang.String"/>
+	<field name="lastActivityDate" class="java.util.Date"/>
 	<field name="partNumber" class="java.lang.String"/>
 	<field name="location" class="java.lang.String"/>
 	<group name="ReportContents"/>

@@ -9786,6 +9786,7 @@ CHANGE_EVENT_NUMBER = Change Event Number
 REACTIVATE_ROUTING = Would you like to reactivate Routing.
 NOT_AUTHORIZED_NC = User does not have access to view NC Module.
 SUM_OF_QTY_LESS_OR_EQUAL_WO = The sum of all quantities must be less than or equal to Order Quantity
+ALL_GAGES = All Gages
 GAGE_MASTER = Gage Master
 NEW_ASSET_TYPE_AND_STOCK_ROOM = New Asset Type and Stock Room
 ALL_GAGES = All Gages
