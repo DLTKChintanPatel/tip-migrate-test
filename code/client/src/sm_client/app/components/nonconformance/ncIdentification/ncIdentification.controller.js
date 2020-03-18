@@ -1,4 +1,4 @@
-// LINT_TAG DD51EB9EE1F5F2BFBD14871F81EC05DCFEFD6B4212E3D13FE07E7DA139F8EEC
+// LINT_TAG FDD4FBBA252E7273ECECF64E4B8D96A48FBF89E88149F1538F1DDD1AD62A1399
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -558,7 +558,7 @@ class NcIdentificationController extends NonconformanceController {
     saveData() {
         let self = this;
         this.validateRequiredFields().then(success => {
-            if (success) {
+            if (success && this.isPoValid ) {
             // rjw: this was merged from SQM, not sure why we're doing this on save
                 let pprom = null;
                 if (self.ncRecord.ncPn) {
@@ -591,6 +591,11 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 } else {
                     self.saveNcDataToDb();
+                }
+            } else if (success) {
+                if (this.ncType.poNumberValidate != 'L') {
+                    this.warningMessage = this.vari[0].PART_NOT_FOUND + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                    angular.element('#warningMessNcIdent').modal('show');
                 }
             }
         });
@@ -2280,8 +2285,8 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncFailChainLvl", "F", this.ncType.failureChainValidate, "F");
 
         this.setElementState("ncPo", this.ncType.lockPoFld, this.ncType.poNumberValidate, "F");
-        this.setElementState("releaseNum", this.ncType.lockNcReleaseNum, this.ncType.ncReleaseValidate, "F");
-        this.setElementState("ncLn", this.ncType.lockPoLineFld, this.ncType.poValidate, "F");
+        this.setElementState("releaseNum", this.ncType.lockNcReleaseNum, this.ncType.poNumberValidate, "F");
+        this.setElementState("ncLn", this.ncType.lockPoLineFld, this.ncType.poNumberValidate, "F");
 
         // Part number related fields use the same Validate rule, only ncPn can be edited
         this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
@@ -2395,17 +2400,24 @@ class NcIdentificationController extends NonconformanceController {
         self.ncType.poNumberValidate = self.lookUpUIElementById.ncPo.validationType;
         self.ncType.lockPoFld = self.lookUpUIElementById.ncPo.isLocked ? "T" : "F";
         self.ncType.lockPoLineFld = self.lookUpUIElementById.ncLn.isLocked ? "T" : "F";
-        self.ncType.poValidate = self.lookUpUIElementById.ncLn.validationType;
         self.ncType.pnValidate = self.lookUpUIElementById.ncPn.validationType;
         self.ncType.lockPnFldGen = self.lookUpUIElementById.ncPn.isLocked ? "T" : "F";
         self.ncType.lockPnRevFldGen = self.lookUpUIElementById.ncPnRev.isLocked ? "T" : "F";
         self.ncType.forcePartRevision = self.lookUpUIElementById.ncPnRev.forceRequired ? "T" : "F";
         self.ncType.gageValidate = self.lookUpUIElementById.ncToolNum.validationType;
         self.ncType.lockGageCode = self.lookUpUIElementById.ncToolNum.isLocked ? "T" : "F";
-        self.ncType.ncReleaseValidate = self.lookUpUIElementById.releaseNum.validationType;
         self.ncType.lockNcReleaseNum = self.lookUpUIElementById.releaseNum.isLocked ? "T" : "F";
 
         self.nctypesetupdomain.saveDataDisable = false;
+        if (self.ncType.poNumberValidate === 'V') {
+            self.lookUpUIElementById.ncPo.isRequired = true;
+            self.lookUpUIElementById.ncLn.isRequired = true;
+            self.lookUpUIElementById.releaseNum.isRequired = true;
+        } else {
+            self.lookUpUIElementById.ncPo.isRequired = false;
+            self.lookUpUIElementById.ncLn.isRequired = false;
+            self.lookUpUIElementById.releaseNum.isRequired = false;
+        }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -2696,9 +2708,9 @@ class NcIdentificationController extends NonconformanceController {
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     true,
-            "isNullIconVisible":       true,
-            "isValidationIconVisible": true
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
         },
         {
             "id":                      "releaseNum",
@@ -2712,11 +2724,11 @@ class NcIdentificationController extends NonconformanceController {
             "ngBlurEventName":         "lookUpPO",
             "ngChangeEventName":       "dataModified",
             "minimum":                 0,
-            "isLockIconVisible":       true,
+            "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     true,
-            "isNullIconVisible":       true,
-            "isValidationIconVisible": true
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
         },
         {
             "id":                      "ncSupplier",
@@ -3870,13 +3882,14 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     lookUpPO() {
+        this.isPoValid = true;
         console.log('ngblur');
 
-        if ((!this.domain.isNcCreating && !this.domain.isNcUpdating) || event.relatedTarget == null || ([ "ncPo", "ncLn", "releaseNum", "cancel" ].indexOf(event.relatedTarget.id) != -1)) {
+        if ((!this.domain.isNcCreating && !this.domain.isNcUpdating)) {
             return;
         }
 
-        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && this.ncType.poNumberValidate == "V") {
+        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && [ "V", "N", "L" ].includes(this.ncType.poNumberValidate)) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
@@ -3890,55 +3903,79 @@ class NcIdentificationController extends NonconformanceController {
                     if (message) {
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
+                            angular.element('#warningMessNcIdent').modal('show');
+                            this.poValidationFailure();
                         } else {
-                            this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                            this.ncRecord.ncPn = "";
+                            this.ncRecord.ncPnDesc = "";
+                            this.ncRecord.mfgPartNumber = "";
+                            this.ncRecord.ncCommodity = "";
+                            this.ncRecord.ncPnRev = "";
+                            this.ncRecord.mslLevel = "";
+                            this.ncRecord.ncBuyer = "";
+                            this.ncRecord.ncModelNumber = "";
+                            this.ncRecord.ncPartCriticality = "";
+
+                            if (this.ncType.poNumberValidate === 'L') {
+                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                    .then(response => {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                            this.poValidationSuccess();
+                                        } else {
+                                            this.poValidationFailure();
+                                            this.isPoValid = true;
+                                        }
+                                    });
+                            } else {
+                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                                angular.element('#warningMessNcIdent').modal('show');
+                                this.poValidationFailure();
+                            }
                         }
                         // this.isSaveDisable = true
-                        this.ncRecord.ncPn = "";
-                        this.ncRecord.ncPnDesc = "";
-                        this.ncRecord.mfgPartNumber = "";
-                        this.ncRecord.ncCommodity = "";
-                        this.ncRecord.ncPnRev = "";
-                        this.ncRecord.mslLevel = "";
-                        this.ncRecord.ncBuyer = "";
-                        this.ncRecord.ncModelNumber = "";
-                        this.ncRecord.ncPartCriticality = "";
-                        this.focusId = "ncPo";
-
-                        angular.element('#warningMessNcIdent').modal('show');
-                        this.isTraceByNoneDisabled = false;
-                        this.isTraceByLotDateHeatDisabled = false;
-                        this.isTraceBySerialDisabled = false;
-                        this.isTraceByNone = true;
-                        this.isTraceByLotDateHeat = false;
-                        this.isTraceBySerial = false;
-                        // $("#releaseNum").focus();
-                        this.ncRecord.ncSupplier = "";
-                        this.ncRecord.siteCode = "";
-                        this.lookUpUIElementById.ncSupplier.isReadOnly = this.ncType.lockSupplierFld === 'T' ? true : false;
-                        this.lookUpUIElementById.siteCode.isReadOnly = this.lookUpUIElementById.ncSupplier.isReadOnly == true ? true : false;
                     } else {
-                        // this.isSaveDisable = false;
-                        this.ncRecord.ncPn = data.partNumber;
-                        this.ncRecord.ncPnDesc = data.partDesc;
-                        this.ncRecord.mfgPartNumber = data.mfgPartNumber;
-                        this.ncRecord.ncCommodity = data.commRefNum;
-                        this.ncRecord.ncPnRev = data.partRevision;
-                        this.ncRecord.mslLevel = data.mslLevel;
-                        this.ncRecord.ncBuyer = data.partBuyer;
-                        this.ncRecord.ncModelNumber = data.modelNumber;
-                        this.ncRecord.ncPartCriticality = data.partCriticalityCode;
-
-                        this.setTraceabilityDisabled(data);
-
-                        this.ncRecord.ncSupplier = data.supplier;
-                        this.ncRecord.siteCode = data.siteCode;
-                        this.updateSiteCode();
-                        this.lookUpUIElementById.ncSupplier.isReadOnly = this.lookUpUIElementById.ncSupplier.isVisible == true ? true : this.lookUpUIElementById.ncSupplier.isReadOnly;
-                        this.lookUpUIElementById.siteCode.isReadOnly = this.lookUpUIElementById.siteCode.isVisible == true ? true : this.lookUpUIElementById.siteCode.isReadOnly;
+                        this.poValidationSuccess();
                     }
                 });
         }
+    }
+
+    poValidationFailure() {
+        this.isPoValid = false;
+        this.isTraceByNoneDisabled = false;
+        this.isTraceByLotDateHeatDisabled = false;
+        this.isTraceBySerialDisabled = false;
+        this.isTraceByNone = true;
+        this.isTraceByLotDateHeat = false;
+        this.isTraceBySerial = false;
+        // $("#releaseNum").focus();
+        this.ncRecord.ncSupplier = "";
+        this.ncRecord.siteCode = "";
+        this.lookUpUIElementById.ncSupplier.isReadOnly = this.ncType.lockSupplierFld === 'T' ? true : false;
+        this.lookUpUIElementById.siteCode.isReadOnly = this.lookUpUIElementById.ncSupplier.isReadOnly == true ? true : false;
+    }
+
+    poValidationSuccess() {
+        // this.isSaveDisable = false;
+        this.ncRecord.ncPn = data.partNumber;
+        this.ncRecord.ncPnDesc = data.partDesc;
+        this.ncRecord.mfgPartNumber = data.mfgPartNumber;
+        this.ncRecord.ncCommodity = data.commRefNum;
+        this.ncRecord.ncPnRev = data.partRevision;
+        this.ncRecord.mslLevel = data.mslLevel;
+        this.ncRecord.ncBuyer = data.partBuyer;
+        this.ncRecord.ncModelNumber = data.modelNumber;
+        this.ncRecord.ncPartCriticality = data.partCriticalityCode;
+
+        this.setTraceabilityDisabled(data);
+
+        this.ncRecord.ncSupplier = data.supplier;
+        this.ncRecord.siteCode = data.siteCode;
+        this.updateSiteCode();
+        this.lookUpUIElementById.ncSupplier.isReadOnly = this.lookUpUIElementById.ncSupplier.isVisible == true ? true : this.lookUpUIElementById.ncSupplier.isReadOnly;
+        this.lookUpUIElementById.siteCode.isReadOnly = this.lookUpUIElementById.siteCode.isVisible == true ? true : this.lookUpUIElementById.siteCode.isReadOnly;
+        this.isPoValid = true;
     }
 
     setTraceabilityDisabled (data) {
@@ -4719,6 +4756,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncPo = selectedRow[0].poNumber;
         this.ncRecord.ncLn = selectedRow[0].poLine;
         this.ncRecord.releaseNum = selectedRow[0].releaseNum;
+        this.lookUpPO();
         this.ncRecord.ncPn = selectedRow[0].partNumber;
         this.ncRecord.ncSupplier = selectedRow[0].supplier;
         this.dataModified();
