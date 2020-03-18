@@ -102,7 +102,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         
         long success = -1;
         
-        try{
+        try {
               
             java.sql.Timestamp now = new java.sql.Timestamp(dateUtils.getCurrentDBDate().getTime());
             StringBuilder sql = new StringBuilder();
@@ -135,26 +135,25 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setLong("sourceLineId",1L); 
             query.setLong("processFlag",1L);
             query.setLong("transactionMode",3L); 
-            query.setLong("lastUpdatedBy",-1L); 
+            query.setLong("lastUpdatedBy",0L);
             query.setTimestamp("lastUpdateDate", now);
             query.setTimestamp("creationDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
-            query.setLong("createdBy",-1L);
+            query.setLong("createdBy",0L);
             query.setTimestamp("transactionDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
             query.setLong("organizationId",Long.parseLong(gHostTrans.getWarehouse())); 
             query.setLong("transactionQuantity",gHostTrans.getQtyAccepted().longValue()); 
             query.setString("transactionUom",gHostTrans.getInventoryUom());
             query.setLong("transactionTypeId",Long.parseLong(gHostTrans.getHostOrderNumber())); 
-            
-            
-            query.setString("itemSegment1",gHostTrans.getPartNumber()); 
+            query.setString("itemSegment1",gHostTrans.getPartNumber());
             query.setString("transactionSourceName",gHostTrans.getQaOrderNumber()); 
-            query.setString("subinventoryCode",gHostTrans.getLocationAccept()); 
-            if(gHostTrans.getStepOrder() != null) {
+            query.setString("subinventoryCode",gHostTrans.getLocationAccept());
+
+            if (gHostTrans.getStepOrder() != null) {
                 query.setLong("operationSeqNum",gHostTrans.getStepOrder());
             } else {
                 query.setNull("operationSeqNum", java.sql.Types.NUMERIC);
             } 
-            if(gHostTrans.getProjectId() != null) {
+            if (gHostTrans.getProjectId() != null) {
                 query.setLong("projectId",gHostTrans.getProjectId());
             } else {
                 query.setNull("projectId",java.sql.Types.NUMERIC);
@@ -175,15 +174,15 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.execute();
             success = query.getLong("transactionInterfaceId");
             return success;
-        } catch (Exception e){
+        } catch (Exception e) {
+            e.printStackTrace();
             logger.error("InterfaceTipQaToOracleDAO.insertIntoTransactionsInterface Exception[179] ", e);
-            Exception exception = new Exception(e);
-            throw exception;
+            throw e;
         } 
     }
+
     void insertIntoTransactionsLotInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx,long id) throws Exception {
-        
-        
+
         try {
             Date now = dateUtils.getDateTime();
             StringBuilder sql = new StringBuilder();
@@ -205,23 +204,23 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("sourceCode","TIPQA");
             query.setParameter("sourceLineId",1L);
             query.setParameter("processFlag",1L);
-            query.setParameter("lastUpdatedBy",-1L);
+            query.setParameter("lastUpdatedBy",0L);
             query.setParameter("lastUpdateDate",now);
             query.setParameter("creationDate", gHostTrans.getDateCompleted());
-            query.setParameter("createdBy",-1L);
+            query.setParameter("createdBy",0L);
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
             query.setParameter("lotNumber",gHostTransDisp.getLotCode());
             query.setParameter("lotExpirationDate",gHostTransDisp.getShelfLifeExpire(), StandardBasicTypes.DATE);
             query.executeUpdate();
             
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error("InterfaceTipQaToOracleDAO.insertIntoTransactionsLotInterface Exception[218] ", e);
-            Exception exception = new Exception(e);
-            throw exception;
+            throw e;
             
         }    
     }
-    void insertIntoSerialNumbersInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx,long id) throws Exception {
+    void insertIntoSerialNumbersInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx, long id) throws Exception {
         
         try {
             Date now = dateUtils.getDateTime();
@@ -244,17 +243,17 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("transactionInterfaceId",id);
             query.setParameter("sourceCode","TIPQA");
             query.setParameter("sourceLineId",1L);
-            query.setParameter("lastUpdatedBy",-1L);
+            query.setParameter("lastUpdatedBy",0L);
             query.setParameter("lastUpdateDate",now);
             query.setParameter("creationDate",(Date)gHostTrans.getDateCompleted());
-            query.setParameter("createdBy",-1L);
+            query.setParameter("createdBy",0L);
             query.setParameter("fmSerialNumber",gHostTransDisp.getSerialNum());
             query.executeUpdate();
             
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error("InterfaceTipQaToOracleDAO.insertIntoSerialNumbersInterface Exception[255] ", e);
-            Exception exception = new Exception(e);
-            throw exception;
+            throw e;
         }
     }
     public Boolean processAgentMaterialTransactions (AgentInfoDTO agentInfo, long logId){
@@ -304,6 +303,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                     + gHostTrans.getQtyAccepted() +" Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: " ///Lot Code Naai...
                                     + " Lot Expiration Date:  " + gHostTransDisp.getShelfLifeExpire(),logs);
                         } catch (Exception e) {
+                            e.printStackTrace();
                             logger.error("InterfaceTipQaToOracleDAO.processAgentMaterialTransactions Exception[307] ", e);
                             if(tx != null) {
                                 tx.rollback();
@@ -321,6 +321,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         gHostTransDispDAO.updateGHostTransDisp(gHostTransDisp);
                     }
                 } catch(Exception e) {
+                    e.printStackTrace();
                     logger.error("InterfaceTipQaToOracleDAO.processAgentMaterialTransactions Exception[324] ", e);
                     String stackTrace =  AgentUtil.getStackTraceMessage(e);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -332,6 +333,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 }
             }     
         } catch(Exception e) {
+            e.printStackTrace();
             logger.error("InterfaceTipQaToOracleDAO.processAgentMaterialTransactions Exception[355] ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,

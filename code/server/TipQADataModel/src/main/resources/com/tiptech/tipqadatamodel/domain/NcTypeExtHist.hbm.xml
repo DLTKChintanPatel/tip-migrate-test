@@ -34,9 +34,6 @@
         <property name="lockPartFam" type="string">
             <column length="1" name="LOCK_PART_FAM" not-null="true" />
         </property>
-        <property name="poValidate" type="string">
-            <column length="1" name="PO_VALIDATE" not-null="true" />
-        </property>
         <property name="gtCommRefValidate" type="string">
             <column length="1" name="GT_COMM_REF_VALIDATE" not-null="true" />
         </property>
@@ -48,9 +45,6 @@
         </property>
         <property name="lockNcReleaseNum" type="string">
             <column length="1" name="LOCK_NC_RELEASE_NUM" not-null="true" />
-        </property>
-        <property name="ncReleaseValidate" type="string">
-            <column length="1" name="NC_RELEASE_VALIDATE" not-null="true" />
         </property>
         <property name="lockStepOrder" type="string">
             <column length="1" name="LOCK_STEP_ORDER" not-null="true" />

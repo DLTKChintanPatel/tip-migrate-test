@@ -5324,6 +5324,25 @@ public class ReceivingInspectionService {
             riRecord.setPurchDetailViewed("F");
             riRecord.setHasInspectorAttach("F");
             riRecord.setWhoModified(userInfo.getLoginId());
+            if(!isNullorEmpty(riRecord.getTraceFromHost())){
+                if(riRecord.getTraceFromHost().contains("SERIAL") && riRecord.getTraceFromHost().contains("LOT")){
+                    riRecord.setIsSerialized("T");
+                    riRecord.setIsLotSerial("T");
+                } else if(riRecord.getTraceFromHost().contains("LOT")){
+                    riRecord.setIsSerialized("F");
+                    riRecord.setIsLotSerial("T");
+                } else if(riRecord.getTraceFromHost().contains("SERIAL")){
+                    riRecord.setIsSerialized("T");
+                    riRecord.setIsLotSerial("F");
+                } else {
+                    riRecord.setIsSerialized("F");
+                    riRecord.setIsLotSerial("F");
+                }
+            } else {
+                riRecord.setIsSerialized("F");
+                riRecord.setIsLotSerial("F");
+            }
+
             receivingDAO.saveRiRecord(session, riRecord);
 
         } else {

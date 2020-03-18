@@ -1,4 +1,4 @@
-// LINT_TAG 4D8BF6D601224728F02A59F9CF8F286D43B83CE7D65C2557F80A9BB7B6F8EFBA
+// LINT_TAG 8C8368A40F2060E4C7518EE4D4253D778096096F594ECA5B56F30A274E769316
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -407,5 +407,15 @@ public class DMTypeDAO extends BaseDAO{
         Long res = (Long)query.uniqueResult();
         long max = res == null ? 0 : res;
         return max;
+    }
+
+    public List<DmType> getDMTypesToCreate(List<String> businessUnit, List<String> dmTypesToCreate) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        if (dmTypesToCreate.size() > 0) {
+            conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", dmTypesToCreate));
+        }
+        List<DmType> dmTypeList = queryList(DmType.class, conditions);
+        return dmTypeList;
     }
 }

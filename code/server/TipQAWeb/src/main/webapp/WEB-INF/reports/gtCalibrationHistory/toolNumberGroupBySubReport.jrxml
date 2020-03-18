@@ -71,7 +71,7 @@
 	<detail>
 		<band height="100" splitType="Stretch">
 			<textField>
-				<reportElement positionType="Float" x="-20" y="14" width="62" height="47" uuid="45296151-26aa-4e5b-9892-964a5a3f984a"/>
+				<reportElement positionType="Float" x="-20" y="12" width="62" height="47" uuid="45296151-26aa-4e5b-9892-964a5a3f984a"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -133,7 +133,7 @@
 				<textFieldExpression><![CDATA["Finish Employee"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="375" y="31" width="62" height="28" uuid="48966c80-cf96-46a3-92bc-40d1cb755c3d"/>
+				<reportElement positionType="Float" x="375" y="12" width="62" height="47" uuid="48966c80-cf96-46a3-92bc-40d1cb755c3d"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>

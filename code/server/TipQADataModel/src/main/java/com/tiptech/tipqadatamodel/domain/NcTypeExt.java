@@ -1,4 +1,4 @@
-// LINT_TAG 7E1C647851CB7370648F185EF2046B1AEE62B8441453D780F3DCF52847F7D56E
+// LINT_TAG EAFAFDA063718FB653595C9274B7D89A4F337B6DC2A4E89BD0AEFA0621509D3F
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -16,12 +16,10 @@ public class NcTypeExt {
     private String commodityValidate;
     private String endusePartModelValidate;
     private String lockPartFam;
-    private String poValidate;
     private String gtCommRefValidate;
     private String lockProdGroup;
     private String lockProdSubgroup;
     private String lockNcReleaseNum;
-    private String ncReleaseValidate;
     private String lockStepOrder;
     private String lockSubstepOrder;
     private String lockNcEndItemSn;
@@ -46,12 +44,10 @@ public class NcTypeExt {
         this.commodityValidate = "O";
         this.endusePartModelValidate = "O";
         this.lockPartFam = "F";
-        this.poValidate = "O";
         this.gtCommRefValidate = "O";
         this.lockProdGroup = "F";
         this.lockProdSubgroup = "F";
         this.lockNcReleaseNum = "F";
-        this.ncReleaseValidate = "O";
         this.lockStepOrder = "F";
         this.lockSubstepOrder = "F";
         this.lockNcEndItemSn = "F";
@@ -120,14 +116,6 @@ public class NcTypeExt {
         this.lockPartFam = lockPartFam;
     }
 
-    public String getPoValidate() {
-        return poValidate;
-    }
-
-    public void setPoValidate(String poValidate) {
-        this.poValidate = poValidate;
-    }
-
     public String getGtCommRefValidate() {
         return gtCommRefValidate;
     }
@@ -158,14 +146,6 @@ public class NcTypeExt {
 
     public void setLockNcReleaseNum(String lockNcReleaseNum) {
         this.lockNcReleaseNum = lockNcReleaseNum;
-    }
-
-    public String getNcReleaseValidate() {
-        return ncReleaseValidate;
-    }
-
-    public void setNcReleaseValidate(String ncReleaseValidate) {
-        this.ncReleaseValidate = ncReleaseValidate;
     }
 
     public String getLockStepOrder() {

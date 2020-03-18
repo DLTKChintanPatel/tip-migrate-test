@@ -1,4 +1,4 @@
-// LINT_TAG 5AFC451B4937467288381CF9C6707BA258860C2EA56FA4883AF204403AFFDF2
+// LINT_TAG FE92B9FEF91D25D5A4AACF21D421EFA8EC069C4633B77676BF77B816C52F549A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,18 +21,7 @@ import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
-
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import edu.emory.mathcs.backport.java.util.Collections;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -47,6 +36,18 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -230,21 +231,42 @@ public class GSerialAssignDAO {
                     " AND SERIALNUM NOT IN " +
                     " (SELECT SERIALNUM " +
                     " FROM SN_TRANS_HIST " +
-                    " WHERE     (SN_TRANS_HIST.OPERATION = :operation) " +
-                    " AND (SN_TRANS_HIST.STEP_ORDER = :stepOrder) " +
-                    " AND (SN_TRANS_HIST.STEP_ORDER_SUB = :subStepOrder) " +
-                    " AND (SN_TRANS_HIST.WORK_ORDER = :workOrder) " +
-                    " AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit) " +
-                    " AND (SN_TRANS_HIST.OP_CONTROL_MANUFACTURING = :controlMfg)) ");
+                    " WHERE      (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit) ");
+        if(!isNullorEmpty(operation)) {
+            sql.append(" AND (SN_TRANS_HIST.OPERATION = :operation) ");
+        }
+        if(!isNull(stepOrder)) {
+            sql.append(" AND (SN_TRANS_HIST.STEP_ORDER = :stepOrder) ");
+        }
+        if(!isNull(subStepOrder)) {
+            sql.append(" AND (SN_TRANS_HIST.STEP_ORDER_SUB = :subStepOrder) ");
+        }
+        if(!isNullorEmpty(workOrder)) {
+            sql.append(" AND (SN_TRANS_HIST.WORK_ORDER = :workOrder) ");
+        }
+        if(!isNullorEmpty(controlMfg)) {
+            sql.append(" AND (SN_TRANS_HIST.OP_CONTROL_MANUFACTURING = :controlMfg) ");
+        }
+        sql.append(" ) ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("operation", operation);
-        query.setParameter("stepOrder", stepOrder);
-        query.setParameter("subStepOrder", subStepOrder);
-        query.setParameter("workOrder", workOrder);
+        if(!isNullorEmpty(operation)) {
+            query.setParameter("operation", operation);
+        }
+        if(!isNull(stepOrder)) {
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if(!isNull(subStepOrder)) {
+            query.setParameter("subStepOrder", subStepOrder);
+        }
+        if(!isNullorEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
+        }
+        if(!isNullorEmpty(controlMfg)) {
+            query.setParameter("controlMfg", controlMfg);
+        }
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("controlMfg", controlMfg);
         List<String> queryResult = query.list();
         Collections.sort(queryResult);
         return queryResult;

@@ -1,5 +1,5 @@
 
-// LINT_TAG 6082A1DA33FE887D21AF3A6E58CBE154FE3202CCB332F42646C2EABA79B5611
+// LINT_TAG 4052E02C3C7B0AC9476E348B74B3CB30B03669E2466733818E2F7A0849A2FC5B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -869,6 +869,20 @@ public class NotificationTemplateService {
                     
                     if(escalation) {
                         updateCCForEscalation(session, ccLogins, dmRecord.getWhoResp(), toId, dmRecord.getBusinessUnit(), emailByLogin, nameByLogin);
+                    }
+                }
+            }
+
+            if (StringUtils.isNotEmpty(ccLoginId)) {
+                if (TipUtils.isApprovalGroup(ccLoginId)) {
+                    approvalGroupLogins(session, ccLoginId, dmRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, true, MODULE_NAME.DM);
+                } else {
+                    ccLogins.add(ccLoginId);
+                    AcIds acIds = businessUnitDAO.getAcIds(session, ccLoginId);
+                    if (acIds != null && StringUtils.isNotEmpty(acIds.getEmail())) {
+                        emailByLogin.put(ccLoginId,acIds.getEmail());
+                        String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+                        nameByLogin.put(ccLoginId, fullName);
                     }
                 }
             }
@@ -2505,7 +2519,7 @@ public class NotificationTemplateService {
     
     public Boolean writeEmailRecordForIntWoRoute(GWorkOrders gWorkOrders, GItemMaster itemMaster, String templateDescription, AgentInfoDTO agentInfo, AcIds acIds) throws Exception {
             Boolean response = false;
-            
+            agentInfo = interfaceDAO.getAgentInfo(gWorkOrders.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
             TEmailOptions emailOptions = new TEmailOptions();
             if(agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
                 emailOptions = agentInfo.getAgentOptions().tEmailOptions;
@@ -2533,7 +2547,7 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Part Number"), itemMaster.getPartNumber());
         text = text.replace(generateKeyForFields("Part Revision"), sanitizeString(itemMaster.getPartRevision()));
         text = text.replace(generateKeyForFields("MRP Revision"), gWorkOrders.getMrpRouteRev());
-        text = text.replace(generateKeyForFields("Alternate"), gWorkOrders.getAlternate());
+        text = text.replace(generateKeyForFields("Alternate"),gWorkOrders.getAlternate() != null ? gWorkOrders.getAlternate() : "NULL");
 //        text = text.replace(generateKeyForFields("Date Released"), sanitizeString(getDateString(itemMaster.));
         return text;
     }

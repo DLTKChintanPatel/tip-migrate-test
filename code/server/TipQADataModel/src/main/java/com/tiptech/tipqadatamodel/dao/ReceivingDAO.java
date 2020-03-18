@@ -1,4 +1,4 @@
-// LINT_TAG ECA5BA38E497C0710C8C08EACD6BE31A4F3DCC04EA782009DAE48D6FC15D18D0
+// LINT_TAG 1F1F6AAE06A8725573BDD090DABC55E5563219EC66A789BA66546AA978440C8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2118,6 +2118,35 @@ public class ReceivingDAO extends BaseDAO {
         List<RiTransact> response = session.createQuery(criteria).getResultList();
 
         return response;
+    }
+
+    public int clearNcsnInRiTransact(Session session, long ncsn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("UPDATE RI_TRANSACT SET RI_NCSN = NULL \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("  AND RI_NCSN = :ncsn ");
+        sql.append("  AND R_STATUS = 'A' ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("busUnit", businessUnit);
+
+        int result = query.executeUpdate();
+        return result;
+    }
+
+    public int clearNcsnInRiResult(Session session, long ncsn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("UPDATE RI_RESULT SET CHILD_NCSN = NULL \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("  AND CHILD_NCSN = :ncsn ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("busUnit", businessUnit);
+
+        int result = query.executeUpdate();
+        return result;
     }
         
     @Transactional

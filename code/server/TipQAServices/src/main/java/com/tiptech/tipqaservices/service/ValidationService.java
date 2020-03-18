@@ -1,4 +1,4 @@
-// LINT_TAG 3073FD96E29AD8933CEE908525442D531EF5A91A153DA440632036A6CC4ECAD9
+// LINT_TAG 6D223857A05546AE127F5FEC7F341806745FB3769264D614C5D8848449DE48F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
+import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
@@ -52,6 +53,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
+import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
@@ -324,6 +326,9 @@ public class ValidationService {
     @Autowired
     private GtStatusDAO gtStatusDAO;
 
+    @Autowired
+    private DMCategoryDAO dmCategoryDAO;
+
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
         switch(in) {
@@ -556,6 +561,9 @@ public class ValidationService {
                         break;
                     case RI:
                         resultPair.isSuccessful = "T".equals(aRecord.getAppliesToRi());
+                        break;
+                    case DM:
+                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToDm());
                         break;
                     default:
                         break;
@@ -1097,6 +1105,54 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getContract()) && "A".equals(aRecord.getrStatus()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Contract", value);
+            }
+        }
+
+        return resultPair;
+    }
+    public ResultAndMessage validatePriorityRating(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+        return validatePriorityRating(null, value, aBusinessUnits, aValidationType);
+    }
+
+    public ResultAndMessage validatePriorityRating(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<GProject> aRecord;
+            if(session == null) {
+                aRecord = projectDAO.getContractList(null, null, value, "A", aBusinessUnits);
+            } else {
+                aRecord = projectDAO.getContractList(session, null, null, value, "A", aBusinessUnits);
+            }
+            resultPair.isSuccessful = (!isNull(aRecord) && (!aRecord.isEmpty()) && "A".equals(aRecord.get(0).getrStatus()) && value.equals(aRecord.get(0).getPriorityRating()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Priority Rating", value);
+            }
+        }
+
+        return resultPair;
+    }
+    public ResultAndMessage validateDmCategoryCode(String value, List<String> aBusinessUnits, ValidationType aValidationType, String dmType) {
+        return validateDmCategoryCode(null, value, aBusinessUnits, aValidationType, dmType);
+    }
+
+    public ResultAndMessage validateDmCategoryCode(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType, String dmType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<DmCategory> aRecord;
+            if(session == null) {
+                aRecord = dmCategoryDAO.getDMCategoryList(aBusinessUnits, value, null, dmType, "A");
+            } else {
+                aRecord = dmCategoryDAO.getDMCategoryList(session, aBusinessUnits, value, null, dmType, "A");
+            }
+            resultPair.isSuccessful = (!isNull(aRecord) && (!isNullorEmpty(value)) && (!aRecord.isEmpty()) && value.equals(aRecord.get(0).getDmCategory()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "DM Category Code", value);
             }
         }
 

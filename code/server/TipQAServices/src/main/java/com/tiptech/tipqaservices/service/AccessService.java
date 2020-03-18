@@ -45,24 +45,16 @@ import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
+import com.tiptech.tipqaservices.dto.*;
+
 import java.util.List;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveStatisticalProcessControlModuleDTO;
 
-import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
-import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
-import com.tiptech.tipqaservices.dto.GtPwadminResponseDTO;
-import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
-import com.tiptech.tipqaservices.dto.MdPwadminResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
-import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import java.util.ArrayList;
-import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
-import com.tiptech.tipqaservices.dto.TcmPwAdminResponseDTO;
+
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -274,6 +266,23 @@ public class AccessService {
          }
          response.setGtPwadmin(gtPwadmin);
 
+        return response;
+    }
+
+    public GtAllPwadminRespDTO getGageAndToolModuleData(GtAllPwadminReqDTO request) {
+        GtAllPwadminRespDTO response = new GtAllPwadminRespDTO();
+        List<GtPwadmin> gtPwadminList = securityDAO.getGtPwadminList(request.getBusinessUnit(), request.getSecurityGroupList());
+        boolean isGtMotdEnabled = false;
+        if(!isNull(gtPwadminList)) {
+            for (GtPwadmin gtPwadmin : gtPwadminList) {
+                if ("T".equals(gtPwadmin.getModSpecificMotd())) {
+                    isGtMotdEnabled = true;
+                    break;
+                }
+            }
+        }
+        response.setGtPwadminList(gtPwadminList);
+        response.setGtMotdEnabled(isGtMotdEnabled);
         return response;
     }
 

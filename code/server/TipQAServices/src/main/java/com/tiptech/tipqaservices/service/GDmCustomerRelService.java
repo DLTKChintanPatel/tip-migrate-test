@@ -1,4 +1,4 @@
-// LINT_TAG 187B82B4C24C06EEA00AC2FF8B1F77CB5B2C7A38173B396933AA6D2D2D6D19B6
+// LINT_TAG 67D79A4790025B2B2B0E170B5B4FD6DA96EDDDB72F1B7800B8CAA8FF1C0E3DD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,7 @@ public class GDmCustomerRelService {
             if(gDmCustomerRelObj.getSiteId()>0){
               GCustomerSites customer  = gDmCustomerRelDAO.getValidCustomer(gDmCustomerRelObj.getSiteId(),gDmCustomerRelObj.getBusinessUnit());
               if(customer == null){
-               response.setMessage("CUSTOMER_IS_NOT_VALID");
+               response.setMessage("INVALID_CUSTOMER");
                return response;
               }
               gDmCustomerRelObj.setgCustomerPk(customer.getGCustomerSitesPk());
@@ -70,7 +70,7 @@ public class GDmCustomerRelService {
                 List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
                 GCustomer customer = customerDAO.getCustomerRecord(gDmCustomerRelObj.getCustomer(), businessUnitList);
                 if(customer == null){
-                    response.setMessage("CUSTOMER_IS_NOT_VALID");
+                    response.setMessage("INVALID_CUSTOMER");
                     return response;
                 }
                 gDmCustomerRelObj.setgCustomerPk(customer.getGCustomerPk());
