@@ -43,7 +43,7 @@
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="-21" y="40" width="215" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc"/>
+				<reportElement x="0" y="40" width="213" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc"/>
 				<box leftPadding="5">
 					<topPen lineWidth="1.0"/>
 					<leftPen lineWidth="1.0"/>
@@ -53,7 +53,7 @@
 				<textFieldExpression><![CDATA["Date Range:  " + $P{dateRange}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="194" y="40" width="183" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8"/>
+				<reportElement x="213" y="40" width="183" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8"/>
 				<box rightPadding="5">
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -72,7 +72,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA["Group Option:  " + $P{reportOption}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Report Option:  " + $P{reportOption}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="581" y="40" width="171" height="19" uuid="947dcfbf-dca7-4f57-b85c-fa2c08d2271b"/>
