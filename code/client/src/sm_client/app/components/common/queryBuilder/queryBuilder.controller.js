@@ -1,4 +1,4 @@
-// LINT_TAG 262696C8004AB37EC3B3AED4D45CB11694D55DAC444936E148E26C5BDB582CFC
+// LINT_TAG 93C4DA8D40DD8ED710E63B483C786572F4F7E4090B261A677796F91520E99B53
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -2431,6 +2431,11 @@ class QueryBuilderController extends ComponentController {
     workOrderFindFormClickCancel() {
         angular.element( '#WorkOrderFind' ).modal('hide');
         qbc.landCancel();
+    }
+
+    moveToQueryTab() {
+        this.buildFindElements();
+        openTab(event, 'queryFind');
     }
 }
 

@@ -9,7 +9,7 @@
         
         <div class="panel panel-default panel-border" id="panel1">
             <ul class="nav nav-tabs" role="tablist">
-                <li id="QueryFinderTab" role="presentation" class="tablinks active" onclick="openTab(event, 'queryFind')">
+                <li id="QueryFinderTab" role="presentation" class="tablinks active" ng-click="vm.moveToQueryTab()">
                     <a id="queryFindTab" ng-attr-title="{{vm.vari[0].FIND}}" class="inner_tab wrap-lablel " aria-controls="">
                         {{vm.vari[0].FIND}}
                     </a>
