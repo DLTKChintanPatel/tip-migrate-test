@@ -1,4 +1,4 @@
-// LINT_TAG 8884333A47D88923EE1CC3A2E0B5594D09AEDE6F1643A1BD308DAA1C39EF91D
+// LINT_TAG 6A239AF933BD40DF4FD149468CA43B335A03993DDAA72963D8C39B7199944336
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,6 +135,7 @@ public class DmDocumentManagementRequestDTO {
     private boolean relMtsnEdited = false;
     private boolean approvalMtsnEdited = false;
     private boolean dropAutoLink = false;
+    private boolean userAcceptedWarnings;
     
     private DmCreateAttachmentDTO createAttach;
 
@@ -849,5 +850,12 @@ public class DmDocumentManagementRequestDTO {
     public void setComments(String comments) {
         this.comments = comments;
     }
-    
+
+    public boolean isUserAcceptedWarnings() {
+        return userAcceptedWarnings;
+    }
+
+    public void setUserAcceptedWarnings(boolean userAcceptedWarnings) {
+        this.userAcceptedWarnings = userAcceptedWarnings;
+    }
 }
