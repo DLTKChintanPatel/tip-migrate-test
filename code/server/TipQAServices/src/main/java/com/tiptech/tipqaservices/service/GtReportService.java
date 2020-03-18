@@ -1,4 +1,4 @@
-// LINT_TAG 360F86B89AD94F4AEC6CA6A233EE43EAA4F2F83F512C326397B3ABF428B846A0
+// LINT_TAG 1FB9F4CE3CC53FA33E5FD94A3DEB2D912B0D2C7E2B028C3B64E8EDC56AA0C1ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -261,16 +261,16 @@ public class GtReportService {
         parameters.put("dateRange", dateRange);
         parameters.put("totalCount", totalCount);
         if("P".equals(req.getReportSelection())){
-            parameters.put("reportSelection", "PM Schedule Overdue");
+            parameters.put("reportSelection", "Overdue");
         } else {
             parameters.put("reportSelection", "Date Scheduled");
         }
         if("E".equals(req.getReportOption())){
-            parameters.put("reportOption", "GT Calibrated Ext");
+            parameters.put("reportOption", "Calibration Externally");
         } else if("I".equals(req.getReportOption())){
-            parameters.put("reportOption", "GT Calibrated Int");
+            parameters.put("reportOption", "Calibration Internally");
         } else {
-            parameters.put("reportOption", "PM All Gages Tools");
+            parameters.put("reportOption", "All Gages and Assets");
         }
         if("G".equals(req.getOrderBy())){
             parameters.put("orderBy", "GT Login Id");
