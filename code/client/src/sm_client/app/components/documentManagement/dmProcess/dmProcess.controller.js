@@ -1,4 +1,4 @@
-// LINT_TAG ECA2AA612F82DD53AB3461632CF8701636E4F84EAE25D699C39C8F43BCDBA9F2
+// LINT_TAG B96833484C69AA425ABB90EEDE9149FAEB3FF07F1497A2E3B86EDEEC9E0646BE
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1728,6 +1728,11 @@ class dmProcessController extends ComponentController {
 
     isRecordObsolete() {
         return (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == 'OBS') || this.domain.screenViewOnly;
+    }
+
+    showWarningMessage(messageKey) {
+        this.warningMessage = this.getVariMessage(messageKey);
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

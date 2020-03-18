@@ -1,4 +1,4 @@
-// LINT_TAG E2D21BF760491D88B2FED9BE642A47000634099F7C1DBC79BAE726F20460A2DA
+// LINT_TAG 51FEA24CFC1A50CB59F34A486F4C4CCF95D007AFDA86EE73C9BB9606186E7068
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -331,6 +331,7 @@ class dmReleaseController extends dmProcessController {
     getDmReleaseGridConfig() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let isEditable = this.domain.selectedListRow.dmStatus === 'VD' ? false : true;
         gridConfig.columns = this.dmReleaseService.getSerialAssignGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -347,7 +348,7 @@ class dmReleaseController extends dmProcessController {
         };
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": !self.isStatusViewOnly,
+            "allowUpdating": !self.isStatusViewOnly && isEditable,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -513,13 +514,15 @@ class dmReleaseController extends dmProcessController {
     }
 
     openDmCategoryFormView(index) {
-        let datagrid = getGridInstance( this.dmReleaseGridContainer );
-        // let tpsn = datagrid.getKeyByRowIndex(rowIndex);
-        this.gridKey = this.dmReleaseGridData[index];
-        this.domain.findFormLoaded.tipreassigneefindform = true;
-        this.timeout(() => {
-            openPersonApprovalGroupModal(this, "DM_RELEASE");
-        }, 0);
+        if (!this.domain.selectedListRow.dmStatus === 'VD') {
+            let datagrid = getGridInstance( this.dmReleaseGridContainer );
+            // let tpsn = datagrid.getKeyByRowIndex(rowIndex);
+            this.gridKey = this.dmReleaseGridData[index];
+            this.domain.findFormLoaded.tipreassigneefindform = true;
+            this.timeout(() => {
+                openPersonApprovalGroupModal(this, "DM_RELEASE");
+            }, 0);
+        }
     }
 
     approvalGroupClickOk(newResp) {
