@@ -1,4 +1,4 @@
-// LINT_TAG 2B4A992A76E6FC98FF310FCE95FB356065A49FB7A113B90CEA78FBAD6D85BC50
+// LINT_TAG 19DE5A0A0DF1380580D14F560E462EE844E825A41FB89F0179C994C6DC0A53E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -463,6 +463,34 @@ public class InterfaceDAO {
         }    
         return response;
     }
+
+    public void initializeAgentStatus(String agentServer) {
+        try {
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" UPDATE G_AGENT_STATUS_V SET AGENT_STATUS = \n" +
+                    "CASE \n" +
+                    "\tWHEN AGENT_STATUS = :RunOnce THEN :Stopped \n" +
+                    "\tWHEN AGENT_STATUS = :Running THEN :Active \n" +
+                    "END\n" +
+                    "WHERE AGENT_STATUS IN(:RunOnce, :Running) " +
+                    "AND AGENT_SERVER = :serverName ");
+
+            Session session = sessionFactory.getCurrentSession();
+
+            SQLQuery query = session.createSQLQuery(sql.toString());
+
+            query.setParameter("RunOnce", EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
+            query.setParameter("Running", EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
+            query.setParameter("Stopped", EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
+            query.setParameter("Active", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
+            query.setParameter("serverName", agentServer);
+            query.executeUpdate();
+
+        } catch(Exception e) {
+            logger.error("InterfaceDAO.initializeAgentStatus Exception: " , e);
+        }
+    }
+
 
     public List<AgentInfoDTO> getAgentsInfoByServer(EnumTypes.MRP_TYPE mrpType, String agentServer, Long agentStatusPk) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList<>();
@@ -1046,4 +1074,25 @@ public class InterfaceDAO {
             return null;
         }
     }
+
+    public void executePurgeRecordQuery (Session session, String sql, AgentInfoDTO agentInfo, boolean isParentTableQuery,
+                                   boolean childTableExist, boolean purgeByDate, Date purgeDate) {
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameter("businessUnit", agentInfo.getBusinessUnit());
+        if(isParentTableQuery) {
+            if(purgeByDate) {
+                query.setParameter("lastImportDate", purgeDate);
+            }
+
+            if(childTableExist)  {
+                List<String> activeOrErrorRStausList = new ArrayList<>();
+                activeOrErrorRStausList.add("A");
+                activeOrErrorRStausList.add("E");
+                activeOrErrorRStausList.add("P");
+                query.setParameterList("errorOrActiveRstatusList", activeOrErrorRStausList);
+            }
+        }
+        query.executeUpdate();
+    }
+
 }
