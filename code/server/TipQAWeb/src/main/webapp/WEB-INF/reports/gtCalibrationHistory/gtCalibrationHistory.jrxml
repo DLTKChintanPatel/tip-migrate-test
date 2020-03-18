@@ -40,7 +40,7 @@
 	<pageHeader>
 		<band height="45">
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="33" y="0" width="539" height="24" backcolor="#999999" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<reportElement positionType="Float" mode="Opaque" x="23" y="0" width="539" height="24" backcolor="#999999" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="16" isBold="true"/>
 				</textElement>
