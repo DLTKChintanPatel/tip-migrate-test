@@ -8554,6 +8554,10 @@ class DataService {
         return this.doPut('workInstAtChangeEvent', params);
     }
 
+    getAllGtPwadminList(params) {
+        return this.doPut('/getAllGtPwadminList', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

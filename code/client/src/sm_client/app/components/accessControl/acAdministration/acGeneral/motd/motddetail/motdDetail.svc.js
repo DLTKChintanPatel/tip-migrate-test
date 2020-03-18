@@ -18,6 +18,10 @@ class MotdDetailService {
         return this.dataService.getMemo( request ).then( result => result.data );
     }
 
+    getAllGtPwadminList( request ) {
+        return this.dataService.getAllGtPwadminList(request).then(result => result.data);
+    }
+
     static factory ( dataService ) {
         return new MotdDetailService( dataService );
     }
