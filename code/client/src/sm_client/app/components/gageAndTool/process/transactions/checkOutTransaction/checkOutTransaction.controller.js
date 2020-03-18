@@ -1,4 +1,4 @@
-// LINT_TAG D70E22D5EB1AA0074D24A6A730AE0598AA20FDD4FF500A786AC8DACAE3918C43
+// LINT_TAG 60CBC0BDD64CC20D7DF092AE24245FAF2A5860EAA05F312F315E3BB244FB1A85
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -568,6 +568,7 @@ class CheckOutTransactionController extends ComponentController {
         }
         let toolList = this.domain.selectedRows.map(row => row.toolNum);
         this.domain.originalTreeListData = this.domain.originalTreeListData.filter(row => !toolList.includes(row.toolNum));
+        this.domain.employeeCheckedOutList = this.domain.employeeCheckedOutList.filter(row => !toolList.includes(row.toolNum));
         this.domain.selectedRows = [];
         this.currentSelectedKey = null;
         this.generateTree();
