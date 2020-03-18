@@ -22,7 +22,12 @@
 						<rightPen lineWidth="1.0"/>
 					</box>
 					<textElement verticalAlignment="Middle"/>
-					<textFieldExpression><![CDATA["Asset Type:  " + $F{gType}]]></textFieldExpression>
+					<textFieldExpression><![CDATA["Asset Type:  "]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="77" y="6" width="148" height="16" backcolor="#A1A1A1" uuid="d0c9d9e3-4f3f-4175-a8ca-361c415894d2"/>
+					<textElement verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{gType}]]></textFieldExpression>
 				</textField>
 			</band>
 		</groupHeader>
@@ -34,7 +39,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="23" splitType="Stretch">
+		<band height="24" splitType="Stretch">
 			<subreport runToBottom="false">
 				<reportElement x="0" y="0" width="572" height="5" uuid="38a56514-a525-491c-98f0-8810690883f4">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>

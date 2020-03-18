@@ -48,11 +48,19 @@ public class DMCategoryDAO extends BaseDAO {
             String dmCategoryDesc,
             String dmType,
             String rStatus) {
+        return getDMCategoryList(sessionFactory.getCurrentSession(), businessUnitList, dmCategory,dmCategoryDesc, dmType, rStatus);
+    }
+    public List<DmCategory> getDMCategoryList(
+            Session session,
+            List<String> businessUnitList,
+            String dmCategory,
+            String dmCategoryDesc,
+            String dmType,
+            String rStatus) {
         
         boolean hasType = StringUtils.isNotBlank(dmType);
 
         StringBuilder sb = new StringBuilder();
-        Session session = sessionFactory.getCurrentSession();
         sb.append(" SELECT DM_CATEGORY.DM_CATEGORY dmCategory, \n");
         sb.append(" DM_CATEGORY.DM_CATEGORY_DESC dmCategoryDesc, \n");
         sb.append(" DM_CATEGORY.R_STATUS RStatus, \n");
@@ -124,6 +132,10 @@ public class DMCategoryDAO extends BaseDAO {
     
     public DmCategory getDMCategory(List<String> businessUnitList, String dmCategory) {
         Session session = sessionFactory.getCurrentSession();
+        return getDMCategory(session, businessUnitList, dmCategory);
+    }
+
+    public DmCategory getDMCategory(Session session, List<String> businessUnitList, String dmCategory) {
         Criteria cr = session.createCriteria(DmCategory.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("dmCategory", dmCategory));

@@ -1,5 +1,5 @@
-// LINT_TAG 58643739695C2AAD97971A8381B524320B7E08873624E8394132138A7816AA03
-// LINT_TAG 3EC85591BA0F4041AF12C542FC27DBCA2614E0BA2029FBDACE851DDCED73BAFE
+// LINT_TAG BAA55C9586949223001EF65609F089C3E1C9D0EF149AFB0C05835D0EFD7F5353
+// LINT_TAG F2DE5BDE75EF9F6812A5B55CA6744A3D989A0F24645364C8CA8650CF46CE4FC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -34,7 +35,6 @@ import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
-import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
@@ -57,7 +57,6 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
-import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -121,8 +120,11 @@ import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.ValidationResponse;
+import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -311,6 +313,9 @@ public class DMDocumentService {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private ValidationService validationService;
         
 //    @Autowired
 //    private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
@@ -931,7 +936,7 @@ public class DMDocumentService {
                 req.getDmTypeCode(),
                 req.getCreateAttach() != null ? req.getCreateAttach().getFilename():null, req.getDocTitle());
 
-        String saveValidation = getValidationMsg(req, dmType);
+        String saveValidation = getValidationMsg(req, dmType, req.isUserAcceptedWarnings());
         if(!isNullorEmpty(saveValidation)){
             response.setMessage(saveValidation);
             return response;
@@ -1173,7 +1178,10 @@ public class DMDocumentService {
      
      public Long saveDmDocumentAttach(DmCreateAttachmentDTO attach) throws SQLException, Exception{
         byte[] bytes = attach.getDocument();
-        Blob blob = new javax.sql.rowset.serial.SerialBlob( bytes );
+        Blob blob = null;
+        if (bytes != null) {
+            blob = new javax.sql.rowset.serial.SerialBlob( bytes );
+        }
         DmRepository repository = new DmRepository(0, attach.getFilename(), dateUtils.getCurrentDBDate(), blob, attach.getBusinessUnit(), attach.getDocumentStoredAs());
         Long dmrsn = dmRepositoryDAO.saveDmRepositoryRec( repository );
         return dmrsn;
@@ -1199,36 +1207,55 @@ public class DMDocumentService {
         }
         return response;
     }
+
+    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+        boolean fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+        return fail;
+    }
       
-     public String getValidationMsg(DmDocumentManagementRequestDTO req, DmType dmType) {
+     public String getValidationMsg(DmDocumentManagementRequestDTO req, DmType dmType, boolean userAcceptedWarnings) throws Exception {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        String validMessage = new String();
-        if (!isNullorEmpty(req.getProject())) {
-            List<GProject> gContracts = dmDocumentDAO.getContract(businessUnits, null, req.getProject(), null);
-            if (gContracts.isEmpty()) {
-                validMessage = "PROJECT_IS_NOT_VALID";
-            }
-        }
-        if (!isNullorEmpty(req.getContract())) {
-            List<GProject> gContracts = dmDocumentDAO.getContract(businessUnits, req.getContract(), null, null);
-            if (gContracts.isEmpty()) {
-                validMessage = "CONTRACT_IS_NOT_VALID";
-            }
-        }
-        if (!isNullorEmpty(req.getPriorityRating())) {
-            List<GProject> gContracts = dmDocumentDAO.getContract(businessUnits, null, null, req.getPriorityRating());
-            if (gContracts.isEmpty()) {
-                validMessage = "PRIORTY_RATING_IS_NOT_VALID";
-            }
-        }
-        
-        if (!isNullorEmpty(req.getDmCategory())) {
-            String type = "T".equals(dmType.getUseDmTypeToCatRel()) ? dmType.getDmTypeCode() : null;
-            List<DmCategory> dmCategories = dMCategoryDAO.getDMCategoryList(businessUnits, req.getDmCategory(), null, type, "A");
-            if (dmCategories.isEmpty()) {
-                validMessage = "DMCATEGORY_IS_NOT_VALID";
-            }
-        }
+         ResultAndMessage resultPair;
+         List<ValidationResponse> fails = new ArrayList<>();
+         ValidationType validation = ValidationType.Off;
+
+         String validMessage = new String();
+
+         validation = ValidationType.fromString(dmType.getProjectValidate());
+         resultPair = validationService.validateProject(req.getProject(), req.getBusinessUnit(), validation, "F", null);
+         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+             fails.add(new ValidationResponse("project", validation.getText(), null));
+         }
+
+         validation = ValidationType.fromString(dmType.getContractValidate());
+         resultPair = validationService.validateContract(req.getContract(), req.getBusinessUnit(), businessUnits, validation);
+         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+             fails.add(new ValidationResponse("contract", validation.getText(), null));
+         }
+
+         validation = ValidationType.fromString(dmType.getPriorityValidate());
+         resultPair = validationService.validatePriorityRating(req.getPriorityRating(), businessUnits, validation);
+         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+             fails.add(new ValidationResponse("priorityRating", validation.getText(), null));
+         }
+
+         String type = "T".equals(dmType.getUseDmTypeToCatRel()) ? dmType.getDmTypeCode() : null;
+         validation = ValidationType.fromString(dmType.getCategoryValidate());
+         resultPair = validationService.validateDmCategoryCode(req.getDmCategory(), businessUnits, validation, type);
+         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+             fails.add(new ValidationResponse("dmCategory", validation.getText(), null));
+         }
+
+         validation = ValidationType.fromString(dmType.getFactoryValidate());
+         resultPair = validationService.validateFactory(req.getFactoryCode(), req.getBusinessUnit(), validation, EnumTypes.MODULE_NAME.DM);
+         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+             fails.add(new ValidationResponse("factoryCode", validation.getText(), null));
+         }
+
+         if(!fails.isEmpty()) {
+             validMessage = new ObjectMapper().writeValueAsString(fails);
+             return validMessage;
+         }
         if(req.getDmDocumentToKeywordList() != null){
             for(DmDocumentToKeyword key : req.getDmDocumentToKeywordList()){
                 GKeyword wordTable = keywordDAO.getGKeyword(businessUnits, key.getKeyword());
@@ -2523,8 +2550,8 @@ public class DMDocumentService {
             return response;
         }
         if(req.isIsDeleting()){
-            dmDocument.setDateModifiedSecondary(dateUtils.getCurrentDBDate());
-            dmDocument.setWhoModifiedSecondary(userInfo.getLoginId());
+            dmDocument.setDateModifiedSecondary(null);
+            dmDocument.setWhoModifiedSecondary(null);
             dmDocument.setDmrsnSecondary(0);
             dmDocument.setFilenameSecondary(""); 
             dmDocument.setDateCreateSecondary(null);
@@ -2534,13 +2561,12 @@ public class DMDocumentService {
             //only set date create on first insert 
             if(isNullorEmpty(dmDocument.getFilenameSecondary())){
                 dmDocument.setDateCreateSecondary(dateUtils.getCurrentDBDate());
-            } else {
-                //only set who modifed on update
-                dmDocument.setDateModifiedSecondary(dateUtils.getCurrentDBDate());
-                dmDocument.setWhoModifiedSecondary(userInfo.getLoginId());
             }
+                //only set who modifed on update
+            dmDocument.setDateModifiedSecondary(dateUtils.getCurrentDBDate());
+            dmDocument.setWhoModifiedSecondary(userInfo.getLoginId());
             dmDocument.setDmrsnSecondary(saveDmDocumentAttach(saveDocumentDto));
-            dmDocument.setFilenameSecondary(req.getFilename());        
+            dmDocument.setFilenameSecondary(req.getFilename());
         }
         
         //update aging

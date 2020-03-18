@@ -1,4 +1,4 @@
-// LINT_TAG A5F4CF7A9508DE892BCBFB43E15C73408A39A33286B6DEADD1B1709F3477963A
+// LINT_TAG F101CD9171DD50F6195E36C5AE2314B592F56B48D96F443522CF80A0357BDA9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.AcIdsBumDAO;
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
@@ -175,6 +176,7 @@ import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
+import com.tiptech.tipqadatamodel.domain.StgBase;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgClauseCode;
@@ -189,7 +191,6 @@ import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
-import com.tiptech.tipqadatamodel.domain.StgMasterBase;
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
 import com.tiptech.tipqadatamodel.domain.StgNcHeader;
 import com.tiptech.tipqadatamodel.domain.StgNcSerial;
@@ -6570,7 +6571,7 @@ public class InterfaceToTipQaDataService {
             response = true;
 
         } catch (Exception e) {
-            processErrorInAgentOperation(e.getMessage(), e, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+            processErrorInAgentOperation(e.getMessage(), e, "processAgentGTCalibration", agentInfo, logs, logId);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed GTCalibration");
@@ -6609,7 +6610,7 @@ public class InterfaceToTipQaDataService {
         try {
             String validationResult = validateStgCalRecord(stgCalRecord, businessUnit);
             if(!"Success".equals(validationResult)){
-                errorMessage = processErrorInAgentOperation(validationResult, null, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+                errorMessage = processErrorInAgentOperation(validationResult, null, "processStgCalItem", agentInfo, logs, logId);
                 return;
             }
             GtProcessResponseDTO saveUpdateResponse = gageAndToolService.saveUpdateGtProcess(agentCalItem);
@@ -6617,11 +6618,11 @@ public class InterfaceToTipQaDataService {
                 setAgentFieldsInGtCal(stgCalRecord, saveUpdateResponse.getGtCalRecord());
             }
             else{
-                errorMessage = processErrorInAgentOperation(PropertyUtil.getString(saveUpdateResponse.getMessage()), null, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+                errorMessage = processErrorInAgentOperation(PropertyUtil.getString(saveUpdateResponse.getMessage()), null, "processStgCalItem", agentInfo, logs, logId);
             }
         }
         catch(Exception e){
-            errorMessage = processErrorInAgentOperation(e.getMessage(), e, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+            errorMessage = processErrorInAgentOperation(e.getMessage(), e, "processStgCalItem", agentInfo, logs, logId);
         }
         finally{
             setAgentProcessedRecordStatus(stgCalRecord, isNullorEmpty(errorMessage), errorMessage);
@@ -6647,12 +6648,12 @@ public class InterfaceToTipQaDataService {
         gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord);
     }
     
-    private String processErrorInAgentOperation(String errorMessage, Exception e, String fileName, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId) {
+    private String processErrorInAgentOperation(String errorMessage, Exception e, String methodName, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId) {
         if(e != null){
             String stackTrace = AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDataService." + fileName + " Exception: " + errorMessage, logs, stackTrace);
-            logger.error("InterfaceToTipQaDataService.processAgentGTCalibration Exception ", e);
+                    "InterfaceToTipQaDataService." + methodName + " Exception: " + errorMessage, logs, stackTrace);
+            logger.error("InterfaceToTipQaDataService." + methodName + " Exception ", e);
         }
         else{
             EnumTypes.BACKGROUND_AGENT agentName = EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType());
@@ -6662,7 +6663,7 @@ public class InterfaceToTipQaDataService {
         return errorMessage;
     }
     
-    private void setAgentProcessedRecordStatus(StgMasterBase processedStgRecord, boolean success, String errorMessage) throws SQLException{
+    private void setAgentProcessedRecordStatus(StgBase processedStgRecord, boolean success, String errorMessage) throws SQLException{
         processedStgRecord.setrStatus(success ? "C" : "E");
         processedStgRecord.setErrorCode(success ? EnumTypes.AGENT_STAT.SUCCESS.getValue() : EnumTypes.AGENT_STAT.FAILURE.getValue());
         processedStgRecord.setErrorMsg(success ?  null : errorMessage);
@@ -6917,6 +6918,7 @@ public class InterfaceToTipQaDataService {
         try{
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Nonconformance");
             List<StgNcHeader> stgNcHeaders = stgNonconformDAO.getStgNcHeaderList(businessUnit);
+            String errorMessage = null;
             for (StgNcHeader stgNcHeader : stgNcHeaders) {
                 try {
                     String logMessage = "Nonconformance Record: Part Number: " + stgNcHeader.getNcPn() +
@@ -6925,7 +6927,9 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
                     NcType ncType = ncTypeDAO.getNcType(stgNcHeader.getNcType(), 0, businessUnit);
                     if(ncType == null || isNullorEmpty(ncType.getTypeCode())) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "NcType not available.", logs);
+                        errorMessage = "NcType not available.";
+                        saveSetAgentProcessedRecordStatus(stgNcHeader, false, errorMessage);
+                        processErrorInAgentOperation(errorMessage, null, "processAgentNonconformance", agentInfo,logs, logId);
                         continue;
                     }
                     List<StgNcSerial> serials = stgNonconformDAO.getStgSerialsForHeader(stgNcHeader.getHeaderId());
@@ -6953,8 +6957,9 @@ public class InterfaceToTipQaDataService {
                                 nclineClsList.add(getNcLineClsFromStgNcDetail(stgNcDetail));
                                 break;
                             default:
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                                        "Unknown Detail Type: " + stgNcDetail.getDetailType(), logs);
+                                errorMessage = "Unknown Detail Type: " + stgNcDetail.getDetailType();
+                                saveSetAgentProcessedRecordStatus(stgNcDetail, false, errorMessage);
+                                processErrorInAgentOperation(errorMessage, null, "processAgentNonconformance", agentInfo,logs, logId);
                                 break;
                         }
 
@@ -6976,11 +6981,10 @@ public class InterfaceToTipQaDataService {
                     createReqDto = nonconformanceService.createOrUpdateNc(createReqDto);
                     if(EnumTypes.MESSAGE_TYPE.ERROR.equals(createReqDto.getMessageType()) &&
                        !isNullorEmpty(createReqDto.getMessage())) {
-                        String errorMsg = getValidationErrorMessage(createReqDto.getMessage());
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMsg, logs);
+                        errorMessage = getValidationErrorMessage(createReqDto.getMessage());
+                        processErrorInAgentOperation(errorMessage, null, "processAgentNonconformance", agentInfo,logs, logId);
                         stgNonconformDAO.setStatusAndSaveStgNc(stgNcHeader, "E", logId, logs, agentInfo,
-                                errorMsg, "InterfaceToTipQaDAO.processNonconformance Exception: ", stgNcDetails, serials);
-                        logger.error(errorMsg);
+                                errorMessage, "InterfaceToTipQaDAO.processNonconformance Exception: ", stgNcDetails, serials);
                         continue;
                     } else {
                         logMessage = "Saved " + logMessage;
@@ -7037,20 +7041,13 @@ public class InterfaceToTipQaDataService {
                             "InterfaceToTipQaDAO.processNonconformance Exception: ", stgNcDetails, serials);
                     
                 } catch(Exception e) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processNonconformance Exception: " + e.getMessage(), logs, stackTrace);
-                    stgNonconformDAO.setStatusAndSaveStgNc(stgNcHeader, "E", logId, logs, agentInfo,
-                            e.getMessage(), "InterfaceToTipQaDAO.processNonconformance Exception: ");
-                    logger.error(e);
+                    saveSetAgentProcessedRecordStatus(stgNcHeader, false, errorMessage);
+                    processErrorInAgentOperation(e.getMessage(), e, "processAgentNonconformance", agentInfo,logs, logId);
                 }
             }
             response = true;
         } catch(Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processNonconformance Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+            processErrorInAgentOperation(e.getMessage(), e, "processNonconformance", agentInfo, logs, logId);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Nonconformance");
@@ -7072,8 +7069,7 @@ public class InterfaceToTipQaDataService {
             return statusChangeResponse.getNcRecord();
         } else {
             String errorMsg = PropertyUtil.getString(statusChangeResponse.getMessage());
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMsg, logs);
-            logger.error(errorMsg);
+            processErrorInAgentOperation(errorMsg, null, "processNcToNextStatus", agentInfo, logs, logId);
             return  null;
         }
     }
@@ -7208,7 +7204,7 @@ public class InterfaceToTipQaDataService {
             response = true;
 
         } catch (Exception e) {
-            processErrorInAgentOperation(e.getMessage(), e, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+            processErrorInAgentOperation(e.getMessage(), e, "processAgentGage", agentInfo, logs, logId);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Gage");
@@ -7222,16 +7218,16 @@ public class InterfaceToTipQaDataService {
         try {
             String validationResult = validateStgGageRecord(stgGtMaster, businessUnit);
             if(!"Success".equals(validationResult)){
-                errorMessage = processErrorInAgentOperation(validationResult, null, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+                errorMessage = processErrorInAgentOperation(validationResult, null, "processStgGageItem", agentInfo, logs, logId);
                 return;
             }
             GtMasterResponseDTO saveUpdateResponse = gageAndToolService.saveOrUpdateGtMaster(agentGageItem);
             if(!isNullorEmpty(saveUpdateResponse.getMessage())){
-                errorMessage = processFormattedErrorInAgentOperation(stgGtMaster.getToolNum(), saveUpdateResponse.getMessage(), null, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+                errorMessage = processFormattedErrorInAgentOperation(stgGtMaster.getToolNum(), saveUpdateResponse.getMessage(), null, "processStgGageItem", agentInfo, logs, logId);
             }
         }
         catch(Exception e){
-            errorMessage = processErrorInAgentOperation(e.getMessage(), e, "InterfaceToTipQaDataService", agentInfo, logs, logId);
+            errorMessage = processErrorInAgentOperation(e.getMessage(), e, "processStgGageItem", agentInfo, logs, logId);
         }
         finally{
             setAgentProcessedRecordStatus(stgGtMaster, isNullorEmpty(errorMessage), errorMessage);
@@ -7270,11 +7266,16 @@ public class InterfaceToTipQaDataService {
                 .replace("%identifier%", identifierValue);
     }
 
-    private String processFormattedErrorInAgentOperation(String identifierValue, String formattedErrorMessage, Exception e, String fileName, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId) throws IOException {
+    private String processFormattedErrorInAgentOperation(String identifierValue, String formattedErrorMessage, Exception e, String methodName, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId) throws IOException {
         String stringifiedErrorMessage = formattedErrorMessage;
         if(formattedErrorMessage.startsWith("{") && formattedErrorMessage.endsWith("}")){// JSON format error
             stringifiedErrorMessage = getErrorMessageFromJson(identifierValue, formattedErrorMessage);
         }
-        return processErrorInAgentOperation(PropertyUtil.getString(stringifiedErrorMessage), e, fileName, agentInfo, logs, logId);
+        return processErrorInAgentOperation(PropertyUtil.getString(stringifiedErrorMessage), e, methodName, agentInfo, logs, logId);
+    }
+
+    private void saveSetAgentProcessedRecordStatus(StgBase processedStgRecord, boolean success, String errorMessage) throws SQLException {
+        setAgentProcessedRecordStatus(processedStgRecord, success, errorMessage);
+        businessUnitDAO.saveOrUpdate(processedStgRecord);
     }
 }
