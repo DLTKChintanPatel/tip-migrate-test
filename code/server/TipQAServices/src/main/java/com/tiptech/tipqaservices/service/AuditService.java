@@ -1,4 +1,4 @@
-// LINT_TAG CA1D692E97CB635F6686D3290675CD593EE90A6AA06308A576967513208F3339
+// LINT_TAG 872976F28128AC097F74436E6AE566C26B89F53C8E015A424E030ECF3E0E3639
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1620,6 +1620,16 @@ public class AuditService {
             saveCrit.setWhoModified(userInfo.getLoginId());
             saveCrit.setCritDate(dateUtils.getCurrentDBDate());
             saveCrit.setCritRev(saveCrit.getCritRev() + 1);
+
+            // Updating Memo Hist table and current AM Common Criteria
+            if (amCrit != null) {
+                if (amCrit.getInstMtsn() == null) {
+                    amCrit.setInstMtsn(0L);
+                } else {
+                    amCrit.setInstMtsn(memoService.copyMemoForHistRecord("AM", amCrit.getBusinessUnit(), amCrit.getInstMtsn()));
+                }
+            }
+
             if (request.isMemoTextEdited()) {
                 saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
             }
@@ -1713,6 +1723,16 @@ public class AuditService {
             saveCrit.setWhoModified(userInfo.getLoginId());
             saveCrit.setCritDate(dateUtils.getCurrentDBDate());
             saveCrit.setCritRev(saveCrit.getCritRev() + 1);
+
+            // Updating Memo Hist table and current AM Criteria
+            if (amCrit != null) {
+                if (amCrit.getInstMtsn() == null) {
+                    amCrit.setInstMtsn(0L);
+                } else {
+                    amCrit.setInstMtsn(memoService.copyMemoForHistRecord("AM", amCrit.getBusinessUnit(), amCrit.getInstMtsn()));
+                }
+            }
+
             if (request.isMemoTextEdited()) {
                 saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
             }
