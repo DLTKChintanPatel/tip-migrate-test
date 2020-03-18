@@ -1,4 +1,4 @@
-// LINT_TAG D4FCE49C419155512DE972E53567EF050F96BED20AA124F2DAE534EE0379474A
+// LINT_TAG 869B70BC7D58F75AB17284CAE1C4DA8A9C30195D864F442D229348B60B4FA40C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -10,6 +10,7 @@ import { openProcedureCodeFindForm } from '../../common/procedureCodeFindForm/pr
 import { openAssetStatusFindForm } from '../../common/assetStatusFindForm/assetStatusFindForm.controller';
 import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 
 class gtPMScheduleController extends CodeMaintenanceController {
     constructor(gtPMScheduleService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -226,8 +227,20 @@ class gtPMScheduleController extends CodeMaintenanceController {
     assetNumberFindFormGridClickOK(rows) {
         if (rows.length > 0) {
             this.record.toolNum = rows[0].toolNum;
+            this.record.toolNumDesc = rows[0].toolNumDesc;
         }
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
+    }
+
+    openCategoryCodeFindForm() {
+        openAssetCategoryFindForm(this, false);
+    }
+
+    assetCategoryFindFormGridClickOK(row) {
+        if (!this.objectIsEmpty(row)) {
+            this.record.category = row.caCategory;
+        }
+        angular.element('#assetCategoryQuery').modal('hide');
     }
 }
 

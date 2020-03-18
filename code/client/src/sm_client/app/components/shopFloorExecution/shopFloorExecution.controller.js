@@ -1,4 +1,4 @@
-// LINT_TAG 859AB7FC7C5F657827C1E09CD508B8502CE812CFEE861F516CB08A7D65077D9A
+// LINT_TAG 295CB649A7F08C30AB551D830EEA6CD8A9B5FDB42D6C99E86FEF30EAC0BEDAC3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5056,7 +5056,8 @@ class ShopFloorExecutionController extends ComponentController {
                 customDataEdited = true;
             }
         }
-        if (this.traceabilityEdited || this.isCustomElementEdited || this.isOperationNotesEdited || customDataEdited) {
+        if (this.traceabilityEdited || this.isOperationNotesEdited
+            || (!this.objectIsEmpty(this.currentSelectedBatch) && (this.isCustomElementEdited || customDataEdited || this.isBatchRecordEdited))) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess').modal('show');
         } else {

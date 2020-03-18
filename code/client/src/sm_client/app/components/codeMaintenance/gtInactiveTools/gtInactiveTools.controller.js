@@ -14,7 +14,6 @@ class gtInactiveToolsController extends CodeMaintenanceController {
         this.gtInactiveToolsService = gtInactiveToolsService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245.accessType || this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245.accessType != 'E';
         this.record = {};
         this.activate();
     }
@@ -89,7 +88,7 @@ class gtInactiveToolsController extends CodeMaintenanceController {
 
     toolTypeFindFormGridClickOK(row) {
         angular.element( '#toolTypeFindFormQuery' ).modal( 'hide' );
-        if (row.length > 0 && !this.screenIsViewOnly) {
+        if (row.length > 0) {
             this.record.gtype = row[0].gtype;
         }
     }
@@ -101,7 +100,7 @@ class gtInactiveToolsController extends CodeMaintenanceController {
 
     stockRoomFindFormGridClickOK(row) {
         angular.element( '#stockRoomFindFormQuery' ).modal( 'hide' );
-        if (row.length > 0 && !this.screenIsViewOnly) {
+        if (row.length > 0) {
             this.record.stockRoom = row[0].stockRoom;
         }
     }
