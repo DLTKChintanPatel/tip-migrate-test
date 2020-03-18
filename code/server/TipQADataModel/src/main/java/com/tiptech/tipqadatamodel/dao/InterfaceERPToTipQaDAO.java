@@ -1,5 +1,6 @@
 // LINT_TAG 3A2E02894275D8785280E3FD61804EEF54C74B0AC8C4EF30B0AF47D4B2DD5E8
 package com.tiptech.tipqadatamodel.dao;
+
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -11,6 +12,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -85,24 +87,27 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
 
     public List<String> getOrganizationIds(SessionFactory sessionFactoryORA, String[] orgCodes) {
 
-        Session session = null;
-        SQLQuery query;
+        organizationIds = new ArrayList<String>();
+        if(orgCodes != null && orgCodes.length > 0) {
+            Session session = null;
+            SQLQuery query;
 
 
-        try{
-            session = sessionFactoryORA.openSession();
-            StringJoiner sql = new StringJoiner(" ");
+            try {
+                session = sessionFactoryORA.openSession();
+                StringJoiner sql = new StringJoiner(" ");
 
-            sql.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
-            query = session.createSQLQuery(sql.toString());
-            query.setParameterList("orgCodes", orgCodes);
+                sql.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
+                query = session.createSQLQuery(sql.toString());
+                query.setParameterList("orgCodes", orgCodes);
 
-            organizationIds = (List<String>) query.list();
-        } finally {
-            if (session != null) {
-                session.close();
+                organizationIds = (List<String>) query.list();
+            } finally {
+                if (session != null) {
+                    session.close();
+                }
+
             }
-
         }
         return organizationIds;
     }
