@@ -813,6 +813,18 @@
                                         gridcanedit= "false">
                                     </tipgrid>
                                 </div>
+                                <div ng-if="item.tableName == 'IpResultAudit'">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <label>{{vm.vari[0].RESULT_REMARKS}}</label>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-12" id="resultRemarksContainer">
+                                            <div ng-model="vm.currentResultRemarkMemoText" class="form-control" style="height:83px" contenteditable="false"></div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

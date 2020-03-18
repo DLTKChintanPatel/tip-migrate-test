@@ -69,7 +69,7 @@
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_TECHNICIAN}}">{{vm.vari[0].GT_TECHNICIAN}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.technician" name="none" autocomplete="off">
-                    <!-- <span ng-click="vm.openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
+                    <span ng-click="vm.openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
@@ -149,7 +149,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-change="vm.changeReportOption(true)" ng-model="vm.record.reportOption" value="P"/>
-                                <label>{{vm.vari[0].PM_ALL_GAGES_TOOLS}}</label>
+                                <label>{{vm.vari[0].ALL_GAGES}}</label>
                             </div>
                         </div>
                         <div class="row">
@@ -203,8 +203,8 @@
 <tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
 <tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
 <tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
-<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform> -->
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>-->
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform> 
 <tiptooltypefindform pagescope="vm" lang="vm.vari[0]"></tiptooltypefindform>
 <tipstockroomfindform pagescope="vm" lang="vm.vari[0]"></tipstockroomfindform>
 <tipworkcenterfind pagescope="vm" lang="vm.vari[0]"></tipworkcenterfind>

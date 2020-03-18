@@ -1,4 +1,4 @@
-// LINT_TAG E05D06A1746EB118EDDC81217A50F2D824DF288F6B4C5E9BB294C92925E7A8C2
+// LINT_TAG 22B0140E67A7DA7E306614ADD84F99EF6E7C537D7791A1A51ED544EFEB501383
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -170,6 +170,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.domain.relationDataEdited = true;
+                                    self.supplierChanged(e.value ? e.value.toUpperCase() : "");
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -271,8 +272,6 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                 "supplier":         this.gridData[new_record_Index].supplier,
                 "siteCode":         this.gridData[new_record_Index].siteCode,
                 "businessUnit":     this.userData.businessUnit,
-                "whoModified":      this.userData.loginId,
-                "dateModified":     this.dateToFrmtDate(this.todayDate),
                 "dmsnBusinessUnit": this.gridData[new_record_Index].businessUnit
             };
             dataToSave.push(param_A);
@@ -295,6 +294,9 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                         // }
                         this.isCreatingNewRelation = false;
                         this.domain.relationDataEdited = false;
+                        this.selectedRelation.gdmVendorRelPk = data.dmVendorRel.gdmVendorRelPk;
+                        this.selectedRelation.whoModified = data.dmVendorRel.whoModified;
+                        this.selectedRelation.dateModified = data.dmVendorRel.dateModified;
                         this.domain.dmData.suppliers = angular.copy(this.gridData);
                     }
                 });
@@ -486,6 +488,21 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
+    }
+
+    supplierChanged(supplierCode) {
+        let params = {
+            "supplier":     supplierCode,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.findSupplierList(params).then(data => {
+            if (data.data.message) {
+                this.showWarningMessage(data.data.message);
+            } else if (data.data.gVendorDataList && data.data.gVendorDataList.length > 0) {
+                this.supplierFindFormGridClickOK(data.data.gVendorDataList[0]);
+            }
+        });
     }
 }
 

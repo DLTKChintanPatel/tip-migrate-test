@@ -1,4 +1,4 @@
-// LINT_TAG 3B8D1702B3A59E51C7CFED37891ED6C401E652BF1675EEC1E965CF6284177A57
+// LINT_TAG 3826E35BD09AC2E5B004974B2E4D049601B68921EC2E002C7527F52F83A00109
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -44,6 +44,8 @@ class chClosureController extends ComplaintHandlingController {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
         }
+
+        this.hasClosureTabEditAccess = this.setClosureEditAccess();
         this.defaultContacts = [];
         this.chLineItemOrig = {};
         this.userAcceptedAllWarnings = false;
@@ -870,7 +872,7 @@ class chClosureController extends ComplaintHandlingController {
                     this.setIsStatusViewOnly( true );
                 } else if ( !this.userData.restrictSupplier ) {
                     if ( this.chRecord && this.chRecord.chStatus ) {
-                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true ) {
+                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.hasClosureTabEditAccess) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -878,7 +880,7 @@ class chClosureController extends ComplaintHandlingController {
                     }
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.chRecord && this.chRecord.chStatus ) {
-                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH ) ) {
+                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH ) || !this.hasClosureTabEditAccess) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -1094,6 +1096,10 @@ class chClosureController extends ComplaintHandlingController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessChClose' ).modal( 'show' );
+    }
+
+    setClosureEditAccess() {
+        return (!this.objectIsEmpty(this.userData.menuAccessMap.CHtsClosure503) && this.userData.menuAccessMap.CHtsClosure503.accessType == 'E');
     }
 }
 
