@@ -35,29 +35,11 @@ import com.tiptech.tipqadatamodel.dto.TmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
-import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
-import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
-import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
-import com.tiptech.tipqaservices.dto.GtPwadminResponseDTO;
-import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
-import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
-import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.MdPwadminResponseDTO;
-import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MotdLastReadRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
-import com.tiptech.tipqaservices.dto.CopyMenuItemAccessRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveMotdDTO;
-import com.tiptech.tipqaservices.dto.SaveMotdLastReadDTO;
-import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
-import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
-import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
-import com.tiptech.tipqaservices.dto.SuccessDTO;
-import com.tiptech.tipqaservices.dto.TcmPwAdminResponseDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
@@ -624,6 +606,20 @@ public class AccessController {
             logger.error(e.getMessage(), e);
             response = new SuccessDTO();
             response.setSuccess(false);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getAllGtPwadminList", method = RequestMethod.PUT)
+    public GtAllPwadminRespDTO saveOrUpdateNonConformanceModule(@RequestBody GtAllPwadminReqDTO request) {
+        GtAllPwadminRespDTO response = null;
+        try {
+            response = accessService.getGageAndToolModuleData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtAllPwadminRespDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
