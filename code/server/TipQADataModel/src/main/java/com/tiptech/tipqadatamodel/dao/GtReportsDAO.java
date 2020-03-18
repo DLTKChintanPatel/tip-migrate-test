@@ -1,4 +1,4 @@
-// LINT_TAG 27878669919F5B0C6C6C17D06AC43B230276968DE8ED6BA71BE81CB1B6DAD664
+// LINT_TAG BE02B3D7B85310F1DB17535DE44B155130192DAB1AA39D30123BEB0D01B659D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1570,9 +1570,9 @@ public class GtReportsDAO {
         }
         if(!isNullorEmpty(req.getWorkCenter())) {
             if(req.getWorkCenter().contains("%")){
-                sql.append(" AND  (GT_MASTER.WORK_CENTER LIKE '" + req.getWorkCenter() + "') \n");
+                sql.append(" AND  (GT_TOOL_USE.WORK_CENTER LIKE '" + req.getWorkCenter() + "') \n");
             } else {
-                sql.append(" AND  (GT_MASTER.WORK_CENTER = '" + req.getWorkCenter() + "') \n");
+                sql.append(" AND  (GT_TOOL_USE.WORK_CENTER = '" + req.getWorkCenter() + "') \n");
             }
             
         }
