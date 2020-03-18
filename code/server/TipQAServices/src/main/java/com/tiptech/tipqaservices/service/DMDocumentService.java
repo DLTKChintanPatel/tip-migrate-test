@@ -1,5 +1,5 @@
-// LINT_TAG 842363A7733BCA7363F5D517331D2410FB2766B50D3852AC3A96284756C83F48
-// LINT_TAG BF6D96FC5BCC61E89B13F514F41342908BD6F4D805824B54C9AD59644DDE94A6
+// LINT_TAG 58643739695C2AAD97971A8381B524320B7E08873624E8394132138A7816AA03
+// LINT_TAG 3EC85591BA0F4041AF12C542FC27DBCA2614E0BA2029FBDACE851DDCED73BAFE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -308,6 +308,9 @@ public class DMDocumentService {
     
     @Autowired
     private ReportService reportService;
+
+    @Autowired
+    private UserService userService;
         
 //    @Autowired
 //    private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
@@ -2761,5 +2764,20 @@ public class DMDocumentService {
         response.setFilename("Header_Page.pdf");
         return response;
    
+    }
+
+    public DMTypeRespListResponseDTO getDMTypesToCreate(DmTypeListRequestDTO req) {
+        DMTypeRespListResponseDTO response = new DMTypeRespListResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        //Update the allow deny map in userInfo
+        Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), buList, userInfo.getSecurityGroups());
+        userInfo.setAllowDenyMap(allowDenyMap);
+
+        List<String> dmTypesToCreate = allowDenyMap.get("DMTypesCreate");
+
+        List<DmType> dmTypeList = dmTypeDAO.getDMTypesToCreate(buList, dmTypesToCreate);
+        response.setDmTypeList(dmTypeList);
+        return response;
     }
 }
