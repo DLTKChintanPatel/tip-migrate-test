@@ -34,4 +34,3 @@ Begin
 	execute update_end_step @p_update_filename = @filename;
 end
 go
-/
