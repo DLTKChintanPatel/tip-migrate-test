@@ -1,4 +1,4 @@
-// LINT_TAG 4615353CD3F0B144A0B2E2829874FAFE1A8B042D53D2185E6FB25EA7D8AA8E4D
+// LINT_TAG 32B315D5B289C8B3015490C8165008A1C7A1C0650691BB0080A680F61F3D437A
 'use strict';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -20,7 +20,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
         this.record = {};
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtPmHistRpt239.accessType || this.userData.gtData.gtAccessMap.GTfrmGtPmHistRpt239.accessType != 'E';
+        // this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtPmHistRpt239.accessType || this.userData.gtData.gtAccessMap.GTfrmGtPmHistRpt239.accessType != 'E';
         this.activate();
     }
 
