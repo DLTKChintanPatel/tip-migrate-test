@@ -1,4 +1,4 @@
-// LINT_TAG 9A66AC8B27AE32FD884B06E2562E40E15BF316D0F93ED0F23117158D7E1763A9
+// LINT_TAG 57A00BD4FC8E2F687B09D60CD448F47257071FDF062127C90C75E7D5AB9D4480
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -27,6 +27,7 @@ import TreeListController from '../../../../treeList/treeList.controller';
 import NodeViewController from '../../../../nodeView/nodeView.controller';
 import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { openFracasIdentifierFindForm } from '../../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
+import lodash from 'lodash';
 
 class DmParentDocumentController extends dmEvaluationController {
     constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, dmtypedomain ) {
@@ -680,7 +681,8 @@ class DmParentDocumentController extends dmEvaluationController {
                         this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
                         this.domain.selectedListRow = data.data.dmDocument;
                     }
-                    this.domain.dmData.dmRecord = data.data.dmDocument;
+                    this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord,
+                        data.data.dmDocument);
                     this.dmDocumentToKeywordList = data.data.dmDocumentToKeywordList;
                     //Original copy for use
                     this.domain.dmData.keyword = angular.copy(this.dmDocumentToKeywordList);
