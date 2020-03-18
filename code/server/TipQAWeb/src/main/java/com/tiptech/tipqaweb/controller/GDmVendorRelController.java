@@ -1,4 +1,4 @@
-// LINT_TAG E0C1A2CF3E2EB3FE092AEED222418C81D34708D8288A5A5ED8637A8B28C0837
+// LINT_TAG A3E58E6C7FA14E0384AF152CA572B1D2DF1A33896B0DADC6C8B626EE363A068A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GDmVendorRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -39,13 +40,13 @@ public class GDmVendorRelController {
     private GDmVendorRelDAO gDmVendorRelDAO;
 
     @RequestMapping(value = "/dm/saveOrUpdateGDmVendorRel", method = RequestMethod.PUT)
-    public ResultDTO saveOrUpdateGDmVendorRel(@RequestBody GDmVendorRelRequestDTO request) throws Throwable {
-        ResultDTO response = new ResultDTO();
+    public GDmVendorRelResponseDTO saveOrUpdateGDmVendorRel(@RequestBody GDmVendorRelRequestDTO request) throws Throwable {
+        GDmVendorRelResponseDTO response = new GDmVendorRelResponseDTO();
         try {
             response = gDmVendorRelService.saveOrUpdateGDmVendorRel(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new ResultDTO();
+            response = new GDmVendorRelResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

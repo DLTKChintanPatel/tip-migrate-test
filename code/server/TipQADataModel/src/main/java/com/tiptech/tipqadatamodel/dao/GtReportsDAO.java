@@ -1,4 +1,4 @@
-// LINT_TAG 2532489D5746C151A51381DC24D744ED44347389DC1A30BAE782F1CE4C21FA05
+// LINT_TAG 52EDC4EB1EE43CC3C4992DDB2329146CBDA9FB2BB6E357A65707D5F4FC78AC13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1125,9 +1125,9 @@ public class GtReportsDAO {
         //Order
         sql.append(" Order By GT_MASTER.LOCATION, GT_MASTER.GTYPE, GT_MASTER.STOCK_ROOM, \n");
         if("D".equals(req.getOrderBy())){
-           sql.append(" GT_MASTER.CAL_DUE_DATE, \n");  
+           sql.append(" GT_MASTER.CAL_DUE_DATE, GT_MASTER.TOOL_NUM, GT_MASTER.STATUS_CODE_LOGIN\n");
         } else if ("A".equals(req.getOrderBy())){
-            sql.append(" GT_MASTER.TOOL_NUM, \n");
+            sql.append(" GT_MASTER.TOOL_NUM, GT_MASTER.STATUS_CODE_LOGIN\n");
         } else if ("G".equals(req.getOrderBy())){
             sql.append(" GT_MASTER.STATUS_CODE_LOGIN, \n");
         }
@@ -1231,9 +1231,9 @@ public class GtReportsDAO {
         }
         if(!isNullorEmpty(req.getWorkCenter())) {
             if(req.getWorkCenter().contains("%")){
-                sql.append(" AND  (GT_MASTER.WORK_CENTER LIKE '" + req.getWorkCenter() + "') \n");
+                sql.append(" AND  (GT_TOOL_USE.WORK_CENTER LIKE '" + req.getWorkCenter() + "') \n");
             } else {
-                sql.append(" AND  (GT_MASTER.WORK_CENTER = '" + req.getWorkCenter() + "') \n");
+                sql.append(" AND  (GT_TOOL_USE.WORK_CENTER = '" + req.getWorkCenter() + "') \n");
             }
             
         }
@@ -1571,9 +1571,9 @@ public class GtReportsDAO {
         }
         if(!isNullorEmpty(req.getWorkCenter())) {
             if(req.getWorkCenter().contains("%")){
-                sql.append(" AND  (GT_MASTER.WORK_CENTER LIKE '" + req.getWorkCenter() + "') \n");
+                sql.append(" AND  (GT_TOOL_USE.WORK_CENTER LIKE '" + req.getWorkCenter() + "') \n");
             } else {
-                sql.append(" AND  (GT_MASTER.WORK_CENTER = '" + req.getWorkCenter() + "') \n");
+                sql.append(" AND  (GT_TOOL_USE.WORK_CENTER = '" + req.getWorkCenter() + "') \n");
             }
             
         }
@@ -2191,7 +2191,13 @@ public class GtReportsDAO {
                 subgroupDTO.setStartEmp((String) result[6]);
                 subgroupDTO.setFinishEmp((String) result[12]);
                 subgroupDTO.setCertNum((String) result[13]);
-                subgroupDTO.setStatus((String) result[16]);
+                String status = (String) result[16];
+                if("P".equals(status)) {
+                    subgroupDTO.setStatus("PASS");
+                } else if("F".equals(status)) {
+                    subgroupDTO.setStatus("FAIL");
+                }
+
                 subgroupDTO.setNcNumber((String) result[18]);
                 
                 String groupValue = null;

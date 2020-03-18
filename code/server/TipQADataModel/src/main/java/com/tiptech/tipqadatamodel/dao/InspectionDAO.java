@@ -1,4 +1,4 @@
-// LINT_TAG A3ECCA0F60097F7A064EC19007ABF9571059F76B50745C4002F048C79EBBDFBF
+// LINT_TAG 78C217BF1C7DF8484CC13A10CE8DA349162FB640799F83136C8A0CEA3B609395
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2624,7 +2624,7 @@ public class InspectionDAO extends BaseDAO {
     }
     
     // This method saves the Ip Criteria and it's history record for maintenance screen
-    public void saveIpCriteriaAndHist ( IpCriteria ipCriteria , boolean isNewRecord) throws Exception {
+    public void saveIpCriteriaAndHist ( IpCriteria ipCriteria , boolean isNewRecord, Long instMtsnForHist, Long reviewMtsnForHist) throws Exception {
         ZNextId zNextIdIpCrit = null;
 
         if (isNewRecord) {
@@ -2638,6 +2638,10 @@ public class InspectionDAO extends BaseDAO {
             tx.setTimeout( 1000 );
             IpCriteriaHist ipResultHist = new IpCriteriaHist();
             PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
+
+            ipResultHist.setInstMtsn(instMtsnForHist);
+            ipResultHist.setReviewCommentsMtsn(reviewMtsnForHist);
+
             session.saveOrUpdate( ipCriteria );
             session.save( ipResultHist );
             if(!isNull(ipCriteria.getRequiredToolsList())){
@@ -2755,9 +2759,9 @@ public class InspectionDAO extends BaseDAO {
             }
         }
     }
-    
+
     // This method saves the Ip Criteria and it's history record for maintenance screen
-    public void saveIpCommonCriteriaAndHist ( IpCommCrit ipCommonCriteria, List<IpCritRequiredTools> requiredToolList) throws Exception {
+    public void saveIpCommonCriteriaAndHist ( IpCommCrit ipCommonCriteria, List<IpCritRequiredTools> requiredToolList, Long instMtsnForHist, Long reviewMtsnForHist) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -2765,6 +2769,10 @@ public class InspectionDAO extends BaseDAO {
             tx.setTimeout( 1000 );
             IpCommCritHist ipResultHist = new IpCommCritHist();
             PropertyHelper.copyProperties( ipCommonCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCommonCriteria ) );
+
+            ipResultHist.setInstMtsn(instMtsnForHist);
+            ipResultHist.setReviewCommentsMtsn(reviewMtsnForHist);
+
             session.saveOrUpdate( ipCommonCriteria );
             session.save( ipResultHist );
             if (requiredToolList != null) {

@@ -1,4 +1,4 @@
-// LINT_TAG 66D59A5DD8414BDD9EEF4BD065EE7996978ADB1D6EDB6D22DFA0E00ECFC0579D
+// LINT_TAG 8F383A697AE535451DDCCB8538863FE7F45F8FBDE69DD1366059210FC542B21D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,17 +48,19 @@ public class GDmItemMasterService {
         GDmItemMasterRel gDmItemMasterRel = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         for (GDmItemMasterRel gDmItemMasterRelObj : req.getDmItemMasterRelList()) {
+            if (StringHelper.isNullorEmpty(gDmItemMasterRelObj.getPartNumber())) {
+                response.setMessage("INVALID_PART_NUM");
+                return response;
+            }
             gDmItemMasterRel = gDmItemMasterDAO.getGDmItemMasterRel(req.getDmsn(), gDmItemMasterRelObj.getPartNumber(), gDmItemMasterRelObj.getBusinessUnit());
             if (gDmItemMasterRel != null && gDmItemMasterRelObj.getGDmItemMasterRelPk() == 0) {
                 response.setMessage("DUPLICATE_PART_NUMBER_EXIST");
                 return response;
             } else {
-                if(!StringHelper.isNullorEmpty(gDmItemMasterRelObj.getPartNumber())){
-                  GItemMaster gItemMaster  = gDmItemMasterDAO.getValidPartNumber(gDmItemMasterRelObj.getPartNumber(), businessUnits);
-                  if(gItemMaster == null){
-                   response.setMessage("PART_NUMBER_IS_NOT_VALID");
-                   return response;
-                  }
+                GItemMaster gItemMaster  = gDmItemMasterDAO.getValidPartNumber(gDmItemMasterRelObj.getPartNumber(), businessUnits);
+                if(gItemMaster == null){
+                    response.setMessage("INVALID_PART_NUM");
+                    return response;
                 }
                 gDmItemMasterRelObj.setDmsn(req.getDmsn());
                 gDmItemMasterRelObj.setDateModified(dateUtils.getCurrentDBDate());

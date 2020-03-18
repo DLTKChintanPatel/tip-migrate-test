@@ -89,7 +89,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
 					<font size="9" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Tool Status]]></text>
+				<text><![CDATA[Asset Status]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="596" y="40" width="55" height="30" uuid="58b2fadf-1f7e-4799-b5c3-98ef446ac971"/>
@@ -171,7 +171,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
 					<font size="9" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Tool Number / Location]]></text>
+				<text><![CDATA[Asset Number / Location]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="106" y="53" width="65" height="15" uuid="fc289219-9196-4f0a-ac4c-876bb7137fa2">
@@ -213,7 +213,7 @@
 				<text><![CDATA[PM Type /]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="245" y="55" width="72" height="15" uuid="af78e2d9-667d-4097-b0fa-a8ed9b9a9d4f">
+				<reportElement x="240" y="55" width="80" height="15" uuid="af78e2d9-667d-4097-b0fa-a8ed9b9a9d4f">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -225,7 +225,7 @@
 				<text><![CDATA[Code / Interval]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="245" y="38" width="72" height="17" uuid="40038f43-ad2c-4912-8ed0-268cf0bf8eb1">
+				<reportElement x="240" y="38" width="80" height="17" uuid="40038f43-ad2c-4912-8ed0-268cf0bf8eb1">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>

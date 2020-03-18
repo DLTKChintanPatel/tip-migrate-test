@@ -1,4 +1,4 @@
-// LINT_TAG 3EC22CBD2D0101C370C4AEFBD3B85D96EA81FA3566D266E530A4F025CB696292
+// LINT_TAG 5690959D82EE90A100AEE35993ED107284C187CB5683764802A1A9B4A9B42E38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -343,8 +343,11 @@ public class ProjectDAO extends BaseDAO {
         return contractCodes;
     }
     
-    @Transactional
     public List<GProject> getContractList(String project, String contract, String priorityRating, String rStatus, List<String> businessUnitList){
+        return getContractList(null, project, contract, priorityRating, rStatus, businessUnitList);
+    }
+    @Transactional
+    public List<GProject> getContractList(Session session, String project, String contract, String priorityRating, String rStatus, List<String> businessUnitList){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         
@@ -365,7 +368,12 @@ public class ProjectDAO extends BaseDAO {
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
         
-        List<GProject> response = queryList(GProject.class, conditions);
+        List<GProject> response;
+        if(session == null) {
+            response = queryList(GProject.class, conditions);
+        } else {
+            response = queryList(GProject.class, conditions, session);
+        }
         return response;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 360F86B89AD94F4AEC6CA6A233EE43EAA4F2F83F512C326397B3ABF428B846A0
+// LINT_TAG 4E942266E12DA154009AD0A07B369E57779236CB684A29CB1465607A61ED6742
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -261,16 +261,16 @@ public class GtReportService {
         parameters.put("dateRange", dateRange);
         parameters.put("totalCount", totalCount);
         if("P".equals(req.getReportSelection())){
-            parameters.put("reportSelection", "PM Schedule Overdue");
+            parameters.put("reportSelection", "Overdue");
         } else {
             parameters.put("reportSelection", "Date Scheduled");
         }
         if("E".equals(req.getReportOption())){
-            parameters.put("reportOption", "GT Calibrated Ext");
+            parameters.put("reportOption", "Calibration Externally");
         } else if("I".equals(req.getReportOption())){
-            parameters.put("reportOption", "GT Calibrated Int");
+            parameters.put("reportOption", "Calibration Internally");
         } else {
-            parameters.put("reportOption", "PM All Gages Tools");
+            parameters.put("reportOption", "All Gages and Assets");
         }
         if("G".equals(req.getOrderBy())){
             parameters.put("orderBy", "GT Login Id");
@@ -514,19 +514,19 @@ public class GtReportService {
         parameters.put("dateRange", dateRange);
         parameters.put("totalCount", totalCount);
         if("P".equals(req.getReportSelection())){
-            parameters.put("reportSelection", "PM Schedule Overdue");
+            parameters.put("reportSelection", "Overdue");
         } else {
             parameters.put("reportSelection", "Date Scheduled");
         }
         if("E".equals(req.getReportOption())){
-            parameters.put("reportOption", "GT Calibrated Ext");
+            parameters.put("reportOption", "Calibrated Externally");
         } else if("I".equals(req.getReportOption())){
-            parameters.put("reportOption", "GT Calibrated Int");
+            parameters.put("reportOption", "Calibrated Internally");
         } else {
-            parameters.put("reportOption", "PM All Gages Tools");
+            parameters.put("reportOption", "All Gages and Assets");
         }
         if("G".equals(req.getOrderBy())){
-            parameters.put("orderBy", "GT Login Id");
+            parameters.put("orderBy", "Login Id");
         } else if("A".equals(req.getOrderBy())){
             parameters.put("orderBy", "Asset Number");
         } else {

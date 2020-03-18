@@ -64,7 +64,7 @@
 			<line direction="BottomUp">
 				<reportElement x="0" y="45" width="572" height="1" backcolor="#000000" uuid="7241dbc2-19b8-439e-b932-f82b6e060e95"/>
 				<graphicElement>
-					<pen lineWidth="1.5" lineStyle="Double"/>
+					<pen lineWidth="2.0" lineStyle="Solid"/>
 				</graphicElement>
 			</line>
 		</band>

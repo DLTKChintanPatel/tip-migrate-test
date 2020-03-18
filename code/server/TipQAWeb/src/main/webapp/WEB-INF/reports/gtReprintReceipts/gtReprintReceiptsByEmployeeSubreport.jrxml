@@ -259,7 +259,7 @@
 				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement x="9" y="23" width="497" height="20" isPrintInFirstWholeBand="true" uuid="cbb3aef6-b5b3-4409-bbf3-867b4a4e5277"/>
-					<textElement verticalAlignment="Middle">
+					<textElement verticalAlignment="Middle" markup="html">
 						<font size="8"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{comments}]]></textFieldExpression>

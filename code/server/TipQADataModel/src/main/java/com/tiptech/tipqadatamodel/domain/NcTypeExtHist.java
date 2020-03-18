@@ -1,4 +1,4 @@
-// LINT_TAG 42371D7854C8EA2C228F9EB0B3D08798922FC18AC402D77EAA7383C7867AEFD4
+// LINT_TAG 95EB03380775617208D22A09F70B5BF28DB49971A9C2FD5FF57651C020D43D05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,12 +23,10 @@ public class NcTypeExtHist {
     private String commodityValidate;
     private String endusePartModelValidate;
     private String lockPartFam;
-    private String poValidate;
     private String gtCommRefValidate;
     private String lockProdGroup;
     private String lockProdSubgroup;
     private String lockNcReleaseNum;
-    private String ncReleaseValidate;
     private String lockStepOrder;
     private String lockSubstepOrder;
     private String lockNcEndItemSn;
@@ -53,12 +51,10 @@ public class NcTypeExtHist {
         this.commodityValidate = "O";
         this.endusePartModelValidate = "O";
         this.lockPartFam = "F";
-        this.poValidate = "O";
         this.gtCommRefValidate = "O";
         this.lockProdGroup = "F";
         this.lockProdSubgroup = "F";
         this.lockNcReleaseNum = "F";
-        this.ncReleaseValidate = "O";
         this.lockStepOrder = "F";
         this.lockSubstepOrder = "F";
         this.lockNcEndItemSn = "F";
@@ -137,14 +133,6 @@ public class NcTypeExtHist {
         this.lockPartFam = lockPartFam;
     }
 
-    public String getPoValidate() {
-        return poValidate;
-    }
-
-    public void setPoValidate(String poValidate) {
-        this.poValidate = poValidate;
-    }
-
     public String getGtCommRefValidate() {
         return gtCommRefValidate;
     }
@@ -175,14 +163,6 @@ public class NcTypeExtHist {
 
     public void setLockNcReleaseNum(String lockNcReleaseNum) {
         this.lockNcReleaseNum = lockNcReleaseNum;
-    }
-
-    public String getNcReleaseValidate() {
-        return ncReleaseValidate;
-    }
-
-    public void setNcReleaseValidate(String ncReleaseValidate) {
-        this.ncReleaseValidate = ncReleaseValidate;
     }
 
     public String getLockStepOrder() {
