@@ -5,7 +5,7 @@
        date: 03/18/2020
    versions: 10.0.0.11
       issue: TQ-1631
-       desc: Add text fields in STG_NC_DETAIL
+       desc: This is not needed in MSSQL because this issue is already fixed in Script m200312a
 */
 
 DECLARE @filename varchar(10)
