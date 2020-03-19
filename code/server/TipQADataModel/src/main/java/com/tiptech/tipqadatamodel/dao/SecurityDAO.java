@@ -1,28 +1,7 @@
 // LINT_TAG CBC4F94672E67EB3333430B5B728C96F5681EAFA9B714953579403A0078205E
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AcGtAccess;
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
-import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.AcPwadmin;
-import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
-import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
-import com.tiptech.tipqadatamodel.domain.AcSecurityGroupExt;
-import com.tiptech.tipqadatamodel.domain.AmPwadmin;
-import com.tiptech.tipqadatamodel.domain.CaPwadmin;
-import com.tiptech.tipqadatamodel.domain.ChPwadmin;
-import com.tiptech.tipqadatamodel.domain.DmPwadmin;
-import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
-import com.tiptech.tipqadatamodel.domain.GtPwadmin;
-import com.tiptech.tipqadatamodel.domain.IpPwadmin;
-import com.tiptech.tipqadatamodel.domain.NcPwadmin;
-import com.tiptech.tipqadatamodel.domain.RiPwadmin;
-import com.tiptech.tipqadatamodel.domain.SfePwadmin;
-import com.tiptech.tipqadatamodel.domain.SnPwadmin;
-import com.tiptech.tipqadatamodel.domain.SrPwadmin;
-import com.tiptech.tipqadatamodel.domain.TmPwadmin;
-import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
@@ -797,6 +776,19 @@ public class SecurityDAO extends BaseDAO {
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         return (GtPwadmin) session.createQuery(criteria).uniqueResult();
+    }
+
+    public List<GtPwadmin> getGtPwadminList (String businessUnit, List<String> secGroupList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtPwadmin.class);
+        DetachedCriteria detachedCr = DetachedCriteria.forClass(AcGtAccess.class);
+        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+        detachedCr.add(Restrictions.in("securityGroup", secGroupList));
+        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("acGtsn")));
+        cr.add(Subqueries.propertyIn("acGtsn", detachedCr));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<GtPwadmin> gtPwadminList = cr.list();
+        return gtPwadminList;
     }
 
     //# Module Setup Methods Ends

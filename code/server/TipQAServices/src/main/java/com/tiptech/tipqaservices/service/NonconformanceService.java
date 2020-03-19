@@ -1,4 +1,4 @@
-// LINT_TAG C2763F0E46EED16E31D29D58AEC69560CD126763ADEE2AFAEC9D499BA7D10EE9
+// LINT_TAG A24C1181DA0399160C591F1526C6A83CE20CA7BF31EC8B1E03FB06894A911683
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6696,6 +6696,10 @@ public class NonconformanceService {
                     last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
                     now, last.getActionDate(), mtsn, delay, session);
 
+            //Find all Ri_TRANSACT record where NC exist and clear them
+            receivingDAO.clearNcsnInRiTransact(session, nc.getNcsn(), nc.getBusinessUnit());
+            //Find all RI_RESULT where CHILD_NCSN = Voided NC and clean them
+            receivingDAO.clearNcsnInRiResult(session, nc.getNcsn(), nc.getBusinessUnit());
             tx.commit();
             response.setSuccess(true);
         } catch (Throwable e) {
