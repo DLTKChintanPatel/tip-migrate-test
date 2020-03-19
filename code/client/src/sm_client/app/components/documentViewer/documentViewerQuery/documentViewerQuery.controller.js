@@ -1,4 +1,4 @@
-// LINT_TAG F1DF3EB5E1A4D90981D94698FD632D8FD04D39B4C9CE81FF21F036BA5A634C56
+// LINT_TAG 6D2BA66419A44E687EF310F09707C7D47D4CB889DFD247BF78279D12ACE503D9
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -132,9 +132,9 @@ class DocumentViewerQueryController extends DocumentViewerController {
         openContractFindForm( this );
     }
 
-    contractFindFormGridClickOK ( selectedRow ) {
+    contractFindFormGridClickOK ( selectedRows ) {
         angular.element( '#contractQuery' ).modal( 'hide' );
-        this.caRecord.caContract = selectedRow[0].contract;
+        this.dataObject.contract = selectedRows[0].contract;
     }
 
     openProgramFindForm () {
@@ -152,7 +152,6 @@ class DocumentViewerQueryController extends DocumentViewerController {
     programFindFormGridClickOK ( selectedRow ) {
         angular.element( '#programQuery' ).modal( 'hide' );
         this.dataObject.programCode = selectedRow[0].programCode;
-        this.dataModified();
     }
 
     openKeywordFindForm() {
@@ -176,13 +175,12 @@ class DocumentViewerQueryController extends DocumentViewerController {
     }
 
     openFactoryFindForm () {
-        angular.element( '#factoryQuery' ).modal( 'show' );
         openFactoryFindForm( this, "" ); // Need to discuss for this param //"NC"
     }
 
-    factoryFindFormGridClickOK ( selectedRow ) {
+    factoryFindFormGridClickOK ( selectedRows ) {
         angular.element( '#factoryQuery' ).modal( 'hide' );
-        this.dataObject.factoryCode = selectedRow[0].factoryCode;
+        this.dataObject.factoryCode = selectedRows[0].factoryCode;
     }
 
     openDepartmentFindForm () {
@@ -190,9 +188,9 @@ class DocumentViewerQueryController extends DocumentViewerController {
         openDepartmentFindForm( this );
     }
 
-    departmentFindFormGridClickOK ( selectedRow ) {
+    departmentFindFormGridClickOK ( selectedRows ) {
         angular.element( '#departmentQuery' ).modal( 'hide' );
-        this.dataObject.departmentNumber = selectedRow[0].contract;
+        this.dataObject.departmentNumber = selectedRows[0].deptNumber;
     }
 
     openAuthorFindForm() {
@@ -302,7 +300,7 @@ class DocumentViewerQueryController extends DocumentViewerController {
             "dmsn":               this.dataObject.dmDocumentNumber ? this.dataObject.dmDocumentNumber : null,
             "documentIdentifier": this.dataObject.identifier ? this.dataObject.identifier : null,
             "docTitle":           this.dataObject.title ? this.dataObject.title : null,
-            "mReferenceDoc":      this.dataObject.referenceDocument ? this.dataObject.referenceDocument : null,
+            "dmReferenceDoc":     this.dataObject.referenceDocument ? this.dataObject.referenceDocument : null,
             "dmTypeCode":         this.dataObject.dmType ? this.dataObject.dmType : null,
             "dmCategory":         this.dataObject.dmCategoryCode ? this.dataObject.dmCategoryCode : null,
             "deptNumber":         this.dataObject.departmentNumber ? this.dataObject.departmentNumber : null,
@@ -322,8 +320,8 @@ class DocumentViewerQueryController extends DocumentViewerController {
             "contract":           this.dataObject.contract ? this.dataObject.contract : null,
             "project":            this.dataObject.project ? this.dataObject.project : null,
             "priorityRating":     this.dataObject.priorityRating ? this.dataObject.priorityRating : null,
-            "isdocSuperseded":    this.dataObject.docSuperseded == true ? 'T' : (this.dataObject.docSuperseded == false ? 'F' : this.dataObject.docSuperseded),
-            "isObsoleteDocument": this.dataObject.showObsoleteDoc == true ? 'T' : (this.dataObject.showObsoleteDoc == false ? 'F' : this.dataObject.showObsoleteDoc),
+            "isDocSuperseded":    this.dataObject.docSuperseded == true ? 'T' : 'F',
+            "isObsoleteDocument": this.dataObject.showObsoleteDoc == true ? 'T' : 'F',
             "isFillInTemplate":   this.dataObject.docUsedAsTemplates == true ? 'T' : (this.dataObject.docUsedAsTemplates == false ? 'F' : this.dataObject.docUsedAsTemplates),
             "partNumber":         this.dataObject.partNumber ? this.dataObject.partNumber : null,
             "supplier":           this.dataObject.supplier ? this.dataObject.supplier : null,
@@ -356,8 +354,8 @@ class DocumentViewerQueryController extends DocumentViewerController {
         this.dataObject.contract = "";
         this.dataObject.project = "";
         this.dataObject.priorityRating = "";
-        this.dataObject.docSuperseded = undefined;
-        this.dataObject.showObsoleteDoc = undefined;
+        this.dataObject.docSuperseded = false;
+        this.dataObject.showObsoleteDoc = false;
         this.dataObject.docUsedAsTemplates = undefined;
         this.dataObject.partNumber = "";
         this.dataObject.supplier = "";
