@@ -3381,23 +3381,33 @@ public class CommonCodeMaintService {
             response.setMessage("DUPLICATE_GT_TYPE");
             return response;
         }
-        List<GtTypeHist> history = gtTypeDAO.getGtTypeHistList(req.getGtype(), businessUnits);
-        if(history != null && history.size() > 0 && isNull(gtType)){
-            //copyProperties(history.get(0), gtType);
-            String[] excluded = {"gtTypePk"};
-            PropertyHelper.copyProperties(history.get(0), gtType, excluded);
-        }
         GtType newgtType = new GtType();
         if(req.isIsNew()) {
-            if(!isNull(gtType)) { 
-                if(!req.isUseHistory()){
+            if (req.isUseHistory() == null) {
+                List<GtTypeHist> history = gtTypeDAO.getGtTypeHistList(req.getGtype(), businessUnits);
+                if (history != null && history.size() > 0 && isNull(gtType)) {
                     response.setMessage("DUPLICATE_GT_TYPE_USE_HISTORY");
                     return response;
+                }
+                copyProperties(req, newgtType);
+            } else {
+                List<GtTypeHist> history = gtTypeDAO.getGtTypeHistList(req.getGtype(), businessUnits);
+                if(history != null && history.size() > 0 && isNull(gtType)){
+                    //copyProperties(history.get(0), gtType);
+                    String[] excluded = {"gtTypePk"};
+                    gtType = new GtType();
+                    GtTypeHist gtTypeHist = history.get(0);
+                    gtType.setGtTypeExt(new GtTypeExt());
+                    copyProperties(gtTypeHist, gtType, excluded);
+                    copyProperties(gtTypeHist.getGtTypeExt(), gtType.getGtTypeExt(), excluded);
+                }
+                if (!req.isUseHistory()) {
+                    copyProperties(req, newgtType);
+                    newgtType.setTypeRev(gtType.getTypeRev() + 1);
                 } else {
                     copyProperties(gtType, newgtType);
+                    newgtType.setTypeRev(newgtType.getTypeRev() + 1);
                 }
-            } else {
-                copyProperties(req, newgtType);
             }
         } else if(!isNull(gtType)) {
             copyProperties(req, newgtType);
@@ -3406,8 +3416,10 @@ public class CommonCodeMaintService {
             response.setMessage("GT_TYPE_NOT_FOUND");
             return response;
         }
-        String[] excluded = {"gtTypePk", "businessUnit", "typeRev", "whoModified"};
-        PropertyHelper.copyProperties(req, newgtType, excluded);
+        if(!req.isUseHistory()) {
+            String[] excluded = {"gtTypePk", "businessUnit", "typeRev", "whoModified"};
+            PropertyHelper.copyProperties(req, newgtType, excluded);
+        }
 
         newgtType.setRevDate(dateUtils.getCurrentDBDate());
         newgtType.setWhoModified(userInfo.getLoginId());
