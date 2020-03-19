@@ -3385,17 +3385,19 @@ public class InterfaceToTipQaDataService {
                             continue;
                         }
 
-                        Integer configExist = null;//  woInfo.get("DOES_CONFIG_EXIST") != null ? ((Integer)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
-                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                            configExist =  woInfo.get("DOES_CONFIG_EXIST") != null ? ((BigDecimal)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
-                        } else {
-                            configExist =  woInfo.get("DOES_CONFIG_EXIST") != null ? ((Number)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
-                        }    
-                        if ( configExist > 0 ) {
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                                    String.format("This serial number <%s> is already part of either an active or inactive Configuration", transTmp.getSerialnum()), logs);
-                            response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
-                            continue;
+                        if (transTmp.getSerialnum() != null) {
+                            Integer configExist = null;//  woInfo.get("DOES_CONFIG_EXIST") != null ? ((Integer)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
+                            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                                configExist = woInfo.get("DOES_CONFIG_EXIST") != null ? ((BigDecimal) woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
+                            } else {
+                                configExist = woInfo.get("DOES_CONFIG_EXIST") != null ? ((Number) woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
+                            }
+                            if (configExist > 0) {
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                        String.format("This serial number <%s> is already part of either an active or inactive Configuration", transTmp.getSerialnum()), logs);
+                                response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
+                                continue;
+                            }
                         }
 
                         Integer bomUpperExist = null;
@@ -6064,8 +6066,10 @@ public class InterfaceToTipQaDataService {
     
     void updateUlRevForExistingLowerLevelBom(Map<String, Boolean> processedLowerBomRecordMap, SnBomUpper snBomUpper, BigDecimal previousUlRev, Map<String, Integer> countMap) {
         List<SnBomLower> snBomLowersFromDb = itemDAO.getBomLower(snBomUpper.getUlsn(), previousUlRev, snBomUpper.getBusinessUnit());
+
         List<SnBomLower> snBomLowers = snBomLowersFromDb.stream().filter(data -> !"N/A".equals(data.getLlRefDesignator())).collect(Collectors.toList());
-        snBomLowers.addAll(snBomLowersFromDb.stream().filter(data -> data.getLlRefDesignator().equals("N/A")).collect(Collectors.toList()));
+        snBomLowers.addAll(snBomLowersFromDb.stream().filter(data -> (("N/A").equals(data.getLlRefDesignator()))).collect(Collectors.toList()));
+
         if (snBomUpper.getUlRev().compareTo(BigDecimal.ONE) == 0) {
             return ;
         }
