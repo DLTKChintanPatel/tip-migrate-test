@@ -40,8 +40,8 @@
                                 <label>{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber" list="pnList"  name="none" autocomplete="off"/>
-                                <datalist id="pnList">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber" list="repairNumberPnList"  name="none" autocomplete="off"/>
+                                <datalist id="repairNumberPnList">
                                     <option ng-repeat="pnData in vm.pnMRU" value="{{pnData}}"></option>
                                 </datalist>
                             </div>

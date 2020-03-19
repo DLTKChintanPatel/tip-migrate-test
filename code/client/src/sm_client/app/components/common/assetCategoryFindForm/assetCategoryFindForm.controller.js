@@ -1,4 +1,4 @@
-// LINT_TAG EAEE95CEB77B2340B408B11DA877F835426DF08407AA789336A56DE5F4C4F8B6
+// LINT_TAG 1FB76B1C55E2AEDC61AD0E90CEEDFD9E5D9A839E0B6746AA26E73D240A9FFDA4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -45,7 +45,7 @@ class AssetCategoryFindFormController {
         this.dataService.getCaCategoryList(params).then(data =>{
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element('#warningMessCaFindForm').modal('show');
+                angular.element('#warningMessAssetCategoryFindForm').modal('show');
             } else {
                 this.caCategoryListGridData = data.data.caCategoryList;
             }

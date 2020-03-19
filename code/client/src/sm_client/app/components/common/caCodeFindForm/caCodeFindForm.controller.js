@@ -1,4 +1,4 @@
-// LINT_TAG F01301DA78632027C48A917F5581D0AB3000204A5A80EC0B2E88CE02782C97CE
+// LINT_TAG 2EB4F245ED228F0B4BC4D670F7C9A78A9A874BB44E68373E9C4B690F0C5E12E0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -80,7 +80,7 @@ class CaCodeFindFormController {
         this.dataService.getCaCodeList(params).then(data =>{
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element('#warningMessCaFindForm').modal('show');
+                angular.element('#warningMessCaCodeFindForm').modal('show');
             } else {
                 this.caCodeListGridData = data.data.caCodeList;
                 document.getElementById('findCaCodeQueryResultTab').click();
