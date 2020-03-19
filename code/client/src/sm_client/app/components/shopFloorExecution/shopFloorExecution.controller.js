@@ -1,4 +1,4 @@
-// LINT_TAG 709023CF0D9A91C386F70E62CD21790D00FB4FD32A38C612792C2BAED8FAC624
+// LINT_TAG 9EBCA5F02F5C6FD6FA5DC34452D377996A4736F910B5AE9C4877171268E58944
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3705,14 +3705,15 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.dataService.woCloseValidation(woParams).then(result => {
                                     $log.info("woCloseValidation: ", result);
                                     let data = result.data;
-                                    if (data.canClose == "Y") {
+                                    if (data.message) {
+                                        this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    } else if (data.canClose == "Y") {
                                         this.workOrderCompleteFunction(params);
                                     } else {
                                         let resultCombined = data.results.join('\n');
-                                        $log.info("woCloseValidation: " + data.message);
-                                        $log.info(resultCombined);
                                         this.domain.messageDialogBoxService.show(resultCombined, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                                            // nothing to do
+                                            $log.info("woCloseValidation: " + data.message);
+                                            $log.info(resultCombined);
                                         });
                                     }
                                 });
@@ -7696,7 +7697,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     checkForTimeLapseWarning(isCompletion, fromClockOn, completeAll) {
-        var deferred = $q.deferred();
+        var deferred = this.$q.defer();
         var params = {
             "businessUnit": this.userData.businessUnit,
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
@@ -7746,7 +7747,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 
-        return deferred.promise();
+        return deferred.promise;
     }
 
     validatePreReleaseMaterial( serialNumberList, completeAll ) {
