@@ -1,4 +1,4 @@
-// LINT_TAG D2AF11CDFFC8352B7151A422798F11D8453D272BF1DDB195BF591029816B4DE1
+// LINT_TAG 23359F65E395A5AAF7500D5999DA6DAF0B7A73EA904016A2E1B0B8A3C2F591C1
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -54,6 +54,7 @@ import com.tiptech.tipqaservices.service.ManufacturingPlanService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.WorkOrderService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -495,9 +496,9 @@ public class ManufacturingPlanController {
                     pushNotificationService.publish(businessUnit, payload);
                 }
             }
-        } catch(Exception e){
+        } catch(Throwable e){
             response = new CreateUpdatePlanApprovalRequestDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage(StringUtils.isBlank(e.getMessage()) ? e.getClass().getName() : e.getMessage());
             logger.error(e.getMessage(), e);
         }
         return response;

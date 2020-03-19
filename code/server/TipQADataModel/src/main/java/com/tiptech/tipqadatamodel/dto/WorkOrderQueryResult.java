@@ -1,4 +1,4 @@
-// LINT_TAG 6CCF9BB294DE8D4852AC908F9114A51447E9915F4BD2DA2BD02793180DD267C8
+// LINT_TAG 215DD14B93FEB05EB989F53E857ECBCE5A8C4DBA5A3351A0C8B7D43E01941A7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,7 +89,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String warehouse;
     private String taskName;
     private String planningGroup;
-    private long changeEventNum;
+    private Long changeEventNum;
 
     @Getter
     @Setter
@@ -119,7 +119,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     
     @Getter
     @Setter
-    private long workOrderRevision;
+    private Long workOrderRevision;
     
     //GItemMaster
     private String proprietary;
@@ -648,12 +648,12 @@ public class WorkOrderQueryResult extends BaseDTO{
         this.woPlanningApprovalType = woPlanningApprovalType;
     }
 
-	public long getChangeEventNum() {
+	public Long getChangeEventNum() {
         return changeEventNum;
     }
 
 
-    public void setChangeEventNum(long changeEventNum) {
+    public void setChangeEventNum(Long changeEventNum) {
         this.changeEventNum = changeEventNum;
     }
 }

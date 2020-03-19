@@ -1,4 +1,4 @@
-// LINT_TAG AA62850AFB9026C1EB39FF2620C3681096C6BDB7FF9F438DAAE121FA5EA446E9
+// LINT_TAG FD74F33A3E398B040857AC40B3E3543124D6815A5A08A9A565A62AEAD6B970FD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1822,10 +1822,7 @@ public class ManufacturingPlanService {
         findWorkOrderReqDto.setExcludeWorkOrderOpSteps(true);
         SFEWorkOrderListResponseDTO findResponse = shopFloorService.findWorkOrderList(findWorkOrderReqDto);
         List<SFEWorkOrderDTO> findWorkList = findResponse.getList();
-        List<String> workOrderStringList = new ArrayList<>();
-        for(SFEWorkOrderDTO findWork: findWorkList) {
-            workOrderStringList.add(findWork.getWorkOrder());
-        }
+        List<String> workOrderStringList = findWorkList.stream().map( e -> e.getWorkOrder()).collect(Collectors.toList());
         if(workOrderStringList.isEmpty()) {
             return workOrderStringList;
         }
