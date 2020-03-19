@@ -291,7 +291,7 @@ class SpecificCriteriaController extends ComponentController {
                 this.domain.headerData.partNumber = rowData[0].partNumber;
             } else if (this.findFormTarget == 'copyCriteria') {
                 this.copyWizQuery.partNumber = rowData[0].partNumber;
-                this.copyWizQuery.partRevision = rowData[0].partRevision;
+                //this.copyWizQuery.partRevision = rowData[0].partRevision;
             } else if (this.findFormTarget == 'newHeader') {
                 this.newHeaderObj.partNumber = rowData[0].partNumber;
                 if (this.domain.ipSetup.ignorePartRev != 'T') {

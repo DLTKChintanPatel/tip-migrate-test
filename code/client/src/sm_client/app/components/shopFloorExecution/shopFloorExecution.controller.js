@@ -7698,7 +7698,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     checkForTimeLapseWarning(isCompletion, fromClockOn, completeAll) {
-        var deferred = $q.deferred();
+        var deferred = this.$q.deferred();
         var params = {
             "businessUnit": this.userData.businessUnit,
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
