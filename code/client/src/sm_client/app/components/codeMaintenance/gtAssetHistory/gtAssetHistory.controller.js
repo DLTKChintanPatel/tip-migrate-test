@@ -1,4 +1,4 @@
-// LINT_TAG EEDFF398E1D6DE45BD211B85243EFC6B4063AEFE0B765C30AD42FDFDA06290EB
+// LINT_TAG E72C240611CB5D66E25BB4FA9D2D002DE695FD47C8708E91E48F5F73FFDA450
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -299,12 +299,12 @@ class gtAssetHistoryController extends CodeMaintenanceController {
     }
 
     openWorkCenterFindForm() {
-        angular.element( '#workCenterQuery' ).modal( 'show' );
+        angular.element( '#workCenterFormQuery' ).modal( 'show' );
         openWorkCenterFindForm(this);
     }
 
     workCenterFindFormGridClickOK(row) {
-        angular.element( '#workCenterQuery' ).modal( 'hide' );
+        angular.element( '#workCenterFormQuery' ).modal( 'hide' );
         if (row && row.length > 0 && !this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
             this.record.workCenter = row[0].workCenter;
         }

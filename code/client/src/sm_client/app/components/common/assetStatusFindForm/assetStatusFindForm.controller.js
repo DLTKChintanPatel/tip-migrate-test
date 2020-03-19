@@ -1,4 +1,4 @@
-// LINT_TAG 6198B98430253ED9C5EDEB64C8D30E07E00B75D5AAE45F5EBD6DBF61066BE0D4
+// LINT_TAG B9F03D1594A190B53FF5EE69FE5DDE91ED85912D9557B25DDBEA666380904F67
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -49,7 +49,7 @@ class AssetStatusFindFormController {
         this.dataService.listAssetStatus(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element('#warningMessCaFindForm').modal('show');
+                angular.element('#warningMessAssetStatusFindForm').modal('show');
             }
             else {
                 this.AssetStatusListGridData = data.data.AssetStatusList;

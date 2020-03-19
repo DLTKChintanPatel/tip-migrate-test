@@ -1,4 +1,4 @@
-// LINT_TAG 6CB28D92A824AB66C48DFCBDA557B944A0ED80F33FD70491ECA0B869F030A1A2
+// LINT_TAG 2420F3B0CFF783D906FE9A17FBAA677F48620D494452D1FFD365F38C49373F82
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -489,34 +489,33 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             "businessUnit":       this.businessUnit,
             "approvalList":       this.selectedRowDataList
         };
-        this.mdManufacturingPlanApprovalService.createUpdatePlanApprovals(params)
-            .then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    let approved = false;
-                    if (data.approvalList && data.approvalList.length) {
-                        data.approvalList.forEach(approval => {
-                            if (approval.planItem == this.planItem &&
-                                approval.itemValue == this.itemValue &&
-                                approval.planApprovalStatus == "APPROVED") {
-                                if (data.workOrderList && data.workOrderList.length) {
-                                    let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
-                                    message = message.replace("%1%", data.workOrderList.join(','));
-                                    this.showWarningMessage(message).then(res => {
-                                        if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                                            this.refreshParentData();
-                                        }
-                                    });
-                                } else {
-                                    this.refreshParentData();
-                                }
+        this.mdManufacturingPlanApprovalService.createUpdatePlanApprovals(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                // let approved = false;
+                if (data.approvalList && data.approvalList.length) {
+                    data.approvalList.forEach(approval => {
+                        if (approval.planItem == this.planItem &&
+                            approval.itemValue == this.itemValue &&
+                            approval.planApprovalStatus == "APPROVED") {
+                            if (data.workOrderList && data.workOrderList.length) {
+                                let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
+                                message = message.replace("%1%", data.workOrderList.join(','));
+                                this.showWarningMessage(message).then(res => {
+                                    if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                        this.refreshParentData();
+                                    }
+                                });
+                            } else {
+                                this.refreshParentData();
                             }
-                        });
-                    }
-                    this.loadGAApprovalsGrid();
+                        }
+                    });
                 }
-            });
+                this.loadGAApprovalsGrid();
+            }
+        });
     }
 
     apprModelClear() {

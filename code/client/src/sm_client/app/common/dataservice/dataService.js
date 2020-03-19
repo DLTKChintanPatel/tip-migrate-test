@@ -7575,6 +7575,10 @@ class DataService {
         return this.doPut('cm/updateSaveGtType', params);
     }
 
+    deleteGtType(params) {
+        return this.doPut('cm/deleteGtTypeRecord', params);
+    }
+
     getGageRrQueryResult(params) {
         return this.doPut('/gt/getGageRrAnalysisQueryResult', params);
     }

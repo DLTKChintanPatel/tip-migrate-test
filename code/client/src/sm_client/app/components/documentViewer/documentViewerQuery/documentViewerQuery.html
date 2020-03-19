@@ -9,7 +9,7 @@
             </div>
             <div class="col-sm-12 col-md-3 col-lg-2">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearAllFields()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.queryApply(vm.vari[0])">{{vm.vari[0].APPLY}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.queryApply(vm.vari[0])">{{vm.vari[0].OK}}</button>
             </div>
 
         </div>
@@ -20,9 +20,9 @@
                 <label for="identifier">{{vm.vari[0].IDENTIFIER}}</label>
                 <input class="form-control   input-sm" ng-model="vm.dataObject.identifier">
                 <label for="title">{{vm.vari[0].TITLE}}</label>
-                <input class="form-control   input-sm" ng-model="vm.dataObject.title" capitalize="true">
+                <input class="form-control   input-sm" ng-model="vm.dataObject.title">
                 <label for="referenceDocument">{{vm.vari[0].REFERENCE_DOCUMENT}}</label>
-                <input class="form-control   input-sm" ng-model="vm.dataObject.referenceDocument" capitalize="true">
+                <input class="form-control   input-sm" ng-model="vm.dataObject.referenceDocument">
                 <div class="has-feedback">
                     <label for="dmType">{{vm.vari[0].DM_TYPE}}</label>
                     <input class="form-control   input-sm" ng-model="vm.dataObject.dmType" capitalize="true"><span ng-click="vm.openDmTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -41,11 +41,11 @@
                 </div>
                 <div class="has-feedback">
                     <label for="author">{{vm.vari[0].AUTHOR}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.author" capitalize="true"><span ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.author"><span ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>    
                 <div class="has-feedback">
                     <label for="owner">{{vm.vari[0].OWNER}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.owner" capitalize="true"><span ng-click="vm.openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.owner"><span ng-click="vm.openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>    
                 <label for="dateCreatedFrom">{{vm.vari[0].DATE_CREATED_FROM}}</label>
                 <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.dateCreatedFrom" >
@@ -89,13 +89,13 @@
                 <input class="form-control   input-sm" ng-model="vm.dataObject.priorityRating" capitalize="true">
                 <div class="has-feedback">
                     <label for="assignedTo">{{vm.vari[0].ASSIGNED_TO}}</label>
-                    <input class="form-control   input-sm" id="assignedTo" ng-model="vm.dataObject.assignedTo" capitalize="true"><span ng-click="vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" id="assignedTo" ng-model="vm.dataObject.assignedTo"><span ng-click="vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div style="margin-top: 10px;">
-                    <div id="docSuperseded" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: { disabled: 'vm.dmPwadmin.alwSupersededDocPrint == \'F\''}}" ng-model="vm.dataObject.docSuperseded"></div><label style="margin-left:5px;">{{vm.vari[0].SHOW_SUPERSEDED_DOC}}</label>
+                    <input id="docSuperseded" type="checkbox" ng-disabled="vm.dmPwadmin.alwSupersededDocPrint == 'F'" ng-model="vm.dataObject.docSuperseded"></input><label style="margin-left:5px;">{{vm.vari[0].SHOW_SUPERSEDED_DOC}}</label>
                 </div>
                 <div style="margin-top: 10px;">
-                    <div id="showObsoleteDoc" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: { disabled: 'vm.dmPwadmin.alwObsoleteDocPrint == \'F\''}}" ng-model="vm.dataObject.showObsoleteDoc"></div><label style="margin-left:5px;">{{vm.vari[0].SHOW_OBSOLETE_DOC}}</label>
+                    <input id="showObsoleteDoc" type="checkbox" ng-disabled="vm.dmPwadmin.alwObsoleteDocPrint == 'F'" ng-model="vm.dataObject.showObsoleteDoc"></input><label style="margin-left:5px;">{{vm.vari[0].SHOW_OBSOLETE_DOC}}</label>
                 </div>
                 <div style="margin-top: 10px;">
                     <div id="docUsedAsTemplates" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.dataObject.docUsedAsTemplates"></div><label style="margin-left:5px;">{{vm.vari[0].SHOW_DOC_USED_AS_TEMPLATES}}</label>
@@ -116,9 +116,9 @@
                     <label style="font-size:1.3em;">{{vm.vari[0].SHOW_PARENTS}}</label>
                     <hr class="sqm-hr"> 
                 </div>
-                <div style="margin-top: 10px;">
+                <!-- <div style="margin-top: 10px;">
                     <div id="showWhereUsed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.dataObject.showWhereUsed"></div><label style="margin-left:5px;">{{vm.vari[0].SHOW_WHERE_USED}}</label>
-                </div>
+                </div> -->
                 <div style="margin-top: 10px;">
                     <div id="parentDoc" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.dataObject.parentDoc"></div><label style="margin-left:5px;">{{vm.vari[0].PARENT_DOC}}</label>
                 </div>

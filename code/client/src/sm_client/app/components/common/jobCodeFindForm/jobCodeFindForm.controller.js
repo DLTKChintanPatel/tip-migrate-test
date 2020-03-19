@@ -1,4 +1,4 @@
-// LINT_TAG 2D6B3C4B7F61836CD530FC0ED90FC218713F3AC48484314145EC0435B377044A
+// LINT_TAG F4CE95FF00F8EC83D9CB6FFB99AA72CB0FF2549913F9F3A776E2113CB9A124F6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,7 +31,7 @@ class JobCodeFindFormController {
     }
 
     findJobCodeCodes() {
-        angular.element('#fndDeptListTab').trigger('click');
+        angular.element('#findJobCodeListTab').trigger('click');
         this.jobCodeListGridData = [];
         let params = {
             "jobCode":      this.findForm.jobCodeNumber ? this.findForm.jobCodeNumber : null,

@@ -173,29 +173,24 @@ class GTTypeController extends ComponentController {
     }
 
     deleteGTType() {
-        // this.dmscope.$broadcast('DELETE_NC_TYPE');
         let params = {
             "businessUnit": this.domain.gtType.businessUnit,
-            "typeCode":     this.domain.gtType.typeCode,
+            "gtype":     this.domain.currentSelectedRecord.gtype,
         };
-        this.dataService.deleteGTType(params).then(data =>{
+        this.dataService.deleteGtType(params).then(data =>{
             if (data.data.message) {
-                if (data.data.message == "NC_TYPE_NOT_FOUND") {
+                if (data.data.message == "CANNOT_DELETE_GT_TYPE") {
                     this.warningMessage = this.vari[0][data.data.message];
-                } else if (data.data.message.includes("NC_TYPE:")) {
-                    this.warningMessage = this.vari[0].NC_TYPE_IS_CHILD_DOC_TYPE;
-                    this.warningMessage = this.warningMessage.replace( "%1%", data.data.message );
-                    this.warningMessage = this.warningMessage.replace( "NC_TYPE:", "" );
                 } else {
                     this.warningMessage = data.data.message;
                 }
                 angular.element("#parentWarningMess").modal("show");
                 this.preventWarningMessageClickOk = null;
             } else {
-                if ( this.domain.gtTypeListGridData && this.domain.gtTypeListGridData.length > 0 ) {
-                    let rowIndex = this.domain.gtTypeListGridData.indexOf( this.domain.gtType );
+                if ( this.domain.gttypelistGridData && this.domain.gttypelistGridData.length > 0 ) {
+                    let rowIndex = this.domain.gttypelistGridData.indexOf( this.domain.currentSelectedRecord.gtype );
                     if ( rowIndex > -1 ) {
-                        this.domain.gtTypeListGridData.splice( rowIndex, 1 );
+                        this.domain.gttypelistGridData.splice( rowIndex, 1 );
                     }
                     this.domain.gtType = null;
                     this.$state.go( 'app.gttype.gttypelist', {}, { "reload": 'app.gttype.gttypelist' });

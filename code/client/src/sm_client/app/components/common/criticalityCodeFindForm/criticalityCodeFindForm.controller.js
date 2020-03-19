@@ -1,4 +1,4 @@
-// LINT_TAG 775F020E37EB49809A06345482C11A66A5D55DE1B686F0812DFDF770020F1D8C
+// LINT_TAG CB415CF3EE07CC647337E605A98152882E1F27B82B51353EB5645084A4AE1793
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -190,7 +190,7 @@ class CriticalityCodeFindFormController {
 }
 
 export function openCriticalityCodeFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#findlogQuery').trigger('click');
+    angular.element('#findCritQuery').trigger('click');
     parentScope = pageScope;
 
     if (selectionModeMultiple) {

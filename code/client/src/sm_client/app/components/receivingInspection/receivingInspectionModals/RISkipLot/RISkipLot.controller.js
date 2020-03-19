@@ -1,4 +1,4 @@
-// LINT_TAG A94D061E7C684C34973171E546800DAE71CE2B17784E4A4EFDC2E9FD1DD5C95
+// LINT_TAG BB2F22F9BAD8A83D74C1E94C53C747F92F9EF5A5E9DE641FC145248DB1C5719C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -294,7 +294,11 @@ class RISkipLotController extends ReceivingInspectionController {
 
     clickSkip() {
         let params = {};
-        params.lotResultText = this.resultText ? this.resultText.trim() : "";
+        params.inspectorMemoText = this.resultText ? this.resultText.trim() : "";
+        params.inspectorMemoChanged = false;
+        if (params.inspectorMemoText != "") {
+            params.inspectorMemoChanged = true;
+        }
         params.attachmentGrp = this.attachmentGrp;
         params.printLabels = this.misc.labelPrint;
         // Added Server side validation to be consiatant with validation on other places in RI
