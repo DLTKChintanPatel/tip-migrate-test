@@ -1,4 +1,4 @@
-// LINT_TAG FDD4FBBA252E7273ECECF64E4B8D96A48FBF89E88149F1538F1DDD1AD62A1399
+// LINT_TAG FFD45209CF7672D38098F8808C72BFB03137CB9E95EB044EF1058A634A4A2B3A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5854,6 +5854,7 @@ class NcIdentificationController extends NonconformanceController {
         };
 
         this.dataService.findSerialAssignList(params).then(data => {
+            $log.info("findSerialAssignList: ", data);
             if (data.data.message) {
                 this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                 angular.element('#warningMessNcIdent').modal('show');
