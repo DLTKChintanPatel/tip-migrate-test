@@ -8,7 +8,7 @@
                     </div>
                     <div class="col-sm-9 col-md-9">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.allowBuAccessValue"></div>
-                        <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}">{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}</label>
+                        <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Allow_Access_to_Current_Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}</label>
                     </div>
                 </div>
             </div>
@@ -18,13 +18,13 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.currentBusinessUnitAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{vm.vari[0].AUDIT_TRAIL}}</button>
         </div>
         <div class="col-sm-1 col-md-1 text-right">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
         </div>
         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.revisedBy" readonly name="none" autocomplete="off">
         </div>
         <div class="col-sm-1 col-md-1 text-right">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
         </div>
         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.dateRevisedText" readonly name="none" autocomplete="off">

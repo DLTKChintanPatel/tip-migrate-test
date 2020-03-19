@@ -171,13 +171,13 @@
             <div class="row">
                 <div class="col-md-6">
                     <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                        <label class="wrap-label equal-margin">{{
+                        <label class="wrap-label equal-margin" ng-mouseenter="vm.openHelpInfo('Reason_Code_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{
                             vm.vari[0].REASON_CODE
                             }}</label>
                         <div class="row">
                             <div class="col-md-6 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label>{{vm.vari[0].SCRAP_REASON_CODE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Reason_Code_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SCRAP_REASON_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.reasonCdScrap"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='6'  name="none" autocomplete="off"/>
                                 </div>
@@ -186,7 +186,7 @@
                         <div class="row">
                             <div class="col-md-6 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label>{{vm.vari[0].REJECT_RTV_REASON_CODE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Reason_Code_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REJECT_RTV_REASON_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.reasonCdReject"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='6'  name="none" autocomplete="off"/>
                                 </div>
@@ -195,7 +195,7 @@
                         <div class="row">
                             <div class="col-md-6 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label>{{vm.vari[0].DIT_REASON_CODE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Reason_Code_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DIT_REASON_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.reasonCdDestroy"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='6'  name="none" autocomplete="off"/>
                                 </div>
@@ -205,13 +205,13 @@
                 </div>
                 <div class="col-md-6" ng-hide="vm.shouldHideItem('costpointQCInspection')">
                     <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                        <label class="wrap-label equal-margin">{{
+                        <label class="wrap-label equal-margin" ng-mouseenter="vm.openHelpInfo('Costpoint_QC_Inspection_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{
                             vm.vari[0].COSTPOINT_QC_INSPECTION
                             }}</label>
                         <div class="row">
                             <div class="col-md-6 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label>{{vm.vari[0].PREPEND_VALUE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Costpoint_QC_Inspection_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREPEND_VALUE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.costpointPrepend"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='4'  name="none" autocomplete="off"/>
                                 </div>

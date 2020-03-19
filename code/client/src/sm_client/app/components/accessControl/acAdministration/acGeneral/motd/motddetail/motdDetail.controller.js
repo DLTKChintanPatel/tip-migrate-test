@@ -15,9 +15,8 @@ class MotdDetailController extends MotdController {
         this.timeout = $timeout;
         this.getCaPwadmin();
         this.getNcPwadmin();
+        this.getAllGtPwadminList();
         let self = this;
-        this.changeRecordTo(this.domain.selectedRow);
-        this.toggledCheck = true;
 
         $scope.$on('MOTD_RECORD_CHANGED', function (event, arg) {
             self.changeRecordTo(self.domain.selectedRow);
@@ -74,12 +73,30 @@ class MotdDetailController extends MotdController {
         });
     }
 
+    getAllGtPwadminList() {
+        let params = {
+            "businessUnit":      this.userData.businessUnit,
+            "securityGroupList": this.userData.securityGroups
+        };
+        this.motdDetailService.getAllGtPwadminList(params).then(data => {
+            if (data.message) {
+                let warningMessage = this.vari[0][data.message] || data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.isGtMotdEnabled = data.gtMotdEnabled;
+            }
+            this.changeRecordTo(this.domain.selectedRow);
+            this.toggledCheck = true;
+        });
+    }
+
     changeRecordTo(record) {
         this.timeout(() => {
             record.expireDate = this.frmtDateToDate(record.expireDate);
             this.record = angular.copy(record);
             this.record.isScreenReadOnly = this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly;
             this.loadMotdMemo(this.record.motdMtsn);
+            this.recordIsReadOnly = (this.record.appliesToGt == "T" || this.record.appliesToGt == true) && !this.isGtMotdEnabled;
             this.initializeAttachmentBar();
         }, 0);
     }
@@ -95,7 +112,7 @@ class MotdDetailController extends MotdController {
 
     initializeAttachmentBar() {
         this.motdAttachmentSettings = {
-            "isViewOnly":          this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly,
+            "isViewOnly":          this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly || this.recordIsReadOnly,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -261,7 +278,7 @@ class MotdDetailController extends MotdController {
         };
         editorConfig.bindingOptions = {
             "value":    'vm.record.motdCommentText',
-            "readOnly": 'vm.record.isScreenReadOnly',
+            "readOnly": 'vm.record.isScreenReadOnly || vm.recordIsReadOnly',
             "disabled": 'false'
         };
         return editorConfig;
