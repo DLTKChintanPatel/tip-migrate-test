@@ -1,4 +1,4 @@
-// LINT_TAG ABD7F4E05C15728E91A362799F9ACB2917045825217706592FBBE3A570EFD0C2
+// LINT_TAG D13B8BC6B1FFEEF01EF727E8F4231CCD84DB8C77B209A52B445C3C7ACFB319C4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -41,11 +41,11 @@ class NcTaskPlanController extends NonconformanceController {
         this.currentNumber = $stateParams.currentNumber;
         let self = this;
         if ( this.vari ) {
-            this.activate( self );
+            this.checkLoginEdit();
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
-                self.activate( self );
+                self.checkLoginEdit();
             } );
         }
 
@@ -82,6 +82,34 @@ class NcTaskPlanController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_CHANGED', () => {
             self.cancelAndNavBack();
         } );
+    }
+
+    checkLoginEdit() {
+        if (this.ncDomainData.ncTypeObject.restrictTaskComplete == 'T') {
+            let params = {
+                "loginid":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.ncDomainData.ncRecord.ncWhoResp,
+                "moduleName":         "NC",
+                "moduleSn":           this.ncDomainData.ncRecord.ncsn,
+            };
+            this.ncTaskPlanService.validateApprovedGrp( params )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                    } else {
+                        if ( data.isValid == false ) {
+                            this.recordIsViewOnly = true;
+                            this.gridCanEdit = !this.recordIsViewOnly;
+                        }
+                        this.activate();
+                    }
+                } );
+        } else {
+            this.activate();
+        }
     }
 
     activate () {

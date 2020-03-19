@@ -1,4 +1,4 @@
-// LINT_TAG 35CAC7CB81D7C99C6649458A1E7B0E6FC24592B1609770C3F32ECCD05DE541C
+// LINT_TAG 251D0DF1E1352088C6304EDADD87B24B9A5F83679D3CF0E034E60CC95670254D
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,10 @@ class ncTaskPlanService {
     constructor(dataService) {
         this.dataService = dataService;
         this.memoTextCache = {};
+    }
+
+    validateApprovedGrp(param) {
+        return this.dataService.validateApprovedGrp(param).then(result => result.data);
     }
 
     // caTaskPlanGridData(request) {

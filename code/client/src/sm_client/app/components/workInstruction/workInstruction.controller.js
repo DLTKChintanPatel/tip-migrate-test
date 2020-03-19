@@ -1,4 +1,4 @@
-// LINT_TAG 19ABF3476E7EB4968D04560CCFA69E5F5B7447B83D2D27703E3ECA5DEAB6290
+// LINT_TAG AE93307B74CEB14A3A3F7416B34C811DDD56F370B75D81A745EF286DB81B833F
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -666,10 +666,16 @@ class WorkInstructionController extends ComponentController {
         //     });
         //     return;
         // }
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
+        if (this.travelerReportSelectedSteps && this.travelerReportSelectedSteps.length > 0) {
+            let form = this.constructDownloadForm();
+            form.submit();
+            document.body.removeChild( form );
+            angular.element('#travelerReportModal').modal('hide');
+            return;
+        } else {
+            let warningMessage = this.vari[0].SELECT_STEPS_TO_INCLUDE_IN_TRAVELER_REPORT;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     cancelTravelerReport() {
