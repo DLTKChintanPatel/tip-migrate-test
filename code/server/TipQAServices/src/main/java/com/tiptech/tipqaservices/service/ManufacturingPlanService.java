@@ -1,8 +1,7 @@
-// LINT_TAG AA62850AFB9026C1EB39FF2620C3681096C6BDB7FF9F438DAAE121FA5EA446E9
+// LINT_TAG 4A35378CE31152408F3EBEAE30D888E0B412D0E60570A3DADB78BCEB2F5F79F5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
-import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
@@ -12,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.GdProjectToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GdProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.GdProjectToLogin;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -50,16 +51,15 @@ import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
@@ -84,7 +84,6 @@ import com.tiptech.tipqaservices.dto.GdProgramToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GdProjectToLoginListRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProjectToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
-import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteCodeByPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanResponseDTO;
@@ -94,6 +93,7 @@ import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanListResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanReportApprovalDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanReportRouteDataDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -114,23 +114,6 @@ import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
-import java.io.File;
-import java.io.IOException;
-import java.security.InvalidParameterException;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import static java.util.Objects.isNull;
-import java.util.Set;
-import java.util.stream.Collectors;
-import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -143,6 +126,26 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import javax.servlet.ServletContext;
+import java.io.File;
+import java.io.IOException;
+import java.security.InvalidParameterException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Service(value = "ManufacturingPlanService")
 @Scope("singleton")
@@ -1417,21 +1420,24 @@ public class ManufacturingPlanService {
             //RouteCode
             
             //Specific Instruction
-            List<SnSpecInstructions> specificInstructionToInactive = gRouteCodeDAO.getSnSpecInstructionByPlan(
+            List<SnSpecInstructions> specificInstructionToDelete = gRouteCodeDAO.getSnSpecInstructionByPlan(
                     businessUnitList,
                     manufacturingPlanToCancel.getPlanNumber(),
                     manufacturingPlanToCancel.getPlanRevision());
             
-            if(specificInstructionToInactive != null && specificInstructionToInactive.size() > 0) {
-                specificInstructionToInactive = specificInstructionToInactive.stream()
-                        .map(item -> {
-                            item.setRStatus("I");
-                            return item;
-                        })
-                        .collect(Collectors.toList());
-                objectsToSaveOrUpdate.addAll(specificInstructionToInactive);
+            if(specificInstructionToDelete != null && specificInstructionToDelete.size() > 0) {
+                objectsToDelete.addAll(specificInstructionToDelete);
             }
-            
+
+            //Specific Instruction
+            List<SnSpecInstructionsExt> specificInstructionExtToDelete = gRouteCodeDAO.getSnSpecInstructionExtByPlan(
+                    businessUnitList,
+                    manufacturingPlanToCancel.getPlanNumber(),
+                    manufacturingPlanToCancel.getPlanRevision());
+
+            if(specificInstructionExtToDelete != null && specificInstructionExtToDelete.size() > 0) {
+                objectsToDelete.addAll(specificInstructionExtToDelete);
+            }
             
             if(previousApprovedManufacturingPlan != null) {
                 List<SnSpecInstructions> specificInstructionToActivate = shopFloorDAO.getSpecificInstructionsByPlan(
@@ -1822,10 +1828,7 @@ public class ManufacturingPlanService {
         findWorkOrderReqDto.setExcludeWorkOrderOpSteps(true);
         SFEWorkOrderListResponseDTO findResponse = shopFloorService.findWorkOrderList(findWorkOrderReqDto);
         List<SFEWorkOrderDTO> findWorkList = findResponse.getList();
-        List<String> workOrderStringList = new ArrayList<>();
-        for(SFEWorkOrderDTO findWork: findWorkList) {
-            workOrderStringList.add(findWork.getWorkOrder());
-        }
+        List<String> workOrderStringList = findWorkList.stream().map( e -> e.getWorkOrder()).collect(Collectors.toList());
         if(workOrderStringList.isEmpty()) {
             return workOrderStringList;
         }

@@ -1532,6 +1532,16 @@ public class GtMasterDAO extends BaseDAO {
         List<GtMaster> gtMaster = cr.list();
         return gtMaster;
      }
+
+    public List<GtMaster> getGtMasterByGType(String gtype, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtMaster.class);
+        cr.add(Restrictions.eq("gtype", gtype));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GtMaster> gtMaster = cr.list();
+        return gtMaster;
+    }
     
      public long getPassQuantity(String toolNum, String agentOptionsBusinessUnit){
         StringBuilder sql = new StringBuilder(256);

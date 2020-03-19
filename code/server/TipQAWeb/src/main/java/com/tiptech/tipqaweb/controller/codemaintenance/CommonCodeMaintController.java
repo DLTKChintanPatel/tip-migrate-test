@@ -2342,6 +2342,23 @@ public class CommonCodeMaintController {
         return response;
     }
 
+    @RequestMapping(value = "/cm/deleteGtTypeRecord", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO deleteGtTypeRecord(@RequestBody GtTypeRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.deleteGtTypeRecord(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/cm/getCommonCalibrationHist", method = RequestMethod.PUT)
     public GtCommCritHistResponseListDTO getCommonCalibrationHist(@RequestBody GtCommCritHistRequestDTO req) {
         GtCommCritHistResponseListDTO response = null;

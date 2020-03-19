@@ -1,4 +1,4 @@
-// LINT_TAG 7E7A96B79519612CE12CD0A19F72A9D95047B8AE652DA23B8CD79ECB2500CF8
+// LINT_TAG 5261603CAE76DAA8CB5A6C9A0BD1267EC49085AEB516EC3BB47D1D7F5CD8D824
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1791,8 +1791,8 @@ public class WorkOrderDAO extends BaseDAO {
             record.setWoPlanningApprovalType((String) element[62]);
             record.setTaskName((String) element[63]);
             record.setPlanningGroup((String) element[64]);
-			record.setWorkOrderRevision((element[65] != null) ? ((Number) element[65]).longValue() : 0L);
-			record.setChangeEventNum((element[66] != null) ? ((BigDecimal) element[66]).longValue() : 0);
+			record.setWorkOrderRevision((element[65] != null) ? ((BigDecimal) element[65]).longValue() : 0L);
+			record.setChangeEventNum((element[66] != null) ? ((BigDecimal) element[66]).longValue() : 0L);
 			response.add(record);
         }
         return response;
@@ -1971,30 +1971,50 @@ public class WorkOrderDAO extends BaseDAO {
 
         StringBuilder sb = new StringBuilder(2048);
       
-        sb.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.*, G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE \n");
-        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
-        sb.append(" LEFT JOIN G_WORK_ORDERS ");
-        sb.append(" ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
-        sb.append(" LEFT JOIN G_OPERATION ");
-        sb.append(" ON G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION.OPERATION_CODE ");
-        sb.append(" AND G_OPERATION.BUSINESS_UNIT IN (:businessUnitList) ");
-        sb.append(" LEFT JOIN G_OPERATION_HIST \n ");
-        sb.append(" ON     (G_OPERATION.G_OPERATION_PK = \n ");
-        sb.append(" G_OPERATION_HIST.G_OPERATION_PK) \n ");
-        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = \n ");
-        sb.append(" G_OPERATION_HIST.REVISION) \n ");
-        sb.append(" LEFT JOIN G_OPERATION_EXT ON (G_OPERATION.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_EXT.REVISION)\n");
-        sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
-        sb.append(" (  SELECT MAX (STEP_SN) \n ");
-        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
-        sb.append(" WHERE     WORK_ORDER = :workOrder \n ");
-        sb.append(" AND BUSINESS_UNIT = :businessUnit \n ");
-        sb.append(" AND ROUTE_REV <= :routeRev \n ");
-        sb.append(" GROUP BY GROUP_ID) \n ");
-        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
-        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
-        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
-        sb.append(" AND ( ");
+        sb.append("SELECT DISTINCT ");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, G_WORK_ORDER_OPERATION_STEPS.STEP_SN, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.GROUP_ID, G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.ALT_OPERATION, G_WORK_ORDER_OPERATION_STEPS.OPERATION_HOURS, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT, G_WORK_ORDER_OPERATION_STEPS.WORK_CENTER, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS, G_WORK_ORDER_OPERATION_STEPS.DEPT_CODE, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.REWORK_TYPE, G_WORK_ORDER_OPERATION_STEPS.PROCESS_CODE, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.TOOL_NUM, G_WORK_ORDER_OPERATION_STEPS.PRIORITY_OVERRIDE_TYPE, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.SKILL_LEVEL, G_WORK_ORDER_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC, G_WORK_ORDER_OPERATION_STEPS.R_STATUS, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.WHO_MODIFIED_STEP, G_WORK_ORDER_OPERATION_STEPS.DATE_MODIFIED_STEP, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_MRP_TYPE, G_WORK_ORDER_OPERATION_STEPS.HOST_ORGANIZATION, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_LAST_IMPORT_DATE, G_WORK_ORDER_OPERATION_STEPS.HOST_ITEMID, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, G_WORK_ORDER_OPERATION_STEPS.FROM_HOST, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.REWORK_STEP, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_MTSN, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_ATTACHMENT_GRP, G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_INSPECTION, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_MANUFACTURING, G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_OSP, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_ACCEPTED, G_WORK_ORDER_OPERATION_STEPS.QTY_SCRAP, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_NCR, G_WORK_ORDER_OPERATION_STEPS.QTY_MFG, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK, G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER, G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS, G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM, \n");
+        sb.append("G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE \n");
+        sb.append("FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append("LEFT JOIN G_WORK_ORDERS ");
+        sb.append("ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sb.append("LEFT JOIN G_OPERATION ");
+        sb.append("ON G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION.OPERATION_CODE ");
+        sb.append("AND G_OPERATION.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sb.append("LEFT JOIN G_OPERATION_HIST ");
+        sb.append("ON (G_OPERATION.G_OPERATION_PK = G_OPERATION_HIST.G_OPERATION_PK) ");
+        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_HIST.REVISION) \n ");
+        sb.append("LEFT JOIN G_OPERATION_EXT ON (G_OPERATION.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) \n");
+        sb.append("WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
+        sb.append("   (SELECT MAX (STEP_SN) \n ");
+        sb.append("    FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append("    WHERE     WORK_ORDER = :workOrder \n ");
+        sb.append("    AND BUSINESS_UNIT = :businessUnit \n ");
+        sb.append("    AND ROUTE_REV <= :routeRev \n ");
+        sb.append("    GROUP BY GROUP_ID) \n ");
+        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
+        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
+        sb.append("AND ( ");
         sb.append(" (G_WORK_ORDERS.PLAN_NUMBER = 0 AND G_OPERATION.PLAN_NUMBER = 0 ) ");
         sb.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
         sb.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");

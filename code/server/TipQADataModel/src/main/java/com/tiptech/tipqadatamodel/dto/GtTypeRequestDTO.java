@@ -140,7 +140,7 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
      private String certReportText;
      private boolean certReportTextEdited;
      
-     private boolean useHistory;
+     private Boolean useHistory;
      private GtTypeExt gtTypeExt;
 
     public String getCcPrimaryLocationContact() {
@@ -175,11 +175,11 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
         this.gtTypePk = gtTypePk;
     }
 
-    public boolean isUseHistory() {
+    public Boolean isUseHistory() {
         return useHistory;
     }
 
-    public void setUseHistory(boolean useHistory) {
+    public void setUseHistory(Boolean useHistory) {
         this.useHistory = useHistory;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4749EAB746FEEA192552FEE24E86FEF7FB6CAED338622DC70F5DD32219EBF3F2
+// LINT_TAG 66F76A6028DE948493FB2EAE95D82833F108D3D508060E91C676F561F1AF8F4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,11 +36,11 @@ public class DMDocumentQueryRequestDTO {
     private String factoryCode;
     private String location;
     private String programCode;
-    //Keyword
+    private String keyword;
     private String contract;
     private String project;
     private String priorityRating;
-    private String isdocSuperseded;
+    private String isDocSuperseded;
     private String isObsoleteDocument;
     private String isFillInTemplate;
     private String partNumber;
@@ -246,12 +246,12 @@ public class DMDocumentQueryRequestDTO {
         this.priorityRating = priorityRating;
     }
 
-    public String getIsdocSuperseded() {
-        return isdocSuperseded;
+    public String getIsDocSuperseded() {
+        return isDocSuperseded;
     }
 
-    public void setIsdocSuperseded(String isdocSuperseded) {
-        this.isdocSuperseded = isdocSuperseded;
+    public void setIsDocSuperseded(String isDocSuperseded) {
+        this.isDocSuperseded = isDocSuperseded;
     }
 
     public String getIsFillInTemplate() {
@@ -341,5 +341,12 @@ public class DMDocumentQueryRequestDTO {
         
         return result;
     }
-    
+
+    public String getKeyword() {
+        return keyword;
+    }
+
+    public void setKeyword(String keyword) {
+        this.keyword = keyword;
+    }
 }

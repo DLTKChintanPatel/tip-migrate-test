@@ -1,4 +1,4 @@
-// LINT_TAG 7FA43BD586F2EE9DBF40A2DF526527A0373B3DE1AE833A15135444DCEE3AA75A
+// LINT_TAG B75D82F5B06480BDBB55696DA423FEA6D99DBB150F6D9E56309A200379E07D9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
@@ -18,9 +19,6 @@ import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -33,6 +31,11 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -1076,7 +1079,28 @@ public class GRouteCodeDAO extends BaseDAO{
         instructionList = query.list();
         return instructionList;
     }
-    
+
+    public List<SnSpecInstructionsExt> getSnSpecInstructionExtByPlan(List<String> businessUnitList, Long planNumber, Long planRevision){
+        List<SnSpecInstructionsExt> instructionList = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT C.*\n"
+                + " FROM SN_SPEC_INSTRUCTIONS A "
+                + " INNER JOIN SN_SPEC_INSTRUCTIONS_EXT C "
+                + " ON A.SN_SPEC_INSTRUCTIONS_PK = C.SN_SPEC_INSTRUCTIONS_PK ");
+
+        sb.append(" WHERE C.PLAN_NUMBER = :planNumber ");
+        sb.append(" AND A.R_STATUS = 'A' ");
+        sb.append(" AND C.PLAN_REVISION = :planRevision ");
+        sb.append(" AND A.BUSINESS_UNIT IN (:businessUnitList) ");
+        SQLQuery query = session.createSQLQuery(sb.toString()).addEntity(SnSpecInstructionsExt.class);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        instructionList = query.list();
+        return instructionList;
+    }
+
     public List<GRouteOperationSteps> getRouteOperationStepsByOperation(String operationCode, Long planNumber, Long planRevision, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList();
         
