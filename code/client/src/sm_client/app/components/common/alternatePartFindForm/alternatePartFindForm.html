@@ -67,8 +67,8 @@
                             <label for="AlternatePart">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.findForm.partNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.queryPartNumber()" ng-if="vm.userData.consolidatedSecurityGroup.itarAllowFindPartForm === 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
-                            <datalist id="partNumberMRUList">
+                            <input type="text" class="form-control input-sm " list="alternatePartNumberMRUList" ng-model="vm.findForm.partNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.queryPartNumber()" ng-if="vm.userData.consolidatedSecurityGroup.itarAllowFindPartForm === 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
+                            <datalist id="alternatePartNumberMRUList">
                                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                             </datalist>
                         </div>
@@ -86,8 +86,8 @@
                             <label for="AlternatePart">{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm " list="supplierMRUList" ng-model="vm.findForm.supplier" capitalize="true" name="none" autocomplete="off"/>
-                            <datalist id="supplierMRUList">
+                            <input type="text" class="form-control input-sm " list="alternateSupplierMRUList" ng-model="vm.findForm.supplier" capitalize="true" name="none" autocomplete="off"/>
+                            <datalist id="alternateSupplierMRUList">
                                 <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
                             </datalist>
                         </div>

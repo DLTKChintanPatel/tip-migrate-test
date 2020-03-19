@@ -1,4 +1,4 @@
-// LINT_TAG FDD4FBBA252E7273ECECF64E4B8D96A48FBF89E88149F1538F1DDD1AD62A1399
+// LINT_TAG D1E3EEB3CA52AB4B0E202064CCA3909D016ECC972D0E11EA67DA725CFAD2F183
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -131,6 +131,7 @@ class NcIdentificationController extends NonconformanceController {
         this.workOrder = null;
         this.workOrderSerials = [];
         this.ncIsOnHold = false;
+        this.isPoValid = true;
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom
@@ -768,10 +769,10 @@ class NcIdentificationController extends NonconformanceController {
             }
             ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             ncRecordParams.serialMaster = this.serialMasterList;
-            //causes issues with lot controlled and is not needed
-            // if (this.serialMasterList && this.serialMasterList.length > 0) {
-            //     ncRecordParams.isSerialized = true;
-            // }
+            if (this.serialMasterList && this.serialMasterList.length > 0) {
+                ncRecordParams.isSerialized = true;
+            }
+
             if (this.dataService.childNcCreating) {
                 if (this.dataService.priviousState == "app.nonconformance.ncdisposition") {
                     ncRecordParams.createFromDisposition = true;
@@ -983,7 +984,7 @@ class NcIdentificationController extends NonconformanceController {
                     !element.isCustomElement && element.elementType == 'number' &&
                     (
                         ((element.minimum == null || element.minimum == undefined) && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] <= 0)) ||
-                        (typeof element.minimum === 'number' && this.ncRecord[element.bindValue] < element.minimum)
+                        (typeof element.minimum === 'number' && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] < element.minimum))
                     )))) {
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;
@@ -5854,6 +5855,7 @@ class NcIdentificationController extends NonconformanceController {
         };
 
         this.dataService.findSerialAssignList(params).then(data => {
+            $log.info("findSerialAssignList: ", data);
             if (data.data.message) {
                 this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                 angular.element('#warningMessNcIdent').modal('show');

@@ -384,16 +384,33 @@ class dmReleaseController extends dmProcessController {
                         }
                     };
                     col.editCellTemplate = (cellElement, cellInfo) => {
-                        cellElement.append(self.$compile(`<i style="margin-top:4px;margin-right:5px" class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isStatusViewOnly" ng-click="vm.openDmCategoryFormView(${cellInfo.rowIndex})"></i>`)(self.dmScope));
-                        $("<div class='cell-findform-editbox'>")
+                        // cellElement.append(self.$compile(`<i style="margin-top:4px;margin-right:5px" class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isStatusViewOnly" ng-click="vm.openDmCategoryFormView(${cellInfo.rowIndex})"></i>`)(self.dmScope));
+                        // $("<div class='cell-findform-editbox'>")
+                        //     .dxTextBox({
+                        //         "value":          cellInfo.data.approvalGroup,
+                        //         "onValueChanged": function(e) {
+                        //             cellInfo.setValue(e.value);
+                        //             self.notificationEdited = true;
+                        //         },
+                        //     })
+                        //     .appendTo(cellElement);
+
+                        $('<div>')
+                            .appendTo(cellElement)
                             .dxTextBox({
                                 "value":          cellInfo.data.approvalGroup,
                                 "onValueChanged": function(e) {
                                     cellInfo.setValue(e.value);
                                     self.notificationEdited = true;
                                 },
-                            })
-                            .appendTo(cellElement);
+                            });
+                        if (cellInfo.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDmCategoryFormView(${cellInfo.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.dmScope));
+                        }
                     };
                 }
             } );
@@ -514,7 +531,7 @@ class dmReleaseController extends dmProcessController {
     }
 
     openDmCategoryFormView(index) {
-        if (!this.domain.selectedListRow.dmStatus === 'VD') {
+        if (this.domain.selectedListRow.dmStatus != 'VD') {
             let datagrid = getGridInstance( this.dmReleaseGridContainer );
             // let tpsn = datagrid.getKeyByRowIndex(rowIndex);
             this.gridKey = this.dmReleaseGridData[index];

@@ -1,4 +1,4 @@
-// LINT_TAG 32B315D5B289C8B3015490C8165008A1C7A1C0650691BB0080A680F61F3D437A
+// LINT_TAG 227CC19B13E649E50512E8B9150851A6B75B30A5A5DB0C421E32E12575923C8
 'use strict';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -159,7 +159,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
     }
 
     openWorkCenterFindForm() {
-        angular.element( '#workCenterQuery' ).modal( 'show' );
+        angular.element( '#workCenterFormQuery' ).modal( 'show' );
         openWorkCenterFindForm(this);
     }
 
@@ -167,7 +167,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
         if (row && row.length > 0 && !this.screenIsViewOnly) {
             this.record.workCenter = row[0].workCenter;
         }
-        angular.element( '#workCenterQuery' ).modal( 'hide' );
+        angular.element( '#workCenterFormQuery' ).modal( 'hide' );
     }
 
     openAssetCategoryFindForm() {

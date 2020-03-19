@@ -1,4 +1,4 @@
-// LINT_TAG 295CB649A7F08C30AB551D830EEA6CD8A9B5FDB42D6C99E86FEF30EAC0BEDAC3
+// LINT_TAG 27AA91B8374EC029DB1F03C0BA0F08E09D341DA989445222BEC11A414C562757
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3695,27 +3695,29 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element("#warningModalParent").modal("show");
             } else {
                 if (data.data.isWorkOrderComplete == true) {
-                    let woParams = {
-                        "orderNum":     this.domain.selectedWorkOrderData.workOrder,
-                        "businessUnit": this.domain.selectedWorkOrderData.businessUnit
-                    };
-                    this.dataService.woCloseValidation(woParams).then(result => {
-                        log.info("woCloseValidation: ", result);
-                        let data = result.data;
-                        if (data.canClose == "Y") {
-                            this.domain.messageDialogBoxService.show("ALL_OPERATIONS_ARE_NOW_COMPLETE_DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                                .then( response => {
-                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.domain.messageDialogBoxService.show("ALL_OPERATIONS_ARE_NOW_COMPLETE_DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then( response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                let woParams = {
+                                    "orderNum":     this.domain.selectedWorkOrderData.workOrder,
+                                    "businessUnit": this.domain.selectedWorkOrderData.businessUnit
+                                };
+                                this.dataService.woCloseValidation(woParams).then(result => {
+                                    $log.info("woCloseValidation: ", result);
+                                    let data = result.data;
+                                    if (data.canClose == "Y") {
                                         this.workOrderCompleteFunction(params);
+                                    } else {
+                                        let resultCombined = data.results.join('\n');
+                                        $log.info("woCloseValidation: " + data.message);
+                                        $log.info(resultCombined);
+                                        this.domain.messageDialogBoxService.show(resultCombined, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                            // nothing to do
+                                        });
                                     }
                                 });
-                        } else {
-                            log.info("woCloseValidation: " + data.message);
-                            data.results.forEach( (line) => {
-                                log.info(line);
-                            });
-                        }
-                    });
+                            }
+                        });
                 } else {
                     this.setWorkOrderToWIPIfStatusIsREL();
                 }
@@ -4427,7 +4429,9 @@ class ShopFloorExecutionController extends ComponentController {
                                                 this.isTimeLapseElementInStep = true;
                                                 this.timeLapseElementIndex = i;
                                                 this.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
-                                                this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
+                                                if (this.timeLapseBatchSelectGridData && this.timeLapseBatchSelectGridData.length > 0) {
+                                                    this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
+                                                }
                                                 this.updateTimeLapseView();
                                             }
                                         }
@@ -7694,7 +7698,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     checkForTimeLapseWarning(isCompletion, fromClockOn, completeAll) {
-        var deferred = $.Deferred();
+        var deferred = this.$q.defer();
         var params = {
             "businessUnit": this.userData.businessUnit,
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
@@ -7744,7 +7748,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 
-        return deferred.promise();
+        return deferred.promise;
     }
 
     validatePreReleaseMaterial( serialNumberList, completeAll ) {
@@ -9492,8 +9496,11 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        if (!this.isTimeLapseElementInStep || this.isSerialized) {
+        if (!this.isTimeLapseElementInStep || (this.isSerialized && this.timeLapseBatchSelectGridData && this.timeLapseBatchSelectGridData.length > 0)) {
             this.initiateNewBatchRecord();
+            return;
+        } else if (!this.timeLapseBatchSelectGridData || this.timeLapseBatchSelectGridData.length == 0) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage("THE_COMMENCEMENT_OPERATION_ASSOCIATED_WITH_TIME_LAPSE_SHOULD_HAVE_BATCH"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         let dataGrid = getGridInstance(this.timeLapseNonSerializedBatchSelectGridContainer);

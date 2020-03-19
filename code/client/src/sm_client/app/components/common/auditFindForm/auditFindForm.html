@@ -51,12 +51,12 @@
                             <label>{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" capitalize="true" class="form-control input-sm" list="supplierMRUList"
+                            <input type="text" capitalize="true" class="form-control input-sm" list="auditSupplierMRUList"
                                    ng-model="vm.findForm.supplier" name="none" autocomplete="off"/><span ng-click="vm.openSupplierFindForm()"
                                                                           style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
                                                                           class="form-control-feedback"><i
                             class="fa fa-ellipsis-v"/></span>
-                            <datalist id="supplierMRUList">
+                            <datalist id="auditSupplierMRUList">
                                 <option ng-repeat="mruData in vm.findForm.supplierMRUValues" value="{{mruData}}"></option>
                             </datalist>
                         </div>
@@ -180,12 +180,12 @@
                             <label>{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" capitalize="true" class="form-control input-sm" list="partNumberMRUList"
+                            <input type="text" capitalize="true" class="form-control input-sm" list="auditPartNumberMRUList"
                                    ng-model="vm.findForm.partNumber" name="none" autocomplete="off"/><span ng-click="vm.openPartNumberFindForm()"
                                                                             style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
                                                                             class="form-control-feedback"><i
                             class="fa fa-ellipsis-v"/></span>
-                            <datalist id="partNumberMRUList">
+                            <datalist id="auditPartNumberMRUList">
                                 <option ng-repeat="mruData in vm.findForm.partNumberMRUValues" value="{{mruData}}"></option>
                             </datalist>
                         </div>
