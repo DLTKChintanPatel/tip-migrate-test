@@ -50,7 +50,7 @@
                         <div class="col-md-6 col-sm-12">
                             <div class="equal-margin has-feedback">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_NC}}">{{vm.vari[0].APPLIES_TO_NC}}</label>
-                                <div id="appliesToNcChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.ncTrace"></div>
+                                <div id="appliesToNcChkBox" ng-disabled="vm.findForm.disableNc" dx-check-box='{bindingOptions: {disabled: "vm.findForm.disableNc"}, value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.ncTrace"></div>
                             </div>
                         </div>
                     </div>
@@ -58,7 +58,7 @@
                         <div class="col-md-6 col-sm-12">
                             <div class="equal-margin has-feedback">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_CA}}">{{vm.vari[0].APPLIES_TO_CA}}</label>
-                                <div id="appliesToCaChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.caTrace"></div>
+                                <div id="appliesToCaChkBox" dx-check-box='{bindingOptions: {disabled: "vm.findForm.disableCa"}, value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.caTrace"></div>
                             </div>
                         </div>
                     </div>
@@ -66,7 +66,7 @@
                         <div class="col-md-6 col-sm-12">
                             <div class="equal-margin has-feedback">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_CH}}">{{vm.vari[0].APPLIES_TO_CH}}</label>
-                                <div id="appliesToChChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.chTrace"></div>
+                                <div id="appliesToChChkBox" dx-check-box='{bindingOptions: {disabled: "vm.findForm.disableCh"}, value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.chTrace"></div>
                             </div>
                         </div>
                     </div>
@@ -74,7 +74,7 @@
                         <div class="col-md-6 col-sm-12">
                             <div class="equal-margin has-feedback">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_FRACAS}}">{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
-                                <div id="appliesToFracasChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToFracas"></div>
+                                <div id="appliesToFracasChkBox" dx-check-box='{bindingOptions: {disabled: "vm.findForm.disableFracas"}, value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToFracas"></div>
                             </div>
                         </div>
                     </div>
@@ -82,7 +82,7 @@
                         <div class="col-md-6 col-sm-12">
                             <div class="equal-margin has-feedback">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_SPR}}">{{vm.vari[0].APPLIES_TO_SPR}}</label>
-                                <div id="appliesToSprChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToSpr"></div>
+                                <div id="appliesToSprChkBox" dx-check-box='{bindingOptions: {disabled: "vm.findForm.disableSpr"}, value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToSpr"></div>
                             </div>
                         </div>
                     </div>

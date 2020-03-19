@@ -1,4 +1,4 @@
-// LINT_TAG 2EB4F245ED228F0B4BC4D670F7C9A78A9A874BB44E68373E9C4B690F0C5E12E0
+// LINT_TAG 84B4CD8BF06811235079F37907AE7864A69D8195FEE6017F23CFF4E9F9E603F7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,6 +17,7 @@ class CaCodeFindFormController {
         this.caCodeListGridContainer = 'caCodeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.disableTraceOps = false;
 
         controller = this;
 
@@ -202,8 +203,21 @@ class CaCodeFindFormController {
     }
 }
 
-export function openCaCodeFindForm(pageScope, selectMultiple) {
+export function openCaCodeFindForm(pageScope, selectMultiple, additionalSettings) {
     multiSelect = selectMultiple;
+    if (additionalSettings && additionalSettings.enableDisableCheckboxes) {
+        controller.findForm = {
+            ...controller.findForm,
+            ...additionalSettings.enableDisableCheckboxes
+        };
+    }
+
+    if (additionalSettings && additionalSettings.checkedCheckBoxes) {
+        controller.findForm = {
+            ...controller.findForm,
+            ...additionalSettings.checkedCheckBoxes
+        };
+    }
     angular.element('#caCodeQuery').modal('show');
     angular.element('#caCodeQueryTab').trigger('click');
     parentScope = pageScope;
