@@ -1,4 +1,4 @@
-// LINT_TAG FFD45209CF7672D38098F8808C72BFB03137CB9E95EB044EF1058A634A4A2B3A
+// LINT_TAG 63F4364EF78AF210465E8206150CB2E88600CB775528BBBA039E726FE821DBE6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -131,6 +131,7 @@ class NcIdentificationController extends NonconformanceController {
         this.workOrder = null;
         this.workOrderSerials = [];
         this.ncIsOnHold = false;
+        this.isPoValid = true;
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom
@@ -983,7 +984,7 @@ class NcIdentificationController extends NonconformanceController {
                     !element.isCustomElement && element.elementType == 'number' &&
                     (
                         ((element.minimum == null || element.minimum == undefined) && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] <= 0)) ||
-                        (typeof element.minimum === 'number' && this.ncRecord[element.bindValue] < element.minimum)
+                        (typeof element.minimum === 'number' && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] < element.minimum))
                     )))) {
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;

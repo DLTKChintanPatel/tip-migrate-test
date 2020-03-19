@@ -1,4 +1,4 @@
-// LINT_TAG 2FC174633B2F0D6AA13FF2D46514EC1F2C4AB7E42BC001E4CA28F29020A81EA3
+// LINT_TAG 407E9D49291B7E2D5447D5D340EE956CEE3D48C73D8A6305EB11CE65F389E6E5
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -54,16 +54,8 @@ class scheduleController extends configurationInterface {
         });
     }
     hourMinuteTimeValidation() {
-        if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes') {
-            if (this.ScheduleIntervalNumber <= 0) {
-                this.ScheduleIntervalNumber = 1;
-            } else if (this.ScheduleIntervalNumber > 2147483647) {
-                this.ScheduleIntervalNumber = 2147483647;
-            }
-        } else if (this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
-            if (this.ScheduleIntervalNumber <= 0) {
-                this.ScheduleIntervalNumber = 1;
-            } else if (this.ScheduleIntervalNumber > 2147483647) {
+        if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes' || this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
+            if (this.ScheduleIntervalNumber > 2147483647) {
                 this.ScheduleIntervalNumber = 2147483647;
             }
         }
@@ -74,17 +66,13 @@ class scheduleController extends configurationInterface {
             if ( this.interfaceAgentOptionsData.ScheduleType == this.clonedInterfaceAgentOptionsData.ScheduleType ) {
                 this.setScheduleTime();
             } else {
-                if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes') {
+                if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes' || this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
                     this.ScheduleDay = '';
                     this.ScheduleTime = null;
                     this.ScheduleDate = 1;
-                    this.ScheduleIntervalNumber = 60;
-                } else if (this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
-                    this.ScheduleDay = '';
-                    this.ScheduleTime = null;
-                    this.ScheduleDate = 1;
-                    this.ScheduleIntervalNumber = 1;
-                } else if (this.interfaceAgentOptionsData.ScheduleType == 'Daily') {
+                    this.defaultIntervalTime = this.getDefaultIntervalTime(this.interfaceAgentOptionsData.ScheduleType);
+                    this.ScheduleIntervalNumber = this.defaultIntervalTime;
+                }  else if (this.interfaceAgentOptionsData.ScheduleType == 'Daily') {
                     let timeList = [ "01", "00", "00AM" ];
                     this.convertStringToTime(timeList.slice(0));
                 } else if (this.interfaceAgentOptionsData.ScheduleType == 'Weekly') {
@@ -138,6 +126,7 @@ class scheduleController extends configurationInterface {
                 this.ScheduleTime = null;
                 this.ScheduleDate = 1;
                 this.ScheduleIntervalNumber = Number.parseInt(this.interfaceAgentOptionsData.ScheduleInterval);
+                this.defaultIntervalTime = this.getDefaultIntervalTime(this.interfaceAgentOptionsData.ScheduleType);
             } else {
                 this.ScheduleDay = '';
                 this.ScheduleTime = null;
@@ -147,16 +136,12 @@ class scheduleController extends configurationInterface {
             if (this.interfaceAgentOptionsData.ScheduleType == 'Daily') {
                 let timeList = [ "01", "00", "00AM" ];
                 this.convertStringToTime(timeList.slice(0));
-            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes') {
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes' || this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
                 this.ScheduleDay = '';
                 this.ScheduleTime = null;
                 this.ScheduleDate = 1;
-                this.ScheduleIntervalNumber = 60;
-            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
-                this.ScheduleDay = '';
-                this.ScheduleTime = null;
-                this.ScheduleDate = 1;
-                this.ScheduleIntervalNumber = 1;
+                this.defaultIntervalTime = this.getDefaultIntervalTime(this.interfaceAgentOptionsData.ScheduleType);
+                this.ScheduleIntervalNumber = this.defaultIntervalTime;
             } else if (this.interfaceAgentOptionsData.ScheduleType == 'Weekly') {
                 this.ScheduleDay = this.daysList[1];
                 let timeList = [ "01", "00", "00AM" ];
@@ -193,16 +178,12 @@ class scheduleController extends configurationInterface {
                     let timeList = [ "01", "00", "00AM" ];
                     this.convertStringToTime(timeList.slice(0));
                 }
-            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes') {
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes' || this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
                 this.ScheduleDay = '';
                 this.ScheduleTime = null;
                 this.ScheduleDate = 1;
-                this.ScheduleIntervalNumber = this.ScheduleIntervalNumber ? this.ScheduleIntervalNumber : 60;
-            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
-                this.ScheduleDay = '';
-                this.ScheduleTime = null;
-                this.ScheduleDate = 1;
-                this.ScheduleIntervalNumber = this.ScheduleIntervalNumber ? this.ScheduleIntervalNumber : 1;
+                this.ScheduleIntervalNumber = this.ScheduleIntervalNumber && this.ScheduleIntervalNumber > 0 ?
+                    this.ScheduleIntervalNumber : this.getDefaultIntervalTime(this.interfaceAgentOptionsData.ScheduleType);
             }
         }
     }
@@ -347,6 +328,15 @@ class scheduleController extends configurationInterface {
             return true;
         }
         return false;
+    }
+
+    getDefaultIntervalTime() {
+        if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes') {
+            return 60;
+        } else if (this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
+            return 1;
+        }
+        return null;
     }
 }
 

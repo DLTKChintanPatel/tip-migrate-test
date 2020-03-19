@@ -1,4 +1,4 @@
-// LINT_TAG 6AD99C47FF0C677098AE7215E2B31E69A87F6F791B69518EC6601AD5F5092C2C
+// LINT_TAG D43239672DD92C0EA1B431B3BC6DE03100773BF451C50CC0E84086735432C9A1
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -80,6 +80,7 @@ class agentLogController extends configurationInterface {
         $scope.$on('RUN_ONCE_CONFIGURATION_INTERFACE', () => {
             this.triggerRunOnce();
         });
+        super.setActiveAgentSliders();
     }
     refreshLogs() {
         $("#" + this.gridAgentLogContainer).dxDataGrid('instance').refresh();

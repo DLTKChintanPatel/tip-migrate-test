@@ -1,4 +1,4 @@
-// LINT_TAG 288BF42DE5A355F2C477EA3AD54BD1F9B4BA6ADC4DD6177290274B0DF07C91D8
+// LINT_TAG D2BB0FC4B32FBD3671CF0B229405C1B5994BD1F048199EDC5B1B05BDAE1D8D18
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -62,12 +62,7 @@ class configurationInterfaceController extends ComponentController {
         this.dataService.getAgentsInfo(params).then(data => {
             if (data.data.agentInfoList) {
                 this.domain.originalGridData = data.data.agentInfoList;
-                for (let i = 0; i < this.domain.originalGridData.length; ++i) {
-                    this.domain.originalGridData[i].agentStatusValue = 'Stopped';
-                    if (this.domain.originalGridData[i].agentStatus == 'Active' || this.domain.originalGridData[i].agentStatus == 'Running') {
-                        this.domain.originalGridData[i].agentStatusValue = 'Active';
-                    }
-                }
+                this.setActiveAgentSliders();
                 if (!this.objectIsEmpty(this.domain.currentSelectedAgent)) {
                     let agnt = this.domain.originalGridData.filter(row => row.agentStatusPk == this.domain.currentSelectedAgent.agentStatusPk)[0];
                     this.clickAgent(agnt);
@@ -202,6 +197,17 @@ class configurationInterfaceController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    setActiveAgentSliders() {
+        if (!this.isNullOrEmpty(this.domain.originalGridData)) {
+            for (let i = 0; i < this.domain.originalGridData.length; ++i) {
+                this.domain.originalGridData[i].agentStatusValue = 'Stopped';
+                if (this.domain.originalGridData[i].agentStatus == 'Active' || this.domain.originalGridData[i].agentStatus == 'Running') {
+                    this.domain.originalGridData[i].agentStatusValue = 'Active';
+                }
+            }
+        }
     }
 }
 export default configurationInterfaceController;

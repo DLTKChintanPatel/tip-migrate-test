@@ -1,4 +1,4 @@
-// LINT_TAG 93C4DA8D40DD8ED710E63B483C786572F4F7E4090B261A677796F91520E99B53
+// LINT_TAG A57D1599B82A83A75739511CE381A13885D331C64670C643F73F50A1849A2BB7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -513,8 +513,9 @@ class QueryBuilderController extends ComponentController {
                     }
                 }
             }
-            this.buildFindElements();
-            angular.element( '#queryFindTab' ).trigger( 'click' );
+            this.$timeout(() => {
+                angular.element( '#queryFindTab' ).trigger( 'click' );
+            }, 0);
         });
     }
 
@@ -2433,7 +2434,7 @@ class QueryBuilderController extends ComponentController {
         qbc.landCancel();
     }
 
-    moveToQueryTab() {
+    moveToQueryTab(event) {
         this.buildFindElements();
         openTab(event, 'queryFind');
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 27037199C72CDEBB604A96115BB9A95719DED4AF19C444346E9E4D37DF5F3C4E
+// LINT_TAG A2C6F5DB32A3F1FEB0DE000986E90C56A7EDF9D5BE39C15833FCCBBB310F604E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -177,7 +177,7 @@ class FedSupllyClassificationFindFormController {
 }
 
 export function openFedSupllyClassificationFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#findlogQueryList').trigger('click');
+    angular.element('#findfedSupllyClassificationQueryList').trigger('click');
     parentScope = pageScope;
 
     if (selectionModeMultiple) {

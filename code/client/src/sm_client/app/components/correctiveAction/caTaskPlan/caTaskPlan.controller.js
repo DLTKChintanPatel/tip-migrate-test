@@ -1,4 +1,4 @@
-// LINT_TAG CB8B18E6344A9C95AC0A2765CFF6CF92A0D347652C4180231C43BC8181F02860
+// LINT_TAG 5580DEDD2A7CE6EAACC8264F32A282CC70191CEE825630748A3A6A3C049D3A9D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -6,6 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openCaCodeFindForm } from '../../common/caCodeFindForm/caCodeFindForm.controller';
 
 class CaTaskPlanController extends CorrectiveActionController {
     constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, $filter, messageDialogBoxService) {
@@ -28,6 +29,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.domain.setProcessEnabled( false ); // cannot process from the Taskplan tab
+        this.allowCACodeEdit = false;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "caTaskPlan tip:logout" );
@@ -75,10 +77,10 @@ class CaTaskPlanController extends CorrectiveActionController {
                 } );
             }
         }
-        this.caTaskPlanGridConfig = this.getTaskPlanGridConfig( this );
         this.initAttachmentBars();
         this.loadTaskPlanGrid();
         this.applyEditCapabilities();
+        this.caTaskPlanGridConfig = this.getTaskPlanGridConfig( this );
     }
 
     initAttachmentBars () {
@@ -163,6 +165,38 @@ class CaTaskPlanController extends CorrectiveActionController {
                         "displayExpr": 'value'
                     };
                 }
+                if (col.dataField === "correctCode") {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.correctCode) {
+                            container.append(`${options.data.correctCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (self.allowCACodeEdit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridCaCodeFindForm(${options.rowIndex})"></i>`)(self.$scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>').appendTo(cellElement).dxTextBox({
+                            "value":     options.data.correctCode,
+                            "inputAttr": {
+                                "style": "text-transform: uppercase"
+                            },
+                            "onValueChanged": (e) => {
+                                options.setValue(e.value ? e.value.toUpperCase() : '');
+                            }
+                        });
+                        if (self.allowCACodeEdit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridCaCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.$scope));
+                        }
+                    };
+                    col.allowEditing = self.allowCACodeEdit;
+                    col.cssClass = self.allowCACodeEdit ? '' : col.cssClass;
+                }
             } );
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -211,6 +245,7 @@ class CaTaskPlanController extends CorrectiveActionController {
             $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
             if ( e.selectedRowsData.length > 0 ) {
+                this.caRowData = e.selectedRowsData[0];
                 let currentRow = gridGetRowIndexByKey( this.caTaskPlanGridContainer, e.selectedRowsData[0] );
                 if ( ( this.selectedRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
                     gridSaveEditData( this.caTaskPlanGridContainer ).then( () => {
@@ -265,6 +300,43 @@ class CaTaskPlanController extends CorrectiveActionController {
                 } );
             } else {
                 d.resolve();
+            }
+            let d2 = $.Deferred();
+            e.cancel = d2.promise();
+            if (e.newData.correctCode == "") {
+                e.component.cancelEditData();
+                this.warningMessage = this.getVariMessage('ENTER_CORRECTIVE_CATION_CODE');
+                angular.element('#warningMessCaTask').modal('show');
+                d2.reject();
+            } else if (e.newData.correctCode && e.oldData.correctCode != e.newData.correctCode) {
+                let params = {
+                    "correctCode":  e.newData.correctCode,
+                    "businessUnit": this.userData.businessUnit,
+                    "RStatus":      "A"
+                };
+                this.dataService.getCaCodeList(params).then(data =>{
+                    if (data.data.message) {
+                        e.component.cancelEditData();
+                        this.warningMessage = data.data.message;
+                        angular.element('#warningMessCaTask').modal('show');
+                        d2.reject();
+                    } else if (data.data.caCodeList == null || data.data.caCodeList.length == 0) {
+                        e.component.cancelEditData();
+                        this.warningMessage = this.vari[0].ENTER_VALID_CORRECTIVE_ACTION_CODE;
+                        angular.element('#warningMessCaTask').modal('show');
+                        d2.reject();
+                    } else if (data.data.caCodeList[0].caTrace !== "T" && this.caData.caTypes.useCaToCaValue === "T") {
+                        e.component.cancelEditData();
+                        this.warningMessage = this.vari[0].CA_ENTERED_NOT_REL;
+                        angular.element('#warningMessCaTask').modal('show');
+                        d2.reject();
+                    } else {
+                        e.key.correctCode = data.data.caCodeList[0].correctCode;
+                        e.key.correctLongDesc = data.data.caCodeList[0].correctLongDesc;
+                        this.isModified = true;
+                        d2.resolve();
+                    }
+                });
             }
         };
         gridConfig.hoverStateEnabled = true;
@@ -621,6 +693,9 @@ class CaTaskPlanController extends CorrectiveActionController {
             if (this.domain.lockedSn != this.caRecord.casn) {
                 super.lockCa(this.caRecord.casn);
             }
+        }
+        if (this.caRecord.caStatus === "WCA" || (this.caPwadmin.alwEditTaskPlanFlw === "T" && this.caRecord.caStatus === "WFL")) {
+            this.allowCACodeEdit = true;
         }
     }
 
@@ -979,6 +1054,39 @@ class CaTaskPlanController extends CorrectiveActionController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    openGridCaCodeFindForm(index) {
+        let datagrid = getGridInstance(this.caTaskPlanGridContainer);
+        if (this.caRowData && this.caRowData.tpsn === datagrid.getKeyByRowIndex(index).tpsn) {
+            this.selectedCaCodeIndex = index;
+            angular.element('#caCodeQuery').modal('show');
+            let isDisabledCheckBox = this.caData.caTypes.useCaToCa === "T" ? true : false;
+            let additionalSettings = {
+                "enableDisableCheckboxes": {
+                    "disableNc":     isDisabledCheckBox,
+                    "disableCa":     isDisabledCheckBox,
+                    "disableCh":     isDisabledCheckBox,
+                    "disableFracas": isDisabledCheckBox,
+                    "disableSpr":    isDisabledCheckBox
+                },
+                "checkedCheckBoxes": {
+                    "ncTrace":         isDisabledCheckBox ? undefined : false,
+                    "caTrace":         isDisabledCheckBox ? true : false,
+                    "chTrace":         isDisabledCheckBox ? undefined : false,
+                    "appliesToFracas": isDisabledCheckBox ? undefined : false,
+                    "appliesToSpr":    isDisabledCheckBox ? undefined : false
+                }
+            };
+            openCaCodeFindForm(this, false, additionalSettings);
+        }
+    }
+
+    caCodeFindFormGridClickOK(data) {
+        this.isModified = true;
+        this.caRowData.correctCode = data.correctCode;
+        this.caRowData.correctLongDesc = data.correctLongDesc;
+        angular.element('#caCodeQuery').modal('hide');
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG EC230CB5B975DFA21262A03E76D4C2FD93F17A7DD5DE76B8C8C289CE750CF49F
+// LINT_TAG 243CB965559253041430A9B630C288C8961FA10D5705741E1BC5D71C574BB2B4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -59,7 +59,7 @@ class CaStdTextsFindFormController {
         this.dataService.getStandardTextListForCa(params).then(data =>{
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element('#warningMessCaFindForm').modal('show');
+                angular.element('#warningMessCaStdTextsFindForm').modal('show');
             } else {
                 this.caStdTextsListGridData = data.data.standardTextList;
                 this.convertStandardTextToStdLineObj(this.caStdTextsListGridData);

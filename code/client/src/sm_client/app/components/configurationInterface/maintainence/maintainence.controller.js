@@ -1,4 +1,4 @@
-// LINT_TAG 622C8A7F92D322AD9A827015D9771FC378B80178941868218850F8CE6F4C0FEA
+// LINT_TAG 3FC527298E110188C470192D613B8FB0CA1BCD7A81F4E533CFC3C72391E4DBA5
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -208,6 +208,7 @@ class maintainenceController extends configurationInterface {
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgWorkOrderData ? agentGridData.stgWorkOrderData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgWorkOrderRouteHeaderData ? agentGridData.stgWorkOrderRouteHeaderData : [];
                 this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgWorkOrderOperationSteps ? agentGridData.stgWorkOrderOperationSteps : [];
+                this.agentMaintenanceGrid[this.agentGrids[3].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
                 break;
             case "ASLOut":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorPartStatusData ? agentGridData.gHostVendorPartStatusData : [];
@@ -646,6 +647,13 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].WORK_ORDER_OPERATION_STEPS;
+                agent = {
+                    "grid": "operation"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].OPERATION;
                 break;
             case "ASLOut":
                 agent = {
@@ -917,6 +925,7 @@ class maintainenceController extends configurationInterface {
             case "WorkOrder":
                 saveRequest.stgWorkOrderData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgWorkOrderOperationSteps = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgOperationData = toBeSavedOrUpdatedRows[3];
                 break;
             case "ASLOut":
                 saveRequest.gHostVendorPartStatusData = toBeSavedOrUpdatedRows[0];

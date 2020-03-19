@@ -1,4 +1,4 @@
-// LINT_TAG BCA4B64462D6A50E6B86B2C232F5FBD9BCBD06C44304EFC97FF52A377D60409E
+// LINT_TAG A243160D8DB7AB4D946FC7B9A83E3253A991167555FE57F8A9F9EF60C62F5F9B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -37,7 +37,7 @@ class WorkCenterFindFormController {
     }
 
     findWorkCenter() {
-        angular.element('#workCenterListTab').trigger('click');
+        angular.element('#workCenterFormListTab').trigger('click');
 
         this.workCenterListGridData = [];
         let params = {
@@ -112,7 +112,7 @@ class WorkCenterFindFormController {
         let dataGrid = getGridInstance(this.workCenterListGridContainer);
         let rows = dataGrid.getSelectedRowsData();
         if (rows && rows.length > 0) {
-            angular.element('#workCenterQuery').modal('hide');
+            angular.element('#workCenterFormQuery').modal('hide');
             parentScope.workCenterFindFormGridClickOK(rows);
         }
     }
@@ -133,8 +133,8 @@ class WorkCenterFindFormController {
 export function openWorkCenterFindForm(pageScope, multiple) {
     wcffc.multi = multiple ? true : false;
     wcffc.initialize();
-    angular.element('#workCenterQuery').modal('show');
-    angular.element('#workCenterQueryTab').trigger('click');
+    angular.element('#workCenterFormQuery').modal('show');
+    angular.element('#workCenterFormQueryTab').trigger('click');
     parentScope = pageScope;
 }
 

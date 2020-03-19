@@ -1,4 +1,4 @@
-// LINT_TAG 611CD2143BB33880E7A8D04C2BE589C8713B31F908287103494507BB4058B3EA
+// LINT_TAG 5DE8C600778FF38521199FC58F8FF8952DFD68255336A40920EAD1F5E6A686B7
 'use strict';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
@@ -264,7 +264,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
     }
 
     openWorkCenterFindForm() {
-        angular.element( '#workCenterQuery' ).modal( 'show' );
+        angular.element( '#workCenterFormQuery' ).modal( 'show' );
         openWorkCenterFindForm(this);
     }
 
@@ -272,7 +272,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
         if (row && row.length > 0 && this.record.transaction == 'E') {
             this.record.workCenter = row[0].workCenter;
         }
-        angular.element( '#workCenterQuery' ).modal( 'hide' );
+        angular.element( '#workCenterFormQuery' ).modal( 'hide' );
     }
 }
 
