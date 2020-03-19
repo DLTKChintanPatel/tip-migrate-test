@@ -15,7 +15,7 @@ class GTTypeController extends ComponentController {
         this.Scope = $scope.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.useHistory = false;
+        this.useHistory = null;
         this.messageDialogBoxService = messageDialogBoxService;
 
         if ( !this.vari ) {
@@ -118,7 +118,11 @@ class GTTypeController extends ComponentController {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.useHistory = true;
                             this.saveData();
+                        } else {
+                            this.useHistory = false;
+                            this.saveData();
                         }
+                        
                     });
             } else if (data.data.message == "DUPLICATE_GT_TYPE") {
                 let warningMessage = this.vari[0].DUPLICATE_GT_TYPE;
@@ -128,7 +132,7 @@ class GTTypeController extends ComponentController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.data.gtType) {
-                    this.useHistory = false;
+                    this.useHistory = null;
                     this.domain.gtType = angular.copy(data.data.gtType);
                     this.domain.gtType.commentsTextEdited = false;
                     this.domain.gtType.certReportTextEdited = false;
