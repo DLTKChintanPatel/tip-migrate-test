@@ -1,4 +1,4 @@
-// LINT_TAG DDB7C1B1359B37FD4ADC504F0985C8B8AB3DB9BDCB9B4008F4A5088968F25653
+// LINT_TAG 27AA91B8374EC029DB1F03C0BA0F08E09D341DA989445222BEC11A414C562757
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7698,7 +7698,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     checkForTimeLapseWarning(isCompletion, fromClockOn, completeAll) {
-        var deferred = this.$q.deferred();
+        var deferred = this.$q.defer();
         var params = {
             "businessUnit": this.userData.businessUnit,
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
@@ -7748,7 +7748,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 
-        return deferred.promise();
+        return deferred.promise;
     }
 
     validatePreReleaseMaterial( serialNumberList, completeAll ) {
