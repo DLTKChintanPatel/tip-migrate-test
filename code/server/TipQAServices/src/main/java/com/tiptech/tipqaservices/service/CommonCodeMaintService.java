@@ -3437,8 +3437,6 @@ public class CommonCodeMaintService {
     public BaseDTO deleteGtTypeRecord(GtTypeRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        GtType gtType = null;
-        gtType = gtTypeDAO.getGtType(request.getGtype(), request.getBusinessUnit(), businessUnits);
         List<GtMaster> gtMaster = gtMasterDAO.getGtMasterByGType(request.getGtype(), request.getBusinessUnit());
         if (gtMaster.isEmpty()){
             gtTypeDAO.deleteGtTypeRecord(request.getGtype(), request.getBusinessUnit());

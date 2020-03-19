@@ -1538,6 +1538,7 @@ public class GtMasterDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GtMaster.class);
         cr.add(Restrictions.eq("gtype", gtype));
         cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
         List<GtMaster> gtMaster = cr.list();
         return gtMaster;
     }
