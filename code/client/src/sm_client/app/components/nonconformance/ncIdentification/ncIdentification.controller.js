@@ -1,4 +1,4 @@
-// LINT_TAG 98F37DCED4B50874EE9583C434805BAA68FAE089C3C140D9D2BEBFDA5B4E39CB
+// LINT_TAG 6638D4BC6D0FAC1F3CCE6568914CCCE2EFA136D14AA22B5A28DBE75F0FF52468
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -984,7 +984,7 @@ class NcIdentificationController extends NonconformanceController {
                     !element.isCustomElement && element.elementType == 'number' &&
                     (
                         ((element.minimum == null || element.minimum == undefined) && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] <= 0)) ||
-                        (typeof element.minimum === 'number' && this.ncRecord[element.bindValue] < element.minimum)
+                        (typeof element.minimum === 'number' && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] < element.minimum))
                     )))) {
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;
