@@ -1,4 +1,4 @@
-// LINT_TAG FFD45209CF7672D38098F8808C72BFB03137CB9E95EB044EF1058A634A4A2B3A
+// LINT_TAG 98F37DCED4B50874EE9583C434805BAA68FAE089C3C140D9D2BEBFDA5B4E39CB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -131,6 +131,7 @@ class NcIdentificationController extends NonconformanceController {
         this.workOrder = null;
         this.workOrderSerials = [];
         this.ncIsOnHold = false;
+        this.isPoValid = true;
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom
