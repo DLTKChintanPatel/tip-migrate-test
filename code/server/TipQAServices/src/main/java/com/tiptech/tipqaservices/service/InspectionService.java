@@ -4223,6 +4223,12 @@ public class InspectionService {
                 if (ipCriteria.getOperationCode() == null) {
                     ipCriteria.setOperationCode("");    //Not nullable column and legacy also supports the same by populating an empty string
                 }
+                if (ipCriteria.getPartNumber() == null) {
+                    ipCriteria.setPartNumber("");    //Not nullable column and legacy also supports the same by populating an empty string
+                }
+                if (ipCriteria.getProcessCode() == null) {
+                    ipCriteria.setProcessCode("");    //Not nullable column and legacy also supports the same by populating an empty string
+                }
                 inspectionDAO.saveIpCriteriaAndHist(ipCriteria, true, instMtsnForHist, reviewMtsnForHist);
             }
             else if(request.isIsUpdating()){
