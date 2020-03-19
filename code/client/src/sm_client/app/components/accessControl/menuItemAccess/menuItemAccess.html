@@ -2,10 +2,10 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <label>{{ vm.vari[0].SECURITY_GROUP}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Security_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SECURITY_GROUP}}</label>
             <input type="text" ng-model="vm.domain.currentSelectedSecurityGroupRecord.securityGroup" class="form-control"
                 ng-readonly="true"  name="none" autocomplete="off"/>
-            <label>{{ vm.vari[0].DESCRIPTION}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DESCRIPTION}}</label>
             <input type="text" ng-model="vm.domain.currentSelectedSecurityGroupRecord.securityDesc" class="form-control"
                 ng-readonly="true"  name="none" autocomplete="off"/>
         </div>
@@ -42,7 +42,7 @@
                 </div>
                 <div class="row" style="padding-top:8px">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].STOCK_ROOM}}
                         </label>
                     </div>
@@ -64,7 +64,7 @@
             <p></p>
             <div class="row">
                 <div class="col-md-2">
-                    <label>{{vm.vari[0].MODULE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Module', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MODULE}}</label>
                 </div>
                 <div class="col-md-4">
                     <select class="form-control" ng-model="vm.domain.currentSelectedModule" ng-change="vm.moduleTypeChanged('{{vm.domain.currentSelectedModule}}')"

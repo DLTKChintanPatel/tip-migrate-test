@@ -35,59 +35,59 @@
         <div class="row">
             <div class="col-sm-8 col-md-8">
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                    <label class="wrap-lablel equal-margin">{{ vm.vari[0].MENU_ITEM_ACCESS }}</label>
+                    <label class="wrap-lablel equal-margin" ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].MENU_ITEM_ACCESS }}</label>
                     </br>
-                    <label class="wrap-lablel equal-margin">{{ vm.vari[0].ALLOW_USER_TO_MAINTAIN_SECURITY_ACCESS_TO_FOLLOWING_MODULES_AS_CHECKED }} </label>
+                    <label class="wrap-lablel equal-margin" ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ALLOW_USER_TO_MAINTAIN_SECURITY_ACCESS_TO_FOLLOWING_MODULES_AS_CHECKED }} </label>
                     <div class="row">
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.acTraceValue"></div>
-                            <label>AC</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">AC</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.caTraceValue"></div>
-                            <label>CA</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">CA</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.gtTraceValue"></div>
-                            <label>GT</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">GT</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.ncTraceValue"></div>
-                            <label>NC</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">NC</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.snTraceValue"></div>
-                            <label>SN</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">SN</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.srTraceValue"></div>
-                            <label>SR</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">SR</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.amTraceValue"></div>
-                            <label>AM</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">AM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.chTraceValue"></div>
-                            <label>CH</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">CH</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.ipTraceValue"></div>
-                            <label>IP</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">IP</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.riTraceValue"></div>
-                            <label>RI</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">RI</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.dmTraceValue"></div>
-                            <label>DM</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">DM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.spcTraceValue"></div>
-                            <label>SPC</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">SPC</label>
                         </div>
                     </div>
                     <div class="row">
@@ -97,34 +97,34 @@
                         </div>-->
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.licenseInfo.sfe'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.sfeTraceValue"></div>
-                            <label>SFE</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">SFE</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.mdAccessValue"></div>
-                            <label>MD</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">MD</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.tmTraceValue"></div>
-                            <label>TM</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">TM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.licenseInfo.tcm'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.tcmAccessValue"></div>
-                            <label>TCM</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Security_Access', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">TCM</label>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="col-sm-4 col-md-4">
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].SHOW_PART_COST}}">{{vm.vari[0].SHOW_PART_COST}}</label>
+                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].SHOW_PART_COST}}" ng-mouseenter="vm.openHelpInfo('Show_Part_Cost_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_PART_COST}}</label>
                     <div class="row">
                         <div class="col-sm-8 col-md-8 text-right">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.showPartCostValue"></div>
-                            <label>{{vm.vari[0].WHEN_VIEWING_A_SCREEN}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Show_Part_Cost_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WHEN_VIEWING_A_SCREEN}}</label>
                         </div>
                         <div class="col-sm-8 col-md-8 text-right">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.printPartCostValue"></div>
-                            <label>{{vm.vari[0].WHEN_PRINTING_A_REPORT}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Show_Part_Cost_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WHEN_PRINTING_A_REPORT}}</label>
                         </div>
                     </div>
                 </div>
@@ -135,13 +135,13 @@
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
                     <div class="row equal-margin">
                         <div class="col-sm-3 col-md-3 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].TITLE_OCCUPATION}}">{{vm.vari[0].TITLE_OCCUPATION}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].TITLE_OCCUPATION}}" ng-mouseenter="vm.openHelpInfo('Title_Occupation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TITLE_OCCUPATION}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
                             <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.personnelTitle" name="none" autocomplete="off"><span ng-click="vm.openPersonnelTitleFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
-                            <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DESCRIPTION}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.personnelTitleDescription" readonly name="none" autocomplete="off">
@@ -149,19 +149,19 @@
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-3 col-md-3 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPERVISOR_LOGIN_ID}}">{{vm.vari[0].SUPERVISOR_LOGIN_ID}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPERVISOR_LOGIN_ID}}" ng-mouseenter="vm.openHelpInfo('Supervisor', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPERVISOR_LOGIN_ID}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
                             <input type="text" class="form-control" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.supervisor" tolowercase="true" name="none" autocomplete="off"><span ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}" ng-mouseenter="vm.openHelpInfo('First_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FIRST_NAME}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisorFirstName" readonly name="none" autocomplete="off">
                         </div>
                         <div class="col-sm-1 col-md-1 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}" ng-mouseenter="vm.openHelpInfo('Last_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_NAME}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisroLastName" readonly name="none" autocomplete="off">
@@ -169,13 +169,13 @@
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-3 col-md-3 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Department_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
                             <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.deptNum" name="none" autocomplete="off"><span ng-click="vm.openDepartmentFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
-                            <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DESCRIPTION}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.deptNumDescription" readonly name="none" autocomplete="off">
@@ -183,13 +183,13 @@
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-3 col-md-3 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}" ng-mouseenter="vm.openHelpInfo('Work_Shift', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_SHIFT}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
                             <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.workShift" name="none" autocomplete="off"><span ng-click="vm.openWorkShiftForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
-                            <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DESCRIPTION}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.workShiftDescription" readonly name="none" autocomplete="off">
@@ -197,13 +197,13 @@
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-3 col-md-3 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}">{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}" ng-mouseenter="vm.openHelpInfo('Restrict_Access_to_Supplier_Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
                             <input type="text" class="form-control" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomer" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
-                            <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].CUSTOMER_NAME}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-mouseenter="vm.openHelpInfo('Customer_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER_NAME}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomerName" readonly name="none" autocomplete="off">
@@ -211,7 +211,7 @@
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-3 col-md-3 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PASSWORD_REVALIDATION_TIME}}">{{vm.vari[0].PASSWORD_REVALIDATION_TIME}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PASSWORD_REVALIDATION_TIME}}" ng-mouseenter="vm.openHelpInfo('Password_Revalidation_Time', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASSWORD_REVALIDATION_TIME}}</label>
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.pwRevalidTime" readonly name="none" autocomplete="off">
@@ -230,7 +230,7 @@
     <div class="row">
         <div class="col-sm-12 col-md-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT_COMMENTS}}">{{vm.vari[0].BUSINESS_UNIT_COMMENTS}}</label>
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT_COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT_COMMENTS}}</label>
                 <textarea id="" class="form-control" rows="15" ng-change="vm.commentTextUpdated()" ng-model="vm.domain.currentBusinessUnitDetail.commentText" ng-disabled="vm.domain.isScreenReadOnly"></textarea>
             </div>
         </div>
@@ -247,7 +247,7 @@
             <div class="modal-body" >
                 <div class="row" style="padding-bottom: 10px;">
                     <div class="col-sm-2 text-right">
-                        <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
+                        <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off">

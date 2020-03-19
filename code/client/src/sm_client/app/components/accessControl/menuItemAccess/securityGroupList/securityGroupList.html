@@ -37,15 +37,15 @@
             </div>
             <div class="modal-body">
                 <div class="col-sm-12">
-                    <label>{{vm.vari[0].COPY_FROM}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Copy_Wizard_Button', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COPY_FROM}}</label>
                     <select class="form-control" ng-model="vm.copySource" ng-options="secGroup.securityGroup for secGroup in vm.domain.securityGroupGridData"></select>
                 </div>
                 <div class="col-sm-12">
-                    <label>{{vm.vari[0].COPY_TO}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Copy_Wizard_Button', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COPY_TO}}</label>
                     <select class="form-control" ng-model="vm.copyTarget" ng-options="secGroup.securityGroup for secGroup in vm.domain.securityGroupGridData" ng-change="vm.copyWizardCheck()"></select>
                 </div>
                 <div class="col-sm-12">
-                    <label>{{vm.vari[0].COPY_WIZARD_DIALOG_TEXT}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Copy_Wizard_Button', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COPY_WIZARD_DIALOG_TEXT}}</label>
                 </div>
             </div>
             <div class="modal-footer">
