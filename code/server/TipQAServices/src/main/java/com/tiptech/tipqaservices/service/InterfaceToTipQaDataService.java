@@ -1,4 +1,4 @@
-// LINT_TAG F101CD9171DD50F6195E36C5AE2314B592F56B48D96F443522CF80A0357BDA9A
+// LINT_TAG 6E7FD396276452B8E2E1F65EFD616489F90DF194922BC16B56C46814C9162720
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.dao.AcIdsBumDAO;
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
-import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
@@ -4625,6 +4624,7 @@ public class InterfaceToTipQaDataService {
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + stgOperation.getOperationId(), logs);
                 GOperation gOperation = stgOperationDAO.getGOperation( stgOperation.getOperationCode(), businessUnit);
+                GOperationExt gOperationExt = gOperationDAO.getGRoutingExt(gOperation);
                 Boolean newRecord = !(gOperation.getGOperationPk() > 0L);
                 if ("A".equals(gOperation.getRStatus())) {
                     if ("D".equals(stgOperation.getTransType()) && !newRecord) {
@@ -4661,7 +4661,7 @@ public class InterfaceToTipQaDataService {
                         gOperation.setReworkStep("F");
                         gOperation.setPlanNumber(0L);
                         gOperation.setPlanRevision(0L);
-
+                        gOperation.setCommonOperation("T");
                     }
                     else {
                         gOperation.setRevision(gOperation.getRevision()+1L);
@@ -4675,6 +4675,13 @@ public class InterfaceToTipQaDataService {
                     }
 
 
+                    if (gOperationExt != null && !newRecord) {
+                        List<String> ignorePropertiesForExtList = new ArrayList<>();
+                        ignorePropertiesForExtList.add("GOperationPk");
+                        ignorePropertiesForExtList.add("revision");
+                        String[] ignorePropertiesForExt = ignorePropertiesForExtList.toArray(new String[0]);
+                        copyProperties(gOperationExt, gOperation, ignorePropertiesForExt);
+                    }
                     copyProperties(stgOperation, gOperation, propertiesToSkip);
                     
                     gOperation.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
@@ -4682,7 +4689,6 @@ public class InterfaceToTipQaDataService {
                     gOperation.setHostMrpType(agentInfo.getMrpType());
                     gOperation.setHostLastImportDate(dateUtils.getDateTime());
                     gOperation.setHostOrganization(stgOperation.getHostOrganization());
-                    gOperation.setCommonOperation("T");
                     gOperation.setOperationDesc(stgOperation.getOperationDesc());
 
                         Boolean saveResult = true;

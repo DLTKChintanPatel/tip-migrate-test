@@ -1,4 +1,4 @@
-// LINT_TAG E464A5E920A221E4D1D873EDB37541BE1F7B1C0EA7308312638C6603713CB8A6
+// LINT_TAG D9860B9EE31D0FB76F71547D1E0F8A68FA680D0EA3EC0B662226DC04D945F3AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -483,6 +483,10 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgPersonnel.setPersonnelClass((String) queryResult[13]);
             stgPersonnel.setLoginid((String) queryResult[14]);
             stgPersonnel.setHostLastImportDate(dateUtils.getCurrentDBDate());
+
+            stgPersonnel.setHostOrganization((String) queryResult[15]);
+            String rStatus = (String) queryResult[16];
+            stgPersonnel.setTransType("I".equals(rStatus) ? "D" : "A");
             
         } finally {
             
@@ -524,6 +528,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgPersonnelBum.setSprTrace("F");
             stgPersonnelBum.setSfeTrace("F");
             stgPersonnelBum.setPersonnelId((String) queryResult[4]);
+
+            String rStatus = (String) queryResult[16];
+            stgPersonnelBum.setTransType("I".equals(rStatus) ? "D" : "A");
 
         } finally {
             

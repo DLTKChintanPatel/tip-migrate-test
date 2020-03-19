@@ -1,4 +1,4 @@
-// LINT_TAG 7F4919E19C40CD0B5B03BB8C1DC00388D9370DDCDB88E8C8BE384F53BABBABD2
+// LINT_TAG 1559440F4FD5E368D45042A741A2EDD2793BB5DE7F245951988F62BEECC58AF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,15 +66,15 @@ public class WoOpStepResultDTO {
     private BigDecimal qtyMfg;
     private long GWorkOrderOperStepsPk;
     private long opcodeRevision;
-    private String preventIfPriorIncomplete;
-    //GOperationHist
-    private String operationDesc;
     private long planNumber;
     private long planRevision;
-    private long changeEventNum;
-    
     private String planApprovalStatus;
-    
+    private long changeEventNum;
+    //GOperationHist
+    private String operationDesc;
+    private String preventIfPriorIncomplete;
+
+
     public WoOpStepResultDTO () {
         super();
     }
