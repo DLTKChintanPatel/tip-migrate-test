@@ -6,19 +6,20 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.BeanWrapper;
+import org.springframework.beans.BeanWrapperImpl;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
-import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.function.BiPredicate;
 
-import org.springframework.beans.BeanWrapper;
-import org.springframework.beans.BeanWrapperImpl;
-import org.springframework.beans.BeanUtils;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -147,7 +148,7 @@ public final class PropertyHelper {
                         int consolidatedInt;
                         
                         if (org.apache.commons.lang.StringUtils.isNumeric(consolidatedString)) {
-                            consolidatedInt = Integer.parseInt(consolidatedString);
+                            consolidatedInt = org.apache.commons.lang.StringUtils.isNotBlank(consolidatedString) ? Integer.parseInt(consolidatedString) : 0;
                         } else {
                             consolidatedInt = 0;
                         }
