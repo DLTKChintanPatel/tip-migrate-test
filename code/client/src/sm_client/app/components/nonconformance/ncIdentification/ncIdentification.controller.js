@@ -1,4 +1,4 @@
-// LINT_TAG FDD4FBBA252E7273ECECF64E4B8D96A48FBF89E88149F1538F1DDD1AD62A1399
+// LINT_TAG 6638D4BC6D0FAC1F3CCE6568914CCCE2EFA136D14AA22B5A28DBE75F0FF52468
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -131,6 +131,7 @@ class NcIdentificationController extends NonconformanceController {
         this.workOrder = null;
         this.workOrderSerials = [];
         this.ncIsOnHold = false;
+        this.isPoValid = true;
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom
@@ -983,7 +984,7 @@ class NcIdentificationController extends NonconformanceController {
                     !element.isCustomElement && element.elementType == 'number' &&
                     (
                         ((element.minimum == null || element.minimum == undefined) && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] <= 0)) ||
-                        (typeof element.minimum === 'number' && this.ncRecord[element.bindValue] < element.minimum)
+                        (typeof element.minimum === 'number' && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] < element.minimum))
                     )))) {
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;
@@ -5854,6 +5855,7 @@ class NcIdentificationController extends NonconformanceController {
         };
 
         this.dataService.findSerialAssignList(params).then(data => {
+            $log.info("findSerialAssignList: ", data);
             if (data.data.message) {
                 this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                 angular.element('#warningMessNcIdent').modal('show');

@@ -65,8 +65,8 @@
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.findForm.partNumber" capitalize="true" name="none" autocomplete="off"/>
-                            <datalist id="partNumberMRUList">
+                            <input type="text" class="form-control input-sm " list="poNumberPartNumberMRUList" ng-model="vm.findForm.partNumber" capitalize="true" name="none" autocomplete="off"/>
+                            <datalist id="poNumberPartNumberMRUList">
                                 <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
                             </datalist>
                         </div>
@@ -76,8 +76,8 @@
                             <label >{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input ng-disabled="vm.userData.restrictSupplier || vm.isSupplierSiteReadOnly" type="text" class="form-control input-sm " list="supplierMRUList" ng-model="vm.findForm.supplier" capitalize="true" name="none" autocomplete="off"/>
-                            <datalist id="supplierMRUList">
+                            <input ng-disabled="vm.userData.restrictSupplier || vm.isSupplierSiteReadOnly" type="text" class="form-control input-sm " list="poNumberSupplierMRUList" ng-model="vm.findForm.supplier" capitalize="true" name="none" autocomplete="off"/>
+                            <datalist id="poNumberSupplierMRUList">
                                 <option ng-repeat="mruData in vm.supplierMRUValues" value="{{mruData}}"></option>
                             </datalist>
                         </div>

@@ -7575,6 +7575,10 @@ class DataService {
         return this.doPut('cm/updateSaveGtType', params);
     }
 
+    deleteGtType(params) {
+        return this.doPut('cm/deleteGtTypeRecord', params);
+    }
+
     getGageRrQueryResult(params) {
         return this.doPut('/gt/getGageRrAnalysisQueryResult', params);
     }
@@ -8552,6 +8556,10 @@ class DataService {
 
     workInstAtChangeEvent(params) {
         return this.doPut('workInstAtChangeEvent', params);
+    }
+
+    getAllGtPwadminList(params) {
+        return this.doPut('/getAllGtPwadminList', params);
     }
 
     static factory($q, $http, restService) {

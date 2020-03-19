@@ -78,12 +78,12 @@
                                     <label>{{vm.vari[0].PART_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" class="form-control" capitalize="true" list="partNumberMRUList" ng-model="vm.findForm.partNumber" name="none" autocomplete="off">
+                                    <input type="text" class="form-control" capitalize="true" list="assetNumberPartNumberMRUList" ng-model="vm.findForm.partNumber" name="none" autocomplete="off">
                                     <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                         class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
-                                    <datalist id="partNumberMRUList">
+                                    <datalist id="assetNumberPartNumberMRUList">
                                         <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
                                     </datalist>
                                 </div>
