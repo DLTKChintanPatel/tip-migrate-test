@@ -9797,3 +9797,4 @@ WOULD_YOU_LIKE_TO_CONTINUE = Would you like to continue?
 SITE_CODE_IS_NOT_VALID = Entered Site Code is not valid
 CANNOT_DELETE_GT_TYPE = Cannot delete this GT Type as it is being in the GT Master for one or more Asset Records. Please transfer all Assets to another  GT Type before deleting a GT Type
 THE_COMMENCEMENT_OPERATION_ASSOCIATED_WITH_TIME_LAPSE_SHOULD_HAVE_BATCH = The Commencement Operation associated with this Time Lapse Data Segment should have one or more batch.
+CA_ENTERED_NOT_REL = The Corrective Action Code entered is not related to this CA Type
