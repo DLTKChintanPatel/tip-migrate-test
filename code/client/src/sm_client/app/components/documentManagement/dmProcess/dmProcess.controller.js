@@ -1,4 +1,4 @@
-// LINT_TAG B96833484C69AA425ABB90EEDE9149FAEB3FF07F1497A2E3B86EDEEC9E0646BE
+// LINT_TAG EBFE11D9F97840DB0B0C9FECDF5EBE453D904C26C5C82434278C7E5DD5BD7061
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -891,9 +891,11 @@ class dmProcessController extends ComponentController {
                 if (!this.$state.current.name.includes("dmapprovals")) {
                     disable = true;
                 }
-                for (var i = 0;i < this.domain.dmData.approvals.length;i++) {
-                    if ((this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") && this.domain.dmData.approvals[i].docRev == this.domain.dmData.dmRecord.docRev) {
-                        disable = true;
+                if (this.domain.dmData.approvals) {
+                    for (var i = 0;i < this.domain.dmData.approvals.length;i++) {
+                        if ((this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") && this.domain.dmData.approvals[i].docRev == this.domain.dmData.dmRecord.docRev) {
+                            disable = true;
+                        }
                     }
                 }
             } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
@@ -1199,11 +1201,6 @@ class dmProcessController extends ComponentController {
                     angular.element("#warningMessDm").modal("show");
                 }
             } else {
-                //set approvals data
-                if (params.toState == "WA") {
-                    this.domain.dmData.approvals = data.data.dmApprGroup;
-                }
-
                 //set new dmRecord
                 this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
 
