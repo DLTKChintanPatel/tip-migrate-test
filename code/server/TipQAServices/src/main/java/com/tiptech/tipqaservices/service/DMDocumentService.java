@@ -1,5 +1,5 @@
-// LINT_TAG D77E233D50CEA10EA85F88315ED78A5E1F0B715A974DEFD8C4851465D453D9EC
-// LINT_TAG E26FE45374392A9DF1E62235AC67B1F8A922F375D200AFDECBA89211B4E6D126
+// LINT_TAG 33548FF63F0F719AE6138F5A54F843810B1F4645FD0A4A32796E1BCA648B766
+// LINT_TAG A6C2E0AE380A31CC1385C67248C1DD7724392A55E9E7B2F2D6C00F6CFF3226DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -443,22 +443,54 @@ public class DMDocumentService {
 
         return response;
     }
+
+    private Map<String, String> getMajorMinorMap(List<DmDocumentHist> upperLevelList) {
+        Map<String, String> majorMinor = new HashMap<>();
+        for(DmDocumentHist upperLevel : upperLevelList) {
+            String major = majorRev(upperLevel.getDocRev());
+            if (StringUtils.isEmpty(major)) {
+                continue;
+            }
+            String minor = upperLevel.getDocRev().substring(major.length());
+            if (StringUtils.isEmpty(minor)) {
+                continue;
+            }
+            String last = majorMinor.get(major);
+            if (last == null) {
+                majorMinor.put(major, minor);
+            } else if (last.compareTo(minor) < 0) {
+                majorMinor.put(major, minor);
+            }
+        }
+        return majorMinor;
+    }
     
     public DocumentFamilyViewResponseDTO getDocumentFamilyViewAll ( DocumentFamilyViewRequestDTO req ) throws IllegalAccessException, InvocationTargetException {
         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
 
         List<DmDocumentHist> upperLevelList = dmDocumentDAO.getupperLevelDocumentHistList(req.getBusinessUnit(), req.getDmsn());
-        
+        Map<String, String> majorMinor = getMajorMinorMap(upperLevelList);
+
         for(DmDocumentHist upperLevel : upperLevelList) {
-            DocumentFamilyViewResponseDTO tempResponse = documentFamilyViewsAll( upperLevel, req.isShowAll() );
-            List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
-            //setting parent record for tree view with parentId of 0(top node)
-            DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
-            BeanUtils.copyProperties( parentTree, upperLevel );
-            parentTree.setKeyId( upperLevel.getDmDocumentHistPk());
-            parentTree.setParentId( 0L );
-            tempTree.add( parentTree );
-            response.addDocumentFamilyTreeView(tempTree);
+            String major = majorRev(upperLevel.getDocRev());
+            if (StringUtils.isEmpty(major)) {
+                continue;
+            }
+            String minor = upperLevel.getDocRev().substring(major.length());
+            if (StringUtils.isEmpty(minor)) {
+                continue;
+            }
+            if ( minor.equals(majorMinor.get(major))) {
+                DocumentFamilyViewResponseDTO tempResponse = documentFamilyViewsAll(upperLevel, req.isShowAll());
+                List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
+                //setting parent record for tree view with parentId of 0(top node)
+                DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
+                BeanUtils.copyProperties(parentTree, upperLevel);
+                parentTree.setKeyId(upperLevel.getDmDocumentHistPk());
+                parentTree.setParentId(0L);
+                tempTree.add(parentTree);
+                response.addDocumentFamilyTreeView(tempTree);
+            }
         }
         return response;
     }
@@ -2449,6 +2481,21 @@ public class DMDocumentService {
             return valid;
         }
         return valid;
+    }
+
+    private String majorRev(String docRev) {
+        int len = docRev.length();
+        int idx = 0;
+        for( ; idx < len; idx++ ) {
+            if ( !Character.isDigit(docRev.charAt(idx)) ) {
+                break;
+            }
+        }
+        String result = "";
+        if (idx > 0) {
+            result = docRev.substring(0, idx);
+        }
+        return result;
     }
     
     //ugly but works

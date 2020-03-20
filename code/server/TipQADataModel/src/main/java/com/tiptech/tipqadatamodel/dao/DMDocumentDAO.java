@@ -1,4 +1,4 @@
-// LINT_TAG 374DC1F4E321BCF5302D5A1D8CAD4C1D737A2A3AE52A49976D668CB4DDE2B7E1
+// LINT_TAG D7FFEEFD77FE4BE58FBD75DA8E65168D36E08B38B26F0A2A22AF287FA73819D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1073,15 +1073,15 @@ public class DMDocumentDAO extends BaseDAO {
         query.addEntity( DmDocumentHist.class );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
-        List<DmDocumentHist> dmDocument = query.list();
+        List<DmDocumentHist> histList = query.list();
         
-        for(int i = 0; i < dmDocument.size(); i++) {
-            if ("T".equals(dmDocument.get(i).getRevSupersedesPreRev()) && i < dmDocument.size() - 1) {
-                dmDocument.get(i + 1).setDocSuperseded("T");
+        for(int i = 0; i < histList.size(); i++) {
+            if ("T".equals(histList.get(i).getRevSupersedesPreRev()) && i < histList.size() - 1) {
+                histList.get(i + 1).setDocSuperseded("T");
             }
         }
         
-        return dmDocument;
+        return histList;
     }
     
     public DmChildDocs getDMChildUseGroup ( String businessUnit, Long dmsn, String docRev ) {
