@@ -4,19 +4,19 @@
             <div class="row">
                 <div class="col-md-4 col-sm-6">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}">{{vm.vari[0].APPROVAL_GROUP}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}" ng-mouseenter="vm.openHelpInfo('Approval_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPROVAL_GROUP}}</label>
                         <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly || !vm.isNew " ng-model="vm.segmentRecord.approvalGroup" maxlength="8" capitalize="true" ng-change="vm.dataModified();" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                         <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.groupName" maxlength="40" ng-change="vm.dataModified();" autocomplete="off"  name="none"/>
                     </div>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                         <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly name="none" autocomplete="off">
                     </div>
                 </div>
@@ -25,11 +25,11 @@
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.segmentRecord.forceLoginidUse" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}">{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}" ng-mouseenter="vm.openHelpInfo('Force_Login_ID_to_be_used', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
             </div>
             <div class="equal-margin">
                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.segmentRecord.sendReminderEmail" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}">{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}" ng-mouseenter="vm.openHelpInfo('When_Not_Performing_Escalations', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
             </div>
             <!-- According to ticket 28651, this is now an override for logins to approval not just email -->
             <!-- <div class="equal-margin">
