@@ -23,6 +23,7 @@ public class WorkOrderTravelerDetailReportDTO {
     private String whoModified;
     private String operationDesc;
     private BigDecimal stepOrder;
+    private Long changeEventNum;
     private List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList;
     private List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList;
     private Map<String, List<WorkOrderTravelerInProcessInspectionDTO>> procesInspectionListBySerial;
@@ -35,7 +36,15 @@ public class WorkOrderTravelerDetailReportDTO {
         this.operationStaus = (String) element[3];
         this.whoModified = (String) element[4];
         this.operationDesc = (String) element[5];
+        this.changeEventNum = ((BigDecimal) element[6]).longValue();
+    }
 
+    public Long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(Long changeEventNum) {
+        this.changeEventNum = changeEventNum;
     }
 
     public String getWorkorder() {
