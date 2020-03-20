@@ -25,7 +25,7 @@ class WorkInstructionController extends ComponentController {
         this.partNumberMRUValues = [];
         this.planApprovalTypes = [];
         this.scope = $scope;
-
+        this.travelerReportSelectedSteps = [];
         if (this.displayDetail == null) {
             this.displayDetail = false;
         }
