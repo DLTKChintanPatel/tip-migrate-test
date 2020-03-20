@@ -1628,6 +1628,11 @@ public class DMDocumentService {
                 
                 getNcRecordForDm(dmDocument);
                 response.setDmDocument(dmDocument);
+                List<DmNotifications> dmNotoficationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),dmDocument.getBusinessUnit(), dmDocument.getDmsn() );
+                for(DmNotifications dmNotification: dmNotoficationsList){
+                    notificationTemplateService.writeEmailRecordForDm(dmDocument, dmType.getDmTypeExt().getNotiTempltReassigned(), "", false, dmNotification.getApprovalGroup(), "");
+                }
+
                 break;
             case "REL":
                 //updateRelation function
