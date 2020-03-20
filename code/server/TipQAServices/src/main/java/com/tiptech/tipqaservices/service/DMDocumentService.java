@@ -1,5 +1,5 @@
-// LINT_TAG BAA55C9586949223001EF65609F089C3E1C9D0EF149AFB0C05835D0EFD7F5353
-// LINT_TAG F2DE5BDE75EF9F6812A5B55CA6744A3D989A0F24645364C8CA8650CF46CE4FC2
+// LINT_TAG D77E233D50CEA10EA85F88315ED78A5E1F0B715A974DEFD8C4851465D453D9EC
+// LINT_TAG E26FE45374392A9DF1E62235AC67B1F8A922F375D200AFDECBA89211B4E6D126
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2378,14 +2378,7 @@ public class DMDocumentService {
                 dmDocument.setNextEscDate(setDmEscDate("WE",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
             case "WA":
-                //updateRelation approvals
-                List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(), dmDocument.getDeptNumber());
-                for(DmAppr tempGrp : approvalList){
-                    dmApprDAO.saveOrUpdate(tempGrp);   
-                }
-                List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
-                dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
-                response.setDmApprGroup(approvalResponse);
+                //updateRelation approvals should not happen on reverse 40225
                 dmDocument.setDmStatus("WA");
                 dmDocument.setNextEscDate(setDmEscDate("WA",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
