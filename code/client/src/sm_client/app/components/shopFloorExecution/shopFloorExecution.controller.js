@@ -1,4 +1,4 @@
-// LINT_TAG 27AA91B8374EC029DB1F03C0BA0F08E09D341DA989445222BEC11A414C562757
+// LINT_TAG 709023CF0D9A91C386F70E62CD21790D00FB4FD32A38C612792C2BAED8FAC624
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4429,9 +4429,7 @@ class ShopFloorExecutionController extends ComponentController {
                                                 this.isTimeLapseElementInStep = true;
                                                 this.timeLapseElementIndex = i;
                                                 this.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
-                                                if (this.timeLapseBatchSelectGridData && this.timeLapseBatchSelectGridData.length > 0) {
-                                                    this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
-                                                }
+                                                this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
                                                 this.updateTimeLapseView();
                                             }
                                         }
@@ -9496,11 +9494,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        if (!this.isTimeLapseElementInStep || (this.isSerialized && this.timeLapseBatchSelectGridData && this.timeLapseBatchSelectGridData.length > 0)) {
+        if (!this.isTimeLapseElementInStep || this.isSerialized) {
             this.initiateNewBatchRecord();
-            return;
-        } else if (!this.timeLapseBatchSelectGridData || this.timeLapseBatchSelectGridData.length == 0) {
-            this.domain.messageDialogBoxService.show(this.getVariMessage("THE_COMMENCEMENT_OPERATION_ASSOCIATED_WITH_TIME_LAPSE_SHOULD_HAVE_BATCH"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         let dataGrid = getGridInstance(this.timeLapseNonSerializedBatchSelectGridContainer);
