@@ -1,4 +1,4 @@
-// LINT_TAG 8C62FAAD89EDD45F068DCB764C6D583956F37DE5420C026D33D9606543A189F8
+// LINT_TAG 53654A0750C8100D4A9332891A6D40E49DC4D60E5EBF1B7C5571472A1A682DB6
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -895,18 +895,22 @@ class CheckInTransactionController extends ComponentController {
     }
 
     maintenanceDetails() {
-        angular.element("#preventDefaultModal").modal("show");
         let params = {
             "businessUnit": this.userData.businessUnit,
             "toolNum":      this.currentSelectedRecord.toolNum
         };
         this.checkInTransactionService.getgtMasterPreventiveMaintenance(params).then(data => {
             if (data.message) {
-                angular.element("#preventDefaultModal").modal("hide");
+                // angular.element("#preventDefaultModal").modal("hide");
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.preventDefaultGridData = data.gtPreventMaintenanceList;
+                this.domain.preventDefaultGridData = data.gtPreventMaintenanceList.filter(item => item.pmType == 'Interval');
+                if (this.domain.preventDefaultGridData.length == 1) {
+                    openMaintenanceDetails(this, this.domain.preventDefaultGridData[0]);
+                } else {
+                    angular.element("#preventDefaultModal").modal("show");
+                }
             }
         });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 9A706E215EE380E0F251CE6BC5F4E0790531301EB4C5C59919920784FA683367
+// LINT_TAG 8897D27D8C935610E166D0DB06FCCEB7AA988F8753FDDA21E6B9E705669E58C5
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -1310,6 +1310,16 @@ class GtProcessPmResultsController extends GtResultController {
         //Lock the record
         if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.lockedSn != this.domain.gtSelectRow.gtsn) {
             super.lockRecord(this.domain.gtSelectRow.gtsn);
+        }
+    }
+
+    isIntervalRowSelected () {
+        let dataGrid = getGridInstance(this.maintSchedulingContainer);
+        if (dataGrid) {
+            let selectedRows = dataGrid.getSelectedRowsData();
+            return selectedRows && selectedRows[0] && selectedRows[0].pmType == "Interval";
+        } else {
+            return false;
         }
     }
 
