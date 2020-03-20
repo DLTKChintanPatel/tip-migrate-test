@@ -1,4 +1,4 @@
-// LINT_TAG 6E1DE4BB9BC08D5A2211B299C595638702DBA6B289C006B1436848A823ACC2D9
+// LINT_TAG F5688A09C1FEBBBFAE84106BA78EFB1DA18135C39F77307B7B9D74FDB0D1D3F4
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -924,7 +924,8 @@ class maintainenceController extends configurationInterface {
                 break;
             case "WorkOrder":
                 saveRequest.stgWorkOrderData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgWorkOrderOperationSteps = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgWorkOrderRouteHeaderData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgWorkOrderOperationSteps = toBeSavedOrUpdatedRows[2];
                 saveRequest.stgOperationData = toBeSavedOrUpdatedRows[3];
                 break;
             case "ASLOut":
