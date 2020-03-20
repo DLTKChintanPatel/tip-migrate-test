@@ -284,9 +284,9 @@ class SpecificInstructionListController extends SpecificInstructionController {
     filterSpecInstGrid(firstLoad) {
         if (this.domain.showCurrentOperationSelected && !this.objectIsEmpty(this.domain.selectedStep)) {
             this.specificInstructionGridData = this.domain.specificInstructionGridData.filter(record =>
-                record.operationCode == this.domain.selectedStep.operationCode
-                && record.stepOrder == this.domain.selectedStep.stepOrder
-                && record.stepOrderSub == this.domain.selectedStep.stepOrderSub);
+                (record.operationCode == this.domain.selectedStep.operationCode || record.operationCode == null)
+                && (record.stepOrder == this.domain.selectedStep.stepOrder || record.stepOrder == null)
+                && (record.stepOrderSub == this.domain.selectedStep.stepOrderSub || record.stepOrderSub == null));
             this.domain.currentSelectedSpecificInstructionRecord = {};
             if (firstLoad) {
                 this.domain.firstLoad = true;
