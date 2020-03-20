@@ -1,4 +1,4 @@
-// LINT_TAG 19ABF3476E7EB4968D04560CCFA69E5F5B7447B83D2D27703E3ECA5DEAB6290
+// LINT_TAG 287F8239C0FCDA97E627C403E370F73EB0EF1369565B90650330602E8D50D9F9
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -678,7 +678,7 @@ class WorkInstructionController extends ComponentController {
 
     constructDownloadForm () {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "workOrderTravelerReport";
+        var url = this.API_BASE_URL + "workInstructionChangeEventReport";
         var form = document.createElement( "form" );
         form.method = "POST";
         form.action = url;
