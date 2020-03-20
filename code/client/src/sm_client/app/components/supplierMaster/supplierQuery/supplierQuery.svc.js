@@ -1,4 +1,4 @@
-// LINT_TAG 1EDB620F6C06B93B54AC5E5D58AA0A6B11F512EB622F9EFBB7727369E7590638
+// LINT_TAG D3FAC84BB6B8A4522C4D018CC22D755206A787CBEB00F26F1070A1C2A982FB48
 'use strict';
 import $log from 'hlog';
 
@@ -10,248 +10,243 @@ class supplierQueryService {
     getSupplierQueryGridColumnsF(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER 
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'supplierName',
-                caption: lang.SUPPLIER_NAME 
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'rstatus',
-                caption: lang.STATUS 
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'supplierStatus',
-                caption: lang.SUPPLIER_STATUS 
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'parentSupplierID',
-                caption: lang.PARENT_SUPPLIER_ID 
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'lastReceipt',
-                caption: lang.LAST_RECEIPT
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang.SITE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'laborType',
-                caption: lang.LABOR_TYPE
+                "alignment": 'center',
+                "dataField": 'supplierName',
+                "caption":   lang.SUPPLIER_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'qualityRating',
-                caption: lang.QUALITY_RATING
+                "alignment": 'center',
+                "dataField": 'supplierStatus',
+                "caption":   lang.SUPPLIER_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'deliveryRating',
-                caption: lang.DELIVERY_RATING
+                "alignment": 'center',
+                "dataField": 'parentSupplierID',
+                "caption":   lang.PARENT_SUPPLIER_ID
             },
             {
-                alignment: 'center',
-                dataField: 'priceRating',
-                caption: lang.PRICE_RATING
+                "alignment": 'center',
+                "dataField": 'lastReceipt',
+                "caption":   lang.LAST_RECEIPT
             },
             {
-                alignment: 'center',
-                dataField: 'otherRating',
-                caption: lang.OTHER_RATING
+                "alignment": 'center',
+                "dataField": 'laborType',
+                "caption":   lang.LABOR_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'overall1Month',
-                caption: lang.OVERALL_1_MONTH
+                "alignment": 'center',
+                "dataField": 'qualityRating',
+                "caption":   lang.QUALITY_RATING
             },
             {
-                alignment: 'center',
-                dataField: 'overall3Month',
-                caption: lang.OVERALL_3_MONTH
+                "alignment": 'center',
+                "dataField": 'deliveryRating',
+                "caption":   lang.DELIVERY_RATING
             },
             {
-                alignment: 'center',
-                dataField: 'overall6Month',
-                caption: lang.OVERALL_6_MONTH
+                "alignment": 'center',
+                "dataField": 'priceRating',
+                "caption":   lang.PRICE_RATING
             },
             {
-                alignment: 'center',
-                dataField: 'overall12Month',
-                caption: lang.OVERALL_12_MONTH
+                "alignment": 'center',
+                "dataField": 'otherRating',
+                "caption":   lang.OTHER_RATING
             },
             {
-                alignment: 'center',
-                dataField: 'quality1Month',
-                caption: lang.QUALITY_1_MONTH
+                "alignment": 'center',
+                "dataField": 'overall1Month',
+                "caption":   lang.OVERALL_1_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'quality3Month',
-                caption: lang.QUALITY_3_MONTH
+                "alignment": 'center',
+                "dataField": 'overall3Month',
+                "caption":   lang.OVERALL_3_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'quality6Month',
-                caption: lang.QUALITY_6_MONTH
+                "alignment": 'center',
+                "dataField": 'overall6Month',
+                "caption":   lang.OVERALL_6_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'quality12Month',
-                caption: lang.QUALITY_12_MONTH
+                "alignment": 'center',
+                "dataField": 'overall12Month',
+                "caption":   lang.OVERALL_12_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'perGoal',
-                caption: lang.PER_GOAL
+                "alignment": 'center',
+                "dataField": 'quality1Month',
+                "caption":   lang.QUALITY_1_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'numericGoal',
-                caption: lang.NUMERIC_GOAL
+                "alignment": 'center',
+                "dataField": 'quality3Month',
+                "caption":   lang.QUALITY_3_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'supplierType',
-                caption: lang.SUPPLIER_TYPE
+                "alignment": 'center',
+                "dataField": 'quality6Month',
+                "caption":   lang.QUALITY_6_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'dateReceivedOnDock',
-                dataType : 'date',
-                caption: lang.DATE_RECEIVED_ON_DOCK
+                "alignment": 'center',
+                "dataField": 'quality12Month',
+                "caption":   lang.QUALITY_12_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'lastMonthRated',
-                caption: lang.LAST_MONTH_RATED
+                "alignment": 'center',
+                "dataField": 'perGoal',
+                "caption":   lang.PER_GOAL
             },
             {
-                alignment: 'center',
-                dataField: 'lastYearRated',
-                caption: lang.LAST_YEAR_RATED
+                "alignment": 'center',
+                "dataField": 'numericGoal',
+                "caption":   lang.NUMERIC_GOAL
             },
             {
-                alignment: 'center',
-                dataField: 'previousYearPOTotal',
-                caption: lang.PREVIOUS_YEAR_PO_TOTAL
+                "alignment": 'center',
+                "dataField": 'supplierType',
+                "caption":   lang.SUPPLIER_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToFRACAS',
-                caption: lang.APPLIES_TO_FRACAS
+                "alignment": 'center',
+                "dataField": 'dateReceivedOnDock',
+                "dataType":  'date',
+                "caption":   lang.DATE_RECEIVED_ON_DOCK
             },
             {
-                alignment: 'center',
-                dataField: 'qualityContact',
-                caption: lang.QUALITY_CONTACT
+                "alignment": 'center',
+                "dataField": 'lastMonthRated',
+                "caption":   lang.LAST_MONTH_RATED
             },
             {
-                alignment: 'center',
-                dataField: 'qualityContactPhone',
-                caption: lang.QUALITY_CONTACT_PHONE
+                "alignment": 'center',
+                "dataField": 'lastYearRated',
+                "caption":   lang.LAST_YEAR_RATED
             },
             {
-                alignment: 'center',
-                dataField: 'qualityContactEmail',
-                caption: lang.QUALITY_CONTACT_EMAIL
+                "alignment": 'center',
+                "dataField": 'previousYearPOTotal',
+                "caption":   lang.PREVIOUS_YEAR_PO_TOTAL
             },
             {
-                alignment: 'center',
-                dataField: 'supplierLimitedToToolManufacturing',
-                caption: lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING
+                "alignment": 'center',
+                "dataField": 'appliesToFRACAS',
+                "caption":   lang.APPLIES_TO_FRACAS
             },
             {
-                alignment: 'center',
-                dataField: 'dateLastSurveyed',
-                dataType : 'date',
-                caption: lang.DATE_LAST_SURVEYED
+                "alignment": 'center',
+                "dataField": 'qualityContact',
+                "caption":   lang.QUALITY_CONTACT
             },
             {
-                alignment: 'center',
-                dataField: 'dateSurveyDue',
-                dataType : 'date',
-                caption: lang.DATE_SURVEY_DUE
+                "alignment": 'center',
+                "dataField": 'qualityContactPhone',
+                "caption":   lang.QUALITY_CONTACT_PHONE
             },
             {
-                alignment: 'center',
-                dataField: 'surveyType',
-                caption: lang.SURVEY_TYPE
+                "alignment": 'center',
+                "dataField": 'qualityContactEmail',
+                "caption":   lang.QUALITY_CONTACT_EMAIL
             },
             {
-                alignment: 'center',
-                dataField: 'surveyApprovedClass',
-                caption: lang.SURVEY_APPROVED_CLASS
+                "alignment": 'center',
+                "dataField": 'supplierLimitedToToolManufacturing',
+                "caption":   lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING
             },
             {
-                alignment: 'center',
-                dataField: 'surveyRequired',
-                caption: lang.SURVEY_REQUIRED
+                "alignment": 'center',
+                "dataField": 'dateLastSurveyed',
+                "dataType":  'date',
+                "caption":   lang.DATE_LAST_SURVEYED
             },
             {
-                alignment: 'center',
-                dataField: 'surveyBy',
-                caption: lang.SURVEY_BY
+                "alignment": 'center',
+                "dataField": 'dateSurveyDue',
+                "dataType":  'date',
+                "caption":   lang.DATE_SURVEY_DUE
             },
             {
-                alignment: 'center',
-                dataField: 'dateFollowupDue',
-                dataType : 'date',
-                caption: lang.DATE_FOLLOWUP_DUE
+                "alignment": 'center',
+                "dataField": 'surveyType',
+                "caption":   lang.SURVEY_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'ratingLetterContactFirstName',
-                caption: lang.RATING_LETTER_CONTACT_FIRST_NAME
+                "alignment": 'center',
+                "dataField": 'surveyApprovedClass',
+                "caption":   lang.SURVEY_APPROVED_CLASS
             },
             {
-                alignment: 'center',
-                dataField: 'ratingLetterContactLastName',
-                caption: lang.RATING_LETTER_CONTACT_LAST_NAME
+                "alignment": 'center',
+                "dataField": 'surveyRequired',
+                "caption":   lang.SURVEY_REQUIRED
             },
             {
-                alignment: 'center',
-                dataField: 'printGroup',
-                caption: lang.PRINT_GROUP
+                "alignment": 'center',
+                "dataField": 'surveyBy',
+                "caption":   lang.SURVEY_BY
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'dateFollowupDue',
+                "dataType":  'date',
+                "caption":   lang.DATE_FOLLOWUP_DUE
             },
             {
-                alignment: 'center',
-                dataField: 'businessCode',
-                caption: lang.BUSINESS_CODE
+                "alignment": 'center',
+                "dataField": 'ratingLetterContactFirstName',
+                "caption":   lang.RATING_LETTER_CONTACT_FIRST_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'srCategory',
-                caption: lang.SR_CATEGORY
-            },  
-            {
-                alignment: 'center',
-                dataField: 'mrp_Status',
-                caption: lang.MRP_STATUS
+                "alignment": 'center',
+                "dataField": 'ratingLetterContactLastName',
+                "caption":   lang.RATING_LETTER_CONTACT_LAST_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'poYearToDate',
-                caption: lang.PO_YEAR_TO_DATE
+                "alignment": 'center',
+                "dataField": 'printGroup',
+                "caption":   lang.PRINT_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'subtierType',
-                caption: lang.SM_SUBTIER_TYPE
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessCode',
+                "caption":   lang.BUSINESS_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'srCategory',
+                "caption":   lang.SR_CATEGORY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'mrp_Status',
+                "caption":   lang.MRP_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'poYearToDate',
+                "caption":   lang.PO_YEAR_TO_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subtierType',
+                "caption":   lang.SM_SUBTIER_TYPE
             }
         ];
         return columns;
@@ -259,165 +254,170 @@ class supplierQueryService {
     getSupplierQueryGridColumnsT(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER 
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.PO_YEAR_TO_DATE
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang.PO_YEAR_TO_DATE
             },
             {
-                alignment: 'center',
-                dataField: 'supplierName',
-                caption: lang.SUPPLIER_NAME 
+                "alignment": 'center',
+                "dataField": 'supplierName',
+                "caption":   lang.SUPPLIER_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'rstatus',
-                caption: lang.STATUS 
-            },   
-            {
-                alignment: 'center',
-                dataField: 'parentSupplierID',
-                caption: lang.PARENT_SUPPLIER_ID 
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'lastReceipt',
-                caption: lang.LAST_RECEIPT
+                "alignment": 'center',
+                "dataField": 'supplierStatus',
+                "caption":   lang.SUPPLIER_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'laborType',
-                caption: lang.LABOR_TYPE
+                "alignment": 'center',
+                "dataField": 'parentSupplierID',
+                "caption":   lang.PARENT_SUPPLIER_ID
             },
             {
-                alignment: 'center',
-                dataField: 'qualityRating',
-                caption: lang.QUALITY_RATING
+                "alignment": 'center',
+                "dataField": 'lastReceipt',
+                "caption":   lang.LAST_RECEIPT
             },
             {
-                alignment: 'center',
-                dataField: 'deliveryRating',
-                caption: lang.DELIVERY_RATING
+                "alignment": 'center',
+                "dataField": 'laborType',
+                "caption":   lang.LABOR_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'priceRating',
-                caption: lang.PRICE_RATING
+                "alignment": 'center',
+                "dataField": 'qualityRating',
+                "caption":   lang.QUALITY_RATING
             },
             {
-                alignment: 'center',
-                dataField: 'otherRating',
-                caption: lang.OTHER_RATING
+                "alignment": 'center',
+                "dataField": 'deliveryRating',
+                "caption":   lang.DELIVERY_RATING
             },
             {
-                alignment: 'center',
-                dataField: 'overall1Month',
-                caption: lang.OVERALL_1_MONTH
+                "alignment": 'center',
+                "dataField": 'priceRating',
+                "caption":   lang.PRICE_RATING
             },
             {
-                alignment: 'center',
-                dataField: 'overall3Month',
-                caption: lang.OVERALL_3_MONTH
+                "alignment": 'center',
+                "dataField": 'otherRating',
+                "caption":   lang.OTHER_RATING
             },
             {
-                alignment: 'center',
-                dataField: 'overall6Month',
-                caption: lang.OVERALL_6_MONTH
+                "alignment": 'center',
+                "dataField": 'overall1Month',
+                "caption":   lang.OVERALL_1_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'overall12Month',
-                caption: lang.OVERALL_12_MONTH
+                "alignment": 'center',
+                "dataField": 'overall3Month',
+                "caption":   lang.OVERALL_3_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'quality1Month',
-                caption: lang.QUALITY_1_MONTH
+                "alignment": 'center',
+                "dataField": 'overall6Month',
+                "caption":   lang.OVERALL_6_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'quality3Month',
-                caption: lang.QUALITY_3_MONTH
+                "alignment": 'center',
+                "dataField": 'overall12Month',
+                "caption":   lang.OVERALL_12_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'quality6Month',
-                caption: lang.QUALITY_6_MONTH
+                "alignment": 'center',
+                "dataField": 'quality1Month',
+                "caption":   lang.QUALITY_1_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'quality12Month',
-                caption: lang.QUALITY_12_MONTH
+                "alignment": 'center',
+                "dataField": 'quality3Month',
+                "caption":   lang.QUALITY_3_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'perGoal',
-                caption: lang.PER_GOAL
+                "alignment": 'center',
+                "dataField": 'quality6Month',
+                "caption":   lang.QUALITY_6_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'numericGoal',
-                caption: lang.NUMERIC_GOAL
+                "alignment": 'center',
+                "dataField": 'quality12Month',
+                "caption":   lang.QUALITY_12_MONTH
             },
             {
-                alignment: 'center',
-                dataField: 'supplierType',
-                caption: lang.SUPPLIER_TYPE
+                "alignment": 'center',
+                "dataField": 'perGoal',
+                "caption":   lang.PER_GOAL
             },
             {
-                alignment: 'center',
-                dataField: 'dateReceivedOnDock',
-                dataType : 'date',
-                caption: lang.DATE_RECEIVED_ON_DOCK
+                "alignment": 'center',
+                "dataField": 'numericGoal',
+                "caption":   lang.NUMERIC_GOAL
             },
             {
-                alignment: 'center',
-                dataField: 'lastMonthRated',
-                caption: lang.LAST_MONTH_RATED
+                "alignment": 'center',
+                "dataField": 'supplierType',
+                "caption":   lang.SUPPLIER_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'lastYearRated',
-                caption: lang.LAST_YEAR_RATED
+                "alignment": 'center',
+                "dataField": 'dateReceivedOnDock',
+                "dataType":  'date',
+                "caption":   lang.DATE_RECEIVED_ON_DOCK
             },
             {
-                alignment: 'center',
-                dataField: 'previousYearPOTotal',
-                caption: lang.PREVIOUS_YEAR_PO_TOTAL
+                "alignment": 'center',
+                "dataField": 'lastMonthRated',
+                "caption":   lang.LAST_MONTH_RATED
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToFRACAS',
-                caption: lang.APPLIES_TO_FRACAS
+                "alignment": 'center',
+                "dataField": 'lastYearRated',
+                "caption":   lang.LAST_YEAR_RATED
             },
             {
-                alignment: 'center',
-                dataField: 'supplierLimitedToToolManufacturing',
-                caption: lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING
+                "alignment": 'center',
+                "dataField": 'previousYearPOTotal',
+                "caption":   lang.PREVIOUS_YEAR_PO_TOTAL
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'appliesToFRACAS',
+                "caption":   lang.APPLIES_TO_FRACAS
             },
             {
-                alignment: 'center',
-                dataField: 'businessCode',
-                caption: lang.BUSINESS_CODE
+                "alignment": 'center',
+                "dataField": 'supplierLimitedToToolManufacturing',
+                "caption":   lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING
             },
             {
-                alignment: 'center',
-                dataField: 'srCategory',
-                caption: lang.SR_CATEGORY
-            },  
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
             {
-                alignment: 'center',
-                dataField: 'poYearToDate',
-                caption: lang.PO_YEAR_TO_DATE
+                "alignment": 'center',
+                "dataField": 'businessCode',
+                "caption":   lang.BUSINESS_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'srCategory',
+                "caption":   lang.SR_CATEGORY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'mrp_Status',
+                "caption":   lang.MRP_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'poYearToDate',
+                "caption":   lang.PO_YEAR_TO_DATE
             },
         ];
         return columns;
@@ -426,21 +426,20 @@ class supplierQueryService {
     getSmData(data) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            supplierNumber: userData.restrictSupplier,
-            siteCode: data.siteCode,
-            businessUnit: userData.businessUnit,
-            loginId: userData.loginId,
-            isCaViewOnly: data.isCaViewOnly
-        }
+            "supplierNumber": userData.restrictSupplier,
+            "siteCode":       data.siteCode,
+            "businessUnit":   userData.businessUnit,
+            "loginId":        userData.loginId,
+            "isCaViewOnly":   data.isCaViewOnly
+        };
         return this.dataService.getSMRecord(request).then(result => result.data);
     }
 
-
-    getSupplierListData(query){
+    getSupplierListData(query) {
         return this.dataService.getSupplierListData(query).then(result => result.data);
     }
 
-    getSupplierBySiteCode(request){
+    getSupplierBySiteCode(request) {
         return this.dataService.getSupplierBySiteCode(request).then(result => result.data);
     }
 
@@ -456,11 +455,11 @@ class supplierQueryService {
         return this.dataService.deleteUserSavedQuery(params).then(result => result.data);
     }
 
-      static factory(dataService) {
+    static factory(dataService) {
         return new supplierQueryService(dataService);
     }
 }
 
-supplierQueryService.factory.$inject = ['dataService'];
+supplierQueryService.factory.$inject = [ 'dataService' ];
 //supplierQueryService.factory.$inject = ['suppliermasterdomain'];
 export default supplierQueryService;
