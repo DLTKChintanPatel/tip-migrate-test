@@ -1,4 +1,4 @@
-// LINT_TAG 4204FCE1FF1C37042E64597913BC71C2C9E8FDF583D09D20FEB7F6BC63C0FD9
+// LINT_TAG C45BC97C630E6053F711F009EE633D568C8AF76301AE6175668F7431FA7F67A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,7 +39,7 @@ public class DmApprDAO extends BaseDAO{
        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(DmAppr.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.in("dmsn", dmsn));
+        cr.add(Restrictions.eq("dmsn", dmsn));
         cr.addOrder(Order.desc("dmApprPk"));
 //        cr.addOrder(Order.asc("docRev"));
 //        cr.addOrder(Order.asc("presp"));
