@@ -1,25 +1,25 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}">{{vm.vari[0].EXPORT_LICENSE}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}" ng-mouseenter="vm.openHelpInfo('Export_License', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EXPORT_LICENSE}}</label>
             <input type="text" maxlength="20" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense" ng-disabled="vm.isScreenReadOnly" capitalize="true" name="none" autocomplete="off">
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-8 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
             <input type="text" maxlength="60" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicenseDesc" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY}}">{{vm.vari[0].ISSUING_AGENCY}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY}}" ng-mouseenter="vm.openHelpInfo('Issuing_Agency_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ISSUING_AGENCY}}</label>
             <input type="text" maxlength="15" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportAgency" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESTINATION_COUNTRY}}">{{vm.vari[0].DESTINATION_COUNTRY}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESTINATION_COUNTRY}}" ng-mouseenter="vm.openHelpInfo('Destination_Country', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESTINATION_COUNTRY}}</label>
             <input type="text" maxlength="3" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDestCountry" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
         </div>
     </div>
@@ -53,13 +53,13 @@
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_PREPARED }}">{{vm.vari[0].DATE_PREPARED}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_PREPARED }}" ng-mouseenter="vm.openHelpInfo('Date_Prepared', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_PREPARED}}</label>
             <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.exportDatePrepared" ng-disabled="vm.isScreenReadOnly" autocomplete="off" />
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LICENSE_VALID_UNTIL}}">{{vm.vari[0].LICENSE_VALID_UNTIL}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LICENSE_VALID_UNTIL}}" ng-mouseenter="vm.openHelpInfo('License_Valid_Until', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LICENSE_VALID_UNTIL}}</label>
             <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.exportDateValid" ng-disabled="vm.isScreenReadOnly" autocomplete="off" />
         </div>
     </div>
@@ -71,13 +71,13 @@
                 <div class="col-md-8 col-sm-12">
                     <div class="row" id="radioset">
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio2" ng-model="vm.domain.currentSelectedRecord.exportType" ng-change="vm.dataModified()" name="radio" value="P" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].PERMANENT_EXPORT}}</label>
+                            <input type="radio" id="radio2" ng-model="vm.domain.currentSelectedRecord.exportType" ng-change="vm.dataModified()" name="radio" value="P" ng-disabled="vm.isScreenReadOnly"><label ng-mouseenter="vm.openHelpInfo('License_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERMANENT_EXPORT}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio3" ng-model="vm.domain.currentSelectedRecord.exportType" ng-change="vm.dataModified()" name="radio" value="T" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].TEMPORARY_EXPORT}}</label>
+                            <input type="radio" id="radio3" ng-model="vm.domain.currentSelectedRecord.exportType" ng-change="vm.dataModified()" name="radio" value="T" ng-disabled="vm.isScreenReadOnly"><label ng-mouseenter="vm.openHelpInfo('License_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TEMPORARY_EXPORT}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio4" ng-model="vm.domain.currentSelectedRecord.exportType" ng-change="vm.dataModified()" name="radio" value="I" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].TEMPORARY_IMPORT}}</label>
+                            <input type="radio" id="radio4" ng-model="vm.domain.currentSelectedRecord.exportType" ng-change="vm.dataModified()" name="radio" value="I" ng-disabled="vm.isScreenReadOnly"><label ng-mouseenter="vm.openHelpInfo('License_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TEMPORARY_IMPORT}}</label>
                         </div>
                     </div>
                 </div>
@@ -86,13 +86,13 @@
     </div>
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}">{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}" ng-mouseenter="vm.openHelpInfo('PM_DDTC_App_Registrant_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
             <input type="text" maxlength="10" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pmddtcCode" ng-disabled="vm.isScreenReadOnly" name="none" autocomplete="off">
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
             <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.businessUnit"
                 readonly name="none" autocomplete="off">
         </div>
@@ -102,17 +102,17 @@
             <button class="btn btn-md  btn-primary" ng-click="vm.auditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{ vm.vari[0].AUDIT_TRAIL }}</button>
         </div>
         <div class="equal-margin col-md-3 col-sm-6">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
             <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.revision"
                 readonly name="none" autocomplete="off">
         </div>
         <div class="equal-margin col-md-4 col-sm-6">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
             <input type="text" class="form-control" ng-model="vm.dateModified"
                 readonly name="none" autocomplete="off">
         </div>
         <div class="equal-margin col-md-3 col-sm-6 has-feedback">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
             <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.whoModified"
                 readonly name="none" autocomplete="off">
             <span ng-click="vm.showInfoDrilldownFrom(vm.domain.currentSelectedRecord.whoModified, vm.vari[0].REVISED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
@@ -121,7 +121,7 @@
     <div class="row">
         <div class="slimAttachmentBar col-md-12 col-sm-12">
             <span>
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMENTS}}</label>
             </span>
             <textarea class="form-control form-control-static" rows="5" ng-change="vm.commentModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.memoText"></textarea>
             <attachmentbar class="dropdown" settings="vm.exportLicenseFormViewAttachSettings" save-parent="vm.updateExportLicesnseAttachentGrp(attachmentGrp)"></attachmentbar>
@@ -140,12 +140,12 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-12">
-                        <label>{{ vm.vari[0].EXPORT_LICENSE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Export_License', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].EXPORT_LICENSE}}</label>
                         <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.exportLicense"
                             readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-3 col-sm-12">
-                        <label>{{ vm.vari[0].REVISION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISION}}</label>
                         <input type="text" class="form-control" ng-model="vm.currentSelecteAuditExportLicenseRecord.revision"
                             readonly name="none" autocomplete="off">
                     </div>
