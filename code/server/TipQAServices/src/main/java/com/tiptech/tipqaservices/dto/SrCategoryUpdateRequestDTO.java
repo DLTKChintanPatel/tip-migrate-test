@@ -74,6 +74,7 @@ public class SrCategoryUpdateRequestDTO {
     private Long riDelivPieces;     //Receiving Delivery
     private Long riDelivLots;      //Receiving Delivery
     private String qualUsesDateRec;
+    private String useWorkDays;
 
     //Nonconformance
     List<SrNcScale> ncScale;
@@ -909,6 +910,14 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setQualUsesDateRec(String qualUsesDateRec) {
         this.qualUsesDateRec = qualUsesDateRec;
+    }
+
+    public String getUseWorkDays() {
+        return useWorkDays;
+    }
+
+    public void setUseWorkDays(String useWorkDays) {
+        this.useWorkDays = useWorkDays;
     }
 
     public boolean validate() throws Exception {
