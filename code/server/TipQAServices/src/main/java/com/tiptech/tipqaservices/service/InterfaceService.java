@@ -1,4 +1,4 @@
-// LINT_TAG 99CE0B344F227C8EA230B2465B8CB15E0152B272F6B42072DEE4F280D7240C42
+// LINT_TAG FB252679B2C68EACCC69724066EEE359D2501BE7BC8849CE11F9B6A6E04BD908
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2279,6 +2279,7 @@ public class InterfaceService {
                     break;
                 case "WorkOrder":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgWorkOrderData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgWorkOrderRouteHeaderData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgWorkOrderOperationSteps());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgOperationData());
                     break;
