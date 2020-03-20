@@ -3416,10 +3416,10 @@ public class CommonCodeMaintService {
             response.setMessage("GT_TYPE_NOT_FOUND");
             return response;
         }
-        if(!req.isUseHistory()) {
-            String[] excluded = {"gtTypePk", "businessUnit", "typeRev", "whoModified"};
-            PropertyHelper.copyProperties(req, newgtType, excluded);
-        }
+//        if(!req.isUseHistory()) {
+//            String[] excluded = {"gtTypePk", "businessUnit", "typeRev", "whoModified"};
+//            PropertyHelper.copyProperties(req, newgtType, excluded);
+//        }
 
         newgtType.setRevDate(dateUtils.getCurrentDBDate());
         newgtType.setWhoModified(userInfo.getLoginId());
