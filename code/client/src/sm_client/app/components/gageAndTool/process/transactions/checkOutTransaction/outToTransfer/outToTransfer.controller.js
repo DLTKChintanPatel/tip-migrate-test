@@ -1,4 +1,4 @@
-// LINT_TAG C105753C0E209D1F99E083A552DBCE2E0E4B9FA93FE72BD351C80E70AFD0F789
+// LINT_TAG F708A59C551787FE2C0041EB342E1C2CBFC40DE4DC12ED1281309896BBF127CD
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -88,17 +88,16 @@ class OutToTransferController extends CheckOutTransactionController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gtTypeStockRoomList = data.data.securityGrpToGtTypeRelListAllGroups || [];
-                    let item = this.gtTypeStockRoomList.find(current => current.gtype == this.userData.gtData.gtype && current.stockRoom == this.userData.gtData.stockRoom);
-                    this.selectedAssetTypeAndStockRoom = item;
                     this.domain.outToTransferInfo.newToolType = this.userData.gtData.gtype;
-                    this.domain.outToTransferInfo.newStockRoom = this.userData.gtData.stockRoom;
+                    this.updateSockRoomList(this.userData.gtData ? this.userData.gtData.stockRoom : "");
                 }
             });
     }
 
-    updateSockRoomList() {
-        this.domain.outToTransferInfo.newToolType = this.selectedAssetTypeAndStockRoom.gtype;
-        this.domain.outToTransferInfo.newStockRoom = this.selectedAssetTypeAndStockRoom.stockRoom;
+    updateSockRoomList(initialStockRoomValue) {
+        // assume gtTypeStockRoomList
+        this.stockRoomList = this.gtTypeStockRoomList.filter(row => row.gtype == this.domain.outToTransferInfo.newToolType);
+        this.domain.outToTransferInfo.newStockRoom = initialStockRoomValue || "";
     }
 
     getEditorConfig() {
