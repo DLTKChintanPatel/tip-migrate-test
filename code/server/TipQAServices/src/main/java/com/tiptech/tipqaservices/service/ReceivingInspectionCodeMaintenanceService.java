@@ -98,37 +98,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListPartition;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
-import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
-import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
-import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
-import com.tiptech.tipqaservices.dto.QIFTraceabilityDataDTO;
-import com.tiptech.tipqaservices.dto.QIFUploadDTO;
-import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
-import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
-import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotSampleListRequestDTO;
-import com.tiptech.tipqaservices.dto.RiFirstReceiptHistoryListResponseDTO;
-import com.tiptech.tipqaservices.dto.RiMasterMassUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.RiMasterQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.RiMasterSaveUpdateDeleteRequestDTO;
-import com.tiptech.tipqaservices.dto.RiReportCriteriaDTO;
-import com.tiptech.tipqaservices.dto.RiSampleLevelListRequestDTO;
-import com.tiptech.tipqaservices.dto.RiSampleLevelListResponseDTO;
-import com.tiptech.tipqaservices.dto.RiSampleLevelSaveUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.RiSkipLotHistoryListResponseDTO;
-import com.tiptech.tipqaservices.dto.RiSpecCritListResponseDTO;
-import com.tiptech.tipqaservices.dto.RiSpecCritQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponse;
-import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponseListDTO;
-import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
-import com.tiptech.tipqaservices.dto.UploadRiCriteriaResponseDTO;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -1803,6 +1773,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 criteriaList = new ArrayList<>();
                 Map<Long, RiReportCriteriaDTO> riResultPkMap = new HashMap<>();
                 Map<String, GOperationStatus> operationStatusMap = new HashMap<>();
+                RiSetup riSetup = riCriteriaDAO.getRiSetup( request.getBusinessUnit() );
                 for(RICriteriaRecordDTO measure: measureList) {
                     
                     if(!isNullorEmpty(measure.getOperationStatus())) {
@@ -1830,7 +1801,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                             criteria.setResultMtsn(0L);
                         }
                         criteria.setResultComments(getMemoHtmlForRI(criteria.getResultMtsn(), measure.getBusinessUnit()));
-                        criteria.setInstructionComments(getMemoHtmlForRI(criteria.getInstMtsn(), measure.getBusinessUnit()));
+                        criteria.setInstructionComments(getMemoHtmlForRiInstruction(criteria.getInstMtsn(), measure.getBusinessUnit(), criteria.getCritCode(), criteria.getCritRev(), measure.getCritSn(), measure.getCritType(), riSetup.getReqCritApproval()));
                         if (criteria.getResultAttachmentGrp() != 0) {
                             criteria.setResultAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getResultAttachmentGrp()), "G"));
                             if(request.isIncludeInspectionCriteria()) {
@@ -1957,6 +1928,26 @@ public class ReceivingInspectionCodeMaintenanceService {
             return null;
         }
         String htmlText = memoService.getMemoText(new MemoRequestDTO("RI", "A", mtsn), businessUnit, false).getMemoHtml();
+        if(htmlText != null) {
+            htmlText = StringHelper.filterMemoTextForPdf(htmlText);
+        }
+        return htmlText;
+    }
+
+    private String getMemoHtmlForRiInstruction(long mtsn, String businessUnit, String critCode, long critRev, Long critSn, String critType, String reqCriteriaApproval) {
+        if(mtsn == 0) {
+            return null;
+        }
+        InspectionMemoRequestDTO req = new InspectionMemoRequestDTO();
+        MemoRequestDTO memoReq = new MemoRequestDTO("RI","A", mtsn, businessUnit);
+        req.setBusinessUnit(businessUnit);
+        req.setCritCode(critCode);
+        req.setCritRev(critRev);
+        req.setCritSN(critSn);
+        req.setCritType(critType);
+        req.setReqCritApproval(reqCriteriaApproval);
+        req.setMemoRequestDTO(memoReq);
+        String htmlText = receivingInspectionService.getMemoText(req).getMemoHtml();
         if(htmlText != null) {
             htmlText = StringHelper.filterMemoTextForPdf(htmlText);
         }

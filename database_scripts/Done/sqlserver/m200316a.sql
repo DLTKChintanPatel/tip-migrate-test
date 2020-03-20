@@ -27,7 +27,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.tableExists('STG_NC_HEADER');
+	set @ex = dbo.tableExists('STG_PERSONNEL_BUM_JOB');
 	if @ex < 1
 	begin
 		CREATE TABLE STG_PERSONNEL_BUM_JOB (

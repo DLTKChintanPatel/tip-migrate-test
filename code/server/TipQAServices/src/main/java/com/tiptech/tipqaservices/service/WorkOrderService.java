@@ -970,6 +970,7 @@ public class WorkOrderService {
             parameters.put("partDesc", workORder.getPartDesc());
             parameters.put("stepIncludeMsg", isAllStepInclude ? "" : "Not all Operation Steps are Included in this Report");
             parameters.put("partCriticalityCode", workORder.getPartCriticalityCode());
+            parameters.put("changeEventNum", request.getChangeEventNum());
 
             if (request.isPrintOneReportForEachSerial() && serialNums != null && !serialNums.isEmpty()) {
                 for (String serialNum : serialNums) {
@@ -1007,6 +1008,24 @@ public class WorkOrderService {
             }
         }
         return reportList;
+    }
+
+    public ReportResponseDTO generateWorkInstructionChangeEventReport(WorkOrderQueryRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "workInstructionChangeEvent" + File.separator + "workInstructionChangeEvent.jasper";
+        response = this.fillWorkInstructionChangeEventReport(compiledReportFilePath, request);
+        return response;
+    }
+
+    public ReportResponseDTO fillWorkInstructionChangeEventReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+
+        ReportResponseDTO response = new ReportResponseDTO();
+        List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
+        long start = System.currentTimeMillis();
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        reportService.exportToPdf(reportList, response, "Work Order Traveler Report.pdf");
+        return response;
     }
     
     public ActiveWorkOrderResponseDTO getActiveWorkOrder(ActiveWorkOrderRequestDTO request) {
