@@ -659,7 +659,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             }
         }
 
-        if (this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+        if (this.domain.currentOperationInfo.woOperationStepRecord &&
+            this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn

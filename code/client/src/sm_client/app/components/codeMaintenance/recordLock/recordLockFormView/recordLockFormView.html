@@ -2,7 +2,7 @@
         <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
                 <input type="text" class="form-control input-sm" ng-model="vm.record.lockSn" readonly name="none" autocomplete="off"/>
             </div>
         </div>
@@ -10,7 +10,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].LOCK_VALUE}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Locked_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCK_VALUE}}</label>
                 <input type="text" class="form-control input-sm" ng-model="vm.record.lockValue" readonly name="none" autocomplete="off">
             </div>
         </div>
@@ -18,7 +18,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].LOCKED_BY}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Locked_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCKED_BY}}</label>
                 <input type="text" class="form-control input-sm" ng-model="vm.record.lockBy" readonly name="none" autocomplete="off"/>
             </div>
         </div>
@@ -26,7 +26,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].DATE_LOCKED}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Date_Locked', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_LOCKED}}</label>
                 <input type="text" class="form-control input-sm" ng-model="vm.record.lockDateValue" readonly name="none" autocomplete="off"/>
             </div>
         </div>
@@ -34,7 +34,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].MODULE}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Module', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MODULE}}</label>
                 <input type="text" class="form-control input-sm" ng-model="vm.record.moduleCode" readonly name="none" autocomplete="off"/>
             </div>
         </div>
@@ -42,7 +42,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].LOCK_STATUS}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Lock_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCK_STATUS}}</label>
                 <div id="recordLockedCheckBox" dx-check-box="{value: null, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.readOnly'}}" ng-model="vm.record.recordLockedValue" ng-change="vm.valueChanged()"></div>
             </div>
         </div>
@@ -50,7 +50,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control input-sm" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"/>
             </div>
         </div>
@@ -60,7 +60,7 @@
     <!-- <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].LOCKED_FOR_OFFLINE}}</label>
+                <label >{{vm.vari[0].LOCKED_FOR_OFFLINE}}</label>
                 <div id="lockedForOfflineCheckBox" dx-check-box="{value: null, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.readOnly'}}" ng-model="vm.record.lockedForOfflineValue" ng-change="vm.valueChanged()"></div>
             </div>
         </div>

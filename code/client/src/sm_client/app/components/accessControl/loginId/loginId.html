@@ -4,14 +4,14 @@
         <div class="col-md-7 col-sm-6">
             <div class="row">
                 <div class="col-md-2">
-                    <label>{{vm.vari[0].LOGIN_ID}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
                 </div>
                 <div class="col-md-4">
                     <input type="text" class="form-control" readonly
                     ng-value="vm.domain.isCreatingNew ? vm.domain.currentSelectedLoginIdDetail.loginid : vm.domain.currentSelectedLoginIdRecord.loginid" name="none" autocomplete="off">
                 </div>
                 <div class="col-md-2">
-                    <label>{{vm.vari[0].PERSONNEL_ID}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Personnel_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERSONNEL_ID}}</label>
                 </div>
                 <div class="col-md-4 has-feedback">
                     <input type="text" maxlength="20" class="form-control" id="personnelIdFld"
