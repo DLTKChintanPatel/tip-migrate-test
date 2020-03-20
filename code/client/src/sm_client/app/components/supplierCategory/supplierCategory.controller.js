@@ -479,6 +479,7 @@ class SupplierCategoryController extends ComponentController {
         this.useRecDateMRP = this.srCategorySpecificData.supplierCategory.useRecDateMRP;
         this.nullDateOntime = this.srCategorySpecificData.supplierCategory.nullDateOntime;
         this.qualUsesDateRec = this.srCategorySpecificData.supplierCategory.qualUsesDateRec;
+        this.useWorkDays = this.srCategorySpecificData.supplierCategory.useWorkDays;
 
         //Nonconformance
         this.ncScaleData = this.srCategorySpecificData.ncScale;
@@ -602,6 +603,7 @@ class SupplierCategoryController extends ComponentController {
         this.useRecDateMRP = "F";
         this.nullDateOntime = "";
         this.qualUsesDateRec = "F";
+        this.useWorkDays = "F";
 
         //Nonconformance
         this.ncWeightPieces = "";
@@ -1048,6 +1050,7 @@ class SupplierCategoryController extends ComponentController {
             "carryoverForNoRecpt":              this.carryoverForNoRecpt,
             "valueForNoRecpt":                  this.valueForNoRecpt,
             "qualUsesDateRec":                  this.qualUsesDateRec,
+            "useWorkDays":                      this.useWorkDays
         };
 
         let isValidSrCategory = this.validateSrcategorySetup();
