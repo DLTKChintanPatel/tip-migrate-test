@@ -26,7 +26,7 @@
         <div class="row margin-btn-rows">
             <div class="col-md-2" style="text-align:right; padding-top:8px">
                 <label class="wrap-lablel"
-                    ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
+                    ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}" ng-mouseenter="vm.openHelpInfo('Administrator', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADMINISTRATOR}}</label>
             </div>
             <div class="col-md-3 has-feedback">
                 <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"

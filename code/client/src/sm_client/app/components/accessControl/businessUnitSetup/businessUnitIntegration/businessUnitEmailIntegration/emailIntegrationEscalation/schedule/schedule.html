@@ -27,7 +27,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
+                        ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}" ng-mouseenter="vm.openHelpInfo('Administrator', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADMINISTRATOR}}</label>
                 </div>
                 <div class="col-md-3 has-feedback">
                     <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()"
@@ -43,7 +43,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].SCHEDULE_TYPE}}">{{vm.vari[0].SCHEDULE_TYPE}}</label>
+                        ng-attr-title="{{vm.vari[0].SCHEDULE_TYPE}}" ng-mouseenter="vm.openHelpInfo('Schedule_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SCHEDULE_TYPE}}</label>
                 </div>
                 <div class="col-md-3">
                     <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.TEscalationOptions.ScheduleType" ng-change="vm.valueChanged()">
@@ -52,7 +52,7 @@
                 </div>
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}">{{vm.vari[0].SCHEDULE_INTERVAL}}</label>
+                        ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}" ng-mouseenter="vm.openHelpInfo('Schedule_Interval', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SCHEDULE_INTERVAL}}</label>
                 </div>
                 <div ng-if="vm.TEscalationOptions.ScheduleType == 'Weekly'">
                     <div class="col-md-2" style="padding-left: 0;">
@@ -130,7 +130,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].NEXT_START_TIME}}">{{vm.vari[0].NEXT_START_TIME}}</label>
+                        ng-attr-title="{{vm.vari[0].NEXT_START_TIME}}" ng-mouseenter="vm.openHelpInfo('Next_Start_Time', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEXT_START_TIME}}</label>
                 </div>
                 <div class="col-md-7">
                     <input class="form-control" ng-disabled="true" ng-model="vm.agentInfoListEscalation.nextStartTime" />
