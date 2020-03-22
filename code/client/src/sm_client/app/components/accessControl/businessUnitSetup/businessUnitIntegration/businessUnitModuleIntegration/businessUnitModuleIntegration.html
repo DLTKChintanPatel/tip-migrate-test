@@ -7,7 +7,7 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PROJECT_CONTROL}}">{{vm.vari[0].PROJECT_CONTROL}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-7 col-sm-7 col-xs-8">
-                                <label style="float:right">{{vm.vari[0].ACTIVATE_AC_BY_PROJECT_NUM}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Activate_AC_by_Proj_Num_for_RI_NC_CA', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACTIVATE_AC_BY_PROJECT_NUM}}</label>
                             </div>
                             <div class="col-md-1 col-sm-1 col-xs-2">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateProjAccs" ng-true-value="'T'" ng-false-value="'F'" >                                
@@ -15,7 +15,7 @@
                         </div>
                         <div class="row margin-btn-rows" ng-if="vm.domain.currentBuRecord.activateProjAccs == 'T'">
                             <div class="col-md-7 col-sm-7 col-xs-8">
-                                <label style="float:right">{{vm.vari[0].LEFT_MOST_SIGNIFICANT_NUMBER}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Number_of_Left_Most_Sig', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LEFT_MOST_SIGNIFICANT_NUMBER}}</label>
                             </div>
                             <div class="col-md-2 col-sm-2 col-xs-2">
                                 <input type="number" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.sigNumOfPrjCh"  >                                
@@ -35,7 +35,7 @@
                     <fieldset class="scheduler-border">
                         <div class="row margin-btn-rows">
                             <div class="col-md-7 col-sm-7 col-xs-8">
-                                <label style="float:right">{{vm.vari[0].ACTIVATE_SKILL_LEVEL_REQ}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Activate_Skill_Level_Req_Val', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACTIVATE_SKILL_LEVEL_REQ}}</label>
                             </div>
                             <div class="col-md-1 col-sm-1 col-xs-2">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useSkillLevelReq" ng-true-value="'T'" ng-false-value="'F'" >                                
@@ -43,7 +43,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-7 col-sm-7 col-xs-8">
-                                <label style="float:right">{{vm.vari[0].ALLOW_AD_HOC_CRITERIA_MEASUREMENT}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Ad_Hoc_Criteria_Measurements', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_AD_HOC_CRITERIA_MEASUREMENT}}</label>
                             </div>
                             <div class="col-md-1 col-sm-1 col-xs-2">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.allowAdhocMeasurements" ng-true-value="'T'" ng-false-value="'F'" >                                
@@ -68,7 +68,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EMAIL_SETTINGS}}">{{vm.vari[0].EMAIL_SETTINGS}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-4 col-xs-12 has-feedback">
-                        <label>{{vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }}  <span><input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.adminEmailLoginid" maxlength="8" tolowercase="true">
+                        <label ng-mouseenter="vm.openHelpInfo('Allow_a_restricted_Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }}  <span><input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.adminEmailLoginid" maxlength="8" tolowercase="true">
                             <span ng-click="!vm.screenIsViewOnly && vm.openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 85px); top: 20px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> </span></label>
                     </div>

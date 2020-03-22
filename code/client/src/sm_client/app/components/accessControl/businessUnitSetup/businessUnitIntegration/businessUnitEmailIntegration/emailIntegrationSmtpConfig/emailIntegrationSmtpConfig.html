@@ -113,7 +113,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-5 col-xs-3">
-                            <label style="float:right">{{vm.vari[0].PASSWORD}}</label>
+                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASSWORD}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
                             <input type="password" class="form-control" ng-model="vm.TEmailOptions.SMTPPwd"
