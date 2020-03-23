@@ -1,4 +1,4 @@
-// LINT_TAG 8DCA0BD0687347B882364E4977907C2C6DA66839E8698FD0FD2FFFE1EA7B73A9
+// LINT_TAG E5ED40A038FD01BB6163AF6C32852FBF1E23EF91EB3B67968CAAC1D12F5342DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,19 +72,22 @@ public class InterfaceERPService extends BaseBackgroundService {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
                 request.getMrpType(), request.getAgentType(), request.getInterfaceType());
-
-
         if ((EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agentInfo.getAgentStatus()))) {
-            GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
-            agentStatusDAO.update(status);
+            GAgentStatus status;
+            try {
+                status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
+                status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
+                agentStatusDAO.update(status);
 
-            response = processAgent(request, agentInfo);
-            
-            status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
+                response = processAgent(request, agentInfo);
+            } finally {
+                status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
 
-            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
-            agentStatusDAO.update(status);
+                status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
+                agentStatusDAO.update(status);
+
+            }
+
         } else {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     agentInfo.getAgentType() + " is already in RunOnce state. Previous one should be stopped before running again.");
