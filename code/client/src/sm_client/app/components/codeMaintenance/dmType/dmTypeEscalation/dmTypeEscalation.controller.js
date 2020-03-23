@@ -1,4 +1,4 @@
-// LINT_TAG 33C31B07726C17A86458AF628C0946363CFDE27FE64F4A921238BAEEDA459C7C
+// LINT_TAG D659F5D15E18E09F681CC774BA82F9C2B3C655FC61B1CEA945380B19F51B4931
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -15,6 +15,7 @@ class dmTypeEscalationController extends dmTypeController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
+        this.domain.validNotificationTemplate = true;
 
         let self = this;
 
@@ -60,6 +61,7 @@ class dmTypeEscalationController extends dmTypeController {
         if (template) {
             this.domain.dmType.dmTypeExt[this.templateFindFormDataField] = template.description;
             this.dataModified();
+            this.validateNotificationTemplate(this.templateFindFormDataField);
         }
     }
 
