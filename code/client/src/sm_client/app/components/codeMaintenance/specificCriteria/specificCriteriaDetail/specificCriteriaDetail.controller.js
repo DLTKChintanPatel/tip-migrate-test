@@ -1,4 +1,4 @@
-// LINT_TAG 321F6166BCCC2297502F8191A659BFFFC1A38C83BDAB526A273E48179BE1BF4D
+// LINT_TAG 10584FCC4131F25CFAB1A6300B2EC15A5DFC5EF6A135DBFB4E61D24B634CE383
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -227,7 +227,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "useDmTemplate":       true
+            "useDmTemplate":       true,
+            "excludeDocRev":       true
         };
 
         this.visibleAttachmentSettings = {
@@ -255,6 +256,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "excludeDocRev":       true
             // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 

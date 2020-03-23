@@ -1,4 +1,4 @@
-// LINT_TAG E640D9E9323AE8AD09C69CC5AD659F774548C3226A016CE6C1FA36BAD5C1A25F
+// LINT_TAG 320E9ACA7654E5100B1040F078680548E301B9B4198A4C329FAFBF8E8F9CF483
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -145,7 +145,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "useDmTemplate":       true
+            "useDmTemplate":       true,
+            "excludeDocRev":       true
         };
 
         this.visibleAttachmentSettings = {
@@ -173,6 +174,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "excludeDocRev":       true
             // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 

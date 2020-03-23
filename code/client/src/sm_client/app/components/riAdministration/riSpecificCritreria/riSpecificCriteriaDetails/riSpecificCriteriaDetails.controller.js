@@ -1,4 +1,4 @@
-// LINT_TAG 607997049BCC7A4F624F5F52BCA737E6BFEA55252B8D03D83AF69DBD3E11159C
+// LINT_TAG 48D9B968D76CDE8D52197198484D14869251AB7D8FF2AAC450616DF40660E39
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -165,7 +165,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "useDmTemplate":       true
+            "useDmTemplate":       true,
+            "excludeDocRev":       true
         };
 
         this.visibleAttachmentSettings = {
@@ -193,6 +194,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "excludeDocRev":       true
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );

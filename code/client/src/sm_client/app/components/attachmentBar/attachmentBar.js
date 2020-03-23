@@ -1,4 +1,4 @@
-// LINT_TAG D46A9413C9BB04B53D584AED1FF9721D06ABF62E9A71BCAC5AE8F94CAEA2FE74
+// LINT_TAG 7D0ACA1F9E07C10D18515AC2679C72C3277088424CA61262100C62D49F6DE5E9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -937,7 +937,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 "loginId":          dataService.getUser().getUserData().loginId,
                 "moduleType":       thisScope.settings.moduleType,
                 "dmsn":             row.dmsn,
-                "docRev":           row.docRev,
+                "docRev":           (thisScope.settings.excludeDocRev ? null : row.docRev),
                 "filename":         row.filename,
                 "attachmentGrp":    thisScope.settings.attachmentGrp,
                 "reuseAttachGrp":   thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false
