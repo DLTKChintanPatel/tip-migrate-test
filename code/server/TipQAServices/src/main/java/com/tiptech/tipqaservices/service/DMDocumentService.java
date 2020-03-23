@@ -1,4 +1,4 @@
-// LINT_TAG 2A9A41FD1D3BAA9C85D27AE261A59E5AD0CD37E2ABCE40C91332B255DE71E4F
+// LINT_TAG 70F7373DD6CC343378A3CF8F8FDCB762F49110691ACAC33D0BC25500CEC588C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2096,13 +2096,15 @@ public class DMDocumentService {
         
         DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
         List<String> ccUser = new ArrayList<>();
-        ccUser.add(req.getEmailResp());
-        String dmsn = Long.toString(dmDocument.getDmsn()); // TODO
-        emailService.createEmailRecord(null,dmsn, "DM", req.getNewDmWhoResp(), returnDmObject.getDmStatus(),
-                                  userInfo.getLoginId(), dmDocument.getBusinessUnit(), req.getComments(), ccUser,
-                                  null, returnDmObject.getDmsn(), 0, null,  null,
-                                  null, null,  false,
-                                  false,"", "", "", null, null, null); 
+        if(!isNullorEmpty(req.getEmailResp())) {
+            ccUser.add(req.getEmailResp());
+        }
+//        String dmsn = Long.toString(dmDocument.getDmsn()); // TODO
+//        emailService.createEmailRecord(null,dmsn, "DM", req.getNewDmWhoResp(), returnDmObject.getDmStatus(),
+//                                  userInfo.getLoginId(), dmDocument.getBusinessUnit(), req.getComments(), ccUser,
+//                                  null, returnDmObject.getDmsn(), 0, null,  null,
+//                                  null, null,  false,
+//                                  false,"", "", "", null, null, null);
 
         //modify aging service
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
