@@ -1,4 +1,4 @@
-// LINT_TAG 52EDC4EB1EE43CC3C4992DDB2329146CBDA9FB2BB6E357A65707D5F4FC78AC13
+// LINT_TAG 61B402D36B8F371FD2175FE06D64B0E1187B78782913A09D5D1E0FFB9B511999
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1129,9 +1129,8 @@ public class GtReportsDAO {
         } else if ("A".equals(req.getOrderBy())){
             sql.append(" GT_MASTER.TOOL_NUM, GT_MASTER.STATUS_CODE_LOGIN\n");
         } else if ("G".equals(req.getOrderBy())){
-            sql.append(" GT_MASTER.STATUS_CODE_LOGIN, \n");
+            sql.append(" GT_MASTER.STATUS_CODE_LOGIN, GT_MASTER.TOOL_NUM\n");
         }
-        sql.append(" GT_MASTER.STATUS_CODE_LOGIN, GT_MASTER.TOOL_NUM \n");  
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1581,11 +1580,11 @@ public class GtReportsDAO {
             sql.append(" AND PREVENT_TOOLS_FROM_REPORT = 'F' \n");
         }
         if("P".equals(req.getReportSelection())) {
-            String date = new SimpleDateFormat("dd-MM-yyyy").format(currentDbDate);
+            String date = new SimpleDateFormat("MM/dd/yyyy").format(currentDbDate);
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
                 date = new SimpleDateFormat("dd/MMM/yyyy").format(currentDbDate);
             }
-            sql.append(" AND GT_MASTER.CAL_DUE_DATE < " + date + " \n");
+            sql.append(" AND GT_MASTER.CAL_DUE_DATE < '" + date + "' \n");
         }
         if(("E").equals(req.getReportOption())) {
             sql.append(" AND GT_MASTER.CAL_INT_OR_EXT = 'E' \n");

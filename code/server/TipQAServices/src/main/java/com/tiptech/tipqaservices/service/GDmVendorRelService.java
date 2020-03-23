@@ -1,4 +1,4 @@
-// LINT_TAG 25A288F7075AE0CCDCE336D2C7E92EDCD0DD53CFE32E62AED8A8103179686D0
+// LINT_TAG A874607D0832737AF49FBA034716B8DD2430D2C465BE3682674836BA98040BE8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,7 +50,8 @@ public class GDmVendorRelService {
         GDmVendorRel gDmVendorRel = null;
 
         for (GDmVendorRel gDmVendorRelObj : req.getDmVendorRelList()) {
-            if (StringHelper.isNullorEmpty(gDmVendorRelObj.getSupplier())) {
+            GVendor vednor = StringHelper.isNullorEmpty(gDmVendorRelObj.getSupplier()) ? null : gVendorDAO.getGVendor(gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getBusinessUnit());
+            if(vednor == null){
                 response.setMessage("SUPPLIER_IS_NOT_VALID");
                 return response;
             }
@@ -63,11 +64,6 @@ public class GDmVendorRelService {
                 response.setMessage("DUPLICATE_SUPPLIER");
                 return response;
             } else {
-                GVendor vednor = gVendorDAO.getGVendor(gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getBusinessUnit());
-                if(vednor == null){
-                    response.setMessage("SUPPLIER_IS_NOT_VALID");
-                    return response;
-                }
                 gDmVendorRelObj.setDmsn(req.getDmsn());
                 gDmVendorRelObj.setWhoModified(userInfo.getLoginId());
                 gDmVendorRelObj.setDateModified(dateUtils.getCurrentDBDate());

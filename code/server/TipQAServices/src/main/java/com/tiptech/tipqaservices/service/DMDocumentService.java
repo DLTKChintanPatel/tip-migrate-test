@@ -1,5 +1,4 @@
-// LINT_TAG BAA55C9586949223001EF65609F089C3E1C9D0EF149AFB0C05835D0EFD7F5353
-// LINT_TAG F2DE5BDE75EF9F6812A5B55CA6744A3D989A0F24645364C8CA8650CF46CE4FC2
+// LINT_TAG 318470510C96025F1BE43F118EB8220EA2DA0566D4C7D3193FEC7D104F970B8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -443,22 +442,54 @@ public class DMDocumentService {
 
         return response;
     }
+
+    private Map<String, String> getMajorMinorMap(List<DmDocumentHist> upperLevelList) {
+        Map<String, String> majorMinor = new HashMap<>();
+        for(DmDocumentHist upperLevel : upperLevelList) {
+            String major = majorRev(upperLevel.getDocRev());
+            if (StringUtils.isEmpty(major)) {
+                continue;
+            }
+            String minor = upperLevel.getDocRev().substring(major.length());
+            if (StringUtils.isEmpty(minor)) {
+                continue;
+            }
+            String last = majorMinor.get(major);
+            if (last == null) {
+                majorMinor.put(major, minor);
+            } else if (last.compareTo(minor) < 0) {
+                majorMinor.put(major, minor);
+            }
+        }
+        return majorMinor;
+    }
     
     public DocumentFamilyViewResponseDTO getDocumentFamilyViewAll ( DocumentFamilyViewRequestDTO req ) throws IllegalAccessException, InvocationTargetException {
         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
 
         List<DmDocumentHist> upperLevelList = dmDocumentDAO.getupperLevelDocumentHistList(req.getBusinessUnit(), req.getDmsn());
-        
+        Map<String, String> majorMinor = getMajorMinorMap(upperLevelList);
+
         for(DmDocumentHist upperLevel : upperLevelList) {
-            DocumentFamilyViewResponseDTO tempResponse = documentFamilyViewsAll( upperLevel, req.isShowAll() );
-            List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
-            //setting parent record for tree view with parentId of 0(top node)
-            DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
-            BeanUtils.copyProperties( parentTree, upperLevel );
-            parentTree.setKeyId( upperLevel.getDmDocumentHistPk());
-            parentTree.setParentId( 0L );
-            tempTree.add( parentTree );
-            response.addDocumentFamilyTreeView(tempTree);
+            String major = majorRev(upperLevel.getDocRev());
+            if (StringUtils.isEmpty(major)) {
+                continue;
+            }
+            String minor = upperLevel.getDocRev().substring(major.length());
+            if (StringUtils.isEmpty(minor)) {
+                continue;
+            }
+            if ( minor.equals(majorMinor.get(major))) {
+                DocumentFamilyViewResponseDTO tempResponse = documentFamilyViewsAll(upperLevel, req.isShowAll());
+                List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
+                //setting parent record for tree view with parentId of 0(top node)
+                DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
+                BeanUtils.copyProperties(parentTree, upperLevel);
+                parentTree.setKeyId(upperLevel.getDmDocumentHistPk());
+                parentTree.setParentId(0L);
+                tempTree.add(parentTree);
+                response.addDocumentFamilyTreeView(tempTree);
+            }
         }
         return response;
     }
@@ -2378,14 +2409,7 @@ public class DMDocumentService {
                 dmDocument.setNextEscDate(setDmEscDate("WE",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
             case "WA":
-                //updateRelation approvals
-                List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(), dmDocument.getDeptNumber());
-                for(DmAppr tempGrp : approvalList){
-                    dmApprDAO.saveOrUpdate(tempGrp);   
-                }
-                List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
-                dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
-                response.setDmApprGroup(approvalResponse);
+                //updateRelation approvals should not happen on reverse 40225
                 dmDocument.setDmStatus("WA");
                 dmDocument.setNextEscDate(setDmEscDate("WA",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
@@ -2456,6 +2480,10 @@ public class DMDocumentService {
             return valid;
         }
         return valid;
+    }
+
+    private String majorRev(String docRev) {
+        return dmDocumentDAO.majorRev(docRev);
     }
     
     //ugly but works
@@ -2647,11 +2675,13 @@ public class DMDocumentService {
                     List <String> businessUnitList = new ArrayList<>();
                     businessUnitList.add(request.getBusinessUnit());
                     FindFormLoginIdDTO userInfo = userDAO.getLoginIdDetails(approval.getApprovedBy(), businessUnitList);
-                    approvalForReportHeader.setApprovalFirstName(userInfo.getFirstName());
-                    approvalForReportHeader.setApprovalLastName(userInfo.getLastName());
+                    if(userInfo != null) {
+                        approvalForReportHeader.setApprovalFirstName(userInfo.getFirstName());
+                        approvalForReportHeader.setApprovalLastName(userInfo.getLastName());
+                        approvalForReportHeader.setTitle(userInfo.getPersonnelTitle());
+                    }
                     approvalForReportHeader.setApprovalStatus(approval.getApprovalStatus());
                     approvalForReportHeader.setRevision(approval.getDocRev());
-                    approvalForReportHeader.setTitle(userInfo.getPersonnelTitle());
                     approvalForReportHeader.setTransactedBy(approval.getApprovedBy());
                     approvalForReportHeader.setTransactionCompleted(approval.getDatetimeAppr());
                     approvalListForReportHeader.add(approvalForReportHeader);

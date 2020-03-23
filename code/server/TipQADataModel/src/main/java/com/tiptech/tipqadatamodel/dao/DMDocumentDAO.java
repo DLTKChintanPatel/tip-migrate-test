@@ -1,4 +1,4 @@
-// LINT_TAG 374DC1F4E321BCF5302D5A1D8CAD4C1D737A2A3AE52A49976D668CB4DDE2B7E1
+// LINT_TAG 7C97F88F2D8F6E85F613F6CC3A7DECF57A9A438D9C0815E41F83FF2E84FF47CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,21 @@ public class DMDocumentDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+
+    public String majorRev(String docRev) {
+        int len = docRev.length();
+        int idx = 0;
+        for( ; idx < len; idx++ ) {
+            if ( !Character.isDigit(docRev.charAt(idx)) ) {
+                break;
+            }
+        }
+        String result = "";
+        if (idx > 0) {
+            result = docRev.substring(0, idx);
+        }
+        return result;
+    }
     
     public List<DmDocumentResultDTO> getDmDocumentList ( String businessUnit, String supplier, String siteCode ) {
         StringBuilder sql = new StringBuilder( 1024 );
@@ -1054,6 +1069,39 @@ public class DMDocumentDAO extends BaseDAO {
         List<DmDocumentHist> dmDocument = this.getupperLevelDocumentHistList(session, businessUnit, dmsn);
         return dmDocument;
     }
+
+    public String getLatestReleasedDocRev (Session session, String businessUnit, Long dmsn) {
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( "SELECT hist.doc_rev \n" );
+        sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
+        sb.append( "WHERE     DMSN = :DMSN \n" );
+        sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
+        sb.append( "AND DM_STATUS = 'REL' \n" );
+        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DOC_REV = hist.DOC_REV ) \n" );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter( "DMSN", dmsn );
+        List<String> revList = query.list();
+
+        int major = 0;
+        String minor = "";
+
+        for (String docRev : revList) {
+            String mx = majorRev(docRev);
+            String min = docRev.substring(mx.length());
+            if (StringUtils.isNotEmpty(mx)) {
+                int ix = Integer.parseInt(mx);
+                if ( major < ix) {
+                    major = ix;
+                    minor = min;
+                } else if (major == ix && minor.compareTo(min) < 0) {
+                    minor = min;
+                }
+            }
+        }
+        return Integer.toString(major) + minor;
+    }
     
     public List<DmDocumentHist> getupperLevelDocumentHistList ( Session session, String businessUnit, Long dmsn ) {
 
@@ -1063,7 +1111,7 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "WHERE     DMSN = :DMSN \n" );
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         sb.append( "AND DM_STATUS = 'REL' \n" );
-        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DOC_REV = hist.DOC_REV ) \n" );
+        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV ) \n" );
         sb.append( "ORDER BY hist.DATE_RELEASED DESC, hist.REVISION DESC \n");
         
         if(session == null){
@@ -1073,15 +1121,15 @@ public class DMDocumentDAO extends BaseDAO {
         query.addEntity( DmDocumentHist.class );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
-        List<DmDocumentHist> dmDocument = query.list();
+        List<DmDocumentHist> histList = query.list();
         
-        for(int i = 0; i < dmDocument.size(); i++) {
-            if ("T".equals(dmDocument.get(i).getRevSupersedesPreRev()) && i < dmDocument.size() - 1) {
-                dmDocument.get(i + 1).setDocSuperseded("T");
+        for(int i = 0; i < histList.size(); i++) {
+            if ("T".equals(histList.get(i).getRevSupersedesPreRev()) && i < histList.size() - 1) {
+                histList.get(i + 1).setDocSuperseded("T");
             }
         }
         
-        return dmDocument;
+        return histList;
     }
     
     public DmChildDocs getDMChildUseGroup ( String businessUnit, Long dmsn, String docRev ) {

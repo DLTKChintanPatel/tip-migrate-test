@@ -169,7 +169,7 @@ public class NonconformanceTaskService {
                 }
             }
         }
-        
+        boolean priorTaskCompleted = true;  //for 1st row all prior task are completed
         for(NcTaskPlanDTO ncTaskPlanDTO: ncTaskPlans){
             boolean isNew = !ncTaskPlanDTO.isIsExistInDb();
             boolean canSave = false;
@@ -209,20 +209,27 @@ public class NonconformanceTaskService {
                 if(ncTaskPlanDTO.getTaskComplete().equals("T") && (ncTaskPlanOrig.getTaskComplete().equals("F") )){
                     taskPlanCompleted = true;
                 }
-                
             }
             if (canSave) {
                 ncTaskPlan.setWhoModified(request.getLoginId());
                 ncTaskPlan.setDateModified(dateUtils.getCurrentDBDate());
                 nonconformanceTaskDAO.saveNcTaskPlan(ncTaskPlan);
-                if(assignedToNewUser && "T".equals(ncTypeHistObj.getSendTaskEmailAssigned())) {
-                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltAssigned(), null, true, "", null);
+
+                //We do not need to do this here since we are already doing it in updateTaskPlan
+//                if("P".equals(ncTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(ncRecord.getNcStatus())) {
+//                    if(assignedToNewUser && "T".equals(ncTypeHistObj.getSendTaskEmailAssigned())) {
+//                        notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltAssigned(), null, false, "", null);
+//                    }
+//                }
+
+                //NC Type - Send Email When Previous Task in Sequence is Completed
+                if(priorTaskCompleted && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "P".equals(ncTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(ncRecord.getNcStatus())) {
+                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null);
+                } else if (priorTaskCompleted && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "W".equals(ncTypeHistObj.getStatusForTaskEmail()) && "WCL".equals(ncRecord.getNcStatus())) {
+                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null);
                 }
-                if(taskPlanCompleted && "T".equals(ncTypeHistObj.getSendTaskEmailPrior())) {
-                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, true, "", null);
-                }
-                // send email
             }
+            priorTaskCompleted = taskPlanCompleted;
             BeanUtils.copyProperties(ncTaskPlan, ncTaskPlanDTO);
             responseList.add(ncTaskPlanDTO);
             
@@ -392,6 +399,7 @@ public class NonconformanceTaskService {
         //Set last escalation id on assignedTo field change
         if(((ncTaskPlanDTO.getAssignTo() != null && ncTaskPlanOrig.getAssignTo() !=null) && !ncTaskPlanDTO.getAssignTo().equals(ncTaskPlanOrig.getAssignTo())) || (ncTaskPlanDTO.getAssignTo() != null && isNullorEmpty(ncTaskPlanOrig.getAssignTo()))){
             setNextEscalationDate(ncTaskPlanDTO, ncTypeHist, request.getBusinessUnit());
+            //NC Type - Send Email when Assigned
             if(ncTypeHist.getSendTaskEmailAssigned().equals("T") && ((ncTypeHist.getStatusForTaskEmail().equals("P") && !ncRecord.getNcStatus().equals("WCL") && !ncRecord.getNcStatus().equals("WA")) || (ncTypeHist.getStatusForTaskEmail().equals("W") && ncRecord.getNcStatus().equals("WCL")))){
                 createNcTaskPlanEmail(ncRecord, ncTypeHist, ncTaskPlanDTO);
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 76E9A18E0C1A1ECECDA1DB894C03CA4030C44E063BD7ECCFC6A15413560C2B5F
+// LINT_TAG E1E0825C482F04060148B24F8F21CE75813CBEC2A00AC53E77BE7F7062E14E0F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -28,14 +28,14 @@ import com.tiptech.tipqadatamodel.domain.SpcCritAttach;
 import com.tiptech.tipqadatamodel.domain.SpcGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.SrCritAttach;
 import com.tiptech.tipqadatamodel.domain.SrGrpToAttach;
-import com.tiptech.tipqadatamodel.domain.TmCritAttach;
-import com.tiptech.tipqadatamodel.domain.TmGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.TcmCritAttach;
 import com.tiptech.tipqadatamodel.domain.TcmGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.TmCritAttach;
+import com.tiptech.tipqadatamodel.domain.TmGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentDTO;
 import com.tiptech.tipqadatamodel.dto.ListDMDocumentsRequestDTO;
@@ -44,32 +44,33 @@ import com.tiptech.tipqadatamodel.interfaces.CritAttach;
 import com.tiptech.tipqadatamodel.interfaces.GrpToAttach;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.NextIdGenerator;
+import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.StatelessSession;
+import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import org.hibernate.SQLQuery;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
-import com.tiptech.tipqadatamodel.util.NextIdGenerator;
-import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+
 import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
-import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.hibernate.Query;
-import org.hibernate.StatelessSession;
-import org.hibernate.query.NativeQuery;
 
 /**
  *
@@ -78,6 +79,9 @@ import org.hibernate.query.NativeQuery;
 
 @Repository(value = "AttachmentsDAO")
 public class AttachmentsDAO extends BaseDAO {
+
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -91,9 +95,7 @@ public class AttachmentsDAO extends BaseDAO {
     private Map<String, Class> attachTableMap = new HashMap();
 
     final static Logger logger = LogManager.getLogger(AttachmentsDAO.class);
-    
-    
-    
+
     public AttachmentsDAO() {
         attachTableMap.put("AC_GRP_TO_ATTACH", AcGrpToAttach.class);
         attachTableMap.put("AC_CRIT_ATTACH", AcCritAttach.class);
@@ -437,7 +439,7 @@ public class AttachmentsDAO extends BaseDAO {
         }
             
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("loginId", req.getLoginId());
         if(req.getDmsn() != null) {
@@ -589,7 +591,7 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append(" AND R.DMSN =:DMSN AND R.FILENAME = :FILENAME AND R.BUSINESS_UNIT IN (:BU, :MBU) ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("BU", aRequest.getBusinessUnit());
         query.setParameter("MBU", aRequest.getMasterBusinessUnit());
@@ -728,7 +730,7 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("and ATTACHMENT_GRP = :ATTACHMENT_GRP and R_STATUS = :R_STATUS");
 
         Session session = sessionFactory.getCurrentSession();
-        Query query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         query.setParameter("ATTACHMENT_GRP", aRequest.getAttachmentGrp());
         query.setParameter("R_STATUS", "A");
@@ -759,7 +761,7 @@ public class AttachmentsDAO extends BaseDAO {
                         sql.append(" set AT_REV =:NEWREV where (AT_SN = :AT_SN) ");
                         sql.append(" and (AT_REV = :AT_REV) and (ATTACHMENT_GRP = :ATTACHMENT_GRP)");
                         sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
-                        Query qryUpd = session.createSQLQuery(sql.toString());
+                        NativeQuery qryUpd = session.createNativeQuery(sql.toString());
                         qryUpd.setParameter("NEWREV", responseDTO.getAtRev());
                         qryUpd.setParameter("AT_SN", aRequest.getAtSn());
                         qryUpd.setParameter("AT_REV", aRequest.getAtRev());
@@ -774,7 +776,7 @@ public class AttachmentsDAO extends BaseDAO {
                         StringBuilder sqlInsert = new StringBuilder(200);
                         sqlInsert.append(sqlBase.toString());
                         sqlInsert.append(" values (:ATTACHMENT_GRP, :AT_SN, :AT_REV, :R_STATUS, :BUSINESS_UNIT) ");
-                        Query qryIns = session.createSQLQuery(sqlInsert.toString());
+                        NativeQuery qryIns = session.createNativeQuery(sqlInsert.toString());
                         qryIns.setParameter("ATTACHMENT_GRP", attachGrp);
                         qryIns.setParameter("AT_SN", responseDTO.getAtSn());
                         qryIns.setParameter("AT_REV", responseDTO.getAtRev());
@@ -802,7 +804,7 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     @Transactional
-    private AttachmentResponseDTO modifyAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, /* String histTableName, */ long attachGrp) throws SQLException {
+    protected AttachmentResponseDTO modifyAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, /* String histTableName, */ long attachGrp) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
         // rjw - added this comment from existing for reference on why we query for rev:
@@ -813,7 +815,7 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("select Max(AT_REV) as MaxRev from ");
         sql.append(critTableName);
         sql.append(" where (AT_SN = :AT_SN) AND (BUSINESS_UNIT = :BUSINESS_UNIT)");
-        SQLQuery maxQuery = session.createSQLQuery(sql.toString());
+        NativeQuery maxQuery = session.createNativeQuery(sql.toString());
         maxQuery.setParameter("AT_SN", aRequest.getAtSn());
         maxQuery.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         Object obj = maxQuery.uniqueResult();
@@ -829,7 +831,7 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
         sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED)");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("AT_SN", aRequest.getAtSn());
         query.setParameter("AT_REV", newAtRev);
         query.setParameter("FILENAME", aRequest.getFilename());
@@ -857,7 +859,7 @@ public class AttachmentsDAO extends BaseDAO {
 //            sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, 'A', ");
 //            sql.append("   :ATTACHMENT_GRP, :DATE_MODIFIED, :WHO_MODIFIED) ");
 //
-//            query = session.createSQLQuery(sql.toString());
+//            query = session.createNativeQuery(sql.toString());
 //            query.setParameter("AT_SN", aRequest.getAtSn());
 //            query.setParameter("FILENAME", aRequest.getFilename());
 //            query.setParameter("STORE_FILE", aRequest.getStoreFile());
@@ -888,7 +890,7 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     @Transactional
-    private AttachmentResponseDTO insertAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, /* String histTableName, */ long attachGrp) throws SQLException {
+    protected AttachmentResponseDTO insertAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, /* String histTableName, */ long attachGrp) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         sql.append("INSERT INTO ");
         sql.append(critTableName);
@@ -900,7 +902,7 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED)");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         Long newAtSn = getNextAtSn(critTableName, aRequest.getBusinessUnit());
         Long newAtRev = 0L;
         query.setParameter("AT_SN", newAtSn);
@@ -930,7 +932,7 @@ public class AttachmentsDAO extends BaseDAO {
 //            sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, 'A', ");
 //            sql.append("   :ATTACHMENT_GRP, :DATE_MODIFIED, :WHO_MODIFIED) ");
 //
-//            query = session.createSQLQuery(sql.toString());
+//            query = session.createNativeQuery(sql.toString());
 //            query.setParameter("AT_SN", newAtSn);
 //            query.setParameter("FILENAME", aRequest.getFilename());
 //            query.setParameter("STORE_FILE", aRequest.getStoreFile());
@@ -961,7 +963,7 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     @Transactional
-    private AttachmentResponseDTO deleteAttachment(AttachmentUpdateRequestDTO aRequest, String relTableName, long attachGrp) throws SQLException {
+    protected AttachmentResponseDTO deleteAttachment(AttachmentUpdateRequestDTO aRequest, String relTableName, long attachGrp) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         sql.append("UPDATE ");
         sql.append(relTableName);
@@ -971,7 +973,7 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("   AND (BUSINESS_UNIT = :BUSINESS_UNIT) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("R_STATUS", "D");
         query.setParameter("ATTACHMENT_GRP", attachGrp);
@@ -1023,7 +1025,7 @@ public class AttachmentsDAO extends BaseDAO {
         
         sql.append(" WHERE BUSINESS_UNIT IN (:businessUnits) AND DMSN = :dmsn ) ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("dmsn", dmsn);
         if("AM_GRP_TO_ATTACH".equals(tableName)){
@@ -1055,7 +1057,7 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append(" values (:ATTACH_ID, :MSG_ID, :ATTACHMENT, :BUSINESS_UNIT, :FILENAME)");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("ATTACH_ID", zNextIdEmailAttach.getNextId());
         query.setParameter("MSG_ID", messageId);
         query.setParameter("ATTACHMENT", attachment);
@@ -1079,7 +1081,7 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append(" values (:ATTACH_ID, :MSG_ID, :ATTACHMENT, :BUSINESS_UNIT, :FILENAME)");
 
         session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("ATTACH_ID", zNextIdEmailAttach.getNextId());
         query.setParameter("MSG_ID", messageId);
         query.setParameter("ATTACHMENT", attachment);
@@ -1228,5 +1230,74 @@ public class AttachmentsDAO extends BaseDAO {
         }
         
         return cnt;
+    }
+
+    public long instantiateAttachments(Session session, String module, String busUnit, long oldGrpId) throws Exception {
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+
+        Class  c = Class.forName(module + "GrpToAttach");
+        CriteriaQuery<GrpToAttach> criteria = builder.createQuery(c);
+        Root<GrpToAttach> root = criteria.from(c);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        predicates.add(builder.equal(root.get("attachmentGrp"), oldGrpId));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GrpToAttach> rlist = session.createQuery(criteria).getResultList();
+        long newGrpId = 0;
+        if (!rlist.isEmpty()) {
+            String relName = module.toUpperCase() + "_GRP_TO_ATTACH";
+            String atName = module.toUpperCase() + "_CRIT_ATTACH";
+            // new grp #
+            newGrpId = getNextId(relName, busUnit, "ATTACHMENT_GRP");
+            // copy/etc
+            CriteriaBuilder b2 = session.getCriteriaBuilder();
+            Class  c2 = Class.forName(module + "CritAttach");
+            CriteriaQuery<CritAttach> crit2 = b2.createQuery(c2);
+            Root<CritAttach> r2 = crit2.from(c2);
+            Predicate[] preds = new Predicate[3];
+            preds[0] = b2.equal(r2.get("businessUnit"), busUnit);
+            for ( GrpToAttach oldGrp : rlist) {
+                preds[1] = b2.equal(r2.get("atSn"), oldGrp.getAtSn());
+                preds[2] = b2.equal(r2.get("atRev"), oldGrp.getAtRev());
+                crit2.select(r2).where(builder.and(preds));
+                List<CritAttach> ilist = session.createQuery(crit2).getResultList();
+                if(!ilist.isEmpty()) {
+                    CritAttach oldAt = ilist.get(0);
+
+                    GrpToAttach newGrp = (GrpToAttach) c.getDeclaredConstructor().newInstance();
+                    newGrp.setAttachmentGrp(newGrpId);
+                    newGrp.setBusinessUnit(oldGrp.getBusinessUnit());
+                    newGrp.setrStatus("A");
+                    if (oldAt.getDmsn() == null || oldAt.getDmsn() == 0) {
+                        newGrp.setAtSn(oldAt.getAtSn());
+                        newGrp.setAtRev(oldAt.getAtRev());
+                    } else {
+                        CritAttach newAt = (CritAttach) c2.getDeclaredConstructor().newInstance();
+                        newAt.setAtSn(getNextAtSn(atName, oldAt.getBusinessUnit()));
+                        newAt.setAtRev(0);
+                        newAt.setBusinessUnit(oldAt.getBusinessUnit());
+                        newAt.setDocViewed("F");
+                        newAt.setFilename(oldAt.getFilename());
+                        newAt.setProprietary(oldAt.getProprietary());
+                        newAt.setStoreDoc(oldAt.getStoreDoc());
+                        newAt.setStoreFile(oldAt.getStoreFile());
+                        newAt.setDmsn(oldAt.getDmsn());
+                        newAt.setDmsnBusinessUnit(oldAt.getDmsnBusinessUnit());
+
+                        String docRev = dmDocumentDAO.getLatestReleasedDocRev (session, oldAt.getDmsnBusinessUnit(), oldAt.getDmsn());
+                        newAt.setDocRev(docRev);
+                        session.save(newAt);
+                    }
+                    session.save(newGrp);
+                }
+            }
+        }
+        return newGrpId;
     }
 }

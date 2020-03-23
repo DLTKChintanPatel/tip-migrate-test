@@ -1,4 +1,4 @@
-// LINT_TAG 1727CE638F6658333B3F9A090A318C41C01AF427078235790D54DF11A15C0CC2
+// LINT_TAG B10F0479D9FED50C0A0020BC0E320A20AAC374860AE002DB40C4FAA62BF294FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GVendorSites;
-
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
@@ -18,25 +17,14 @@ import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
-import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDataMigrationDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.sql.Clob;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -51,6 +39,19 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.sql.Clob;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -217,7 +218,7 @@ public class SupplierMasterDAO {
         sql.append("G_VENDOR.PO_YR_TO_DATE_AMT, \n");   // 31
         sql.append("G_VENDOR.PYMNT_YR_TO_DATE_AMT, \n");// 32
         sql.append("G_VENDOR.PREVS_YR_PO_TOTAL_AMT, \n");// 33
-        sql.append("G_VENDOR.SUPPLIER_STATUS, \n");     //34
+        sql.append("SR_STAT.SUPPLIER_STATUS, \n");
         sql.append("G_VENDOR.APPLIES_TO_FRACAS, \n");   //35
         sql.append("G_VENDOR.PARENT_V_NUMBER, \n");     //36
         sql.append("G_VENDOR.ISSUING_AGENCY_CODE, \n"); //37
@@ -244,13 +245,14 @@ public class SupplierMasterDAO {
         sql.append("G_VENDOR.SUBTIER_TYPE, \n");        // 46
         sql.append("G_VENDOR.RI_ACTIVITY, \n");         // 47
         sql.append("G_VENDOR.PO_ACTIVITY, \n");         // 48
-        sql.append("G_VENDOR.NC_ACTIVITY \n");         // 49
-        
+        sql.append("G_VENDOR.NC_ACTIVITY, \n");         // 49
+        sql.append("SR_STAT.NEW_STATUS \n");
+
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
-            sql.append(", G_VENDOR_SITES.CONTACT1, \n");      // 50
-            sql.append("G_VENDOR_SITES.CONTACT1_PHONE, \n");// 51
-            sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");// 52
-            sql.append("G_VENDOR_SITES.SITE_CODE");      // 53
+            sql.append(", G_VENDOR_SITES.CONTACT1, \n");      // 51
+            sql.append("G_VENDOR_SITES.CONTACT1_PHONE, \n");// 52
+            sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");// 53
+            sql.append("G_VENDOR_SITES.SITE_CODE");      // 54
         }
         
         // handle selection additions here
@@ -267,7 +269,25 @@ public class SupplierMasterDAO {
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");
-        
+        sql.append("OUTER APPLY \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append("(SELECT \n");
+        }else{
+            sql.append("(SELECT TOP(1) \n");
+        }
+        sql.append("SC.SUPPLIER_STATUS, \n");
+        sql.append("SC.NEW_STATUS \n");
+        sql.append("FROM SR_STAT_CHANGE SC \n");
+        sql.append("WHERE SC.V_NUMBER = G_VENDOR.V_NUMBER \n");
+        if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
+            sql.append("AND SC.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+        }
+        sql.append("AND SC.BUSINESS_UNIT IN ( :buList ) \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append("AND ROWNUM <= 1 \n ");
+        }
+        sql.append("ORDER BY SC.C_DATETIME DESC) SR_STAT \n");
+
         if (qOptions.getJoins() != null) {
             for (String join : qOptions.getJoins()) {
                 sql.append(join);
@@ -361,11 +381,12 @@ public class SupplierMasterDAO {
             supplier.setDateSupplierLastLoggedIn(date);
             supplier.setSupplierLimitedToToolManufacturing((String)item[44]);
             supplier.setSubtierType((String)item[46]);
+            supplier.setMRP_Status((String)item[50]);
             if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
-                supplier.setQualityContact((String) item[50]);
-                supplier.setQualityContactPhone((String) item[51]);
-                supplier.setQualityContactEmail((String) item[52]);
-                supplier.setSiteCode((String)item[53]);
+                supplier.setQualityContact((String) item[51]);
+                supplier.setQualityContactPhone((String) item[52]);
+                supplier.setQualityContactEmail((String) item[53]);
+                supplier.setSiteCode((String)item[54]);
             }
             
             getRatingInfo(supplier, buInfo);

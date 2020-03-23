@@ -3885,9 +3885,15 @@ public class NonconformanceService {
                 req.setUserAcceptedAllWarnings(false); // Should always be false so validations always happen for the first time. Then it will always perform validation on line 3782 and will never reach here
                 this.performClosingRitualsForLinkedRecords(req, nonconformRes, response, businessUnitList);
             }
-            
+
+            // NC Type - Send Email when NC Approved
             if (NonconformanceStatus.WA.equals(originalStatus) && !NonconformanceStatus.WA.equals(finalStatus) && "T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
-                notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeHistObj.getNotiTempltApproved(), null, true, "", "");
+                List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nonconformRes.getBusinessUnit(), nonconformRes.getNcsn(), null, null);
+                for(NcTaskPlan ncTaskPlan : ncTaskPlansFromDb) {
+                    if(!StringHelper.isNullorEmpty(ncTaskPlan.getAssignTo())) {
+                        notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeHistObj.getNotiTempltApproved(), null, false, ncTaskPlan.getAssignTo(), "");
+                    }
+                }
             }
 
             response.setNcRecord(nonconformRes);
@@ -4550,6 +4556,27 @@ public class NonconformanceService {
         //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
         return aNonconformance;
     }
+
+    /*
+    private boolean isAssignedForTask(Nonconform nonconformance, NcTypeHistDTO ncTypeHistObj) {
+        if("T".equals(ncTypeHistObj.getAutoAssignTaskplanWcl())) {
+            String response = "";
+            List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nonconformance.getBusinessUnit(), nonconformance.getNcsn(), null, null);
+            for (NcTaskPlan taskPlanData : ncTaskPlansFromDb){
+                if (isNull(taskPlanData.getDateCompleted()) && isNull(taskPlanData.getDateInspected()) && !isNull(taskPlanData.getAssignTo()) ){
+                    response = taskPlanData.getAssignTo();
+                    break;
+                }
+            }
+            if(response.equals(nonconformance.getNcWhoResp())) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }*/
 
     private Nonconform processNcToCLS(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHistDTO ncTypeHistObj, NcProcessToNextStatusRequestDTO req, List<GCauseCodes> ncCauseCodes) throws Exception {
         // rjw 5/2/18: Changes here need to be reviewed for changes also in
