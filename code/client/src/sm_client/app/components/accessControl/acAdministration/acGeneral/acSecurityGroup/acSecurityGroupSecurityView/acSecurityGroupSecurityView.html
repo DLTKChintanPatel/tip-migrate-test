@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECURITY_GROUP}}">{{vm.vari[0].SECURITY_GROUP}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECURITY_GROUP}}" ng-mouseenter="vm.openHelpInfo('Security_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SECURITY_GROUP}}</label>
                 <input type="text" maxlength="10" class="form-control uppercase" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control uppercase" ng-model="vm.domain.currentSelectedRecord.securityGroup" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
@@ -14,7 +14,7 @@
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECURITY_GROUP}}">{{vm.vari[0].SECURITY_GROUP}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECURITY_GROUP}}" ng-mouseenter="vm.openHelpInfo('Security_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SECURITY_GROUP}}</label>
                 <input type="text" maxlength="10" class="form-control uppercase" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control uppercase" ng-model="vm.domain.currentSelectedRecord.securityGroup" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off">
             </div>
         </div> -->
@@ -22,7 +22,7 @@
     <div class="row">
         <div class="col-lg-8 col-md-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-model="vm.domain.currentSelectedRecord.securityDesc"  ng-change="vm.domain.recordIsEdited()" autocomplete="off"  name="none"/>
             </div>
         </div>
@@ -35,31 +35,31 @@
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.itarAllowFindPartForm"/>
-                            <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('ITAR_Restrictions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.itarAllowFindProcessForm"/>
-                            <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('ITAR_Restrictions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowAccessSupplierAudit"/>
-                            <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_ACCESS_TO_SUPPLIER_AUDIT}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('ITAR_Restrictions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_SECURITY_GROUP_ACCESS_TO_SUPPLIER_AUDIT}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAcAuditTrail"/>
-                            <label>{{vm.vari[0].RESTRICT_ACCESS_AUDIT_TRAIL}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('ITAR_Restrictions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESTRICT_ACCESS_AUDIT_TRAIL}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAcLabelPrint"/>
-                            <label>{{vm.vari[0].RESTRICT_ACCESS_LABEL_PRINT}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('ITAR_Restrictions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESTRICT_ACCESS_LABEL_PRINT}}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -72,7 +72,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowDashboardConfig"/>
-                            <label>{{vm.vari[0].ALLOW_USER_TO_MAINTAIN_DASHBOARD_CONFIGURATION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Dashboard', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_USER_TO_MAINTAIN_DASHBOARD_CONFIGURATION}}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -85,19 +85,19 @@
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowProprietaryAttachments"/>
-                            <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_TO_VIEW_PRINT_ATTACHMENTS_MARKED_AS_PROPRIETARY}}</label> 
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_Security_Group_to_View', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_SECURITY_GROUP_TO_VIEW_PRINT_ATTACHMENTS_MARKED_AS_PROPRIETARY}}</label> 
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowEnterpriseIdChange"/>
-                            <label>{{vm.vari[0].ALLOW_USER_TO_CHANGE_THE_ISSUING_AGENCY_CODE_AND_ENTERPRISE_IDENTIFIER_DURING_UID_GENERATION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_change_Issuing_Agency_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_USER_TO_CHANGE_THE_ISSUING_AGENCY_CODE_AND_ENTERPRISE_IDENTIFIER_DURING_UID_GENERATION}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowToReprintSerialnum"/>
-                            <label>{{vm.vari[0].ALLOW_USER_TO_REPRINT_A_PREVIOUSLY_PRINTED_SERIAL_NUMBER_LABEL}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Re_Print_Serial_Number_Label', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_USER_TO_REPRINT_A_PREVIOUSLY_PRINTED_SERIAL_NUMBER_LABEL}}</label>
                         </div>
                     </div>
                     <div class="row" ng-if="vm.userData.businessUnitObj.activateArchiveData == 'T'" >
@@ -109,7 +109,7 @@
                     <div class="row" ng-if="vm.userData.businessUnitObj.buIsMasterBu != 'F' || vm.userData.businessUnitObj.parentBu ">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.userData.businessUnitObj.buIsMasterBu != 'T'"  ng-model="vm.domain.currentSelectedRecord.allowQueryLbuCodeMaint"/>
-                            <label>{{vm.vari[0].ALLOW_USER_TO_QUERY_LOCAL_BUSINESS_UNIT_DATA_FROM_THE_MASTER_BUSINESS_UNIT}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Query_LBU_data', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_USER_TO_QUERY_LOCAL_BUSINESS_UNIT_DATA_FROM_THE_MASTER_BUSINESS_UNIT}}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -122,13 +122,13 @@
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.enablePartControl"/>
-                            <label>{{vm.vari[0].ENABLE_PART_NUMBER_CONTROL_VIEW_ONLY}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Item_Master_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENABLE_PART_NUMBER_CONTROL_VIEW_ONLY}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowPartHoldRelease"/>
-                            <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_USER_TO_HOLD_RELEASE_PART_NUMBERS}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Item_Master_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_SECURITY_GROUP_USER_TO_HOLD_RELEASE_PART_NUMBERS}}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -141,13 +141,13 @@
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowWoCloseVerification"/>
-                            <label>{{vm.vari[0].ALLOW_USER_TO_PERFORM_REPAIR_AND_WORK_ORDER_CLOSE_VERIFICATION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Work_Order_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_USER_TO_PERFORM_REPAIR_AND_WORK_ORDER_CLOSE_VERIFICATION}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.limitUserToCurrOp"/>
-                            <label>{{vm.vari[0].LIMIT_USER_TO_CURRENT_OPERATION_VIA_THE_WORK_ORDER_STATUS_SCREEN_WHEN_LAUNCHED_WITH_AN_OPERATION_AND_OR_STEP_SUBSTEP_ORDER }}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Work_Order_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LIMIT_USER_TO_CURRENT_OPERATION_VIA_THE_WORK_ORDER_STATUS_SCREEN_WHEN_LAUNCHED_WITH_AN_OPERATION_AND_OR_STEP_SUBSTEP_ORDER }}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -220,7 +220,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowModifyAltOperation"/>
-                            <label>{{vm.vari[0].ALLOW_USER_TO_MODIFY_ALTERNATE_OPERATION_CHECKBOX_ON_THE_ROUTING }}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Modify_Operation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_USER_TO_MODIFY_ALTERNATE_OPERATION_CHECKBOX_ON_THE_ROUTING }}</label>
                         </div>
                     </div>
                 </fieldset>

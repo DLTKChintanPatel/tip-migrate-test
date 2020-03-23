@@ -1,4 +1,4 @@
-// LINT_TAG B0390336270FFA4B3C97CE3BDA09752205F8466345089CBF2847CA516216495C
+// LINT_TAG F73AA60A2436DB2FA4CAAE6263940EFEA266FD61BA9F31172118B9C182762692
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -10,6 +10,7 @@ class EscalationController extends CaTypeController {
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.escalationService = escalationService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
@@ -25,6 +26,33 @@ class EscalationController extends CaTypeController {
             this.domain.currentSelectedRecord.caTypeExt[this.templateFindFormDataField] = template.description;
             this.dataModified();
         }
+    }
+
+    validateNotificationTemplate(field) {
+        if (!this.domain.currentSelectedRecord.caTypeExt[field]) {
+            return;
+        }
+        let params = {
+            "moduleType":   'CA',
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getNotificationTemplates(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
+                for (let item of templateList) {
+                    if (this.domain.currentSelectedRecord.caTypeExt[field] == item.description) {
+                        return;
+                    }
+                }
+                this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.timeout(() => {
+                        $(`#${field}`).focus();
+                    }, 0);
+                });
+            }
+        });
     }
 }
 

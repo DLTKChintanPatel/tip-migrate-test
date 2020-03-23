@@ -1,4 +1,4 @@
-// LINT_TAG B4E9AFF23274F26F14E4360395CDA5AE8F305F06C374D26DADB3D159A618E4DA
+// LINT_TAG EC10612ED04C80FB67DD75BB4803975A9384F4C83D2786982AB65B69EA56049E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -479,6 +479,7 @@ class SupplierCategoryController extends ComponentController {
         this.useRecDateMRP = this.srCategorySpecificData.supplierCategory.useRecDateMRP;
         this.nullDateOntime = this.srCategorySpecificData.supplierCategory.nullDateOntime;
         this.qualUsesDateRec = this.srCategorySpecificData.supplierCategory.qualUsesDateRec;
+        this.useWorkDays = this.srCategorySpecificData.supplierCategory.useWorkDays;
 
         //Nonconformance
         this.ncScaleData = this.srCategorySpecificData.ncScale;
@@ -602,6 +603,7 @@ class SupplierCategoryController extends ComponentController {
         this.useRecDateMRP = "F";
         this.nullDateOntime = "";
         this.qualUsesDateRec = "F";
+        this.useWorkDays = "F";
 
         //Nonconformance
         this.ncWeightPieces = "";
@@ -1048,6 +1050,7 @@ class SupplierCategoryController extends ComponentController {
             "carryoverForNoRecpt":              this.carryoverForNoRecpt,
             "valueForNoRecpt":                  this.valueForNoRecpt,
             "qualUsesDateRec":                  this.qualUsesDateRec,
+            "useWorkDays":                      this.useWorkDays
         };
 
         let isValidSrCategory = this.validateSrcategorySetup();
