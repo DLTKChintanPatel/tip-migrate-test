@@ -1,4 +1,4 @@
-// LINT_TAG 8E25EB600D2479A977DFA464B1BBE9860CCC6A0E05F9CC9C7122EBB6A8E21701
+// LINT_TAG B7CF6ABFB876F7E2316DA011FF814DD6FC828FD84BCD061959721482EF1D0B47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,8 +25,8 @@ import com.tiptech.tipqadatamodel.domain.NcHoldRelHist;
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcProLog;
-import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
+import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
@@ -68,16 +68,16 @@ import com.tiptech.tipqadatamodel.dto.NcHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
-import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportPrintDTO;
+import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaRelDataSourceDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
@@ -87,21 +87,6 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.lang.reflect.InvocationTargetException;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.List;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -124,6 +109,23 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.lang.reflect.InvocationTargetException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -4757,9 +4759,9 @@ public class NonconformanceDAO extends BaseDAO {
             record.setNcsn(((Number) queryObj[0]).longValue());
             record.setNcnumber(((String) queryObj[1]));
             record.setNcStatus(((String) queryObj[2]));
-            record.setNcQtyNc((queryObj[3] != null)?((BigDecimal)queryObj[3]).longValueExact() : 0);
+            record.setNcQtyNc((queryObj[3] != null)?((Number)queryObj[3]).longValue() : 0L);
             record.setModLinkFrom(((String) queryObj[4]));
-            record.setModLinkSn((queryObj[5] != null)?((BigDecimal)queryObj[5]).longValueExact() : 0);
+            record.setModLinkSn((queryObj[5] != null)?((Number)queryObj[5]).longValue() : 0L);
             response.add(record);
         }
         return response;

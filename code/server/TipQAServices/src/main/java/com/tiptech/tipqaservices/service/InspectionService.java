@@ -1,4 +1,4 @@
-// LINT_TAG 872C1A12B03892E9FC86103F657B81EE82F4FA1D9127E94D54584A0BB9EBAEC3
+// LINT_TAG 4ED4CEB968A481D01084F8500F1D6B7603505FDA91C74F809F12B3BA17EC85F7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -882,16 +882,19 @@ public class InspectionService {
         if ( isNullorEmpty(reqRec.getIsKeyDataModified()) ) {
             reqRec.setIsKeyDataModified( "F" );
         }
+        List<SerialDTO> serialList = req.getSerialList();
+        SerialDTO firstTraceableObject = (serialList != null && !serialList.isEmpty()) ? serialList.get(0) : null;
+
         if ( isNullorEmpty(reqRec.getIsLotControlled()) ) {
             reqRec.setIsLotControlled( "F" );
+            if(firstTraceableObject != null && StringUtils.isNotEmpty(firstTraceableObject.getLotCode())) {
+                reqRec.setIsLotControlled( "T" );
+            }
         }
         if ( isNullorEmpty(reqRec.getIsSerialized()) ) {
-            List<SerialDTO> serialList = req.getSerialList();
-            if ( serialList != null && serialList.size() > 0
-                    && StringUtils.isNotEmpty( serialList.get( 0 ).getSerialNum() ) ) {
+            reqRec.setIsSerialized( "F" );
+            if(firstTraceableObject != null && StringUtils.isNotEmpty(firstTraceableObject.getSerialNum())) {
                 reqRec.setIsSerialized( "T" );
-            } else {
-                reqRec.setIsSerialized( "F" );
             }
         }
         if ( isNullorEmpty(reqRec.getOperationCode())) {
@@ -1319,7 +1322,8 @@ public class InspectionService {
             List<String> serials = new ArrayList();
             if ( "T".equalsIgnoreCase( ipType.getRequireSerialMeasurements() )
                     && ( serialNos.length == 1
-                    || ( ( serialNos.length > 1 ) && ( ipRecord.getLotQty().compareTo( BigDecimal.valueOf( sampleSize ) ) == 0 ) ) ) ) {
+                    || ( ( serialNos.length > 1 ) && ( ipRecord.getLotQty().compareTo( BigDecimal.valueOf( sampleSize ) ) == 0 ) )
+                        && !isSerialNumArrEmpty(serialNos)) ) {
                 Collections.addAll( serials, serialNos );
                 Collections.sort( serials );
             }
@@ -1328,6 +1332,20 @@ public class InspectionService {
                 critList.addAll( generateRequiredMeasurementRows( dto, serials, ipRecord.getIpsn() ) );
             }
         }
+    }
+
+    private boolean isSerialNumArrEmpty(String[] serialNumArr) {
+        boolean serialNumArrEmpty = true;
+        if(serialNumArr != null) {
+            for(int i=0; i<serialNumArr.length; i++) {
+                if(serialNumArr[i] != null) {
+                    serialNumArrEmpty = false;
+                    break;
+                }
+            }
+        }
+        return serialNumArrEmpty;
+
     }
     
     private void performInitialSaveAndUpdateResponse (
@@ -1657,6 +1675,7 @@ public class InspectionService {
         }
         ipNumResult.setMeasurementType( dto.getMeasurementType() );
         ipNumResult.setDisplayNumber( displayNum );
+
         if ( StringUtils.isNotEmpty(serial) ) {
             ipNumResult.setSerialNum( serial );
         }

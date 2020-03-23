@@ -9799,5 +9799,6 @@ CANNOT_DELETE_GT_TYPE = Cannot delete this GT Type as it is being in the GT Mast
 CA_ENTERED_NOT_REL = The Corrective Action Code entered is not related to this CA Type
 SELECT_A_PREVENTIVE_MAINTENANCE = Select a Preventive Maintenance
 USE_WORK_DAYS_FOR_CALCULATION = Use Work Days For Calculation
-PARAM_APPLIES_TO_DM_TASK_PLAN = * = Parameter also applies to DM Task Planning Escalation
 START_END_SERIAL_LENGTH_NOT_MATCH = Start and End Serial lengths do not match
+PARAM_APPLIES_TO_DM_TASK_PLAN = * = Parameter also applies to DM Task Planning Escalation
+RATINGS_UTILIZE_WORK_DAY_CALENDAR = Ratings utilize work day calendar
