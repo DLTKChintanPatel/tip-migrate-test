@@ -1,4 +1,4 @@
-// LINT_TAG D7FFEEFD77FE4BE58FBD75DA8E65168D36E08B38B26F0A2A22AF287FA73819D0
+// LINT_TAG 767FC7D0D6A05C62D5305CFDEEB1ABD4CBDAADA1C8D9BC96BF320E4E3D9D7426
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,21 @@ public class DMDocumentDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+
+    public String majorRev(String docRev) {
+        int len = docRev.length();
+        int idx = 0;
+        for( ; idx < len; idx++ ) {
+            if ( !Character.isDigit(docRev.charAt(idx)) ) {
+                break;
+            }
+        }
+        String result = "";
+        if (idx > 0) {
+            result = docRev.substring(0, idx);
+        }
+        return result;
+    }
     
     public List<DmDocumentResultDTO> getDmDocumentList ( String businessUnit, String supplier, String siteCode ) {
         StringBuilder sql = new StringBuilder( 1024 );
@@ -1053,6 +1068,39 @@ public class DMDocumentDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<DmDocumentHist> dmDocument = this.getupperLevelDocumentHistList(session, businessUnit, dmsn);
         return dmDocument;
+    }
+
+    public String getLatestReleasedDocRev (Session session, String businessUnit, Long dmsn) {
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( "SELECT hist.doc_rev \n" );
+        sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
+        sb.append( "WHERE     DMSN = :DMSN \n" );
+        sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
+        sb.append( "AND DM_STATUS = 'REL' \n" );
+        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DOC_REV = hist.DOC_REV ) \n" );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter( "DMSN", dmsn );
+        List<String> revList = query.list();
+
+        int major = 0;
+        String minor = "";
+
+        for (String docRev : revList) {
+            String mx = majorRev(docRev);
+            String min = docRev.substring(mx.length());
+            if (StringUtils.isNotEmpty(mx)) {
+                int ix = Integer.parseInt(mx);
+                if ( major < ix) {
+                    major = ix;
+                    minor = min;
+                } else if (major == ix && minor.compareTo(min) < 0) {
+                    minor = min;
+                }
+            }
+        }
+        return Integer.toString(major) + minor;
     }
     
     public List<DmDocumentHist> getupperLevelDocumentHistList ( Session session, String businessUnit, Long dmsn ) {

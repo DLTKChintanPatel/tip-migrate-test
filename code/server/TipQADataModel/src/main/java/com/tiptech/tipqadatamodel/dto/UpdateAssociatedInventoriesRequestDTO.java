@@ -1,4 +1,4 @@
-// LINT_TAG 8895C8D6BA26C10C917EBB4FD8CDCF18A067FC77E0C00CC4657BCD4511FA6CC8
+// LINT_TAG 1801B64C5360B8E3E1B8B688597622509DEC0FC9BECC4502960E566AF9FBB2BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,16 +7,30 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
-import lombok.Getter;
-import lombok.Setter;
 
 /**
  *
  * @author rafiul
  */
-@Getter
-@Setter
 public class UpdateAssociatedInventoriesRequestDTO extends BaseRequestDTO{
     private List<RiTransactWithInventoriesDTO> transactList;
     private String inspectedBy;
+
+    public UpdateAssociatedInventoriesRequestDTO() {}
+
+    public List<RiTransactWithInventoriesDTO> getTransactList() {
+        return transactList;
+    }
+
+    public void setTransactList(List<RiTransactWithInventoriesDTO> transactList) {
+        this.transactList = transactList;
+    }
+
+    public String getInspectedBy() {
+        return inspectedBy;
+    }
+
+    public void setInspectedBy(String inspectedBy) {
+        this.inspectedBy = inspectedBy;
+    }
 }

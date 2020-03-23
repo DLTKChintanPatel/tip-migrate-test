@@ -1,4 +1,4 @@
-// LINT_TAG 859758B264C966E6494E194C3F94B1F8CFF769CD81A5CDD77B6DBF0A984EFCC6
+// LINT_TAG B75CFB694C3DC84534D893E2CF556F861742864FD8A5796EA993859776AF3D0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2483,18 +2483,7 @@ public class DMDocumentService {
     }
 
     private String majorRev(String docRev) {
-        int len = docRev.length();
-        int idx = 0;
-        for( ; idx < len; idx++ ) {
-            if ( !Character.isDigit(docRev.charAt(idx)) ) {
-                break;
-            }
-        }
-        String result = "";
-        if (idx > 0) {
-            result = docRev.substring(0, idx);
-        }
-        return result;
+        return dmDocumentDAO.majorRev(docRev);
     }
     
     //ugly but works
