@@ -1,4 +1,4 @@
-// LINT_TAG 20CE5C910815901CC40C916578BCB0333D585D1EC51B7FB340D8A0FE3A3401F6
+// LINT_TAG 61B402D36B8F371FD2175FE06D64B0E1187B78782913A09D5D1E0FFB9B511999
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1580,11 +1580,11 @@ public class GtReportsDAO {
             sql.append(" AND PREVENT_TOOLS_FROM_REPORT = 'F' \n");
         }
         if("P".equals(req.getReportSelection())) {
-            String date = new SimpleDateFormat("dd-MM-yyyy").format(currentDbDate);
+            String date = new SimpleDateFormat("MM/dd/yyyy").format(currentDbDate);
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
                 date = new SimpleDateFormat("dd/MMM/yyyy").format(currentDbDate);
             }
-            sql.append(" AND GT_MASTER.CAL_DUE_DATE < " + date + " \n");
+            sql.append(" AND GT_MASTER.CAL_DUE_DATE < '" + date + "' \n");
         }
         if(("E").equals(req.getReportOption())) {
             sql.append(" AND GT_MASTER.CAL_INT_OR_EXT = 'E' \n");
