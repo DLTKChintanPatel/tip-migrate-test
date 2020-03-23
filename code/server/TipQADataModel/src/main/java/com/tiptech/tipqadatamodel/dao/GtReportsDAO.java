@@ -1,4 +1,4 @@
-// LINT_TAG 52EDC4EB1EE43CC3C4992DDB2329146CBDA9FB2BB6E357A65707D5F4FC78AC13
+// LINT_TAG 20CE5C910815901CC40C916578BCB0333D585D1EC51B7FB340D8A0FE3A3401F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1129,9 +1129,8 @@ public class GtReportsDAO {
         } else if ("A".equals(req.getOrderBy())){
             sql.append(" GT_MASTER.TOOL_NUM, GT_MASTER.STATUS_CODE_LOGIN\n");
         } else if ("G".equals(req.getOrderBy())){
-            sql.append(" GT_MASTER.STATUS_CODE_LOGIN, \n");
+            sql.append(" GT_MASTER.STATUS_CODE_LOGIN, GT_MASTER.TOOL_NUM\n");
         }
-        sql.append(" GT_MASTER.STATUS_CODE_LOGIN, GT_MASTER.TOOL_NUM \n");  
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
