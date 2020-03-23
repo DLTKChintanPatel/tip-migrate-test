@@ -1,4 +1,4 @@
-// LINT_TAG 57BBB205D4C61420E9202C38AE9B711BA2A75DA96A273F46D593A429889B1F70
+// LINT_TAG FEFC625B3DAC0C2A3CC736532F1093CA1D310B5A647737E916EF3DA8D94C1BB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -25,6 +25,14 @@ class SourceCreateController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+        this.clear();
+        let self = this;
+        $scope.$on('UPDATE_LANG', function(event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+    }
+
+    clear () {
         this.defaultContacts = [];
         this.poNumber = null;
         this.poLineNumber = null;
@@ -47,10 +55,6 @@ class SourceCreateController extends ComponentController {
         this.cancelHide = false;
         this.poResolve = null;
         this.poReject = null;
-        let self = this;
-        $scope.$on('UPDATE_LANG', function(event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
     }
 
     riSetupData() {
@@ -86,6 +90,7 @@ class SourceCreateController extends ComponentController {
     }
 
     createSI(riRecord) {
+        this.clear();
         this.supplierLength = this.userData.suppliers.length;
         if (this.supplierLength == 1) {
             //Auto select supplier if there is only one in list
@@ -593,6 +598,33 @@ class SourceCreateController extends ComponentController {
         this.poLineNumber = selectedRow[0].poLine;
         this.releaseNum = selectedRow[0].releaseNum;
         this.populateFields();
+    }
+
+    poNumberBlur () {
+        if (!this.poNumber) {
+            return;
+        }
+        let params = {
+            "poNumber":     this.poNumber,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.dataService.getPoNumberList( params ).then( data =>{
+            if ( !data.data.message && data.data.poLineItemList && data.data.poLineItemList.length > 0) {
+                let items = data.data.poLineItemList;
+                if ((this.poLineNumber || this.poLineNumber === 0) && items.findIndex(item => item.poLine == this.poLineNumber) != -1) {
+                    items = items.filter(item => item.poLine == this.poLineNumber);
+                }
+                if ((this.releaseNum || this.releaseNum === 0) && items.findIndex(item => item.releaseNum == this.releaseNum) != -1) {
+                    items = items.filter(item => item.releaseNum == this.releaseNum);
+                }
+                if (items.length == 1) {
+                    this.poNumber = items[0].poNumber;
+                    this.poLineNumber = items[0].poLine;
+                    this.releaseNum = items[0].releaseNum;
+                    this.populateFields();
+                }
+            }
+        } );
     }
 
     insertPartNumber() {
