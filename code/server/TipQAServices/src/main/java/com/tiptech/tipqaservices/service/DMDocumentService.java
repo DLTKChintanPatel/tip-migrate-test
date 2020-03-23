@@ -1,4 +1,4 @@
-// LINT_TAG B75CFB694C3DC84534D893E2CF556F861742864FD8A5796EA993859776AF3D0E
+// LINT_TAG 318470510C96025F1BE43F118EB8220EA2DA0566D4C7D3193FEC7D104F970B8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2675,11 +2675,13 @@ public class DMDocumentService {
                     List <String> businessUnitList = new ArrayList<>();
                     businessUnitList.add(request.getBusinessUnit());
                     FindFormLoginIdDTO userInfo = userDAO.getLoginIdDetails(approval.getApprovedBy(), businessUnitList);
-                    approvalForReportHeader.setApprovalFirstName(userInfo.getFirstName());
-                    approvalForReportHeader.setApprovalLastName(userInfo.getLastName());
+                    if(userInfo != null) {
+                        approvalForReportHeader.setApprovalFirstName(userInfo.getFirstName());
+                        approvalForReportHeader.setApprovalLastName(userInfo.getLastName());
+                        approvalForReportHeader.setTitle(userInfo.getPersonnelTitle());
+                    }
                     approvalForReportHeader.setApprovalStatus(approval.getApprovalStatus());
                     approvalForReportHeader.setRevision(approval.getDocRev());
-                    approvalForReportHeader.setTitle(userInfo.getPersonnelTitle());
                     approvalForReportHeader.setTransactedBy(approval.getApprovedBy());
                     approvalForReportHeader.setTransactionCompleted(approval.getDatetimeAppr());
                     approvalListForReportHeader.add(approvalForReportHeader);
