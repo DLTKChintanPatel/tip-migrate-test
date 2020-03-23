@@ -1,4 +1,4 @@
-// LINT_TAG 19DE5A0A0DF1380580D14F560E462EE844E825A41FB89F0179C994C6DC0A53E1
+// LINT_TAG B0863F05B288894E5A8C96D602CB6FBB0FB112AEA4EC050980D9BD5CB6940970
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,28 +37,11 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.io.IOException;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
-import java.util.Arrays;
-import javax.persistence.TemporalType;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
-//import javax.persistence.criteria.CriteriaBuilder;
-//import javax.persistence.criteria.CriteriaQuery;
-//import javax.persistence.criteria.Predicate;
-//import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.util.Strings;
@@ -74,6 +57,25 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.TemporalType;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
+import java.util.Objects;
+
+//import javax.persistence.criteria.CriteriaBuilder;
+//import javax.persistence.criteria.CriteriaQuery;
+//import javax.persistence.criteria.Predicate;
+//import javax.persistence.criteria.Root;
 
 /**
  *
@@ -1075,7 +1077,7 @@ public class InterfaceDAO {
         }
     }
 
-    public void executePurgeRecordQuery (Session session, String sql, AgentInfoDTO agentInfo, boolean isParentTableQuery,
+    public int executePurgeRecordQuery (Session session, String sql, AgentInfoDTO agentInfo, boolean isParentTableQuery,
                                    boolean childTableExist, boolean purgeByDate, Date purgeDate) {
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", agentInfo.getBusinessUnit());
@@ -1092,7 +1094,7 @@ public class InterfaceDAO {
                 query.setParameterList("errorOrActiveRstatusList", activeOrErrorRStausList);
             }
         }
-        query.executeUpdate();
+        return query.executeUpdate();
     }
 
 }

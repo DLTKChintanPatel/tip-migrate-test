@@ -1,4 +1,4 @@
-// LINT_TAG 4537F8831BDF496E6E42874E7B87549059D3269526069927F7CB6D2CCB44B5FD
+// LINT_TAG 6143BFE8251CA8879547C866DEC7B1DB391D31E54DA91AD98CE882DDD0D8B543
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4008,13 +4008,13 @@ public class InterfaceToTipQaDataService {
                 GCustomer gCustomer = stgCustomerDAO.getGCustomer(businessUnit, stgCustomer.getCustomerNumber());
                 Boolean newRecord = !(gCustomer.getGCustomerPk() > 0L);
 
-                if ("A".equals(gCustomer.getRStatus())) {
+
                     /** transType -
                      A=Add
                      U=Update - If the record does not exist, then it will act as an "A" (add).
                      D=Delete
                      */
-                    if ("D".equals(stgCustomer.getTransType()) && !newRecord) {
+                    if ("D".equals(stgCustomer.getTransType())) {
                         gCustomer.setRStatus("I");
                     }
 
@@ -4042,7 +4042,7 @@ public class InterfaceToTipQaDataService {
                     stgCustomer.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgCustomer);
                     stgCustomerDAO.saveCustomer(stgCustomer, false, logId, agentInfo, logs);
-                }
+
             }
             // SITES
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site", logs);
@@ -4053,8 +4053,8 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "CustomerSites record: " + stgSites.getCustomerSitesId(), logs);
                 GCustomerSites gCustomerSites = stgCustomerDAO.getGCustomerSites(businessUnit, stgSites.getCustomerNumber(), stgSites.getHostAddressId());
                 Boolean newRecord = !(gCustomerSites.getGCustomerSitesPk() > 0L);
-                if ("A".equals(gCustomerSites.getRStatus())) {
-                    if ("D".equals(stgSites.getTransType()) && !newRecord) {
+
+                    if ("D".equals(stgSites.getTransType())) {
                         gCustomerSites.setRStatus("I");
                     }
 
@@ -4083,7 +4083,7 @@ public class InterfaceToTipQaDataService {
                     stgSites.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSites);
                     stgCustomerDAO.saveCustomerSites(stgSites, false, logId, agentInfo, logs);
-                }
+
             }
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site", logs);
 
@@ -4095,8 +4095,8 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "CustomerSiteContacts record: " + stgSiteContacts.getCustomerSiteContactsId(), logs);
                 GCustomerSiteContacts gCustomerSiteContacts = stgCustomerDAO.getGCustomerSiteContacts(businessUnit, stgSiteContacts.getCustomerNumber(), stgSiteContacts.getHostAddressId(), stgSiteContacts.getHostContactId());
                 Boolean newRecord = !(gCustomerSiteContacts.getGCustomerSiteContactsPk() > 0L);
-                if ("A".equals(gCustomerSiteContacts.getRStatus())) {
-                    if ("D".equals(stgSiteContacts.getTransType()) && !newRecord) {
+
+                    if ("D".equals(stgSiteContacts.getTransType())) {
                         gCustomerSiteContacts.setRStatus("I");
                     }
 
@@ -4124,7 +4124,7 @@ public class InterfaceToTipQaDataService {
                     stgSiteContacts.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSiteContacts);
                     stgCustomerDAO.saveCustomerSiteContacts(stgSiteContacts, false, logId, agentInfo, logs);
-                }
+
             }
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site Contacts", logs);
             response = true;
@@ -4385,6 +4385,7 @@ public class InterfaceToTipQaDataService {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
             List<StgRouting> stgRoutingList = stgRoutingDAO.getRoutingList(businessUnit);
+            SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
             for (StgRouting stgRouting : stgRoutingList) {
                 String errorMessage = null;
                 processRC = true;
@@ -4402,6 +4403,11 @@ public class InterfaceToTipQaDataService {
                         stgRouting.getMrpRouteRev(), stgRouting.getAlternate());
 
                 Boolean newRecord = !(gRouting.getGRouteCodePk() > 0L);
+
+                if(newRecord) {
+                    gRouting.setSupersedePrev("F");
+                    gRouting.setWorkOrder(snSetup.getSubstWorkOrder() != null ? snSetup.getSubstWorkOrder() : "N/A");
+                }
 
                 if ("A".equals(gRouting.getRStatus())) {
                     /** transType -
@@ -4538,7 +4544,7 @@ public class InterfaceToTipQaDataService {
                     if (deleteRO) {
                         // inactive RC with max rev
                         gRouting.setRStatus("I");
-                        gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, false);
+                        gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, !(gRouting.getGRouteCodePk() > 0L));
 
                         prevRouteRevision =  gRouting.getRouteRev();
                                                               
@@ -4588,6 +4594,7 @@ public class InterfaceToTipQaDataService {
 
             response = true;
         } catch (Exception e) {
+            e.printStackTrace();
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs, stackTrace);

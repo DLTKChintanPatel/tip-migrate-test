@@ -1,4 +1,4 @@
-// LINT_TAG 40F8282D7BB06C1EFC1BBD1C3D2C60E516B36A772F5361CDA0803329B67F44EC
+// LINT_TAG 59DF0343F544894909BBE420A23954738E7F90FE5163204F302BA8012341BD09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,11 +16,6 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.io.IOException;
-import java.sql.SQLException;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -32,6 +27,12 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.Date;
+import java.util.List;
+import java.util.Objects;
 
 @Repository(value = "StgRoutingDAO")
 @Transactional
@@ -96,6 +97,8 @@ public class StgRoutingDAO {
             routing.setRStatus("A");
             routing.setPlanNumber(0L);
             routing.setPlanRevision(0L);
+            routing.setRouteType("P");
+            routing.setRouteReleased("T");
         }
         return routing;
     }

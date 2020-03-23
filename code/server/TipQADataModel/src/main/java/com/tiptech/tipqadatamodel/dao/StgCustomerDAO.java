@@ -1,4 +1,4 @@
-// LINT_TAG 6A751E4206A0FC13EBA58770BB51CD7E1D58DC80AD25DA7B30543CEA969D6E3B
+// LINT_TAG 293CE25223E12C863142B8B519A8716FCAC2D681885B75B88BAAB0D5C5852D20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,11 +17,6 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import java.io.IOException;
-import java.sql.SQLException;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -34,6 +29,12 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.Date;
+import java.util.List;
+import java.util.Objects;
 
 @Repository(value = "StgCustomerDAO")
 @Transactional
@@ -226,7 +227,7 @@ public class StgCustomerDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved CustomerSiteContacts: " + stgCustomerSiteContacts.getCustomerNumber(), logs);
+                        "Saved CustomerSiteContacts: " + stgCustomerSiteContacts.getCustomerSiteContactsId(), logs);
             }
             response = true;
         }
