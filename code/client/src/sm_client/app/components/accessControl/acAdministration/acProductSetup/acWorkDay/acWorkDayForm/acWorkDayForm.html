@@ -2,7 +2,7 @@
     <div id="" class="white-bk">
         <div id="" class="white-bk" style="margin: 20px">
             <div class="row">
-                <label for="start">{{vm.vari[0].DATE_CALENDAR}}</label>
+                <label for="start" ng-mouseenter="vm.openHelpInfo('Date_Calendar', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CALENDAR}}</label>
                 <input type="date" readonly id="start" ng-model="vm.curRec.calendarDate">
                 <span>&nbsp;&nbsp;{{vm.textDate}}</span>
             </div>
