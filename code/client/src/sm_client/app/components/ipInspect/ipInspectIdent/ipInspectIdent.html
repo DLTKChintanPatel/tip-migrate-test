@@ -24,10 +24,10 @@
         </div>
         <div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig || !vm.domain.inspectDetails.ipRec.isSerialized == 'T'" ng-click="vm.inpspectionIdentSerialModal()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig || !vm.canAddOrRemoveSerial()" ng-click="vm.inpspectionIdentSerialModal()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disabled="true" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig || !vm.canAddOrRemoveTraceability()" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
             </div>
             <div class="div-display-inline">
                 <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig" ng-click="vm.inpspectionIdentProcessCodeModal()">{{vm.vari[0].PROCESS_CODES}}</button>

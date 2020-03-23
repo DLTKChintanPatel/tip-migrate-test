@@ -1,4 +1,4 @@
-// LINT_TAG FA52E1D6C2E06491FA693862E30C39CB0295090ECB5AAEB5B1F745D48B117ABC
+// LINT_TAG 422CAB649BA19196BCF689636580F418EC0A315C1D32825791549D0C7D65F2BA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2341,7 +2341,7 @@ class IpInspectController extends ComponentController {
     saveTraceable () {
         let qtySum = 0;
         for (let item of this.ipTraceGridData) {
-            qtySum += item.quantity;
+            qtySum = parseFloat(qtySum) + parseFloat(item.quantity);
         }
         if ( this.domain.locus == 'SFE' ) {
             if (qtySum > this.domain.woInfo.orderQty) {

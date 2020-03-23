@@ -94,6 +94,9 @@
                             <label>{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
                             <select ng-options="key as value for (key, value) in vm.activeOrCalendarMonths" class="form-control" ng-model="vm.calcActiveOrCal" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         </div>
+                        <div class="equal-margin" ng-attr-title="{{vm.vari[0].RATINGS_UTILIZE_WORK_DAY_CALENDAR}}">
+                            <label>NOTE:{{vm.vari[0].RATINGS_UTILIZE_WORK_DAY_CALENDAR}}</label>
+                        </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}">{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}</label>
                             <input type="number" class="form-control" ng-model="vm.dormantInactiveMonths" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
