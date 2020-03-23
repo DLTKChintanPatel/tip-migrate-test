@@ -669,6 +669,7 @@ class dmReleaseController extends dmProcessController {
                 this.notificationSelectedData = null;
             }
             this.notificationEdited = false;
+            this.loadCommentData(this.domain.dmData ? this.domain.dmData.dmRecord : null);
         } else {
             this.domain.saveDataDisable = true;
         }
