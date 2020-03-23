@@ -1,4 +1,4 @@
-// LINT_TAG F932A41D7F9652A1BDAF8485D2B9BFFA0B870C85CE9F9C6F509B533C87A9B063
+// LINT_TAG 6072B395774AE8D995B9AF4F69987E89A663E9A8CB5F1E365AC5D0875CD07AF8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -641,7 +641,9 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     isSerialized() {
-        return this.domain.modifiedRiIdentRec.riRecord && (this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T' || this.domain.modifiedRiIdentRec.riRecord.isLotSerial == 'T');
+        //return this.domain.modifiedRiIdentRec.riRecord && (this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T' || this.domain.modifiedRiIdentRec.riRecord.isLotSerial == 'T');
+        //currently have incorrect data (40204 - jmw said just to look at is serialized for now - rjs)
+        return this.domain.modifiedRiIdentRec.riRecord && (this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T');
     }
 
     isTraceable() {
