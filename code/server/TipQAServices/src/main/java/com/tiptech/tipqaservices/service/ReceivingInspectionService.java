@@ -1,4 +1,4 @@
-// LINT_TAG 510D4DB780B6F8FDEAB166080B498E2A5719C6BAA43F7C1A99F55852656937F2
+// LINT_TAG 2D236BEAD00B50350B55123AA7FEA2700FD69E10776404C53778E0C306B6D746
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1205,7 +1205,7 @@ public class ReceivingInspectionService {
     private List<InspectionPlanDTO> getCriteriaList(Session session, List<String> buList, RiSetup riSetup, RiRecord riRecord, boolean faiIncomplete) throws Exception {
         // sort out order of criteria from setup
         Map<String, Long> orderMap = new HashMap<>();
-        int index = 5; // UI only allows 1 - 5, if found null then put it last
+        int index = 6; // UI only allows 1 - 5, if found null then put it last
         orderMap.put("specOrd", riSetup.getSpecGrpOrd() == null ? index++ : riSetup.getSpecGrpOrd());
         orderMap.put("commOrd", riSetup.getCommGrpOrd() == null ? index++ : riSetup.getCommGrpOrd());
         orderMap.put("clauseOrd", riSetup.getClauseGrpOrd() == null ? index++ : riSetup.getClauseGrpOrd());
@@ -1901,7 +1901,7 @@ public class ReceivingInspectionService {
         logger.debug(" RiResult" + receiverResult.toString());
         BigDecimal quantityCount = new BigDecimal(0L);
         LocalDateTime periodDate = null;
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = utilDAO.getDBCurrentDate(session);
         LocalDateTime currentDate = LocalDateTime.ofInstant(currentDBDate.toInstant(), ZoneId.systemDefault());
         String businessUnit = riRecord.getBusinessUnit();
         logger.debug(" RiResult manual update start");
@@ -1921,6 +1921,13 @@ public class ReceivingInspectionService {
         if(StringUtils.isEmpty(receiverResult.getFaiComplete())) {
             receiverResult.setFaiComplete("F");
         }
+        //
+        // copy of attachment group adding doc rev if appropriate
+        if (dto.getAttachmentGrp() > 0) {
+            long newAttachGrp = attachmentsDAO.instantiateAttachments(session, "Ri", dto.getBusinessUnit(), dto.getAttachmentGrp());
+            receiverResult.setInstAttachmentGrp(newAttachGrp);
+        }
+        //
         receiverResult.setSkillLevel(dto.getSkillLevel());
         receiverResult.setDefectLocation(dto.getDefectLocation());
         receiverResult.setPercentQty(dto.getPercentQty());
@@ -2067,7 +2074,7 @@ public class ReceivingInspectionService {
 
         GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
         
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = utilDAO.getDBCurrentDate(session);
 
         boolean doSave = false;
         if(req.isInitialize() || req.isPreview()) {

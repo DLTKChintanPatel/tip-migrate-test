@@ -158,10 +158,12 @@ public class EmailService {
             ccLogins = ""; //lgh 2/10/2016: not sure why we don't append if there are existing, but in Delphi we wipe out any existing values.
             
             for (String user : tempCCList) {
-                if (!ccLogins.isEmpty()) {
-                    ccLogins = ccLogins + System.lineSeparator();
+                if(user != null){
+                    if (!ccLogins.isEmpty()) {
+                        ccLogins = ccLogins + System.lineSeparator();
+                    }
+                    ccLogins = ccLogins + user;
                 }
-                ccLogins = ccLogins + user;
             }
         }
         

@@ -1,4 +1,4 @@
-// LINT_TAG 859758B264C966E6494E194C3F94B1F8CFF769CD81A5CDD77B6DBF0A984EFCC6
+// LINT_TAG 70F7373DD6CC343378A3CF8F8FDCB762F49110691ACAC33D0BC25500CEC588C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2096,13 +2096,15 @@ public class DMDocumentService {
         
         DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
         List<String> ccUser = new ArrayList<>();
-        ccUser.add(req.getEmailResp());
-        String dmsn = Long.toString(dmDocument.getDmsn()); // TODO
-        emailService.createEmailRecord(null,dmsn, "DM", req.getNewDmWhoResp(), returnDmObject.getDmStatus(),
-                                  userInfo.getLoginId(), dmDocument.getBusinessUnit(), req.getComments(), ccUser,
-                                  null, returnDmObject.getDmsn(), 0, null,  null,
-                                  null, null,  false,
-                                  false,"", "", "", null, null, null); 
+        if(!isNullorEmpty(req.getEmailResp())) {
+            ccUser.add(req.getEmailResp());
+        }
+//        String dmsn = Long.toString(dmDocument.getDmsn()); // TODO
+//        emailService.createEmailRecord(null,dmsn, "DM", req.getNewDmWhoResp(), returnDmObject.getDmStatus(),
+//                                  userInfo.getLoginId(), dmDocument.getBusinessUnit(), req.getComments(), ccUser,
+//                                  null, returnDmObject.getDmsn(), 0, null,  null,
+//                                  null, null,  false,
+//                                  false,"", "", "", null, null, null);
 
         //modify aging service
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
@@ -2483,18 +2485,7 @@ public class DMDocumentService {
     }
 
     private String majorRev(String docRev) {
-        int len = docRev.length();
-        int idx = 0;
-        for( ; idx < len; idx++ ) {
-            if ( !Character.isDigit(docRev.charAt(idx)) ) {
-                break;
-            }
-        }
-        String result = "";
-        if (idx > 0) {
-            result = docRev.substring(0, idx);
-        }
-        return result;
+        return dmDocumentDAO.majorRev(docRev);
     }
     
     //ugly but works
@@ -2686,11 +2677,13 @@ public class DMDocumentService {
                     List <String> businessUnitList = new ArrayList<>();
                     businessUnitList.add(request.getBusinessUnit());
                     FindFormLoginIdDTO userInfo = userDAO.getLoginIdDetails(approval.getApprovedBy(), businessUnitList);
-                    approvalForReportHeader.setApprovalFirstName(userInfo.getFirstName());
-                    approvalForReportHeader.setApprovalLastName(userInfo.getLastName());
+                    if(userInfo != null) {
+                        approvalForReportHeader.setApprovalFirstName(userInfo.getFirstName());
+                        approvalForReportHeader.setApprovalLastName(userInfo.getLastName());
+                        approvalForReportHeader.setTitle(userInfo.getPersonnelTitle());
+                    }
                     approvalForReportHeader.setApprovalStatus(approval.getApprovalStatus());
                     approvalForReportHeader.setRevision(approval.getDocRev());
-                    approvalForReportHeader.setTitle(userInfo.getPersonnelTitle());
                     approvalForReportHeader.setTransactedBy(approval.getApprovedBy());
                     approvalForReportHeader.setTransactionCompleted(approval.getDatetimeAppr());
                     approvalListForReportHeader.add(approvalForReportHeader);
@@ -2846,8 +2839,8 @@ public class DMDocumentService {
         userInfo.setAllowDenyMap(allowDenyMap);
 
         List<String> dmTypesToCreate = allowDenyMap.get("DMTypesCreate");
-
-        List<DmType> dmTypeList = dmTypeDAO.getDMTypesToCreate(buList, dmTypesToCreate);
+        
+        List<DmType> dmTypeList = !dmTypesToCreate.isEmpty() ? dmTypeDAO.getDMTypesToCreate(buList, dmTypesToCreate) : new ArrayList<>();
         response.setDmTypeList(dmTypeList);
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 6E7FD396276452B8E2E1F65EFD616489F90DF194922BC16B56C46814C9162720
+// LINT_TAG 4537F8831BDF496E6E42874E7B87549059D3269526069927F7CB6D2CCB44B5FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3464,6 +3464,7 @@ public class InterfaceToTipQaDataService {
                             List<GWorkOrderOperationSteps> woOpSteps = workOrderDAO.getGWorkOrderOperationSteps(transTmp.getWorkOrder(), transTmp.getOperation(), null, null, businessUnit, buList.size() > 1 ? buList.get(1) : "");
                             for (GWorkOrderOperationSteps woOpStep : woOpSteps) {
                                 woOpStep.setOperationStatus("C");
+                                woOpStep.setQtyMfg(lotQty);
                                 workOrderDAO.saveGWorkOrderOperationSteps(woOpStep, false);
                             }
                         }

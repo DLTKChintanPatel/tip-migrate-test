@@ -633,7 +633,9 @@ public class ManufacturingPlanService {
                         businessUnitList);
                     for(SnSpecInstructions instruction:instructions) {
                         ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
-                        instuctionRelList.put(zNextIdStepSN.getNextId(), instruction);
+                        SnSpecInstructions instCopy = new SnSpecInstructions();
+                        BeanUtils.copyProperties(instruction, instCopy);
+                        instuctionRelList.put(zNextIdStepSN.getNextId(), instCopy);
                         instruction.setOperationCode(gOp.getOperationCode());
                         instruction.setSpecInstSn(zNextIdStepSN.getNextId());
                         instruction.setSnSpecInstructionsPk(0);

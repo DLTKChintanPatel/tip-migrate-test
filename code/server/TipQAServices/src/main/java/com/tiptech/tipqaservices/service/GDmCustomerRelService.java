@@ -1,4 +1,4 @@
-// LINT_TAG 67D79A4790025B2B2B0E170B5B4FD6DA96EDDDB72F1B7800B8CAA8FF1C0E3DD6
+// LINT_TAG C1F4C0409FFCBA00557ADD573566E45DF45A5EE1208B10A804A6238176D61AB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.GDmCustomerRel;
 import com.tiptech.tipqadatamodel.domain.GDmCustomerRelRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -68,7 +69,7 @@ public class GDmCustomerRelService {
               gDmCustomerRelObj.setgCustomerPk(customer.getGCustomerSitesPk());
             } else {
                 List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
-                GCustomer customer = customerDAO.getCustomerRecord(gDmCustomerRelObj.getCustomer(), businessUnitList);
+                GCustomer customer = StringHelper.isNullorEmpty(gDmCustomerRelObj.getCustomer()) ? null : customerDAO.getCustomerRecord(gDmCustomerRelObj.getCustomer(), businessUnitList);
                 if(customer == null){
                     response.setMessage("INVALID_CUSTOMER");
                     return response;

@@ -1,11 +1,10 @@
-// LINT_TAG 8C1D7C45E280F2EB259B4DEF8276E0837F4FB00D683E3CA9CAEC224F9068C3B9
+// LINT_TAG E2FB7C717D407A4D03791228193358D03D0EF41DF0BF8E1FD62DA2639555572F
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -77,7 +76,7 @@ public class LoginIdSecurityGroupDTO {
         this.whoModified = (String) element[0];
         this.dateModified = (Date) element[1];
         this.securityGroup = (String) element[2];
-        this.securityDesc = (StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore((String)element[3]));
+        this.securityDesc = (String) element[3];
         this.allowMaintainPublicGrids = (String) element[4];
         BigDecimal bd = ((BigDecimal) element[5]);
         this.acIdSecgrpRelPk = bd.longValue();
