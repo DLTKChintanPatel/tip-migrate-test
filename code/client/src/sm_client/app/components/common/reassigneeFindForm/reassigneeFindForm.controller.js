@@ -1,4 +1,4 @@
-// LINT_TAG FB37DE808844402A621B64A8ED4561428A155156B38DAADCBAC4CD91C8D547FC
+// LINT_TAG B2D574EF7AC2973662BA421C391E41D6F6052363EFC4B357C02F49F84B8E13EF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -90,7 +90,7 @@ class ReassigneeFindFormController {
             (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") ||
             (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") ||
             (fromModuleScreen == "PLANNING_APPROVAL_TYPE") || (fromModuleScreen == "LOGIN_OR_APPROVAL_GROUP") ||
-            (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "NC_TYPE_FIELD") || (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") ||
+            (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "DM_OWNER") || (fromModuleScreen == "NC_TYPE_FIELD") || (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") ||
             (fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "CA_APPROVALS_NO_DEFAULT")) {
             angular.element('#reassignModel').modal('hide');
             if (fromModuleScreen == "CA_APPROVALS") {
@@ -662,6 +662,8 @@ class ReassigneeFindFormController {
                 } else if (fromModuleScreen == 'DM_VOID_DOCUMENT' || fromModuleScreen == "CA_TYPE") {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (fromModuleScreen == 'DM') {
+                    parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
+                } else if (fromModuleScreen == 'DM_OWNER') {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (fromModuleScreen == "MASS_DOC_REASSIGNMENT" || fromModuleScreen == "DM_ESC") {
                     let assignedToValue = "";

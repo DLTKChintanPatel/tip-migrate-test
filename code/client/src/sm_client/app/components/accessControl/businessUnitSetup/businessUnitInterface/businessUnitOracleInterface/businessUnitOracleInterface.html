@@ -5,7 +5,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORACLE_INBOUND_INTERFACE}}">{{vm.vari[0].ORACLE_INBOUND_INTERFACE}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Limit_Supplier_To_Vendor', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].LIMIT_SUPPLIERS_TO_VENDOR_TYPE_SUPPLIERS_ONLY}}
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.domain.currentBuRecord.oraVendorSupplierOnly" ng-change="vm.dataModified()"
@@ -15,7 +15,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Limit_Supplier_Sites_To', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].LIMIT_SUPPLIER_SITES_TO_PURCHASE_SITES_ONLY}}
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.domain.currentBuRecord.oraPurchaseSupplierOnly" ng-change="vm.dataModified()"
@@ -25,7 +25,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Delete_Supplier_in_TIPQA_when', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].DELETE_A_SUPPLIER_IN_TIPQA_WHEN_THE_DATE_TO_INACTIVATE_A_SUPPLIER_IN_ORACLE_IS_REACHED}}
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.domain.currentBuRecord.oraDeleteSupplier" ng-change="vm.dataModified()"
@@ -67,7 +67,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Only_Send_Receiving', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
                                 ng-model="vm.domain.currentBuRecord.sendOnlyCompletedReceiver" ng-true-value="'T'"
                                 ng-false-value="'F'">

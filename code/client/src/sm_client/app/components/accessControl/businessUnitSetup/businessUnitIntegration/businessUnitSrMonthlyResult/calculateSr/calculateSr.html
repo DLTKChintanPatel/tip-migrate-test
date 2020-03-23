@@ -14,7 +14,7 @@
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isBySupplier" ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.SupplierNum">
                         </div>
                         <div class="col-sm-6 col-md-6">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER_NUMBER }}">{{vm.vari[0].SUPPLIER_NUMBER }}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER_NUMBER }}" ng-mouseenter="vm.openHelpInfo('Supplier_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER_NUMBER }}</label>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -26,7 +26,7 @@
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isBySupplier"  ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.SiteCode">
                         </div>
                         <div class="col-sm-6 col-md-6">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SITE_CODE }}">{{vm.vari[0].SITE_CODE }}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SITE_CODE }}" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE }}</label>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -36,7 +36,7 @@
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isBySupplier"  ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.SRCategory">
                         </div>
                         <div class="col-sm-6 col-md-6">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SM_SR_CATEGORY }}">{{vm.vari[0].SM_SR_CATEGORY }}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SM_SR_CATEGORY }}" ng-mouseenter="vm.openHelpInfo('SR_Category', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SM_SR_CATEGORY }}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -51,7 +51,7 @@
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isByPartNumber" ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.PartNum">
                         </div>
                         <div class="col-sm-6 col-md-6">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER }}">{{vm.vari[0].PART_NUMBER }}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER }}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER }}</label>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -61,7 +61,7 @@
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isByPartNumber"  ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.SRCategory_Partnbr">
                         </div>
                         <div class="col-sm-6 col-md-6">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SM_SR_CATEGORY }}">{{vm.vari[0].SM_SR_CATEGORY }}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SM_SR_CATEGORY }}" ng-mouseenter="vm.openHelpInfo('SR_Category', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SM_SR_CATEGORY }}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -76,7 +76,7 @@
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isByCommodityCode" ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.CommCode">
                         </div>
                         <div class="col-sm-6 col-md-6">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE }}">{{vm.vari[0].COMMODITY_CODE }}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE }}" ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE }}</label>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -86,7 +86,7 @@
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isByCommodityCode"  ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.SRCategory_CommRef">
                         </div>
                         <div class="col-sm-6 col-md-6">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SM_SR_CATEGORY }}">{{vm.vari[0].SM_SR_CATEGORY }}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SM_SR_CATEGORY }}" ng-mouseenter="vm.openHelpInfo('SR_Category', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SM_SR_CATEGORY }}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -145,13 +145,13 @@
                                 <label class="wrap-lablel" style="width:170px;vertical-align: middle" ng-attr-title="{{vm.vari[0].START }}">{{vm.vari[0].START }}</label>
                             </div>
                             <div class="col-sm-2 col-md-2">
-                                <label class="wrap-lablel" style="width:170px;vertical-align: middle" ng-attr-title="{{vm.vari[0].MONTH }}">{{vm.vari[0].MONTH }}</label>
+                                <label class="wrap-lablel" style="width:170px;vertical-align: middle" ng-attr-title="{{vm.vari[0].MONTH }}" ng-mouseenter="vm.openHelpInfo('Month', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MONTH }}</label>
                             </div>
                             <div class="col-sm-2 col-md-2">
                                 <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly"  ng-change="vm.valueChanged()" ng-model="vm.startMM">
                             </div>
                             <div class="col-sm-2 col-md-2">
-                                <label class="wrap-lablel" style="width:170px;vertical-align: middle" ng-attr-title="{{vm.vari[0].YEAR }}">{{vm.vari[0].YEAR }}</label>
+                                <label class="wrap-lablel" style="width:170px;vertical-align: middle" ng-attr-title="{{vm.vari[0].YEAR }}" ng-mouseenter="vm.openHelpInfo('Year', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].YEAR }}</label>
                             </div>
                             <div class="col-sm-3 col-md-3">
                                 <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly"  ng-change="vm.valueChanged()" ng-model="vm.startYYYY">
@@ -162,13 +162,13 @@
                                 <label class="wrap-lablel" style="width:170px;vertical-align: middle" ng-attr-title="{{vm.vari[0].END }}">{{vm.vari[0].END }}</label>
                             </div>
                             <div class="col-sm-2 col-md-2">
-                                <label class="wrap-lablel" style="width:170px;vertical-align: middle" ng-attr-title="{{vm.vari[0].MONTH }}">{{vm.vari[0].MONTH }}</label>
+                                <label class="wrap-lablel" style="width:170px;vertical-align: middle" ng-attr-title="{{vm.vari[0].MONTH }}" ng-mouseenter="vm.openHelpInfo('Month', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MONTH }}</label>
                             </div>
                             <div class="col-sm-2 col-md-2">
                                 <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly"  ng-change="vm.valueChanged()" ng-model="vm.endMM">
                             </div>
                             <div class="col-sm-2 col-md-2">
-                                <label class="wrap-lablel" style="width:170px;vertical-align: middle" ng-attr-title="{{vm.vari[0].YEAR }}">{{vm.vari[0].YEAR }}</label>
+                                <label class="wrap-lablel" style="width:170px;vertical-align: middle" ng-attr-title="{{vm.vari[0].YEAR }}" ng-mouseenter="vm.openHelpInfo('Year', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].YEAR }}</label>
                             </div>
                             <div class="col-sm-3 col-md-3">
                                 <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly"  ng-change="vm.valueChanged()" ng-model="vm.endYYYY">

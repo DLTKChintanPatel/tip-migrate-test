@@ -1,4 +1,4 @@
-// LINT_TAG 57A00BD4FC8E2F687B09D60CD448F47257071FDF062127C90C75E7D5AB9D4480
+// LINT_TAG EC2D12DAEACD78A4151FD13F60A39F4651A4672956CDBACC359B6AAF9A196CF0
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -23,6 +23,7 @@ import { openLocationFindForm } from '../../../../common/locationFindForm/locati
 import { openAuditFindForm } from '../../../../common/auditFindForm/auditFindForm.controller';
 import { openReceiverFindForm } from '../../../../common/receiverFindForm/receiverFindForm.controller';
 import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumberFindForm.controller';
+import { openReassignModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import TreeListController from '../../../../treeList/treeList.controller';
 import NodeViewController from '../../../../nodeView/nodeView.controller';
 import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
@@ -377,11 +378,13 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openOwnerFind() {
-        this.domain.findFormLoaded.tiploginidfindform = true;
+        this.domain.findFormLoaded.tipreassigneefindform = true;
         this.timeout(() => {
-            this.idSwitch = 'owner';
-            openLoginIdFindForm(this);
-            angular.element('#loginIdQuery').modal('show');
+            //this.idSwitch = 'owner';
+            //openLoginIdFindForm(this);
+            //angular.element('#loginIdQuery').modal('show');
+            angular.element('#findAssigneeModel').modal('show');
+            openReassignModal(null, this, "DM_OWNER");
         }, 0);
     }
 
@@ -653,6 +656,12 @@ class DmParentDocumentController extends dmEvaluationController {
                 break;
             default:
         }
+    }
+
+    approvalGroupFindFormGridClickOK(rowData) {
+        angular.element('#findAssigneeModel').modal('hide');
+        this.domain.dmData.dmRecord.owner = rowData;
+        this.recordEdited();
     }
 
     saveData() {

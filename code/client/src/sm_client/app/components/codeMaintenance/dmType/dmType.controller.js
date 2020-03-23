@@ -1,4 +1,4 @@
-// LINT_TAG 63305852BE143C3F0AD566032A0E48D0E61CF6D6E68038E4DD0A1536264864B7
+// LINT_TAG C3438C3FF52E7C0F4F2F61F4720426BB6148A21F857359201FEC6EAB26AB5444
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -75,6 +75,10 @@ class DMTypeController extends ComponentController {
             dmTypeReq.dmTypePk = this.domain.dmType.dmTypePk ? this.domain.dmType.dmTypePk : 0;
             dmTypeReq.businessUnit = this.domain.dmType.businessUnit;
         }
+        if (!this.domain.validNotificationTemplate) {
+            this.messageDialogBoxService.show(this.getVariMessage("INVALID_NOTIFICATION_TEMPLATE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         let params = this.domain.dmType;
         if (params.dmTypePk === 0) {
             this.newDMType = true;
@@ -126,6 +130,7 @@ class DMTypeController extends ComponentController {
     cancelData() {
         this.domain.resetDMType();
         this.useHistory = "";
+        this.domain.validNotificationTemplate = true;
         this.scope.$broadcast('CANCEL_DATA');
         this.scope.$broadcast('SELECTED_ROW_CHANGED');
     }
@@ -369,6 +374,31 @@ class DMTypeController extends ComponentController {
         let allowedState = [ 'app.dmtype.dmtypeactivation', 'app.dmtype.dmtypecodeusage', 'app.dmtype.dmtypecomments', 'app.dmtype.dmtypeescalation', 'app.dmtype.dmtypeintegration', 'app.dmtype.dmtypevalidation', 'app.dmtype.dmtypevoidrevreassign' ];
         shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable) && !allowedState.includes(goingToState);
         return shouldPreventStateChange;
+    }
+
+    validateNotificationTemplate(field) {
+        this.domain.validNotificationTemplate = true;
+        if (!this.domain.dmType.dmTypeExt[field]) {
+            return;
+        }
+        let params = {
+            "moduleType":   'DM',
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getNotificationTemplates(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
+                for (let item of templateList) {
+                    if (this.domain.dmType.dmTypeExt[field] == item.description) {
+                        return;
+                    }
+                }
+                this.domain.validNotificationTemplate = false;
+                this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 
     cleanup ( eventType, event ) {

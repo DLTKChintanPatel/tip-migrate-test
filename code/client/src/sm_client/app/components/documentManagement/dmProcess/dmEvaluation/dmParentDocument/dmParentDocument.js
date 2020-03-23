@@ -1,4 +1,4 @@
-// LINT_TAG BC49704483D0EACDF3393AC3BFDC889B540C8E21404464B08D557F77BCDE6AC7
+// LINT_TAG C8168D28BC00262AC2AD9F1A866EBC14DAE3D9A783B4F8677F0197A82FF45859
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -31,13 +31,14 @@ import LinkedNcCreationPrompt from '../../../../common/linkedNcCreationPrompt/li
 // import DataSegmentFindForm from '../../../../common/dataSegmentFindForm/dataSegmentFindForm';
 import fracasIdentifierFindForm from '../../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm';
 import ZoomMemoForm from '../../../../common/zoomMemoForm/zoomMemoForm';
+import reassigneeFindForm from '../../../../common/reassigneeFindForm/reassigneeFindForm';
 
 // eslint-disable-next-line no-sparse-arrays
 let dmParentDocument = angular.module('dmparentdocument', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'partnumberfindform', 'adminuidrawer', 'tipqauicomponent', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
     FactoryFindForm.name, DepartmentFindForm.name, opendmcategoryFindForm.name, openkeywordFindForm.name, ProductGroupFindForm.name, ProductSubGroupFindForm.name,
     // loginidfindform.name, LocationFindForm.name, AuditFindForm.name, ReceiverFindForm.name, PoNumberFindForm.name, DataSegmentFindForm.name,
-    LinkedNcCreationPrompt.name, fracasIdentifierFindForm.name, ZoomMemoForm.name
+    LinkedNcCreationPrompt.name, fracasIdentifierFindForm.name, ZoomMemoForm.name, reassigneeFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -28,7 +28,7 @@
                      </div>
                      <div class="row margin-btn-rows">
                          <div class="col-md-12">
-                             <label>
+                             <label ng-mouseenter="vm.openHelpInfo('Deltek_Interface_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                  {{vm.vari[0].DEFAULT_PAYMENT_DISPOSITION}}
                                  <select class="form-control" ng-options="option.value as option.label for option in vm.dispOptions"
                                      ng-model="vm.domain.currentBuRecord.costpointDisposition"

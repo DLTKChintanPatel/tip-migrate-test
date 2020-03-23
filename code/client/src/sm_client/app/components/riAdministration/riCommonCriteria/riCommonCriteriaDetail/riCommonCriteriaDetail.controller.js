@@ -1,4 +1,4 @@
-// LINT_TAG 42C9D04CE9BDB32531195553BD415183C089EF9353EA33DEC579AD99D4F9F8BD
+// LINT_TAG 34BFF43F213C5A42BA17A2CE48F21DCAEA88E80E2DFD44F0136B331702740B6C
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -145,7 +145,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "useDmTemplate":       true
+            "useDmTemplate":       true,
+            "excludeDocRev":       true
         };
 
         this.visibleAttachmentSettings = {
@@ -173,6 +174,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "excludeDocRev":       true
             // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG", "bmp" ]
         };
 

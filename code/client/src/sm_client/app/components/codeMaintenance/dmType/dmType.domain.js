@@ -1,4 +1,4 @@
-// LINT_TAG 2CF78C1117C45691619D03F9C3FC58637A8BC28DBAF53A801878CC90D57E55D5
+// LINT_TAG 196B78DE92F9F81CC90DD6F13593CC3BAB5EE9BC825774B911B816BD7D2E15FA
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -22,6 +22,7 @@ class dmTypeDomain {
         this.disCodeList = [];
         this.originalGridData = [];
         this.dmTypeListGridData = [];
+        this.validNotificationTemplate = true;
     }
 
     /**Call on new DM Type creation */

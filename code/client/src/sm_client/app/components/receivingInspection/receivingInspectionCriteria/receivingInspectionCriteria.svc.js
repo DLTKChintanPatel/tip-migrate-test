@@ -1,4 +1,4 @@
-// LINT_TAG 73F3FA44095DCC3F054ECAC62342D8483D2868952F9207A52EC33C263D9799B5
+// LINT_TAG CB0FE15E043BCD24F008A98D5EEDD69EDC7582988A7A5A26D0191317AB0516FF
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -168,7 +168,14 @@ class ReceivingInspectionCriteriaService {
             "dataField":    'specMin',
             "caption":      lang.MIN_FOR_CRITERIA_COLUMN,
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cellTemplate": function ( container, options ) {
+                if (options.data.specMin != null && options.data.minDecimalPrecision != null) {
+                    container[0].innerText = Number(options.data.specMin).toFixed(options.data.minDecimalPrecision);
+                } else {
+                    container[0].innerText = options.data.specMin;
+                }
+            },
+            "cssClass": 'readonly',
         },
         {
             "alignment":    'center',
@@ -198,7 +205,14 @@ class ReceivingInspectionCriteriaService {
             "dataField":    'specMax',
             "caption":      lang.MAX_FOR_CRITERIA_COLUMN,
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cellTemplate": function ( container, options ) {
+                if (options.data.specMax != null && options.data.minDecimalPrecision != null) {
+                    container[0].innerText = Number(options.data.specMax).toFixed(options.data.minDecimalPrecision);
+                } else {
+                    container[0].innerText = options.data.specMax;
+                }
+            },
+            "cssClass": 'readonly',
         },
         {
             "alignment":    'center',
@@ -422,7 +436,14 @@ class ReceivingInspectionCriteriaService {
             "dataField":    'target',
             "caption":      lang.TARGET,
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cellTemplate": function ( container, options ) {
+                if (options.data.target != null && options.data.minDecimalPrecision != null) {
+                    container[0].innerText = Number(options.data.target).toFixed(options.data.minDecimalPrecision);
+                } else {
+                    container[0].innerText = options.data.target;
+                }
+            },
+            "cssClass": 'readonly',
         },
         {
             "alignment":    'center',

@@ -1,4 +1,4 @@
-// LINT_TAG A11E98801FEABAFDD7A811CA56CCF5A2EF0EE78030A457C2006D25012199902A
+// LINT_TAG F86A986FE24F0379432968980F75F0084F406F0C209121976E30179C7D6C822A
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -350,7 +350,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "useDmTemplate":       true
+            "useDmTemplate":       true,
+            "excludeDocRev":       true
         };
 
         this.visibleAttachmentSettings = {
@@ -378,6 +379,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "excludeDocRev":       true
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );

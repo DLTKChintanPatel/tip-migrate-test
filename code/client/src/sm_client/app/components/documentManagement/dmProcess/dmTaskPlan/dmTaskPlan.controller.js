@@ -1,4 +1,4 @@
-// LINT_TAG 6AC4DC44F511EB8E4CEF496FA76318D3FC1B98ACFAEBCEC3F8E87D84A2A32AF6
+// LINT_TAG FB5EFF4D9E4A997CCA6C3DFA66B00C0C22A19018E3BF8BC0C2F7CE8512C1829D
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -1351,6 +1351,11 @@ class DmTaskPlanController extends dmProcessController {
         let isDisabled = false;
         this.dispoTaskInsAttachSettings.isViewOnly = false;
         this.taskResultsAttachSettings.isViewOnly = false;
+        if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
+            this.dispoTaskInsAttachSettings.isViewOnly = true;
+            this.taskResultsAttachSettings.isViewOnly = true;
+            return true;
+        }
         let datagrid = getGridInstance( this.dmTaskPlanGridContainer );
         if (datagrid) {
             let keys = datagrid.getSelectedRowKeys();

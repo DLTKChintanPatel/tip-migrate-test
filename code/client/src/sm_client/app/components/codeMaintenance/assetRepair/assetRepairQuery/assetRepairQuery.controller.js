@@ -1,4 +1,4 @@
-// LINT_TAG 67C24868BD7EF5335EA946E0C27944BDB8E9C5FA29B75BB80CB61A4AA71082CF
+// LINT_TAG 5BEDDF437EB9519E291979BCE0349942365AF851BD0327FFB3B4F510FE1D33BE
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -98,7 +98,8 @@ class AssetRepairQueryController extends AssetRepairController {
             "repairedBy":       this.record.repairedBy,
             //repairSn: this.record.,
             //attachmentGrp: this.record.,
-            //gtype: this.record.,
+            "gtype":           this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T'
+                ? this.userData.gtData.gtype : null,
             "categoryCode":     this.record.categoryCode,
             "purchaseOrder":    this.record.purchaseOrder,
             "replaceByToolNum": this.record.replaceByToolNum,

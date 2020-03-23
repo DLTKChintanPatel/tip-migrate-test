@@ -88,7 +88,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}">{{vm.vari[0].PASSWORD}}</label>
+                        <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}" ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASSWORD}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
                         <input type="password" ng-disabled="vm.screenIsViewOnly" class="form-control" id="schPassword" ng-model="vm.queryData.SchemaPassword">

@@ -1,4 +1,4 @@
-// LINT_TAG CA1537FE18C131BE0050A5EA7903DE25F195845C61347F6FB8542F75C2734F51
+// LINT_TAG 2F3DC26C523F11082953786748FC6362B297E13924A9C0A08E92D4455AD5625F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -117,7 +117,8 @@ class IpDefaultCriteriaController extends ComponentController {
             "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "useDmTemplate":       true
+            "useDmTemplate":       true,
+            "excludeDocRev":       true
         };
 
         this.visibleAttachmentSettings = {
@@ -145,6 +146,7 @@ class IpDefaultCriteriaController extends ComponentController {
             "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "excludeDocRev":       true
             // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 

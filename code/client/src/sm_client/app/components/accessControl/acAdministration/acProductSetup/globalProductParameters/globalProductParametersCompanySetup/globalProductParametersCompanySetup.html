@@ -8,7 +8,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].COMPANY_CODE}}">{{vm.vari[0].COMPANY_CODE}}</label>
+                                ng-attr-title="{{vm.vari[0].COMPANY_CODE}}" ng-mouseenter="vm.openHelpInfo('Company_Code_Local', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMPANY_CODE}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.companyId"
@@ -18,7 +18,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].COMPANY_NAME}}">{{vm.vari[0].COMPANY_NAME}}</label>
+                                ng-attr-title="{{vm.vari[0].COMPANY_NAME}}" ng-mouseenter="vm.openHelpInfo('Company_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMPANY_NAME}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="true"
@@ -29,7 +29,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].LOCATION}}">{{vm.vari[0].LOCATION}}</label>
+                                ng-attr-title="{{vm.vari[0].LOCATION}}" ng-mouseenter="vm.openHelpInfo('Location_Comments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
@@ -40,7 +40,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_1}}">{{vm.vari[0].ADDRESS_LINE_1}}</label>
+                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_1}}" ng-mouseenter="vm.openHelpInfo('Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDRESS_LINE_1}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
@@ -51,7 +51,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_2}}">{{vm.vari[0].ADDRESS_LINE_2}}</label>
+                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_2}}" ng-mouseenter="vm.openHelpInfo('Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDRESS_LINE_2}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
@@ -62,7 +62,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_3}}">{{vm.vari[0].ADDRESS_LINE_3}}</label>
+                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_3}}" ng-mouseenter="vm.openHelpInfo('Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDRESS_LINE_3}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
@@ -71,7 +71,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
-                        <label for="lock">{{vm.vari[0].LOCK_USERS_OUT_IF_MAX_USER_EXCEEDED}}</label>
+                        <label for="lock" ng-mouseenter="vm.openHelpInfo('lock_users_out', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCK_USERS_OUT_IF_MAX_USER_EXCEEDED}}</label>
                         <input id="lock" type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.currentSelectedRecord.denyOverMaxCnt"
                             ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.viewOnly">
@@ -87,7 +87,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 col-md-5 text-right">
                         <label class="wrap-lablel" style="width:170px;"
-                            ng-attr-title="{{vm.vari[0].LICENSE_REGISTRATION}}">{{vm.vari[0].LICENSE_REGISTRATION}}</label>
+                            ng-attr-title="{{vm.vari[0].LICENSE_REGISTRATION}}" ng-mouseenter="vm.openHelpInfo('License_Regist_Num', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LICENSE_REGISTRATION}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                         <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.licenseInfo.serialNumber"
@@ -107,7 +107,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 col-md-5 text-right">
                         <label class="wrap-lablel" style="width:170px;"
-                            ng-attr-title="{{vm.vari[0].LICENSE_EXPIRATION_DATE}}">{{vm.vari[0].LICENSE_EXPIRATION_DATE}}</label>
+                            ng-attr-title="{{vm.vari[0].LICENSE_EXPIRATION_DATE}}" ng-mouseenter="vm.openHelpInfo('License_Exp_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LICENSE_EXPIRATION_DATE}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                         <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.licenseInfo.expiration"
