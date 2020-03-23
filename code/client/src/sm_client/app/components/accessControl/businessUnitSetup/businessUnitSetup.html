@@ -2,25 +2,25 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-1 col-sm-2">
-            <label style="float:right">{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-md-1 col-sm-3">
             <input type="text" ng-model="vm.domain.currentBuRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-1 col-sm-2">
-            <label style="float:right">{{vm.vari[0].REVISION}}</label>
+            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
         </div>
         <div class="col-md-1 col-sm-2">
             <input type="text" ng-model="vm.domain.currentBuRecord.businessUnitRev" class="form-control" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-1 col-sm-2">
-            <label style="float:right">{{vm.vari[0].REVISED_BY}}</label>
+            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
         </div>
         <div class="col-md-1 col-sm-2">
             <input type="text" ng-model="vm.domain.currentBuRecord.revisedBy" class="form-control" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-1 col-sm-2">
-            <label style="float:right">{{vm.vari[0].DATE_REVISED}}</label>
+            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
         </div>
         <div class="col-md-2 col-sm-2">
             <input type="text" ng-model="vm.domain.currentBuRecord.dateRevised" class="form-control" readonly name="none" autocomplete="off">
@@ -122,7 +122,7 @@
                 <div class="row" style="padding:2px">
                     <div class="col-md-3"></div>
                     <div class="col-md-3" style="text-align:center">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-md-3">
                         <input type="text" maxlength="3" class="form-control uppercase" ng-model="vm.addBusinessUnit.businessUnit" capitalize="true" name="none" autocomplete="off">
@@ -143,7 +143,7 @@
                 <!-- <div class="row" style="padding:2px">
                     <div class="col-md-2"></div>
                     <div class="col-md-7">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSOCIATE_STANDALONE_BU_TO_MASTER}}">{{vm.vari[0].ASSOCIATE_STANDALONE_BU_TO_MASTER}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSOCIATE_STANDALONE_BU_TO_MASTER}}" ng-mouseenter="vm.openHelpInfo('Associate_Standalone_BUs2Master', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSOCIATE_STANDALONE_BU_TO_MASTER}}</label>
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" ng-disabled="vm.addBusinessUnit.buType != 'MASTER'" ng-model="vm.addBusinessUnit.assocaiteStandalone"/>
@@ -152,7 +152,7 @@
                 <div class="row" style="padding:2px">
                     <div class="col-md-2"></div>
                     <div class="col-md-3" style="text-align:center">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MASTER_BUSINESS_UNIT}}">{{vm.vari[0].MASTER_BUSINESS_UNIT}}</label> 
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MASTER_BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Master_Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MASTER_BUSINESS_UNIT}}</label> 
                     </div>
                     <div class="col-md-5">
                         <select class="form-control" ng-disabled="vm.addBusinessUnit.buType != 'CHILD'" ng-model="vm.addBusinessUnit.parentBu" 

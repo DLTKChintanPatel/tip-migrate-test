@@ -8,6 +8,7 @@ import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm
 // import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 // import { openCorrectiveActionFindForm } from '../../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
+import lodash from 'lodash';
 
 class dmReleaseController extends dmProcessController {
     constructor(dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
@@ -109,6 +110,7 @@ class dmReleaseController extends dmProcessController {
         }
         // if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
         //     this.canEditThisStatus = true;
+        this.initAttachmentBars();
         this.activate();
         // }
         setTimeout(function () {
@@ -121,6 +123,47 @@ class dmReleaseController extends dmProcessController {
         // this.initUISortingOptions();
         this.loadDmReleaseGridWithData();
         this.setDocumentAsPerDmSetUp();
+        this.loadCommentData(this.domain.dmData.dmRecord);
+    }
+
+    initAttachmentBars() {
+        this.commentAttachSettings = {
+            "isViewOnly":          this.screenIsViewOnly,
+            "moduleType":          "DM",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        super.setupAttachBars(this.commentAttachSettings);
+    }
+
+    loadCommentData(dmType) {
+        if (dmType && dmType.relMtsn > 0) {
+            this.commentAttachSettings.attachmentGrp = dmType.attachGrpRel;
+            let memoRequestDto = {
+                "moduleType":   "DM",
+                "rStatus":      "A",
+                "mtsn":         dmType.relMtsn,
+                "businessUnit": dmType.businessUnit
+            };
+            if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
+                this.dataService.getMemo(memoRequestDto)
+                    .then(data => {
+                        //$("#commentsText").html(data.data.memoHtml);
+                        this.domain.dmData.dmRecord.relStringMtsn = angular.copy(data.data.text);
+                    });
+            } else {
+                this.domain.dmData.dmRecord.relStringMtsn = "";
+            }
+        } else {
+            if ( this.domain.dmData && this.domain.dmData.dmRecord) {
+                this.domain.dmData.dmRecord.relStringMtsn = "";
+            }
+        }
     }
 
     setDocumentAsPerDmSetUp() {
@@ -149,6 +192,11 @@ class dmReleaseController extends dmProcessController {
 
     warningClickOk() {
         this.doFocus();
+    }
+
+    commentChanged() {
+        this.domain.dmData.dmRecord.relMtsnEdited = true;
+        this.dataUpdated();
     }
 
     clickOkWarnModal() {
@@ -588,7 +636,8 @@ class dmReleaseController extends dmProcessController {
                     this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
                     this.domain.selectedListRow = data.data.dmDocument;
                 }
-                this.domain.dmData.dmRecord = data.data.dmDocument;
+                this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord,
+                    data.data.dmDocument);
                 //Original copy for use
                 this.domain.createNewDisable = false;
                 this.domain.deleteDisable = false;
@@ -620,6 +669,7 @@ class dmReleaseController extends dmProcessController {
                 this.notificationSelectedData = null;
             }
             this.notificationEdited = false;
+            this.loadCommentData(this.domain.dmData ? this.domain.dmData.dmRecord : null);
         } else {
             this.domain.saveDataDisable = true;
         }

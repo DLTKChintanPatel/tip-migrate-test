@@ -8,7 +8,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].COMPANY_CODE}}">{{vm.vari[0].COMPANY_CODE}}</label>
+                                ng-attr-title="{{vm.vari[0].COMPANY_CODE}}" ng-mouseenter="vm.openHelpInfo('Company_Code_Local', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMPANY_CODE}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.companyId"
@@ -18,7 +18,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].COMPANY_NAME}}">{{vm.vari[0].COMPANY_NAME}}</label>
+                                ng-attr-title="{{vm.vari[0].COMPANY_NAME}}" ng-mouseenter="vm.openHelpInfo('Company_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMPANY_NAME}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="true"
@@ -29,7 +29,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].LOCATION}}">{{vm.vari[0].LOCATION}}</label>
+                                ng-attr-title="{{vm.vari[0].LOCATION}}" ng-mouseenter="vm.openHelpInfo('Location_Comments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
@@ -40,7 +40,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_1}}">{{vm.vari[0].ADDRESS_LINE_1}}</label>
+                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_1}}" ng-mouseenter="vm.openHelpInfo('Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDRESS_LINE_1}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
@@ -51,7 +51,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_2}}">{{vm.vari[0].ADDRESS_LINE_2}}</label>
+                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_2}}" ng-mouseenter="vm.openHelpInfo('Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDRESS_LINE_2}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
@@ -62,7 +62,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_3}}">{{vm.vari[0].ADDRESS_LINE_3}}</label>
+                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_3}}" ng-mouseenter="vm.openHelpInfo('Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDRESS_LINE_3}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
@@ -71,7 +71,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
-                        <label for="lock">{{vm.vari[0].LOCK_USERS_OUT_IF_MAX_USER_EXCEEDED}}</label>
+                        <label for="lock" ng-mouseenter="vm.openHelpInfo('lock_users_out', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCK_USERS_OUT_IF_MAX_USER_EXCEEDED}}</label>
                         <input id="lock" type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.currentSelectedRecord.denyOverMaxCnt"
                             ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.viewOnly">
@@ -87,7 +87,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 col-md-5 text-right">
                         <label class="wrap-lablel" style="width:170px;"
-                            ng-attr-title="{{vm.vari[0].LICENSE_REGISTRATION}}">{{vm.vari[0].LICENSE_REGISTRATION}}</label>
+                            ng-attr-title="{{vm.vari[0].LICENSE_REGISTRATION}}" ng-mouseenter="vm.openHelpInfo('License_Regist_Num', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LICENSE_REGISTRATION}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                         <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.licenseInfo.serialNumber"
@@ -107,7 +107,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 col-md-5 text-right">
                         <label class="wrap-lablel" style="width:170px;"
-                            ng-attr-title="{{vm.vari[0].LICENSE_EXPIRATION_DATE}}">{{vm.vari[0].LICENSE_EXPIRATION_DATE}}</label>
+                            ng-attr-title="{{vm.vari[0].LICENSE_EXPIRATION_DATE}}" ng-mouseenter="vm.openHelpInfo('License_Exp_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LICENSE_EXPIRATION_DATE}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
                         <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.licenseInfo.expiration"
@@ -141,108 +141,108 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
                         <div class="row margin-btn-rows">
-                            <label for="ac">{{vm.vari[0].AC_MODULE}}</label>
+                            <label for="ac" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AC_MODULE}}</label>
                             <input id="ac" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.ac">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="am">{{vm.vari[0].AM_MODULE}}</label>
+                            <label for="am" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AM_MODULE}}</label>
                             <input id="am" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.am">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="ca">{{vm.vari[0].CA_MODULE}}</label>
+                            <label for="ca" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_MODULE}}</label>
                             <input id="ca" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.ca">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="ch">{{vm.vari[0].CH_MODULE}}</label>
+                            <label for="ch" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_MODULE}}</label>
                             <input id="ch" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.ch">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="dm">{{vm.vari[0].DM_MODULE}}</label>
+                            <label for="dm" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_MODULE}}</label>
                             <input id="dm" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.dm">
                         </div>
                     </div>
                     <div class="col-sm-2">
                         <div class="row margin-btn-rows">
-                            <label for="gt">{{vm.vari[0].GT_MODULE}}</label>
+                            <label for="gt" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_MODULE}}</label>
                             <input id="gt" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.gt">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="ip">{{vm.vari[0].IP_MODULE}}</label>
+                            <label for="ip" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IP_MODULE}}</label>
                             <input id="ip" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.ip">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="nc">{{vm.vari[0].NC_MODULE}}</label>
+                            <label for="nc" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_MODULE}}</label>
                             <input id="nc" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.nc">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="ri">{{vm.vari[0].RI_MODULE}}</label>
+                            <label for="ri" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RI_MODULE}}</label>
                             <input id="ri" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.ri">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="sn">{{vm.vari[0].SN_MODULE}}</label>
+                            <label for="sn" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_MODULE}}</label>
                             <input id="sn" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.sn">
                         </div>
                     </div>
                     <div class="col-sm-2">
                         <div class="row margin-btn-rows">
-                            <label for="spc">{{vm.vari[0].SPC_MODULE}}</label>
+                            <label for="spc" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPC_MODULE}}</label>
                             <input id="spc" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.spc">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="sr">{{vm.vari[0].SR_MODULE}}</label>
+                            <label for="sr" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SR_MODULE}}</label>
                             <input id="sr" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.sr">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="tm">{{vm.vari[0].TM_MODULE}}</label>
+                            <label for="tm" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TM_MODULE}}</label>
                             <input id="tm" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.tm">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="sfe">{{vm.vari[0].SFE_MODULE}}</label>
+                            <label for="sfe" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SFE_MODULE}}</label>
                             <input id="sfe" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.sfe">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="tcm">{{vm.vari[0].TI_MODULE}}</label>
+                            <label for="tcm" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TI_MODULE}}</label>
                             <input id="tcm" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.ti">
                         </div>
                     </div>
                     <div class="col-sm-3">
                         <div class="row margin-btn-rows">
-                            <label for="tcm">{{vm.vari[0].SQM_MODULE}}</label>
+                            <label for="tcm" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SQM_MODULE}}</label>
                             <input id="tcm" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.sqm">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="iBaan">INFOR</label>
+                            <label for="iBaan" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">INFOR</label>
                             <input id="iBaan" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.iInfor">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="iDeltek">DELTEK</label>
+                            <label for="iDeltek" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">DELTEK</label>
                             <input id="iDeltek" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.iDeltek">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="tcm">{{vm.vari[0].TCM_MODULE}}</label>
+                            <label for="tcm" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TCM_MODULE}}</label>
                             <input id="tcm" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.tcm">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="iManu">JDA</label>
+                            <label for="iManu" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">JDA</label>
                             <input id="iManu" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.iManu">
                         </div>
@@ -254,17 +254,17 @@
                     </div>
                     <div class="col-sm-3">
                         <div class="row margin-btn-rows">
-                            <label for="iOracle">ORACLE</label>
+                            <label for="iOracle" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">ORACLE</label>
                             <input id="iOracle" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.iOracle">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="iSAP">SAP</label>
+                            <label for="iSAP" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">SAP</label>
                             <input id="iSAP" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.iSAP">
                         </div>
                         <div class="row margin-btn-rows">
-                            <label for="iGeneric">TIPQA</label>
+                            <label for="iGeneric" ng-mouseenter="vm.openHelpInfo('Registered_Modules___Interfaces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">TIPQA</label>
                             <input id="iGeneric" type="checkbox" ng-disabled="true"
                                 ng-model="vm.domain.currentSelectedRecord.licenseInfo.iGeneric">
                         </div>
