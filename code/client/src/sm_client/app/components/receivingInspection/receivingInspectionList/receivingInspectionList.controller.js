@@ -1,4 +1,4 @@
-// LINT_TAG 47CA2FA63E6F4F892678C7C866C3B12E71124D5661E231D00781BA88884D9EB4
+// LINT_TAG EF145444AED116EAB8B5DBF3AF6F6E159F51FAB821E23555127A547F9E033311
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -59,6 +59,32 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
+
+        $scope.$on('ADD_SI_RECORD', (event, arg) => {
+            $log.info('SI record added');
+            // if (this.domain.queryCheckBoxData.waitingSourceInspection) {
+            this.addListItem(arg);
+            // }
+        });
+    }
+
+    addListItem (item) {
+        // if (this.domain.receivingInspectionListData) {
+        //     this.domain.receivingInspectionListData.splice(0, 0, item);
+        // } else {
+        //     this.domain.receivingInspectionListData = [ item ];
+        // }
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.receivingInspectionListData,
+            "paginate": false
+        });
+        this.domain.currentSelectedRI = item;
+        getGridInstance(this.receivingInspectionGridContainer).refresh();
+        this.timeout(() => {
+            this.domain.currentRIIndex = this.domain.receivingInspectionListData.indexOf(item);
+            this.changeSelectedRow();
+            this.initializeRiIdentificationFields();
+        }, 0);
     }
 
     refreshList() {
@@ -143,7 +169,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.receivingInspectionGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRI, false);
+        dataGrid.selectRows([ this.domain.currentSelectedRI ], false);
     }
 
     getListGridConfig(self) {
@@ -198,20 +224,22 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
 
                 self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array;
 
-                if (filter || sortOptions) {
-                    self.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self.domain.currentReceivingInspectionGridResults = items;
-                            if (!self.domain.firstRILoad) {
-                                self.domain.currentRIIndex = 0;
-                                self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[self.domain.currentRIIndex];
-                                self.changeSelectedRow();
-                                self.initializeRiIdentificationFields();
-                            } else {
-                                self.domain.firstRILoad = false;
-                            }
-                        });
+                if (keys.length == 0 && (lastSelectedRow == null || Object.keys(lastSelectedRow).length === 0)) {
+                    if (filter || sortOptions) {
+                        self.mapSource.load()
+                            .done(function (items) {
+                                $log.info('My filtered datasource', items);
+                                self.domain.currentReceivingInspectionGridResults = items;
+                                if (!self.domain.firstRILoad) {
+                                    self.domain.currentRIIndex = 0;
+                                    self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[self.domain.currentRIIndex];
+                                    self.changeSelectedRow();
+                                    self.initializeRiIdentificationFields();
+                                } else {
+                                    self.domain.firstRILoad = false;
+                                }
+                            });
+                    }
                 }
             }
             e.component.endUpdate();

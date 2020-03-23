@@ -1,4 +1,4 @@
-// LINT_TAG CDBE2CF11AF47E0371773EF37848BD3E2D3152E45AB8494C967690ECBBA62258
+// LINT_TAG 130C7C8F7FCE9288A3ED5CA87623D1630A1AAB9E2D7F796A3F4C4F1F8DB81CDB
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -1251,6 +1251,13 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     siCreateCallback(siData) {
+        if (this.domain.receivingInspectionListData) {
+            this.domain.receivingInspectionListData.splice(0, 0, siData);
+        } else {
+            this.domain.receivingInspectionListData = [ siData ];
+        }
+        this.domain.currentRIIndex = this.domain.currentRIIndex || this.domain.currentRIIndex === 0 ? this.domain.currentRIIndex + 1 : 0;
+        this.segmentScope.$broadcast('ADD_SI_RECORD', siData);
     }
 
     getEditorConfigClauseNote() {
