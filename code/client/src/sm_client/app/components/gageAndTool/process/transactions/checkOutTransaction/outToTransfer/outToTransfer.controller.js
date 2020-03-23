@@ -1,4 +1,4 @@
-// LINT_TAG C105753C0E209D1F99E083A552DBCE2E0E4B9FA93FE72BD351C80E70AFD0F789
+// LINT_TAG DD373CB63522F4E6C3284801DE5DAD2863B227E3BA1E3DDA0450DE39047B1179
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -88,6 +88,11 @@ class OutToTransferController extends CheckOutTransactionController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gtTypeStockRoomList = data.data.securityGrpToGtTypeRelListAllGroups || [];
+                    if (this.domain.gtPwAdmin.allowToolTypeTransfer === 'F') {
+                        this.gtTypeStockRoomList = this.gtTypeStockRoomList.filter(x=> {
+                            return x.gtype == this.userData.gtData.gtype;
+                        });
+                    }
                     let item = this.gtTypeStockRoomList.find(current => current.gtype == this.userData.gtData.gtype && current.stockRoom == this.userData.gtData.stockRoom);
                     this.selectedAssetTypeAndStockRoom = item;
                     this.domain.outToTransferInfo.newToolType = this.userData.gtData.gtype;

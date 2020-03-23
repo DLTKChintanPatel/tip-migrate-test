@@ -1,4 +1,4 @@
-// LINT_TAG 9E4775A8DA74864DFD3A4207C381D3CD7112302E992A38E8D03FFFB6D69421FF
+// LINT_TAG DEF73426E9E76831844F65D4CC8E46C2078ABED90315F8C7ACCA7391ADC80F42
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -120,7 +120,8 @@ class RiDefaultCriteriaController extends ComponentController {
             "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "useDmTemplate":       true
+            "useDmTemplate":       true,
+            "excludeDocRev":       true
         };
 
         this.visibleAttachmentSettings = {
@@ -148,6 +149,7 @@ class RiDefaultCriteriaController extends ComponentController {
             "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "excludeDocRev":       true
             // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
         };
 

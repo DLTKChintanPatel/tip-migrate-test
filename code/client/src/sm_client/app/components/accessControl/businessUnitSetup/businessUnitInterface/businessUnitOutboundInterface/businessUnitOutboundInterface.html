@@ -5,7 +5,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PROCUREMENT}}">{{vm.vari[0].PROCUREMENT}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Create_Outbound_Dispositions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessRiDispOut" ng-true-value="'T'" ng-false-value="'F'" >
                             {{vm.vari[0].AUTO_PROCESS_RI_DISP_OUT}}
                         </label>                                      
@@ -13,7 +13,7 @@
                 </div>
                 <div class="row">    
                     <div class="col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Create_Outbound_Purchase_Detail', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateOutboundPoRouting" ng-true-value="'T'" ng-false-value="'F'" >
                             {{vm.vari[0].ACTIVATE_OUTBOUND_PO_ROUTING}}
                         </label>                                    
@@ -37,7 +37,7 @@
                 </div>
                 <div class="row">    
                     <div class="col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Only_Send_Receiving', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.sendOnlyCompletedReceiver" ng-true-value="'T'" ng-false-value="'F'" > 
                             {{vm.vari[0].SEND_ONLY_COMPLETED_RECEIVER}}
                         </label>                                   
@@ -58,7 +58,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OUTBOUND_SHOP_FLOOR}}">{{vm.vari[0].OUTBOUND_SHOP_FLOOR}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Create_Outbound_Serialized_Test_Inspection', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateOutboundTestInsp" ng-true-value="'T'" ng-false-value="'F'" > 
                             {{vm.vari[0].ACTIVATE_OUTBOUND_TEST_INSP}} 
                         </label>                                  
@@ -105,7 +105,7 @@
                 </div>
                 <div class="row">    
                     <div class="col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Create_Outbound_Shop_Floor_Manufacturing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateOutboundMfg" ng-true-value="'T'" ng-false-value="'F'" > 
                             {{vm.vari[0].ACTIVATE_OUTBOUND_MFG}}  
                         </label>                                 
@@ -113,7 +113,7 @@
                 </div>
                 <div class="row">    
                     <div class="col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Create_Outbound_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateOutSnAssignments" ng-true-value="'T'" ng-false-value="'F'" > 
                             {{vm.vari[0].ACTIVATE_OUT_SN_ASSIGNMENTS}}  
                         </label>                                 
@@ -121,7 +121,7 @@
                 </div>
                 <div class="row">    
                     <div class="col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Create_Outbound_NC_Records', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateOutboundNc" ng-true-value="'T'" ng-false-value="'F'" > 
                             {{vm.vari[0].ACTIVATE_OUTBOUND_NC}}  
                         </label>                                 

@@ -21,7 +21,7 @@
                         <div class="form-group" ng-class="{'col-xs-12 col-sm-12 col-md-8': element.width == null}" ng-repeat="query in vm.interfaceProfiles">
                             <div class="row" style="padding-top: 5; padding-bottom: 5;">
                                 <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">{{query.profileName}}</div>
-                                <div class="col-xs-12 col-sm-6 col-md-1" style="padding-top: 0; padding-bottom: 0;"><label>{{query.businessUnit}}</label></div>
+                                <div class="col-xs-12 col-sm-6 col-md-1" style="padding-top: 0; padding-bottom: 0;"><label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{query.businessUnit}}</label></div>
                                 <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
                                     <button style="width:30px" ng-disabled="vm.screenIsViewOnly || vm.acPwadmin.alwAddEditInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" ng-click="vm.editProfile(query)" ng-attr-title="{{vm.vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button>
                                     <button style="width:30px;color: black" class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].CONFIGURE_SCHEMA}}"><i class="fa fa-database"></i></button>
@@ -41,7 +41,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INBOUND_INTERFACE}}">{{vm.vari[0].INBOUND_INTERFACE}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Automatically_modify_supplier_MRP_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.modSupStatChng" ng-true-value="'T'" ng-false-value="'F'" > 
                             {{vm.vari[0].MOD_SUP_STAT_CHNG}} 
                         </label>                                  
@@ -49,7 +49,7 @@
                 </div>
                 <div class="row">    
                     <div class="col-md-12 col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Automatically_modify_supplier_MRP_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.allowEditRouteFromHost" ng-true-value="'T'" ng-false-value="'F'" >
                             {{vm.vari[0].ALLOW_EDIT_ROUTE_FROM_HOST}}
                         </label>                                    
@@ -57,7 +57,7 @@
                 </div> 
                 <div class="row">   
                     <div class="col-md-12 col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Use_Org_for_Crit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useOrgForCriteria" ng-true-value="'T'" ng-false-value="'F'" >
                             {{vm.vari[0].USE_ORG_FOR_CRITERIA}}
                         </label>                                    
@@ -65,7 +65,7 @@
                 </div>    
                 <div class="row">    
                     <div class="col-md-12 col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Populate_Work_Order_Pick', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.referentialTraceability" ng-true-value="'T'" ng-false-value="'F'" > 
                             {{vm.vari[0].REFERENTIAL_TRACEABILITY}}  
                         </label>                                 
@@ -73,7 +73,7 @@
                 </div>
                 <div class="row">    
                     <div class="col-md-12 col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Populate_Lower_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.usePickListCreateConfig" ng-true-value="'T'" ng-false-value="'F'" > 
                             {{vm.vari[0].USE_PICK_LIST_CREATE_CONFIG}}  
                         </label>                                 
@@ -91,7 +91,7 @@
                         </select> 
                     </div> 
                     <div class="col-md-3" style="text-align:left">       
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERFACE_SR_CATEGORY_DEFAULT}}">{{vm.vari[0].INTERFACE_SR_CATEGORY_DEFAULT}}</label>                                  
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERFACE_SR_CATEGORY_DEFAULT}}" ng-mouseenter="vm.openHelpInfo('SR_Category_used_for_a_new_Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERFACE_SR_CATEGORY_DEFAULT}}</label>                                  
                     </div>
                 </div>
                 <div class="row margin-btn-rows">    
@@ -101,7 +101,7 @@
                         </select>
                     </div> 
                     <div class="col-md-3" style="text-align:left">       
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].vm.vari[0].INTERFACE_IP_TYPE_CODE_DEFAULT}}">{{vm.vari[0].INTERFACE_IP_TYPE_CODE_DEFAULT}}</label>                                  
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].vm.vari[0].INTERFACE_IP_TYPE_CODE_DEFAULT}}" ng-mouseenter="vm.openHelpInfo('IP_Type_Used_for_IP_Insp', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERFACE_IP_TYPE_CODE_DEFAULT}}</label>                                  
                     </div>
                 </div>
                 <div class="row margin-btn-rows">    
@@ -118,7 +118,7 @@
                         </span>
                     </div>
                     <div class="col-md-3" style="text-align:left">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERFACE_SECURITY_GROUP_DEFAULT}}">{{vm.vari[0].INTERFACE_SECURITY_GROUP_DEFAULT}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERFACE_SECURITY_GROUP_DEFAULT}}" ng-mouseenter="vm.openHelpInfo('Default_Security_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERFACE_SECURITY_GROUP_DEFAULT}}</label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -127,19 +127,19 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INTERFACE_REASON_CODE}}">{{vm.vari[0].INTERFACE_REASON_CODE}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-1" style="text-align:right">
-                                    <label>{{vm.vari[0].INTERFACE_REASON_CD_SCRAP}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Reason_Code_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERFACE_REASON_CD_SCRAP}}</label>
                                 </div>    
                                 <div class="col-md-2">
                                     <input type="input" class="form-control uppercase" maxlength="1" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.reasonCdScrap">
                                 </div> 
                                 <div class="col-md-1" style="text-align:right">
-                                    <label>{{vm.vari[0].INTERFACE_REASON_CD_REJECT}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Reason_Code_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERFACE_REASON_CD_REJECT}}</label>
                                 </div>    
                                 <div class="col-md-2">
                                     <input type="input" class="form-control uppercase" maxlength="1" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.reasonCdReject">
                                 </div> 
                                 <div class="col-md-1" style="text-align:right">
-                                    <label>{{vm.vari[0].INTERFACE_REASON_CD_DESTROY}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Reason_Code_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERFACE_REASON_CD_DESTROY}}</label>
                                 </div>    
                                 <div class="col-md-2">
                                     <input type="input" class="form-control uppercase" maxlength="1" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.reasonCdDestroy">
@@ -155,7 +155,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION_ASL}}">{{vm.vari[0].HOST_ORGANIZATION_ASL}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Host_Organization_ASL', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.hostOrganizationAslEnabled" ng-true-value="'T'" ng-false-value="'F'" > 
                             {{vm.vari[0].HOST_ORGANIZATION_ASL_ENABLED}}  
                         </label>                                 
@@ -166,7 +166,7 @@
                         <input type="input" class="form-control" maxlength="10" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.hostOrganizationAslEnabled != 'T'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.hostOrganizationAslDefault">
                     </div> 
                     <div class="col-md-10" style="text-align:left">       
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].vm.vari[0].HOST_ORGANIZATION_ASL_DEFAULT}}">{{vm.vari[0].HOST_ORGANIZATION_ASL_DEFAULT}}</label>                                  
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].vm.vari[0].HOST_ORGANIZATION_ASL_DEFAULT}}" ng-mouseenter="vm.openHelpInfo('Host_Organization_ASL', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HOST_ORGANIZATION_ASL_DEFAULT}}</label>                                  
                     </div>
                 </div>
                 <div class="row margin-btn-rows">    
@@ -250,7 +250,7 @@
                 </div>
                 <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label style="float:right" ng-attr-title="{{vm.vari[0].DATABASE_TYPE}}">{{vm.vari[0].DATABASE_TYPE}}</label>
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].DATABASE_TYPE}}" ng-mouseenter="vm.openHelpInfo('Database_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATABASE_TYPE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
                         <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.interfaceDbType">
@@ -276,7 +276,7 @@
                 </div>
                 <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}">{{vm.vari[0].PASSWORD}}</label>
+                        <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}" ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASSWORD}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
                         <input type="password" ng-disabled="vm.screenIsViewOnly" class="form-control" id="schPassword" ng-model="vm.queryData.schemaPassword">

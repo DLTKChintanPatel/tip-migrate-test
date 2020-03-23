@@ -1,4 +1,4 @@
-// LINT_TAG D1B7F7EF37F875CEB0EE878B2E04DFC5C281E40856849B287F453B56568EA28E
+// LINT_TAG 81196976FA36773610B950DD3C7C1FC138348066FA65C5E3A01E185F476523E9
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -730,6 +730,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             "moduleFk":   this.specificInstructionRecord.snSpecInstructionsPk,
             "moduleRev":  this.specificInstructionRecord.specInstRev,
             "moduleName": "SN",
+            "screenName": "specificInstructions"
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             $log.info("params: ", params);

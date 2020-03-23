@@ -1,4 +1,4 @@
-// LINT_TAG 2C46CAF55B4C87EA907DF1176C39946BC2AE991031F84FD6360F633E61190C1B
+// LINT_TAG 759D79053866D80BF04173503C05D18AD80B7D3B07D44DA188E3BFD0B8E2F6DD
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -131,7 +131,8 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "useDmTemplate":       true
+            "useDmTemplate":       true,
+            "excludeDocRev":       true
         };
 
         this.visibleAttachmentSettings = {
@@ -159,6 +160,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "excludeDocRev":       true
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -330,9 +332,6 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
     resetMethod () {
 
     }
-
-   
-   
 
     defaultPreloadDataCaptureInfo () {
         if ( !this.dataLoading ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 76BDD4719A4DFD33C650EB101F9DECE9A4FBDF780D3611D6B43E65971D4867B0
+// LINT_TAG 9B97403CDBEF8FF852E7609632F34F56F58E065417F9DE1484970D3C1199E490
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
@@ -16,6 +16,7 @@ class DmTypeActivationController extends DmTypeController {
         this.manageScreenAccess();
         this.loadHeaderList();
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
+        this.domain.validNotificationTemplate = true;
         this.allowTypeList = [ {
             "id":   '',
             "name": ''
@@ -111,6 +112,7 @@ class DmTypeActivationController extends DmTypeController {
         if (template) {
             this.domain.dmType.dmTypeExt.notiTempltReassigned = template.description;
             this.dataModified();
+            this.validateNotificationTemplate(this.templateFindFormDataField);
         }
     }
 
