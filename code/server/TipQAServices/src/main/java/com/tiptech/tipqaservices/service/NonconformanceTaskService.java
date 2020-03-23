@@ -210,6 +210,23 @@ public class NonconformanceTaskService {
                     taskPlanCompleted = true;
                 }
             }
+
+            //We need to send this notification regardless of saving
+            boolean sendEmailOnPriorTaskCompletion = false;
+            if ("t".equals(ncTaskPlanDTO.getTaskPlanType().toLowerCase()) && !"T".equals(ncTaskPlanDTO.getTaskComplete())) {
+                sendEmailOnPriorTaskCompletion = true;
+            } else if ("i".equals(ncTaskPlanDTO.getTaskPlanType().toLowerCase()) && !"T".equals(ncTaskPlanDTO.getInspectComplete())) {
+                sendEmailOnPriorTaskCompletion= true;
+            } else if ("b".equals(ncTaskPlanDTO.getTaskPlanType().toLowerCase()) && (!"T".equals(ncTaskPlanDTO.getInspectComplete()) || !"T".equals(ncTaskPlanDTO.getTaskComplete()))) {
+                sendEmailOnPriorTaskCompletion = true;
+            }
+            //NC Type - Send Email When Previous Task in Sequence is Completed
+            if(priorTaskCompleted && sendEmailOnPriorTaskCompletion && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "P".equals(ncTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(ncRecord.getNcStatus())) {
+                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null);
+            } else if (priorTaskCompleted && sendEmailOnPriorTaskCompletion && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "W".equals(ncTypeHistObj.getStatusForTaskEmail()) && "WCL".equals(ncRecord.getNcStatus())) {
+                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null);
+            }
+
             if (canSave) {
                 ncTaskPlan.setWhoModified(request.getLoginId());
                 ncTaskPlan.setDateModified(dateUtils.getCurrentDBDate());
@@ -221,13 +238,6 @@ public class NonconformanceTaskService {
 //                        notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltAssigned(), null, false, "", null);
 //                    }
 //                }
-
-                //NC Type - Send Email When Previous Task in Sequence is Completed
-                if(priorTaskCompleted && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "P".equals(ncTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(ncRecord.getNcStatus())) {
-                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null);
-                } else if (priorTaskCompleted && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "W".equals(ncTypeHistObj.getStatusForTaskEmail()) && "WCL".equals(ncRecord.getNcStatus())) {
-                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null);
-                }
             }
             priorTaskCompleted = taskPlanCompleted;
             BeanUtils.copyProperties(ncTaskPlan, ncTaskPlanDTO);
