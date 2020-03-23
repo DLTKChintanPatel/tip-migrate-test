@@ -1,4 +1,4 @@
-// LINT_TAG 99CBE56CB2FCB2786095A1AAB4B7E170AE9298DC8DF1BF076E8B756BB4DF5C4E
+// LINT_TAG A1B32639AD7D7464EBA85F2AD3FC88D3FABF5854C8F9F4FAD52991FA92656415
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -721,6 +721,10 @@ class GTMasterTestStationController extends GTMasterController {
         },
         ];
         return columns;
+    }
+
+    disableDeleteButton() {
+        return this.domain.recordEdited || this.domain.viewOnly || this.domain.isGtMasterRecReadOnly || !this.useAsTestStation || this.relationDataEdited == true || this.userData.gtData.gtPwadmin.allowSubToolDeletion === 'F';
     }
 }
 

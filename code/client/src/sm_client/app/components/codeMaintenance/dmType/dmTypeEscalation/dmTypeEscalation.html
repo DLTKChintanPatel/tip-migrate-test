@@ -154,7 +154,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6">
                             <input type="text" class="form-control" ng-model="vm.domain.dmType.dmTypeExt.notiTempltWarnUser"
-                                   ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
+                                   ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.validateNotificationTemplate('notiTempltWarnUser')"/>
                             <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
                                   ng-hide="vm.screenIsViewOnly"
                                   style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -194,7 +194,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <input type="text" class="form-control" ng-model="vm.domain.dmType.dmTypeExt.notiTempltEscalation"
-                               ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
+                               ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.validateNotificationTemplate('notiTempltEscalation')"/>
                         <span ng-click="vm.openNotificationTemplateFindForm('notiTempltEscalation')"
                               ng-hide="vm.screenIsViewOnly"
                               style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
