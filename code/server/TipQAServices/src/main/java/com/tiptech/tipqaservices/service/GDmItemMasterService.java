@@ -1,4 +1,4 @@
-// LINT_TAG 8F383A697AE535451DDCCB8538863FE7F45F8FBDE69DD1366059210FC542B21D
+// LINT_TAG 6C349C37E24390DEF8B93866684BD003BE43CA806111DEF5662537D8E2FED5CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,7 +48,8 @@ public class GDmItemMasterService {
         GDmItemMasterRel gDmItemMasterRel = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         for (GDmItemMasterRel gDmItemMasterRelObj : req.getDmItemMasterRelList()) {
-            if (StringHelper.isNullorEmpty(gDmItemMasterRelObj.getPartNumber())) {
+            GItemMaster gItemMaster  = StringHelper.isNullorEmpty(gDmItemMasterRelObj.getPartNumber()) ? null : gDmItemMasterDAO.getValidPartNumber(gDmItemMasterRelObj.getPartNumber(), businessUnits);
+            if(gItemMaster == null){
                 response.setMessage("INVALID_PART_NUM");
                 return response;
             }
@@ -57,11 +58,6 @@ public class GDmItemMasterService {
                 response.setMessage("DUPLICATE_PART_NUMBER_EXIST");
                 return response;
             } else {
-                GItemMaster gItemMaster  = gDmItemMasterDAO.getValidPartNumber(gDmItemMasterRelObj.getPartNumber(), businessUnits);
-                if(gItemMaster == null){
-                    response.setMessage("INVALID_PART_NUM");
-                    return response;
-                }
                 gDmItemMasterRelObj.setDmsn(req.getDmsn());
                 gDmItemMasterRelObj.setDateModified(dateUtils.getCurrentDBDate());
                 gDmItemMasterRelObj.setWhoModified(userInfo.getLoginId());
