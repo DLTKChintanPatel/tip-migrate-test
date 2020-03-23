@@ -1,4 +1,4 @@
-// LINT_TAG 318470510C96025F1BE43F118EB8220EA2DA0566D4C7D3193FEC7D104F970B8B
+// LINT_TAG 2A9A41FD1D3BAA9C85D27AE261A59E5AD0CD37E2ABCE40C91332B255DE71E4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2837,8 +2837,8 @@ public class DMDocumentService {
         userInfo.setAllowDenyMap(allowDenyMap);
 
         List<String> dmTypesToCreate = allowDenyMap.get("DMTypesCreate");
-
-        List<DmType> dmTypeList = dmTypeDAO.getDMTypesToCreate(buList, dmTypesToCreate);
+        
+        List<DmType> dmTypeList = !dmTypesToCreate.isEmpty() ? dmTypeDAO.getDMTypesToCreate(buList, dmTypesToCreate) : new ArrayList<>();
         response.setDmTypeList(dmTypeList);
         return response;
     }
