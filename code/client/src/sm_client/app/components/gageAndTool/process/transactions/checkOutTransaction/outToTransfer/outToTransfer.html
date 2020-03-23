@@ -65,10 +65,10 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border"> {{vm.vari[0].TRANSFERRED_TO}} </legend>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-3" ng-if="vm.domain.gtPwAdmin.allowToolTypeTransfer != 'F'">
+                    <div class="col-md-3">
                         <label>{{vm.vari[0].NEW_ASSET_TYPE_AND_STOCK_ROOM}}</label>
                     </div>
-                    <div class="col-md-4" ng-if="vm.domain.gtPwAdmin.allowToolTypeTransfer != 'F'">
+                    <div class="col-md-4">
                         <select ng-model="vm.selectedAssetTypeAndStockRoom" ng-change="vm.updateSockRoomList()" class="form-control"
                             ng-options="temp as (temp.gtype + ', ' + temp.stockRoom + ' - ' + (temp.gtTypeDesc ? temp.gtTypeDesc : '') + ', ' + (temp.stockRoomDesc ? temp.stockRoomDesc : '')) for temp in vm.gtTypeStockRoomList"
                             >
