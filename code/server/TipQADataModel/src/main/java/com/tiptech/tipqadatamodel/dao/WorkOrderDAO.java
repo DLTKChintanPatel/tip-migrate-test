@@ -2147,16 +2147,16 @@ public class WorkOrderDAO extends BaseDAO {
                 + "WHERE GWOPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER "
                 + " AND GWOPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT AND"
                 + " GWOPS.OPERATION_CODE = GP.OPERATION_CODE AND  GWOPS.BUSINESS_UNIT= GP.BUSINESS_UNIT ");
-        sb.append(" AND ( ");
-        sb.append(" (G_WORK_ORDERS.PLAN_NUMBER = 0 AND GP.PLAN_NUMBER = 0 ) ");
-        sb.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND GP.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND GP.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
-        sb.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
-        sb.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
-        sb.append("    WHERE OP2.OPERATION_CODE = GWOPS.OPERATION_CODE ");
-        sb.append("      AND OP2.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER ");
-        sb.append("      AND OP2.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION ");
-        sb.append("      AND OP2.BUSINESS_UNIT = :businessUnit ) = 0 ) ");
-        sb.append(" ) ");
+//        sb.append(" AND ( ");
+//        sb.append(" (G_WORK_ORDERS.PLAN_NUMBER = 0 AND GP.PLAN_NUMBER = 0 ) ");
+//        sb.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND GP.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND GP.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
+//        sb.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
+//        sb.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
+//        sb.append("    WHERE OP2.OPERATION_CODE = GWOPS.OPERATION_CODE ");
+//        sb.append("      AND OP2.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER ");
+//        sb.append("      AND OP2.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION ");
+//        sb.append("      AND OP2.BUSINESS_UNIT = :businessUnit ) = 0 ) ");
+//        sb.append(" ) ");
         sb.append(" AND GWOPS. WORK_ORDER = :workOrder"
                 + "                AND GWOPS.BUSINESS_UNIT = :businessUnit" 
                 + "                AND GWOPS.STEP_SN IN ");

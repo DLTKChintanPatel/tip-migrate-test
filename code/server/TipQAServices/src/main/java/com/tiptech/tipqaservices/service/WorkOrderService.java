@@ -636,6 +636,7 @@ public class WorkOrderService {
 //            if(workOrderNew.getPlanNumber() != 0) {
 //                workOrderNew.setPlanApprovalStatus("NEW");
 //            }
+            workOrderNew.setWorkOrderRevision(workOrderNew.getWorkOrderRevision() + 1);
             workOrderDAO.saveGWorkOrders(workOrderNew);
             response.setWorkOrder(workOrderNew);
             sfePriorityDAO.saveOrUpdateWorkOrderPriority(workOrderNew.getWorkOrder(),
@@ -1363,29 +1364,29 @@ public class WorkOrderService {
             workOrderDAO.saveGWorkOrders(workOrder);
             //updated -- should not increase rev if change event is happened.
             //update operation steps
-            for(GWorkOrderOperationSteps opStep : opSteps) {
-                List<SnSpecInstructions> specInstructions = shopFloorDAO.getWorkinstructionListForWorkOrder(workOrder.getWorkOrder(), workOrder.getPlanNumber(), workOrder.getPlanRevision(), businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+            //for(GWorkOrderOperationSteps opStep : opSteps) {
+                //List<SnSpecInstructions> specInstructions = shopFloorDAO.getWorkinstructionListForWorkOrder(workOrder.getWorkOrder(), workOrder.getPlanNumber(), workOrder.getPlanRevision(), businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
                 //new record at rev
 //                opStep.setStepSn(0L);
 //                opStep.setRouteRev(workOrder.getRouteRev());
 //                opStep.setChangeEventNum(workOrder.getChangeEventNum());
-                opStep.setPlanApprovalStatus("NEW");
-                workOrderDAO.saveGWorkOrderOperationSteps(opStep, false);
+                //opStep.setPlanApprovalStatus("NEW");
+                //workOrderDAO.saveGWorkOrderOperationSteps(opStep, false);
                 //update specific instructions
-                for(SnSpecInstructions specInstruction : specInstructions) {
-                    SnSpecInstructions spec = shopFloorDAO.getSpecificInstructionByPk(specInstruction.getSnSpecInstructionsPk());
+               // for(SnSpecInstructions specInstruction : specInstructions) {
+                   // SnSpecInstructions spec = shopFloorDAO.getSpecificInstructionByPk(specInstruction.getSnSpecInstructionsPk());
 //                    spec.setRStatus("I");
 //                    shopFloorDAO.saveOrUpdateSpecificInstruction(spec, false, null);
 //                    // set only record to inactive and create new record for history
 //                    spec.setRStatus("A");
 //                    long nextSn = shopFloorDAO.getNextSpecificInstructionSn(userInfo.getBusinessUnit());
 //                    spec.setSpecInstSn(nextSn);
-                    spec.setPlanApprovalStatus("NEW");
+                    //spec.setPlanApprovalStatus("NEW");
 //                    spec.setChangeEventNum(workOrder.getChangeEventNum());
 //                    spec.setSpecInstRev(spec.getSpecInstRev() + 1L);
-                    shopFloorDAO.saveOrUpdateSpecificInstruction(spec, false, null);
-                }
-            }
+                    //shopFloorDAO.saveOrUpdateSpecificInstruction(spec, false, null);
+               // }
+            //}
             // set return object
             req.getQryResult().setChangeEventNum(workOrder.getChangeEventNum());
             req.getQryResult().setPlanApprovalStatus("NEW");
