@@ -5,7 +5,7 @@
                 <legend class="scheduler-border">{{vm.vari[0].REPORT_HEADER}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SHOW_HEADER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Show_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_HEADER}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.addPageHeaderValue"></div>
                     </div>
                     <div class="col-sm-9">
@@ -32,7 +32,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].TITLE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
                         <input type="text" maxlength="60" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.reportTitle" ng-change="vm.dataModified()" name="none" autocomplete="off">
@@ -47,7 +47,7 @@
                 <legend class="scheduler-border">{{vm.vari[0].ATTENTION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SHOW_ATTENTION_LINE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Show_Attention', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_ATTENTION_LINE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showAttentionValue"></div>
@@ -55,7 +55,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].ATTENTION_LINE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Attention_Line', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ATTENTION_LINE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
                         <input type="text" maxlength="30" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.attention" ng-change="vm.dataModified()" name="none" autocomplete="off">

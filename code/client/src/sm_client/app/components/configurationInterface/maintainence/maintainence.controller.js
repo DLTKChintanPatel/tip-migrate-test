@@ -1,4 +1,4 @@
-// LINT_TAG F5688A09C1FEBBBFAE84106BA78EFB1DA18135C39F77307B7B9D74FDB0D1D3F4
+// LINT_TAG 2B4613AF4E2E013CCE24F02A3CC710BBCEB68CF7D148696F1CDE8BC71066244B
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -244,6 +244,8 @@ class maintainenceController extends configurationInterface {
 
             case "GtCalibration":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGtCalRecordData ? agentGridData.stgGtCalRecordData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtCalResultData ? agentGridData.stgGtCalResultData : [];
+                this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgGtCalStdUsedData ? agentGridData.stgGtCalStdUsedData : [];
                 break;
             case "SNConfig":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnConfigData ? agentGridData.stgSnConfigData : [];
@@ -255,6 +257,7 @@ class maintainenceController extends configurationInterface {
                 break;
             case "Gage":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGageMasterData ? agentGridData.stgGageMasterData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtTstStationData ? agentGridData.stgGtTstStationData : [];
                 break;
             case "VendorApproval":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorStatusData ? agentGridData.gHostVendorStatusData : [];
@@ -725,6 +728,20 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GT_CAL_RECORD;
+                agent = {
+                    "grid": "gtCalibrationResult"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].GT_CAL_RESULT;
+                agent = {
+                    "grid": "gtCalibrationStdUsed"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].GT_CAL_STD_USED;
                 break;
             case "SNConfig":
                 agent = {
@@ -766,6 +783,13 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GAGE_MASTER;
+                agent = {
+                    "grid": "gtTstStation"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].GT_TST_STATION;
                 break;
             case "VendorApproval":
                 agent = {
@@ -954,6 +978,8 @@ class maintainenceController extends configurationInterface {
                 break;
             case "GtCalibration":
                 saveRequest.stgGtCalRecordData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgGtCalResultData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgGtCalStdUsedData = toBeSavedOrUpdatedRows[2];
                 break;
             case "SNConfig":
                 saveRequest.stgSnConfigData = toBeSavedOrUpdatedRows[0];
@@ -965,6 +991,7 @@ class maintainenceController extends configurationInterface {
                 break;
             case "Gage":
                 saveRequest.stgGageMasterData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgGtTstStationData = toBeSavedOrUpdatedRows[1];
                 break;
             case "VendorApproval":
                 saveRequest.gHostVendorStatusData = toBeSavedOrUpdatedRows[0];
