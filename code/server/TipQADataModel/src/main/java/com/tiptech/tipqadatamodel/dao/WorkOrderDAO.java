@@ -968,7 +968,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("ORDER BY STEP_ORDER, STEP_ORDER_SUB");
         String sql = sb.toString();
 
-        logger.debug(sql);
+        //logger.debug(sql);
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);

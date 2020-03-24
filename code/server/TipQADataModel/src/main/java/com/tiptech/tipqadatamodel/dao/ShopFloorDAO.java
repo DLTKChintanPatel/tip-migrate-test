@@ -220,7 +220,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
         sb.append( "ORDER BY G_WORK_ORDERS.WORK_ORDER \n" );
 
-        logger.debug( sb.toString() );
+        //logger.debug( sb.toString() );
 
         Session session = sessionFactory.getCurrentSession();
 
