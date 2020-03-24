@@ -1,4 +1,4 @@
-// LINT_TAG 47735A7AC07D08B5EA0E9436DDC6070E77E7032D4A482FEF43EB9F7F512F2751
+// LINT_TAG C45E9A4059D6767EFAA1F40324A0BEFAB5B10298E4F68D2283B84193EDE09A30
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -85,7 +85,6 @@ public class IpTypeDAO {
         Root<IpType> root = criteria.from(IpType.class);
         criteria.select(root).where(
                 builder.equal(root.get("businessUnit"), busUnit),
-                builder.equal(root.get("RStatus"), "I"),
                 builder.equal(root.get("typeCode"), typeCode)
         );
         
