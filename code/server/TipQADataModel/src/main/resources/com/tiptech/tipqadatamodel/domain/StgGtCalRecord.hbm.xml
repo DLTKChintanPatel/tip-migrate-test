@@ -3,8 +3,8 @@
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.StgGtCalRecord" optimistic-lock="version" table="STG_GT_CAL_RECORD">
     <comment>Gage and Tool Calibration Records.</comment>
-    <id name="stgGtCalRecordPk" type="long">
-      <column name="STG_GT_CAL_RECORD_PK" precision="10" scale="0"/>
+    <id name="stgGtCalRecordId" type="long">
+      <column name="STG_GT_CAL_RECORD_ID" precision="10" scale="0"/>
       <generator class="native">
           <param name="sequence">STG_GT_CAL_RECORD_SEQ</param>
       </generator>
@@ -60,10 +60,8 @@
         <comment>Pass Fail Status: Denotes whether item / field has Passed or Failed</comment>
       </column>
     </property>
-    <property name="calRecordMtsn" type="java.lang.Long">
-      <column name="CAL_RECORD_MTSN" precision="10" scale="0">
-        <comment>A numerical value used to reference the Calibration Results memo field.</comment>
-      </column>
+    <property name="calRecordMemoTextClob" type="clob">
+      <column name="CAL_RECORD_MEMO_TEXT"/>
     </property>
     <property name="calAdjReq" type="string">
       <column length="1" name="CAL_ADJ_REQ">
@@ -71,10 +69,11 @@
                 calibration.</comment>
       </column>
     </property>
-    <property name="attachmentGrp" type="long">
-      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0" default="0">
-        <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
-      </column>
+    <property name="attachmentFileName" type="string">
+      <column name="ATTACHMENT_FILE_NAME" length="100"/>
+    </property>
+    <property name="fileAttachmentBlob" type="blob">
+      <column name="FILE_ATTACHMENT"/>
     </property>
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true">
@@ -82,7 +81,7 @@
                 system.</comment>
       </column>
     </property>
-    <property name="VNumber" type="string">
+    <property name="vNumber" type="string">
       <column length="30" name="V_NUMBER">
         <comment>Supplier: The number denoting the Supplier associated with a material receipt.</comment>
       </column>

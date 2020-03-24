@@ -1,12 +1,21 @@
-// LINT_TAG 648118247FFED786CDEFCD49F27D40CAA5D136DB6F3BE3D91A00C8072C65FD08
+// LINT_TAG 40869A94B5EF71083A301A2B6A1B1984B6CB4115B8D9CDE4D1C9893B279A53E3
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
+import javax.sql.rowset.serial.SerialBlob;
 import java.math.BigDecimal;
+import java.sql.Blob;
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
 
 public class StgGtCalRecord extends StgMasterBase {
-
-    private long stgGtCalRecordPk;
+    private long stgGtCalRecordId;
     private String toolNum;
     private Date startDate;
     private Date completeDate;
@@ -17,26 +26,40 @@ public class StgGtCalRecord extends StgMasterBase {
     private String certificateNum;
     private Long ncsn;
     private String calPassFail;
-    private Long calRecordMtsn;
+    private String calRecordMemoText;
     private String calAdjReq;
-    private long attachmentGrp;
-    private String VNumber;
+
+    private String attachmentFileName;
+    private byte[] fileAttachment;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "FILE_ATTACHMENT", columnDefinition = "BLOB", nullable = true)
+    private Blob fileAttachmentBlob;
+
+    private String vNumber;
     private String startedBy;
     private String whoModified;
     private Date dateModified;
+    private String pmType;
     private BigDecimal temperature;
     private BigDecimal humidity;
-    private String pmType;
     private String calType;
     private String pmComplete;
     private String siteCode;
 
-    public long getStgGtCalRecordPk() {
-        return stgGtCalRecordPk;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "CAL_RECORD_MEMO_TEXT", columnDefinition = "CLOB", nullable = true)
+    private Clob calRecordMemoTextClob;
+
+    public long getStgGtCalRecordId() {
+        return stgGtCalRecordId;
     }
 
-    public void setStgGtCalRecordPk(long stgGtCalRecordPk) {
-        this.stgGtCalRecordPk = stgGtCalRecordPk;
+    public void setStgGtCalRecordId(long stgGtCalRecordId) {
+        this.stgGtCalRecordId = stgGtCalRecordId;
     }
 
     public String getToolNum() {
@@ -119,12 +142,12 @@ public class StgGtCalRecord extends StgMasterBase {
         this.calPassFail = calPassFail;
     }
 
-    public Long getCalRecordMtsn() {
-        return calRecordMtsn;
+    public String getCalRecordMemoText() {
+        return calRecordMemoText;
     }
 
-    public void setCalRecordMtsn(Long calRecordMtsn) {
-        this.calRecordMtsn = calRecordMtsn;
+    public void setCalRecordMemoText(String calRecordMemoText) {
+        this.calRecordMemoText = calRecordMemoText;
     }
 
     public String getCalAdjReq() {
@@ -135,20 +158,28 @@ public class StgGtCalRecord extends StgMasterBase {
         this.calAdjReq = calAdjReq;
     }
 
-    public long getAttachmentGrp() {
-        return attachmentGrp;
+    public String getAttachmentFileName() {
+        return attachmentFileName;
     }
 
-    public void setAttachmentGrp(long attachmentGrp) {
-        this.attachmentGrp = attachmentGrp;
+    public void setAttachmentFileName(String attachmentFileName) {
+        this.attachmentFileName = attachmentFileName;
     }
 
-    public String getVNumber() {
-        return VNumber;
+    public byte[] getFileAttachment() {
+        return fileAttachment;
     }
 
-    public void setVNumber(String VNumber) {
-        this.VNumber = VNumber;
+    public void setFileAttachment(byte[] fileAttachment) throws SQLException {
+        this.fileAttachment = fileAttachment;
+    }
+
+    public String getvNumber() {
+        return vNumber;
+    }
+
+    public void setvNumber(String vNumber) {
+        this.vNumber = vNumber;
     }
 
     public String getStartedBy() {
@@ -175,6 +206,14 @@ public class StgGtCalRecord extends StgMasterBase {
         this.dateModified = dateModified;
     }
 
+    public String getPmType() {
+        return pmType;
+    }
+
+    public void setPmType(String pmType) {
+        this.pmType = pmType;
+    }
+
     public BigDecimal getTemperature() {
         return temperature;
     }
@@ -189,14 +228,6 @@ public class StgGtCalRecord extends StgMasterBase {
 
     public void setHumidity(BigDecimal humidity) {
         this.humidity = humidity;
-    }
-
-    public String getPmType() {
-        return pmType;
-    }
-
-    public void setPmType(String pmType) {
-        this.pmType = pmType;
     }
 
     public String getCalType() {
@@ -221,5 +252,27 @@ public class StgGtCalRecord extends StgMasterBase {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+    }
+
+    public Clob getCalRecordMemoTextClob() {
+        return calRecordMemoTextClob;
+    }
+
+    public void setCalRecordMemoTextClob(Clob calRecordMemoTextClob) throws SQLException {
+        this.calRecordMemoTextClob = calRecordMemoTextClob;
+        this.calRecordMemoText = clobToString(calRecordMemoTextClob);
+    }
+
+    public Blob getFileAttachmentBlob() {
+        return fileAttachmentBlob;
+    }
+
+    public void setFileAttachmentBlob(Blob fileAttachmentBlob) throws SQLException {
+        if (fileAttachmentBlob == null || fileAttachmentBlob.length() == 0) {
+            this.fileAttachmentBlob = null;
+        } else {
+            this.fileAttachment = fileAttachmentBlob.getBytes(1, (int) fileAttachmentBlob.length());
+            this.fileAttachmentBlob = fileAttachmentBlob;
+        }
     }
 }
