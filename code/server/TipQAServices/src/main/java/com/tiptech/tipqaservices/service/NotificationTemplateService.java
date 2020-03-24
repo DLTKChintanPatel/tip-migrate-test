@@ -2527,7 +2527,7 @@ public class NotificationTemplateService {
 
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(gWorkOrders.getBusinessUnit());
-            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "INT_WO_ROUTE", businessUnitList);
+            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "SFE", businessUnitList);
             notificationTemplate.setContentText(populateFieldsForIntWoRoute(notificationTemplate.getContentText(), gWorkOrders, itemMaster, emailOptions));
             Date today = dateUtils.getCurrentDBDate();
             List<String> toEmails = new ArrayList<>();
