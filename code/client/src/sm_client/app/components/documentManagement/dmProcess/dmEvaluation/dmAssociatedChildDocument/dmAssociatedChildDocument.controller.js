@@ -1,4 +1,4 @@
-// LINT_TAG 86B3C38564D26881E54C1E94A135DCF76782F70517FFF02BE3D07044C96146E4
+// LINT_TAG EAD41DC120D9A73D89B93ECEB48E8309C065F61D78AF5B6EF676FC00D2849EBB
 'use strict';
 
 import $log from 'hlog';
@@ -40,7 +40,9 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         this.domain.documentBean = {
             "parentDocument": this.domain.dmData && this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.parentDocument : 'F'
         };
-        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.screenViewOnly == false) {
+        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' &&
+            this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" &&
+            this.domain.screenViewOnly == false && this.hasTypeEditAccess()) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
