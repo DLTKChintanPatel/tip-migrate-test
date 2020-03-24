@@ -1,4 +1,4 @@
-// LINT_TAG 69E178759268136F5F39447C01C2A6BC4C9390517E25E1F89CE7EC101078D6BB
+// LINT_TAG 105BE062C7A9773FE71FE0D31DBC6951367F35C4555BD54E167E5E2B9A455ACF
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -257,6 +257,7 @@ class maintainenceController extends configurationInterface {
                 break;
             case "Gage":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGageMasterData ? agentGridData.stgGageMasterData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtSTstStationData ? agentGridData.stgGtSTstStationData : [];
                 break;
             case "VendorApproval":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorStatusData ? agentGridData.gHostVendorStatusData : [];
@@ -782,6 +783,13 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GAGE_MASTER;
+                agent = {
+                    "grid": "gtTstStation"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].GT_TST_STATION;
                 break;
             case "VendorApproval":
                 agent = {
@@ -983,6 +991,7 @@ class maintainenceController extends configurationInterface {
                 break;
             case "Gage":
                 saveRequest.stgGageMasterData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgGtSTstStationData = toBeSavedOrUpdatedRows[1];
                 break;
             case "VendorApproval":
                 saveRequest.gHostVendorStatusData = toBeSavedOrUpdatedRows[0];
