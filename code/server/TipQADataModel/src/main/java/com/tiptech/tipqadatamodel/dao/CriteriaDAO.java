@@ -621,7 +621,7 @@ public class CriteriaDAO extends BaseDAO{
         Criteria cr = session.createCriteria(RiCommCrit.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("critCode", critCode));
-        cr.add(Restrictions.eq("critStatus", "A"));
+//        cr.add(Restrictions.eq("critStatus", "A"));
         RiCommCrit comnCrit = (RiCommCrit) cr.uniqueResult();
         return comnCrit;
     }
