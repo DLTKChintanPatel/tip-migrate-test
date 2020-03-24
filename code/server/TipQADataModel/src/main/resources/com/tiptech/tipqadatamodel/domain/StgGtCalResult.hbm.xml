@@ -5,8 +5,8 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.StgGtCalResult" optimistic-lock="version" table="STG_GT_CAL_RESULT">
         <comment></comment>
-        <id name="stgGtCalResultPk" type="long">
-            <column name="STG_GT_CAL_RESULT_PK" precision="10" scale="0"/>
+        <id name="stgGtCalResultId" type="long">
+            <column name="STG_GT_CAL_RESULT_ID" precision="10" scale="0"/>
         </id>
         <property name="stgGtCalRecordId" type="long">
             <column name="STG_GT_CAL_RECORD_ID" precision="10" scale="0" not-null="true"/>

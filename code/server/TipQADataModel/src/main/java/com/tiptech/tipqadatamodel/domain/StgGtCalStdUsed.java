@@ -1,17 +1,17 @@
-// LINT_TAG B319E46292A299EEBC56EEB85A28A7A7628C96C97D31B08324E87AA9C0F4B110
+// LINT_TAG 50BE6C8BB35A4ACF81B9052B484D369AF642EB99EBDB22FC076939F703D48244
 package com.tiptech.tipqadatamodel.domain;
 
 public class StgGtCalStdUsed extends StgBase {
-    private long stgGtCalStdUsedPk;
+    private long stgGtCalStdUsedId;
     private long stgGtCalRecordId;
     private String toolNum;
 
-  public long getStgGtCalStdUsedPk() {
-    return stgGtCalStdUsedPk;
+  public long getStgGtCalStdUsedId() {
+    return stgGtCalStdUsedId;
   }
 
-  public void setStgGtCalStdUsedPk(long stgGtCalStdUsedPk) {
-    this.stgGtCalStdUsedPk = stgGtCalStdUsedPk;
+  public void setStgGtCalStdUsedId(long stgGtCalStdUsedId) {
+    this.stgGtCalStdUsedId = stgGtCalStdUsedId;
   }
 
   public long getStgGtCalRecordId() {

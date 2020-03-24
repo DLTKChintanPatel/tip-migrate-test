@@ -5,7 +5,7 @@
        date: 03/24/2020
    versions: 10.0.0.11
       issue: TQ-1630
-       desc: Create GT Calibration agent's additional stage tables and modifying existing base tables
+       desc: Create GT Calibration agent's additional stage tables
 */
 
 DECLARE 
@@ -31,30 +31,10 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-        BEGIN
-          Execute Immediate 'ALTER TABLE STG_GT_CAL_RECORD RENAME COLUMN  STG_GT_CAL_RECORD_PK TO STG_GT_CAL_RECORD_ID';
-        EXCEPTION
-          WHEN column_not_exists THEN
-            NULL;
-        END;
-       
-        BEGIN
-          Execute Immediate 'ALTER TABLE STG_GT_CAL_RECORD DROP COLUMN  CAL_RECORD_MTSN';
-        EXCEPTION
-          WHEN column_not_exists THEN
-            NULL;
-        END;
-       
-       BEGIN
-	      Execute Immediate 'ALTER TABLE STG_GT_CAL_RECORD ADD CAL_RECORD_MEMO_TEXT CLOB';
-	    EXCEPTION
-	      WHEN column_exists THEN
-	        NULL;
-	    END;
-	 
+	  
 		execute immediate
 		'CREATE TABLE STG_GT_CAL_RESULT(
-			STG_GT_CAL_RESULT_PK NUMBER(10,0) NOT NULL,
+			STG_GT_CAL_RESULT_ID NUMBER(10,0) NOT NULL,
 			STG_GT_CAL_RECORD_ID NUMBER(10,0) NOT NULL,
 			CRIT_SN NUMBER(10,0) NOT NULL,
 			CRIT_REV NUMBER(10,0) NOT NULL,
@@ -91,7 +71,7 @@ BEGIN
 	
 		execute immediate
 		'CREATE TABLE STG_GT_CAL_STD_USED(
-			STG_GT_CAL_STD_USED_PK NUMBER(10,0) NOT NULL,
+			STG_GT_CAL_STD_USED_ID NUMBER(10,0) NOT NULL,
 			STG_GT_CAL_RECORD_ID NUMBER(10,0) NOT NULL,
 			TOOL_NUM VARCHAR2(32) NOT NULL,
 			BUSINESS_UNIT VARCHAR2(3) NOT NULL,
@@ -109,27 +89,6 @@ BEGIN
 		
 		execute immediate
 		'CREATE OR REPLACE TRIGGER STG_GT_CAL_STD_USED_TRG BEFORE INSERT ON STG_GT_CAL_STD_USED FOR EACH ROW WHEN ((NEW.STG_GT_CAL_STD_USED_PK IS NULL) OR (NEW.STG_GT_CAL_STD_USED_PK < 1)) BEGIN :NEW.STG_GT_CAL_STD_USED_PK := STG_GT_CAL_STD_USED_SEQ.NEXTVAL; END;';
-	
-		BEGIN
-          Execute Immediate 'ALTER TABLE STG_GT_CAL_RECORD DROP COLUMN ATTACHMENT_GRP';
-        EXCEPTION
-          WHEN column_not_exists THEN
-            NULL;
-        END;
-       
-       BEGIN
-	      Execute Immediate 'ALTER TABLE STG_GT_CAL_RECORD ADD FILE_ATTACHMENT BLOB';
-	    EXCEPTION
-	      WHEN column_exists THEN
-	        NULL;
-	    END;
-       
-       BEGIN
-	      Execute Immediate 'ALTER TABLE STG_GT_CAL_RECORD ADD ATTACHMENT_FILE_NAME VARCHAR2(100 char)';
-	    EXCEPTION
-	      WHEN column_exists THEN
-	        NULL;
-	    END;
 
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

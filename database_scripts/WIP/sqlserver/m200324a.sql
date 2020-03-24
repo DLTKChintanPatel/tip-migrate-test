@@ -25,26 +25,9 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	set @ex = dbo.columnExists('STG_GT_CAL_RECORD', 'STG_GT_CAL_RECORD_PK');
-    if @ex < 1
-    begin
-        EXEC sp_rename 'STG_GT_CAL_RECORD.STG_GT_CAL_RECORD_PK', 'STG_GT_CAL_RECORD_ID', 'COLUMN';
-    end;
-	
-    set @ex = dbo.columnExists('STG_GT_CAL_RECORD', 'CAL_RECORD_MTSN');
-    if @ex = 1
-    begin
-        ALTER TABLE STG_GT_CAL_RECORD DROP COLUMN  CAL_RECORD_MTSN;
-    end;
-   
-   	set @ex = dbo.columnExists('STG_GT_CAL_RECORD', 'CAL_RECORD_MEMO_TEXT');
-    if @ex < 1
-    begin
-        ALTER TABLE STG_GT_CAL_RECORD ADD CAL_RECORD_MEMO_TEXT NVARCHAR(MAX);
-    end;
 	
 	CREATE TABLE STG_GT_CAL_RESULT (
-		STG_GT_CAL_RESULT_PK NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
+		STG_GT_CAL_RESULT_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
 		STG_GT_CAL_RECORD_ID NUMERIC(10,0) NOT NULL,
 		CRIT_SN NUMERIC(10,0) NOT NULL,
 		CRIT_REV NUMERIC(10,0) NOT NULL,
@@ -72,7 +55,7 @@ Begin
 	
 	
 	CREATE TABLE STG_GT_CAL_STD_USED (
-		STG_GT_CAL_STD_USED_PK NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
+		STG_GT_CAL_STD_USED_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
 		STG_GT_CAL_RECORD_ID NUMERIC(10,0) NOT NULL,
 		TOOL_NUM NVARCHAR(32) NOT NULL,
 		BUSINESS_UNIT NVARCHAR(3) NOT NULL,
@@ -82,24 +65,6 @@ Begin
 		ERROR_MSG NVARCHAR(MAX) NULL
 		CONSTRAINT STG_GT_CAL_STD_USED_PK PRIMARY KEY (STG_GT_CAL_STD_USED_PK)
 	)
-	
-	set @ex = dbo.columnExists('STG_GT_CAL_RECORD', 'ATTACHMENT_GRP');
-    if @ex = 1
-    begin
-        ALTER TABLE STG_GT_CAL_RECORD DROP COLUMN  ATTACHMENT_GRP;
-    end;
-   
-   	set @ex = dbo.columnExists('STG_GT_CAL_RECORD', 'ATTACHMENT_FILE_NAME');
-    if @ex < 1
-    begin
-        ALTER TABLE STG_GT_CAL_RECORD ADD ATTACHMENT_FILE_NAME NVARCHAR(100) NULL;
-    end;
-   
-   	set @ex = dbo.columnExists('STG_GT_CAL_RECORD', 'FILE_ATTACHMENT');
-    if @ex < 1
-    begin
-        ALTER TABLE STG_GT_CAL_RECORD ADD FILE_ATTACHMENT varbinary(MAX) NULL;
-    end;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

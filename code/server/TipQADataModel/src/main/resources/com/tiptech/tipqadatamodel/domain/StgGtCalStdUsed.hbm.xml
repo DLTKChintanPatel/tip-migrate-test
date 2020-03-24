@@ -6,8 +6,8 @@
     <class name="com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed" optimistic-lock="version"
            table="STG_GT_CAL_STD_USED">
         <comment></comment>
-        <id name="stgGtCalStdUsedPk" type="long">
-            <column name="STG_GT_CAL_STD_USED_PK" precision="10" scale="0"/>
+        <id name="stgGtCalStdUsedId" type="long">
+            <column name="STG_GT_CAL_STD_USED_ID" precision="10" scale="0"/>
         </id>
         <property name="stgGtCalRecordId" type="long">
             <column name="STG_GT_CAL_RECORD_ID" precision="10" scale="0" not-null="true"/>
