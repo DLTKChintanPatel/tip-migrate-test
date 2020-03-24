@@ -1,4 +1,4 @@
-// LINT_TAG FB252679B2C68EACCC69724066EEE359D2501BE7BC8849CE11F9B6A6E04BD908
+// LINT_TAG 63928517FDB800E13072A327DE8D75BCDD9D9676BBFD7644FBC50B43DABCE612
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.StgNonconformDAO;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
@@ -34,6 +35,8 @@ import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
 import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
+import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
+import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
@@ -150,6 +153,9 @@ public class InterfaceService {
 
     @Autowired
     private StgNonconformDAO stgNonconformDAO;
+
+    @Autowired
+    private StgGtCalRecordDAO stgGtCalRecordDAO;
 
     @Autowired
     private InterfaceTipQaToDeltekService interfaceTipQaToDeltekService;
@@ -679,6 +685,10 @@ public class InterfaceService {
             case "GtCalibration":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgGtCalRecord.class, "gtCalibration");
                 classes.add(columnsSet1);
+                columnsSet2 = getAgentMaintenanceGridColumns(StgGtCalResult.class, "gtCalibrationResult");
+                classes.add(columnsSet2);
+                columnsSet3 = getAgentMaintenanceGridColumns(StgGtCalStdUsed.class, "gtCalibrationStdUsed");
+                classes.add(columnsSet3);
                 break;
             case "SNConfig":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgSnConfig.class, "stgSnConfig");
@@ -1363,6 +1373,14 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "gtCalibration":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("fileAttachment");
+                        add("fileAttachmentBlob");
+                    }
+                };
+                break;
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1768,6 +1786,26 @@ public class InterfaceService {
                         add("stgGtCalRecordPk");
                         add("errorCode");
                         add("errorMsg");
+                        add("fileAttachment");
+                        add("fileAttachmentBlob");
+                    }
+                };
+                break;
+            case "gtCalibrationResult":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("stgGtCalResultPk");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "gtCalibrationStdUsed":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("stgGtCalStdUsedPk");
+                        add("errorCode");
+                        add("errorMsg");
                     }
                 };
                 break;
@@ -2166,7 +2204,12 @@ public class InterfaceService {
                     break;
                 case "GtCalibration":
                     List<StgGtCalRecord> stgGtCalRecordData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGtCalRecord.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    List<Long> calRecordIds = stgGtCalRecordData.stream().map(StgGtCalRecord::getStgGtCalRecordId).collect(Collectors.toList());
+                    List<StgGtCalResult> stgGtCalResultData = calRecordIds.size() > 0 ? stgGtCalRecordDAO.getCalResultChildrenData(calRecordIds) : new ArrayList<>();
+                    List<StgGtCalStdUsed> stgGtCalStdUsedData = calRecordIds.size() > 0 ? stgGtCalRecordDAO.getCalStdUsedChildrenData(calRecordIds) : new ArrayList<>();
                     gridResults.setStgGtCalRecordData(stgGtCalRecordData);
+                    gridResults.setStgGtCalResultData(stgGtCalResultData);
+                    gridResults.setStgGtCalStdUsedData(stgGtCalStdUsedData);
                     break;
                  case "SNConfig":
                     List<StgSnConfig> stgSnConfigData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSnConfig.class, businessUnit, hostMrpType, statuses, boundType, null);
@@ -2307,6 +2350,8 @@ public class InterfaceService {
                     break;
                 case "GtCalibration":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgGtCalRecordData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgGtCalResultData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgGtCalStdUsedData());
                     break;
                  case "SNConfig":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgSnConfigData());

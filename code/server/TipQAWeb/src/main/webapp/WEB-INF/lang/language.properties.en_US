@@ -9802,3 +9802,6 @@ USE_WORK_DAYS_FOR_CALCULATION = Use Work Days For Calculation
 START_END_SERIAL_LENGTH_NOT_MATCH = Start and End Serial lengths do not match
 PARAM_APPLIES_TO_DM_TASK_PLAN = * = Parameter also applies to DM Task Planning Escalation
 RATINGS_UTILIZE_WORK_DAY_CALENDAR = Ratings utilize work day calendar
+GT_CAL_RESULT = GT Calibration Result
+GT_CAL_STD_USED = GT Calibration Standard Tool Used
+

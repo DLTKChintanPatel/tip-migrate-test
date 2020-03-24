@@ -1,4 +1,4 @@
-// LINT_TAG CF4E1BDF8D57A10D7F92DC78F036D8D7272FFA2C81B40219105124BA9EFC8880
+// LINT_TAG D5ACFE6122B8B5AFC1445C20E63EEBE8B210AF2AA9C658997E485B947E0F9ADB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,9 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+
+import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
+import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,5 +47,43 @@ public class StgGtCalRecordDAO extends BaseDAO{
         
         List<StgGtCalRecord> stgGtCalRecordList = session.createQuery(criteria).getResultList();
         return stgGtCalRecordList;
+    }
+
+    @Transactional
+    public List<StgGtCalResult> getCalResultChildrenData(List<Long> ncRecordIds){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<StgGtCalResult> criteria = builder.createQuery(StgGtCalResult.class);
+        Root<StgGtCalResult> root = criteria.from(StgGtCalResult.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("stgGtCalRecordId")).value(ncRecordIds));
+
+        criteria.select(root)
+                .where(builder
+                        .and(predicates
+                                .toArray(new Predicate[predicates.size()])));
+
+        List<StgGtCalResult> stgGtCalResultList = session.createQuery(criteria).getResultList();
+        return stgGtCalResultList;
+    }
+
+    @Transactional
+    public List<StgGtCalStdUsed> getCalStdUsedChildrenData(List<Long> ncRecordIds){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<StgGtCalStdUsed> criteria = builder.createQuery(StgGtCalStdUsed.class);
+        Root<StgGtCalStdUsed> root = criteria.from(StgGtCalStdUsed.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("stgGtCalRecordId")).value(ncRecordIds));
+
+        criteria.select(root)
+                .where(builder
+                        .and(predicates
+                                .toArray(new Predicate[predicates.size()])));
+
+        List<StgGtCalStdUsed> stgGtCalResultList = session.createQuery(criteria).getResultList();
+        return stgGtCalResultList;
     }
 }

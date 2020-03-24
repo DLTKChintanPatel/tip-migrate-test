@@ -1,4 +1,4 @@
-// LINT_TAG 52C8B87B0D335A92D0045107B391E02A11A6D100383050460AA742F3C7960CDE
+// LINT_TAG 1EE00A8B7C0DD8763917FEDD8D975CE1B6AF1C6A53E08E21EAA3C296D5B29755
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,8 @@ import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
 import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
+import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
+import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
@@ -90,6 +92,8 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgReceiverStock> stgReceiverStockData;
     private List<StgWorkCenter> stgWorkCenterData;
     private List<StgGtCalRecord> stgGtCalRecordData;
+    private List<StgGtCalResult> stgGtCalResultData;
+    private List<StgGtCalStdUsed> stgGtCalStdUsedData;
     private List<StgSnConfig> stgSnConfigData;
     private List<IntSnTransTmp> intSnTransStampData;
     
@@ -422,7 +426,23 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     public void setStgGtCalRecordData(List<StgGtCalRecord> stgGtCalRecordData) {
         this.stgGtCalRecordData = stgGtCalRecordData;
     }
-    
+
+    public List<StgGtCalResult> getStgGtCalResultData() {
+        return stgGtCalResultData;
+    }
+
+    public void setStgGtCalResultData(List<StgGtCalResult> stgGtCalResultData) {
+        this.stgGtCalResultData = stgGtCalResultData;
+    }
+
+    public List<StgGtCalStdUsed> getStgGtCalStdUsedData() {
+        return stgGtCalStdUsedData;
+    }
+
+    public void setStgGtCalStdUsedData(List<StgGtCalStdUsed> stgGtCalStdUsedData) {
+        this.stgGtCalStdUsedData = stgGtCalStdUsedData;
+    }
+
     public List<StgSnConfig> getStgSnConfigData() {
         return stgSnConfigData;
     }
