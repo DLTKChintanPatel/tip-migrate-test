@@ -1,4 +1,4 @@
-// LINT_TAG 9B58DE43470E0BC850126AFD35D63C86B4183F4E2847B9A915208E6502DD824C
+// LINT_TAG 43C347099F7FBF5507672839A1C795235B782F48954B928E828E28ABDD51CB5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,7 +33,7 @@ public class StgGtCalStdUsedDAO extends BaseDAO {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<StgGtCalStdUsed> criteria = builder.createQuery(StgGtCalStdUsed.class);
         Root<StgGtCalStdUsed> root = criteria.from(StgGtCalStdUsed.class);
-        criteria.orderBy(builder.asc(root.get("stgGtCalStdUsedPk")));
+        criteria.orderBy(builder.asc(root.get("stgGtCalStdUsedId")));
 
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));

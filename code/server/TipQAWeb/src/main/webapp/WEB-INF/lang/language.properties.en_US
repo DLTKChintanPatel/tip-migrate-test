@@ -1356,7 +1356,7 @@ CUSTOMER_ENGINEERING_EVALUATION=Customer Engineering Evaluation
 AUTO_PROCESS_RI_WAREHOUSE=Include Warehouse Automation settings when processing Automated Receivers
 INSPECTION_CANNOT_BE_COMPLETED_WITH_AN_OPEN_LINKED_NC=An inspection cannot be completed with an open linked Nonconformance
 PASSWORD_DOES_NOT_MATCH=Password does not match
-PURGE_IMMEDIATELY=(Null - No Purging; 0 - Purge Immediately)
+PURGE_IMMEDIATELY=(Null - No Purging; 0 - Purge at next run)
 REVISION_HISTORY=Revision History
 USE_FOR_QUANTIFYING_EXCESSIVE_REWORK=Use Quantifying Excessive Rework
 USE_FACTORY_TO_DEFECT_CODE_RELATION=Use Factory to Defect Code Relation
@@ -9804,4 +9804,4 @@ PARAM_APPLIES_TO_DM_TASK_PLAN = * = Parameter also applies to DM Task Planning E
 RATINGS_UTILIZE_WORK_DAY_CALENDAR = Ratings utilize work day calendar
 GT_CAL_RESULT = GT Calibration Result
 GT_CAL_STD_USED = GT Calibration Standard Tool Used
-
+GT_TST_STATION = Gt Tst Station

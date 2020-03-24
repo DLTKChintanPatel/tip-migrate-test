@@ -1,4 +1,4 @@
-// LINT_TAG C3F66BDF2C4D1BBD87EC26905777189B6E2C16D62B1AC7DDC6B8837DFE482C06
+// LINT_TAG 481FB90965AE762829EDEFE0C507BCB3B8C12525B8A75F9F4050186CA479CAEE
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -13,7 +13,7 @@ import java.util.Date;
 
 public class StgGtCalResult extends StgBase {
 
-    private long stgGtCalResultPk;
+    private long stgGtCalResultId;
     private long stgGtCalRecordId;
     private long critSn;
     private long critRev;
@@ -38,12 +38,12 @@ public class StgGtCalResult extends StgBase {
     @Column(name = "CAL_RESULT_MEMO_TEXT", columnDefinition = "CLOB", nullable = true)
     private Clob calResultMemoTextClob;
 
-  public long getStgGtCalResultPk() {
-    return stgGtCalResultPk;
+  public long getStgGtCalResultId() {
+    return stgGtCalResultId;
   }
 
-  public void setStgGtCalResultPk(long stgGtCalResultPk) {
-    this.stgGtCalResultPk = stgGtCalResultPk;
+  public void setStgGtCalResultId(long stgGtCalResultId) {
+    this.stgGtCalResultId = stgGtCalResultId;
   }
 
   public long getStgGtCalRecordId() {

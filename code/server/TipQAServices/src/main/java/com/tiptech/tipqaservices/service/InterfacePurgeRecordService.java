@@ -1,4 +1,4 @@
-// LINT_TAG F6B4F7E3365CB306097F406F86BFEF05E8B7B8D53A1229413F4EECFFF0C5D259
+// LINT_TAG 33E3329C53D024B2C4E1A8DF09D1A77AD771A4D0B648A3BD61B3A23D19D75C96
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -203,6 +203,9 @@ public class InterfacePurgeRecordService {
             case "STG_NC_DETAIL":
                 columns.add("DETAIL_ID");
                 break;
+            case "STG_GT_CAL_RECORD":
+                columns.add("STG_GT_CAL_RECORD_ID");
+                break;
             default:
                 break;
         }
@@ -249,6 +252,9 @@ public class InterfacePurgeRecordService {
             case "STG_NC_DETAIL":
                 tables.add("STG_NC_SERIAL");
                 break;
+            case "STG_GT_CAL_RECORD":
+                tables.add("STG_GT_CAL_RESULT");
+                tables.add("STG_GT_CAL_STD_USED");
             default:
                 break;
         }

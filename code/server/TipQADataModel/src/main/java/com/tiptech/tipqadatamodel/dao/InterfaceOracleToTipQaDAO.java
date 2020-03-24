@@ -1,4 +1,4 @@
-// LINT_TAG B74C4ED33D516C69AC096DB623333B06BD5E9629B71305933590D75E4085CD7A
+// LINT_TAG 9A02B0855B49DA24C7919B7DDFCC5506AE0CE95D7DFC352CA8A382BDCDA28BB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,7 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -3095,7 +3096,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql = new StringBuilder(1024);
             mainViewName = "TIPQA_CUSTOMER_SITE_CONTACTS_V";
             sql.append("select * from TIPQA_CUSTOMER_SITE_CONTACTS_V ");
-            if (!agentOptions.custSiteContactPhoneType.isEmpty() || !agentOptions.custSiteContactFaxType.isEmpty()) {
+            if (StringUtils.isNotEmpty(agentOptions.custSiteContactPhoneType) || StringUtils.isNotEmpty(agentOptions.custSiteContactFaxType)) {
                 sql.append("where PHONE_TYPE IN (:agentCustSiteContactPhoneType, :agentCustSiteContactFaxType) ");
             } else {
                 sql.append("where 1=1 ");
@@ -3119,7 +3120,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    if (!agentOptions.custSiteContactPhoneType.isEmpty() || !agentOptions.custSiteContactFaxType.isEmpty()) {
+                    if (StringUtils.isNotEmpty(agentOptions.custSiteContactPhoneType) || StringUtils.isNotEmpty(agentOptions.custSiteContactFaxType)) {
                         query.setParameter("agentCustSiteContactPhoneType", agentOptions.custSiteContactPhoneType);
                         query.setParameter("agentCustSiteContactFaxType", agentOptions.custSiteContactFaxType);
                     }
