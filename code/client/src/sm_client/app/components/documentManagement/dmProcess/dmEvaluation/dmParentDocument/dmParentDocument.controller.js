@@ -865,8 +865,8 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
-    clickDownload() {
-        if (!this.domain.dmData.dmType.rptHeader) {
+    clickDownload(includeReportHeader) {
+        if (!includeReportHeader || !this.domain.dmData.dmType.rptHeader) {
             this.downloadFile(this.domain.dmData.dmRecord);
             return;
         }
