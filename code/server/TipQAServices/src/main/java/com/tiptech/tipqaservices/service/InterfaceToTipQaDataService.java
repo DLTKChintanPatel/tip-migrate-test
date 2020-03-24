@@ -1,4 +1,4 @@
-// LINT_TAG 969D576AA48E828D1C88B5D2BA6BE2B90270CA93B0AA883F7F29971089056F5A
+// LINT_TAG 4D15104822A3F4754E74161ECB68CF2EEB1634404AB938E18472F0516AE113C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2514,7 +2514,7 @@ public class InterfaceToTipQaDataService {
         logger.debug("GDOTS =>gItemMasterExt record is "+ gItemMasterExt);
         if (itemMaster != null && gItemMasterExt != null && !isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
             List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
-                    gWorkOrders.getPartNumber(), itemMaster.getPartRevision(),
+                    gWorkOrders.getPartNumber(), gWorkOrders.getPartRevision(),
                     gWorkOrders.getAlternate(), gWorkOrders.getMrpRouteRev(), businessUnitList);
             logger.debug("GDOTS =>WorkOrderManufacturingDTO records are "+ woManufacturingList);
             if (!woManufacturingList.isEmpty()) {
@@ -2569,7 +2569,7 @@ public class InterfaceToTipQaDataService {
         List<AgentLogDTO> logs = new ArrayList<>();
 
             List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
-                    gWorkOrders.getPartNumber(), itemMaster.getPartRevision(), 
+                    gWorkOrders.getPartNumber(), gWorkOrders.getPartRevision(),
                     gWorkOrders.getAlternate(), gWorkOrders.getMrpRouteRev(), businessUnitList);
 
             //send email if no plan or max rev plan is not approved
