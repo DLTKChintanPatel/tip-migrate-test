@@ -25,22 +25,26 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_GT_TST_STATION (
-	STG_GT_TST_STATION_PK numeric(10,0) IDENTITY (1,1) NOT NULL,
-	TOOL_NUM nvarchar(32)NOT NULL,
-	SUB_TOOL_NUM nvarchar(32) NOT NULL,
-	BUSINESS_UNIT nvarchar(3) NOT NULL,
-	WHO_MODIFIED nvarchar(8) NULL,
-	DATE_MODIFIED datetime NULL,
-	REASON_MODIFIED nvarchar(1) NULL,
-	R_STATUS nvarchar(1) DEFAULT 'A' NOT NULL,
-	TRANS_TYPE nvarchar(1) DEFAULT 'A' NOT NULL,
-	ERROR_CODE numeric(1,0) NULL,
-	ERROR_MSG nvarchar(MAX)  NULL,
-	HOST_LAST_IMPORT_DATE datetime NULL,
-	HOST_MRP_TYPE nvarchar(20) DEFAULT 'TIPQA' NOT NULL
-	)
-	ALTER TABLE STG_GT_TST_STATION ADD CONSTRAINT STG_GT_TST_STATION_PK PRIMARY KEY (STG_GT_TST_STATION_PK);
+	set @ex = dbo.tableExists('STG_GT_TST_STATION');
+	if @ex < 1
+	begin
+		CREATE TABLE STG_GT_TST_STATION (
+			STG_GT_TST_STATION_PK numeric(10,0) IDENTITY (1,1) NOT NULL,
+			TOOL_NUM nvarchar(32)NOT NULL,
+			SUB_TOOL_NUM nvarchar(32) NOT NULL,
+			BUSINESS_UNIT nvarchar(3) NOT NULL,
+			WHO_MODIFIED nvarchar(8) NULL,
+			DATE_MODIFIED datetime NULL,
+			REASON_MODIFIED nvarchar(1) NULL,
+			R_STATUS nvarchar(1) DEFAULT 'A' NOT NULL,
+			TRANS_TYPE nvarchar(1) DEFAULT 'A' NOT NULL,
+			ERROR_CODE numeric(1,0) NULL,
+			ERROR_MSG nvarchar(MAX)  NULL,
+			HOST_LAST_IMPORT_DATE datetime NULL,
+			HOST_MRP_TYPE nvarchar(20) DEFAULT 'TIPQA' NOT NULL,
+			CONSTRAINT STG_GT_TST_STATION_PK PRIMARY KEY (STG_GT_TST_STATION_PK)
+		);
+	end;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
