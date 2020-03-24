@@ -1,4 +1,4 @@
-// LINT_TAG C96E3B251E9515C0E07187320F837237A242DF290FED73663CA7797E3420EC1F
+// LINT_TAG 631C860976D2EB6B1921501EEC2B71C64A35E87115E3FBF5AAF66A4BAE538EAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,7 @@ import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -4769,5 +4770,28 @@ public class GageAndToolService {
         
         toolStatusList.add(toolStatus);
         return toolStatusList;
+    }
+
+    public void updateGtMasterForCalibrationAgent(StgGtCalRecord stgGtCalRecord, String businessUnit, String logIn, Long gtsn){
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(businessUnit, stgGtCalRecord.getToolNum());
+        gtMaster.setCalDueDate(stgGtCalRecord.getCalDueDate());
+        gtMaster.setEscCalibLoginid(null);
+        gtMaster.setCertificateNum(stgGtCalRecord.getCertificateNum());
+        gtMaster.setLastCalDate(stgGtCalRecord.getDateModified());
+        gtMaster.setLastCalBy(stgGtCalRecord.getEndLoginid());
+        gtMaster.setEscCalibDate(stgGtCalRecord.getNextCalDate());
+        gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+        gtMaster.setCalGtsn(gtsn);
+        if("T".equals(stgGtCalRecord.getCalComplete())){
+            gtMaster.setCalStatus("C");
+            gtMaster.setCalUses(0L);
+            if(stgGtCalRecord.getNextCalDate() != null){
+                gtMaster.setCalDueDate(stgGtCalRecord.getNextCalDate());
+            }
+        }
+        else{
+            gtMaster.setCalStatus("S");
+        }
+        gtMasterDAO.saveOrUpdate(gtMaster);
     }
 }
