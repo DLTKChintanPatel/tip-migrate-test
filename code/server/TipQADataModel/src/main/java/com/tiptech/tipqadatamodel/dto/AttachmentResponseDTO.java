@@ -1,4 +1,4 @@
-// LINT_TAG 3CF0F567F448DBB7381E7713ABD4A45AEFE2CF6DDEEAC39C85DA385E51C493CC
+// LINT_TAG B2D7FC3806B1FD38E6FEE911BCFF8E5F72FA8BB510A716DB9059E4A47F29D028
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -6,7 +6,6 @@ import java.sql.Blob;
 import java.sql.SQLException;
 
 /**
- *
  * @author rjw
  */
 public class AttachmentResponseDTO extends BaseDTO {
@@ -28,11 +27,11 @@ public class AttachmentResponseDTO extends BaseDTO {
     public long getAttachmentGrp() {
         return this.attachmentGrp;
     }
-    
+
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
-    
+
     public long getCritAttachPk() {
         return critAttachPk;
     }
@@ -41,10 +40,10 @@ public class AttachmentResponseDTO extends BaseDTO {
         this.critAttachPk = critAttachPk;
     }
 
-    public void setCritAttachPk(BigDecimal critAttachPk){
+    public void setCritAttachPk(BigDecimal critAttachPk) {
         this.critAttachPk = critAttachPk.longValue();
     }
-    
+
     public long getAtSn() {
         return atSn;
     }
@@ -53,10 +52,10 @@ public class AttachmentResponseDTO extends BaseDTO {
         this.atSn = atSn;
     }
 
-    public void setAtSn(BigDecimal atSn){
+    public void setAtSn(BigDecimal atSn) {
         this.atSn = atSn.longValue();
     }
-    
+
     public long getAtRev() {
         return atRev;
     }
@@ -65,10 +64,10 @@ public class AttachmentResponseDTO extends BaseDTO {
         this.atRev = atRev;
     }
 
-    public void setAtRev(BigDecimal atRev){
+    public void setAtRev(BigDecimal atRev) {
         this.atRev = atRev.longValue();
     }
-    
+
     public String getFilename() {
         return filename;
     }
@@ -94,13 +93,13 @@ public class AttachmentResponseDTO extends BaseDTO {
     }
 
     public void setAttachment(Blob attachment) throws SQLException {
-        if (attachment == null || attachment.length() == 0 ) {
+        if (attachment == null || attachment.length() == 0) {
             this.attachment = null;
-        } else  {
-            this.attachment = attachment.getBytes(1, (int)attachment.length());
+        } else {
+            this.attachment = attachment.getBytes(1, (int) attachment.length());
         }
     }
-    
+
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -125,14 +124,14 @@ public class AttachmentResponseDTO extends BaseDTO {
         this.dmsn = dmsn;
     }
 
-    public void setDmsn(BigDecimal dmsn){
-        if(dmsn != null) {
+    public void setDmsn(BigDecimal dmsn) {
+        if (dmsn != null) {
             this.dmsn = dmsn.longValue();
         } else {
             this.dmsn = null;
         }
     }
-    
+
     public String getProprietary() {
         return proprietary;
     }
@@ -169,6 +168,6 @@ public class AttachmentResponseDTO extends BaseDTO {
     public String toString() {
         return "AttachmentResponseDTO{" + "attachmentGrp=" + attachmentGrp + ", critAttachPk=" + critAttachPk + ", atSn=" + atSn + ", atRev=" + atRev + ", filename=" + filename + ", storeFile=" + storeFile + ", attachment=" + attachment + ", businessUnit=" + businessUnit + ", storeDoc=" + storeDoc + ", dmsn=" + dmsn + ", proprietary=" + proprietary + ", dmsnBusinessUnit=" + dmsnBusinessUnit + ", docRev=" + docRev + ", docViewed=" + docViewed + '}';
     }
-    
-    
+
+
 }

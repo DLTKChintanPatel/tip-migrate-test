@@ -1,4 +1,4 @@
-// LINT_TAG 2D236BEAD00B50350B55123AA7FEA2700FD69E10776404C53778E0C306B6D746
+// LINT_TAG CA2497D10729E3B51D3439510DB289AE24A67CC82EDE83E7AD777F2680CA691C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1922,10 +1922,17 @@ public class ReceivingInspectionService {
             receiverResult.setFaiComplete("F");
         }
         //
-        // copy of attachment group adding doc rev if appropriate
-        if (dto.getAttachmentGrp() > 0) {
-            long newAttachGrp = attachmentsDAO.instantiateAttachments(session, "Ri", dto.getBusinessUnit(), dto.getAttachmentGrp());
-            receiverResult.setInstAttachmentGrp(newAttachGrp);
+
+        if ( doSave && !"H".equals(receiverResult.getCritType()) ) {
+            if (dto.getAttachmentGrp() > 0) {
+                // copy of attachment group adding doc rev if appropriate, the "Ri" needs that casing to work with CriteriaBuilder
+                long newAttachGrp = attachmentsDAO.instantiateAttachments(session, "Ri", dto.getBusinessUnit(), dto.getAttachmentGrp());
+                receiverResult.setInstAttachmentGrp(newAttachGrp);
+            } else {
+                receiverResult.setInstAttachmentGrp(0L);
+            }
+        } else {
+            receiverResult.setInstAttachmentGrp(dto.getAttachmentGrp());
         }
         //
         receiverResult.setSkillLevel(dto.getSkillLevel());
