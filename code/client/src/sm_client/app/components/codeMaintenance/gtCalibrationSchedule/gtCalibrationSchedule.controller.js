@@ -1,4 +1,4 @@
-// LINT_TAG 74E64789FA66C8CCC198DB0AB3BD889A397FFCAC358383E537159D207357D982
+// LINT_TAG 6AFECBD06969FDC65B4A74C924A50314B04A7BAADAF122AFD41C9EEB1D89D8F5
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -193,11 +193,17 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
-        this.record.supplier = data[0].loginId;
+        if (this.loginIdFind === "assignedTo") {
+            this.record.supplier = data[0].loginId;
+        }
+        if (this.loginIdFind === "technician") {
+            this.record.technician = data[0].loginId;
+        }
     }
 
     openToBeAuditedFindForm() {
         angular.element('#loginIdQuery').modal('show');
+        this.loginIdFind = "technician";
         openLoginIdFindForm(this, false);
     }
 
