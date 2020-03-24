@@ -1100,8 +1100,10 @@ class SfeListController extends ShopFloorExecutionController {
             $log.info('navigateToInstructions', params);
             this.navigateToInstruction(params);
         } else {
-            $log.info('noRoutingExistsMesssage', params);
-            super.noRoutingModal(this.parentScope);
+            if (!this.domain.operationListModifiedNotApproved || this.domain.operationListModifiedNotApproved.length == 0) {
+                $log.info('noRoutingExistsMesssage', params);
+                super.noRoutingModal(this.parentScope);
+            }
         }
     }
 

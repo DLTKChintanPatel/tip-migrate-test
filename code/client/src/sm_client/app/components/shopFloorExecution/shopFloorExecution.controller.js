@@ -1204,6 +1204,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     self.scope.$broadcast('LOAD_OPERATIONS');
                     $log.info("broadcast LOAD_OPERATIONS");
+                    self.domain.operationListModifiedNotApproved = data.data.operationListModifiedNotApproved;
                     if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
                         self.domain.stepsToColor = data.data.operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
                         if (fromNotification) {
