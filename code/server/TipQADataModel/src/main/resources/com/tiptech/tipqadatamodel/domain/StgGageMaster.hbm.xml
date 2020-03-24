@@ -208,9 +208,6 @@
     <property name="locationCode" type="string">
         <column name="LOCATION_CODE" length="60"/>
     </property>
-    <property name="gtMasterMtsn" type="java.lang.Long">
-        <column name="GT_MASTER_MTSN" precision="10" scale="0"/>
-    </property>
     <property name="hostLastImportDate" type="timestamp">
         <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
     </property>
@@ -222,6 +219,9 @@
     </property>
     <property name="hostOrganization" type="string">
         <column name="HOST_ORGANIZATION" length="10"/>
+    </property>
+    <property name="gtMasterTextClob" type="clob">
+        <column name="GT_MASTER_TEXT"/>
     </property>
 
 </class>

@@ -1,4 +1,4 @@
-// LINT_TAG 93E83788BF96192BE6FC7DCED04938BACB4C15292CC4E8DCEBB4B2470505BA8B
+// LINT_TAG 6A0DFEE9F50B83B0E96FD9F93693DC550A7A3C02FC139485006DB8D79736A9B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -144,6 +144,17 @@ public class GtLocationDAO extends BaseDAO{
         cr.add(Restrictions.eq("stockRoom", stockRoom));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));
+        GtLocation response = (GtLocation) cr.uniqueResult();
+        return response;
+    }
+
+    public GtLocation getLocation(String Location, String gtType, String stockRoom, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtLocation.class);
+        cr.add(Restrictions.eq("location", Location));
+        cr.add(Restrictions.eq("gtype", gtType));
+        cr.add(Restrictions.eq("stockRoom", stockRoom));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         GtLocation response = (GtLocation) cr.uniqueResult();
         return response;
     }
