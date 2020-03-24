@@ -253,7 +253,7 @@
                 </div>
                 <div class="col-sm-12 col-md-2 col-lg-2">
                     <label for="mrpRouteRev" ng-mouseenter="vm.openHelpInfo('MRP_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MRP_REVISION}}</label>
-                    <input class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.mrpRouteRev" capitalize="true">
+                    <input class="form-control input-sm" ng-disabled="vm.viewOnlyState || !vm.domain.newRecord" ng-model="vm.workOrderData.mrpRouteRev" capitalize="true">
                 </div>
                 <div class="col-sm-12 col-md-2 col-lg-2">
                     <label for="mrpRouteRev" ng-mouseenter="vm.openHelpInfo('Route_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_HEADER_REVISION}}</label>
@@ -305,7 +305,7 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="alternate" ng-mouseenter="vm.openHelpInfo('Alternate_Routing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALTERNATE}}</label>
-                        <input id="alternate" class="form-control input-sm" ng-model="vm.workOrderData.alternate" capitalize="true" ng-disabled="true">
+                        <input id="alternate" class="form-control input-sm" ng-model="vm.workOrderData.alternate" capitalize="true" ng-disabled="vm.viewOnlyState || !vm.domain.newRecord">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                     </div>
