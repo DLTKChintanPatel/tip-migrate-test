@@ -1,13 +1,21 @@
-// LINT_TAG F1EA473F06994DA40F708BB657FB00C3E2CB38B4625440D660580ED8C5C5EA8A
+// LINT_TAG 12959ABB5187E815347A74479C9928B46F0F6170EFA5131C0333C94E444FB2DE
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 import java.math.BigDecimal;
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
+
 
 public class StgGageMaster extends StgMasterBase {
     private long stgGageMasterPk;
@@ -94,7 +102,12 @@ public class StgGageMaster extends StgMasterBase {
     private String fedSupplyCode;
     private String fedSupplyClass;
     private String locationCode;
-    private Long gtMasterMtsn;
+    private String gtMasterText;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "gtMasterText", columnDefinition = "CLOB", nullable = true)
+    private Clob gtMasterTextClob;
 
     public long getStgGageMasterPk() {
         return stgGageMasterPk;
@@ -592,13 +605,21 @@ public class StgGageMaster extends StgMasterBase {
         this.locationCode = locationCode;
     }
 
-    public Long getGtMasterMtsn() {
-        return gtMasterMtsn;
+    public String getGtMasterText() {
+        return gtMasterText;
     }
 
-    public void setGtMasterMtsn(Long gtMasterMtsn) {
-        this.gtMasterMtsn = gtMasterMtsn;
+    public void setGtMasterText(String gtMasterText) throws SQLException {
+        this.gtMasterText = gtMasterText;
+        this.gtMasterTextClob = stringToClob(gtMasterText);
     }
 
+    public Clob getGtMasterTextClob() {
+        return gtMasterTextClob;
+    }
 
+    public void setGtMasterTextClob(Clob gtMasterTextClob) throws SQLException {
+        this.gtMasterTextClob = gtMasterTextClob;
+        this.gtMasterText = clobToString(gtMasterTextClob);
+    }
 }

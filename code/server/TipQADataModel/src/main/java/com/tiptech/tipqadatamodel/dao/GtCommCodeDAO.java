@@ -1,4 +1,4 @@
-// LINT_TAG 6AF78A1F56900B292E5068244B6C5AFB5EE1CA5592912687F03E4F3CA215B7B7
+// LINT_TAG E277C1B36860BA4035AE37F2C55C7B675535696E19E79D0813BF5D25B7552172
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,7 +102,16 @@ public class GtCommCodeDAO {
         logger.log(Level.INFO, "22. Finished checking GtCommCode uniqueness :\n"+response);
         return response;
     }
-
+    public GtCommCode getGtCommCode(String commRefNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCommCode.class);
+        cr.add(Restrictions.eq("commRefNum", commRefNum));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        logger.log(Level.INFO, "21. About to check GtCommCode uniqueness");
+        GtCommCode response = (GtCommCode) cr.uniqueResult();
+        logger.log(Level.INFO, "22. Finished checking GtCommCode uniqueness :\n"+response);
+        return response;
+    }
     public void saveOrUpdateProcedureCode(GtCommCode gtCommCode, Boolean isIsNew) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();

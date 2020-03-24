@@ -1,4 +1,4 @@
-// LINT_TAG 63928517FDB800E13072A327DE8D75BCDD9D9676BBFD7644FBC50B43DABCE612
+// LINT_TAG D926665A0E51117B864E3568200E7096FA57AD3327FEC05BD230AD8A1BE7277F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
 import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
+import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
@@ -697,6 +698,8 @@ public class InterfaceService {
             case "Gage":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgGageMaster.class, "stgGageMaster");
                 classes.add(columnsSet1);
+                columnsSet2 = getAgentMaintenanceGridColumns(StgGtTstStation.class, "stgGtTstStation");
+                classes.add(columnsSet2);
                 break;
             //OutBound Agents
             case "ASLOut":
@@ -2227,6 +2230,8 @@ public class InterfaceService {
                 case "Gage":
                     List<StgGageMaster> stgGageMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGageMaster.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setStgGageMasterData(stgGageMasterData);
+                    List<StgGtTstStation> stgGtTstStationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGtTstStation.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setStgGtTstStationData(stgGtTstStationData);
                     break;
                 case "Manufacturing":
                     gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE");
@@ -2363,6 +2368,7 @@ public class InterfaceService {
                     break;
                 case "Gage":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgGageMasterData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgGtTstStationData());
                     break;
                 case "VendorApproval":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorStatusData());

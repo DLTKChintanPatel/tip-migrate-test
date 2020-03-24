@@ -4,8 +4,8 @@
     mods by: Enosis
        date: 03/24/2020
    versions: 10.0.0.11
-      issue: TQ-1630
-       desc: Modifying existing base tables and adding attachment functionality
+      issue: TQ-1629
+       desc: Modifying existing stage table
 */
 
 DECLARE 
@@ -18,7 +18,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o200324b';
+  filename := 'o200324d';
   res := update_begin_step(filename, '10.0.0.11');
   if res = 1 then
     Begin
@@ -31,48 +31,21 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-        BEGIN
-          Execute Immediate 'ALTER TABLE STG_GT_CAL_RECORD RENAME COLUMN  STG_GT_CAL_RECORD_PK TO STG_GT_CAL_RECORD_ID';
-        EXCEPTION
-          WHEN column_not_exists THEN
-            NULL;
-        END;
-       
-        BEGIN
-          Execute Immediate 'ALTER TABLE STG_GT_CAL_RECORD DROP COLUMN  CAL_RECORD_MTSN';
-        EXCEPTION
-          WHEN column_not_exists THEN
-            NULL;
-        END;
-       
-       BEGIN
-	      Execute Immediate 'ALTER TABLE STG_GT_CAL_RECORD ADD CAL_RECORD_MEMO_TEXT CLOB';
-	    EXCEPTION
-	      WHEN column_exists THEN
-	        NULL;
-	    END;
-	
+               
 		BEGIN
-          Execute Immediate 'ALTER TABLE STG_GT_CAL_RECORD DROP COLUMN ATTACHMENT_GRP';
+          Execute Immediate 'ALTER TABLE STG_GAGE_MASTER DROP COLUMN GT_MASTER_MTSN';
         EXCEPTION
           WHEN column_not_exists THEN
             NULL;
         END;
-       
-       BEGIN
-	      Execute Immediate 'ALTER TABLE STG_GT_CAL_RECORD ADD FILE_ATTACHMENT BLOB';
-	    EXCEPTION
-	      WHEN column_exists THEN
-	        NULL;
-	    END;
-       
-       BEGIN
-	      Execute Immediate 'ALTER TABLE STG_GT_CAL_RECORD ADD ATTACHMENT_FILE_NAME VARCHAR2(100 char)';
-	    EXCEPTION
-	      WHEN column_exists THEN
-	        NULL;
-	    END;
 
+		BEGIN
+	      Execute Immediate 'ALTER TABLE STG_GAGE_MASTER ADD GT_MASTER_TEXT CLOB';
+	    EXCEPTION
+	      WHEN column_exists THEN
+	        NULL;
+	    END;
+	    
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -82,3 +55,4 @@ BEGIN
     end;
   End If;	 
 END;
+/

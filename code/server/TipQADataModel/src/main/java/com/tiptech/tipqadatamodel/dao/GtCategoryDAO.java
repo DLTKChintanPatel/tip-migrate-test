@@ -1,4 +1,4 @@
-// LINT_TAG 7942F1FF70584FEA9CE1A059C076CC1430CC673589A8617AD268FEBBE0B2698C
+// LINT_TAG 73F66F2482B61589E8B6E034B2EB560AC384B6E17CB48479AC270764199D491B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,6 +73,15 @@ public class GtCategoryDAO extends BaseDAO{
         cr.add(Restrictions.eq("category", category));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
+        GtCategory response = (GtCategory) cr.uniqueResult();
+        return response;
+    }
+    public GtCategory getCategory(String category,String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCategory.class);
+        cr.add(Restrictions.eq("category", category));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
         GtCategory response = (GtCategory) cr.uniqueResult();
         return response;
     }
