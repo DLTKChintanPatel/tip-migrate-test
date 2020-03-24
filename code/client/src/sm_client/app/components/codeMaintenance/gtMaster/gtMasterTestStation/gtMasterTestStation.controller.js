@@ -1,4 +1,4 @@
-// LINT_TAG A1B32639AD7D7464EBA85F2AD3FC88D3FABF5854C8F9F4FAD52991FA92656415
+// LINT_TAG 918611C352063D35DD236C9F7513513F692428CDBCB5D2D9E215AED21F406DCA
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -724,7 +724,7 @@ class GTMasterTestStationController extends GTMasterController {
     }
 
     disableDeleteButton() {
-        return this.domain.recordEdited || this.domain.viewOnly || this.domain.isGtMasterRecReadOnly || !this.useAsTestStation || this.relationDataEdited == true || this.userData.gtData.gtPwadmin.allowSubToolDeletion === 'F';
+        return this.domain.recordEdited || this.domain.viewOnly || this.domain.isGtMasterRecReadOnly || !this.useAsTestStation || this.relationDataEdited == true;
     }
 }
 

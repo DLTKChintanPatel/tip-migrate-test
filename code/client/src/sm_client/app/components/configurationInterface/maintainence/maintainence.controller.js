@@ -1,4 +1,4 @@
-// LINT_TAG F5688A09C1FEBBBFAE84106BA78EFB1DA18135C39F77307B7B9D74FDB0D1D3F4
+// LINT_TAG 69E178759268136F5F39447C01C2A6BC4C9390517E25E1F89CE7EC101078D6BB
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -244,6 +244,8 @@ class maintainenceController extends configurationInterface {
 
             case "GtCalibration":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGtCalRecordData ? agentGridData.stgGtCalRecordData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtCalResultData ? agentGridData.stgGtCalResultData : [];
+                this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgGtCalStdUsedData ? agentGridData.stgGtCalStdUsedData : [];
                 break;
             case "SNConfig":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnConfigData ? agentGridData.stgSnConfigData : [];
@@ -725,6 +727,20 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GT_CAL_RECORD;
+                agent = {
+                    "grid": "gtCalibrationResult"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].GT_CAL_RESULT;
+                agent = {
+                    "grid": "gtCalibrationStdUsed"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].GT_CAL_STD_USED;
                 break;
             case "SNConfig":
                 agent = {
@@ -954,6 +970,8 @@ class maintainenceController extends configurationInterface {
                 break;
             case "GtCalibration":
                 saveRequest.stgGtCalRecordData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgGtCalResultData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgGtCalStdUsedData = toBeSavedOrUpdatedRows[2];
                 break;
             case "SNConfig":
                 saveRequest.stgSnConfigData = toBeSavedOrUpdatedRows[0];

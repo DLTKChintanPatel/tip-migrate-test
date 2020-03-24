@@ -1,4 +1,4 @@
-// LINT_TAG EC2D12DAEACD78A4151FD13F60A39F4651A4672956CDBACC359B6AAF9A196CF0
+// LINT_TAG 8F46950C14C218D139BF3C0941DDAF9A2E9BEBEA6628479C522BDEDD9939C1E5
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -168,7 +168,8 @@ class DmParentDocumentController extends dmEvaluationController {
             this.setScreenViewOnly();
         } else {
             if (this.userData.menuAccessMap.DMtsEvaluation659.accessType === "E") {
-                if (this.domain.dmData.dmRecord.dmStatus === 'WE' && !this.domain.screenViewOnly) {
+                if (this.domain.dmData.dmRecord.dmStatus === 'WE' &&
+                    !this.domain.screenViewOnly && this.hasTypeEditAccess()) {
                     this.screenIsViewOnly = false;
                 } else {
                     this.screenIsViewOnly = true;
@@ -864,8 +865,8 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
-    clickDownload() {
-        if (!this.domain.dmData.dmType.rptHeader) {
+    clickDownload(includeReportHeader) {
+        if (!includeReportHeader || !this.domain.dmData.dmType.rptHeader) {
             this.downloadFile(this.domain.dmData.dmRecord);
             return;
         }
