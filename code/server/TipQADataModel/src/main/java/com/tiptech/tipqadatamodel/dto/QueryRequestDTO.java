@@ -1,4 +1,4 @@
-// LINT_TAG 7F8F7510AAC1ACCB93E040E63980F5E6DF9023A02FC7343B73891B4557BBFD1F
+// LINT_TAG 5A40C9D05627F3F98A29781E250366EE4AE2BB14BAAFF3F8EAE44AF862BF769E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import java.util.List;
 import org.apache.commons.lang.StringUtils;
+
+import java.util.List;
 
 /**
  *
@@ -39,6 +40,7 @@ public class QueryRequestDTO extends RequestDTO {
     private String toolType;
     private String businessUnit;
     private String containerOpened;
+    private String assetNumber;
         
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
@@ -239,6 +241,14 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setContainerOpened(String containerOpened) {
         this.containerOpened = containerOpened;
+    }
+
+    public String getAssetNumber() {
+        return assetNumber;
+    }
+
+    public void setAssetNumber(String assetNumber) {
+        this.assetNumber = assetNumber;
     }
 
     @Override
