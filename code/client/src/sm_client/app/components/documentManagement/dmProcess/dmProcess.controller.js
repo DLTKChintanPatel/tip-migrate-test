@@ -1,4 +1,4 @@
-// LINT_TAG EBFE11D9F97840DB0B0C9FECDF5EBE453D904C26C5C82434278C7E5DD5BD7061
+// LINT_TAG 4D9CB183FF22B71010F0AD3678DAD956FDAD8456D83C998E19C7520F4B1B7194
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -882,7 +882,7 @@ class dmProcessController extends ComponentController {
 
     processDisable() {
         let disable = false;
-        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly) {
+        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess())  {
             if (this.domain.dmData.dmRecord.dmStatus == "WE") {
                 if (!this.$state.current.name.includes("dmevaluation") || this.domain.dmData.dmRecord.dateCheckedout) { //Disable process when document is checked out
                     disable = true;
@@ -914,7 +914,7 @@ class dmProcessController extends ComponentController {
 
     updateDisable() {
         let disable = false;
-        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly) {
+        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess()) {
             if (!this.$state.current.name.includes("dmrelease")) {
                 disable = true;
             }
@@ -933,6 +933,10 @@ class dmProcessController extends ComponentController {
         } else if ( (this.pwAdmin && this.pwAdmin.allowMarkObs == 'T') && !disFlag) {
             this.domain.obsoleteDis = false;
         }
+    }
+
+    hasTypeEditAccess() {
+        return this.domain.dmData.dmType && this.userData.allowDenyMap.DMTypesEdit.includes(this.domain.dmData.dmType.dmTypeCode);
     }
 
     // isEditingRecord () {
@@ -1068,7 +1072,7 @@ class dmProcessController extends ComponentController {
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
             return true;
         }
-        if (!this.domain.dmData.dmType) {
+        if (!this.domain.dmData.dmType || !this.hasTypeEditAccess()) {
             return true;
         }
         //reverse document from status other (WR & WA)
@@ -1225,7 +1229,7 @@ class dmProcessController extends ComponentController {
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
             return true;
         }
-        if (!this.domain.dmData.dmType) {
+        if (!this.domain.dmData.dmType || !this.hasTypeEditAccess()) {
             return true;
         }
         if ( this.pwAdmin && this.pwAdmin.alwReassign === "T" ) {
@@ -1315,7 +1319,7 @@ class dmProcessController extends ComponentController {
 
     subscribeDisable() {
         //defaults no record or record edited
-        if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
+        if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly || !this.hasTypeEditAccess()) {
             return true;
         }
         if (this.pwAdmin.allowSubscribeOwnLogin === "T" || this.pwAdmin.allowSubscribeAllLogin === "T") {

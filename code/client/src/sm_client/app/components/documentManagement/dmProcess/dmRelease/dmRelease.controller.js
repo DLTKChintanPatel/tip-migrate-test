@@ -1,4 +1,4 @@
-// LINT_TAG 51FEA24CFC1A50CB59F34A486F4C4CCF95D007AFDA86EE73C9BB9606186E7068
+// LINT_TAG 9474D2B4F649A2241206744767267E1989244A58936CB10C6645362CEAA7B6ED
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -94,7 +94,7 @@ class dmReleaseController extends dmProcessController {
     loadData(self) {
         self.dataLoading = true;
         this.isStatusViewOnly = false;
-        if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
+        if (!this.domain.dmData || !this.domain.dmData.dmRecord || !this.hasTypeEditAccess()) {
             this.isStatusViewOnly = true;
             return;
         }

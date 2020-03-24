@@ -1,4 +1,4 @@
-// LINT_TAG CBD9F7DF356FB27203A05F7EC08090DFD0D92E1CB359736FE2C1607A8A7782BB
+// LINT_TAG 288F86133A6C2F20BE4A71A027E66C0F49F1BDEA5871DD88FC75DF24226BE5AE
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -33,7 +33,8 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
         this.todayDate = new Date();
         //this.userData = this.dataService.getUser().getUserData();
         this.gridContainer = "dmAssociatedPartNumbers";
-        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.screenViewOnly == false) {
+        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData &&
+            this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.screenViewOnly == false &&  this.hasTypeEditAccess()) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -226,13 +227,13 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             for (var i = 0;i < res.length;i++) {
                 let rec = {
                     "partNumber":          res[i].partNumber,
-                    "partDesc":         res[i].partDesc,
-                    "commRefNum":        res[i].commRefNum,
+                    "partDesc":            res[i].partDesc,
+                    "commRefNum":          res[i].commRefNum,
                     "designAuthority":     res[i].designAuthority,
                     "partGroup":           res[i].partGroup,
                     "partCriticalityCode": res[i].partCriticalityCode,
-                    "partBuyer":               res[i].partBuyer,
-                    "partPlanner":             res[i].partPlanner,
+                    "partBuyer":           res[i].partBuyer,
+                    "partPlanner":         res[i].partPlanner,
                     "dmsn":                this.domain.dmData.dmRecord.dmsn,
                     "businessUnit":        this.userData.businessUnit,
                     "whoModified":         this.userData.loginId,
@@ -270,13 +271,13 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             "siteCode":            null,
             "whoModified":         null,
             "dateModified":        null,
-            "partDesc":         null,
+            "partDesc":            null,
             "designAuthority":     null,
             "partCriticalityCode": null,
             "partGroup":           null,
-            "partBuyer":               null,
-            "partPlanner":             null,
-            "commRefNum":        null,
+            "partBuyer":           null,
+            "partPlanner":         null,
+            "commRefNum":          null,
             "gdmItemMasterRelPk":  null,
             "businessUnit":        this.userData.businessUnit,
             "modified":            true,

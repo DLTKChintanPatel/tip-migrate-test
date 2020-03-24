@@ -1,4 +1,4 @@
-// LINT_TAG 22B0140E67A7DA7E306614ADD84F99EF6E7C537D7791A1A51ED544EFEB501383
+// LINT_TAG F02E3722D94786E8D7C0589D5653325DEF580B30B5AAAF97EB94678DB6280EA3
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -33,7 +33,9 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         this.gridContainer = "dmAssociatedSuppliers";
         this.gridConfig = this.getAssoSuppliersGridConfig();
 
-        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.screenViewOnly == false) {
+        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' &&
+            this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" &&
+            this.domain.screenViewOnly == false && this.hasTypeEditAccess()) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;

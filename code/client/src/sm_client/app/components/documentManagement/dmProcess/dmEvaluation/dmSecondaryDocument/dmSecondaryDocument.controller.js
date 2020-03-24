@@ -1,4 +1,4 @@
-// LINT_TAG E9795996FC73BDF11E3108F22BD58E559E533AF85FD897295B9E40E980DE126E
+// LINT_TAG DDEF3A50D928B7DF0406D43CF8D82C4B8A1C40AD766A82075B07714CBEF63925
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -18,7 +18,9 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         this.$http = $http;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.dmData.dmType.activateSecdDocManagement === "T" && this.domain.screenViewOnly == false) {
+        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' &&
+            this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" &&
+            this.domain.dmData.dmType.activateSecdDocManagement === "T" && this.domain.screenViewOnly == false && this.hasTypeEditAccess()) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
