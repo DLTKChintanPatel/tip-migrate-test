@@ -40,9 +40,9 @@
 				<textFieldExpression><![CDATA[$F{fullName}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="97" splitType="Stretch">
+		<band height="102" splitType="Stretch">
 			<subreport runToBottom="false">
-				<reportElement x="8" y="68" width="553" height="24" uuid="1f087e46-c3ec-4777-a9dd-2ab5828f18d2">
+				<reportElement x="8" y="78" width="553" height="24" uuid="1f087e46-c3ec-4777-a9dd-2ab5828f18d2">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -56,37 +56,37 @@
 				<reportElement x="324" y="23" width="208" height="1" uuid="4ce26ce6-b13b-4673-b4fb-ecb5b8b76e45"/>
 			</line>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="12" y="23" width="59" height="44" uuid="a947c610-21f4-4e44-a502-8da8f5406b2e"/>
+				<reportElement x="12" y="23" width="59" height="50" uuid="a947c610-21f4-4e44-a502-8da8f5406b2e"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Center" markup="none">
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Asset Number/ Description"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="73" y="47" width="58" height="20" uuid="6bd360b2-be11-4e19-b580-0e69c0e28545"/>
+				<reportElement x="73" y="23" width="58" height="50" uuid="6bd360b2-be11-4e19-b580-0e69c0e28545"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Center" markup="none">
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font isBold="true" isItalic="false" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="132" y="25" width="50" height="42" uuid="98560594-347c-49ae-abc8-0eb765ff32c1"/>
+				<reportElement x="132" y="23" width="50" height="50" uuid="98560594-347c-49ae-abc8-0eb765ff32c1"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Center" markup="none">
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="186" y="36" width="45" height="31" uuid="7ceed272-d53d-454d-991e-97dd5f35a304"/>
+				<reportElement x="186" y="23" width="45" height="50" uuid="7ceed272-d53d-454d-991e-97dd5f35a304"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -96,7 +96,7 @@
 				<textFieldExpression><![CDATA["Stock Room"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="232" y="36" width="40" height="31" uuid="eb8146b4-1f58-4cbb-97aa-e747a39cb328"/>
+				<reportElement x="231" y="23" width="41" height="50" uuid="eb8146b4-1f58-4cbb-97aa-e747a39cb328"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -106,37 +106,37 @@
 				<textFieldExpression><![CDATA["Work Order"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="273" y="37" width="62" height="30" uuid="f09e43df-14f2-4f67-a568-bec9c97ce558"/>
+				<reportElement x="273" y="23" width="62" height="50" uuid="f09e43df-14f2-4f67-a568-bec9c97ce558"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Center" markup="none">
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date Due"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="337" y="47" width="56" height="20" uuid="b72df3d9-4059-4767-a862-27ae532aec42"/>
+				<reportElement x="337" y="23" width="56" height="50" uuid="b72df3d9-4059-4767-a862-27ae532aec42"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Center" markup="none">
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="394" y="25" width="52" height="42" uuid="a5abf211-cd2e-4fd2-beb4-f62c753f10cf"/>
+				<reportElement x="394" y="23" width="52" height="50" uuid="a5abf211-cd2e-4fd2-beb4-f62c753f10cf"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Center" markup="none">
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="447" y="37" width="46" height="30" uuid="db304da5-3d0b-4464-b2f1-b895b83f053a"/>
+				<reportElement x="447" y="23" width="46" height="50" uuid="db304da5-3d0b-4464-b2f1-b895b83f053a"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -146,11 +146,11 @@
 				<textFieldExpression><![CDATA["Stock Room"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="494" y="25" width="66" height="42" uuid="d7ab4cc7-8618-4637-803a-6f076a5ad132"/>
+				<reportElement x="494" y="23" width="66" height="50" uuid="d7ab4cc7-8618-4637-803a-6f076a5ad132"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Center" markup="none">
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Issued To Location Code"]]></textFieldExpression>
