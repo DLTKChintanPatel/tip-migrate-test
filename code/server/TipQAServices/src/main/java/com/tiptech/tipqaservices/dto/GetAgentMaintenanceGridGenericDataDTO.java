@@ -1,4 +1,4 @@
-// LINT_TAG 1EE00A8B7C0DD8763917FEDD8D975CE1B6AF1C6A53E08E21EAA3C296D5B29755
+// LINT_TAG B0907E844C70FEBC91F74B660AD57547283B64B6872DBAEC562020E9C7B656E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
 import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
+import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
@@ -102,6 +103,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgNcDetail> stgNcDetailData;
     private List<StgNcSerial> stgNcSerialData;
     private List<StgGageMaster> stgGageMasterData;
+    private List<StgGtTstStation> stgGtTstStationData;
 
 
     public List<StgNcHeader> getStgNcHeaderData() {
@@ -491,5 +493,11 @@ public class GetAgentMaintenanceGridGenericDataDTO {
         this.stgPersonnelBumJobData = stgPersonnelBumJobData;
     }
 
+    public List<StgGtTstStation> getStgGtTstStationData() {
+        return stgGtTstStationData;
+    }
 
+    public void setStgGtTstStationData(List<StgGtTstStation> stgGtTstStationData) {
+        this.stgGtTstStationData = stgGtTstStationData;
+    }
 }

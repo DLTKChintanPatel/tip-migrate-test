@@ -827,5 +827,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgPersonnelBumJob.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgGtCalResult.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgGtCalStdUsed.hbm.xml"/>
-    </session-factory>
+   	<mapping resource="com/tiptech/tipqadatamodel/domain/StgGtTstStation.hbm.xml"/>
+	</session-factory>
 </hibernate-configuration>

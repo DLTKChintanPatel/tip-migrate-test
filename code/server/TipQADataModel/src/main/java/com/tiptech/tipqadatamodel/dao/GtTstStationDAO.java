@@ -1,4 +1,4 @@
-// LINT_TAG 50DCDDB66A4AF6BEB26C1CFEAFC06B18A22484DE30A4515A39DB98C1AC3CAA15
+// LINT_TAG 1FE1451AE67BE3EA3D69243DD551C96ED5D6CE3A8EED430DC80B9340A0871BB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,6 +65,19 @@ public class GtTstStationDAO extends BaseDAO{
         GtTstStation gtTstStation = (GtTstStation) cr.uniqueResult();
         return gtTstStation;
     }
+
+    public GtTstStation getGtTstStation(String businessUnit, String toolNum) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtTstStation.class);
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+
+
+        GtTstStation gtTstStation = (GtTstStation) cr.uniqueResult();
+        return gtTstStation;
+    }
+
     
     public void saveOrUpdateGtTstStation(GtTstStation gtTstStation, boolean isNewRecord) {
         Transaction transaction = null;

@@ -1,4 +1,4 @@
-// LINT_TAG 969D576AA48E828D1C88B5D2BA6BE2B90270CA93B0AA883F7F29971089056F5A
+// LINT_TAG 700BD2CE7FA81AB88FBA44AD12A651803E734AB2F40165C40CE620039D47B4F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,11 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.StgGtTstStationDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
+import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AcIdsAuditDAO;
 import com.tiptech.tipqadatamodel.dao.AcIdsBumAuditDAO;
@@ -146,7 +151,11 @@ import com.tiptech.tipqadatamodel.domain.GtCalResult;
 import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
 import com.tiptech.tipqadatamodel.domain.GtCalStdUsed;
 import com.tiptech.tipqadatamodel.domain.GtCalStdUsedHist;
+import com.tiptech.tipqadatamodel.domain.GtCategory;
+import com.tiptech.tipqadatamodel.domain.GtCommCode;
+import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.HostToQAOptions;
 import com.tiptech.tipqadatamodel.domain.Identifiable;
@@ -195,6 +204,7 @@ import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
 import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
+import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
@@ -237,7 +247,6 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
@@ -253,7 +262,6 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
@@ -290,16 +298,7 @@ import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Map;
-import java.util.Objects;
-import java.util.StringJoiner;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -638,6 +637,24 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private TrainingManagementDAO trainingManagementDAO;
+
+    @Autowired
+    private GtLocationDAO gtLocationDAO;
+
+    @Autowired
+    private MemoService memoService;
+
+    @Autowired
+    private GtCategoryDAO  gtCategoryDAO;
+
+    @Autowired
+    private GtCommCodeDAO gtCommCodeDAO;
+
+    @Autowired
+    private StgGtTstStationDAO stgGtTstStationDAO;
+
+    @Autowired
+    private  GtTstStationDAO gtTstStationDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) || isNull(stgOp.getDeptCode())) {
@@ -7259,7 +7276,60 @@ public class InterfaceToTipQaDataService {
         Map<String, String> pair = new ObjectMapper().readValue(jsonMessage, Map.class);
         return "Validation error for: " + String.join(", ", pair.keySet());
     }
+    void saveGtTstStationWithTrail(StgGtTstStation stgGtTstStation) throws Exception{
+        GtTstStation gtTstStation = gtTstStationDAO.getGtTstStation(stgGtTstStation.getBusinessUnit(), stgGtTstStation.getToolNum());
+        if(gtTstStation== null) {
+            gtTstStation = new GtTstStation();
+            copyProperties(stgGtTstStation, gtTstStation);
+            gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, true);
+        } else {
+            Set<String> names = new HashSet<>();
+            names.add("gtTstStationPk");
+            String[] propertiesToIgnore = names.toArray(new String[0]);
+            copyProperties(stgGtTstStation, gtTstStation, propertiesToIgnore);
+            gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, false);
+        }
+    }
+    private void processStgGtTstStation(StgGtTstStation stgGtTstStation, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws IOException, SQLException {
+        String errorMessage = "";
+        try {
 
+             saveGtTstStationWithTrail(stgGtTstStation);
+        }
+        catch(Exception e){
+            logger.error("InterfaceToTipQaDataService.processStgGtTstStation Exception ", e);
+            errorMessage = processErrorInAgentOperation(e.getMessage(), e, "processStgGtTstStation", agentInfo, logs, logId);
+        }
+        finally{
+            if("".equals(errorMessage)){
+                stgGtTstStation.setrStatus("C");
+            } else{
+                stgGtTstStation.setrStatus("E");
+            }
+            stgGtTstStationDAO.saveOrUpdate(stgGtTstStation);
+        }
+    }
+
+    public Boolean processGtTstStation(String businessUnit, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        Boolean response = false;
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Populating GtTstStation");
+            List<StgGtTstStation> stgGtTstStationToBeProcessedList = stgGtTstStationDAO.getStgGtTstStationList(businessUnit);
+            for (StgGtTstStation stgGtTstStation : stgGtTstStationToBeProcessedList) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "GtTstStation record: " + stgGtTstStation.getToolNum(), logs);
+                processStgGtTstStation(stgGtTstStation, agentInfo, logId, logs);
+            }
+            response = true;
+        } catch (Exception e) {
+            response = false;
+            logger.error("InterfaceToTipQaDataService.processGtTstStation Exception ", e);
+            processErrorInAgentOperation(e.getMessage(), e, "processAgentGage", agentInfo, logs, logId);
+        } finally {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Population of GtTstStation !");
+        }
+        return response;
+    }
     public Boolean processAgentGage(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -7270,8 +7340,8 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Gage record: " + stgGtMaster.getToolNum(), logs);
                 processStgGageItem(stgGtMaster, businessUnit, agentInfo, logId, logs);
-}
-            response = true;
+            }
+            response = processGtTstStation(businessUnit, agentInfo, logId, logs);
 
         } catch (Exception e) {
             processErrorInAgentOperation(e.getMessage(), e, "processAgentGage", agentInfo, logs, logId);
@@ -7281,20 +7351,189 @@ public class InterfaceToTipQaDataService {
         }
         return response;
     }
+    private void updateMemoText(StgGageMaster stgGageMaster, GtMaster gtMaster) throws Exception {
+        long mtsn = memoService.saveMemo("GT", stgGageMaster.getBusinessUnit(), stgGageMaster.getGtMasterText(), new Long(0));
+        gtMaster.setGtMasterMtsn(mtsn);
+    }
 
+    GtMaster populateNewGtMasterRecord(StgGageMaster stgGageMaster, GtMaster newGtMaster, String loginid, Date now) throws Exception {
+        copyProperties(stgGageMaster, newGtMaster);
+        initializeGtMaster(newGtMaster);
+        newGtMaster.setWhoModified(loginid);
+        newGtMaster.setDateModified(now);
+        newGtMaster.setToolNumRev(new Long(1));
+        newGtMaster.setGtStatusCode(isNullorEmpty(newGtMaster.getGtStatusCode())? "NEW" : newGtMaster.getGtStatusCode());
+        newGtMaster.setStatusCodeLogin(loginid);
+        newGtMaster.setStatusCodeDate(now);
+        if(!isNullorEmpty(newGtMaster.getRecalcCalDue()) && "T".equals(newGtMaster.getRecalcCalDue()) && newGtMaster.getRecalcCalStatusDate() == null) {
+            newGtMaster.setRecalcCalStatusDate(now);
+        }
+        this.updateMemoText(stgGageMaster, newGtMaster);
+
+        gtMasterDAO.saveOrUpdateGtMaster(newGtMaster, true);
+        newGtMaster = gtMasterDAO.getGtMaster(stgGageMaster.getBusinessUnit(), newGtMaster.getToolNum());
+        return newGtMaster;
+
+    }
+    GtMaster populateGtMasterRecord(StgGageMaster stgGageMaster, GtMaster gtMaster, String loginid, Date now) throws Exception{
+        Set<String> names = new HashSet<>();
+        names.add("gtMasterPk");
+        names.add("toolNum");
+        names.add("businessUnit");
+        String[] propertiesToIgnore = names.toArray(new String[0]);
+        copyProperties(stgGageMaster, gtMaster, propertiesToIgnore);
+        gtMaster.setWhoModified(loginid);
+        gtMaster.setDateModified(now);
+        gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+        if(gtMaster.getGtStatusCode() != null && !gtMaster.getGtStatusCode().equals(stgGageMaster.getGtStatusCode())) {
+            gtMaster.setStatusCodeLogin(loginid);
+            gtMaster.setStatusCodeDate(now);
+        }
+        this.updateMemoText(stgGageMaster, gtMaster);
+        if(!isNullorEmpty(gtMaster.getRecalcCalDue()) && "T".equals(gtMaster.getRecalcCalDue()) && gtMaster.getRecalcCalStatusDate() == null) {
+            gtMaster.setRecalcCalStatusDate(now);
+        }
+        gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+        gtMaster = gtMasterDAO.getGtMaster(stgGageMaster.getBusinessUnit(), gtMaster.getToolNum());
+        return gtMaster;
+    }
+    GtMaster setGtMasterObject(StgGageMaster stgGageMaster,GtMaster gtMaster) throws Exception{
+        Long gtMasterPk = gtMaster.getGtMasterPk();
+        String loginid = EnumTypes.LOG_MESSAGE.SYSTEM.getValue() ;
+        Date now = dateUtils.getCurrentDBDate();
+        if(gtMasterPk != null && gtMasterPk >0){
+            gtMaster = populateGtMasterRecord(stgGageMaster, gtMaster, loginid, now);
+        } else {
+            gtMaster = new GtMaster();
+            gtMaster = populateNewGtMasterRecord(stgGageMaster, gtMaster, loginid, now);
+        }
+        return gtMaster;
+    }
+    GtLocation createLocationObject(StgGageMaster stgGtMaster) {
+        GtLocation gtLocation = new GtLocation();
+        gtLocation.setLocation(stgGtMaster.getLocation());
+        gtLocation.setStockRoom(stgGtMaster.getStockRoom());
+        gtLocation.setGtype(stgGtMaster.getGtype());
+        gtLocation.setBusinessUnit(stgGtMaster.getBusinessUnit());
+        gtLocation.setRStatus("A");
+        return gtLocation;
+    }
+    void populateLocation(StgGageMaster stgGageMaster) {
+        try {
+            GtLocation gtLocation = gtLocationDAO.getLocation(stgGageMaster.getLocation(), stgGageMaster.getGtype(), stgGageMaster.getStockRoom(), stgGageMaster.getBusinessUnit());
+            if (gtLocation == null) {
+                gtLocation = createLocationObject(stgGageMaster);
+                gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, true);
+            }
+        } catch (Exception e) {
+            logger.error("InterfaceToTipQaDataService.populateLocation Exception ", e);
+        }
+    }
+    GtCategory createCategoryObjct(StgGageMaster stgGageMaster) {
+        GtCategory gtCategory = new GtCategory();
+        gtCategory.setCategory(stgGageMaster.getCategory());
+        gtCategory.setRStatus("A");
+        gtCategory.setBusinessUnit(stgGageMaster.getBusinessUnit());
+
+        return gtCategory;
+    }
+
+    void populateCategory(StgGageMaster stgGageMaster) {
+        try {
+            GtCategory gtCategory = gtCategoryDAO.getCategory(stgGageMaster.getCategory(),stgGageMaster.getBusinessUnit());
+            if (gtCategory == null) {
+                gtCategory = createCategoryObjct(stgGageMaster);
+                gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, true);
+            }
+        } catch (Exception e) {
+            logger.error("InterfaceToTipQaDataService.populateCategory Exception ", e);
+        }
+    }
+    GtCommCode createCommCodeObject(StgGageMaster stgGageMaster) {
+        GtCommCode gtCommCode = new GtCommCode();
+        gtCommCode.setCommRefNum(stgGageMaster.getCommRefNum());
+        gtCommCode.setBusinessUnit(stgGageMaster.getBusinessUnit());
+        gtCommCode.setAppliesToCalibration("T");
+        gtCommCode.setAppliesToPm("T");
+        gtCommCode.setRStatus("A");
+        return gtCommCode;
+    }
+    void populateCommRefNum(StgGageMaster stgGageMaster) {
+        try {
+            GtCommCode gtCommCode = gtCommCodeDAO.getGtCommCode(stgGageMaster.getCommRefNum(), stgGageMaster.getBusinessUnit());
+            if(gtCommCode == null) {
+                gtCommCode = createCommCodeObject(stgGageMaster);
+                gtCommCodeDAO.saveOrUpdateProcedureCode(gtCommCode, true);
+            }
+        } catch (Exception e) {
+            logger.error("InterfaceToTipQaDataService.populateCommRefNum Exception ", e);
+        }
+    }
+    private void initializeGtMaster(GtMaster gtMaster) {
+        if(isNullorEmpty(gtMaster.getCalStandard())) {
+            gtMaster.setCalStandard("F");
+        }
+        if(isNullorEmpty(gtMaster.getDelinqNoticeSent())) {
+            gtMaster.setDelinqNoticeSent("F");
+        }
+        if(isNullorEmpty(gtMaster.getCalStatus())) {
+            gtMaster.setCalStatus("N");
+        }
+        if(isNullorEmpty(gtMaster.getUseAsTstStation())) {
+            gtMaster.setUseAsTstStation("F");
+        }
+        if(isNullorEmpty(gtMaster.getRStatus())) {
+            gtMaster.setRStatus("A");
+        }
+        if(isNullorEmpty(gtMaster.getUseAsFreqAdj())) {
+            gtMaster.setUseAsFreqAdj("F");
+        }
+        if(isNullorEmpty(gtMaster.getPmStatus())) {
+            gtMaster.setPmStatus("N");
+        }
+        if(isNullorEmpty(gtMaster.getInvLastAccounted())) {
+            gtMaster.setInvLastAccounted("F");
+        }
+        if(isNullorEmpty(gtMaster.getRecalcCalDue())) {
+            gtMaster.setRecalcCalDue("F");
+        }
+        if(isNullorEmpty(gtMaster.getUidConfirmed())) {
+            gtMaster.setUidConfirmed("F");
+        }
+    }
+    void populateOtherRelatedTablesOfGtMaster(StgGageMaster stgGageMaster){
+
+        if(stgGageMaster.getLocation() != null && !"".equals(stgGageMaster.getLocation())) {
+            populateLocation(stgGageMaster);
+        }
+        if(stgGageMaster.getCategory() != null && !"".equals(stgGageMaster.getCategory())) {
+            populateCategory(stgGageMaster);
+        }
+        if(stgGageMaster.getCommRefNum() != null && !"".equals(stgGageMaster.getCommRefNum())) {
+            populateCommRefNum(stgGageMaster);
+        }
+    }
+    private GtMaster saveGtMaster(StgGageMaster stgGageMaster, String businessUnit) throws Exception {
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(businessUnit, stgGageMaster.getToolNum());
+        if(gtMaster == null) {
+            gtMaster = new GtMaster();
+
+        }
+        populateOtherRelatedTablesOfGtMaster(stgGageMaster);
+        gtMaster = setGtMasterObject(stgGageMaster, gtMaster);
+
+        return gtMaster;
+    }
     private void processStgGageItem(StgGageMaster stgGtMaster, String businessUnit, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws IOException, SQLException {
         String errorMessage = "";
-        GtMasterRequestDTO agentGageItem = initializeGageRequestDTO(stgGtMaster, businessUnit, agentInfo, logId);
+        //GtMasterRequestDTO agentGageItem = initializeGageRequestDTO(stgGtMaster, businessUnit, agentInfo, logId);
         try {
             String validationResult = validateStgGageRecord(stgGtMaster, businessUnit);
             if(!"Success".equals(validationResult)){
                 errorMessage = processErrorInAgentOperation(validationResult, null, "processStgGageItem", agentInfo, logs, logId);
                 return;
             }
-            GtMasterResponseDTO saveUpdateResponse = gageAndToolService.saveOrUpdateGtMaster(agentGageItem);
-            if(!isNullorEmpty(saveUpdateResponse.getMessage())){
-                errorMessage = processFormattedErrorInAgentOperation(stgGtMaster.getToolNum(), saveUpdateResponse.getMessage(), null, "processStgGageItem", agentInfo, logs, logId);
-            }
+            saveGtMaster(stgGtMaster, businessUnit);
         }
         catch(Exception e){
             errorMessage = processErrorInAgentOperation(e.getMessage(), e, "processStgGageItem", agentInfo, logs, logId);
@@ -7305,21 +7544,6 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    private GtMasterRequestDTO initializeGageRequestDTO(StgGageMaster stgGageRecord, String businessUnit, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
-        GtMasterRequestDTO agentGageItem = new GtMasterRequestDTO();
-        GtMaster existingRecord = gtMasterDAO.getGtMaster(businessUnit, stgGageRecord.getToolNum());
-        agentGageItem.setIsNew( existingRecord == null );
-        agentGageItem.setFromInterface(true);
-        if(agentGageItem.isIsNew()){
-            applyOverwriteSettings(logId, agentInfo, stgGageRecord, agentGageItem, agentGageItem.isIsNew(), new HashMap<>(), null);
-        }
-        else{
-            //Apply Overwrite Settings function cannot copy into DTO, So copying into domain variable
-            applyOverwriteSettings(logId, agentInfo, stgGageRecord, existingRecord, agentGageItem.isIsNew(), new HashMap<>(), null);
-            copyProperties(existingRecord, agentGageItem);
-        }
-        return agentGageItem;
-    }
 
     private String validateStgGageRecord(StgGageMaster stgGageRecord, String businessUnit){
         GtType gtType = gtTypeDao.getGtType(stgGageRecord.getGtype(), stgGageRecord.getBusinessUnit(), businessUnitDAO.getBusinessUnitList(businessUnit));
@@ -7327,21 +7551,6 @@ public class InterfaceToTipQaDataService {
             return PropertyUtil.getString("G_TYPE_MISSING_GAGE_MASTER_AGENT") + ": " + stgGageRecord.getToolNum();
         }
         return "Success";
-    }
-
-    private String getErrorMessageFromJson(String identifierValue, String jsonMessage) throws IOException {
-        Map<String, String> pair = new ObjectMapper().readValue(jsonMessage, Map.class);
-        return PropertyUtil.getString("VALIDATION_ERROR_FOR_AGENT")
-                .replace("%columnNames%",String.join(", ", pair.keySet()))
-                .replace("%identifier%", identifierValue);
-    }
-
-    private String processFormattedErrorInAgentOperation(String identifierValue, String formattedErrorMessage, Exception e, String methodName, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId) throws IOException {
-        String stringifiedErrorMessage = formattedErrorMessage;
-        if(formattedErrorMessage.startsWith("{") && formattedErrorMessage.endsWith("}")){// JSON format error
-            stringifiedErrorMessage = getErrorMessageFromJson(identifierValue, formattedErrorMessage);
-        }
-        return processErrorInAgentOperation(PropertyUtil.getString(stringifiedErrorMessage), e, methodName, agentInfo, logs, logId);
     }
 
     private void saveSetAgentProcessedRecordStatus(StgBase processedStgRecord, boolean success, String errorMessage) throws SQLException {
