@@ -1,4 +1,4 @@
-// LINT_TAG 105BE062C7A9773FE71FE0D31DBC6951367F35C4555BD54E167E5E2B9A455ACF
+// LINT_TAG 2B4613AF4E2E013CCE24F02A3CC710BBCEB68CF7D148696F1CDE8BC71066244B
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -257,7 +257,7 @@ class maintainenceController extends configurationInterface {
                 break;
             case "Gage":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGageMasterData ? agentGridData.stgGageMasterData : [];
-                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtSTstStationData ? agentGridData.stgGtSTstStationData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtTstStationData ? agentGridData.stgGtTstStationData : [];
                 break;
             case "VendorApproval":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorStatusData ? agentGridData.gHostVendorStatusData : [];
@@ -991,7 +991,7 @@ class maintainenceController extends configurationInterface {
                 break;
             case "Gage":
                 saveRequest.stgGageMasterData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgGtSTstStationData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgGtTstStationData = toBeSavedOrUpdatedRows[1];
                 break;
             case "VendorApproval":
                 saveRequest.gHostVendorStatusData = toBeSavedOrUpdatedRows[0];
