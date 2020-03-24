@@ -1,4 +1,4 @@
-// LINT_TAG 8B97BF57B58F82EF7F7EAE0049906668839807FA0B3D3BA2DB248831294DD4A3
+// LINT_TAG 969D576AA48E828D1C88B5D2BA6BE2B90270CA93B0AA883F7F29971089056F5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6643,15 +6643,21 @@ public class InterfaceToTipQaDataService {
 
     private GtCalRecord saveGtCalRecord(StgGtCalRecord stgCalRecord, GtCalRecord gtCalRecord, String businessUnit) throws SQLException {
         copyProperties(stgCalRecord, gtCalRecord);
-        gtCalRecord.setCalRecordMtsn(!isNullorEmpty(stgCalRecord.getCalRecordMemoText()) ? memosDAO.updateMemo("GT", stgCalRecord.getCalRecordMemoText(), businessUnit, 0L) : 0L);
+        long calRecordMtsn = 0L;
+        if (!isNullorEmpty(stgCalRecord.getCalRecordMemoText())) {
+            calRecordMtsn = memosDAO.updateMemo("GT", stgCalRecord.getCalRecordMemoText(), businessUnit, 0L);
+        }
+        gtCalRecord.setCalRecordMtsn(calRecordMtsn);
         long attachMentGrp = 0L;
         if (!isNull(stgCalRecord.getFileAttachment())) {
-            attachMentGrp = saveAttachment("GT", "GT_CRIT_ATTACH", businessUnit,
-                    !isNullorEmpty(stgCalRecord.getAttachmentFileName()) ? stgCalRecord.getAttachmentFileName() : getDefaultFileName("GT", stgCalRecord.getToolNum()),
+            String defaultAttachmentName = getDefaultFileName("GT", stgCalRecord.getToolNum(), businessUnit);
+            attachMentGrp = saveAttachment("GT", businessUnit,
+                    !isNullorEmpty(stgCalRecord.getAttachmentFileName()) ? stgCalRecord.getAttachmentFileName() : defaultAttachmentName,
                     stgCalRecord.getFileAttachment(), EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         }
         gtCalRecord.setAttachmentGrp(attachMentGrp);
-        return gtCalRecordDAO.getGtCalRecord(businessUnit, gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
+        long resultGtsn = gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord);
+        return gtCalRecordDAO.getGtCalRecord(businessUnit, resultGtsn);
     }
 
     private String processCalibrationSubAgents(StgGtCalRecord stgCalRecord, String businessUnit, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, long gtsn) throws IOException, SQLException {
@@ -7343,9 +7349,7 @@ public class InterfaceToTipQaDataService {
         businessUnitDAO.saveOrUpdate(processedStgRecord);
     }
 
-    private long saveAttachment(String moduleType, String attachmentTableName, String businessUnit, String fileName, byte[] attachment, String loginId) throws SQLException {
-        ZNextId zNextIdForAttachmentGroup = itemDAO.getNext(attachmentTableName, businessUnit, "ATTACHMENT");
-        long atsn = zNextIdForAttachmentGroup.getNextId();
+    private long saveAttachment(String moduleType, String businessUnit, String fileName, byte[] attachment, String loginId) throws SQLException {
         AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = new AttachmentUpdateRequestDTO();
         attachmentUpdateRequestDTO.setUpdateKind(UpdateKind.Insert);
         attachmentUpdateRequestDTO.setModuleType(moduleType);
@@ -7358,13 +7362,13 @@ public class InterfaceToTipQaDataService {
         attachmentUpdateRequestDTO.setAtRev(0);
         attachmentUpdateRequestDTO.setDocRev("1A");
         attachmentUpdateRequestDTO.setDocViewed("F");
-        attachmentUpdateRequestDTO.setAtSn(atsn);
+        attachmentUpdateRequestDTO.setAtSn(0L);
         attachmentUpdateRequestDTO.setLoginId(loginId);
         AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
         return responseDTO.getAttachmentGrp();
     }
 
-    private String getDefaultFileName(String moduleName, String identifier){
-        return moduleName + "_" + identifier + "_FileAttachment";
+    private String getDefaultFileName(String moduleName, String identifier, String businessUnit){
+        return moduleName + "_" + businessUnit + "_" + identifier + "_FileAttachment";
     }
 }
