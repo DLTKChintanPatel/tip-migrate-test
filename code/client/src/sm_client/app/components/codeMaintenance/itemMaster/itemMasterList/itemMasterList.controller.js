@@ -1,4 +1,4 @@
-// LINT_TAG BC755964F395A2FCA44FCBBA7F7B63736325858413A3BBDE96FE75FEABCB4F58
+// LINT_TAG D69B9B131E72B29CA6F8200A722A063E30CBAD2BE796DBAC687FE8F9A8111AC4
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -214,7 +214,7 @@ class ItemMasterListController extends ItemMasterController {
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.itemMasterListGridContainer, self.itemMasterListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig );
         };
         return gridConfig;
     }
