@@ -1,4 +1,4 @@
-// LINT_TAG 287F0FFDAB131CA320E152C67E4B5F9E6D78E8CA752F609682921C4DEF511358
+// LINT_TAG 33E3329C53D024B2C4E1A8DF09D1A77AD771A4D0B648A3BD61B3A23D19D75C96
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -203,6 +203,9 @@ public class InterfacePurgeRecordService {
             case "STG_NC_DETAIL":
                 columns.add("DETAIL_ID");
                 break;
+            case "STG_GT_CAL_RECORD":
+                columns.add("STG_GT_CAL_RECORD_ID");
+                break;
             default:
                 break;
         }
@@ -249,6 +252,9 @@ public class InterfacePurgeRecordService {
             case "STG_NC_DETAIL":
                 tables.add("STG_NC_SERIAL");
                 break;
+            case "STG_GT_CAL_RECORD":
+                tables.add("STG_GT_CAL_RESULT");
+                tables.add("STG_GT_CAL_STD_USED");
             default:
                 break;
         }
@@ -256,15 +262,10 @@ public class InterfacePurgeRecordService {
         return tables;
     }
 
-
-
-
     private void purgeParentRecords(Session session, String tableName, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
         boolean shouldPurgeByDate = shouldDeleteByPurgeDate(agentInfo);
 
         StringBuilder sql = new StringBuilder(1024);
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                "Purging Successfully Processed Records From " + tableName +(shouldPurgeByDate  ? " which are older than "+ getPurgeRecordDate(agentInfo) : " ") , logs);
 
         sql.append(" DELETE FROM ").append(tableName);
         sql.append(" WHERE  ( R_STATUS = 'D' " );
@@ -285,9 +286,13 @@ public class InterfacePurgeRecordService {
             sql.append(" )");
         }
 
-        interfaceDAO.executePurgeRecordQuery(session, sql.toString(), agentInfo, true, !relatedTables.isEmpty(),
+        int recordsPurged = interfaceDAO.executePurgeRecordQuery(session, sql.toString(), agentInfo, true, !relatedTables.isEmpty(),
                 shouldPurgeByDate, getPurgeRecordDate(agentInfo));
+        if(recordsPurged > 0) {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Purging Successfully Processed Records From " + tableName +(shouldPurgeByDate  ? " which are older than "+ getPurgeRecordDate(agentInfo) : " ") , logs);
 
+        }
         for(String table : relatedTables) {
             purgeChildRecords(session ,table, tableName, agentInfo, logId, logs);
         }
@@ -295,8 +300,7 @@ public class InterfacePurgeRecordService {
 
     private void purgeChildRecords(Session session, String tableName, String parentTable, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
 
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                "Purging Records From " + tableName , logs);
+
         List<String> joinColumns = getJoinColumns(parentTable);
         String joinColumnsOn = joinColumns.get(0);
         StringBuilder sql = new StringBuilder(1024);
@@ -306,9 +310,12 @@ public class InterfacePurgeRecordService {
         sql.append(" AND BUSINESS_UNIT = :businessUnit ");
 
         List<String> relatedTables = getChildTables(tableName);
-        interfaceDAO.executePurgeRecordQuery(session, sql.toString(), agentInfo, false, !relatedTables.isEmpty(),
+         int recordsPurged = interfaceDAO.executePurgeRecordQuery(session, sql.toString(), agentInfo, false, !relatedTables.isEmpty(),
                 false, null);
-
+         if(recordsPurged > 0) {
+             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                     "Purging Records From " + tableName , logs);
+         }
         for(String table : relatedTables) {
             purgeChildRecords(session ,table, tableName, agentInfo, logId, logs);
         }

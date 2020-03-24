@@ -1,4 +1,4 @@
-// LINT_TAG 4E942266E12DA154009AD0A07B369E57779236CB684A29CB1465607A61ED6742
+// LINT_TAG CA503E40A07C64918DDFB0FCA7A60F68A201CBAE2FDF082E5BA4F7A6FE01FA23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -270,7 +270,7 @@ public class GtReportService {
         } else if("I".equals(req.getReportOption())){
             parameters.put("reportOption", "Calibration Internally");
         } else {
-            parameters.put("reportOption", "All Gages and Assets");
+            parameters.put("reportOption", "All Gages");
         }
         if("G".equals(req.getOrderBy())){
             parameters.put("orderBy", "GT Login Id");

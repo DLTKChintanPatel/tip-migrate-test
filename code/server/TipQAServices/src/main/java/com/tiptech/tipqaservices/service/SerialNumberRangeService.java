@@ -1,4 +1,4 @@
-// LINT_TAG 57B92F85E38E1F6F02F9D016057EFF76072DA667F1EE6203D74DB2201881436A
+// LINT_TAG 2C1E7BE965828671C61CA2F372B00D7E04EBFA81FAFE1C93F89D2FD3AE1DACEC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -14,20 +14,22 @@ import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateSerialNumbersRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateSerialNumbersResponseDTO;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import static java.util.Objects.isNull;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -359,7 +361,11 @@ public class SerialNumberRangeService {
         if ( StringUtils.isNotEmpty( startingSn ) && StringUtils.isEmpty( endingSn ) ) {
             serials.add( startingSn );
         } else if ( StringUtils.isEmpty( startingSn ) && StringUtils.isNotEmpty( endingSn ) ) {
-            serials.add( endingSn );
+            serials.add(endingSn);
+        } else if (startingSn.length() != endingSn.length()) {
+            errMessage = "START_END_SERIAL_LENGTH_NOT_MATCH";
+            isSuccessful = false;
+            messageCode = 5;
         } else {          
             // We need to figure out ending commonality and create a psuedo pattern to increment numeric
             for ( int i = startingSn.length() - 1; i > 0; i-- ) {

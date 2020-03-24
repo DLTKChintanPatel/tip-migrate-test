@@ -1,11 +1,7 @@
-// LINT_TAG 704E5D7CACCA8839FBF2973378D6848CF120DB3B5BB98FF68D87E79DB31038E3
+// LINT_TAG BA678C331BEF57860487D31891903DB675DC82D2A997D19AA90F266853A9BFA2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import java.sql.Timestamp;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -15,6 +11,11 @@ import org.hibernate.persister.entity.AbstractEntityPersister;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 @Repository(value = "UtilDAO")
 @Transactional
@@ -42,10 +43,8 @@ public class UtilDAO extends BaseDAO {
                 sql.append("SELECT CONVERT(VARCHAR(19), GETDATE(), 20)");
             }
             NativeQuery query = session.createNativeQuery(sql.toString());
-            logger.debug("SQL query is : " + sql.toString());
 
             tsString = (String) query.uniqueResult();
-            logger.debug("SQL query result is : " + tsString);
 
         } catch (Throwable th) {
             th.printStackTrace();

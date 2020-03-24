@@ -1,4 +1,4 @@
-// LINT_TAG 4537F8831BDF496E6E42874E7B87549059D3269526069927F7CB6D2CCB44B5FD
+// LINT_TAG 969D576AA48E828D1C88B5D2BA6BE2B90270CA93B0AA883F7F29971089056F5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,8 @@ import com.tiptech.tipqadatamodel.dao.StgDao;
 import com.tiptech.tipqadatamodel.dao.StgDepartmentDAO;
 import com.tiptech.tipqadatamodel.dao.StgGageMasterDAO;
 import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
+import com.tiptech.tipqadatamodel.dao.StgGtCalResultDAO;
+import com.tiptech.tipqadatamodel.dao.StgGtCalStdUsedDAO;
 import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
 import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.StgLotTransactionsDAO;
@@ -140,6 +142,10 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
+import com.tiptech.tipqadatamodel.domain.GtCalResult;
+import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
+import com.tiptech.tipqadatamodel.domain.GtCalStdUsed;
+import com.tiptech.tipqadatamodel.domain.GtCalStdUsedHist;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.HostToQAOptions;
@@ -187,6 +193,8 @@ import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
 import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
+import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
+import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
@@ -230,11 +238,8 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtProcessInitDTO;
-import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
@@ -588,6 +593,12 @@ public class InterfaceToTipQaDataService {
     
     @Autowired
     private StgGtCalRecordDAO stgGtCalRecordDAO;
+
+    @Autowired
+    private StgGtCalResultDAO stgGtCalResultDAO;
+
+    @Autowired
+    private StgGtCalStdUsedDAO stgGtCalStdUsedDAO;
     
     @Autowired
     private GageAndToolService gageAndToolService;
@@ -4008,13 +4019,13 @@ public class InterfaceToTipQaDataService {
                 GCustomer gCustomer = stgCustomerDAO.getGCustomer(businessUnit, stgCustomer.getCustomerNumber());
                 Boolean newRecord = !(gCustomer.getGCustomerPk() > 0L);
 
-                if ("A".equals(gCustomer.getRStatus())) {
+
                     /** transType -
                      A=Add
                      U=Update - If the record does not exist, then it will act as an "A" (add).
                      D=Delete
                      */
-                    if ("D".equals(stgCustomer.getTransType()) && !newRecord) {
+                    if ("D".equals(stgCustomer.getTransType())) {
                         gCustomer.setRStatus("I");
                     }
 
@@ -4042,7 +4053,7 @@ public class InterfaceToTipQaDataService {
                     stgCustomer.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgCustomer);
                     stgCustomerDAO.saveCustomer(stgCustomer, false, logId, agentInfo, logs);
-                }
+
             }
             // SITES
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site", logs);
@@ -4053,8 +4064,8 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "CustomerSites record: " + stgSites.getCustomerSitesId(), logs);
                 GCustomerSites gCustomerSites = stgCustomerDAO.getGCustomerSites(businessUnit, stgSites.getCustomerNumber(), stgSites.getHostAddressId());
                 Boolean newRecord = !(gCustomerSites.getGCustomerSitesPk() > 0L);
-                if ("A".equals(gCustomerSites.getRStatus())) {
-                    if ("D".equals(stgSites.getTransType()) && !newRecord) {
+
+                    if ("D".equals(stgSites.getTransType())) {
                         gCustomerSites.setRStatus("I");
                     }
 
@@ -4083,7 +4094,7 @@ public class InterfaceToTipQaDataService {
                     stgSites.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSites);
                     stgCustomerDAO.saveCustomerSites(stgSites, false, logId, agentInfo, logs);
-                }
+
             }
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site", logs);
 
@@ -4095,8 +4106,8 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "CustomerSiteContacts record: " + stgSiteContacts.getCustomerSiteContactsId(), logs);
                 GCustomerSiteContacts gCustomerSiteContacts = stgCustomerDAO.getGCustomerSiteContacts(businessUnit, stgSiteContacts.getCustomerNumber(), stgSiteContacts.getHostAddressId(), stgSiteContacts.getHostContactId());
                 Boolean newRecord = !(gCustomerSiteContacts.getGCustomerSiteContactsPk() > 0L);
-                if ("A".equals(gCustomerSiteContacts.getRStatus())) {
-                    if ("D".equals(stgSiteContacts.getTransType()) && !newRecord) {
+
+                    if ("D".equals(stgSiteContacts.getTransType())) {
                         gCustomerSiteContacts.setRStatus("I");
                     }
 
@@ -4124,7 +4135,7 @@ public class InterfaceToTipQaDataService {
                     stgSiteContacts.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSiteContacts);
                     stgCustomerDAO.saveCustomerSiteContacts(stgSiteContacts, false, logId, agentInfo, logs);
-                }
+
             }
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site Contacts", logs);
             response = true;
@@ -4385,6 +4396,7 @@ public class InterfaceToTipQaDataService {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
             List<StgRouting> stgRoutingList = stgRoutingDAO.getRoutingList(businessUnit);
+            SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
             for (StgRouting stgRouting : stgRoutingList) {
                 String errorMessage = null;
                 processRC = true;
@@ -4402,6 +4414,11 @@ public class InterfaceToTipQaDataService {
                         stgRouting.getMrpRouteRev(), stgRouting.getAlternate());
 
                 Boolean newRecord = !(gRouting.getGRouteCodePk() > 0L);
+
+                if(newRecord) {
+                    gRouting.setSupersedePrev("F");
+                    gRouting.setWorkOrder(snSetup.getSubstWorkOrder() != null ? snSetup.getSubstWorkOrder() : "N/A");
+                }
 
                 if ("A".equals(gRouting.getRStatus())) {
                     /** transType -
@@ -4538,7 +4555,7 @@ public class InterfaceToTipQaDataService {
                     if (deleteRO) {
                         // inactive RC with max rev
                         gRouting.setRStatus("I");
-                        gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, false);
+                        gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, !(gRouting.getGRouteCodePk() > 0L));
 
                         prevRouteRevision =  gRouting.getRouteRev();
                                                               
@@ -4588,6 +4605,7 @@ public class InterfaceToTipQaDataService {
 
             response = true;
         } catch (Exception e) {
+            e.printStackTrace();
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs, stackTrace);
@@ -6589,47 +6607,18 @@ public class InterfaceToTipQaDataService {
         }
         return response;
     }
-    
-    private GtCalRecord prepCalRecordData(StgGtCalRecord stgCalRecord, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
-        GtCalRecord gtCalRecord = new GtCalRecord();
-        applyOverwriteSettings(logId, agentInfo, stgCalRecord, gtCalRecord, true, new HashMap<>(), null);
-        gtCalRecord.setGtsn(0L);
-        return gtCalRecord;
-    }
-
-    private GtProcessInitDTO prepGtCalInit(){
-        GtProcessInitDTO gtProcessInitDTO = new GtProcessInitDTO();
-        gtProcessInitDTO.setCalType("C");
-        gtProcessInitDTO.setToolsType("I");
-        gtProcessInitDTO.setFromInterface(true);
-        return gtProcessInitDTO;
-    }
-    
-    private SaveUpdateGtProcessRequestDTO initializeCalRecordProcessDTO(StgGtCalRecord stgCalRecord, String businessUnit, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
-        SaveUpdateGtProcessRequestDTO agentCalItem = new SaveUpdateGtProcessRequestDTO();
-        agentCalItem.setProcessInit(prepGtCalInit());
-        agentCalItem.setGtCalRecord(prepCalRecordData(stgCalRecord, agentInfo, logId));
-        agentCalItem.setAssetNumber(stgCalRecord.getToolNum());
-        agentCalItem.setBusinessUnit(businessUnit);
-        agentCalItem.setIsInit(true);
-        return agentCalItem;
-    }
 
     private void processStgCalItem(StgGtCalRecord stgCalRecord, String businessUnit, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws IOException, SQLException {
         String errorMessage = "";
-        SaveUpdateGtProcessRequestDTO agentCalItem = initializeCalRecordProcessDTO(stgCalRecord, businessUnit, agentInfo, logId);
+        GtCalRecord gtCalRecord = new GtCalRecord();
         try {
             String validationResult = validateStgCalRecord(stgCalRecord, businessUnit);
             if(!"Success".equals(validationResult)){
                 errorMessage = processErrorInAgentOperation(validationResult, null, "processStgCalItem", agentInfo, logs, logId);
-                return;
-            }
-            GtProcessResponseDTO saveUpdateResponse = gageAndToolService.saveUpdateGtProcess(agentCalItem);
-            if(isNullorEmpty(saveUpdateResponse.getMessage())){
-                setAgentFieldsInGtCal(stgCalRecord, saveUpdateResponse.getGtCalRecord());
-            }
-            else{
-                errorMessage = processErrorInAgentOperation(PropertyUtil.getString(saveUpdateResponse.getMessage()), null, "processStgCalItem", agentInfo, logs, logId);
+            } else if ("A".equals(stgCalRecord.getTransType())) {
+                gtCalRecord = saveGtCalRecord(stgCalRecord, gtCalRecord, businessUnit);
+                errorMessage = processCalibrationSubAgents(stgCalRecord, businessUnit, agentInfo, logId, logs,
+                        gtCalRecord != null ? gtCalRecord.getGtsn() : 0L);
             }
         }
         catch(Exception e){
@@ -6652,11 +6641,81 @@ public class InterfaceToTipQaDataService {
         return "Success";
     }
 
-    private void setAgentFieldsInGtCal(StgGtCalRecord stgCalRecord, GtCalRecord gtCalRecord){
-        gtCalRecord.setHostLastImportDate(stgCalRecord.getHostLastImportDate());
-        gtCalRecord.setHostMrpType(stgCalRecord.getHostMrpType());
-        gtCalRecord.setHostOrganization(isNullorEmpty(stgCalRecord.getHostOrganization()) ? null : stgCalRecord.getHostOrganization());
-        gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord);
+    private GtCalRecord saveGtCalRecord(StgGtCalRecord stgCalRecord, GtCalRecord gtCalRecord, String businessUnit) throws SQLException {
+        copyProperties(stgCalRecord, gtCalRecord);
+        long calRecordMtsn = 0L;
+        if (!isNullorEmpty(stgCalRecord.getCalRecordMemoText())) {
+            calRecordMtsn = memosDAO.updateMemo("GT", stgCalRecord.getCalRecordMemoText(), businessUnit, 0L);
+        }
+        gtCalRecord.setCalRecordMtsn(calRecordMtsn);
+        long attachMentGrp = 0L;
+        if (!isNull(stgCalRecord.getFileAttachment())) {
+            String defaultAttachmentName = getDefaultFileName("GT", stgCalRecord.getToolNum(), businessUnit);
+            attachMentGrp = saveAttachment("GT", businessUnit,
+                    !isNullorEmpty(stgCalRecord.getAttachmentFileName()) ? stgCalRecord.getAttachmentFileName() : defaultAttachmentName,
+                    stgCalRecord.getFileAttachment(), EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        }
+        gtCalRecord.setAttachmentGrp(attachMentGrp);
+        long resultGtsn = gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord);
+        return gtCalRecordDAO.getGtCalRecord(businessUnit, resultGtsn);
+    }
+
+    private String processCalibrationSubAgents(StgGtCalRecord stgCalRecord, String businessUnit, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, long gtsn) throws IOException, SQLException {
+        String errorMessage = "";
+        try {
+            errorMessage += processCalResultForCalibrationAgent(stgGtCalResultDAO.getStgCalResultByCalRecord(businessUnit, stgCalRecord.getStgGtCalRecordId()), businessUnit, agentInfo, logId, logs, gtsn);
+            errorMessage += processCalStdUsedForCalibrationAgent(stgGtCalStdUsedDAO.getStgCalStdUsedByCalRecord(businessUnit, stgCalRecord.getStgGtCalRecordId()), agentInfo, logId, logs, gtsn);
+            gageAndToolService.updateGtMasterForCalibrationAgent(stgCalRecord, businessUnit, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), gtsn);
+        } catch (Exception e) {
+            errorMessage = e.getMessage();
+            processErrorInAgentOperation(e.getMessage(), e, "processCalibrationSubAgents", agentInfo, logs, logId);
+        }
+        return errorMessage;
+    }
+
+    private String processCalResultForCalibrationAgent(List<StgGtCalResult> stgGtCalResultList, String businessUnit, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, long gtsn) throws IOException, SQLException {
+        String errorMessage = "";
+        for (StgGtCalResult stgCalResult : stgGtCalResultList) {
+            try {
+                GtCalResult gtCalResult = new GtCalResult();
+                copyProperties(stgCalResult, gtCalResult);
+                gtCalResult.setCalResultMtsn(!isNullorEmpty(stgCalResult.getCalResultMemoText()) ? memosDAO.updateMemo("GT", stgCalResult.getCalResultMemoText(), businessUnit, 0L) : 0L);
+                gtCalResult.setGtsn(gtsn);
+                stgGtCalResultDAO.saveOrUpdate(gtCalResult);
+                GtCalResultHist gtCalResultHist = new GtCalResultHist();
+                copyProperties(gtCalResult, gtCalResultHist);
+                stgGtCalResultDAO.saveOrUpdate(gtCalResultHist);
+            } catch (Exception e) {
+                errorMessage += e.getMessage();
+                processErrorInAgentOperation(errorMessage, e, "processCalResultForCalibrationAgent", agentInfo, logs, logId);
+            } finally {
+                saveSetAgentProcessedRecordStatus(stgCalResult, isNullorEmpty(errorMessage), errorMessage);
+            }
+        }
+        return errorMessage;
+    }
+
+    private String processCalStdUsedForCalibrationAgent(List<StgGtCalStdUsed> stgGtCalStdUsedList, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, long gtsn) throws IOException, SQLException {
+        String errorMessage = "";
+        for (StgGtCalStdUsed stgCalStdUsed : stgGtCalStdUsedList) {
+            try {
+                GtCalStdUsed gtCalStdUsed = new GtCalStdUsed();
+                copyProperties(stgCalStdUsed, gtCalStdUsed);
+                gtCalStdUsed.setAutoLoad("T");
+                gtCalStdUsed.setAppliesToInspection("F");
+                gtCalStdUsed.setGtsn(gtsn);
+                stgGtCalStdUsedDAO.saveOrUpdate(gtCalStdUsed);
+                GtCalStdUsedHist gtCalStdUsedHist = new GtCalStdUsedHist();
+                copyProperties(gtCalStdUsed, gtCalStdUsedHist);
+                stgGtCalStdUsedDAO.saveOrUpdate(gtCalStdUsedHist);
+            } catch (Exception e) {
+                errorMessage += e.getMessage();
+                processErrorInAgentOperation(errorMessage, e, "processCalStdUsedForCalibrationAgent", agentInfo, logs, logId);
+            } finally {
+                saveSetAgentProcessedRecordStatus(stgCalStdUsed, isNullorEmpty(errorMessage), errorMessage);
+            }
+        }
+        return errorMessage;
     }
     
     private String processErrorInAgentOperation(String errorMessage, Exception e, String methodName, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId) {
@@ -7288,5 +7347,28 @@ public class InterfaceToTipQaDataService {
     private void saveSetAgentProcessedRecordStatus(StgBase processedStgRecord, boolean success, String errorMessage) throws SQLException {
         setAgentProcessedRecordStatus(processedStgRecord, success, errorMessage);
         businessUnitDAO.saveOrUpdate(processedStgRecord);
+    }
+
+    private long saveAttachment(String moduleType, String businessUnit, String fileName, byte[] attachment, String loginId) throws SQLException {
+        AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = new AttachmentUpdateRequestDTO();
+        attachmentUpdateRequestDTO.setUpdateKind(UpdateKind.Insert);
+        attachmentUpdateRequestDTO.setModuleType(moduleType);
+        attachmentUpdateRequestDTO.setFilename(fileName);
+        attachmentUpdateRequestDTO.setAttachment(attachment);
+        attachmentUpdateRequestDTO.setStoreFile("T");
+        attachmentUpdateRequestDTO.setStoreDoc("F");
+        attachmentUpdateRequestDTO.setBusinessUnit(businessUnit);
+        attachmentUpdateRequestDTO.setProprietary("F");
+        attachmentUpdateRequestDTO.setAtRev(0);
+        attachmentUpdateRequestDTO.setDocRev("1A");
+        attachmentUpdateRequestDTO.setDocViewed("F");
+        attachmentUpdateRequestDTO.setAtSn(0L);
+        attachmentUpdateRequestDTO.setLoginId(loginId);
+        AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
+        return responseDTO.getAttachmentGrp();
+    }
+
+    private String getDefaultFileName(String moduleName, String identifier, String businessUnit){
+        return moduleName + "_" + businessUnit + "_" + identifier + "_FileAttachment";
     }
 }

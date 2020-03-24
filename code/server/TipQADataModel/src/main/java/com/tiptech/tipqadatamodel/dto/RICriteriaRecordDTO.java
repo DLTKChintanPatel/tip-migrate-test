@@ -1,4 +1,4 @@
-// LINT_TAG C33052039EC9E33A444FA2A584C8A2DF511CEA7DAFF7F4D9F18D0A70F75B4209
+// LINT_TAG 2918117B9D8774852489DA321F225A4DC328F736A05089B478077F9CAA89D2CD
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -34,6 +34,7 @@ public class RICriteriaRecordDTO {
     private long resultAttachmentGrp;
     private String loginId; // ri_result
     private String faiResultTrace;
+    private long instAttachmentGrp;
     
     // misc tables
     private String componentPartDesc; // gItemMaster
@@ -620,6 +621,13 @@ public class RICriteriaRecordDTO {
     public String toString() {
         return "RICriteriaRecordDTO{" + "critCode=" + critCode + ", planCode=" + planCode + ", inspectionLevel=" + inspectionLevel + ", aql=" + aql + ", sampleSize=" + sampleSize + ", defectLocation=" + defectLocation + ", skillLevel=" + skillLevel + ", revisionDate=" + revisionDate + ", critSn=" + critSn + ", critRev=" + critRev + ", riResultPk=" + riResultPk + ", faiComplete=" + faiComplete + ", currentLevel=" + currentLevel + ", passQty=" + passQty + ", failQty=" + failQty + ", defectCode=" + defectCode + ", critType=" + critType + ", operationStatus=" + operationStatus + ", originatingBusinessUnit=" + originatingBusinessUnit + ", childNcsn=" + childNcsn + ", rejectQty=" + rejectQty + ", resultMtsn=" + resultMtsn + ", resultText=" + resultText + ", resultAttachmentGrp=" + resultAttachmentGrp + ", loginId=" + loginId + ", faiResultTrace=" + faiResultTrace + ", componentPartDesc=" + componentPartDesc + ", ncStatus=" + ncStatus + ", serialNum=" + serialNum + ", piece=" + piece + ", measure=" + measure + ", measurementType=" + measurementType + ", attribute=" + attribute + ", actionCode=" + actionCode + ", findingCode=" + findingCode + ", riNumResultPk=" + riNumResultPk + ", numCritType=" + numCritType + ", critDesc=" + critDesc + ", classification=" + classification + ", measurementReq=" + measurementReq + ", componentPartNumber=" + componentPartNumber + ", referenceLocation=" + referenceLocation + ", whoModified=" + whoModified + ", instMtsn=" + instMtsn + ", attachmentGrp=" + attachmentGrp + ", attachmentGrpTemplate=" + attachmentGrpTemplate + ", attachmentGrpViewable=" + attachmentGrpViewable + ", specMin=" + specMin + ", target=" + target + ", specMax=" + specMax + ", units2=" + units2 + ", minDecimalPrecision=" + minDecimalPrecision + ", preloadQtyType=" + preloadQtyType + ", numberRowsPerPiece=" + numberRowsPerPiece + ", toleranceType=" + toleranceType + ", spcCritSn=" + spcCritSn + ", hasBeenOverridden=" + hasBeenOverridden + ", overrideComments=" + overrideComments + ", overrideAttachmentGrp=" + overrideAttachmentGrp + ", whoApprovedOverride=" + whoApprovedOverride + '}';
     }
-    
 
+
+    public long getInstAttachmentGrp() {
+        return instAttachmentGrp;
+    }
+
+    public void setInstAttachmentGrp(long instAttachmentGrp) {
+        this.instAttachmentGrp = instAttachmentGrp;
+    }
 }

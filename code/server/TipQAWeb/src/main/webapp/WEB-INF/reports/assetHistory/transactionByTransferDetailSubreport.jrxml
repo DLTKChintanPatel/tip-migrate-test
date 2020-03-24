@@ -83,7 +83,7 @@
 				<textFieldExpression><![CDATA[$F{outQty}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
-				<reportElement x="292" y="5" width="56" height="23" uuid="9f9ffbef-d090-427a-9f1c-c04de3f2ccaf"/>
+				<reportElement x="290" y="5" width="59" height="23" uuid="9f9ffbef-d090-427a-9f1c-c04de3f2ccaf"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>

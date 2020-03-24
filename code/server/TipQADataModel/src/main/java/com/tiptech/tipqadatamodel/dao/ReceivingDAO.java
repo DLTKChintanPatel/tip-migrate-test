@@ -1,4 +1,4 @@
-// LINT_TAG 1F1F6AAE06A8725573BDD090DABC55E5563219EC66A789BA66546AA978440C8E
+// LINT_TAG 6F48DBFFB4460FD0A0D4D2503C353EAE57307C7B1EC829BF590778477EFF43D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -977,7 +977,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  " + riCommCritTable + ".PRELOAD_QTY_TYPE AS PRELOAD_QTY_TYPE2, \n");  // 65
         sql.append("  RI_CRITERIA.NUMBER_ROWS_PER_PIECE, \n");
         sql.append("  " + riCommCritTable + ".NUMBER_ROWS_PER_PIECE AS NUMBER_ROWS_PER_PIECE2, \n");
-        sql.append("  RES.INST_ATTACHMENT_GRP, \n");
+        sql.append("  RES.INST_ATTACHMENT_GRP, \n"); // 68
         sql.append("  RES.FAI_RESULT_TRACE, \n");
         sql.append("  RI_CRITERIA.TOLERANCE_TYPE, \n");   // 70
         sql.append("  " + riCommCritTable + ".TOLERANCE_TYPE AS TOLERANCE_TYPE2, \n");
@@ -1094,9 +1094,11 @@ public class ReceivingDAO extends BaseDAO {
                 if(StringUtils.isNotEmpty((String)item[63])) {
                     dto.setCritDesc((String)item[63]);
                 }
-                if(item[68] != null) {
-                    dto.setAttachmentGrp(((BigDecimal)item[68]).longValue());
-                }
+
+            }
+            // result instructions attachment group
+            if(item[68] != null) {
+                dto.setInstAttachmentGrp(((BigDecimal)item[68]).longValue());
             }
             dto.setFaiResultTrace((String)item[69]);
             if(item[72] != null) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7639883CFF5B7DE61DBF643DE608C8E92D024DF73A60116B2809129120172724
+// LINT_TAG 3802A5B976AB35439A86A26EC387ACAC5DFC47F03892E877330B69E57FE510F6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -17,7 +17,7 @@ public class RiGrpToAttach  extends DomainBase implements GrpToAttach {
      private long attachmentGrp;
      private long atSn;
      private long atRev;
-     private String rStatus;
+     private String RStatus;
      private String businessUnit;
 
     public RiGrpToAttach() {
@@ -28,7 +28,7 @@ public class RiGrpToAttach  extends DomainBase implements GrpToAttach {
        this.attachmentGrp = attachmentGrp;
        this.atSn = atSn;
        this.atRev = atRev;
-       this.rStatus = rStatus;
+       this.setRStatus(rStatus);
        this.businessUnit = businessUnit;
     }
    
@@ -65,11 +65,11 @@ public class RiGrpToAttach  extends DomainBase implements GrpToAttach {
         this.atRev = atRev;
     }
     public String getrStatus() {
-        return this.rStatus;
+        return this.getRStatus();
     }
     
     public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
+        this.setRStatus(rStatus);
     }
     public String getBusinessUnit() {
         return this.businessUnit;
@@ -79,9 +79,13 @@ public class RiGrpToAttach  extends DomainBase implements GrpToAttach {
         this.businessUnit = businessUnit;
     }
 
+    public String getRStatus() {
+        return RStatus;
+    }
 
-
-
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
 }
 
 

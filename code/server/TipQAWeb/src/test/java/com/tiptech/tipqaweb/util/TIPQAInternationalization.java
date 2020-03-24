@@ -1,4 +1,4 @@
-// LINT_TAG 1AD16BDDDCF151E36DF0BBB2CCFA01EB04BF36F0CFF97A20B5E9063896EF38A4
+// LINT_TAG DF71E0AB39FB06226CFC945A8124D55FC99FDC0EEC19828C3DC6592134D467A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,16 +6,18 @@
  */
 package com.tiptech.tipqaweb.util;
 
+import com.google.cloud.translate.Translate;
+import com.google.cloud.translate.Translate.TranslateOption;
+import com.google.cloud.translate.TranslateOptions;
+import com.google.cloud.translate.Translation;
+
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Properties;
+
 // Imports the Google Cloud client library
-import com.google.cloud.translate.Translate;
-import com.google.cloud.translate.Translate.TranslateOption;
-import com.google.cloud.translate.TranslateOptions;
-import com.google.cloud.translate.Translation;
 
 public class TIPQAInternationalization {
     
@@ -29,7 +31,7 @@ public class TIPQAInternationalization {
         Note: These are only special character used in language file while writing this document.
      */
     public static void main(String[] args) {
-        String rootFolderPath = "C:/Work/Git/TIPQAWeb/server/TipQABase/TipQAWeb/src/main/webapp/WEB-INF/lang/";
+        String rootFolderPath = "C:/Work/Git/TIPQAWebGDOTS/server/TipQABase/TipQAWeb/src/main/webapp/WEB-INF/lang/";
         String english_i18N_file = rootFolderPath + "language.properties.en_US";
         String english_i18N_reorderedFile = rootFolderPath + "language.properties_Sorted.en_US";
 
@@ -40,7 +42,7 @@ public class TIPQAInternationalization {
         String japanese_i18N_file = rootFolderPath + "language.properties_Updated.ja_JP";
         String korean_i18N_file = rootFolderPath + "language.properties_Updated.ko_KR";
 
-        
+        String canadianFrench_i18N_file = rootFolderPath + "language.properties_Updated.fr-CA";
         try {
             FileReader reader = new FileReader(english_i18N_file);
             Properties english = new Properties();
@@ -68,7 +70,7 @@ public class TIPQAInternationalization {
             badEnglishProperties.store(badPropertywriter, english_i18N_file+".bad");
             if(!badEnglishProperties.isEmpty()) {
                 System.err.println("The property keys are not up to standard. Please review the file with .bad extension for details");
-                System.exit(-1);
+                //System.exit(-1);
             }
             /**
              * Logic to find which keys are not UPPER CASE by Standard - ENDS
@@ -86,8 +88,11 @@ public class TIPQAInternationalization {
             Properties koreanProperties = new Properties();
             FileWriter koreanWriter = new FileWriter(korean_i18N_file);
 
-            
-            Translate translate = TranslateOptions.newBuilder().setApiKey("AIzaSyCN-f0A7AC_L6avOKkIRYIiZz-b16YHh0Y").build().getService();
+            Properties canadianFrenchProperties = new Properties();
+            FileWriter canadianFrenchWriter = new FileWriter(canadianFrench_i18N_file);
+
+            //System.getenv().put("Key", "AIzaSyBwY3HQGLSa60R1TVJQSe_B2Dbz317mtM8");
+            Translate translate = TranslateOptions.newBuilder().setApiKey("AIzaSyBwY3HQGLSa60R1TVJQSe_B2Dbz317mtM8").build().getService();
             //API_KEY = AIzaSyCN-f0A7AC_L6avOKkIRYIiZz-b16YHh0Y;
             Iterator iter = english.entrySet().iterator();
 
@@ -109,6 +114,9 @@ public class TIPQAInternationalization {
                 
                 Translation koreanTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("ko"));
                 koreanProperties.setProperty(pair.getKey(), koreanTranslation.getTranslatedText());
+
+                Translation canadianFrenchTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("fr-CA"));
+                canadianFrenchProperties.setProperty(pair.getKey(), canadianFrenchTranslation.getTranslatedText());
             }
 
             spanishProperties.store(spanishWriter, spanish_i18N_file);
@@ -116,6 +124,7 @@ public class TIPQAInternationalization {
             chineseProperties.store(chineseWriter, chinese_i18N_file);
             japaneseProperties.store(japaneseWriter, japanese_i18N_file);
             koreanProperties.store(koreanWriter, korean_i18N_file);
+            canadianFrenchProperties.store(canadianFrenchWriter, canadianFrench_i18N_file);
         } catch (Exception e) {
             e.printStackTrace();
         }
