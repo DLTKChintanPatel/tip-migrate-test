@@ -1,4 +1,4 @@
-// LINT_TAG 631C860976D2EB6B1921501EEC2B71C64A35E87115E3FBF5AAF66A4BAE538EAE
+// LINT_TAG 6FECDA7022A9C0CB998BE6C449EF17C18EDD95575575994BBA08895CC7D117FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4778,7 +4778,7 @@ public class GageAndToolService {
         gtMaster.setEscCalibLoginid(null);
         gtMaster.setCertificateNum(stgGtCalRecord.getCertificateNum());
         gtMaster.setLastCalDate(stgGtCalRecord.getDateModified());
-        gtMaster.setLastCalBy(stgGtCalRecord.getEndLoginid());
+        gtMaster.setLastCalBy(isNull(stgGtCalRecord.getEndLoginid()) ? stgGtCalRecord.getEndLoginid() : EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         gtMaster.setEscCalibDate(stgGtCalRecord.getNextCalDate());
         gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
         gtMaster.setCalGtsn(gtsn);
