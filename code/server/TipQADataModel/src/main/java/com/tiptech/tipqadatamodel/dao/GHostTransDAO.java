@@ -4,10 +4,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -22,6 +18,9 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 @Repository(value = "gHostTransDAO")
 public class GHostTransDAO extends BaseDAO{
@@ -85,7 +84,7 @@ public class GHostTransDAO extends BaseDAO{
         sql.append("SELECT * \n");
         sql.append("FROM G_HOST_TRANS \n");
         sql.append("WHERE \n");
-        sql.append("    MODULE_CODE = 'SFE' \n");
+        sql.append("    MODULE_CODE = 'TCM' \n");
         sql.append("    AND OP_CONTROL_MANUFACTURING = 'T' \n");
         sql.append("    AND BUSINESS_UNIT = :businessUnit \n");
         sql.append("    AND TRANSTAT = 'R' \n");
