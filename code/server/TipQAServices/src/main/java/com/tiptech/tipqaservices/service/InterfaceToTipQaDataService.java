@@ -1,4 +1,4 @@
-// LINT_TAG 4D15104822A3F4754E74161ECB68CF2EEB1634404AB938E18472F0516AE113C0
+// LINT_TAG 7A26EDEAAF0754A385B7A34DBE07895D663EA4E2B87730327E89E8BE1E40A11A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7341,7 +7341,7 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Gage record: " + stgGtMaster.getToolNum(), logs);
                 processStgGageItem(stgGtMaster, businessUnit, agentInfo, logId, logs);
-}
+            }
             response = processGtTstStation(businessUnit, agentInfo, logId, logs);
 
         } catch (Exception e) {

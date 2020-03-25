@@ -1,4 +1,4 @@
-// LINT_TAG 4ED4CEB968A481D01084F8500F1D6B7603505FDA91C74F809F12B3BA17EC85F7
+// LINT_TAG 9E79A26DFF8B373C145C86D18C0D44A1A161BA31F852636455EA2E486B20F576
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -957,12 +957,8 @@ public class InspectionService {
         }
         
         IpRecord ipRec = new IpRecord();
-        List<String> ignore = new ArrayList<>();
-        ignore.add( "ipRecordPk" );
-        ignore.add( "ipsn" );
-        String[] ignoreArray = new String[ignore.size()];
-        ignoreArray = ignore.toArray( ignoreArray );
-        
+        String[] ignoreArray = { "ipRecordPk", "ipsn" };
+
         copyProperties( reqRec, ipRec, ignoreArray );
         
         if ( ipRec.getPartGroup() == null || ipRec.getCommRefNum() == null ) {
@@ -1237,7 +1233,14 @@ public class InspectionService {
             ipResult.setRevision( 1 );
             ipResult.setLoginId( dto.getLoginID() );
             ipResult.setRevisionDate( null );
-            ipResult.setInstAttachmentGrp( dto.getAttachmentGrp() );
+            long oldGrp = dto.getAttachmentGrp();
+            if ( oldGrp > 0) {
+                // casing of "Ip" required for CriteriaBuilder
+                long newGrp = attachmentsDAO.instantiateAttachments("Ip", dto.getBusinessUnit(), oldGrp);
+                ipResult.setInstAttachmentGrp(newGrp);
+            } else {
+                ipResult.setInstAttachmentGrp(0L);
+            }
             ipResult.setResultAttachmentGrp( 0L );
             ipResult.setRejectQty( BigDecimal.ZERO );
             ipResult.setFaiComplete( "F" );
@@ -3175,7 +3178,15 @@ public class InspectionService {
         ipResult.setLoginId( crit.getWhoModified() );
         ipResult.setSampleSize(sampleSize);
         ipResult.setRevisionDate( utilDAO.getDBCurrentDate(session) );
-        
+        long oldGrp = crit.getAttachmentGrp();
+        if (oldGrp > 0) {
+            // casing of "Ip" required for CriteriaBuilder
+            long newGrp = attachmentsDAO.instantiateAttachments("Ip", ipResult.getBusinessUnit(), oldGrp);
+            ipResult.setInstAttachmentGrp(newGrp);
+        } else {
+            ipResult.setInstAttachmentGrp(0L);
+        }
+
         inspectionDAO.saveIpResult( session, ipResult );
         
         List<String> serials = new ArrayList();
