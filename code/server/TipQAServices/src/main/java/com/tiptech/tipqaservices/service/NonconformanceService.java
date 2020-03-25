@@ -5858,7 +5858,7 @@ public class NonconformanceService {
                 }  
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 //nonconform.setNcWhoResp(req.getApprGroup());
-                this.updateNc(nonconform, "", true, "REASSIGN", "", true);
+                this.updateNc(nonconform, "", true, "REASSIGN", "", false);
             }else if(!isNullorEmpty(req.getApprGroup())) {
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 nonconform.setNcWhoResp(req.getApprGroup());

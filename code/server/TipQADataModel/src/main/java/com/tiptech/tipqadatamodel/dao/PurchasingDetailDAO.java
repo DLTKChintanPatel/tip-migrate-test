@@ -1191,7 +1191,7 @@ public class PurchasingDetailDAO extends BaseDAO {
 //        }
 
         if (!isNull(faiIncomplete)) {
-            sql.append(" AND RIC.CRIT_CODE IN (:faiIncomplete) \n");
+            sql.append(" AND COMM.CRIT_CODE IN (:faiIncomplete) \n");
         }
 
 
