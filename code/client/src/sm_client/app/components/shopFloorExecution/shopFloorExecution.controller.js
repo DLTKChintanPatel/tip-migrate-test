@@ -1046,7 +1046,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.stepsToColor = [];
 
         self.domain.disableWOButtons = this.hasViewOnlyAccess() || (rowData && rowData.planApprovalStatus != null &&
-            rowData.planApprovalStatus != 'APPROVED');
+            rowData.planApprovalStatus != 'APPROVED') || self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED';
         if (rowData) {
             let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
             let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self, fromNotification);
@@ -1205,24 +1205,29 @@ class ShopFloorExecutionController extends ComponentController {
                     self.scope.$broadcast('LOAD_OPERATIONS');
                     $log.info("broadcast LOAD_OPERATIONS");
                     self.domain.operationListModifiedNotApproved = data.data.operationListModifiedNotApproved;
-                    if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
-                        self.domain.stepsToColor = data.data.operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
+                    if ((data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) || selectedWorkOrderData.planApprovalStatus != 'APPROVED') {
+                        if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
+                            self.domain.stepsToColor = data.data.operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
+                        }
                         if (fromNotification) {
                             let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
                             dataGrid.refresh();
                             dataGrid = getGridInstance(this.domain.opGridController);
                             dataGrid.refresh();
                         } else {
-                            let message = "";
-                            data.data.operationListModifiedNotApproved.forEach(row => {
-                                let rowMessage = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE;
-                                rowMessage = rowMessage.replace('%step%', row.operationStep);
-                                rowMessage = rowMessage.replace('%wo%', selectedWorkOrderData.workOrder);
-                                rowMessage = rowMessage.replace('%loginid%', row.loginId);
-                                rowMessage = rowMessage.replace('%fname%', row.firstName);
-                                rowMessage = rowMessage.replace('%lname%', row.lastName);
-                                message += rowMessage + "\n\n";
-                            });
+                            let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
+                            message = message.replace('%wo%', selectedWorkOrderData.workOrder);
+                            if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
+                                data.data.operationListModifiedNotApproved.forEach(row => {
+                                    let rowMessage = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE;
+                                    rowMessage = rowMessage.replace('%step%', row.operationStep);
+                                    rowMessage = rowMessage.replace('%wo%', selectedWorkOrderData.workOrder);
+                                    rowMessage = rowMessage.replace('%loginid%', row.loginId);
+                                    rowMessage = rowMessage.replace('%fname%', row.firstName);
+                                    rowMessage = rowMessage.replace('%lname%', row.lastName);
+                                    message += rowMessage + "\n\n";
+                                });
+                            }
                             this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     }
