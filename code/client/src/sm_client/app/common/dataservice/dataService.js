@@ -1,4 +1,4 @@
-// LINT_TAG DBDB4CE9DFA992DD53B1864895FA37F2CA4D8EAFD41E1CC80ED567B3576BD484
+// LINT_TAG 19543BE432E19431732123ABDA42F5BA85C0070804B399AD236CF6F86941ED05
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -498,6 +498,38 @@ class DataService {
         //return the promise
         return promise;
     */
+    }
+
+    uploadFileMultipart(api, file, hideLoadPanel) {
+        const url = this.API_BASE_URL + api;
+        this.updateLoggedInUsers("ServiceCall");
+
+        let ms = new Date().getTime();
+        $log.info('DataService::uploadFileMultipart Url and parameters: ', [ url ]);
+
+        this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
+
+        let formData = new FormData();
+        formData.append('file', file);
+        return HTTP.get(this)({
+            "url":     this.API_BASE_URL + api,
+            "headers": { "Content-Type": undefined },
+            "data":    formData,
+            "method":  "POST"
+        }).then(data => {
+            $log.info('DataService::uploadFileMultipart Url and ms: ', [ url, new Date().getTime() - ms ]);
+            this.updateReponses(hideLoadPanel);
+            return data;
+        }, response => {
+            $log.error('Server Request Error: ', response);
+            $log.info('response: ', response.statusText);
+            if (response.status == 401 || response.statusText == 'Unauthorized') {
+                $('#loggedoutMessage').modal('show'); //Modal will redirect user to home.html
+            }
+            this.updateReponses(hideLoadPanel);
+            return Q.get(this).reject(response);
+        });
     }
 
     //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
@@ -8560,6 +8592,10 @@ class DataService {
 
     getAllGtPwadminList(params) {
         return this.doPut('/getAllGtPwadminList', params);
+    }
+
+    uploadDmDocumentFileAndGetUploadedFileInfo(file) {
+        return this.uploadFileMultipart('/dm/uploadDmDocument', file);
     }
 
     static factory($q, $http, restService) {

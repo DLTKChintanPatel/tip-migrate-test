@@ -1,4 +1,4 @@
-// LINT_TAG 8F46950C14C218D139BF3C0941DDAF9A2E9BEBEA6628479C522BDEDD9939C1E5
+// LINT_TAG E7227A397BE3BDCCF5744B5BFC940CF42F0F436ACA190DE847D1F8A89C3A6A34
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -673,38 +673,55 @@ class DmParentDocumentController extends dmEvaluationController {
         params.dmDocumentToKeywordList = this.dmDocumentToKeywordList ? this.dmDocumentToKeywordList : [];
         params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated ? this.domain.dmData.dmRecord.keywordsUpdated : false;
         params.dropAutoLink = this.dropAutoLink;
-        if (this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
-            params.createAttach = this.domain.dmData.attachedDocuments[0];
-            params.filename = this.domain.dmData.attachedDocuments[0].filename;
-        }
+
         if (params.dmsn == "") {
             params.dmsn = 0;
         }
         params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
         if (this.validateFields()) {
-            this.dataService.saveOrUpdateDmDocument(params).then(data => {
-                if (data.data.message && data.data.message != "AUTO_PROCESS") {
-                    this.handleValidationErrors(data.data.message);
-                } else if (data.data.dmDocument) {
-                    if (!this.domain.dmData.dmRecord.dmsn) {
-                        this.domain.dmResults.push(data.data.dmDocument);
-                        this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
-                        this.domain.selectedListRow = data.data.dmDocument;
+            let uploadPromise = Promise.resolve(true);
+            if (params.dmsn == 0 && this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
+                uploadPromise = this.uploadMultipleFilesAndGetAttachObjectWithDmrsn(this.domain.dmData.attachedDocuments.slice(0, 1)).then(({ uploadedAttachmentList, errorUploadingFiles }) => {
+                    if (uploadedAttachmentList && uploadedAttachmentList.length) {
+                        this.domain.dmData.attachedDocuments = uploadedAttachmentList;
+                        params.uploadedAttachment = this.domain.dmData.attachedDocuments[0];
+                        params.filename = this.domain.dmData.attachedDocuments[0].filename;
+                        return true;
+                    } else {
+                        return false;
                     }
-                    this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord,
-                        data.data.dmDocument);
-                    this.dmDocumentToKeywordList = data.data.dmDocumentToKeywordList;
-                    //Original copy for use
-                    this.domain.dmData.keyword = angular.copy(this.dmDocumentToKeywordList);
-                    this.domain.createNewDisable = false;
-                    this.domain.deleteDisable = false;
-                    this.domain.saveDataDisable = true;
-                    this.dropAutoLink = false;
-                    this.domain.makeDmCopy();
-                    this.saveCustomElementsData();
-                    if (data.data.message && data.data.message === "AUTO_PROCESS") {
-                        this.scope.$emit("PROCESS_DM", "PROCESS_DM");
-                    }
+                });
+            }
+            uploadPromise.then(uploadSuccessful => {
+                if (uploadSuccessful) {
+                    this.dataService.saveOrUpdateDmDocument(params).then(data => {
+                        if (data.data.message && data.data.message != "AUTO_PROCESS") {
+                            this.handleValidationErrors(data.data.message);
+                        } else if (data.data.dmDocument) {
+                            if (!this.domain.dmData.dmRecord.dmsn) {
+                                this.domain.dmResults.push(data.data.dmDocument);
+                                this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
+                                this.domain.selectedListRow = data.data.dmDocument;
+                            }
+                            this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord,
+                                data.data.dmDocument);
+                            this.dmDocumentToKeywordList = data.data.dmDocumentToKeywordList;
+                            //Original copy for use
+                            this.domain.dmData.keyword = angular.copy(this.dmDocumentToKeywordList);
+                            this.domain.createNewDisable = false;
+                            this.domain.deleteDisable = false;
+                            this.domain.saveDataDisable = true;
+                            this.dropAutoLink = false;
+                            // TODO: shouldn't we clean this.domain.dmData.attachments?
+                            this.domain.makeDmCopy();
+                            this.saveCustomElementsData();
+                            if (data.data.message && data.data.message === "AUTO_PROCESS") {
+                                this.scope.$emit("PROCESS_DM", "PROCESS_DM");
+                            }
+                        }
+                    });
+                } else {
+                    //TODO: show warn
                 }
             });
         }
