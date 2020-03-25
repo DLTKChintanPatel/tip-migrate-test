@@ -1,4 +1,4 @@
-// LINT_TAG F0B1A1553DA69EBBF72F11EC87090B43C97604E8A36DEA237164EE6020CCC336
+// LINT_TAG 47C538CFE3A0EF9592675DE2BAE1AF34469155755FF5C22F885959670E47C64B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3700,6 +3700,7 @@ class ShopFloorExecutionController extends ComponentController {
             "serializedWorkOrder":    (serialNumberList && serialNumberList.length > 0) ? true : false,
             "serialNumbers":          serialNumberList ? serialNumberList : [],
             "customElementsData":     this.customElementsDataFromDb,
+            "routeRev":               this.domain.selectedWorkOrderData.routeRev,
             "planNumber":             this.domain.selectedWorkOrderData.planNumber,
             "planRevision":           this.domain.selectedWorkOrderData.planRevision,
             "batchNumber":            !completeAll ? (!this.objectIsEmpty(this.currentSelectedBatch) && !this.isNullOrEmpty (this.currentSelectedBatch.batchNumber)) ? this.currentSelectedBatch.batchNumber : null : null
