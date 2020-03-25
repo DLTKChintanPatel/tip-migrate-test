@@ -395,13 +395,13 @@
                         <input type="text" ng-model="vm.popup75ObjHeader.ncsn" class="form-control" readonly>
                     </div>
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].REVISED_BY}}</label>                    
+                        <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>                    
                     </div>
                     <div class="col-sm-2">
                         <input type="text" ng-model="vm.popup75ObjHeader.whoModified" class="form-control" readonly>
                     </div>
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].DATE_REVISED}}</label>                    
+                        <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>                    
                     </div>
                     <div class="col-sm-2">
                         <input type="text" ng-model="vm.popup75ObjHeader.dateModified" class="form-control" readonly>
@@ -437,7 +437,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vm.vari[0].PART_CRITICALITY_CODE}}</label>                    
+                                    <label ng-mouseenter="vm.openHelpInfo('Part_Criticality', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input type="text" ng-model="vm.popup75Obj.partCriticalityCode" class="form-control" readonly>
