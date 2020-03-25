@@ -22,6 +22,7 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     private boolean serializedWorkOrder;
     private List<String> serialNumbers;
     private List<SnCustomData> customElementsData;
+    private long routeRev;
     private long planNumber;
     private long planRevision;
     private String batchNumber;
@@ -101,5 +102,12 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     public void setBatchNumber(String batchNumber) {
         this.batchNumber = batchNumber;
     }
-    
+
+    public long getRouteRev() {
+        return routeRev;
+    }
+
+    public void setRouteRev(long routeRev) {
+        this.routeRev = routeRev;
+    }
 }
