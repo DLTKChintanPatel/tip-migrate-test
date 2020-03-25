@@ -4570,26 +4570,33 @@ public class InterfaceToTipQaDataService {
                         }
                     }
                     if (deleteRO) {
-                        // inactive RC with max rev
-                        gRouting.setRStatus("I");
-                        gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, !(gRouting.getGRouteCodePk() > 0L));
-
-                        prevRouteRevision =  gRouting.getRouteRev();
-                                                              
-                        // insert new RC record with max rev + 1
-                        gRouting.setRouteRev(gRouting.getRouteRev()+ 1);
-                        newRouteRevision = gRouting.getRouteRev();
-                        isRouteRevisionChanged = true;
-                        gRouting.setRStatus("A");
                         Boolean saveResult = true;
-                        try {
-                            gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, true);
-                        } catch (Exception ex) {
-                            saveResult = false;
-                            errorMessage = ex.getMessage();
-                            logger.error(ex);
-                        }
 
+                        if(!newRecord) {
+                            // inactive RC with max rev
+                            gRouting.setRStatus("I");
+                            gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, false);
+
+                            prevRouteRevision = gRouting.getRouteRev();
+
+                            // insert new RC record with max rev + 1
+                            gRouting.setRouteRev(gRouting.getRouteRev() + 1);
+                            newRouteRevision = gRouting.getRouteRev();
+                            isRouteRevisionChanged = true;
+                            gRouting.setRStatus("A");
+                            try {
+                                gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, true);
+                            } catch (Exception ex) {
+                                saveResult = false;
+                                errorMessage = ex.getMessage();
+                                logger.error(ex);
+                            }
+                        } else {
+                            /**
+                             * Received a deleted record from Interface but it does not exist in TIP.
+                             * Hence we ignore the record.
+                             */
+                        }
 
                         stgRouting.setrStatus(saveResult ? "C" : "E");
                         ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgRouting);
