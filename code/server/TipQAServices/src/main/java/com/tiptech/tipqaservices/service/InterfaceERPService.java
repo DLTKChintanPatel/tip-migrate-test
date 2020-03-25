@@ -1,4 +1,4 @@
-// LINT_TAG 7FF190C8133EF572199053FE294F617CFC0808B316F9EE3531EF6D2E110D4574
+// LINT_TAG 70B4FD913A55F92128F8760A33726ECCF0719C74441A0354D6F6CF256B9658A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -276,6 +276,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
 
         } catch (Exception e) {
+            logger.error("InterfaceERPService.processAgent Exception ", e);
             String stackTraceMessage = "";
             stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(e);           
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -437,7 +438,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceERPService.purgeInterfaceRecords Exception: " + e.getMessage());
-            logger.error(e);
+            logger.error("InterfaceERPService.purgeInterfaceRecords Exception ", e);
         }
     }
 

@@ -97,7 +97,7 @@ public class StgRoutingDAO {
             routing.setRStatus("A");
             routing.setPlanNumber(0L);
             routing.setPlanRevision(0L);
-            routing.setRouteType("P");
+            routing.setRouteType("S");
             routing.setRouteReleased("T");
         }
         return routing;

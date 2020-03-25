@@ -3042,7 +3042,7 @@ public class ShopFloorService {
                     GOperation gOpCode = operationDAO.getOperation(tempObj.getOperationCode(), tempObj.getPlanNumber(), tempObj.getPlanRevision(), businessUnitList);
                     OperationCodeFailedDTO operationCodeFailedRec = new OperationCodeFailedDTO();
                     operationCodeFailedRec.setOperationCode(woOpStepRelList.get(i).getOperationCode());
-                    operationCodeFailedRec.setOperationCodeDesc(gOpCode.getOperationDesc());
+                    operationCodeFailedRec.setOperationCodeDesc((gOpCode != null) ? gOpCode.getOperationDesc(): null);
                     operationCodeFailedRec.setStepOrder(woOpStepRelList.get(i).getStepOrder());
                     operationCodeFailedRec.setStepOrderDesc(woOpStepRelList.get(i).getStepOrderDesc());
                     operationCodeFailedRec.setSerialList(serialNumberList);
