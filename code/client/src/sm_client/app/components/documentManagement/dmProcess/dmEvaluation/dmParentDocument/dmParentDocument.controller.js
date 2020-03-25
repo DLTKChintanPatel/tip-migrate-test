@@ -1,4 +1,4 @@
-// LINT_TAG E7227A397BE3BDCCF5744B5BFC940CF42F0F436ACA190DE847D1F8A89C3A6A34
+// LINT_TAG 6D434B271F99115F3D34328B93E5CB8BF0F1D8D60E4166F7B6DB1784CB40F13F
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -688,6 +688,7 @@ class DmParentDocumentController extends dmEvaluationController {
                         params.filename = this.domain.dmData.attachedDocuments[0].filename;
                         return true;
                     } else {
+                        this.showUploadErrorMessage(errorUploadingFiles);
                         return false;
                     }
                 });

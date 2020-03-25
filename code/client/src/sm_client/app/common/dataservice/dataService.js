@@ -1,4 +1,4 @@
-// LINT_TAG 19543BE432E19431732123ABDA42F5BA85C0070804B399AD236CF6F86941ED05
+// LINT_TAG EF76EEBDECD93DBE25A177000C5641D30CBDB582D11EEDD4A8DD74B72CD3CA93
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -500,7 +500,7 @@ class DataService {
     */
     }
 
-    uploadFileMultipart(api, file, hideLoadPanel) {
+    uploadFileMultipart(api, file, additionalFormAttributes, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         this.updateLoggedInUsers("ServiceCall");
 
@@ -511,7 +511,17 @@ class DataService {
         this.detectNewUserLogin();
 
         let formData = new FormData();
+        let ignoredFields = [ 'file' ];
         formData.append('file', file);
+
+        if (additionalFormAttributes &&  Object.keys(additionalFormAttributes).length) {
+            for (let key in additionalFormAttributes) {
+                if (ignoredFields.indexOf(key) == -1) {
+                    formData.append(key, additionalFormAttributes[key]);
+                }
+            }
+        }
+
         return HTTP.get(this)({
             "url":     this.API_BASE_URL + api,
             "headers": { "Content-Type": undefined },
@@ -8594,8 +8604,8 @@ class DataService {
         return this.doPut('/getAllGtPwadminList', params);
     }
 
-    uploadDmDocumentFileAndGetUploadedFileInfo(file) {
-        return this.uploadFileMultipart('/dm/uploadDmDocument', file);
+    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P') {
+        return this.uploadFileMultipart('/dm/uploadDmDocument', file, { documentStoredAs });
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 30EBF50D0F8770864D8B8B577CD92B19F33FC4F6A4A697B503B471DEF165CCDE
+// LINT_TAG BAD9D209047B27DB1472BB613DD9E5729A16EB2FB774D8FCD9F92327D2526A6E
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -516,8 +516,8 @@ class dmProcessController extends ComponentController {
         return promise;
     }
 
-    uploadDmDocumentFileAndGetUploadedFileInfo(file) {
-        return this.dataService.uploadDmDocumentFileAndGetUploadedFileInfo(file).then(res => res.data);
+    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P') {
+        return this.dataService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs).then(res => res.data);
     }
 
     validateDocument() {
@@ -649,6 +649,8 @@ class dmProcessController extends ComponentController {
                         }
                     }
                 });
+            } else {
+                this.showUploadErrorMessage(errorUploadingFiles);
             }
         });
     }
@@ -669,6 +671,7 @@ class dmProcessController extends ComponentController {
                         params.filename = this.attachedDocuments[0].filename;
                         return true;
                     } else {
+                        this.showUploadErrorMessage(errorUploadingFiles);
                         return false;
                     }
                 });
@@ -1808,6 +1811,11 @@ class dmProcessController extends ComponentController {
     showWarningMessage(messageKey) {
         this.warningMessage = this.getVariMessage(messageKey);
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    showUploadErrorMessage(errorUploadingFiles) {
+        let message = this.getVariMessage("ERROR_UPLOADING_FILES");
+        this.showWarningMessage(message);
     }
 }
 
