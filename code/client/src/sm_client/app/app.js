@@ -113,6 +113,10 @@ let appModule = angular.module( 'app', [
                 scope.$on('$destroy', function() {
                     elm.off('keyup', updateViewValue);
                 });
+                elm.on('mouseup', updateViewValue);
+                scope.$on('$destroy', function() {
+                    elm.off('mouseup', updateViewValue);
+                });
                 ngModel.$render = function() {
                     elm.html(ngModel.$viewValue);
                 };
