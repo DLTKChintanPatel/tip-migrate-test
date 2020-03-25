@@ -1,4 +1,4 @@
-// LINT_TAG D60BD3E338AAC732455B929CC52B1343E4FD92D9FD0076DB770AE69D5795CF1B
+// LINT_TAG E53544C0DAD5D9D66AE9061102B72195EB537C1F19025D9DB2C53C1C9ED14D7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -905,8 +905,7 @@ public class GageAndToolService {
             gtIntervalResult.setRStatus("I");
             session.saveOrUpdate(gtIntervalResult);
         }
-        
-        
+
         gtIntervalResultCpy.setIntervalsQtyToDate(request.getCurrentInterval());
         gtIntervalResultCpy.setRStatus("A");
         gtIntervalResultCpy.setWhoModified(userInfo.getLoginId());
@@ -923,17 +922,16 @@ public class GageAndToolService {
             pm.setIntervalsQtyToDate(request.getCurrentInterval());
             pm.setDateModified(currentDbDate);
             pm.setWhoModified(userInfo.getLoginId());
-            if(!isNull(pm.getPmIntervalsDue()) && !isNull(request.getCurrentInterval())) {
-                if(pm.getPmIntervalsDue().compareTo(request.getCurrentInterval()) <= 0) {
-                    pm.setPmDueDate(currentDbDate);
-                    if (!isNull(gtIntervalResultCpy.getIntervalFrequency())) {
-                        BigDecimal current = pm.getPmIntervalsDue();
-                        while (current.add(gtIntervalResultCpy.getIntervalFrequency()).compareTo(request.getCurrentInterval()) < 0) {
-                            current = current.add(gtIntervalResultCpy.getIntervalFrequency());
-                        }
-                        pm.setPmLastIntervalCompleted(current);
-                        pm.setPmIntervalsDue(current.add(gtIntervalResultCpy.getIntervalFrequency()));
+            if(!isNull(pm.getPmIntervalsDue()) && !isNull(request.getCurrentInterval()) &&
+                    (pm.getPmIntervalsDue().compareTo(request.getCurrentInterval()) <= 0)) {
+                pm.setPmDueDate(currentDbDate);
+                if (!isNull(gtIntervalResultCpy.getIntervalFrequency())) {
+                    BigDecimal current = pm.getPmIntervalsDue();
+                    while (current.add(gtIntervalResultCpy.getIntervalFrequency()).compareTo(request.getCurrentInterval()) < 0) {
+                        current = current.add(gtIntervalResultCpy.getIntervalFrequency());
                     }
+                    pm.setPmLastIntervalCompleted(current);
+                    pm.setPmIntervalsDue(current.add(gtIntervalResultCpy.getIntervalFrequency()));
                 }
             } else if (isNull(pm.getPmIntervalsDue())) {
                 pm.setPmIntervalsDue(BigDecimal.ZERO);
@@ -3039,7 +3037,9 @@ public class GageAndToolService {
             else{
                 this.calculateNextPmDueDateWhenCompleting(record, gtType, today);
             }
-            record.setPmIntervalsDue(record.getPmIntervalsDue() != null ? (record.getPmIntervalFrequency() != null ? record.getPmIntervalsDue().add(record.getPmIntervalFrequency()) : record.getPmIntervalsDue()) : record.getPmIntervalFrequency() != null ? record.getPmIntervalFrequency(): null);
+            if (!"Interval".equals(record.getPmType())) {
+                record.setPmIntervalsDue(record.getPmIntervalsDue() != null ? (record.getPmIntervalFrequency() != null ? record.getPmIntervalsDue().add(record.getPmIntervalFrequency()) : record.getPmIntervalsDue()) : record.getPmIntervalFrequency() != null ? record.getPmIntervalFrequency() : null);
+            }
             record.setPmLastIntervalCompleted(record.getIntervalsQtyToDate() != null ? record.getIntervalsQtyToDate() : null);
             record.setLastPmDate(today);
             record.setCertificateNum(gtCalRecordFromReq.getCertificateNum());
