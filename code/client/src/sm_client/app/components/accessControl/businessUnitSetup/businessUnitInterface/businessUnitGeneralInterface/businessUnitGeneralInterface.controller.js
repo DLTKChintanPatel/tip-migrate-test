@@ -39,7 +39,6 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     listAllowedMRPTypes(editMRP) {
         var allowedMrpTypes = [];
-        console.log(this.mrpTypes);
         const mapForMrps = {
             "ORACLE":      "iOracle",
             "DELTEK":      "iDeltek",

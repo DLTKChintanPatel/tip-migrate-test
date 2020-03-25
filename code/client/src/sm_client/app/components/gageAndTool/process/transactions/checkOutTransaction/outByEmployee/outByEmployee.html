@@ -13,7 +13,7 @@
                             class="glyphicon glyphicon-forward noMargin"></i></button>
                     <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
                             class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-disabled="!vm.canDeleteTransaction()"
+                    <button class="btn" title="Delete" ng-disabled="!vm.canDeleteTransaction() || vm.userData.gtData.gtPwadmin.allowSubToolDeletion === 'F'"
                         ng-click="vm.removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                     <!-- <button class="btn" title="Save" ng-disabled="!vm.allowSaveOrCancel()"
                         ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>

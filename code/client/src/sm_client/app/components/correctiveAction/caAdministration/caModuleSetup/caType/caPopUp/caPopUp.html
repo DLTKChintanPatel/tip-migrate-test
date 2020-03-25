@@ -5,14 +5,14 @@
                 <!--<div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].IDENTIFICATION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Pop_Up_for', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IDENTIFICATION}}</label>
                             <select class="form-control" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.typeIdnPopup" ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.identPopUps" style="width:auto; display:inline"></select>
                         </div>
                     </div>
                 </div> -->
                 <div class="row margin-btn-rows">
                     <div class="col-md-3" style="text-align: right">
-                        <label>{{vm.vari[0].DISCREPANCY}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Pop_Up_for', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISCREPANCY}}</label>
                     </div>
                     <div class="col-md-3">
                         <select class="form-control" style="width:100%" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.typeDisPopup" ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.dispPopUps" style="width:auto; display:inline"></select>
@@ -21,7 +21,7 @@
                         <button class="btn btn-primary btn-md" type="button" name="button" ng-if="vm.domain.currentSelectedRecord.typeDisPopup" ng-click="vm.clickPreviewPopUp(vm.domain.currentSelectedRecord.typeDisPopup)">{{vm.vari[0].PREVIEW}}</button>
                     </div>
                     <div class="col-md-4" style="text-align: left">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Must_Complete', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].MUST_COMPLETE}}
                             <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.frcCmpltDisPop" ng-true-value="'T'" ng-false-value="'F'" > 
                         </label>                                  
@@ -29,7 +29,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3" style="text-align: right">
-                        <label>{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Pop_Up_for', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
                     </div>
                     <div class="col-md-3">
                         <select class="form-control" style="width:100%" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.typeCaPopup" ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.caCoPopUps" style="width:auto; display:inline"></select>
@@ -38,7 +38,7 @@
                         <button class="btn btn-primary btn-md" type="button" name="button" ng-if="vm.domain.currentSelectedRecord.typeCaPopup" ng-click="vm.clickPreviewPopUp(vm.domain.currentSelectedRecord.typeCaPopup)">{{vm.vari[0].PREVIEW}}</button>
                     </div>
                     <div class="col-md-4" style="text-align: left">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Must_Complete', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].MUST_COMPLETE}}
                             <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.frcCmpltCaPop" ng-true-value="'T'" ng-false-value="'F'" > 
                         </label>                                  
@@ -46,7 +46,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3" style="text-align: right">
-                        <label>{{vm.vari[0].FOLLOW_UP}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Pop_Up_for', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FOLLOW_UP}}</label>
                     </div>
                     <div class="col-md-3">
                         <select class="form-control" style="width:100%" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.typeFlwPopup" ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.flwPopUps" style="width:auto; display:inline"></select>
@@ -55,7 +55,7 @@
                         <button class="btn btn-primary btn-md" type="button" name="button" ng-if="vm.domain.currentSelectedRecord.typeFlwPopup" ng-click="vm.clickPreviewPopUp(vm.domain.currentSelectedRecord.typeFlwPopup)">{{vm.vari[0].PREVIEW}}</button>
                     </div>
                     <div class="col-md-4" style="text-align: left">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Must_Complete', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].MUST_COMPLETE}}
                             <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.frcCmpltFlwPop" ng-true-value="'T'" ng-false-value="'F'" > 
                         </label>                                  
@@ -119,13 +119,13 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-2" style="text-align:right">
-                            <label>{{vm.vari[0].REVISED_BY}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                         </div>    
                         <div class="col-md-2">
                             <input type="input" class="form-control" readonly>
                         </div> 
                         <div class="col-md-2" style="text-align:right">
-                            <label>{{vm.vari[0].REVISED_DATE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_DATE}}</label>
                         </div>    
                         <div class="col-md-2">
                             <input type="input" class="form-control" readonly>
@@ -163,29 +163,29 @@
                         <input type="text" class="form-control" readonly>  
                     </div>
                     <div class="col-md-3">
-                        <label>{{vm.vari[0].CA_NUMBER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('CA_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_NUMBER}}</label>
                         <input type="text" class="form-control" readonly> 
                     </div>
                     <div class="col-md-2">
-                        <label>{{vm.vari[0].REVISION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
                         <input type="text" class="form-control" readonly>
                     </div>
                     <div class="col-md-2">
-                        <label>{{vm.vari[0].REVISED_BY}}</label> 
+                        <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label> 
                         <input type="text" class="form-control" readonly>                   
                     </div>
                     <div class="col-md-3">
-                        <label>{{vm.vari[0].DATE_REVISED}}</label>  
+                        <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>  
                         <input type="text" class="form-control" readonly>                  
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4">
-                        <label>{{vm.vari[0].SUPPLIER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
                         <input type="text" class="form-control" readonly>
                     </div>
                     <div class="col-md-4">
-                        <label>{{vm.vari[0].SITE_CODE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
                         <input type="text" class="form-control" readonly>
                     </div>
                     <div class="col-md-3">
@@ -232,7 +232,7 @@
                                     <input type="text"  class="form-control" readonly>
                                 </div>
                                 <div class="col-md-6">
-                                    <label>{{vm.vari[0].DATE_COMPLETED}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Date_Completed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_COMPLETED}}</label>
                                     <input type="date" class="form-control" readonly>
                                 </div>
                             </div>
@@ -242,7 +242,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].SUMMARY_REMARKS}}">{{vm.vari[0].SUMMARY_REMARKS}}</label>
+                                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].SUMMARY_REMARKS}}" ng-mouseenter="vm.openHelpInfo('Summary', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUMMARY_REMARKS}}</label>
                                     <div id="summaryRemarksMemoContainer" dx-html-editor="vm.getRemarksConfig()"></div>
                                     <attachmentbar class="dropup" settings="vm.remarksAttachmentSettings"></attachmentbar>
                                 </div>
@@ -284,15 +284,15 @@
                         <button class="btn btn-md btn-primary" ng-disabled="true" >{{vm.vari[0].VIEW_DETAIL_HISTORY}}</button>
                     </div>
                     <div class="col-md-2">
-                        <label>{{vm.vari[0].REVISION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
                         <input type="text" class="form-control" readonly>
                     </div>
                     <div class="col-md-2">
-                        <label>{{vm.vari[0].REVISED_BY}}</label> 
+                        <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label> 
                         <input type="text" class="form-control" readonly>                   
                     </div>
                     <div class="col-md-3">
-                        <label>{{vm.vari[0].DATE_REVISED}}</label>  
+                        <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>  
                         <input type="text" class="form-control" readonly>                  
                     </div>
                 </div>

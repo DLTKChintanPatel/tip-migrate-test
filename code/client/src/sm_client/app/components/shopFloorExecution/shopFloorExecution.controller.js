@@ -1,4 +1,4 @@
-// LINT_TAG 709023CF0D9A91C386F70E62CD21790D00FB4FD32A38C612792C2BAED8FAC624
+// LINT_TAG F0B1A1553DA69EBBF72F11EC87090B43C97604E8A36DEA237164EE6020CCC336
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1204,6 +1204,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     self.scope.$broadcast('LOAD_OPERATIONS');
                     $log.info("broadcast LOAD_OPERATIONS");
+                    self.domain.operationListModifiedNotApproved = data.data.operationListModifiedNotApproved;
                     if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
                         self.domain.stepsToColor = data.data.operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
                         if (fromNotification) {
@@ -3392,21 +3393,33 @@ class ShopFloorExecutionController extends ComponentController {
 
     snCompletionRight() {
         var selectedOpts = $('#unassignedSerial option:selected');
+        if (this.enableCustomDataCapture) {
+            this.isBatchRecordEdited = true;
+        }
         this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
 
     snCompletionRightAll() {
         var selectedOpts = $('#unassignedSerial option:enabled');
+        if (this.enableCustomDataCapture) {
+            this.isBatchRecordEdited = true;
+        }
         this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
 
     snCompletionLeft() {
         var selectedOpts = $('#assignedSerial option:selected');
+        if (this.enableCustomDataCapture) {
+            this.isBatchRecordEdited = true;
+        }
         this.manageAssignedUnassignedSerials(this.assignedSerialNumbers, this.serialNumbers, selectedOpts);
     }
 
     snCompletionLeftAll() {
         var selectedOpts = $('#assignedSerial option');
+        if (this.enableCustomDataCapture) {
+            this.isBatchRecordEdited = true;
+        }
         this.manageAssignedUnassignedSerials(this.assignedSerialNumbers, this.serialNumbers, selectedOpts);
     }
 
@@ -9072,7 +9085,6 @@ class ShopFloorExecutionController extends ComponentController {
                 serialNumberList.push(selectedOpts[i].value);
             }
             if (this.enableCustomDataCapture) {
-                this.isBatchRecordEdited = true;
                 if (!this.isNullOrEmpty(this.currentSelectedBatch.batchNumber)) {
                     this.currentSelectedBatch.quantity = serialNumberList.length;
                     this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber] = [];
@@ -9633,7 +9645,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     disableSelectSerialButton() {
-        return this.domain.sfeViewOnly || this.objectIsEmpty(this.currentSelectedBatch);
+        return this.domain.sfeViewOnly || this.objectIsEmpty(this.currentSelectedBatch) || this.currentSelectedBatch.status == 'C' || this.orderQty == 1;
     }
 
     disableSaveDataCollection() {
