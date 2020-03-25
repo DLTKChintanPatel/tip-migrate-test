@@ -1,4 +1,4 @@
-// LINT_TAG 81196976FA36773610B950DD3C7C1FC138348066FA65C5E3A01E185F476523E9
+// LINT_TAG DDDB5E8E27235A1053524D8B6B84B0C0FB1D72745DC06A7A62940AA5B6EF0118
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -526,7 +526,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "excludeDocRev":       true
         };
         this.auditTrailVisibleAttachmentSettings = {
             "isViewOnly":          true,

@@ -566,9 +566,9 @@ class WorkInstructionController extends ComponentController {
 
         this.opGridContainer = 'sfeOperationsGridContainer';
         this.sfeOperationsGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
-        this.opGridData = angular.copy(this.domain.workInstructions.opListGridData);
+        this.opGridData = [];
         this.travelerReportGridConfig = this.getTravelerReportGridConfig();
-
+        this.changeEventNumChanged();
         angular.element( '#travelerReportModal' ).modal( 'show' );
     }
 
@@ -654,6 +654,8 @@ class WorkInstructionController extends ComponentController {
                     angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
                 } else {
                     this.opGridData = angular.copy(data.opSteps);
+                    let dataGrid = getGridInstance(this.opGridContainer);
+                    dataGrid.selectAll();
                 }
             } );
     }
