@@ -1,4 +1,4 @@
-// LINT_TAG 6FECDA7022A9C0CB998BE6C449EF17C18EDD95575575994BBA08895CC7D117FB
+// LINT_TAG D60BD3E338AAC732455B929CC52B1343E4FD92D9FD0076DB770AE69D5795CF1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
@@ -245,7 +246,10 @@ public class GageAndToolService {
 
     final static BigDecimal Five15 = new BigDecimal("5.15");
     final static BigDecimal CENT = new BigDecimal(100);
-    
+
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
+
     @Autowired
     private SupplierDAO supplierDAO;
     
@@ -3580,11 +3584,17 @@ public class GageAndToolService {
             calResult.setCritDesc(!isNullorEmpty(crit.getCritDesc()) ? crit.getCritDesc() : null);
 
             if ( !"H".equals( calResult.getCritType() ) ) {
+                if (crit.getAttachmentGrp() > 0) {
+                    // casing of "Gt" is needed for CriteriaBuilder
+                    long newGrp = attachmentsDAO.instantiateAttachments("Gt", calResult.getBusinessUnit(), crit.getAttachmentGrp());
+                    calResult.setInstAttachmentGrp(newGrp);
+                } else {
+                    calResult.setInstAttachmentGrp(0L);
+                }
+
                 //TIPQA doesn't save hidden criteria
                 gtProcessDAO.saveGtCalResult( calResult );
-            }
-               
-            if ( !"H".equals( calResult.getCritType() ) ) {
+
                 //TIPQA doesn't save hidden criteria
                 gtToolCriteriaDTO toolCriteria = new gtToolCriteriaDTO();
                 copyProperties( crit, toolCriteria );

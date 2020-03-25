@@ -1,4 +1,4 @@
-// LINT_TAG 33E3329C53D024B2C4E1A8DF09D1A77AD771A4D0B648A3BD61B3A23D19D75C96
+// LINT_TAG E56E88CAE934734891E01A8BC68D82F7D4EC47A075EB721B96138792F9CBF169
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -119,6 +119,7 @@ public class InterfacePurgeRecordService {
                 break;
             case GT_MASTER:
                 tableList.add("STG_GAGE_MASTER");
+                tableList.add("STG_GT_TST_STATION");
                 break;
             case GT_CALIBRATION:
                 tableList.add("STG_GT_CAL_RECORD");

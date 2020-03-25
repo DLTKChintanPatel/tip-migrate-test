@@ -1,4 +1,4 @@
-// LINT_TAG D408E9DD5AB15EAEC148033F8BDF371CE0C17E42BFA757E0F0146DD5C344BE4E
+// LINT_TAG C5F75F6371A5167E1B06918724DD8150AAB8775C48EC6B1D33625D476EDA225D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +70,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -87,6 +88,7 @@ import com.tiptech.tipqadatamodel.util.AgentUtil;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
@@ -2798,8 +2800,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
            Boolean unitOfMeasure = agentOptions.unitOfMeasureControl;
            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Receiver");
            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
-           Date lastRan = null;
-           lastRan = hostDateObj.getDateModified();
+           Date lastRan = hostDateObj.getDateModified();
+           String startDateStr = agentOptions.startDate;
+           if(!StringHelper.isNullorEmpty(startDateStr)) {
+               SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
+               Date startDate = dateFormatter.parse(startDateStr);
+               if(lastRan == null || startDate.after(lastRan)) {
+                   lastRan = startDate;
+               }
+           }
 
            Date hostRecordDate = null;
            Date currentDate = null;
@@ -2832,10 +2841,16 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                        hostRecordDate = getMaxReceiverDate(queryResult);
                        String partNumber = stgReceiver.getPartNumber();
                        BigDecimal lotQty = stgReceiver.getLotQty();
-                       if (isNull(partNumber) && BigDecimal.ZERO.compareTo(lotQty) < 0) {
+                       if (StringUtils.isBlank(partNumber) && BigDecimal.ZERO.compareTo(lotQty) < 0) {
                            partNumber = agentOptions.substitutePartNumber;
-                           agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                                   "Receiver came with NULL Part Number, replaced with " + partNumber, logs);
+                           if(StringUtils.isBlank(partNumber)) {
+                               agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                       "Both Receiver Part Number and Substitute Part Number are blank", logs);
+                           } else {
+                               agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                       "Receiver came with NULL Part Number, replaced with " + partNumber, logs);
+                               stgReceiver.setPartNumber(partNumber);
+                           }
                        }
                        response = stgReceiverDAO.saveReceiver(stgReceiver, true, logId, agentInfo, logs);
                        if (!isNull(hostRecordDate) && hostRecordDate.after(currentDate)) {

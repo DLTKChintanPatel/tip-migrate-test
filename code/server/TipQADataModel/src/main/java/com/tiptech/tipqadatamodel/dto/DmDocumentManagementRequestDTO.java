@@ -1,4 +1,4 @@
-// LINT_TAG 6A239AF933BD40DF4FD149468CA43B335A03993DDAA72963D8C39B7199944336
+// LINT_TAG AB931852B13382EC6FBB864A24916CC1C25C0C7DD51214044F04E52D5712C46B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -136,8 +136,8 @@ public class DmDocumentManagementRequestDTO {
     private boolean approvalMtsnEdited = false;
     private boolean dropAutoLink = false;
     private boolean userAcceptedWarnings;
-    
-    private DmCreateAttachmentDTO createAttach;
+
+    private DmCreateAttachmentWithoutContentDTO uploadedAttachment;
 
     public boolean isDropAutoLink() {
         return dropAutoLink;
@@ -147,20 +147,12 @@ public class DmDocumentManagementRequestDTO {
         this.dropAutoLink = dropAutoLink;
     }
 
-    public DmCreateAttachmentDTO getCreateAttach() {
-        return createAttach;
-    }
-
     public boolean isApprovalMtsnEdited() {
         return approvalMtsnEdited;
     }
 
     public void setApprovalMtsnEdited(boolean approvalMtsnEdited) {
         this.approvalMtsnEdited = approvalMtsnEdited;
-    }
-
-    public void setCreateAttach(DmCreateAttachmentDTO createAttach) {
-        this.createAttach = createAttach;
     }
 
     public boolean isEvalMtsnEdited() {
@@ -857,5 +849,13 @@ public class DmDocumentManagementRequestDTO {
 
     public void setUserAcceptedWarnings(boolean userAcceptedWarnings) {
         this.userAcceptedWarnings = userAcceptedWarnings;
+    }
+
+    public DmCreateAttachmentWithoutContentDTO getUploadedAttachment() {
+        return uploadedAttachment;
+    }
+
+    public void setUploadedAttachment(DmCreateAttachmentWithoutContentDTO uploadedAttachment) {
+        this.uploadedAttachment = uploadedAttachment;
     }
 }

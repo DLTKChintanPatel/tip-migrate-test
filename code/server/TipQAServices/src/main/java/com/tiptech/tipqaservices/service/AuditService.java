@@ -1,4 +1,4 @@
-// LINT_TAG 872976F28128AC097F74436E6AE566C26B89F53C8E015A424E030ECF3E0E3639
+// LINT_TAG A7D410F598FB6EBBD1744366C6DF6949C1FD9F53938F912917918BDD23F21086
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,11 +7,9 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
-import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
-import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
@@ -25,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
@@ -99,50 +98,71 @@ import com.tiptech.tipqadatamodel.dto.AuditTypeHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAuditSpecificCriteriaListResponseDTO;
-import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
-import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
-import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
-import com.tiptech.tipqaservices.dto.AmAuditToProcTabDTO;
-import com.tiptech.tipqaservices.dto.AmRecordAndDescriptionDTO;
-import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
-import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
-import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AmApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.AmApprovalResponseDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToProcTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmDeleteScheduledAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.AmEscalationListRequestDTO;
+import com.tiptech.tipqaservices.dto.AmEscalationListResponseDTO;
+import com.tiptech.tipqaservices.dto.AmEscalationRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPwadminDTO;
 import com.tiptech.tipqaservices.dto.AmReactivateScheduledAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.AmRecordAndDescriptionDTO;
 import com.tiptech.tipqaservices.dto.AmReverseAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmReverseAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AmTypeDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
+import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
+import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditInitiateRequestDTO;
+import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditResultAddRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
+import com.tiptech.tipqaservices.dto.DeleteBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
@@ -161,40 +181,30 @@ import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
-import com.tiptech.tipqadatamodel.util.ProjectAccess;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.AmApprovalRequestDTO;
-import com.tiptech.tipqaservices.dto.AmApprovalResponseDTO;
-import com.tiptech.tipqaservices.dto.AmEscalationListRequestDTO;
-import com.tiptech.tipqaservices.dto.AmEscalationListResponseDTO;
-import com.tiptech.tipqaservices.dto.AmEscalationRequestDTO;
-import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
-import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.ValidateFieldsResponseDTO;
-import com.tiptech.tipqaservices.dto.AmObjectiveCommentsRequestDTO;
-import com.tiptech.tipqaservices.dto.AmObjectiveCommentsResponseDTO;
-import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
-import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
-import com.tiptech.tipqaservices.dto.AmPwadminDTO;
-import com.tiptech.tipqaservices.dto.AuditResultAddRequestDTO;
-import com.tiptech.tipqaservices.dto.DeleteBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UpdateBlankResultRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateFieldsResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -208,18 +218,10 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import static java.util.Objects.isNull;
 import java.util.Set;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.apache.maven.shared.utils.StringUtils;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -1182,6 +1184,13 @@ public class AuditService {
         
         AmResult amres = new AmResult();
         PropertyHelper.copyProperties(req, amres);
+        if (commCrit != null && commCrit.getAttachmentGrp() > 0) {
+            // the casing of "Am" is required to work with CriteriaBuilder
+            long newGrp = attachmentsDAO.instantiateAttachments("Am", amres.getBusinessUnit(), commCrit.getAttachmentGrp());
+            amres.setInstAttachmentGrp(newGrp);
+        } else {
+            amres.setInstAttachmentGrp(0L);
+        }
         amres.setRevision(1);
         amres.setWhoModified(userInfo.getLoginId());
         Date now = utilDAO.getDBCurrentDate(session);
@@ -2936,7 +2945,7 @@ public class AuditService {
         return cleanList;
     }
     
-    private List<AmResult> transformCommonCriteriasInAmResultCriterias(List<AmCommCrit> commonCritList, String critType, AuditInitiateRequestDTO request, AmType amType, String criteriaAssociationType) throws SQLException{
+    private List<AmResult> transformCommonCriteriasInAmResultCriterias(List<AmCommCrit> commonCritList, String critType, AuditInitiateRequestDTO request, AmType amType, String criteriaAssociationType) throws Exception{
        List<AmResult> response = new ArrayList<>();
        Long criteriaGroupOrd = getCriteriaGroupOrder(amType, criteriaAssociationType);
        for(AmCommCrit commonCrit: commonCritList){
@@ -2965,7 +2974,13 @@ public class AuditService {
 //           amResult.setBlankCritDesc("");
            amResult.setBlankInstMtsn(Long.valueOf(0));
            amResult.setOrigBusinessUnit(commonCrit.getBusinessUnit());
-           amResult.setInstAttachmentGrp(commonCrit.getAttachmentGrp());
+           if (commonCrit.getAttachmentGrp() > 0) {
+               // casing of "Am" required for CriteriaBuilder
+               long newGrp = attachmentsDAO.instantiateAttachments("Am", amResult.getBusinessUnit(), commonCrit.getAttachmentGrp());
+               amResult.setInstAttachmentGrp(newGrp);
+           } else {
+               amResult.setInstAttachmentGrp(0L);
+           }
            response.add(amResult);
        }
        return response;
@@ -2998,7 +3013,14 @@ public class AuditService {
 //           amResult.setBlankCritDesc("");
            amResult.setBlankInstMtsn(new Long(0));
            amResult.setOrigBusinessUnit(specificCrit.getBusinessUnit());
-           amResult.setInstAttachmentGrp(specificCrit.getAttachmentGrp());
+           if ( specificCrit.getAttachmentGrp() > 0) {
+               // casing of "Am" is required for CriteriaBuilder
+               long newGrp = attachmentsDAO.instantiateAttachments("Am", amResult.getBusinessUnit(), specificCrit.getAttachmentGrp());
+               amResult.setInstAttachmentGrp(newGrp);
+           } else {
+               amResult.setInstAttachmentGrp(0L);
+           }
+
            amResult.setAttachmentGrpTemplate(specificCrit.getAttachmentGrpTemplate());
            response.add(amResult);
        }
