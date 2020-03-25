@@ -1,4 +1,4 @@
-// LINT_TAG 7A26EDEAAF0754A385B7A34DBE07895D663EA4E2B87730327E89E8BE1E40A11A
+// LINT_TAG 8F02282233765C9F1D69C01D6FF89DE115F625099EACA4325289A56F9C7AA7DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7313,7 +7313,7 @@ public class InterfaceToTipQaDataService {
     public Boolean processGtTstStation(String businessUnit, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Populating GtTstStation");
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Populating GtTstStation", logs);
             List<StgGtTstStation> stgGtTstStationToBeProcessedList = stgGtTstStationDAO.getStgGtTstStationList(businessUnit);
             for (StgGtTstStation stgGtTstStation : stgGtTstStationToBeProcessedList) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -7326,7 +7326,7 @@ public class InterfaceToTipQaDataService {
             logger.error("InterfaceToTipQaDataService.processGtTstStation Exception ", e);
             processErrorInAgentOperation(e.getMessage(), e, "processAgentGage", agentInfo, logs, logId);
         } finally {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Population of GtTstStation !");
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Population of GtTstStation !", logs);
         }
         return response;
     }
@@ -7416,6 +7416,8 @@ public class InterfaceToTipQaDataService {
         gtLocation.setGtype(stgGtMaster.getGtype());
         gtLocation.setBusinessUnit(stgGtMaster.getBusinessUnit());
         gtLocation.setRStatus("A");
+        gtLocation.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        gtLocation.setDateRevised(dateUtils.getCurrentDBDate());
         return gtLocation;
     }
     void populateLocation(StgGageMaster stgGageMaster) {
@@ -7434,7 +7436,8 @@ public class InterfaceToTipQaDataService {
         gtCategory.setCategory(stgGageMaster.getCategory());
         gtCategory.setRStatus("A");
         gtCategory.setBusinessUnit(stgGageMaster.getBusinessUnit());
-
+        gtCategory.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        gtCategory.setDateRevised(dateUtils.getCurrentDBDate());
         return gtCategory;
     }
 
@@ -7456,6 +7459,8 @@ public class InterfaceToTipQaDataService {
         gtCommCode.setAppliesToCalibration("T");
         gtCommCode.setAppliesToPm("T");
         gtCommCode.setRStatus("A");
+        gtCommCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        gtCommCode.setDateRevised(dateUtils.getCurrentDBDate());
         return gtCommCode;
     }
     void populateCommRefNum(StgGageMaster stgGageMaster) {
