@@ -803,14 +803,17 @@ public class TCMInventoryMasterService {
                     gHostTransDAO.saveOrUpdateGHostTrans(gHostTrans, true);
 
                     GHostTransDisp gHostTransDisp = new GHostTransDisp();
+                    gHostTransDisp.setgHostTransPk(gHostTrans.getGHostTransPk());
                     gHostTransDisp.setTranstat("R");
-                    gHostTransDisp.setBusinessUnit(materialAllocation.getBusinessUnit());
                     gHostTransDisp.setModuleCode("TCM");
+                    gHostTransDisp.setBusinessUnit(materialAllocation.getBusinessUnit());
                     gHostTransDisp.setQaOrderNumber(materialAllocation.getWorkOrder());
                     gHostTransDisp.setQuantity(allocationStatus.getTransactionType().equals("P") ?
                             transactionQuantity.negate() : transactionQuantity);
+                    gHostTransDisp.setHostTransQty(gHostTransDisp.getQuantity());
                     gHostTransDisp.setHostOrderNumber(allocationStatus.getHostTransactionTypeId());
                     gHostTransDisp.setLotCode(gLotTransResponse.gLotTransactions.getLotNumber());
+                    //gHostTransDisp.setSerialNum();
                     gHostTransDisp.setShelfLifeExpire(gLotTransResponse.gLotTransactions.getExpirationDate());
                     gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, true);
                 }
