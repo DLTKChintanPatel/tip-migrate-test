@@ -8,29 +8,30 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
-import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
-
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
+
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.StringJoiner;
-
 import static java.util.Objects.isNull;
+
+import java.util.StringJoiner;
+import org.hibernate.query.NativeQuery;
 
 
 /**
@@ -485,7 +486,6 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             stgPersonnel.setHostOrganization((String) queryResult[15]);
             String rStatus = (String) queryResult[16];
-            stgPersonnel.setrStatus("A".equals(rStatus) ? "A" : "I");
             stgPersonnel.setTransType("I".equals(rStatus) ? "D" : "A");
             
         } finally {
@@ -530,7 +530,6 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgPersonnelBum.setPersonnelId((String) queryResult[4]);
 
             String rStatus = (String) queryResult[16];
-            stgPersonnelBum.setrStatus("A".equals(rStatus) ? "A" : "I");
             stgPersonnelBum.setTransType("I".equals(rStatus) ? "D" : "A");
 
         } finally {

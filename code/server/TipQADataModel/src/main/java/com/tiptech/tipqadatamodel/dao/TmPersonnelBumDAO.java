@@ -1,6 +1,8 @@
 // LINT_TAG 86F73669752B9A3CA5AC37ECFE4C0C7F08C813E2AB0D8E342075DA35F3F7D51
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
+import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBumJob;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
@@ -10,20 +12,21 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
 import java.util.Date;
 import java.util.List;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "tmPersonnelBumDAO")
 public class TmPersonnelBumDAO extends BaseDAO {
@@ -94,7 +97,7 @@ public class TmPersonnelBumDAO extends BaseDAO {
             List<QueryCondition> conditions = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-            conditions.add(new QueryCondition(ConditionType.IN, "rStatus", new ArrayList<String>(){{ add("A");add("I");}}));
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
             stgPersonnelBum = querySingle(StgPersonnelBum.class, conditions);
                        
         } catch (Exception e) {
@@ -109,7 +112,7 @@ public class TmPersonnelBumDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.IN, "rStatus", new ArrayList<String>(){{ add("A");add("I");}}));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         List<StgPersonnelBumJob> stgPersonnelBumJobList = queryList(StgPersonnelBumJob.class, conditions);
         return  stgPersonnelBumJobList;
     }

@@ -5906,8 +5906,7 @@ public class InterfaceToTipQaDataService {
                 tmPersonnelBumJob.setOrigBusinessUnit(agentInfo.getBusinessUnit());
             }
             copyProperties(stgPersonnelBumJob, tmPersonnelBumJob);
-            if("D".equals(stgPersonnelBumJob.getTransType())
-                    || stgPersonnelBumJob.getrStatus().equals("I")) {
+            if("D".equals(stgPersonnelBumJob.getTransType())) {
                 tmPersonnelBumJob.setRStatus("I");
             }
 
