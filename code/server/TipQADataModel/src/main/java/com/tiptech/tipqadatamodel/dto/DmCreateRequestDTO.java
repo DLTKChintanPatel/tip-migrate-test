@@ -1,3 +1,4 @@
+// LINT_TAG 97A69FEC34F0AFC1869B707BE4526DD2D6610E48D83ABCF8F274643CD243C70B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,10 +13,10 @@ import java.util.List;
  * @author rs
  */
 public class DmCreateRequestDTO extends BaseRequestDTO {
-    private List<DmCreateAttachmentDTO> attachmentList;
     private String dmType;
     private String docRev;
     private String documentRevision;
+    private List<DmCreateAttachmentWithoutContentDTO> uploadedAttachmentList;
 
     public String getDocRev() {
         return docRev;
@@ -42,11 +43,11 @@ public class DmCreateRequestDTO extends BaseRequestDTO {
         this.dmType = dmType;
     }
 
-    public List<DmCreateAttachmentDTO> getAttachmentList() {
-        return attachmentList;
+    public List<DmCreateAttachmentWithoutContentDTO> getUploadedAttachmentList() {
+        return uploadedAttachmentList;
     }
 
-    public void setAttachmentList(List<DmCreateAttachmentDTO> attachmentList) {
-        this.attachmentList = attachmentList;
+    public void setUploadedAttachmentList(List<DmCreateAttachmentWithoutContentDTO> uploadedAttachmentList) {
+        this.uploadedAttachmentList = uploadedAttachmentList;
     }
 }

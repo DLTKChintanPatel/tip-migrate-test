@@ -1,4 +1,4 @@
-// LINT_TAG 61EE7271553985B5FDF173D27A07F98661FFDE5BBD3507E50C32BE22411AE76E
+// LINT_TAG 536FE593944FB2483EF881A6108F78D57834EB9C6D5D61A2C74B53E3719CC1ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,7 @@ public class DmDocumentSecondaryDocRequestDTO {
     private String agingComments;
     private boolean isDeleting = false;
     private String filename;
-    private byte[] attachment;
+    private long dmrsn;
 
     public long getDmsn() {
         return dmsn;
@@ -67,11 +67,11 @@ public class DmDocumentSecondaryDocRequestDTO {
         this.filename = filename;
     }
 
-    public byte[] getAttachment() {
-        return attachment;
+    public long getDmrsn() {
+        return dmrsn;
     }
 
-    public void setAttachment(byte[] attachment) {
-        this.attachment = attachment;
+    public void setDmrsn(long dmrsn) {
+        this.dmrsn = dmrsn;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG E6EDC0EDA33CAAC9D59EAB4A2BA80ED7C703E0A53CC73512EF3F772C15D42FBD
+// LINT_TAG 6BEFCEC26AAC9B6DAEDD03A3D05B764D044983B6D1D1595CCA0CBF38EDF3F333
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,7 @@ import com.tiptech.tipqadatamodel.dto.DmApprovalForReportHeaderDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentDTO;
+import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentWithoutContentDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateMultipleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
@@ -170,6 +171,8 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
+import org.springframework.web.multipart.MultipartFile;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
@@ -965,7 +968,7 @@ public class DMDocumentService {
                 req.getDmsn(),
                 req.getDmDocumentPk(),
                 req.getDmTypeCode(),
-                req.getCreateAttach() != null ? req.getCreateAttach().getFilename():null, req.getDocTitle());
+                req.getUploadedAttachment() != null ? req.getUploadedAttachment().getFilename():null, req.getDocTitle());
 
         String saveValidation = getValidationMsg(req, dmType, req.isUserAcceptedWarnings());
         if(!isNullorEmpty(saveValidation)){
@@ -992,7 +995,7 @@ public class DMDocumentService {
             saveDocument.setDateModified(dateUtils.getCurrentDBDate());
             saveDocument.setDateCreate(dateUtils.getCurrentDBDate());
             saveDocument.setNextEscDate(setDmEscDate("WE",dmType.getDmTypeCode(),saveDocument.getBusinessUnit()));
-            saveDocument.setDmrsn(saveDmDocumentAttach(req.getCreateAttach()));
+            saveDocument.setDmrsn(req.getUploadedAttachment().getDmrsn());
             
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
                 req.setDmsn(saveDocument.getDmsn());
@@ -1135,7 +1138,7 @@ public class DMDocumentService {
         DmCreateMultipleResponseDTO response = new DmCreateMultipleResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmType dmType = dmDocumentDAO.getDmType(req.getDmType(), businessUnits);
-        for(DmCreateAttachmentDTO temp : req.getAttachmentList()){
+        for(DmCreateAttachmentWithoutContentDTO temp : req.getUploadedAttachmentList()){
             DmDocument saveDocument = new DmDocument( "F", "F", "F", 0L, 0L, 0L, temp.getBusinessUnit(), "F", 0L, 
                     0L, 0L, 0L, "F", req.getDocRev(), "F", "F", "F", "F", "F", "T", 1L, "F", "F", "F", "WE", req.getDmType(), 
                     req.getDocumentRevision(), userInfo.getLoginId(), temp.getOwner(), temp.getDocAuthor(), userInfo.getLoginId() );
@@ -1145,7 +1148,7 @@ public class DMDocumentService {
             saveDocument.setDateModified(dateUtils.getCurrentDBDate());
             saveDocument.setDateCreate(dateUtils.getCurrentDBDate());
             saveDocument.setNextEscDate(setDmEscDate("WE",dmType.getDmTypeCode(),temp.getBusinessUnit()));
-            saveDocument.setDmrsn(saveDmDocumentAttach(temp));  
+            saveDocument.setDmrsn(temp.getDmrsn());
             
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), saveDocument.getDmStatus(),
@@ -1206,7 +1209,25 @@ public class DMDocumentService {
         }
         return escDate; 
      }
-     
+
+    public DmCreateAttachmentWithoutContentDTO uploadDmCreateAttachment(MultipartFile file, String documentStoredAs) throws Exception {
+        if(isNullorEmpty(documentStoredAs)) {
+            documentStoredAs = "P";
+        }
+        DmCreateAttachmentDTO request = new DmCreateAttachmentDTO();
+        request.setFilename(file.getOriginalFilename());
+        request.setBusinessUnit(userInfo.getBusinessUnit());
+        request.setDocumentStoredAs(documentStoredAs);
+        request.setDocument(file.getBytes());
+
+        DmCreateAttachmentWithoutContentDTO response = new DmCreateAttachmentWithoutContentDTO();
+        response.setFilename(file.getOriginalFilename());
+        response.setDmrsn(saveDmDocumentAttach(request));
+        response.setBusinessUnit(userInfo.getBusinessUnit());
+        response.setDocumentStoredAs(documentStoredAs);
+        return response;
+    }
+
      public Long saveDmDocumentAttach(DmCreateAttachmentDTO attach) throws SQLException, Exception{
         byte[] bytes = attach.getDocument();
         Blob blob = null;
@@ -2592,7 +2613,6 @@ public class DMDocumentService {
             dmDocument.setDateCreateSecondary(null);
             
         } else {
-            DmCreateAttachmentDTO saveDocumentDto = new DmCreateAttachmentDTO(req.getFilename(), req.getBusinessUnit(), "P", req.getAttachment());
             //only set date create on first insert 
             if(isNullorEmpty(dmDocument.getFilenameSecondary())){
                 dmDocument.setDateCreateSecondary(dateUtils.getCurrentDBDate());
@@ -2600,7 +2620,7 @@ public class DMDocumentService {
                 //only set who modifed on update
             dmDocument.setDateModifiedSecondary(dateUtils.getCurrentDBDate());
             dmDocument.setWhoModifiedSecondary(userInfo.getLoginId());
-            dmDocument.setDmrsnSecondary(saveDmDocumentAttach(saveDocumentDto));
+            dmDocument.setDmrsnSecondary(req.getDmrsn());
             dmDocument.setFilenameSecondary(req.getFilename());
         }
         
