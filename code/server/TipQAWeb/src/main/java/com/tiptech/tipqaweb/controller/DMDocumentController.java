@@ -1,4 +1,4 @@
-// LINT_TAG B0BCAD1B90DF06812ECAACFD55A98214AAAC4A02E96BA664CA0D78C5A71319FB
+// LINT_TAG A6EA7F8A0EA75A1C58779D391EF4764BD5DB0A1ED6987F8C6656D91E2F4CF6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -568,10 +568,10 @@ public class DMDocumentController {
     }
 
     @RequestMapping(value = "/dm/uploadDmDocument", method = RequestMethod.POST, consumes = {"multipart/form-data"})
-    public DmCreateAttachmentWithoutContentDTO uploadDmDocument(@RequestParam("file") MultipartFile file) {
+    public DmCreateAttachmentWithoutContentDTO uploadDmDocument(@RequestParam("file") MultipartFile file, @RequestParam("documentStoredAs") String documentStoredAs) {
         DmCreateAttachmentWithoutContentDTO response = null;
         try {
-            response = dmDocumentService.uploadDmCreateAttachment(file);
+            response = dmDocumentService.uploadDmCreateAttachment(file, documentStoredAs);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DmCreateAttachmentWithoutContentDTO();

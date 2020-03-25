@@ -1,4 +1,4 @@
-// LINT_TAG E8EB98C671189AB16BAC3A625BFFBFA8149F527F4D0C13BD4D458042477CE67C
+// LINT_TAG 6BEFCEC26AAC9B6DAEDD03A3D05B764D044983B6D1D1595CCA0CBF38EDF3F333
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1210,18 +1210,21 @@ public class DMDocumentService {
         return escDate; 
      }
 
-    public DmCreateAttachmentWithoutContentDTO uploadDmCreateAttachment(MultipartFile file) throws Exception {
+    public DmCreateAttachmentWithoutContentDTO uploadDmCreateAttachment(MultipartFile file, String documentStoredAs) throws Exception {
+        if(isNullorEmpty(documentStoredAs)) {
+            documentStoredAs = "P";
+        }
         DmCreateAttachmentDTO request = new DmCreateAttachmentDTO();
         request.setFilename(file.getOriginalFilename());
         request.setBusinessUnit(userInfo.getBusinessUnit());
-        request.setDocumentStoredAs("P");
+        request.setDocumentStoredAs(documentStoredAs);
         request.setDocument(file.getBytes());
 
         DmCreateAttachmentWithoutContentDTO response = new DmCreateAttachmentWithoutContentDTO();
         response.setFilename(file.getOriginalFilename());
         response.setDmrsn(saveDmDocumentAttach(request));
         response.setBusinessUnit(userInfo.getBusinessUnit());
-        response.setDocumentStoredAs("P");
+        response.setDocumentStoredAs(documentStoredAs);
         return response;
     }
 
@@ -2610,7 +2613,6 @@ public class DMDocumentService {
             dmDocument.setDateCreateSecondary(null);
             
         } else {
-            DmCreateAttachmentDTO saveDocumentDto = new DmCreateAttachmentDTO(req.getFilename(), req.getBusinessUnit(), "P", req.getAttachment());
             //only set date create on first insert 
             if(isNullorEmpty(dmDocument.getFilenameSecondary())){
                 dmDocument.setDateCreateSecondary(dateUtils.getCurrentDBDate());
@@ -2618,7 +2620,7 @@ public class DMDocumentService {
                 //only set who modifed on update
             dmDocument.setDateModifiedSecondary(dateUtils.getCurrentDBDate());
             dmDocument.setWhoModifiedSecondary(userInfo.getLoginId());
-            dmDocument.setDmrsnSecondary(saveDmDocumentAttach(saveDocumentDto));
+            dmDocument.setDmrsnSecondary(req.getDmrsn());
             dmDocument.setFilenameSecondary(req.getFilename());
         }
         
