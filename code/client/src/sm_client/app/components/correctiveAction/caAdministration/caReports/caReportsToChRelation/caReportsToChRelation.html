@@ -18,20 +18,20 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].CA_NUMBER}}">{{vm.vari[0].CA_NUMBER}}</label>
+                            ng-attr-title="{{vm.vari[0].CA_NUMBER}}" ng-mouseenter="vm.openHelpInfo('CA_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_NUMBER}}</label>
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.record.caNumber" capitalize="true"
                             name="none" autocomplete="off">
                     </div>
                     <div class="col-md-6" style="padding-top: 10px;">
                         <br>
-                        <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Show_SQL_Query', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                         <input type="checkbox" ng-model="vm.record.showSqlQuery" />
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                            ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
                         <input type="text" maxlength="60" class="form-control" ng-model="vm.record.caLocation" capitalize="true"
                             name="none" autocomplete="off"><span ng-click="vm.openLocationFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
