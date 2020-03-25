@@ -1,4 +1,4 @@
-// LINT_TAG 6BEFCEC26AAC9B6DAEDD03A3D05B764D044983B6D1D1595CCA0CBF38EDF3F333
+// LINT_TAG 73D13BFF5F4719EE2F87A41B182FCE41AC375FAD7F7B8BCAC414ED515FF825F4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,35 +120,6 @@ import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.ValidationResponse;
-import com.tiptech.tipqaservices.enums.ValidationType;
-import com.tiptech.tipqaservices.util.DebugUtility;
-import com.tiptech.tipqaservices.util.NextDateInRange;
-import com.tiptech.tipqaservices.util.ResultAndMessage;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.apache.commons.beanutils.BeanUtils;
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.lang3.tuple.ImmutablePair;
-import org.apache.commons.lang3.tuple.Pair;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import javax.servlet.ServletContext;
-import java.io.File;
-import java.lang.reflect.InvocationTargetException;
-import java.sql.Blob;
-import java.sql.SQLException;
-
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
@@ -171,8 +142,34 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidationResponse;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.DebugUtility;
+import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.servlet.ServletContext;
+import java.io.File;
+import java.lang.reflect.InvocationTargetException;
+import java.sql.Blob;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
@@ -181,10 +178,12 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 //import com.tiptech.tipqadatamodel.dao.GDepartmentToAprovalsDAO;
 //import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -237,9 +236,6 @@ public class DMDocumentService {
 
     @Autowired
     private EmailDAO emailDAO;
-
-    @Autowired
-    private EmailService  emailService;
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
@@ -2694,20 +2690,22 @@ public class DMDocumentService {
             if ("T".equals(dmProcessReport.getShowApprovals())) {
                 List<DmAppr> approvalList = dmDocumentDAO.getDmApprovalsList(request.getBusinessUnit(), request.getDmsn());
                 for (DmAppr approval : approvalList) {
-                    DmApprovalForReportHeaderDTO approvalForReportHeader = new DmApprovalForReportHeaderDTO();
-                    List <String> businessUnitList = new ArrayList<>();
-                    businessUnitList.add(request.getBusinessUnit());
-                    FindFormLoginIdDTO userInfo = userDAO.getLoginIdDetails(approval.getApprovedBy(), businessUnitList);
-                    if(userInfo != null) {
-                        approvalForReportHeader.setApprovalFirstName(userInfo.getFirstName());
-                        approvalForReportHeader.setApprovalLastName(userInfo.getLastName());
-                        approvalForReportHeader.setTitle(userInfo.getPersonnelTitle());
+                    if(!isNull(approval.getApprovedBy())) {
+                        DmApprovalForReportHeaderDTO approvalForReportHeader = new DmApprovalForReportHeaderDTO();
+                        List<String> businessUnitList = new ArrayList<>();
+                        businessUnitList.add(request.getBusinessUnit());
+                        FindFormLoginIdDTO userInfo = userDAO.getLoginIdDetails(approval.getApprovedBy(), businessUnitList);
+                        if (userInfo != null) {
+                            approvalForReportHeader.setApprovalFirstName(userInfo.getFirstName());
+                            approvalForReportHeader.setApprovalLastName(userInfo.getLastName());
+                            approvalForReportHeader.setTitle(userInfo.getPersonnelTitle());
+                        }
+                        approvalForReportHeader.setApprovalStatus(approval.getApprovalStatus());
+                        approvalForReportHeader.setRevision(approval.getDocRev());
+                        approvalForReportHeader.setTransactedBy(approval.getApprovedBy());
+                        approvalForReportHeader.setTransactionCompleted(approval.getDatetimeAppr());
+                        approvalListForReportHeader.add(approvalForReportHeader);
                     }
-                    approvalForReportHeader.setApprovalStatus(approval.getApprovalStatus());
-                    approvalForReportHeader.setRevision(approval.getDocRev());
-                    approvalForReportHeader.setTransactedBy(approval.getApprovedBy());
-                    approvalForReportHeader.setTransactionCompleted(approval.getDatetimeAppr());
-                    approvalListForReportHeader.add(approvalForReportHeader);
                 }
             }
             if ("T".equals(dmProcessReport.getAddPageHeader())) {
