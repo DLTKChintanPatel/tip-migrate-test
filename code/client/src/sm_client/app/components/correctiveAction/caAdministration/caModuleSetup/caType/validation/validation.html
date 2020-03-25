@@ -6,7 +6,7 @@
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_DISCREPANCY_DESCRIPTION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_DISCREPANCY_DESCRIPTION}}</label>
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterDiscrepancyDesc" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
                         </div>
                     </div>
@@ -14,7 +14,7 @@
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_CAUSE_DESCRIPTION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_CAUSE_DESCRIPTION}}</label>
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterCauseDesc" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
                         </div>
                     </div>
@@ -22,7 +22,7 @@
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_CORRECTIVE_ACTION_DESCRIPTION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_CORRECTIVE_ACTION_DESCRIPTION}}</label>
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterCaDesc" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
                         </div>
                     </div>
@@ -30,7 +30,7 @@
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_PREVENTATIVE_ACTION_DESCRIPTION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_PREVENTATIVE_ACTION_DESCRIPTION}}</label>
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterPaDesc" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
                         </div>
                     </div>
@@ -38,7 +38,7 @@
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_CUSTOMER_CA_NUMBER}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_CUSTOMER_CA_NUMBER}}</label>
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.requireCanumber" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
                         </div>
                     </div>
@@ -46,7 +46,7 @@
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_PRIORITY_RATING}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_PRIORITY_RATING}}</label>
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.priorityRatingValidate" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
                             <i class="fa fa-lock" ng-attr-title="{{vm.lang.V_TYPE_LOCKED}}" ng-click="vm.domain.currentSelectedRecord.lockPriorityFld = vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin ? vm.domain.currentSelectedRecord.lockPriorityFld : vm.domain.currentSelectedRecord.lockPriorityFld == 'T' ? 'F' : 'T'; vm.dataModified()" ng-class="{'active':vm.domain.currentSelectedRecord.lockPriorityFld == 'T', 'inactive':vm.domain.currentSelectedRecord.lockPriorityFld != 'T'}"></i>
                         </div>
@@ -55,7 +55,7 @@
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_FOLLOWUP}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_FOLLOWUP}}</label>
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqFollowupComment" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
                         </div>
                     </div>
@@ -63,7 +63,7 @@
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_TASK_PLANNING_FOLLOWUP}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_TASK_PLANNING_FOLLOWUP}}</label>
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqFollowupCommentTask" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
                         </div>
                     </div>
@@ -113,13 +113,13 @@
                 </div> -->
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('When_Changing_Value_of', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.promptDateExtendedComment"></div>
                     </div>
                 </div>
                 <div class="row equal-margin" ng-if="vm.domain.currentSelectedRecord.promptDateExtendedComment">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].REQUIRE_DATE_EXTENDED_COMMENT}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Require_Date_Extended_Comment', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_DATE_EXTENDED_COMMENT}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.requireDateExtendedComment"></div>
                     </div>
                 </div>

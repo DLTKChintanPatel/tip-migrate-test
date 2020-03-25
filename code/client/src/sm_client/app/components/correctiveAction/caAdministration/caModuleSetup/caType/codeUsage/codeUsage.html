@@ -5,7 +5,7 @@
                 <legend class="scheduler-border">{{vm.vari[0].GENERAL}}</legend>
                 <div class="row">
                     <div class="col-sm-5 text-right">
-                        <label>{{vm.vari[0].FORCE_THE_PROCESS_CODE_FIELD_ON_CA_PROCESS_DISCREPANCY_TAB_TO}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Force_Process_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_THE_PROCESS_CODE_FIELD_ON_CA_PROCESS_DISCREPANCY_TAB_TO}}</label>
                     </div>
                     <div class="col-sm-3 has-feedback">
                         <input type="text" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceProcessDis" name="none" autocomplete="off"><span ng-click="vm.openProcessCodeFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -23,13 +23,13 @@
                 <legend class="scheduler-border">{{vm.vari[0].AUTO_FILL}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Auto_Fill_CA_Cause_Disposition_Defect', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.caShowCcDescValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Auto_Fill_CA_Cause_Disposition_Defect', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.caShowCaDescValue"></div>
                     </div>
                 </div>
@@ -40,49 +40,49 @@
                 <legend class="scheduler-border">{{vm.vari[0].RELATION_TYPES}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_CAUSE_CODE_RELATION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Use_CA_Type_Cause_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CA_TYPE_TO_CAUSE_CODE_RELATION}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useCaToCcValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_CORRECTIVE_ACTION_RELATION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Use_CA_Type_Corr_Act', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CA_TYPE_TO_CORRECTIVE_ACTION_RELATION}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useCaToCaValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_STANDARD_TEXT_RELATION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Use_CA_Type_Stand_Text', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CA_TYPE_TO_STANDARD_TEXT_RELATION}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useCaToStdTextValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_CATEGORY_CODE_RELATION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Use_CA_Type_to_Category', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CA_TYPE_TO_CATEGORY_CODE_RELATION}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useCaToCategoryValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_PROCESS_CODE_RELATION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Use_CA_Type_to_Process', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CA_TYPE_TO_PROCESS_CODE_RELATION}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useCaToProcessValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_FACTORY_CODE_RELATION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Use_CA_Type_to_Factory', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CA_TYPE_TO_FACTORY_CODE_RELATION}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useCaTypeToFactoryValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_DEFECT_LOCATION_RELATION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Use_CA_Type_Def_Loc_Rel', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CA_TYPE_TO_DEFECT_LOCATION_RELATION}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useCaToDefectLocationValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Use_Project_to_Program_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useProjectToProgramValue"></div>
                     </div>
                 </div>
@@ -90,7 +90,7 @@
                     <div class="col-sm-12 text-right">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border">{{vm.vari[0].ENABLE_ADDITIONAL_CA_TYPE_TO_APPROVAL_RELATIONS}}</legend>
-                            <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.enableApprovalRelationValue"></div>
                         </fieldset>
                     </div>
@@ -108,13 +108,13 @@
                             <legend class="scheduler-border">{{vm.vari[0].STATUS_NEW}}</legend>
                             <div class="row equal-margin">
                                 <div class="col-sm-12 text-center">
-                                    <label>{{vm.vari[0].CATEGORY_CODE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Require_These_Codes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CATEGORY_CODE}}</label>
                                     <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.fillCatNewValue"></div>
                                 </div>
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-12 text-center">
-                                    <label>{{vm.vari[0].PROCESS_CODE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Require_These_Codes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCESS_CODE}}</label>
                                     <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.fillPcNewValue"></div>
                                 </div>
                             </div>
@@ -125,13 +125,13 @@
                             <legend class="scheduler-border">{{vm.vari[0].STATUS_WCA}}</legend>
                             <div class="row equal-margin">
                                 <div class="col-sm-12 text-center">
-                                    <label>{{vm.vari[0].CAUSE_CODE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Require_These_Codes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CAUSE_CODE}}</label>
                                     <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.fillCcWcaValue"></div>
                                 </div>
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-12 text-center">
-                                    <label>{{vm.vari[0].CORRECTIVE_ACTION}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Require_These_Codes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CORRECTIVE_ACTION}}</label>
                                     <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.fillCaWcaValue"></div>
                                 </div>
                             </div>
