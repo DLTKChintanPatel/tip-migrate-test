@@ -94,57 +94,10 @@ import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
-import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
-import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
-import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
-import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
-import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
-import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationDTO;
-import com.tiptech.tipqadatamodel.dto.PoClauseDetailDTO;
-import com.tiptech.tipqadatamodel.dto.PoClauseDetailRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PoClauseDetailResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PoLineClauseCodeRelationDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
-import com.tiptech.tipqadatamodel.dto.RICriteriaRecordDTO;
-import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
-import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
-import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
-import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
-import com.tiptech.tipqadatamodel.dto.RiClauseDTO;
-import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
-import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiSpecificCriteriaHistoryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
-import com.tiptech.tipqadatamodel.dto.RiTransactHistListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiTransactWithInventoriesDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveRiSubTierAssociationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -153,77 +106,11 @@ import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
-import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
-import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
-import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
-import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
-import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
-import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
-import com.tiptech.tipqaservices.dto.QIFMeasurementResponseDTO;
-import com.tiptech.tipqaservices.dto.QIFUploadDTO;
-import com.tiptech.tipqaservices.dto.RIBlankCritInsertRequestDTO;
-import com.tiptech.tipqaservices.dto.RIBlankCritModRequestDTO;
-import com.tiptech.tipqaservices.dto.RICriteriaAuxRequestDTO;
-import com.tiptech.tipqaservices.dto.RICriteriaAuxResponseDTO;
-import com.tiptech.tipqaservices.dto.RICriteriaInsertRequestDTO;
-import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
-import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.RIDeleteCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.RIFirstArticleRequestDTO;
-import com.tiptech.tipqaservices.dto.RIFirstArticleResponseDTO;
-import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
-import com.tiptech.tipqaservices.dto.RIInspectSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.RIListResponseDTO;
-import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
-import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
-import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
-import com.tiptech.tipqaservices.dto.RITransactInventoryRequestDTO;
-import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
-import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
-import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
-import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
-import com.tiptech.tipqaservices.dto.ReprocessForAutomationReqDTO;
-import com.tiptech.tipqaservices.dto.ReprocessForAutomationRespDTO;
-import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
-import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
-import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListRequestDTO;
-import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListResponseDTO;
-import com.tiptech.tipqaservices.dto.RiMaintainLocByInspListResponseDTO;
-import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
-import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
-import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.RiNcHistoryRequestDTO;
-import com.tiptech.tipqaservices.dto.RiNcHistoryResponseDTO;
-import com.tiptech.tipqaservices.dto.RiNumCustDataCalcHistDTO;
-import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
-import com.tiptech.tipqaservices.dto.RiPriorityDeleteRequestDTO;
-import com.tiptech.tipqaservices.dto.RiPriorityListResponseDTO;
-import com.tiptech.tipqaservices.dto.RiPriorityUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.RiPriorityUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
-import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
-import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
-import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveRiSubtierSuppliersRequestDTO;
-import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SuccessDTO;
-import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -282,6 +169,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+
+    @Autowired
+    private AttachmentsService attachmentsService;
 
     @Autowired
     private BusinessUnitDAO businessUnitDao;
@@ -1931,8 +1821,10 @@ public class ReceivingInspectionService {
             } else {
                 receiverResult.setInstAttachmentGrp(0L);
             }
+            receiverResult.setResultAttachmentGrp(processDMTemplatesAndGetResultAttachment(receiverResult, dto));
         } else {
             receiverResult.setInstAttachmentGrp(dto.getAttachmentGrp());
+            receiverResult.setResultAttachmentGrp(0L);
         }
         //
         receiverResult.setSkillLevel(dto.getSkillLevel());
@@ -2057,6 +1949,38 @@ public class ReceivingInspectionService {
         logger.debug(" getNumResults start--- ");
         getNumResults(session, doSave, numList, receiverResult, dto, transactList, riRecord.getRisn());
         logger.debug(" getNumResults end--- ");
+    }
+
+    private long processDMTemplatesAndGetResultAttachment (
+            ReceiverResult receiverResult, InspectionPlanDTO criteria ) throws Exception {
+        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
+        AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
+        AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
+        copyFromRequestDTO.setModuleType( "RI" );
+        copyFromRequestDTO.setrStatus( "A" );
+
+        if ( criteria != null && criteria.getAttachmentGrpTemplate() > 0 ) {
+            copyFromRequestDTO.setBusinessUnit( criteria.getBusinessUnit() );
+            copyFromRequestDTO.setAttachmentGrp( criteria.getAttachmentGrpTemplate() );
+
+            attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
+            attachmentCopyRequestDTO.setCopyFromAttachmentDTO( copyFromRequestDTO );
+
+            BeanUtils.copyProperties( copyToRequestDTO, copyFromRequestDTO );
+            copyToRequestDTO.setModuleType("G");    //TODO - at some point we need to change this to RI and write a migration script to move all attachment from G to RI
+            copyToRequestDTO.setBusinessUnit( receiverResult.getBusinessUnit() );
+            attachmentCopyRequestDTO.setCopyToAttachmentDTO( copyToRequestDTO );
+
+            long resultAttachmentGrp
+                    = attachmentsService.copyDMTemplatesToModule(
+                    attachmentCopyRequestDTO,
+                    userInfo.getMasterBusinessUnit(),
+                    userInfo.getLoginId() );
+
+            return resultAttachmentGrp;
+        } else {
+            return 0;
+        }
     }
 
     @Transactional

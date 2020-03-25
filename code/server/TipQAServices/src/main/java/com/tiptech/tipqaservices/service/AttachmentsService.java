@@ -5,9 +5,14 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
+import static java.util.Objects.isNull;
+
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.io.ByteArrayOutputStream;
@@ -22,6 +27,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import javax.servlet.ServletContext;
+
+import com.tiptech.tipqaservices.util.DebugUtility;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -260,6 +267,66 @@ public class AttachmentsService {
             baos.write(buffer, 0, bytesRead);
         }
         return baos.toByteArray();
+    }
+
+    public long copyDMTemplatesToModule (
+            AttachmentCopyRequestDTO request,
+            String masterBusinessUnit,
+            String loginID ) throws Exception {
+        if ( isNull( request ) ) {
+            throw new IllegalArgumentException( DebugUtility.objToString( request, AttachmentCopyRequestDTO.class ) );
+        }
+        long attachGrp = 0L; //Long.MIN_VALUE;
+        try {
+            AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
+            AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
+            copyProperties( attachmentTo, updateRequest, PropertyHelper.getNullPropertyNames( attachmentTo ) );
+            //updateRequest.setUpdateKind(UpdateKind.MoveGroup);
+            /**
+             * Moving the existing DM template attachments to a new attachment
+             * group in DM_GRP_TO_ATTACH table
+             */
+            //AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest);
+            //attachGrp = moveGroupResponse.getAttachmentGrp();
+
+            AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
+            List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList( fromCopy );
+            DMAttachmentRequestDTO dto = null;
+            for ( AttachmentResponseDTO attachmentFrom : attachmentsFrom ) {
+
+                dto = new DMAttachmentRequestDTO();
+                copyProperties( attachmentFrom, dto, PropertyHelper.getNullPropertyNames( attachmentFrom ) );
+                dto.setModuleType( fromCopy.getModuleType() );
+                dto.setrStatus( fromCopy.getrStatus() );
+                dto.setMasterBusinessUnit( masterBusinessUnit );
+                dto.setLoginId( loginID );
+                //dto.setDm(attachmentFrom.getDmsn());
+                AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(), attachmentFrom.getDocRev(), attachmentFrom.getDmsnBusinessUnit(), false);
+
+                copyProperties( dto, updateRequest, PropertyHelper.getNullPropertyNames( dto ) );
+                updateRequest.setAttachment( attachment.getAttachment() );
+                updateRequest.setUpdateKind( UpdateKind.Insert );
+                updateRequest.setModuleType( attachmentTo.getModuleType() );
+
+                updateRequest.setAttachmentGrp( 0 );
+                updateRequest.setStoreDoc( "F" );
+                updateRequest.setDmsn( 0L );
+                updateRequest.setStoreFile( "T" );
+                updateRequest.setProprietary( "F" );
+                updateRequest.setDmsnBusinessUnit( "" );
+                updateRequest.setDocRev( "" );
+                updateRequest.setDocViewed( "F" );
+
+                AttachmentResponseDTO newInserted = attachmentsDAO.updateAttachment( updateRequest, attachGrp );
+                attachGrp = newInserted.getAttachmentGrp();  //First call to updateAttachment will get the new group and we will reuse that group for the next dm template.
+            }
+        } catch ( Exception ex ) {
+            logger.error( "Error occured while copying DM Templates into criteria", ex );
+            ex.printStackTrace();
+            throw ex;
+        }
+
+        return attachGrp;
     }
     
 }

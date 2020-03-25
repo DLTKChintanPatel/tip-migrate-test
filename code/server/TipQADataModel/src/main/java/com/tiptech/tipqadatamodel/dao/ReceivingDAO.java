@@ -1,4 +1,4 @@
-// LINT_TAG 6F48DBFFB4460FD0A0D4D2503C353EAE57307C7B1EC829BF590778477EFF43D3
+// LINT_TAG 57C88E896C6CAB5778FA871ABB44F056316C1CD7E693E9873FE5A814563641BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2847,7 +2847,7 @@ public class ReceivingDAO extends BaseDAO {
         final List<Predicate> predicates = new ArrayList<>(2);
 
         predicates.add(builder.in(root.get("businessUnit")).value(buList));
-        predicates.add(builder.notEqual(root.get("partNumber"), partNumber));
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
