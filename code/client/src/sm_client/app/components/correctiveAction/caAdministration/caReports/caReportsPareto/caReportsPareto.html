@@ -12,7 +12,7 @@
     </div>
     <div class="row">
         <div class="col-md-2 col-lg-1" style="height: 600px">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_TYPE}}">{{vm.vari[0].CA_TYPE}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_TYPE}}" ng-mouseenter="vm.openHelpInfo('CA_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_TYPE}}</label>
             <select ng-model="vm.record.caType" style="height:inherit" multiple class="form-control" ng-options="x.type for x in vm.caTypes"></select>
         </div>
         <div class="col-md-10 col-lg-5">
@@ -22,11 +22,11 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_CREATED}}</legend>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" ng-mouseenter="vm.openHelpInfo('Date_Created', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FROM}}</label>
                                 <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom">
                             </div>
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" ng-mouseenter="vm.openHelpInfo('Date_Created', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TO}}</label>
                                 <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo">
                             </div>
                         </div>
@@ -38,7 +38,7 @@
                     <fieldset class="scheduler-border">
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_NUMBER}}">{{vm.vari[0].CA_NUMBER}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_NUMBER}}" ng-mouseenter="vm.openHelpInfo('CA_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_NUMBER}}</label>
                                 <input type="text" maxlength="10" class="form-control" list="caNumberMRUList" ng-model="vm.record.caNumber" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="caNumberMRUList">
                                     <option ng-repeat="mruData in vm.caNumberMRUValues" value="{{mruData}}"></option>
@@ -47,7 +47,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                                 <input type="text" maxlength="50" class="form-control" list="partNumberMRUList" ng-model="vm.record.caPn" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="partNumberMRUList">
                                     <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
@@ -56,7 +56,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}" ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE}}</label>
                                 <input type="text" maxlength="81" class="form-control" list="caReportParetoCommodityCodeMRUList" ng-model="vm.record.caCommodity" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="caReportParetoCommodityCodeMRUList">
                                     <option ng-repeat="mruData in vm.commodityCodeMRUValues" value="{{mruData}}"></option>
@@ -65,7 +65,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
                                 <input type="text" maxlength="60" class="form-control" list="locationMRUList" ng-model="vm.record.caLocation" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="locationMRUList">
                                     <option ng-repeat="mruData in vm.locationMRUValues" value="{{mruData}}"></option>
@@ -74,7 +74,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}" ng-mouseenter="vm.openHelpInfo('Assigned_To', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSIGNED_TO}}</label>
                                 <input type="text" maxlength="10" class="form-control" list="assignedToMRUList" ng-model="vm.record.caWhoResp" name="none" autocomplete="off"><span ng-click="vm.openPersonApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="assignedToMRUList">
                                     <option ng-repeat="mruData in vm.assignedToMRUValues" value="{{mruData}}"></option>
