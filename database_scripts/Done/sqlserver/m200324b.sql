@@ -8,6 +8,7 @@
        desc: Modifying existing base tables and addign attachment functionality
 */
 
+
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
@@ -43,6 +44,20 @@ Begin
         ALTER TABLE STG_GT_CAL_RECORD ADD CAL_RECORD_MEMO_TEXT NVARCHAR(MAX);
     end;
 	
+	-- drop the default constraints from the table which is preventing the alter
+	DECLARE @Command  NVARCHAR(1000)
+
+	SELECT @Command = 'ALTER TABLE STG_GT_CAL_RECORD DROP CONSTRAINT ' + D.NAME 
+	 FROM SYS.TABLES T
+	  JOIN SYS.DEFAULT_CONSTRAINTS D ON D.PARENT_OBJECT_ID = T.OBJECT_ID
+	  JOIN SYS.COLUMNS C ON C.OBJECT_ID = T.OBJECT_ID AND C.COLUMN_ID = D.PARENT_COLUMN_ID
+	 WHERE T.NAME = 'STG_GT_CAL_RECORD'
+	  AND C.NAME = 'ATTACHMENT_GRP';
+
+	-- PRINT @Command
+
+	EXECUTE (@Command)
+
 	set @ex = dbo.columnExists('STG_GT_CAL_RECORD', 'ATTACHMENT_GRP');
     if @ex = 1
     begin

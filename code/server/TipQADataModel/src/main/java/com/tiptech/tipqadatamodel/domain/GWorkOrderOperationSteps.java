@@ -135,6 +135,7 @@ public class GWorkOrderOperationSteps  extends DomainBase {
         this.planNumber = queryResponse[40] == null ? 0L : ((BigDecimal) queryResponse[40]).longValue();
         this.planRevision = queryResponse[41] == null ? 0L : ((BigDecimal) queryResponse[41]).longValue();
         this.planApprovalStatus = (String) queryResponse[42];
+        this.changeEventNum = queryResponse[43] == null ? 0L : ((BigDecimal) queryResponse[43]).longValue();
     }
     
     public GWorkOrderOperationSteps(long GWorkOrderOperStepsPk, String workOrder, long stepSn, long groupId, long routeRev, String operationCode, long stepOrder, String altOperation, String businessUnit, String operationStatus, String launchExternalType, String RStatus, long hostItemid, long stepOrderSub, String fromHost, String reworkStep, long stepOrderMtsn, long stepOrderAttachmentGrp, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision) {
