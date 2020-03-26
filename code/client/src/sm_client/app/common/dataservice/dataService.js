@@ -1,4 +1,4 @@
-// LINT_TAG EF76EEBDECD93DBE25A177000C5641D30CBDB582D11EEDD4A8DD74B72CD3CA93
+// LINT_TAG 7E70A602D89DC1DC95AFECC85A87CF4F8736940E80C0A1B6CD1F91F43BA6543A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7333,8 +7333,12 @@ class DataService {
         return this.doPut('interface/testDbConnection', params);
     }
 
-    testSoapConnection(params) {
-        return this.doPut('interface/testSoapConnection', params);
+    testSoapMethod(params) {
+        return this.doPut('interface/testSoapMethod', params);
+    }
+
+    fetchSoapMethodXml() {
+        return this.doPut('interface/fetchSoapMethodXml');
     }
 
     getAgentServers() {
