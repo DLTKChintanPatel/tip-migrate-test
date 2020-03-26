@@ -35,7 +35,7 @@
         <div class="col-sm-6">
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label for="poNumber">{{vm.vari[0].PO_NUMBER}}</label>
+                    <label for="poNumber" ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}}</label>
                 </div>
                 <div class="col-sm-6">
                     <input type="text" class="form-control input-sm" id="poNumber" readonly ng-model="vm.purchaseData.poNumber" name="poNumber" name="poNumber" autocomplete="off">
@@ -46,13 +46,13 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label for="poLine">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                    <label for="poLine" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
                     <input type="text" class="form-control input-sm" id="poLine" readonly ng-model="vm.purchaseData.poLine" name="poLine" name="poLine" autocomplete="off">
                 </div>
                 <div class="col-sm-3">
-                    <label for="releaseNumber">{{vm.vari[0].RELEASE_NUMBER}}</label>
+                    <label for="releaseNumber" ng-mouseenter="vm.openHelpInfo('Release_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RELEASE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
                     <input type="text" class="form-control input-sm" id="releaseNumber" readonly ng-model="vm.purchaseData.releaseNumber" name="releaseNumber" name="releaseNumber" autocomplete="off">
