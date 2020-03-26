@@ -117,6 +117,10 @@ let appModule = angular.module( 'app', [
                 scope.$on('$destroy', function() {
                     elm.off('mouseup', updateViewValue);
                 });
+                elm.on('blur', updateViewValue);
+                scope.$on('$destroy', function() {
+                    elm.off('blur', updateViewValue);
+                });
                 ngModel.$render = function() {
                     elm.html(ngModel.$viewValue);
                 };
