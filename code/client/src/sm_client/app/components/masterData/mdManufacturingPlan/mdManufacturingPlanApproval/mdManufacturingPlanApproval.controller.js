@@ -1,4 +1,4 @@
-// LINT_TAG 2420F3B0CFF783D906FE9A17FBAA677F48620D494452D1FFD365F38C49373F82
+// LINT_TAG 9574E02FBAC6129381E1A71DFCA863A64FAC18B553F5B3524425116CB39D52A5
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -309,6 +309,12 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                             if (data.message === "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST") {
                                 this.refreshParentData();
                             }
+                        } else if (data.gPlanApprResponse.planApprovalStatus == "APPROVED" && data.workOrderList && data.workOrderList.length > 0) {
+                            let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
+                            message = message.replace("%1%", data.workOrderList.join(','));
+                            this.showWarningMessage(message).then(res => {
+                                this.refreshParentData();
+                            });
                         } else {
                             this.refreshParentData();
                         }
