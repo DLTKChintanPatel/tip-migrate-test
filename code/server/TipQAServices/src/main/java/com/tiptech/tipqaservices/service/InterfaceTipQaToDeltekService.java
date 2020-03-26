@@ -1,4 +1,4 @@
-// LINT_TAG AF36E70BA94CC680EC312C688637DF8E5757EF28BCAB09355635BCA1CA3F50B9
+// LINT_TAG 4E2A242FE1518C0C0BDC76560507285B56BF300536A30E08D0C18C9EF467BFB8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -179,27 +180,48 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return response;
     }
 
-    public Boolean testSoapConnection(String companyId, String systemName, String vendorId, AgentInfoDTO agentInfo) throws Exception {
-        Boolean isConnectionEstablished = false;
+    public TipcpintfxsServiceClientBaseResponseDTO testSoapMethod(String companyId, String systemName, String wsTokenUserName,
+                                                                  String wsTokenPassword, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) throws Exception {
+        TipcpintfxsServiceClientBaseResponseDTO soapResponse = null;
+        try {
+            soapResponse = tipcpintfxsServiceClient.testSoapMethod(
+                    companyId, systemName, wsTokenUserName, wsTokenPassword, vendorId, soapMethodXml, agentInfo);
+
+            soapResponse.setSuccess(soapResponse.getMessage().toLowerCase().contains("row not found") ? true: false);
+            soapResponse.setSoapMethodResponse(soapResponse.getMessage());
+
+//            switch(soapResponse.getSeverity()) {
+//                case WARNING:
+//                case SUCCESS:
+//                case ERROR:
+//                    isConnectionEstablished = true;
+//                    break;
+//                default:
+//                    break;
+//            }
+
+        } catch (Exception ex) {
+            soapResponse = new TipcpintfxsServiceClientBaseResponseDTO();
+            soapResponse.setSuccess(false);
+            soapResponse.setSoapMethodResponse(ex.getMessage());
+            //throw ex;
+        }
+
+        return soapResponse;
+    }
+
+    public static BaseDTO fetchSoapMethodXml() throws Exception {
+        BaseDTO response = new BaseDTO();
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
 
         try {
-            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.testSoapConnection(
-                    companyId, systemName, vendorId, agentInfo);
-
-            switch(soapResponse.getSeverity()) {
-                case WARNING:
-                case SUCCESS:
-                case ERROR:
-                    isConnectionEstablished = true;
-                    break;
-                default:
-                    break;
-            }
+            response.setMessage(TipcpintfxsServiceClient.processXMLStringForDocumentOfTestSoapConnection("TESTVENDOR"));
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         } catch (Exception ex) {
             throw ex;
         }
 
-        return isConnectionEstablished;
+        return response;
     }
 
     private void processSingleVendorApprovalRecord(GHostVendorStatus vendorApproval,
