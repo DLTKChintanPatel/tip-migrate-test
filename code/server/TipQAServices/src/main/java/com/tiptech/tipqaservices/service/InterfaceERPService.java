@@ -109,6 +109,9 @@ public class InterfaceERPService extends BaseBackgroundService {
         boolean canOpen = false;
         while (reConnectTry < 3) {
             SessionFactory sessionFactory = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            if(sessionFactory == null) {
+                break;
+            }
             canOpen = canConnectionOpen(sessionFactory, agentInfo);
             if (canOpen) {
                 break;
