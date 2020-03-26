@@ -1,4 +1,4 @@
-// LINT_TAG 13F2B3147E6754301DC4EB84A844F177A846284DCCCC64908A7A51B444F49DA9
+// LINT_TAG 36BD3579AB29A1FF1ACCC7DDF1F858026ECCB69F86D5EF7D74E79621BB3D3BE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,7 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
+import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
 import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceDeltekToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceTipQaToOracleService;
@@ -611,13 +612,27 @@ public class InterfaceController {
         return response;
     }
 
-    @RequestMapping(value = "/interface/testSoapConnection", method = RequestMethod.PUT)
-    public @ResponseBody BaseDTO testSoapConnection(@RequestBody SoapConnectionRequestDTO request) {
-        BaseDTO response = null;
+    @RequestMapping(value = "/interface/testSoapMethod", method = RequestMethod.PUT)
+    public @ResponseBody
+    TipcpintfxsServiceClientBaseResponseDTO testSoapMethod(@RequestBody SoapConnectionRequestDTO request) {
+        TipcpintfxsServiceClientBaseResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = interfaceService.testSoapConnection(request);
+                response = interfaceService.testSoapMethod(request);
             }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TipcpintfxsServiceClientBaseResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/fetchSoapMethodXml", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO fetchSoapMethodXml() {
+        BaseDTO response = null;
+        try {
+            response = InterfaceTipQaToDeltekService.fetchSoapMethodXml();
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

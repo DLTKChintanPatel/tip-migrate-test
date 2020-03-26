@@ -1,14 +1,17 @@
-// LINT_TAG 1D573061132BADC3081284FDD3A08EAEB07595D8B61E2410A74C22CF2BA7E407
+// LINT_TAG C401BA5C5AFBF676CB96F7A6BB3EDB9942B351432CE58B0098EF7ABFF0E0AF86
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.DELTEK_SOAP_RESPONSE_MSG_SEVERITY;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Message;
 import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.MethodResponse;
 import java.util.List;
 
-public class TipcpintfxsServiceClientBaseResponseDTO {
+public class TipcpintfxsServiceClientBaseResponseDTO extends BaseDTO {
     private DELTEK_SOAP_RESPONSE_MSG_SEVERITY severity;
-    private String message;
+    private Boolean success;
+    private String soapMethodRequest;
+    private String soapMethodResponse;
 
     public TipcpintfxsServiceClientBaseResponseDTO() {
         setDefaultStatus();
@@ -25,7 +28,7 @@ public class TipcpintfxsServiceClientBaseResponseDTO {
     
     public void setDefaultStatus() {
         this.severity = DELTEK_SOAP_RESPONSE_MSG_SEVERITY.ERROR;
-        this.message = "No response";
+        this.setMessage("No response");
     }
     
     public DELTEK_SOAP_RESPONSE_MSG_SEVERITY getSeverity() {
@@ -55,15 +58,18 @@ public class TipcpintfxsServiceClientBaseResponseDTO {
                 }
             }
         }
-        this.message = sb.toString();
+        this.setMessage(sb.toString());
     }
 
-    public String getMessage() {
-        return message;
-    }
+    public Boolean getSuccess() { return success; }
 
-    public void setMessage(String message) {
-        this.message = message;
-    }
-    
+    public void setSuccess(Boolean success) { this.success = success; }
+
+    public String getSoapMethodRequest() { return soapMethodRequest; }
+
+    public void setSoapMethodRequest(String soapMethodRequest) { this.soapMethodRequest = soapMethodRequest; }
+
+    public String getSoapMethodResponse() { return soapMethodResponse; }
+
+    public void setSoapMethodResponse(String soapMethodResponse) { this.soapMethodResponse = soapMethodResponse; }
 }

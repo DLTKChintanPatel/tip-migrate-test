@@ -1,4 +1,4 @@
-// LINT_TAG 6DE05B85992FF9BF2762A0DE8A8E9DD98ACB3E09D7C72998732E2628508AC070
+// LINT_TAG 9EB5D4FAF823ECCBA73AAEE3172418CC9C028953A0753207701E41CEAB3FEFC8
 package com.tiptech.tipqadatamodel.dto;
 
 public class SoapConnectionRequestDTO extends BaseRequestDTO{
@@ -6,9 +6,12 @@ public class SoapConnectionRequestDTO extends BaseRequestDTO{
     private String mrpType;
     private String agentType;
     private String interfaceType;
-    private String companyId;
     private String systemName;
+    private String companyId;
+    private String wsTokenUserName;
+    private String wsTokenPassword;
     private String vendorId;
+    private String soapMethodXml;
 
     public SoapConnectionRequestDTO() {
     }
@@ -45,20 +48,28 @@ public class SoapConnectionRequestDTO extends BaseRequestDTO{
         this.interfaceType = interfaceType;
     }
 
-    public String getCompanyId() {
-        return companyId;
-    }
-
-    public void setCompanyId(String companyId) {
-        this.companyId = companyId;
-    }
-
     public String getSystemName() {
         return systemName;
     }
 
     public void setSystemName(String systemName) {
         this.systemName = systemName;
+    }
+
+    public String getCompanyId() {
+        return companyId;
+    }
+
+    public String getWsTokenUserName() { return wsTokenUserName; }
+
+    public void setWsTokenUserName(String wsTokenUserName) { this.wsTokenUserName = wsTokenUserName; }
+
+    public String getWsTokenPassword() { return wsTokenPassword; }
+
+    public void setWsTokenPassword(String wsTokenPassword) { this.wsTokenPassword = wsTokenPassword; }
+
+    public void setCompanyId(String companyId) {
+        this.companyId = companyId;
     }
 
     public String getVendorId() {
@@ -68,6 +79,10 @@ public class SoapConnectionRequestDTO extends BaseRequestDTO{
     public void setVendorId(String vendorId) {
         this.vendorId = vendorId;
     }
+
+    public String getSoapMethodXml() { return soapMethodXml; }
+
+    public void setSoapMethodXml(String soapMethodXml) { this.soapMethodXml = soapMethodXml; }
 
     @Override
     public boolean validate() throws Exception {
