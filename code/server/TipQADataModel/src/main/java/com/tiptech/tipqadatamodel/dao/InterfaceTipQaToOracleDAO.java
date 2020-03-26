@@ -135,13 +135,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setLong("sourceLineId",1L); 
             query.setLong("processFlag",1L);
             query.setLong("transactionMode",3L); 
-            query.setLong("lastUpdatedBy",0L);
+            query.setLong("lastUpdatedBy",8784L);
             query.setTimestamp("lastUpdateDate", now);
             query.setTimestamp("creationDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
-            query.setLong("createdBy",0L);
+            query.setLong("createdBy",8784L);
             query.setTimestamp("transactionDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
-            query.setLong("organizationId",Long.parseLong(gHostTrans.getWarehouse())); 
-            query.setLong("transactionQuantity",gHostTrans.getQtyAccepted().longValue()); 
+            query.setLong("organizationId",Long.parseLong(gHostTrans.getWarehouse()));
+            query.setBigDecimal("transactionQuantity", gHostTrans.getQtyAccepted());
             query.setString("transactionUom",gHostTrans.getInventoryUom());
             query.setLong("transactionTypeId",Long.parseLong(gHostTrans.getHostOrderNumber())); 
             query.setString("itemSegment1",gHostTrans.getPartNumber());
@@ -204,10 +204,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("sourceCode","TIPQA");
             query.setParameter("sourceLineId",1L);
             query.setParameter("processFlag",1L);
-            query.setParameter("lastUpdatedBy",0L);
+            query.setParameter("lastUpdatedBy",8784L);
             query.setParameter("lastUpdateDate",now);
             query.setParameter("creationDate", gHostTrans.getDateCompleted());
-            query.setParameter("createdBy",0L);
+            query.setParameter("createdBy",8784L);
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
             query.setParameter("lotNumber",gHostTransDisp.getLotCode());
             query.setParameter("lotExpirationDate",gHostTransDisp.getShelfLifeExpire(), StandardBasicTypes.DATE);
@@ -243,10 +243,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("transactionInterfaceId",id);
             query.setParameter("sourceCode","TIPQA");
             query.setParameter("sourceLineId",1L);
-            query.setParameter("lastUpdatedBy",0L);
+            query.setParameter("lastUpdatedBy",8784L);
             query.setParameter("lastUpdateDate",now);
             query.setParameter("creationDate",(Date)gHostTrans.getDateCompleted());
-            query.setParameter("createdBy",0L);
+            query.setParameter("createdBy",8784L);
             query.setParameter("fmSerialNumber",gHostTransDisp.getSerialNum());
             query.executeUpdate();
             
