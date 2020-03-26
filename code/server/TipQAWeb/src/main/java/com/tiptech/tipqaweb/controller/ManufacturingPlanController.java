@@ -1,4 +1,4 @@
-// LINT_TAG 23359F65E395A5AAF7500D5999DA6DAF0B7A73EA904016A2E1B0B8A3C2F591C1
+// LINT_TAG 28B9AB5473CC46800B62AE1D9DECF77FB5AEC52F60B667DC8C85F90A2343F479
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -37,10 +37,10 @@ import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanListResponseDTO;
-import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SavePlanApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
@@ -61,13 +61,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
+
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
 @RestController(value = "ManufacturingPlanController")
 public class ManufacturingPlanController {
@@ -554,6 +555,7 @@ public class ManufacturingPlanController {
                     payload.setForApprStatus(true);
                     pushNotificationService.publish(businessUnit, payload);
                 }
+                manufacturingPlanService.applyApprovalToWOs(request, response);
             }
         }catch(Exception e) {
             response = new UpdateReadyForApprovalStatusResponseDTO();
