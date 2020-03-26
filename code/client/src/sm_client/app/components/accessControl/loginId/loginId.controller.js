@@ -754,6 +754,13 @@ class LoginIdController extends ComponentController {
     personnelIdFindFormGridClickOK(selectedRowData) {
         if (selectedRowData) {
             this.domain.currentSelectedLoginIdDetail.personnelId = selectedRowData.personnelId;
+            this.domain.currentSelectedLoginIdDetail.loginId = selectedRowData.loginId;
+            this.domain.currentSelectedLoginIdDetail.firstname = selectedRowData.firstname;
+            this.domain.currentSelectedLoginIdDetail.lastname = selectedRowData.lastname;
+            this.domain.currentSelectedLoginIdDetail.phone = selectedRowData.phone;
+            this.domain.currentSelectedLoginIdDetail.email = selectedRowData.email;
+            this.domain.currentSelectedLoginIdDetail.inspStampId = selectedRowData.inspStampId;
+            this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit = selectedRowData.businessUnit;
             this.domain.loginIdDataModified = true;
             this.dataModified();
         }
