@@ -1,4 +1,4 @@
-// LINT_TAG 46BF4C23C498A5B10B76C57894365E1D3BD3A659E607982A75B6AB506B3AD11C
+// LINT_TAG 36F672A6BB30CF32C9A158CAE3ACCD1CD0578CB03A760B684F9C25FABA7D257D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -1287,5 +1287,30 @@ public class AttachmentsDAO extends BaseDAO {
             }
         }
         return newGrpId;
+    }
+
+    public boolean markAttachmentAsViewed(Session session, String module, String busUnit, long atSn, long atRev) {
+        boolean retval = false;
+        String atName = module.toUpperCase() + "_CRIT_ATTACH";
+
+        StringBuilder sqlBase = new StringBuilder(200);
+        sqlBase.append("UPDATE ");
+        sqlBase.append(atName);
+        sqlBase.append(" \n");
+        sqlBase.append("SET DOC_VIEWED = 'T' \n");
+        sqlBase.append("WHERE BUSINESS_UNIT = :bu AND AT_SN = :atSn AND AT_REV = :atRev ");
+
+        logger.debug(sqlBase.toString());
+
+        NativeQuery qryUpd = session.createNativeQuery(sqlBase.toString());
+        qryUpd.setParameter("atSn", atSn);
+        qryUpd.setParameter("atRev", atRev);
+        qryUpd.setParameter("bu", busUnit);
+        int res = qryUpd.executeUpdate();
+        logger.debug("Number of rows updated: " + res);
+        if (res == 1) {
+            retval = true;
+        }
+        return retval;
     }
 }
