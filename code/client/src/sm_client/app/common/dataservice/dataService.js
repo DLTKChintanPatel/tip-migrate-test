@@ -1,4 +1,4 @@
-// LINT_TAG 7E70A602D89DC1DC95AFECC85A87CF4F8736940E80C0A1B6CD1F91F43BA6543A
+// LINT_TAG 363281E9F338140EF0DEF2CFD2BF9A2FB1A3241FA123466872C2AB8ED7FC96C7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -500,7 +500,7 @@ class DataService {
     */
     }
 
-    uploadFileMultipart(api, file, additionalFormAttributes, hideLoadPanel) {
+    uploadFileMultipart(api, file, additionalFormAttributes, fileAttributeName, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         this.updateLoggedInUsers("ServiceCall");
 
@@ -509,10 +509,12 @@ class DataService {
 
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
-
+        fileAttributeName = fileAttributeName ? fileAttributeName : "file";
         let formData = new FormData();
-        let ignoredFields = [ 'file' ];
-        formData.append('file', file);
+        let ignoredFields = [ fileAttributeName ];
+        if (file) { // only send file when file exist, otherwise sending null will give exception
+            formData.append(fileAttributeName, file);
+        }
 
         if (additionalFormAttributes &&  Object.keys(additionalFormAttributes).length) {
             for (let key in additionalFormAttributes) {
@@ -8610,6 +8612,10 @@ class DataService {
 
     uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P') {
         return this.uploadFileMultipart('/dm/uploadDmDocument', file, { documentStoredAs });
+    }
+
+    updateAttachmentWithMultipart(file, additionalAttributes) {
+        return this.uploadFileMultipart('/updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
     }
 
     static factory($q, $http, restService) {

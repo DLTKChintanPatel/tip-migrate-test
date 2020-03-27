@@ -1,4 +1,4 @@
-// LINT_TAG 698A68302E76A9865CD6A37655830A578A4FC4441F28C844A6EB864C6D81361E
+// LINT_TAG B386C85149F1DC1B9DC784B0E4EEB780ED50A713F7C1C07696C0198D37D91C53
 'use strict';
 import $log from 'hlog';
 import SupplierStatusController from '../supplierStatus.controller';
@@ -36,6 +36,13 @@ class SupplierStatusFormViewController extends SupplierStatusController {
             this.record.appliesToCommodity = false;
         }
 
+        this.pnAslStatusList = [
+            { "id": null, "name": "" },
+            { "id": 'Y', "name": "Y - " + this.vari[0].YES },
+            { "id": 'N', "name": "N - " + this.vari[0].NO },
+            { "id": 'P', "name": "P - " + this.vari[0].PREFERRED }
+        ];
+
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
@@ -50,8 +57,10 @@ class SupplierStatusFormViewController extends SupplierStatusController {
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             if (self.record.statusCode && self.record.statusCode != "") {
                 if (self.record.supplierStatus && self.record.supplierStatus != "") {
-                    self.convertDataForServer(self.record);
-                    self.saveData(self.record);
+                    if (self.validPnAslStatus()) {
+                        self.convertDataForServer(self.record);
+                        self.saveData(self.record);
+                    }
                 } else {
                     self.scope.$emit("SET_WARNING_MESS", self.vari[0].ENTER_SUPPLER_STATUS);
                     angular.element('#warningMess').modal('show');
@@ -71,6 +80,7 @@ class SupplierStatusFormViewController extends SupplierStatusController {
                 "appliesToSupplier":  false,
                 "appliesToPart":      false,
                 "appliesToCommodity": false,
+                "pnAslStatus":        null
             };
             if (self.domain.viewOnly || self.domain.currentSelectedRecord.RStatus == 'I' || self.record.businessUnit != self.userData.businessUnit) {
                 self.isScreenReadOnly = true;
@@ -109,6 +119,16 @@ class SupplierStatusFormViewController extends SupplierStatusController {
         item.appliesToSupplier = item.appliesToSupplier == true ? 'T' : 'F';
         item.appliesToPart = item.appliesToPart == true ? 'T' : 'F';
         item.appliesToCommodity = item.appliesToCommodity == true ? 'T' : 'F';
+    }
+
+    validPnAslStatus() {
+        if (this.isBUDeltekIntegrated && this.record.appliesToPart && !this.record.pnAslStatus) {
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].ENTER_PN_ASL_STATUS);
+            angular.element('#warningMess').modal('show');
+            return false;
+        }
+
+        return true;
     }
 }
 
