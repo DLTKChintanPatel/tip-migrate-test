@@ -1,4 +1,4 @@
-// LINT_TAG AE1CD14FBA2EA4671B8B0B66DFC8D84F887BB508B83D2C81E4A902F0FCFB7134
+// LINT_TAG A2FE5B7DE5AEB3EB19570973DCEADDBDEA3B4437A75F424EC35F10131E7F0E11
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -301,7 +301,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                     "dmsn":         e.data.dmsn,
                     "docRev":       e.data.docRev,
                     "fileName":     e.data.filename,
-                    "businessUnit": data.businessUnit
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.dmDocumentDownloadRequestDTO = dmDocumentDownloadRequestDTO;
                 let currDate = new Date();
@@ -875,16 +875,41 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             this.inputElem = document.createElement( "INPUT" );
             this.inputElem.setAttribute( "type", "file" );
             this.inputElem.setAttribute( "ng-model", "file" );
-            this.inputElem.setAttribute( "ng-change", "uploadFileChecks()" );
             this.inputElem.setAttribute( "multiple", "true" );
             this.inputElem.addEventListener( 'change', function ( evt ) {
                 var selectedFiles = evt.target.files;
                 self.fileRef = selectedFiles;
-                self.uploadFileChecks();
+                self.loadFileNames();
                 evt.target.value = null; //JPC 3/16/16 Joe found that inserting the same attachment again does nothing.
             }, false );
         }
         this.inputElem.click();
+    }
+
+    loadFileNames() {
+        this.documentNames = [];
+        if (!this.fileRef) {
+            return;
+        }
+        let self = this;
+        self.attachedDocuments = [];
+        Array.prototype.forEach.call( this.fileRef, fileObj => {
+            self.documentNames.push(fileObj.name);
+            self.attachedDocuments.push({
+                "file":               fileObj,
+                "filename":           fileObj.name,
+                "documentStoredAs":   "P",
+                "businessUnit":       this.userData.businessUnit,
+                "supplier":           this.domain.currentSupplierNumber,
+                "siteCode":           this.domain.currentSiteCode,
+                "docTitle":           fileObj.name,
+                "documentIdentifier": "",
+                "documentRevision":   "",
+                "dmReferenceDoc":     ""
+            });
+        });
+        this.fileCheckDone();
+        this.disableSubmitBtn = false;
     }
 
     uploadFileChecks () {
@@ -985,44 +1010,68 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
     saveAttachedDocs ( params ) {
         // set visible/changeable screen values (may have changed since table load)
-        params.dmTypeCode = this.smDocumentsSubmittal.selectedDmType.dmTypeCode;
-        params.poNumber = this.smDocumentsSubmittal.poNumber;
-        params.poLine = this.smDocumentsSubmittal.poLineNum;
-        params.releaseNum = this.smDocumentsSubmittal.poReleaseNum;
-        params.receiverNum = this.smDocumentsSubmittal.receiverNum;
-        params.supplier = this.domain.currentSupplierNumber;
-        params.siteCode = this.domain.currentSiteCode;
-        this.dataService.addDmDocument( params )
-            .then( data => {
-                $log.info( 'attachmentDocs: ', data );
-                if ( data.data.message ) {
-                    this.warningMessage = this.getVariMessage( data.data.message );
-                    angular.element( '#warningMess' ).modal( 'show' );
-                    if ( data.data.message == "PO_SET_VALID_REQUIRED" ) {
-                        this.clearPoData();
-                    }
-                    if ( data.data.message == "RECEIVER_REQUIRED" ) {
-                        this.clearReceiverData();
-                    }
-                } else {
-                    this.smDocumentsSubmittalGridData.shift();
-                    if ( this.smDocumentsSubmittalGridData.length == 0 || !this.smDocumentsSubmittalGridData[0].supplier) {
-                        //clear all field, close model and update Associated Doc grid
-                        this.clearDocumentSubmitData();
-                        angular.element( '#submitDocument' ).modal( 'hide' );
-                        this.loadSMAssociatedDocumentsGrid();
+        let self = this;
+        if (params) {
+            let  promise = Promise.resolve(true);
+            if (!params.dmrsn) {
+                promise = this.uploadDmDocumentFileAndGetUploadedFileInfo(params.file).then(data => {
+                    if (data.message) {
+                        self.showUploadErrorMessage();
                     } else {
-                        //pass next obj from array
-                        this.saveAttachedDocs( this.smDocumentsSubmittalGridData[0] );
+                        params.dmrsn = data.dmrsn;
                     }
-                }
-            } );
+                });
+            }
+            Promise.all([ promise ]).then(() => {
+                params.dmTypeCode = self.smDocumentsSubmittal.selectedDmType.dmTypeCode;
+                params.poNumber = self.smDocumentsSubmittal.poNumber;
+                params.poLine = self.smDocumentsSubmittal.poLineNum;
+                params.releaseNum = self.smDocumentsSubmittal.poReleaseNum;
+                params.receiverNum = self.smDocumentsSubmittal.receiverNum;
+                params.supplier = self.domain.currentSupplierNumber;
+                params.siteCode = self.domain.currentSiteCode;
+                self.dataService.addDmDocument( params )
+                    .then( data => {
+                        $log.info( 'attachmentDocs: ', data );
+                        if ( data.data.message ) {
+                            self.warningMessage = self.getVariMessage( data.data.message );
+                            angular.element( '#warningMess' ).modal( 'show' );
+                            if ( data.data.message == "PO_SET_VALID_REQUIRED" ) {
+                                self.clearPoData();
+                            }
+                            if ( data.data.message == "RECEIVER_REQUIRED" ) {
+                                self.clearReceiverData();
+                            }
+                        } else {
+                            self.smDocumentsSubmittalGridData.shift();
+                            if ( self.smDocumentsSubmittalGridData.length == 0 || !self.smDocumentsSubmittalGridData[0].supplier) {
+                                //clear all field, close model and update Associated Doc grid
+                                self.clearDocumentSubmitData();
+                                angular.element( '#submitDocument' ).modal( 'hide' );
+                                self.loadSMAssociatedDocumentsGrid();
+                            } else {
+                                //pass next obj from array
+                                self.saveAttachedDocs( self.smDocumentsSubmittalGridData[0] );
+                            }
+                        }
+                    } );
+            });
+        }
     }
 
     getCurrentDate() {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
+    }
+
+    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P') {
+        return this.dataService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs).then(res => res.data);
+    }
+
+    showUploadErrorMessage(errorUploadingFiles) {
+        let message = this.getVariMessage("ERROR_UPLOADING_FILES");
+        this.showWarningMessage(message);
     }
 }
 
