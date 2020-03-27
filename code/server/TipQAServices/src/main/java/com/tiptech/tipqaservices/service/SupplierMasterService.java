@@ -1,4 +1,4 @@
-// LINT_TAG 9913DFEFF62BC7BA3EC5F276BA12BC924265B8A4BCFD94C1D808CE1BFAEBC39A
+// LINT_TAG 3C8AB6A829B3BD15009306F19AED1D14966080F3BEB8F6679B9CD8E09F886E1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,7 +50,6 @@ import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
-import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -173,7 +172,6 @@ import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -1870,19 +1868,8 @@ public class SupplierMasterService {
             }
         }
 
-        DmRepository repository = new DmRepository();
-
-        repository.setDocumentStoredAs( "P" );
-        repository.setFilename( req.getFilename() );
-        repository.setBusinessUnit( req.getBusinessUnit() );
         Date now = dateUtils.getCurrentDBDate();
         Date tnow = DateUtils.truncate( now );
-        repository.setDateModified( now );
-
-        byte[] bytes = req.getDocument();
-        Blob blob = new javax.sql.rowset.serial.SerialBlob( bytes );
-
-        repository.setDocument( blob );
         
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1891,14 +1878,13 @@ public class SupplierMasterService {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
 
-            dmRepositoryDAO.saveDmRepository( repository, session );
-
             DmDocument document = new DmDocument();
             document.setDefaults();
             document.setRevision( 1L );
             document.setBusinessUnit( req.getBusinessUnit() );
             document.setDocRev( "1A" );
             document.setWhoResp( userInfo.getLoginId() );
+            document.setDmsn(req.getDmsn());
 
             if ( dmType != null && "T".equals( dmType.getAutoAssignDocAuthor() ) ) {
                 document.setDocAuthor( userInfo.getLoginId() );
@@ -2127,7 +2113,7 @@ public class SupplierMasterService {
                 //                      DOCUMENTREV_VALIDATE
                 DmReleased dmReleased = new DmReleased();
                 dmReleased.setDmsn( document.getDmsn() );
-                dmReleased.setDmrsn( repository.getDmrsn() );
+                dmReleased.setDmrsn(req.getDmrsn());
                 dmReleased.setDocRev( document.getDocRev() );
                 dmReleased.setFilename( document.getFilename() );
                 dmReleased.setDateReleased( now );
@@ -2135,7 +2121,7 @@ public class SupplierMasterService {
                 dmReleased.setRevSupersedesPreRev( "F" );
                 dmReleased.setBusinessUnit( req.getBusinessUnit() );
                 dmReleased.setNcsn( 0L );
-                dmReleased.setDocumentStoredAs( repository.getDocumentStoredAs() );
+                dmReleased.setDocumentStoredAs("P");
 
                 dmReleasedDAO.saveDmReleased( dmReleased, session );
             }
