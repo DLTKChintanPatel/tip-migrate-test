@@ -1,4 +1,4 @@
-// LINT_TAG 64FC0FA80505B5AFC9863D4682B93C7B4DE8754B44D06DF2D83E62AC267340A4
+// LINT_TAG DD4DB4523643A18C76485981F23AC0BBDAADCB044A8F1E5C94F376AE9C09841D
 'use strict';
 import $log from 'hlog';
 
@@ -316,6 +316,11 @@ class traceableElementTransactionsListService {
                 "dataField": 'workShift',
                 "caption":   lang.WORK_SHIFT
             },
+            {
+                "alignment": 'center',
+                "dataField": 'batchNumber',
+                "caption":   lang.BATCH_NUMBER
+            }
         ];
 
         return columns;
