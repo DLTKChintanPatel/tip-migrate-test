@@ -1,4 +1,4 @@
-// LINT_TAG AB3AC9243ED1E1C2E320949D35E2E5C4197A549570ACB60DFD00A4FE69326C8
+// LINT_TAG E2965F9F4674E952911D8460B91053ECA1149F4041ACDE461880A0284EBB2115
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ZNextIdDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
@@ -74,6 +75,7 @@ import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrQicRanksAudit;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
@@ -131,6 +133,8 @@ import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
+
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
@@ -332,7 +336,10 @@ public class SupplierMasterService {
     
     @Autowired
     SupplierRatingDAO supplierRatingDAO;
-     
+
+    @Autowired
+    private ItemDAO itemDAO;
+
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
         columns.add("G_VENDOR_SITES.ENTID_D_CAGE_CODE");
@@ -1421,6 +1428,10 @@ public class SupplierMasterService {
         if ( gHostVendorPartStatus == null ) {
             gHostVendorPartStatus = new GHostVendorPartStatus();
             gHostVendorPartStatus.setSupplierNumber( gHostVendorPartStatus.getSupplierNumber() );
+            GItemMaster part = itemDAO.getItemMaster(partStatus.getPartNumber(), partStatus.getBusinessUnit());
+            if (!isNull(part)) {
+                gHostVendorPartStatus.setHostMrpType(part.getHostMrpType());
+            }
         }
         BeanUtils.copyProperties( partStatus, gHostVendorPartStatus );
         gHostVendorPartStatus.setHostOrganizationAsl( partStatus.getHostOrganization() );
