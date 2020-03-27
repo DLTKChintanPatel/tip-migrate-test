@@ -1,4 +1,4 @@
-// LINT_TAG 3C8AB6A829B3BD15009306F19AED1D14966080F3BEB8F6679B9CD8E09F886E1B
+// LINT_TAG AB3AC9243ED1E1C2E320949D35E2E5C4197A549570ACB60DFD00A4FE69326C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1884,7 +1884,7 @@ public class SupplierMasterService {
             document.setBusinessUnit( req.getBusinessUnit() );
             document.setDocRev( "1A" );
             document.setWhoResp( userInfo.getLoginId() );
-            document.setDmsn(req.getDmsn());
+            document.setDmrsn(req.getDmrsn());
 
             if ( dmType != null && "T".equals( dmType.getAutoAssignDocAuthor() ) ) {
                 document.setDocAuthor( userInfo.getLoginId() );
