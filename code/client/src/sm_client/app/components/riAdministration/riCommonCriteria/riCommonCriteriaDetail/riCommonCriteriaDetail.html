@@ -1,15 +1,15 @@
 <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].COMMON_CRITERIA_CODE }}</label>
+                <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}" ng-mouseenter="vm.openHelpInfo('Common_Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMON_CRITERIA_CODE }}</label>
                 <input type="text" id="critCode" ng-disabled="!vm.domain.recordCreationInProcess" ng-model="vm.domain.selectedListRow.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off" maxlength="20"/>
             </div>
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION }}</label>
                 <input type="text" ng-model="vm.domain.selectedListRow.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off" maxlength="30"/>
             </div>
             <div class="col-md-3">
-                <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label><span ng-show="vm.isRequired" class="required">*</span>
+                <label ng-mouseenter="vm.openHelpInfo('Classification_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CLASSIFICATION_CODE }}</label><span ng-show="vm.isRequired" class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                         <select id="classification" ng-model="vm.domain.selectedListRow.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.classCodeElementArrayList"
@@ -20,7 +20,7 @@
                 </div>
             </div>
             <div class="col-md-3">
-                <label>{{ vm.vari[0].SKILL_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
+                <label ng-mouseenter="vm.openHelpInfo('Skill_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SKILL_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                         <select   ng-change="vm.skillLevelChanged()" ng-model="vm.domain.selectedListRow.skillLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.skillLevelElementArrayList"
@@ -32,23 +32,23 @@
         </div>
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION }}</label>
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Defect_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_LOCATION }}</label>
                 <select class="form-control" ng-model="vm.domain.selectedListRow.defectLocation" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-options="temp.value as temp.label for temp in vm.defectLocationElementArrayList"></option>
                 </select> 
             </div>
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Reference_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REFERENCE_LOCATION }}</label>
                 <input type="text" ng-model="vm.domain.selectedListRow.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"  name="none" autocomplete="off" maxlength="20"/>
             </div>
         </div>
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
-                <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE }}</label>
+                <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}" ng-mouseenter="vm.openHelpInfo('Accountablitity_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACCOUNTABILITY_TYPE }}</label>
                 <select class="form-control" ng-model="vm.domain.selectedListRow.accountability" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                     ng-options="type.value as type.value for type in vm.accountabilityValues"></select>             
             </div>
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT }}</label>
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT }}</label>
                 <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" readonly  name="none" autocomplete="off"/>
             </div>
             <!-- <div class="col-md-3">
@@ -67,40 +67,40 @@
         <div class="row margin-btn-rows">   
             <div class="col-md-6">
                 <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header">{{ vm.vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE }}</label>
+                    <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE }}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.firstarticle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].FIRST_ARTICLE}}</label>
+                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.firstarticle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-mouseenter="vm.openHelpInfo('First_Article', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].FIRST_ARTICLE}}</label>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.lotByLot" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].STANDARD_LOT}}</label>
+                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.lotByLot" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-mouseenter="vm.openHelpInfo('Standard_Lot', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].STANDARD_LOT}}</label>
                             </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.periodicInsp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].PERIODIC_INSP}}</label>
+                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.periodicInsp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-mouseenter="vm.openHelpInfo('Periodic', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].PERIODIC_INSP}}</label>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.engineering" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].ENGINEERING}}</label>
+                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.engineering" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-mouseenter="vm.openHelpInfo('Engineering', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ENGINEERING}}</label>
                             </div>
                         </div>
                     </div>   
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.sourceInsp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].SOURCE_INSPECTION}}</label>
+                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.sourceInsp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-mouseenter="vm.openHelpInfo('Source_Inspection', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].SOURCE_INSPECTION}}</label>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.appliesToCertify" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].CERTIFIED}}</label>
+                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.appliesToCertify" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-mouseenter="vm.openHelpInfo('Certified', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].CERTIFIED}}</label>
                             </div>
                         </div>
                     </div>          
