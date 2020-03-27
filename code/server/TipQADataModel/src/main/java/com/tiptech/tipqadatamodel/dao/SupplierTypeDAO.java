@@ -1,4 +1,4 @@
-// LINT_TAG 625466167CD40F7C1E195EB1E875ABD03BDA84D0C8198C930AAC0053737C6D82
+// LINT_TAG FA3F7B762E53DCDBFD54BF273F0C098B004652B1D5C3844E82BA14D1EFFC94F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.SrVendorType;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -18,6 +19,11 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 
 /**
  *
@@ -106,5 +112,16 @@ public class SupplierTypeDAO extends BaseDAO{
             throw e; 
         } 
         return isSuccess;
+    }
+
+    public List<String> getSupplierTypes(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<String> query = builder.createQuery(String.class);
+        Root<SrVendorType> root = query.from(SrVendorType.class);
+        List<Predicate> predicates = new ArrayList<>(1);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        query.select(root.get("vendorType")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(query).getResultList();
     }
 }

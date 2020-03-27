@@ -1,4 +1,4 @@
-// LINT_TAG E8D57D02FEF8DEA752502AE46FE780ABD85AD5B918A59A86D73C60F4D1E2C561
+// LINT_TAG A7A37D027CB5103EC7A1F871F909C1E4D7342C8A2602E406A2C4160F59CC04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -657,6 +657,7 @@ public class ConfigurationService {
             supplierStatusCode.setAppliesToSupplier(StringHelper.isNullorEmpty(request.getAppliesToSupplier()) ? "F" : request.getAppliesToSupplier());
             supplierStatusCode.setAppliesToPart(StringHelper.isNullorEmpty(request.getAppliesToPart()) ? "F" : request.getAppliesToPart());
             supplierStatusCode.setAppliesToCommodity(StringHelper.isNullorEmpty(request.getAppliesToCommodity()) ? "F" : request.getAppliesToCommodity());
+            supplierStatusCode.setPnAslStatus(request.getPnAslStatus());
             supplierStatusCode.setBusinessUnit(request.getBusinessUnit());
         } else {
             boolean isSrStatusUsed = false;
@@ -696,6 +697,7 @@ public class ConfigurationService {
                 supplierStatusCode.setAppliesToSupplier(StringHelper.isNullorEmpty(request.getAppliesToSupplier()) ? "F" : request.getAppliesToSupplier());
                 supplierStatusCode.setAppliesToPart(StringHelper.isNullorEmpty(request.getAppliesToPart()) ? "F" : request.getAppliesToPart());
                 supplierStatusCode.setAppliesToCommodity(StringHelper.isNullorEmpty(request.getAppliesToCommodity()) ? "F" : request.getAppliesToCommodity());
+                supplierStatusCode.setPnAslStatus(request.getPnAslStatus());
                 supplierStatusCode.setBusinessUnit(request.getBusinessUnit());
             }
         }

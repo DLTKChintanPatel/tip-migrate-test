@@ -1,4 +1,4 @@
-// LINT_TAG 7C97F88F2D8F6E85F613F6CC3A7DECF57A9A438D9C0815E41F83FF2E84FF47CD
+// LINT_TAG DFC8D1E27293694098AB9FD1C4C63F7075AF68AE51CDE360648C70C513DB0574
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,7 +128,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "       DM_DOCUMENT.OWNER, \n" );
         sql.append( "       DM_DOCUMENT.DATE_MODIFIED, \n" );
         sql.append( "       DM_DOCUMENT.FILENAME, \n" );
-        sql.append( "       DM_DOCUMENT.DOC_REVIEW_DATE \n" );
+        sql.append( "       DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
+        sql.append( "       DM_DOCUMENT.DMRSN \n" );
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
@@ -150,7 +151,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "  DM_DOCUMENT.OWNER, \n" );
         sql.append( "  DM_DOCUMENT.DATE_MODIFIED, \n" );
         sql.append( "  DM_DOCUMENT.FILENAME, \n" );
-        sql.append( "  DM_DOCUMENT.DOC_REVIEW_DATE \n" );
+        sql.append( "  DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
+        sql.append( "  DM_DOCUMENT.DMRSN \n" );
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
@@ -185,6 +187,7 @@ public class DMDocumentDAO extends BaseDAO {
             document.setDateModified( (Timestamp) item[10] );
             document.setFilename( (String) item[11] );
             document.setDocReviewDate( (Timestamp) item[12] );
+            document.setDmrsn( ( (BigDecimal) item[13] ).longValueExact() );
 
             response.add( document );
         }

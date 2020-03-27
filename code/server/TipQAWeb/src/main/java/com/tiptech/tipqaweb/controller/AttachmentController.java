@@ -1,4 +1,4 @@
-// LINT_TAG CA1FC45DE8177DD438A12FF639B6D7858FAE0EC4E22050F43BFBF891D31BB55E
+// LINT_TAG 9FB06B1C104BA8D1F5F436171865D79F6512D5B23423FDA2A415292C7871F688
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAttachment;
@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  *
@@ -228,6 +229,30 @@ public class AttachmentController {
             return 0;
         }
         return 0;
+    }
+
+    @RequestMapping(value = "/updateAttachmentWithMultipart", method = RequestMethod.POST, consumes = {"multipart/form-data"})
+    public @ResponseBody
+    AttachmentResponseDTO updateAttachmentWithMultipart(
+            @RequestParam(name = "attachmentFile", required = false) MultipartFile attachmentFile,
+            @ModelAttribute AttachmentUpdateRequestDTO req) {
+        AttachmentResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                if(attachmentFile != null) {
+                    req.setAttachment(attachmentFile.getBytes());
+                }
+                return attachmentsService.updateAttachment(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            //AttachmentResponseDTO
+            response = new AttachmentResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
     }
 
     @RequestMapping(value = "/downloadDMDocumentGET", method = RequestMethod.PUT)
