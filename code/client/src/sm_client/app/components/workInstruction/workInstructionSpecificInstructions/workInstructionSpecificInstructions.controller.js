@@ -1,4 +1,4 @@
-// LINT_TAG F5204B41564FDAD37129EB51A175DCB67EB93F1977BD7DE1361F1BC76510EB2D
+// LINT_TAG 8DDB141532D72D6EED0DF1C2B279677CB23F196E3679EA2AF2B739BE997FCE73
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -179,7 +179,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         || (this.domain.workInstructions.queryType == 'routing'
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
         || (this.domain.workInstructions.queryType == 'workOrder'
-        && record.workOrder == header.workOrder)
+        && (record.workOrder == header.workOrder || record.workOrder == 'N/A'))
         && (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus != 'C' && this.domain.canEditCurrentOperationStep)
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         );
@@ -290,6 +290,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                         this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex] = data.data.snSpecificInstruction;
                         this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction;
                         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+                        this.scope.$broadcast('SAVE_ELEMENT_REL');
                     }
                     if (data.data.planApprovalStatus) {
                         this.setWorkOrderApprovalStatus(data.data.planApprovalStatus);
