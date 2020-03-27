@@ -1,4 +1,4 @@
-// LINT_TAG 9913DFEFF62BC7BA3EC5F276BA12BC924265B8A4BCFD94C1D808CE1BFAEBC39A
+// LINT_TAG 64EA1F590D3FFD5E4FB47FEFC5CCC626A4765C090AD5F7534BD7AC1A6E2FFA02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -632,7 +632,7 @@ public class SupplierMasterService {
                         tmpRank = new SrQicRanks(smRecord.getVNumber(), weights.getQicCode(), weights.getQicWeight(), 100L, weights.getBusinessUnit(), weights.getSrCategory(), site.getSiteCode(), BigDecimal.valueOf(weights.getQicWeight()),userInfo.getLoginId(), dateUtils.getCurrentDBDate(),1);
                     }
                     //save rank
-                    qicRanksDAO.addQicOnCategoryUpdate(session, tmpRank.getSupplierNumber(), tmpRank.getSrCategory(), tmpRank.getQicCode(), tmpRank.getBusinessUnit(), tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp());
+                    qicRanksDAO.addQicOnCategoryUpdate(session, tmpRank.getSupplierNumber(), tmpRank.getSrCategory(), tmpRank.getQicCode(), tmpRank.getBusinessUnit(), tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp(), tmpRank.getRevision());
                 }
             }
             //delete old ranks
