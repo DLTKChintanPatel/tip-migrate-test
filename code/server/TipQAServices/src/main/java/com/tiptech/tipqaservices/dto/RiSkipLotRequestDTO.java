@@ -8,8 +8,9 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
-import java.util.List;
 import org.apache.commons.lang3.StringUtils;
+
+import java.util.List;
 
 /**
  *
@@ -23,7 +24,17 @@ public class RiSkipLotRequestDTO extends RequestDTO {
     private boolean labelPrint;
     private List<RiTransact> transactList;
     private Boolean userAcceptedAllWarnings;
-    
+
+    private String partRevision;
+    private String manufacturer;
+    private String factoryCode;
+    private String location;
+    private String supplier;
+    private String siteCode;
+    private String iitype;
+    private String reinspect;
+    private String faiIncomplete;
+
     public RiSkipLotRequestDTO() {}
 
     public Long getRisn() {
@@ -81,9 +92,79 @@ public class RiSkipLotRequestDTO extends RequestDTO {
     public void setUserAcceptedAllWarnings(Boolean userAcceptedAllWarnings) {
         this.userAcceptedAllWarnings = userAcceptedAllWarnings;
     }
-    
-    
-    
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+
+    public String getManufacturer() {
+        return manufacturer;
+    }
+
+    public void setManufacturer(String manufacturer) {
+        this.manufacturer = manufacturer;
+    }
+
+    public String getFactoryCode() {
+        return factoryCode;
+    }
+
+    public void setFactoryCode(String factoryCode) {
+        this.factoryCode = factoryCode;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getIitype() {
+        return iitype;
+    }
+
+    public void setIitype(String iitype) {
+        this.iitype = iitype;
+    }
+
+    public String getReinspect() {
+        return reinspect;
+    }
+
+    public void setReinspect(String reinspect) {
+        this.reinspect = reinspect;
+    }
+
+    public String getFaiIncomplete() {
+        return faiIncomplete;
+    }
+
+    public void setFaiIncomplete(String faiIncomplete) {
+        this.faiIncomplete = faiIncomplete;
+    }
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
