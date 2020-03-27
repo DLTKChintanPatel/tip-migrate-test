@@ -1,4 +1,4 @@
-// LINT_TAG B357E30570F2F23A7025B430D1312E59401666FB7C6D1B4F35405267F66193E6
+// LINT_TAG A2FE5B7DE5AEB3EB19570973DCEADDBDEA3B4437A75F424EC35F10131E7F0E11
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -301,7 +301,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                     "dmsn":         e.data.dmsn,
                     "docRev":       e.data.docRev,
                     "fileName":     e.data.filename,
-                    "businessUnit": data.businessUnit
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.dmDocumentDownloadRequestDTO = dmDocumentDownloadRequestDTO;
                 let currDate = new Date();
