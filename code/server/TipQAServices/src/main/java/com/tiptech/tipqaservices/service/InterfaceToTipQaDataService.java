@@ -1,4 +1,4 @@
-// LINT_TAG B75C0044A1FB70DDEA1D5E6E3A16C0C9C29232A792DB8CCD3D7EDD29FB1354E8
+// LINT_TAG BA056B12A7F34C67F19A6403AB8941D983B8628C5DF82B84A4BFCC041B3F4933
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6251,35 +6251,40 @@ public class InterfaceToTipQaDataService {
                     saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
                     continue;
                 }
-                if("D".equals(stgReceiverStock.getTransType())){
-                    riRecord.setRStatus("I");
-                } else {
-                    riRecord.setRStatus("A");
-                }
-                if ((BigDecimal.ZERO).compareTo(stgReceiverStock.getQtyStocked()) == 0){
-                    errorMessage = "IRT-10 Stock Quantity is zero (RECEIVER_NUM: "+ stgReceiverStock.getReceiverNum() + ")";
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
-                    saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
-                    continue;
-                }
-                boolean setQty = setQtyStockToRiRecord(riRecord, stgReceiverStock, agentInfo, logId, errorMessage, logs);
-                if(!setQty) {
-                    continue;
-                }
-                Boolean saveResult = true;
                 try {
-                    riRecord.setRevision(riRecord.getRevision() + 1);
-                    riRecord.setDateModified(dateUtils.getCurrentDBDate());
-                    riRecord.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                    riRecordDAO.UpdateSIRecord(riRecord);
-                } catch (Exception e){
-                    saveResult = false;
-                    errorMessage = e.getMessage();
+                    if ("D".equals(stgReceiverStock.getTransType())) {
+                        riRecord.setRStatus("I");
+                    } else {
+                        riRecord.setRStatus("A");
+                    }
+                    if ((BigDecimal.ZERO).compareTo(stgReceiverStock.getQtyStocked()) == 0) {
+                        errorMessage = "IRT-10 Stock Quantity is zero (RECEIVER_NUM: " + stgReceiverStock.getReceiverNum() + ")";
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
+                        saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
+                        continue;
+                    }
+                    boolean setQty = setQtyStockToRiRecord(riRecord, stgReceiverStock, agentInfo, logId, errorMessage, logs);
+                    if (!setQty) {
+                        continue;
+                    }
+                    Boolean saveResult = true;
+                    try {
+                        riRecord.setRevision(riRecord.getRevision() + 1);
+                        riRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        riRecord.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        riRecordDAO.UpdateSIRecord(riRecord);
+                    } catch (Exception e) {
+                        saveResult = false;
+                        errorMessage = e.getMessage();
+                        logger.error(e);
+                    }
+                    stgReceiverStock.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                    saveStgReceiverStock(stgReceiverStock, false, saveResult, errorMessage, agentInfo, logId, logs);
+                } catch (Exception e) {
                     logger.error(e);
+                } finally {
+                    unlockRiRecord(riRecord, businessUnit);
                 }
-                unlockRiRecord(riRecord, businessUnit);
-                stgReceiverStock.setHostLastImportDate(dateUtils.getCurrentDBDate());
-                saveStgReceiverStock(stgReceiverStock, false, saveResult, errorMessage, agentInfo, logId, logs);
             }
             response = true;
         }
