@@ -1,4 +1,4 @@
-// LINT_TAG 8F02282233765C9F1D69C01D6FF89DE115F625099EACA4325289A56F9C7AA7DC
+// LINT_TAG B75C0044A1FB70DDEA1D5E6E3A16C0C9C29232A792DB8CCD3D7EDD29FB1354E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.StgGtTstStationDAO;
-import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
-import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
-import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AcIdsAuditDAO;
 import com.tiptech.tipqadatamodel.dao.AcIdsBumAuditDAO;
@@ -36,7 +31,11 @@ import com.tiptech.tipqadatamodel.dao.GWarehouseToItemRelDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
+import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -71,6 +70,7 @@ import com.tiptech.tipqadatamodel.dao.StgGageMasterDAO;
 import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.StgGtCalResultDAO;
 import com.tiptech.tipqadatamodel.dao.StgGtCalStdUsedDAO;
+import com.tiptech.tipqadatamodel.dao.StgGtTstStationDAO;
 import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
 import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.StgLotTransactionsDAO;
@@ -97,6 +97,7 @@ import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierTypeDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelAuditDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelBumAuditDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelBumDAO;
@@ -188,6 +189,7 @@ import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
+import com.tiptech.tipqadatamodel.domain.SrVendorType;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBase;
@@ -298,7 +300,18 @@ import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.StringJoiner;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -655,6 +668,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private  GtTstStationDAO gtTstStationDAO;
+
+    @Autowired
+    private SupplierTypeDAO supplierTypeDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) || isNull(stgOp.getDeptCode())) {
@@ -3585,6 +3601,17 @@ public class InterfaceToTipQaDataService {
         return gVendorSites;
     }
 
+    private void insetSrVendorType(String vendorType, String businessUnit) throws Exception {
+        SrVendorType srVendorType = new SrVendorType();
+        srVendorType.setRStatus("A");
+        srVendorType.setBusinessUnit(businessUnit);
+        srVendorType.setVendorType(vendorType);
+        srVendorType.setVendorTypeDesc(vendorType);
+        srVendorType.setDateRevised(dateUtils.getCurrentDBDate());
+        srVendorType.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        supplierTypeDAO.createOrUpdateSupplierType(srVendorType);
+    }
+
     public Boolean processAgentVendor(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
@@ -3599,6 +3626,7 @@ public class InterfaceToTipQaDataService {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
                 try {
                     List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
+                    List<String> vendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnit);
                     for (StgVendor stgVendor : stgVendors) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Vendor record: " + stgVendor.getvNumber(), logs);
@@ -3660,6 +3688,14 @@ public class InterfaceToTipQaDataService {
                                 }
                                 updateChildVendorsSites(businessUnit, gVendor.getVNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), gVendor.getSrCategory());
                             }
+
+                            ///if vendor type is not in SR_VENDOR_TYPE table then insert into SR_VENDOR_TYPE
+                            String vType = gVendor.getVType();
+                            if(!isNull(vType) && !vendorTypeList.contains(vType)) {
+                                insetSrVendorType(vType, businessUnit);
+                                vendorTypeList.add(vType);
+                            }
+
                             stgVendor.setrStatus(saveResult ? "C" : "E");
                             ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgVendor);
                             stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
