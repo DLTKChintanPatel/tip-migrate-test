@@ -1,4 +1,4 @@
-// LINT_TAG BA056B12A7F34C67F19A6403AB8941D983B8628C5DF82B84A4BFCC041B3F4933
+// LINT_TAG 2254FCCCA4B9D09B05B8D2051125A4E5EB1EED84D8B3D8903318C688B3833B15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6848,6 +6848,7 @@ public class InterfaceToTipQaDataService {
                     snUpperLevel = snUpperLevelList.get(0);
                     oldUlRev = snUpperLevel.getUlRev();
                     UpdateSnUpperLevelRequestDTO requestDTO = createSnUpperLevelUpdateDTO(stgSnConfig, snUpperLevel, logId, agentInfo);
+                    requestDTO.setUlRev(oldUlRev);
                     UpdateSnUpperLevelResponseDTO resp = traceableConfigListService.updateSnUpperLevel(requestDTO);
                     snUpperLevel = resp.getSnUpperLevel();
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -7032,19 +7033,15 @@ public class InterfaceToTipQaDataService {
     }
     
     boolean checkIfSameLowerLevel(LowerConfigurationDTO snLowerLevel, StgSnConfig stgSnConfig) {
-        if (snLowerLevel.getWorkOrder().equals(stgSnConfig.getLlWorkOrder()) && 
-            snLowerLevel.getReceiverNumber().equals(stgSnConfig.getReceiverNumber()) &&
-            snLowerLevel.getLotCode().equals(stgSnConfig.getLotCode()) &&
-            snLowerLevel.getHeatCode().equals(stgSnConfig.getHeatCode()) &&
-            snLowerLevel.getDateCode().equals(stgSnConfig.getDateCode()) && 
-            snLowerLevel.getTraceCode().equals(stgSnConfig.getTraceCode()) && 
-            snLowerLevel.getBusinessUnit().equals(stgSnConfig.getBusinessUnit()) && 
-            snLowerLevel.getLlPartNumber().equals(stgSnConfig.getLlPartNumber()) && 
-            snLowerLevel.getLlSerialNumber().equals(stgSnConfig.getLlSerialNumber())) {
-            return true;
-        } else {
-            return false;
-        }
+        return snLowerLevel.getBusinessUnit().equals(stgSnConfig.getBusinessUnit()) &&
+                (snLowerLevel.getLotCode() == null ? stgSnConfig.getLotCode() == null : snLowerLevel.getLotCode().equals(stgSnConfig.getLotCode())) &&
+                (snLowerLevel.getHeatCode() == null ? stgSnConfig.getHeatCode() == null : snLowerLevel.getHeatCode().equals(stgSnConfig.getHeatCode())) &&
+                (snLowerLevel.getDateCode() == null ? stgSnConfig.getDateCode() == null : snLowerLevel.getDateCode().equals(stgSnConfig.getDateCode())) &&
+                (snLowerLevel.getTraceCode() == null ? stgSnConfig.getTraceCode() == null : snLowerLevel.getTraceCode().equals(stgSnConfig.getTraceCode())) &&
+                (snLowerLevel.getWorkOrder() == null ? stgSnConfig.getLlWorkOrder() == null : snLowerLevel.getWorkOrder().equals(stgSnConfig.getLlWorkOrder())) &&
+                (snLowerLevel.getLlPartNumber() == null ? stgSnConfig.getLlPartNumber() == null : snLowerLevel.getLlPartNumber().equals(stgSnConfig.getLlPartNumber())) &&
+                (snLowerLevel.getLlSerialNumber() == null ? stgSnConfig.getLlSerialNumber() == null : snLowerLevel.getLlSerialNumber().equals(stgSnConfig.getLlSerialNumber())) &&
+                (snLowerLevel.getReceiverNumber() == null ? stgSnConfig.getReceiverNumber() == null : snLowerLevel.getReceiverNumber().equals(stgSnConfig.getReceiverNumber()));
     }
 
     public boolean processAgentNonconformance(String businessUnit,  AgentInfoDTO agentInfo, long logId) throws SQLException, IOException {
