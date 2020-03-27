@@ -1,20 +1,26 @@
-// LINT_TAG 96496F731EA463574DC5113666B8DBE2BE35C7C56252C2EA916D61A77C63F343
+// LINT_TAG 5D38C9EED008D40DFD06BBCF3C1D3B49D3DD025BFCD543AB09BC7707B76BF5C4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
-import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
-
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
-import static java.util.Objects.isNull;
-
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
+import org.apache.commons.lang.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.servlet.ServletContext;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -26,15 +32,10 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-import javax.servlet.ServletContext;
 
-import com.tiptech.tipqaservices.util.DebugUtility;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.hibernate.Session;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -49,6 +50,9 @@ public class AttachmentsService {
     
     @Autowired
     private ServletContext context;
+
+    @Autowired
+    private SessionFactory sessionFactory;
     
     @Autowired
     private UserInfo userInfo;
@@ -91,45 +95,15 @@ public class AttachmentsService {
         return response;
     }
 
+    @Transactional
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
-        AttachmentResponseDTO response = null;
-        if(aRequest.getDmsn() !=0 && aRequest.getDmsnBusinessUnit() != null) {
-            response = attachmentsDAO.getDMDocumentFileByRev(aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false);
-            String newName = "Rev_" + response.getDocRev() + "_" + response.getFilename();
-            response.setFilename(newName);
-        } else {
-            response = attachmentsDAO.getAttachment(aRequest);
-        }
-        //lgh: kind of a way to get one attachment in an adhoc manner. implemented for the ip result image that displays inline.
-        if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
-            List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
-            
-            if (responses != null && responses.size() > 0) {
-                AttachmentResponseDTO attachmentDTO = responses.get(0);
-                AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
-                
-                tempRequest.setAtSn(attachmentDTO.getAtSn());
-                tempRequest.setAtRev(attachmentDTO.getAtRev());
-                tempRequest.setAttachmentGrp(attachmentDTO.getAttachmentGrp());
-                tempRequest.setBusinessUnit(attachmentDTO.getBusinessUnit());
-                
-                tempRequest.setModuleType(aRequest.getModuleType());
-                tempRequest.setrStatus(aRequest.getrStatus());
-                
-                response = attachmentsDAO.getAttachment(tempRequest);
-            } 
-        }        
-        return response;
+        Session session = sessionFactory.getCurrentSession();
+        return getAttachment(session, aRequest);
     }
     
     public AttachmentResponseDTO getAttachment(Session session, AttachmentRequestDTO aRequest) throws SQLException {
         AttachmentResponseDTO response = null;
-        if(aRequest.getDmsn() !=0 && aRequest.getDocRev() != null && aRequest.getDmsnBusinessUnit() != null) {
-            response = attachmentsDAO.getDMDocumentFileByRev(session, aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false);
-            response.setFilename("Rev_"+aRequest.getDocRev()+ response.getFilename());
-        } else {
-            response = attachmentsDAO.getAttachment(session, aRequest);
-        }
+
         //lgh: kind of a way to get one attachment in an adhoc manner. implemented for the ip result image that displays inline.
         if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
             List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(session, aRequest);
@@ -147,8 +121,26 @@ public class AttachmentsService {
                 tempRequest.setrStatus(aRequest.getrStatus());
                 
                 response = attachmentsDAO.getAttachment(session, tempRequest);
+                if ( StringUtils.isEmpty(response.getMessage()) || response.getMessage().startsWith("Success") ) {
+                    // Mark attachment as read
+                    attachmentsDAO.markAttachmentAsViewed(session, aRequest.getModuleType(), tempRequest.getBusinessUnit(), tempRequest.getAtSn(), tempRequest.getAtRev());
+                }
             } 
-        }        
+        }  else if(aRequest.getDmsn() !=0 && aRequest.getDocRev() != null && aRequest.getDmsnBusinessUnit() != null) {
+            response = attachmentsDAO.getDMDocumentFileByRev(session, aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false);
+            response.setFilename("Rev_" + response.getDocRev() + "_" + response.getFilename());
+            if ( StringUtils.isEmpty(response.getMessage()) || response.getMessage().startsWith("Success") ) {
+                // Mark attachment as read
+                attachmentsDAO.markAttachmentAsViewed(session, aRequest.getModuleType(), aRequest.getBusinessUnit(), aRequest.getAtSn(), aRequest.getAtRev());
+            }
+        } else {
+            response = attachmentsDAO.getAttachment(session, aRequest);
+            if ( StringUtils.isEmpty(response.getMessage()) || response.getMessage().startsWith("Success") ) {
+                // Mark attachment as read
+                attachmentsDAO.markAttachmentAsViewed(session, aRequest.getModuleType(), aRequest.getBusinessUnit(), aRequest.getAtSn(), aRequest.getAtRev());
+            }
+        }
+
         return response;
     }
     
@@ -176,7 +168,7 @@ public class AttachmentsService {
         
         
         AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
-        PropertyHelper.copyProperties(attachmentTo, updateRequest, getNullPropertyNames(attachmentTo));
+        copyProperties(attachmentTo, updateRequest, getNullPropertyNames(attachmentTo));
         updateRequest.setUpdateKind(UpdateKind.MoveGroup);
         updateRequest.setLoginId(userInfo.getLoginId());
         
@@ -186,13 +178,13 @@ public class AttachmentsService {
         
         AttachmentRequestDTO dto = new AttachmentRequestDTO();
         for (AttachmentResponseDTO attachmentFrom : attachmentsFrom) {
-            PropertyHelper.copyProperties(attachmentFrom, dto, getNullPropertyNames(attachmentFrom));
+            copyProperties(attachmentFrom, dto, getNullPropertyNames(attachmentFrom));
             dto.setModuleType(fromCopy.getModuleType());
             dto.setrStatus(fromCopy.getrStatus());
             
             AttachmentResponseDTO attachment = attachmentsDAO.getAttachment(dto); 
             
-            PropertyHelper.copyProperties(attachment, updateRequest, getNullPropertyNames(attachment));
+            copyProperties(attachment, updateRequest, getNullPropertyNames(attachment));
             updateRequest.setUpdateKind(UpdateKind.Insert);
             updateRequest.setModuleType(attachmentTo.getModuleType());
             updateRequest.setAttachmentGrp(0);
@@ -280,7 +272,7 @@ public class AttachmentsService {
         try {
             AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
             AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
-            copyProperties( attachmentTo, updateRequest, PropertyHelper.getNullPropertyNames( attachmentTo ) );
+            copyProperties( attachmentTo, updateRequest, getNullPropertyNames( attachmentTo ) );
             //updateRequest.setUpdateKind(UpdateKind.MoveGroup);
             /**
              * Moving the existing DM template attachments to a new attachment
@@ -295,7 +287,7 @@ public class AttachmentsService {
             for ( AttachmentResponseDTO attachmentFrom : attachmentsFrom ) {
 
                 dto = new DMAttachmentRequestDTO();
-                copyProperties( attachmentFrom, dto, PropertyHelper.getNullPropertyNames( attachmentFrom ) );
+                copyProperties( attachmentFrom, dto, getNullPropertyNames( attachmentFrom ) );
                 dto.setModuleType( fromCopy.getModuleType() );
                 dto.setrStatus( fromCopy.getrStatus() );
                 dto.setMasterBusinessUnit( masterBusinessUnit );
@@ -303,7 +295,7 @@ public class AttachmentsService {
                 //dto.setDm(attachmentFrom.getDmsn());
                 AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(), attachmentFrom.getDocRev(), attachmentFrom.getDmsnBusinessUnit(), false);
 
-                copyProperties( dto, updateRequest, PropertyHelper.getNullPropertyNames( dto ) );
+                copyProperties( dto, updateRequest, getNullPropertyNames( dto ) );
                 updateRequest.setAttachment( attachment.getAttachment() );
                 updateRequest.setUpdateKind( UpdateKind.Insert );
                 updateRequest.setModuleType( attachmentTo.getModuleType() );

@@ -1,4 +1,4 @@
-// LINT_TAG C5F75F6371A5167E1B06918724DD8150AAB8775C48EC6B1D33625D476EDA225D
+// LINT_TAG E2CFF44A363E6A8C36E5D69B6557148DBAFABA950FD06D71F3E529F4B597066D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -899,7 +899,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     private void populateSnTranStampDefaultValues(IntSnTransTmp intSnTransTmp, AgentInfoDTO agentInfo) {
         intSnTransTmp.setHostMrpType(agentInfo.getMrpType());
         intSnTransTmp.setOperator(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-        intSnTransTmp.setFromHost("F");
+        intSnTransTmp.setFromHost("T");
         intSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
         intSnTransTmp.setRStatus("A");
     }
@@ -1141,7 +1141,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             newSn.setOperation(snSetup.getDfltLabelOpCode());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
-            newSn.setFromHost("F");
+            newSn.setFromHost("T");
             String autoCreateConfig = "F";
             if ("T".equals(buObject.getAutoCreateConfiguration())
                     && "T".equals(itemMaster.getConfigurationRequired())

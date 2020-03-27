@@ -1,4 +1,4 @@
-// LINT_TAG D926665A0E51117B864E3568200E7096FA57AD3327FEC05BD230AD8A1BE7277F
+// LINT_TAG 299FB16A814A51CA52DAE1DFFE18089807DA96B63CC650A7A20D7129EDFC5F4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,6 +99,8 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
+import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
+
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -2389,8 +2391,8 @@ public class InterfaceService {
         return false;
     }
 
-    public BaseDTO testSoapConnection(SoapConnectionRequestDTO request) throws Exception {
-        BaseDTO response = new BaseDTO();
+    public TipcpintfxsServiceClientBaseResponseDTO testSoapMethod(SoapConnectionRequestDTO request) throws Exception {
+        TipcpintfxsServiceClientBaseResponseDTO soapResponse = null;
         try {
 
             List<AgentInfoDTO> angentInfoList = interfaceDAO.getAgentsInfo(request.getBusinessUnit(), request.getMrpType());
@@ -2399,22 +2401,22 @@ public class InterfaceService {
                     .filter(item -> { return request.getAgentType().equals(item.getAgentType()); })
                     .collect(Collectors.toList()).get(0);
 
-            Boolean isConnectionEstablished = interfaceTipQaToDeltekService.testSoapConnection(request.getCompanyId(),
-                    request.getSystemName(), request.getVendorId(), agentInfo);
+            soapResponse = interfaceTipQaToDeltekService.testSoapMethod(request.getCompanyId(),
+                    request.getSystemName(), request.getWsTokenUserName(), request.getWsTokenPassword(), request.getVendorId(), request.getSoapMethodXml(), agentInfo);
 
-            if (isConnectionEstablished) {
-                response.setMessage("CONNECTION_SUCCESS_TO_SOAP");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            if (soapResponse.getSuccess()) {
+                soapResponse.setMessage("CONNECTION_SUCCESS_TO_SOAP");
+                soapResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }else {
-                response.setMessage("UNABLE_TO_CONNECT_TO_SOAP");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                soapResponse.setMessage("UNABLE_TO_CONNECT_TO_SOAP");
+                soapResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
         }
         catch (Exception e) {
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            soapResponse.setMessage(e.getMessage());
+            soapResponse.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 
-        return response;
+        return soapResponse;
     }
 }

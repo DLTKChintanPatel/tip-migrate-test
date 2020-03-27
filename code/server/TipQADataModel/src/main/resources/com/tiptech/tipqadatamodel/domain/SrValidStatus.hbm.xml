@@ -65,7 +65,9 @@
       <column length="1" name="APPLIES_TO_COMMODITY" not-null="true"/>
     </property>
     <property name="pnAslStatus" type="string">
-      <column length="1" name="PN_ASL_STATUS"/>
+      <column length="1" name="PN_ASL_STATUS">
+        <comment>A status for controlling the part number status information back to Costpoint.  P=Preferred, Y=Yes, and N=No.</comment>
+      </column>
     </property>
     <property name="hostMrpType" type="string">
       <column name="HOST_MRP_TYPE" length="20"/>

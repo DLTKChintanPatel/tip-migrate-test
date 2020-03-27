@@ -1,4 +1,4 @@
-// LINT_TAG F139AA8E48197EEC2BBDB1A6579470588DAB05172F57C6BAB86C0F0684958912
+// LINT_TAG 81100700A223E1A4B8A72DF72EA408DDB67D0731AB7EF2BC4F8ECE06CE06F31A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,6 +120,7 @@ public class SnTransactionsDTO {
      private String genNcNumber;
      private String priority;
      private String workShift;
+    private String batchNumber;
 
     public String getWorkShift() {
         return workShift;
@@ -823,6 +824,14 @@ public class SnTransactionsDTO {
 
     public void setPriority(String priority) {
         this.priority = priority;
+    }
+
+    public String getBatchNumber() {
+        return batchNumber;
+    }
+
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
     }
     
 }

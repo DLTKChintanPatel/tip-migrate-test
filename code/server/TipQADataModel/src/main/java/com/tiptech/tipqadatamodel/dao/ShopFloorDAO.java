@@ -1,4 +1,4 @@
-// LINT_TAG C58A2D4E491DD4CE403C0ED7B8FA956B094530B6E0BEB1F1755EFAD9C5104345
+// LINT_TAG AC58087891CFFC1591AF21ACB4DF2E42E1769E3BFD078D17AC2FC83C4A9DC2C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1263,7 +1263,8 @@ public class ShopFloorDAO extends BaseDAO {
                 + "            FROM SFE_PRIORITY\n"
                 + "           WHERE     SN_TRANS_HIST.WORK_ORDER = SFE_PRIORITY.WORK_ORDER\n"
                 + "                 AND (SFE_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)))\n"
-                + "             AS PRIORITY\n"
+                + "             AS PRIORITY,\n"
+                +"           SN_TRANS_HIST.BATCH_NUMBER\n"
                 + "    FROM SN_TRANS_HIST SN_TRANS_HIST\n"
                 + "         LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS\n"
                 + "             ON     (SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER)\n"
@@ -1389,6 +1390,7 @@ public class ShopFloorDAO extends BaseDAO {
             temp.setItemType( (String) item[87] );
             temp.setGenNcNumber( (String) item[88] );
             temp.setPriority( (String) item[89] );
+            temp.setBatchNumber((String) item[90]);
 
             response.add( temp );
         }

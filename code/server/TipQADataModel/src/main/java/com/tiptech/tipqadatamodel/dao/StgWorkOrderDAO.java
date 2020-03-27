@@ -1,4 +1,4 @@
-// LINT_TAG 7DDBF10EE9C2C2A706F924C72892B82F98A557F9386AB73CEA2BA034F6CDB7BE
+// LINT_TAG 9C63E4C893B5101D5A3C83FE074A81C3BC1001C2146D1D823337EEFD097276C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -357,7 +357,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         stgWorkOrder.setWorkOrderType(stgWorkOrder.validate("WORK_ORDER_TYPE", stgWorkOrder.getWorkOrderType(), 10, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setAcctClassCode(stgWorkOrder.validate("ACCT_CLASS_CODE", stgWorkOrder.getAcctClassCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setRepairNumber(stgWorkOrder.validate("REPAIR_NUMBER", stgWorkOrder.getRepairNumber(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrder.setWorkOrderStatus(stgWorkOrder.validate("WORK_ORDER_STATUS", stgWorkOrder.getWorkOrderStatus(), 3, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrder.setWorkOrderStatus(stgWorkOrder.validate("WORK_ORDER_STATUS", stgWorkOrder.getWorkOrderStatus(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setWarehouse(stgWorkOrder.validate("WAREHOUSE", stgWorkOrder.getWarehouse(), 8, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setContract(stgWorkOrder.validate("CONTRACT", stgWorkOrder.getContract(), 130, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setHostMrpType(stgWorkOrder.validate("HOST_MRP_TYPE", stgWorkOrder.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));

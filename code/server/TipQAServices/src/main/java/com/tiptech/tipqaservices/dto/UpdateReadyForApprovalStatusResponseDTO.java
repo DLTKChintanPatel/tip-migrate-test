@@ -1,4 +1,4 @@
-// LINT_TAG CA9F1B2DDA8E87242DE4376C9D45D699797A66B12B7C2DECAD590F4467E122CC
+// LINT_TAG 6DE52438B4716DFE52D37F606B1682184C652DD377534612CF30A9945885CD3C
 
 package com.tiptech.tipqaservices.dto;
 
@@ -23,6 +23,8 @@ public class UpdateReadyForApprovalStatusResponseDTO extends BaseDTO{
     private GPlanAppr gPlanApprResponse;
     private GWorkOrders gWorkOrderResponse;
     private List<String> opCodesNotInRouting;
+
+    private List<String> workOrderList;
 
     public GManufacturingPlan getgManufacturingPlanResponse() {
         return gManufacturingPlanResponse;
@@ -78,6 +80,14 @@ public class UpdateReadyForApprovalStatusResponseDTO extends BaseDTO{
 
     public void setOpCodesNotInRouting(List<String> opCodesNotInRouting) {
         this.opCodesNotInRouting = opCodesNotInRouting;
+    }
+
+    public List<String> getWorkOrderList() {
+        return workOrderList;
+    }
+
+    public void setWorkOrderList(List<String> workOrderList) {
+        this.workOrderList = workOrderList;
     }
 }
 

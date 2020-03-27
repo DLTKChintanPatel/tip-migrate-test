@@ -1,4 +1,4 @@
-// LINT_TAG E527BC5A2C654179A8EC64E0B44C3E2CD1CD0FF7097FCD885A890CCD5CCD1BF3
+// LINT_TAG 2926090AE62AE45EAF8834812B2FF375959D5B49D4708F7B1167A7013F0F36A4
 package com.tiptech.tipqaservices.service;
 
 import com.ibm.icu.text.SimpleDateFormat;
@@ -89,19 +89,22 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         return response;
     }
 
-    public TipcpintfxsServiceClientBaseResponseDTO testSoapConnection(String companyId, String systemName, String vendorId, AgentInfoDTO agentInfo) {
+    public TipcpintfxsServiceClientBaseResponseDTO testSoapMethod(String companyId, String systemName, String wsTokenUserName,
+                                                                  String wsTokenPassword, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) {
         TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
         Vendapproval request = new Vendapproval();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
         request.setCompanyId(companyId);
         request.setSystemName(systemName);
 
-        request.setDocument(processXMLStringForDocumentOfTestSoapConnection(vendorId));
+        //request.setDocument(processXMLStringForDocumentOfTestSoapConnection(vendorId));
+        request.setDocument(soapMethodXml);
+        response.setSoapMethodRequest(request.getDocument());
         VendapprovalResponse vendaResponse = (VendapprovalResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
                 marshaller,
-                deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                wsTokenUserName,
+                wsTokenPassword);
         if(vendaResponse != null) {
             response = new TipcpintfxsServiceClientBaseResponseDTO(vendaResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -184,7 +187,7 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         return xml;
     }
 
-    private String processXMLStringForDocumentOfTestSoapConnection(String vendId) {
+    public static String processXMLStringForDocumentOfTestSoapConnection(String vendId) {
         String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
                 + "   <vendapproval xmlns=\"http://www.deltek.com/enterprise/integration/vendapproval\">"
                 + "       <CPMVEND_VEND keys=\"VEND_ID\" tranType=\"SELECT\">"

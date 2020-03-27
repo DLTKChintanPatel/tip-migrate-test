@@ -1,4 +1,4 @@
-// LINT_TAG 4A35378CE31152408F3EBEAE30D888E0B412D0E60570A3DADB78BCEB2F5F79F5
+// LINT_TAG 18413F8185D3C16FB333B4E715A41A359D27B0DC873A6D6AC5EF92FD28BFB3B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1704,7 +1704,14 @@ public class ManufacturingPlanService {
         }
         return response;
     }
-    
+
+    public void applyApprovalToWOs(UpdateReadyForApprovalStatusRequestDTO request, UpdateReadyForApprovalStatusResponseDTO response) throws Throwable {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        if ("PLAN HEADER".equals(request.getPlanItem()) && "APPROVED".equals(response.getgPlanApprResponse().getPlanApprovalStatus())) {
+            response.setWorkOrderList(applyPlanRoutingToWorkOrders(response.getgPlanApprResponse().getPlanNumber(), response.getgPlanApprResponse().getPlanRevision(), businessUnitList));
+        }
+    }
+
     public CreateUpdatePlanApprovalRequestDTO createUpdatePlanApprovals(CreateUpdatePlanApprovalRequestDTO req) throws SQLException, Throwable {
         CreateUpdatePlanApprovalRequestDTO response = new CreateUpdatePlanApprovalRequestDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());

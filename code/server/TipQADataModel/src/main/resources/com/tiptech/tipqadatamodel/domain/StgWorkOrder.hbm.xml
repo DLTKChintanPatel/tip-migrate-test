@@ -68,7 +68,7 @@
             <column name="REPAIR_NUMBER" length="30"/>
         </property>
         <property name="workOrderStatus" type="string">
-            <column name="WORK_ORDER_STATUS" length="3"/>
+            <column name="WORK_ORDER_STATUS" length="3" not-null="true" default="'REL'" />
         </property>
         <property name="warehouse" type="string">
             <column name="WAREHOUSE" length="8"/>
