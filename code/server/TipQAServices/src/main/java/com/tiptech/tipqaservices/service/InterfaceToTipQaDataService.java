@@ -1,4 +1,4 @@
-// LINT_TAG 2254FCCCA4B9D09B05B8D2051125A4E5EB1EED84D8B3D8903318C688B3833B15
+// LINT_TAG 37F7EB2019F71AE3504948D150B7FB25D0EBD9379BB15BABCF81D4486817B030
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3647,7 +3647,7 @@ public class InterfaceToTipQaDataService {
                                 gVendor.setAttachmentGrp(0);
                                 gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
                                 gVendor.setAppliesToFracas("F");
-                                gVendor.setFromHost("F");
+                                gVendor.setFromHost("T");
                                 gVendor.setToolMfgOnly("F");
                                 gVendor.setSupplierStatus("U");
                                 gVendor.setSubtierType("P");
