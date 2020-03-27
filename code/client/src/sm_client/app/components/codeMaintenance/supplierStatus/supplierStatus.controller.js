@@ -1,4 +1,4 @@
-// LINT_TAG 8DE496F78E1E26DFDF4EB828DB3638319B35CA77DADFBE2CE125F1E571E9A47F
+// LINT_TAG C347321D81030D967009E3662F6F9C38AF71AABBFC71CECB6CD67C8891936B38
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -24,6 +24,8 @@ class SupplierStatusController extends CodeMaintenanceController {
         } else {
             this.domain.viewOnly = true;
         }
+
+        this.isBUDeltekIntegrated = this.getBUIntegratedInterfaceInfo("DELTEK");
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
@@ -89,6 +91,7 @@ class SupplierStatusController extends CodeMaintenanceController {
                 "appliesToSupplier":  record.appliesToSupplier,
                 "appliesToPart":      record.appliesToPart,
                 "appliesToCommodity": record.appliesToCommodity,
+                "pnAslStatus":        record.pnAslStatus,
                 "businessUnit":       this.userData.businessUnit
 
             };
@@ -280,6 +283,22 @@ class SupplierStatusController extends CodeMaintenanceController {
                     this.reactivateSegment();
                 }
             });
+    }
+
+    getBUIntegratedInterfaceInfo(mrpType) {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+
+        return this.supplierStatusService.getIntegratedInterfaceInformation(params).then(data => {
+            if (data.message) {
+                this.scope.$emit("SET_WARNING_MESS", data.message);
+                angular.element('#warningMess').modal('show');
+                return false;
+            } else {
+                return data.interfaceProfileToBuDTO.find(x => x.mrpType == mrpType) ? true : false;
+            }
+        });
     }
 }
 
