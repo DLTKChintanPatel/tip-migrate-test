@@ -1,4 +1,4 @@
-// LINT_TAG 75C34273E3E7F33FFA10FAE1CC967FBBC6260C3630B720135CD8CC40F79F1D2A
+// LINT_TAG 1B8E6B36463223F179661F43ADD310B4FCDD7D1B8F58C49B3F8DDE4814DC3900
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,6 +82,8 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private String preloadQtyType;
     private long sampleSize;
     private Long numberRowsPerPiece;
+
+    private long attachmentGrpTemplate;
         
     public gtToolCriteriaDTO(Object[] element) {
         this.gtsn = ((BigDecimal) element[0]).longValue();
@@ -563,7 +565,12 @@ public class gtToolCriteriaDTO extends BaseDTO{
     public void setToolNumbersRequired(String toolNumbersRequired) {
         this.toolNumbersRequired = toolNumbersRequired;
     }
-    
-    
 
+    public long getAttachmentGrpTemplate() {
+        return attachmentGrpTemplate;
+    }
+
+    public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
+    }
 }

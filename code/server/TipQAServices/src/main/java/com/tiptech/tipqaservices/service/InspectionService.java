@@ -1,4 +1,4 @@
-// LINT_TAG 9E79A26DFF8B373C145C86D18C0D44A1A161BA31F852636455EA2E486B20F576
+// LINT_TAG 1FDDA4ACE64616E688109F1ACBB4E9BBFA214027051A53582A8A7A9556B1F212
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -378,6 +378,9 @@ public class InspectionService {
     
     @Autowired
     private NonconformanceService nonconformanceService;
+
+    @Autowired
+    private AttachmentsService attachmentsService;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -689,7 +692,7 @@ public class InspectionService {
         if ( inspectionListingRequestDTO.getIpsn() == 0 ) {
             ipTypeDBObj = inspectionDAO.retrieveLatestIpTypeRevision(
                     inspectionListingRequestDTO.getIpType(), inspectionListingRequestDTO.getBusinessUnit() );
-            
+
             performInitialSaveAndUpdateResponse( inspectionResponseDTO, inspectionListingRequestDTO, ipTypeDBObj, ipSetup );
         } else {
             //don't try to lock completed inspection.  
@@ -985,6 +988,16 @@ public class InspectionService {
         req.setSpecificCriteriaDTOList( criteriaDTOList );
         
         if(!isNull(req.getIsInitiating()) && req.getIsInitiating()){
+
+            InspectionResponseDTO response1 = new InspectionResponseDTO();
+            response1.setSpecificCriteriaDTOList(criteriaDTOList);
+            response1.setBusinessUnit(userInfo.getBusinessUnit());
+            response1.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
+            response1.setLoginId(userInfo.getLoginId());
+            processDMTemplatesAndUpdateCriteriaDTOList(response1);
+            criteriaDTOList = response1.getSpecificCriteriaDTOList();
+            req.setSpecificCriteriaDTOList(criteriaDTOList);
+
             IpMaster ipMaster = inspectionDAO.getIpMasterRecord(ipRec.getPartNumber(), ipRec.getOperationCode(), ipRec.getBusinessUnit());
             if(ipMaster != null) {
                 for (InspectionCriteriaDTO inspectionCriteriaDTO: criteriaDTOList) {
@@ -1241,7 +1254,7 @@ public class InspectionService {
             } else {
                 ipResult.setInstAttachmentGrp(0L);
             }
-            ipResult.setResultAttachmentGrp( 0L );
+            ipResult.setResultAttachmentGrp( dto.getResultAttachmentGrp() );
             ipResult.setRejectQty( BigDecimal.ZERO );
             ipResult.setFaiComplete( "F" );
             ipResult.setCp( BigDecimal.ZERO );
@@ -2355,7 +2368,7 @@ public class InspectionService {
                 attachmentCopyRequestDTO.setCopyToAttachmentDTO( copyToRequestDTO );
                 
                 long resultAttachmentGrp
-                        = copyDMTemplatesToIP(
+                        = attachmentsService.copyDMTemplatesToModule(
                                 attachmentCopyRequestDTO,
                                 responseDTO.getMasterBusinessUnit(),
                                 responseDTO.getLoginId() );

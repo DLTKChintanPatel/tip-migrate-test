@@ -1,4 +1,4 @@
-// LINT_TAG A7D410F598FB6EBBD1744366C6DF6949C1FD9F53938F912917918BDD23F21086
+// LINT_TAG 1AC51FCAE52DFD9C19DB98E690A2B51010B4FF89FDE0D213976C6C9C7F930D89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -350,6 +350,9 @@ public class AuditService {
 
     @Autowired
     private NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    private AttachmentsService attachmentsService;
     
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
@@ -3047,7 +3050,11 @@ public class AuditService {
             copyToRequestDTO.setBusinessUnit(amResultDTO.getBusinessUnit());
             attachmentCopyRequestDTO.setCopyToAttachmentDTO(copyToRequestDTO);
 
-            long attachmentGrp = this.copyDMTemplatesToAm(attachmentCopyRequestDTO, mbu,amResultDTO.getWhoModified());
+            long attachmentGrp
+                    = attachmentsService.copyDMTemplatesToModule(
+                    attachmentCopyRequestDTO,
+                    mbu,
+                    amResultDTO.getWhoModified());
 
             if (attachmentGrp > 0) {
                 amResultDTO.setResultAttachmentGrp(attachmentGrp);

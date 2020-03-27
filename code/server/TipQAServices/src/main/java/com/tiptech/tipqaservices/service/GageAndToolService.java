@@ -1,4 +1,4 @@
-// LINT_TAG E53544C0DAD5D9D66AE9061102B72195EB537C1F19025D9DB2C53C1C9ED14D7E
+// LINT_TAG 829002EDAD96F00004B966938AAF04652BDF85759897A59F652EDDA2B960C0D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,6 +78,7 @@ import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
@@ -131,6 +132,7 @@ import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.CheckOutByEmpScreenInfoObj;
 import com.tiptech.tipqaservices.dto.CheckOutToCustScreenInfoObj;
 import com.tiptech.tipqaservices.dto.CheckOutToSupScreenInfoObj;
@@ -393,6 +395,9 @@ public class GageAndToolService {
     
     @Autowired
     private GtTstStationDAO gtTstStationDAO;
+
+    @Autowired
+    private AttachmentsService attachmentsService;
 
     public GtStockRoomListResponse getToolTypeToStockRoomLocation(BaseRequestDTO req) {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
@@ -3374,7 +3379,7 @@ public class GageAndToolService {
         
         return gtCalRecord;
     }
-    
+
     private List<GtCriteriaDTO> initiateGtPmToolCriteria(GtCalRecord gtCalRecord, GtMaster gtMaster, GtProcessInitDTO initObject, boolean isPreviewCrit) throws Exception {
         List<GtCriteriaDTO> criteriaList = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
@@ -3561,6 +3566,37 @@ public class GageAndToolService {
         return criteriaList;
         
     }
+
+    private long processDMTemplatesAndGetResultAttachment (
+            GtCalResult calResult, GtCriteriaDTO criteria ) throws Exception {
+        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
+        AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
+        AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
+        copyFromRequestDTO.setModuleType( "GT" );
+        copyFromRequestDTO.setrStatus( "A" );
+
+        if ( criteria != null && criteria.getAttachmentGrpTemplate() > 0 ) {
+            copyFromRequestDTO.setBusinessUnit( criteria.getBusinessUnit() );
+            copyFromRequestDTO.setAttachmentGrp( criteria.getAttachmentGrpTemplate() );
+
+            attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
+            attachmentCopyRequestDTO.setCopyFromAttachmentDTO( copyFromRequestDTO );
+
+            org.apache.commons.beanutils.BeanUtils.copyProperties( copyToRequestDTO, copyFromRequestDTO );
+            copyToRequestDTO.setBusinessUnit( calResult.getBusinessUnit() );
+            attachmentCopyRequestDTO.setCopyToAttachmentDTO( copyToRequestDTO );
+
+            long resultAttachmentGrp
+                    = attachmentsService.copyDMTemplatesToModule(
+                    attachmentCopyRequestDTO,
+                    userInfo.getMasterBusinessUnit(),
+                    userInfo.getLoginId() );
+
+            return resultAttachmentGrp;
+        } else {
+            return 0;
+        }
+    }
     
     private List<gtToolCriteriaSaveDTO> createGtToolCriteria ( GtCalRecord gtCalRecord, List<GtCriteriaDTO> gtCriteriaDTO ) throws Exception {
         List<gtToolCriteriaSaveDTO> response = new ArrayList<>();
@@ -3578,7 +3614,7 @@ public class GageAndToolService {
             calResult.setIsTextRevised( "F" );
             calResult.setCritCode(crit.getCritCode());
             calResult.setInsertedCriteriaSn(crit.getInstMtsn() != null ? crit.getInstMtsn() : 0L);
-            calResult.setResultAttachmentGrp( 0L );
+            calResult.setResultAttachmentGrp(0L);
             calResult.setInstAttachmentGrp(crit.getAttachmentGrp());
             calResult.setCritGroupOrder(0L);
             calResult.setCritDesc(!isNullorEmpty(crit.getCritDesc()) ? crit.getCritDesc() : null);
@@ -3591,6 +3627,7 @@ public class GageAndToolService {
                 } else {
                     calResult.setInstAttachmentGrp(0L);
                 }
+                calResult.setResultAttachmentGrp(processDMTemplatesAndGetResultAttachment(calResult, crit));
 
                 //TIPQA doesn't save hidden criteria
                 gtProcessDAO.saveGtCalResult( calResult );

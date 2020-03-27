@@ -1,4 +1,4 @@
-// LINT_TAG 8261838D04A7303C3A9FC5451AB7ED1EF591ED3D810A71CCCAA660166266A5E1
+// LINT_TAG 6325E3A347A6A895229CC3CC27D2E0B0131F4D1ACEB523F8EE4151850F2939EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
 import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
 import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
-import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerTypeDAO;
@@ -92,6 +91,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
@@ -451,13 +451,13 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseListDTO;
+import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -590,11 +590,22 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
+import org.apache.commons.collections.map.MultiKeyMap;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.RequestBody;
+
 import java.io.File;
 import java.io.FileFilter;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -603,19 +614,11 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
-import org.apache.commons.collections.map.MultiKeyMap;
-import org.apache.commons.lang3.StringUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import static org.springframework.beans.BeanUtils.copyProperties;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.RequestBody;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -856,7 +859,7 @@ public class CommonCodeMaintService {
 
     @Autowired
     private NonconformanceTaskDAO nonconformanceTaskDAO;
-    
+
     @Autowired
     private PartCriticalityDAO partCriticalityDAO;
 
@@ -901,19 +904,19 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GRepairOrdersDAO gRepairOrdersDAO;
-            
+
     @Autowired
      private GTransactLogDAO gtransactLogDAO;
 
     @Autowired
     private WorkOrderCompleteService workOrderCompleteService;
-    
+
     @Autowired
     private GtToolCriteriaDAO gtToolCriteriaDAO;
-    
+
     @Autowired
     private GtCalRecordDAO gtCalRecordDAO;
-    
+
     @Autowired AttachmentsService attachmentService;
 
     @Autowired
@@ -921,40 +924,40 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GPlanApprTypeApprGrpDAO approvalGroupDAO;
-    
+
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
+
     @Autowired
     private GtResultToolUsageDAO gtResultToolUsageDAO;
-    
+
     @Autowired
     private GDllCodesDAO gDllCodesDAO;
-    
+
     @Autowired
     private GDllFormsDAO gDllFormsDAO;
-    
+
     @Autowired
     private CorrectiveActionService correctiveActionService;
-    
+
     @Autowired
     private SupplierProcessCapabilityDAO processCapabilityDAO;
-    
+
     @Autowired
     private UtilDAO utilDAO;
-    
+
     @Autowired
     private NonconformanceService nonconformanceService;
-    
+
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
-    
+
     @Autowired
     private SfeWorkOrderPriorityDAO sfeWorkOrderPriorityDAO;
-    
+
     @Autowired
     private ShopFloorDAO shopFloorDAO;
-    
+
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -1465,7 +1468,7 @@ public class CommonCodeMaintService {
     public BaseDTO deleteOrReactivateClauseCode(ClauseCodeDeleteOrReactivateRequestDTO request) throws Exception{
         return gClauseCodeDAO.deleteOrReactivateClauseCode(request, dateUtils.getCurrentDBDate(), userInfo.getLoginId());
     }
-   
+
 
     public ActionCodeListResponseDTO listActionCodes(ActionCodeListRequestDTO req) {
         ActionCodeListResponseDTO response = new ActionCodeListResponseDTO();
@@ -2376,7 +2379,7 @@ public class CommonCodeMaintService {
         if(gtStockRoom != null) {
             gtStockRoom.setRStatus(req.getStatus());
             gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, req.isIsNew());
-            
+
             GtStockRoomExt ext = new GtStockRoomExt(gtStockRoom.getStockRoom(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), gtStockRoom.getBusinessUnit());
             gtStockRoomDAO.saveOrUpdate(ext);
         }
@@ -2419,28 +2422,28 @@ public class CommonCodeMaintService {
         } else {
             if(req.isIsNew()) {
                 gtLocation = new GtLocation();
-                copyProperties(req, gtLocation);
+                BeanUtils.copyProperties(req, gtLocation);
                 gtLocation.setRStatus(req.getStatus());
                 gtLocation.setDateRevised(dateUtils.getCurrentDBDate());
                 gtLocation.setRevisedBy(userInfo.getLoginId());
                 gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
             } else {
                 GtLocation gtLocationFromDb = gtLocationDAO.getStockRoomLocation(req.getGtLocationPk());
-                if( !isNull(gtLocation) && (!gtLocationFromDb.getStockRoom().equals(gtLocation.getStockRoom()) 
-                        || !gtLocationFromDb.getGtype().equals(gtLocation.getGtype())) 
+                if( !isNull(gtLocation) && (!gtLocationFromDb.getStockRoom().equals(gtLocation.getStockRoom())
+                        || !gtLocationFromDb.getGtype().equals(gtLocation.getGtype()))
                         && gtLocationFromDb.getGtLocationPk() != gtLocation.getGtLocationPk()){
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                         response.setMessage("DUPLICATE_STOCK_ROOM_LOCATION_CODE");
                         return response;
                 }
                 String[] ignoreProps = {"gtLocationPk"};
-                copyProperties(req, gtLocation, ignoreProps);
+                BeanUtils.copyProperties(req, gtLocation, ignoreProps);
                 gtLocation.setRStatus(req.getStatus());
                 gtLocation.setDateRevised(dateUtils.getCurrentDBDate());
                 gtLocation.setRevisedBy(userInfo.getLoginId());
                 gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
             }
-            copyProperties(gtLocation, response);
+            BeanUtils.copyProperties(gtLocation, response);
             response.setStatus(gtLocation.getRStatus());
         }
         return response;
@@ -2753,7 +2756,7 @@ public class CommonCodeMaintService {
             gtInterval = gtIntervalDAO.getIntervalType(req.getIntervalType(), "I", businessUnits);
         }
         if(gtInterval != null) {
-            
+
             gtInterval.setRevisedBy(userInfo.getLoginId());
             gtInterval.setDateRevised(dateUtils.getCurrentDBDate());
             gtInterval.setRStatus(req.getStatus());
@@ -2898,7 +2901,7 @@ public class CommonCodeMaintService {
         if(gtFedSupplyCode != null) {
             gtFedSupplyCode.setRStatus(req.getStatus());
             gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
-            
+
             GtFedSupplyCodeExt ext = new GtFedSupplyCodeExt(gtFedSupplyCode.getFedSupplyCode(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), gtFedSupplyCode.getBusinessUnit());
             gtFedSupplyCodeDAO.saveOrUpdate(ext);
         }
@@ -3010,7 +3013,7 @@ public class CommonCodeMaintService {
                 PropertyHelper.copyProperties(critHist, req);
             }
         } else if(!isNull(gtCommCrit)) {
-            copyProperties(gtCommCrit, newGtCommCrit);
+            BeanUtils.copyProperties(gtCommCrit, newGtCommCrit);
         } else {
             response.setMessage("CRITERIA_RECORD_NOT_FOUND");
             return response;
@@ -3024,7 +3027,7 @@ public class CommonCodeMaintService {
         newGtCommCrit.setCritDate(dateUtils.getCurrentDBDate());
         newGtCommCrit.setWhoModified(userInfo.getLoginId());
         if("T".equals(req.getIsInstTextRevised())) {
-            newGtCommCrit.setInstMtsn(memoService.saveMemo("GT", newGtCommCrit.getBusinessUnit(), req.getInstText(),newGtCommCrit.getInstMtsn())); 
+            newGtCommCrit.setInstMtsn(memoService.saveMemo("GT", newGtCommCrit.getBusinessUnit(), req.getInstText(),newGtCommCrit.getInstMtsn()));
         }
         long memoHistMtsn = memoService.saveMemoHist("GT", req.getBusinessUnit(), req.getInstText());
         gtCommCritDAO.saveOrUpdateCommonCalibration(newGtCommCrit, req.isIsNew(), req.getRequiredToolsList(), memoHistMtsn);
@@ -3075,7 +3078,7 @@ public class CommonCodeMaintService {
                 PropertyHelper.copyProperties(critHist, req, excluded);
             }
         } else if(!isNull(gtCalCriteria)) {
-            copyProperties(gtCalCriteria, newgtCalCriteria);
+            BeanUtils.copyProperties(gtCalCriteria, newgtCalCriteria);
         } else {
             response.setMessage("CRITERIA_RECORD_NOT_FOUND");
             return response;
@@ -3091,7 +3094,7 @@ public class CommonCodeMaintService {
         if("T".equals(req.getIsInstTextRevised())) {
             newgtCalCriteria.setInstMtsn(memoService.saveMemo("GT",
             req.getBusinessUnit(), req.getInstText(),
-            newgtCalCriteria.getInstMtsn())); 
+            newgtCalCriteria.getInstMtsn()));
         }
         long memoHistMtsn = memoService.saveMemoHist("GT", req.getBusinessUnit(), req.getInstText());
         gtCalCriteriaSpecificDAO.saveOrUpdate(newgtCalCriteria, req.isIsNew(), req.getRequiredToolsList(), memoHistMtsn);
@@ -3107,7 +3110,7 @@ public class CommonCodeMaintService {
         List<GtToolFamilyResponseDTO> gtToolFamilytList = new ArrayList<GtToolFamilyResponseDTO>();
         for(GtToolFamily gtToolFam : gtToolFamily) {
             GtToolFamilyResponseDTO gtToolFamilyResponseDTO = new GtToolFamilyResponseDTO();
-            
+
             gtToolFamilyResponseDTO.setToolFamily(gtToolFam.getToolFamily());
             gtToolFamilyResponseDTO.setStatus(gtToolFam.getRStatus());
             gtToolFamilyResponseDTO.setBusinessUnit(gtToolFam.getBusinessUnit());
@@ -3161,7 +3164,7 @@ public class CommonCodeMaintService {
                 gtToolFamily.setDateModified(dateUtils.getCurrentDBDate());
                 gtToolFamilyDAO.saveOrUpdateGtToolFamily(gtToolFamily, req.isIsNew());
             }
-            
+
             PropertyHelper.copyProperties(req, response);
             response.setDateModified(gtToolFamily.getDateModified());
         }
@@ -3323,9 +3326,9 @@ public class CommonCodeMaintService {
 
             PropertyHelper.copyProperties(gtTy, newgtType);
             gtTypeList.add(newgtType);
-            
+
         }
-        
+
         for (GtType gtTypes : gtTypeList) {
             if (gtTypes.getGtTypeExt() == null) {
                 GtTypeExt gtTypeExt = new GtTypeExt();
@@ -3336,7 +3339,7 @@ public class CommonCodeMaintService {
                 gtTypes.getGtTypeExt().setGtType(null);
             }
         }
-        
+
         response.setGtTypeList(gtTypeList);
 
         return response;
@@ -3355,7 +3358,7 @@ public class CommonCodeMaintService {
             gtTypeHistList.add(newgtTypeHist);
 
         }
-        
+
          for (GtTypeHist gtTypesHist : gtTypeHistList) {
             if (gtTypesHist.getGtTypeExt() == null) {
                 GtTypeExtHist gtTypeExtHist = new GtTypeExtHist();
@@ -3366,7 +3369,7 @@ public class CommonCodeMaintService {
                 gtTypesHist.getGtTypeExt().setGtTypeHist(null);
             }
         }
-         
+
         response.setGtTypeHistList(gtTypeHistList);
 
         return response;
@@ -3389,7 +3392,7 @@ public class CommonCodeMaintService {
                     response.setMessage("DUPLICATE_GT_TYPE_USE_HISTORY");
                     return response;
                 }
-                copyProperties(req, newgtType);
+                BeanUtils.copyProperties(req, newgtType);
             } else {
                 List<GtTypeHist> history = gtTypeDAO.getGtTypeHistList(req.getGtype(), businessUnits);
                 if(history != null && history.size() > 0 && isNull(gtType)){
@@ -3398,19 +3401,19 @@ public class CommonCodeMaintService {
                     gtType = new GtType();
                     GtTypeHist gtTypeHist = history.get(0);
                     gtType.setGtTypeExt(new GtTypeExt());
-                    copyProperties(gtTypeHist, gtType, excluded);
-                    copyProperties(gtTypeHist.getGtTypeExt(), gtType.getGtTypeExt(), excluded);
+                    BeanUtils.copyProperties(gtTypeHist, gtType, excluded);
+                    BeanUtils.copyProperties(gtTypeHist.getGtTypeExt(), gtType.getGtTypeExt(), excluded);
                 }
                 if (!req.isUseHistory()) {
-                    copyProperties(req, newgtType);
+                    BeanUtils.copyProperties(req, newgtType);
                     newgtType.setTypeRev(gtType.getTypeRev() + 1);
                 } else {
-                    copyProperties(gtType, newgtType);
+                    BeanUtils.copyProperties(gtType, newgtType);
                     newgtType.setTypeRev(newgtType.getTypeRev() + 1);
                 }
             }
         } else if(!isNull(gtType)) {
-            copyProperties(req, newgtType);
+            BeanUtils.copyProperties(req, newgtType);
             newgtType.setTypeRev(newgtType.getTypeRev() + 1);
         } else {
             response.setMessage("GT_TYPE_NOT_FOUND");
@@ -3426,12 +3429,12 @@ public class CommonCodeMaintService {
         if(req.isCommentsTextEdited() && !req.isUseHistory()) {
             newgtType.setCommentsMtsn(memoService.saveMemo("GT",
                 newgtType.getBusinessUnit(), req.getCommentsText(),
-                newgtType.getCommentsMtsn())); 
+                newgtType.getCommentsMtsn()));
         }
         if(req.isCertReportTextEdited() && !req.isUseHistory()) {
             newgtType.setCertReportMtsn(memoService.saveMemo("GT",
                 newgtType.getBusinessUnit(), req.getCertReportText(),
-                newgtType.getCertReportMtsn())); 
+                newgtType.getCertReportMtsn()));
         }
         if(isNullorEmpty(newgtType.getPromptPasswd())){
             newgtType.setPromptPasswd("F");
@@ -3448,7 +3451,7 @@ public class CommonCodeMaintService {
 
     public BaseDTO deleteGtTypeRecord(GtTypeRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GtMaster> gtMaster = gtMasterDAO.getGtMasterByGType(request.getGtype(), request.getBusinessUnit());
         if (gtMaster.isEmpty()){
             gtTypeDAO.deleteGtTypeRecord(request.getGtype(), request.getBusinessUnit());
@@ -3530,7 +3533,7 @@ public class CommonCodeMaintService {
         response.setGtProgramToLoginList(programToLoginList);
         return response;
     }
-    
+
     public boolean deleteGtProgramToLoginRel(GtProgramToLoginRequestDTO request) throws Exception {
         boolean deleteResponse = false;
         GtProgramToLogin gtProgramToLogin =  new GtProgramToLogin();
@@ -3602,7 +3605,7 @@ public class CommonCodeMaintService {
         if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
-        
+
         List<String> securityGroups = userInfo.getSecurityGroups();
 
         String active = "A";
@@ -3626,14 +3629,14 @@ public class CommonCodeMaintService {
         return response;
 
     }
-    
-           
+
+
     public GtProcessResponseDTO gtProcessData(GtProcessRequestDTO req) throws Throwable {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<String> businessUnits = new ArrayList<>(1);
         businessUnits.add(req.getBusinessUnit());
-        
+
         if(req.getGtsn() != null){
             GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(req.getBusinessUnit(), req.getGtsn());
             response.setGtCalRecord(gtCalRecord);
@@ -3644,12 +3647,12 @@ public class CommonCodeMaintService {
             response.setGtToolUsage(gtResultToolUsageDAO.getGtResultToolUsageList(req.getGtsn(), buList));
             List<gtToolCriteriaDTO> critList = transformToolCriteriaResults(businessUnits, req.getGtsn(), false);
             response.setToolCriteria(critList);
-            
+
             if (critList != null && critList.size() > 0) {
                 List<GtCritRequiredTools> uniqueCritList = new ArrayList();
                 List<GtCritRequiredTools> critRequiredTools = new ArrayList();
                 for(gtToolCriteriaDTO item : critList) {
-                    if (uniqueCritList.stream().filter(item2 -> 
+                    if (uniqueCritList.stream().filter(item2 ->
                                item.getCritCode().equals(item2.getCritCode())
                             && item.getCritSn() == item2.getCritSn()
                             && item.getCritRev() == item2.getCritRev()
@@ -3666,14 +3669,14 @@ public class CommonCodeMaintService {
                 response.setRequiredTools(critRequiredTools);
             }
         }
-       
+
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GOperationStatus> olist = gOperationStatusDAO.getOperationStatusList(businessUnitList, "GT");
         response.setOperationStatusList(olist);
-        
+
         return response;
     }
-    
+
     public List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn, boolean isGetToolData) throws Exception{
         if ( isNull(gtsn) ) {
             return new ArrayList<gtToolCriteriaDTO>();
@@ -3699,7 +3702,7 @@ public class CommonCodeMaintService {
                 }
             }
         }
-        
+
         for(gtToolCriteriaDTO crit : critList){
             boolean useHistoryMtsn = true;
             //get Common or Specific Criteria
@@ -3730,7 +3733,8 @@ public class CommonCodeMaintService {
                 crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
                 crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
                 crit.setPassFailRequired(calHist.getPassFailRequired());
-                
+                crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
+
             } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
                 //If history doesn't have criteria then return the latest crit record from regular table
@@ -3759,37 +3763,38 @@ public class CommonCodeMaintService {
                 crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
                 crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
                 crit.setPassFailRequired(calHist.getPassFailRequired());
+                crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
             } else {
-                //blank criteria 
+                //blank criteria
                 //crit.setCritDesc("INFO");
                 crit.setPreloadQtyType("1");
                 crit.setInstructionMtsn(crit.getBlankInstMtsn());
             }
-            
+
             // get Memo Text
             if ( !isNull( crit.getCalResultMtsn()) && crit.getCalResultMtsn() != 0 ) {
                 MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
                 memoRequestDTO.setModuleType( "GT" );
                 memoRequestDTO.setrStatus( "A" );
-                
+
                 memoRequestDTO.setMtsn( crit.getCalResultMtsn() );
                 crit.setResultText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), false ).getText() );
             } else {
                 crit.setResultText( "" );
             }
-            
+
             // get Instruction Text
             if ( !isNull( crit.getInstructionMtsn()) && crit.getInstructionMtsn() != 0 ) {
                 MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
                 memoRequestDTO.setModuleType( "GT" );
                 memoRequestDTO.setrStatus( "A" );
-                
+
                 memoRequestDTO.setMtsn( crit.getInstructionMtsn() );
                     crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), useHistoryMtsn ).getText() );
                 } else {
                 crit.setInstructionText( "" );
             }
-            
+
             if (crit.getAttachmentGrpViewable() > 0) {
                 AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
                 attachRequest.setAtRev(0);
@@ -3801,10 +3806,43 @@ public class CommonCodeMaintService {
                 AttachmentResponseDTO attachResponse = attachmentService.getAttachment(attachRequest);
                 crit.setAttachment(attachResponse.getAttachment());
             }
+
+            crit.setResultAttachmentGrp(processDMTemplatesAndGetResultAttachment(crit.getBusinessUnit(), crit));
         }
         return critList;
     }
-            
+
+    private long processDMTemplatesAndGetResultAttachment (
+            String businessUnit, gtToolCriteriaDTO criteria ) throws Exception {
+        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
+        AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
+        AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
+        copyFromRequestDTO.setModuleType( "GT" );
+        copyFromRequestDTO.setrStatus( "A" );
+        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+
+        if ( criteria != null && criteria.getAttachmentGrpTemplate() > 0 ) {
+            copyFromRequestDTO.setBusinessUnit( criteria.getBusinessUnit() );
+            copyFromRequestDTO.setAttachmentGrp( criteria.getAttachmentGrpTemplate() );
+
+            attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
+            attachmentCopyRequestDTO.setCopyFromAttachmentDTO( copyFromRequestDTO );
+
+            org.apache.commons.beanutils.BeanUtils.copyProperties( copyToRequestDTO, copyFromRequestDTO );
+            copyToRequestDTO.setBusinessUnit( businessUnit );
+            attachmentCopyRequestDTO.setCopyToAttachmentDTO( copyToRequestDTO );
+
+            long resultAttachmentGrp
+                    = attachmentService.copyDMTemplatesToModule(
+                    attachmentCopyRequestDTO,
+                    buList.get(1),
+                    userInfo.getLoginId() );
+
+            return resultAttachmentGrp;
+        } else {
+            return 0;
+        }
+    }
 
     private void critType(StringBuilder sql, QuerySpecificDTO curr) {
         List vals = curr.getValues();
@@ -3968,7 +4006,7 @@ public class CommonCodeMaintService {
 
         return response;
     }
-    
+
     public OperationStatusListResponseDTO getOperationStatusList(OperationStatusListRequestDTO req) {
         OperationStatusListResponseDTO response = new OperationStatusListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -4092,7 +4130,7 @@ public class CommonCodeMaintService {
         response.setGtrepair(gtRepair);
         return response;
     }
-    
+
     public GtCustTransResponseListDTO getOutTransactions(GtCustTransRequestDTO req) {
         GtCustTransResponseListDTO response = new GtCustTransResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -4237,7 +4275,7 @@ public class CommonCodeMaintService {
             gtMaster.setDateModified(dateUtils.getCurrentDBDate());
             gtMaster.setWhoModified(userInfo.getLoginId());
             gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
-        }    
+        }
 
         //PropertyHelper.copyProperties(req, response);
         GtPreventMaintenanceRequestDTO request = new GtPreventMaintenanceRequestDTO();
@@ -4281,14 +4319,14 @@ public class CommonCodeMaintService {
             gtMaster.setInvLastAccounted(inv.getUpdatedRecord());
             gtMasterDAO.saveOrUpdate(gtMaster);
             GtMasterHist hist = new GtMasterHist();
-            copyProperties(gtMaster, hist);
+            BeanUtils.copyProperties(gtMaster, hist);
             gtMasterDAO.saveOrUpdate(hist);
             masterList.add(gtMaster);
         }
         response.setGtMasterList(masterList);
         return response;
     }
-    
+
     public void massUpdateGtMaster(GTMasterMassUpdateRequestDTO request) throws Exception {
         gtMasterDAO.massUpdateGtMaster(request, userInfo.getLoginId());
     }
@@ -4520,7 +4558,7 @@ public class CommonCodeMaintService {
     public GtTstStationResponseListDTO saveandupdateGtTstStation(GtTstStationRequestListDTO request) throws SQLException {
         GtTstStationResponseListDTO responseList = new GtTstStationResponseListDTO();
         String toolNum = request.getToolNum();
-            
+
         for (GtTstStationRequestDTO req : request.getGtTstStationRequestList()) {
             if (!toolNum.equals(req.getSubToolNum())) {
                 GtMaster gtMaster = new GtMaster();
@@ -4694,7 +4732,7 @@ public class CommonCodeMaintService {
         return responseList;
 
     }
-    
+
     public GtCommCritResponseDTO deleteGtCommCrit(GtCommCritRequestDTO req) {
         GtCommCritResponseDTO response = new GtCommCritResponseDTO();
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -4784,31 +4822,31 @@ public class CommonCodeMaintService {
     @Transactional
     public CriteriaStatusUpdateResponseDTO updateSaveCriteriaStatus(CriteriaStatusUpdateRequestDTO request) throws Exception {
         CriteriaStatusUpdateResponseDTO response = new CriteriaStatusUpdateResponseDTO();
-        
+
         Session session = sessionFactory.getCurrentSession();
-        
+
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         GOperationStatus operationStatus = gOperationStatusDAO.getCriteriaStatus(session, request.getCriteriaStatus().getStatusCode(), businessUnits);
         if(operationStatus != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_CRITERIA_STATUS");
             return response;
-        } 
+        }
         if(request.isIsNew()) {
             operationStatus = new GOperationStatus();
             operationStatus.setRevision(0);
             operationStatus.setRStatus("A");
             operationStatus.setBusinessUnit(request.getBusinessUnit());
         }
-        
+
         String[] exclude = { "gOperationStatusPk", "revision", "rStatus", "RStatus", "rstatus", "whoModified", "dateModified", "businessUnit" };
         PropertyHelper.copyProperties(request.getCriteriaStatus(), operationStatus, exclude);
-        
+
         operationStatus.setDateModified(utilDAO.getDBCurrentDate(session));
         operationStatus.setWhoModified(userInfo.getLoginId());
         operationStatus.setRevision(operationStatus.getRevision() + 1L);
-               
+
         gOperationStatusDAO.saveCriteriaStatus(session, operationStatus);
-        
+
         response.setCriteriaStatus(operationStatus);
 
         return response;
@@ -4820,7 +4858,7 @@ public class CommonCodeMaintService {
         response.setCriteriaStatusHist(gOperationStatusDAO.getCriteriaStatusHist(req.getStatusCode(), businessUnits));
         return response;
     }
-    
+
     public BaseDTO deleteOrReactivateCriteriaStatus(CriteriaStatusDeleteOrReactivateRequestDTO request) {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         return gOperationStatusDAO.deleteOrReactivateCriteriaStatus(request, businessUnits);
@@ -5023,7 +5061,7 @@ public class CommonCodeMaintService {
         response.setSampleMethodList(samplePlanDTO);
         return response;
     }
-    
+
     public SampleMethodListResponseDTO getFullSampleMethodList(SampleMethodListRequestDTO request) throws Exception {
         SampleMethodListResponseDTO response = new SampleMethodListResponseDTO();
         List<GSamplePlans> samplePlans = gSamplePlanDAO.getFullSamplePlanList(request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(), request.getPlanOrder(), request.getAppliesToRi(), request.getAppliesToIp());
@@ -5086,7 +5124,7 @@ public class CommonCodeMaintService {
         List<GSampleLetters> letterList = gSampleLettersDAO.getGSampleLettersList(request.getBusinessUnit(), request.getInspectionLevel());
         for(GSampleLetters temp : letterList) {
             GSampleLettersDTO mergedRecord = new GSampleLettersDTO();
-            copyProperties(temp, mergedRecord);
+            BeanUtils.copyProperties(temp, mergedRecord);
             GSampleLettersExt ext = gSampleLettersDAO.getGSampleLettersExt(mergedRecord.getBusinessUnit(), mergedRecord.getgSampleLettersPk());
             if(ext != null) {
                 mergedRecord.setDateRevised(ext.getDateRevised());
@@ -5113,7 +5151,7 @@ public class CommonCodeMaintService {
             letter.setrStatus("A");
             gSampleLettersDAO.saveOrUpdate(letter);
             GSampleLettersExt extLetter = new GSampleLettersExt();
-            copyProperties(letter, extLetter);
+            BeanUtils.copyProperties(letter, extLetter);
             extLetter.setDateRevised(dateUtils.getCurrentDBDate());
             extLetter.setRevisedBy(userInfo.getLoginId());
             gSampleLettersDAO.saveOrUpdate(extLetter);
@@ -5121,12 +5159,12 @@ public class CommonCodeMaintService {
         } else {
             //is new with no existing or updating/saveing ... has R Status so no hard delete is done
             GSampleLetters letterRecord = new GSampleLetters();
-            copyProperties(request.getSampleLetter(), letterRecord);
+            BeanUtils.copyProperties(request.getSampleLetter(), letterRecord);
             letterRecord.setInspectionLevel(request.getInspectionLevel());
             gSampleLettersDAO.saveOrUpdate(letterRecord);
             GSampleLettersExt extLetter = new GSampleLettersExt();
             letterRecord = getGSampleLettersData(businessUnitList, letterRecord.getInspectionLevel(), letterRecord.getCodeLetter(), letterRecord.getgSampleLettersPk());
-            copyProperties(letterRecord, extLetter);
+            BeanUtils.copyProperties(letterRecord, extLetter);
             extLetter.setDateRevised(dateUtils.getCurrentDBDate());
             extLetter.setRevisedBy(userInfo.getLoginId());
             gSampleLettersDAO.saveOrUpdate(extLetter);
@@ -5140,7 +5178,7 @@ public class CommonCodeMaintService {
         }
         return response;
     }
-    
+
     public GetSampleMethodToSampleSizeListResponseDTO getSampleMethodToSampleSizeList(GetSampleMethodToSampleSizeListRequestDTO request) {
         GetSampleMethodToSampleSizeListResponseDTO response = new GetSampleMethodToSampleSizeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -5148,7 +5186,7 @@ public class CommonCodeMaintService {
         List<GAqlSample> aqlList = gAqlSampleDAO.getAQLListByPlanCodeWithAQL(businessUnitList, request.getPlanCode());
         for(GAqlSample temp : aqlList) {
             GAqlSampleDTO mergedRecord = new GAqlSampleDTO();
-            copyProperties(temp, mergedRecord);
+            BeanUtils.copyProperties(temp, mergedRecord);
             GAqlSampleExt ext = gAqlSampleDAO.getAqlExt(mergedRecord.getBusinessUnit(), mergedRecord.getgAqlSamplePk());
             if(ext != null) {
                 mergedRecord.setDateRevised(ext.getDateRevised());
@@ -5184,7 +5222,7 @@ public class CommonCodeMaintService {
             sample.setrStatus("A");
             gAqlSampleDAO.saveOrUpdate(sample);
             GAqlSampleExt extLetter = new GAqlSampleExt();
-            copyProperties(sample, extLetter);
+            BeanUtils.copyProperties(sample, extLetter);
             extLetter.setDateRevised(dateUtils.getCurrentDBDate());
             extLetter.setRevisedBy(userInfo.getLoginId());
             gAqlSampleDAO.saveOrUpdate(extLetter);
@@ -5195,14 +5233,14 @@ public class CommonCodeMaintService {
             }
             //is new with no existing or updating/saveing ... has R Status so no hard delete is done
             GAqlSample aqlRecord = new GAqlSample();
-            copyProperties(request.getAqlSample(), aqlRecord);
+            BeanUtils.copyProperties(request.getAqlSample(), aqlRecord);
             gAqlSampleDAO.saveOrUpdate(aqlRecord);
             GAqlSampleExt extLetter = new GAqlSampleExt();
             GAqlSample aqlRecordCopy = gAqlSampleDAO.getGAqlSample(aqlRecord.getBusinessUnit(), aqlRecord.getAql(), aqlRecord.getPlanCode(), aqlRecord.getSampleCode(), null);
             if(!isNull(aqlRecordCopy)) {
-                copyProperties(aqlRecordCopy, extLetter);
+                BeanUtils.copyProperties(aqlRecordCopy, extLetter);
             } else {
-                copyProperties(aqlRecord, extLetter);
+                BeanUtils.copyProperties(aqlRecord, extLetter);
             }
             extLetter.setDateRevised(dateUtils.getCurrentDBDate());
             extLetter.setRevisedBy(userInfo.getLoginId());
@@ -5217,38 +5255,38 @@ public class CommonCodeMaintService {
         }
         return response;
     }
-    
+
     @Transactional
     public SampleAdjustListReponseDTO getSampleAdjustList(SampleAdjustRequestDTO req) {
         SampleAdjustListReponseDTO response = new SampleAdjustListReponseDTO();
-        
+
         Session session = sessionFactory.getCurrentSession();
-        
+
         List<GAutoLevelDTO> autoLevelList = gAutoLevelDAO.getAutoLevelList(session, req.getBusinessUnit(), req.getPlanCode(), req.getAql(), req.getAutoLevel(), req.getAutoLevelDesc(), req.getAutoLevelOrder(), req.getInspectionLevel(), req.getPercentQty(), req.getSampleType(), null);
-        
+
         response.setAutoLevelList(autoLevelList);
-        
+
         return response;
     }
-    
+
     @Transactional
     public SampleAdjustSetupReponseDTO getSampleAdjustSetup(SampleAdjustRequestDTO req) {
         SampleAdjustSetupReponseDTO response = new SampleAdjustSetupReponseDTO();
-        
+
         Session session = sessionFactory.getCurrentSession();
-        
+
         List<GSamplePlans> planList = gSamplePlanDAO.getSamplePlanList(session, req.getBusinessUnit(), null, null, null, null, null, null);
         response.setSamplePlans(planList);
-        
+
         List<GSampleLevels> levelList = gSampleLevelsDAO.getSampleLevelsList(session, req.getBusinessUnit(), null, null, null, null);
         response.setSampleLevels(levelList);
-        
+
         List<GAqlSample> aqlList = gAqlSampleDAO.getAqlSampleList(session, req.getBusinessUnit(), null, null, null, null, null, null, "A", null);
         response.setAqlSample(aqlList);
-        
+
         return response;
     }
-    
+
     private String validateAutoLevel(Session session, SampleAdjustRequestDTO req) {
         if ( !"AUTO".equals(req.getSampleType()) && (req.getgAutoLevelPk() == null || req.getgAutoLevelPk() < 1) ) {
             // cannot create a non-AUTO
@@ -5275,47 +5313,47 @@ public class CommonCodeMaintService {
         }
         return "";
     }
-    
+
     @Transactional
     public SampleAdjustListReponseDTO saveSampleAdjustDetail(SampleAdjustRequestDTO req) {
         SampleAdjustListReponseDTO response = new SampleAdjustListReponseDTO();
-        
+
         Session session = sessionFactory.getCurrentSession();
-         
+
         String err = validateAutoLevel(session, req);
         if (err.length() > 0) {
             response.setMessage(err);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
-        
+
         GAutoLevelDTO dto = new GAutoLevelDTO();
         PropertyHelper.copyProperties(req, dto, PropertyHelper.getNullPropertyNames(req));
-                
+
         String who = userInfo.getLoginId();
         Date now = utilDAO.getDBCurrentDate(session);
         dto.setRevisedBy(who);
         dto.setDateRevised(now);
-        
+
         GAutoLevelDTO res = gAutoLevelDAO.saveAutoLevel(session, dto);
         List<GAutoLevelDTO> rlist = new ArrayList<>();
         rlist.add(res);
-        
+
         response.setAutoLevelList(rlist);
-        
+
         return response;
     }
-    
+
     @Transactional
     public SuccessDTO deleteSampleAdjustDetail(SampleAdjustRequestDTO req) {
         SuccessDTO response = new SuccessDTO();
-        
+
         if (req.getgAutoLevelPk() == null || req.getgAutoLevelPk() < 1) {
             throw new IllegalArgumentException("No Key Provided.");
         }
-        
+
         Session session = sessionFactory.getCurrentSession();
-        
+
         GAutoLevel gAutoLevel = gAutoLevelDAO.getGAutoLevel(session, req.getgAutoLevelPk());
         if (gAutoLevel == null) {
             throw new IllegalArgumentException("RI_MASTER_NOT_FOUND");
@@ -5325,7 +5363,7 @@ public class CommonCodeMaintService {
             session.remove(ext);
         }
         session.remove(gAutoLevel);
-        
+
         response.setSuccess(true);
         return response;
     }
@@ -5452,14 +5490,14 @@ public class CommonCodeMaintService {
     public List<String> getAllTablesName(String fieldName) {
 
         List<String> list = tablesNameDAO.getAllTablesName(fieldName);
-        
+
         return list;
     }
 //    public String saveCSVToDatabase(String fileName){
 //        tablesNameDAO.saveDataToDatabase(fileName);
 //        return "Success";
 //    }
-    
+
     public synchronized void cloneDataExport(CloneDataRequestDTO request) {
         new Runnable() {
             @Override
@@ -5471,14 +5509,14 @@ public class CommonCodeMaintService {
                     boolean isOkToProcess = false;
                     String startingTableName = request.getStartingTableName();
                     if (startingTableName == null) {
-                        isOkToProcess = true;                        
+                        isOkToProcess = true;
                     }
                     for (String tableName : tableList) {
                         if (!isOkToProcess) {
                             if (tableName.equals(startingTableName)) {
                                 isOkToProcess = true;
                             } else {
-                                logger.debug( "Skipping Table. Table: " + tableName + " comes before the requested starting table: " + startingTableName);                                
+                                logger.debug( "Skipping Table. Table: " + tableName + " comes before the requested starting table: " + startingTableName);
                             }
                         }
                         if (isOkToProcess) {
@@ -5503,7 +5541,7 @@ public class CommonCodeMaintService {
             public void run() {
                 try {
                     logger.debug( "Starting Clone Data Import. " );
-                    
+
                     //create a map of the parent tables and fields
                     logger.debug( "Mapping parent tables. " );
                     Map<String, String> parentTables = new HashMap<String, String>();
@@ -5532,7 +5570,7 @@ public class CommonCodeMaintService {
                     parentTables.put("SN_SETUP", "SN_SETUP_PK");
                     parentTables.put("SR_VENDOR_LETTER", "SR_VENDOR_LETTER_PK");
                     parentTables.put("TCM_INVENTORY", "TCM_INVENTORY_PK");
-        
+
                     //create a map of the child tables and fields
                     logger.debug( "Mapping child tables. " );
                     MultiKeyMap childTables = new MultiKeyMap();
@@ -5577,8 +5615,8 @@ public class CommonCodeMaintService {
                     sequenceOnlyTables.put("NC_CUSTOM_DATA", "NC_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("RI_CUSTOM_DATA", "RI_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("SN_CUSTOM_DATA", "SN_CUSTOM_DATA_SEQ");
-                    sequenceOnlyTables.put("SPC_CRITERIA_EXT", "SPC_CRITERIA_EXT_SEQ"); 
-                    sequenceOnlyTables.put("SPC_CRITERIA_EXT_HIST", "SPC_CRITERIA_EXT_HIST_SEQ"); 
+                    sequenceOnlyTables.put("SPC_CRITERIA_EXT", "SPC_CRITERIA_EXT_SEQ");
+                    sequenceOnlyTables.put("SPC_CRITERIA_EXT_HIST", "SPC_CRITERIA_EXT_HIST_SEQ");
                     sequenceOnlyTables.put("SPC_WECO_RESULT", "SPC_WECO_RESULT_SEQ");
                     sequenceOnlyTables.put("SPC_WECO_SETUP", "SPC_WECO_SETUP_SEQ");
                     sequenceOnlyTables.put("TCM_ALLOC_STAT", "TCM_ALLOC_STAT_SEQ");
@@ -5608,14 +5646,14 @@ public class CommonCodeMaintService {
                         public boolean accept(File pathname) {
                             String name = pathname.getName().toLowerCase();
                             return name.endsWith(".csv")  && pathname.isFile();
-                        }                        
+                        }
                     });
                     Arrays.sort(listOfFiles);
 
                     Boolean gSkillLevelOverrideExists = false;
                     File gSkillLevelOverrideFile = null;
                     String fileName = "";
-                    
+
                     File processedDir = new File(folderName + "\\ProcessedCsvFiles");
                     if (!processedDir.exists()) {
                         processedDir.mkdir();
@@ -5636,7 +5674,7 @@ public class CommonCodeMaintService {
                     if ((gSkillLevelOverrideExists) && (gSkillLevelOverrideFile != null)) {
                         fileName = gSkillLevelOverrideFile.getName();
                         logger.debug( "Processing: " + fileName );
-                        tablesNameDAO.readCSVSaveToDatabse(gSkillLevelOverrideFile, businessUnit, parentTables, childTables, sequenceOnlyTables, oldNewDataMap, true); 
+                        tablesNameDAO.readCSVSaveToDatabse(gSkillLevelOverrideFile, businessUnit, parentTables, childTables, sequenceOnlyTables, oldNewDataMap, true);
                         logger.debug( "Moving csv file to the processed csv files folder." );
                         Files.move(gSkillLevelOverrideFile.toPath(), Paths.get(processedDir + "\\" + fileName), REPLACE_EXISTING);
                     }
@@ -5645,10 +5683,10 @@ public class CommonCodeMaintService {
                     logger.error("Exception Occured : " + e.getMessage(), e);
                     e.printStackTrace();
                 }
-            } 
+            }
         }.run();
     }
-    
+
     @Transactional
     public GSkillLevelOverrideListResponseDTO getGSkillLevelOverrideList(GSkillLevelOverrideListRequestDTO req) {
         GSkillLevelOverrideListResponseDTO response = new GSkillLevelOverrideListResponseDTO();
@@ -5675,7 +5713,7 @@ public class CommonCodeMaintService {
         response.setRepairOrderList(gRepairOrdersDAO.getRepairOrderList(request.getRepairOrder(), request.getrStatus(), businessUnits));
         return response;
     }
-    
+
     @Transactional
     public RepairOrderUpdateResponseDTO updateSaveRepairOrder(RepairOrderUpdateRequestDTO request) throws Exception {
         Session session = sessionFactory.getCurrentSession();
@@ -5692,7 +5730,7 @@ public class CommonCodeMaintService {
             response.setMessage("DUPLICATE_REPAIR_ORDER");
         } else {
             if(repairOrder != null) {
-                copyProperties(request.getRepairOrderRecord(), repairOrder);
+                BeanUtils.copyProperties(request.getRepairOrderRecord(), repairOrder);
             } else {
                 repairOrder = request.getRepairOrderRecord();
             }
@@ -5708,7 +5746,7 @@ public class CommonCodeMaintService {
 
         return response;
     }
-    
+
     public GTransactLogResponseListDTO getGTransactLog(GTransactLogRequestDTO req) throws SQLException {
         GTransactLogResponseListDTO response = new GTransactLogResponseListDTO();
         List<GTransactLog> gttrans = gtransactLogDAO.getGTransactLog(req.getBusinessUnit(), req);
@@ -5768,22 +5806,22 @@ public class CommonCodeMaintService {
                 woCompResp.getResults().remove(0);
                 woCompResp.getResults().add(0, wo.getWorkOrder());
                 response.getResults().addAll(woCompResp.getResults());
-            } 
+            }
         }
         if(response.getCanClose().equals("N")){
             response.getResults().add(0, "Cannot close this Repair Order due to verification issues on the following Work Orders: ");
         } else {
             response.getResults().add(0, "This Repair Order and associated Work Orders can be closed. ");
-        } 
+        }
         response.getResults().add(0, "Repair Order Close Verification results: ");
         return response;
     }
-    
+
     public GtTestStaionAuditTrailResponseDTO getGtTstStationAuditTrail(GtTestStationAuditRequestDTO request){
         GtTestStaionAuditTrailResponseDTO response = gtTstStationDAO.getGtTstStationAuditTrail(request.getBusinessUnit(), request.getToolNum());
         return response;
     }
-    
+
     public WorkOrderRepairNumListResponseDTO getWorkOrderRepairNumList(WorkOrderRepairNumListRequestDTO req){
         WorkOrderRepairNumListResponseDTO response = new WorkOrderRepairNumListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -5791,7 +5829,7 @@ public class CommonCodeMaintService {
         response.setWorkOrderList(woList);
         return response;
     }
-    
+
     public AcExportClassificationResponseDTO getExportClassifications(AcExportClassificationRequestDTO request) {
         AcExportClassificationResponseDTO response = new AcExportClassificationResponseDTO();
         List<String> businessUnitList = null;
@@ -5857,7 +5895,7 @@ public class CommonCodeMaintService {
 
     public SaveUpdateGPlanningApprovalTypeRequestDTO saveUpdateGPlanApprTypeApprGrp(
             SaveUpdateGPlanApprTypeApprGrpRequestDTO request) throws SQLException{
-        SaveUpdateGPlanningApprovalTypeRequestDTO response = 
+        SaveUpdateGPlanningApprovalTypeRequestDTO response =
                 new SaveUpdateGPlanningApprovalTypeRequestDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GPlanApprTypeApprGrp> gPlanApprTypeApprGrpList = request.getPlanApprTypeApprGrpList();
@@ -5887,11 +5925,11 @@ public class CommonCodeMaintService {
                 }
                 //Also update the Approval type
                 GPlanApprTypeApprGrp item = gPlanApprTypeApprGrpList.get(0);
-                GPlanningApprovalType gPlanningApprovalType = 
+                GPlanningApprovalType gPlanningApprovalType =
                         planningApprovalTypeDAO.getGPlanningApprovalType(
-                                item.getPlanningApprovalType(), 
+                                item.getPlanningApprovalType(),
                                 request.getBusinessUnit());
-                
+
                  gPlanningApprovalType.setWhoModified(loginId);
                  gPlanningApprovalType.setDateModified(currentDate);
                 planningApprovalTypeDAO.saveOrUpdate(gPlanningApprovalType);
@@ -5911,7 +5949,7 @@ public class CommonCodeMaintService {
     public BaseDTO deleteOrReactivatePlannApprType(DeleteOrReactivatePlannApprTypeRequestDTO req) {
         return planningApprovalTypeDAO.deleteOrReactivatePlannApprType(req.getPlannApprTypePk());
     }
-    
+
     public MassReassCommNcCaReesponseDTO performMassReassCommForNcCa(MassReassignCommNcCaRequestDTO request) throws Exception {
         MassReassCommNcCaReesponseDTO response = new MassReassCommNcCaReesponseDTO();
         switch(request.getModuelType()){
@@ -5925,29 +5963,29 @@ public class CommonCodeMaintService {
                 response.setMessage("UNSUPPORTED_MODULE_TYPE");
                 break;
         }
-        
+
         return response;
     }
-    
+
     public PopupSetupResponseDTO getPopupCodeSetupData(BaseRequestDTO request) {
         PopupSetupResponseDTO response = new PopupSetupResponseDTO();
-        
+
         List<GDllForms> gDllForms = gDllFormsDAO.getGDllForms(request.getBusinessUnit());
         List<GDllCodeTypesDTO> gDllCodeTypes = gDllCodesDAO.getGDllCodeTypes(request.getBusinessUnit());
         List<GDllCodes> gDllCodes = gDllCodesDAO.getFullGDllCodeList(request.getBusinessUnit());
-        
+
         response.setgDllForms(gDllForms);
         response.setgDllCodeTypes(gDllCodeTypes);
         response.setgDllCodes(gDllCodes);
 
         return response;
     }
-    
+
     public PopupSetupResponseDTO savePopupCodeSetupData(PopupSetupDataSaveRequestDTO request) throws Throwable {
         PopupSetupResponseDTO response = new PopupSetupResponseDTO();
-        
+
         GDllCodes gDllCodeRecord = request.getgDllCodeRecord();
-        
+
         if (request.getIsNewRecord()) {
             List<GDllCodes> duplicateGDllCodes = gDllCodesDAO.checkForDuplicateGDllCodes(gDllCodeRecord.getGDllCodesPk(), gDllCodeRecord.getParentPk(), gDllCodeRecord.getBusinessUnit());
             if (duplicateGDllCodes.size() > 0) {
@@ -5970,18 +6008,18 @@ public class CommonCodeMaintService {
             } else {
                 gDllCodeRecord.setRStatus("A");
                 gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
-            }            
+            }
         } else {
-            gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);            
+            gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
         }
-        
+
         List<GDllCodes> gDllCodes = gDllCodesDAO.getFullGDllCodeList(gDllCodeRecord.getBusinessUnit());
-        
+
         response.setgDllCodes(gDllCodes);
 
         return response;
     }
-    
+
     private Boolean deleteNestedPopupCodes(List<Long> pkNumberList, String businessUnit) throws Throwable {
         while (pkNumberList.size() > 0) {
             List<GDllCodes> childRecords = gDllCodesDAO.getChildGDllCodeList(pkNumberList.get(0), businessUnit);
@@ -5993,11 +6031,11 @@ public class CommonCodeMaintService {
             }
             pkNumberList.remove(pkNumberList.get(0));
         }
-          
+
         Boolean response = true;
-        return response;                
+        return response;
     }
-    
+
     private Boolean reactivateNestedPopupCodes(GDllCodes gDllCodeRecord) throws Throwable {
         gDllCodeRecord.setRStatus("A");
         gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
@@ -6005,25 +6043,25 @@ public class CommonCodeMaintService {
         if (parentRecord != null) {
             reactivateNestedPopupCodes(parentRecord);
         }
-        
+
         Boolean response = true;
-        return response;        
+        return response;
     }
-    
+
     public CapabilityCodesListResponseDTO getCapabilityCodeList(CapabilityCodesListRequestDTO req) {
         CapabilityCodesListResponseDTO response = new CapabilityCodesListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response.setCapabilityCodes(processCapabilityDAO.getCapabilityCodesList(businessUnits, req.getrStatus(), req.getStatusCode(), req.getStatusDesc()));
         return response;
     }
-    
+
     public SfeWorkOrderPriorityListResponseDTO getSfeWorkOrderPriorityList(SfeWorkOrderPriorityListRequestDTO request) {
         SfeWorkOrderPriorityListResponseDTO response = new SfeWorkOrderPriorityListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setSfeWorkOrderPriorityList(sfeWorkOrderPriorityDAO.getSfeWorkOrderPriorityList(request.getPriority(), request.getRStatus(), businessUnitList));
         return response;
     }
-    
+
     public SfeWorkOrderPriorityUpdateResponseDTO saveOrUpdateSfeWorkOrderPriority(SfeWorkOrderPriorityUpdateRequestDTO request) throws SQLException {
         SfeWorkOrderPriorityUpdateResponseDTO response = new SfeWorkOrderPriorityUpdateResponseDTO();
         SfeWorkOrderPriority record = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(request.getSfeWorkOrderPriority().getPriority());
