@@ -9812,3 +9812,4 @@ DELTEK_METHOD = Method
 DELTEK_METHOD_XML = Method XML
 DELTEK_METHOD_REQUEST = Method Request
 DELTEK_METHOD_RESPONSE = Method Response
+ENTER_PN_ASL_STATUS = Please enter a PN ASL Status before continuing.
