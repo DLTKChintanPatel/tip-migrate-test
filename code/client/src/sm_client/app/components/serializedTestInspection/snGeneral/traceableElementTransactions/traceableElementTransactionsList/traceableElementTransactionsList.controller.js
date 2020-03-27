@@ -1,4 +1,4 @@
-// LINT_TAG 9D397BA2E6627FAA535C6388B5D114C2607F79BCBE160D4D2B3C7F169BB6BBF8
+// LINT_TAG 3B612648877B0EDD84F7555985302E7A8B2E9255221FE678C15ADE576B76BDCA
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -137,7 +137,11 @@ class traceableElementTransactionsListController extends traceableElementTransac
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
             var dataGrid = getGridInstance( this.transGridContainer );
-
+            if (self.$state.current.name.includes("sfetransactions")) {
+                dataGrid.columnOption('batchNumber', 'visible', true);
+            } else {
+                dataGrid.columnOption('batchNumber', 'visible', false);
+            }
             if (!this.domain.selectedGridRow) {
                 e.component.selectRowsByIndexes( 0 );
                 if ( e.component.getSelectedRowsData( 0 )[0] ) {
