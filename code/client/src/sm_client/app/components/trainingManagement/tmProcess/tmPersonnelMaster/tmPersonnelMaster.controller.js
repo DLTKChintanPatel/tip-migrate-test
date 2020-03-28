@@ -1,4 +1,4 @@
-// LINT_TAG 263172ADD6F3F5FAA64BA135D9D9B8CE8C3960738FF82B2BF6D43EEE566F0835
+// LINT_TAG 6EF0E974FBDCB874A45D935A7C19E8411A2B5FA8E7E61B4523A6B7DBAF7602E7
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -60,9 +60,20 @@ class TmPersonnelMasterController extends ComponentController {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
+    convertDateBack(record) {
+        record.plannedStartDate = this.dateToFrmtDate( record.plannedStartDate );
+        record.plannedEndDate = this.dateToFrmtDate( record.plannedEndDate );
+        record.dateAssessed = this.dateToFrmtDate(record.dateAssessed);
+        record.dateHired = this.dateToFrmtDate(record.dateHired);
+        record.nextAssessmentDate = this.dateToFrmtDate(record.nextAssessmentDate);
+        record.dateAssigned = this.dateToFrmtDate(record.dateAssigned);
+    }
+
     saveData(record) {
         if (record) {
             let recordToSave = angular.copy(record);
+
+            this.convertDateBack(recordToSave);
 
             let params = {
                 "isNew":          this.domain.newRecord,
