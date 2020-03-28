@@ -4,14 +4,14 @@
             <div class="col-md-4">
                 <div class="row">
                     <div class="col-md-5">
-                        <label>{{vm.vari[0].SERIALIZED_RECEIPT}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Serialized_Receipt_Inspection', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIALIZED_RECEIPT}}</label>
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" id="serializedReceipt" ng-disabled="vm.domain.isScreenReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.isSerialized"
                             ng-change="vm.valueChanged()" />
                     </div>
                     <div class="col-md-5">
-                        <label>{{vm.vari[0].SERIALIZED_NUMBERS_FROM_HOST}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Serial_Number_from_Host', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIALIZED_NUMBERS_FROM_HOST}}</label>
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" id="serialFromHost" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.serialFromHost"
@@ -20,7 +20,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <label>{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('SN_Pattern_Format', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                     </div>
                     <div class="col-md-6">
                         <input type="text" id="snPattern" style="width: 200px;" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.riRecord.snPattern" ng-change="vm.valueChanged()" name="snPattern" autocomplete="off"/>
@@ -39,7 +39,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-5">
-                        <label>{{vm.vari[0].LOT_CODES_FROM_HOST}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Lot_Controlled_From_Host', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODES_FROM_HOST}}</label>
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" id="lotFromHost" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.lotFromHost" ng-change="vm.valueChanged()"/>

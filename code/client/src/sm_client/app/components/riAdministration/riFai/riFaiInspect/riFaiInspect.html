@@ -4,7 +4,7 @@
             <div class="col-md-5 col-sm-12">
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_FAI}}">{{vm.vari[0].DATE_FAI}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_FAI}}" ng-mouseenter="vm.openHelpInfo('Date_first_article', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_FAI}}</label>
                     </div>
                     <div class="col-md-5">
                         <input type="date" class="form-control" ng-model="vm.domain.currentRecord.firstDate" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly">
@@ -12,7 +12,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].REACTIVATE_FAI}}">{{vm.vari[0].REACTIVATE_FAI}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].REACTIVATE_FAI}}" ng-mouseenter="vm.openHelpInfo('Reactivate_First_Receipt_Art_Insp', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REACTIVATE_FAI}}</label>
                     </div>
                     <div class="col-md-5">
                         <input type="checkbox" id="chargeVChkBox" ng-model="vm.domain.currentRecord.forceFiOnNextR" ng-change="vm.valChanged()" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.userViewOnly"/>
@@ -20,7 +20,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].REACTIVATE_REASON}}">{{vm.vari[0].REACTIVATE_REASON}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].REACTIVATE_REASON}}" ng-mouseenter="vm.openHelpInfo('Reason_for_Reactivation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REACTIVATE_REASON}}</label>
                     </div>
                     <div class="col-md-5">
                         <input type="text" class="form-control" ng-model="vm.domain.currentRecord.reasonForReactivation" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly" name="none" autocomplete="off" maxlength="60">
@@ -28,7 +28,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_TYPE}}">{{vm.vari[0].PART_TYPE}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_TYPE}}" ng-mouseenter="vm.openHelpInfo('Part_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_TYPE}}</label>
                     </div>
                     <div class="col-md-5">
                         <select class="form-control" ng-model="vm.domain.currentRecord.partType" ng-change="vm.valChanged()"
@@ -41,7 +41,7 @@
                         <div class="col-sm-12">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5">
-                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].FAI_TYPE}}">{{vm.vari[0].FAI_TYPE}}</label>
+                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].FAI_TYPE}}" ng-mouseenter="vm.openHelpInfo('FAI_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FAI_TYPE}}</label>
                                 </div>
                                 <div class="col-md-5">
                                     <select class="form-control" ng-model="vm.domain.currentRecord.faiType" ng-change="vm.valChanged()" ng-options=' x for x in ["","P","F"]'
@@ -50,7 +50,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5">
-                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].FAI_PARTIAL_REASON}}">{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
+                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].FAI_PARTIAL_REASON}}" ng-mouseenter="vm.openHelpInfo('Reason_for_Partial_FAI', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
                                     <input type="text" class="form-control" ng-model="vm.domain.currentRecord.reason" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly"
@@ -62,7 +62,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].FAI_SUPPLIER}}">{{vm.vari[0].FAI_SUPPLIER}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].FAI_SUPPLIER}}" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FAI_SUPPLIER}}</label>
                     </div>
                     <div class="col-md-5">
                         <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentRecord.faiOrgCode"
@@ -71,7 +71,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PO_NUMBER}}" ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}}</label>
                     </div>
                     <div class="col-md-5">
                         <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.currentRecord.poNumber"
@@ -80,7 +80,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
                     </div>
                     <div class="col-md-5">
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.risn"
@@ -89,7 +89,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-md-5">
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.businessUnit"
@@ -98,7 +98,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE}}">{{vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE}}" ng-mouseenter="vm.openHelpInfo('First_Article_Insp_Complete', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE}}</label>
                     </div>
                     <div class="col-md-5">
                         <input type="checkbox" id="faiCompleteChkBox" ng-model="vm.domain.currentRecord.faiComplete" ng-change="vm.valChanged()" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.userViewOnly"/>
@@ -106,7 +106,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].COMPLETED_BY}}">{{vm.vari[0].COMPLETED_BY}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].COMPLETED_BY}}" ng-mouseenter="vm.openHelpInfo('Completed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMPLETED_BY}}</label>
                     </div>
                     <div class="col-md-5">
                         <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.currentRecord.completedBy"
@@ -115,7 +115,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}">{{vm.vari[0].DATE_COMPLETED}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}" ng-mouseenter="vm.openHelpInfo('Date_Completed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_COMPLETED}}</label>
                     </div>
                     <div class="col-md-5">
                         <input type="date" class="form-control" ng-model="vm.domain.currentRecord.dateCompleted"
@@ -124,7 +124,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}">{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}" ng-mouseenter="vm.openHelpInfo('Hard_Copy_on_file', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}</label>
                     </div>
                     <div class="col-md-5">
                         <input type="checkbox" id="hardCopyChkBox" ng-model="vm.domain.currentRecord.hardCopy" ng-change="vm.valChanged()" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.userViewOnly"/>
@@ -156,7 +156,7 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5">
-                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
+                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
                                 </div>
                                 <div class="col-md-5">
                                     <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.revision" readonly name="none" autocomplete="off">
@@ -164,7 +164,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5">
-                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                                 </div>
                                 <div class="col-md-5">
                                     <input type="date" class="form-control" ng-model="vm.domain.currentRecord.dateModified" readonly>
@@ -172,7 +172,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5">
-                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                                 </div>
                                 <div class="col-md-5">
                                     <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.whoModified" readonly name="none" autocomplete="off">
@@ -194,7 +194,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5">
-                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].REVIEWED_BY}}">{{vm.vari[0].REVIEWED_BY}}</label>
+                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].REVIEWED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVIEWED_BY}}</label>
                                 </div>
                                 <div class="col-md-5">
                                     <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.reviewedBy" readonly name="none" autocomplete="off">
@@ -202,7 +202,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5">
-                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_REVIEWED}}">{{vm.vari[0].DATE_REVIEWED}}</label>
+                                    <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_REVIEWED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVIEWED}}</label>
                                 </div>
                                 <div class="col-md-5">
                                     <input type="date" class="form-control" ng-model="vm.domain.currentRecord.reviewDate" readonly>
