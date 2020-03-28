@@ -6237,7 +6237,7 @@ public class ReceivingInspectionService {
         */} else {
             if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
                 return;
-            } else if("C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
+            } else {
                 logger.log(Level.DEBUG, "save gHostTrans data");
                 inspectionDAO.saveGHostTrans(gHostTrans);
             }
