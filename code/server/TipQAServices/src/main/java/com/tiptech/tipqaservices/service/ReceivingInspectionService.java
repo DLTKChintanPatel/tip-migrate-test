@@ -6012,8 +6012,11 @@ public class ReceivingInspectionService {
 
         GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
         boolean isDeltekInterface = isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu);
-        if(!(isDeltekInterface &&
-                "Receipt".equals(bu.getSerialLotAssignmentAt()))) {
+
+        //removed this unnecessary condition-
+        //if(!(isDeltekInterface &&
+        //       "Receipt".equals(bu.getSerialLotAssignmentAt()))) {
+
             boolean isOracleInterface = isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu);
             for (RiTransact riTransact : transactList) {
                 if(!riTransToUpdate.contains(riTransact.getRiTransactPk())) {
@@ -6112,7 +6115,8 @@ public class ReceivingInspectionService {
                 logger.log(Level.DEBUG, "save gHostTransDisp data");
                 inspectionDAO.saveGHostTransDisp(gHostTransDisp);
             }
-        }
+
+        //}
     }
 
     public void saveGHostTables (BigDecimal riRecordQtyAccepted, BigDecimal riRecordQtyRejected, BigDecimal riRecordQtyMrb, BigDecimal riRecordQtyScrap, BigDecimal riRecordQtyDestroyed, RiRecord riRecord, List<RiTransact> transactList, RiRecord oldRecord, List<InterfaceProfileToBuDTO> webInterfaceProfiles, GBusinessUnit bu, String hostOrderNumber) throws IllegalAccessException, InvocationTargetException, Exception {
@@ -6197,6 +6201,8 @@ public class ReceivingInspectionService {
                 } else {
                     saveGHostTransPerNcline(gHostTrans, riRecord);
                 }
+
+                /* records in GHostReceiverStatus & GHostTransactStatus only need to be maintained during receiverOut agent process.
                 GHostReceiverStatus gHostReceiverStatus = new GHostReceiverStatus();
                 gHostReceiverStatus.setRisn(riRecord.getRisn());
                 gHostReceiverStatus.setQtyAccept(gHostTrans.getQtyAccepted());
@@ -6225,6 +6231,7 @@ public class ReceivingInspectionService {
                     gHostTrans.getQtyDestroyed())))));
                 gHostTransactStatus.setBusinessUnit(gHostTrans.getBusinessUnit());
                 inspectionDAO.saveGHostTransactStatus(gHostTransactStatus);
+                 */
             }
         /*} else if (isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu)) {
             if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
