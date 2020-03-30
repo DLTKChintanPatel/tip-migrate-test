@@ -172,7 +172,7 @@ public class CreateNewDatabase extends ConnectionGUI {
 
         usernameTextField =  new JTextField();
         usernameTextField.setBounds(183,155,200,20);
-        //usernamePh = new PlaceHolder(usernameTextField, Settings.InputFieldPlaceHolders.DATABASE_USERNAME.getValue());
+        usernameTextField.setToolTipText(Settings.InputFieldPlaceHolders.USERNAME.getValue());
         optionsPanel.add(usernameTextField);
 
         dbaPassWordLable = new JLabel("Password", SwingConstants.RIGHT);
@@ -181,7 +181,7 @@ public class CreateNewDatabase extends ConnectionGUI {
 
         passwordField = new JPasswordField();
         passwordField.setBounds(183,185,200,20);
-        //passwordPh = new PlaceHolder(passwordField, Settings.InputFieldPlaceHolders.DATABASE_PASSWORD.getValue());
+        passwordField.setToolTipText(Settings.InputFieldPlaceHolders.PASSWORD.getValue());
         optionsPanel.add(passwordField);
 
         return optionsPanel;
