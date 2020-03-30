@@ -442,7 +442,7 @@ public class ValidationService {
             resultPair.isSuccessful = true;
         } else {
             TcmInventory inventory = tcmInventoryDAO.getTCMInventory(businessUnits, inventoryItemNumber);
-            resultPair.isSuccessful = !isNull(inventory);
+            resultPair.isSuccessful = isNull(inventory);
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(validationType, "Inventory Number", inventoryItemNumber);
             }
@@ -2219,23 +2219,28 @@ public class ValidationService {
                     }
                 }
             }
-            
-            ResultAndMessage inResultAndMessage = validateInventoryItemNumber(inventoryItemNumber, businessUnit, inventoryValidationType);
-            isInventoryValid = inResultAndMessage.isIsSuccessful();
-            if(!isInventoryValid) {
-                if(inResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")) {
-                    setValueinInvalidAndNotFoundFieldHashMaps("INVENTORY_ITEM_NUMBER", invalidFieldResultMap, requestDTO.getId());
-                } else {
-                    setValueinInvalidAndNotFoundFieldHashMaps("INVENTORY_ITEM_NUMBER", notFoundFieldResultMap, requestDTO.getId());
+
+            if ( !isNull(gItemMaster) &&  ("T").equals(gItemMaster.getTraceByInventoryItemNumber())) {
+                ResultAndMessage inResultAndMessage = validateInventoryItemNumber(inventoryItemNumber, businessUnit, inventoryValidationType);
+                isInventoryValid = inResultAndMessage.isIsSuccessful();
+                if(!isInventoryValid) {
+                    if(inResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")) {
+                        setValueinInvalidAndNotFoundFieldHashMaps("INVENTORY_ITEM_NUMBER", invalidFieldResultMap, requestDTO.getId());
+                    } else {
+                        setValueinInvalidAndNotFoundFieldHashMaps("INVENTORY_ITEM_NUMBER", notFoundFieldResultMap, requestDTO.getId());
+                    }
                 }
-            }
-            else{
-                isInventoryValid = false;
-                TcmInventory inventory = tcmInventoryDAO.getTCMInventory(businessUnits, inventoryItemNumber);
-                if(!isNull(inventory) && !isNull(inventory.getLifeLimitExpDate()) && dateUtils.getTruncateDBDate().after(inventory.getLifeLimitExpDate())){
-                    setValueinInvalidAndNotFoundFieldHashMaps("ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL", invalidFieldResultMap, requestDTO.getId());
+                else{
+                    isInventoryValid = false;
+                    TcmInventory inventory = tcmInventoryDAO.getTCMInventory(businessUnits, inventoryItemNumber);
+                    if(!isNull(inventory) && !isNull(inventory.getLifeLimitExpDate()) && dateUtils.getTruncateDBDate().after(inventory.getLifeLimitExpDate())){
+                        setValueinInvalidAndNotFoundFieldHashMaps("ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL", invalidFieldResultMap, requestDTO.getId());
+                    }
                 }
+            } else {
+                isInventoryValid = true;
             }
+
 
             if (isValidateSerialNumber && !(ValidationType.Off.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
                 if (snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")) {
