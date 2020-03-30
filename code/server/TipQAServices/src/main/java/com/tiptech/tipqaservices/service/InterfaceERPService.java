@@ -1,4 +1,4 @@
-// LINT_TAG 2C872CFFDD67893325DFB456C0C71131E98B8B752F5EA3E301530C1C6D9F3014
+// LINT_TAG 2C929ADC8DD09C2FC0A1F89B6E9C5C93849F107EB1F1348524F9CC96CBAA63D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,7 +67,7 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
 
-    public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
+    public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
 
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),

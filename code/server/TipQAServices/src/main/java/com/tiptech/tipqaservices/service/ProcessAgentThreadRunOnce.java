@@ -1,4 +1,4 @@
-// LINT_TAG C92BCEDFD31811C8E5435482C50C571445C13E3B0739447CE0DD8DFD107625CD
+// LINT_TAG 71DCE40E9826D73DA73F7B27B77944439EFBB17A9E40110D41745D3F4BDF83CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,7 +42,7 @@ public class ProcessAgentThreadRunOnce implements Callable<Boolean> {
         logger.debug(debugStr);  
 
        try {
-            response = this.processHandlerService.processAgent(agentProcessRequest);
+            response = this.processHandlerService.processAgentOnce(agentProcessRequest);
         }
         catch (Exception ex) {
             logger.error("ProcessAgentThreadService: " + ex);

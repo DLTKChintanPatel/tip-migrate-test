@@ -1,4 +1,4 @@
-// LINT_TAG 4E2A242FE1518C0C0BDC76560507285B56BF300536A30E08D0C18C9EF467BFB8
+// LINT_TAG 10BC811F6DB85ABA61FB948F2413E81A6711F47BADF9BD45D6A0EA2D07898F02
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -96,8 +96,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     @Autowired
     private DateUtils dateUtils;
     
-    public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
-        return super.processAgent(request);
+    public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
+        return super.processAgentOnce(request);
     }
     
     @Override
