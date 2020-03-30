@@ -32,8 +32,7 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-	-- This script is only for MSSQL. Script o200324b does not have this issue
-	-- m200324b did not work for renaming identity column of STG_GT_CAL_RECORD
+		-- This script is only for MSSQL.
 	
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
