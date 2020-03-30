@@ -852,6 +852,22 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
+    public List<SnTransHist> getSnIdentHist ( String partNumber, Long stepOrder, Long stepOrderSub, String workOrder, String businessUnit ) {
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnTransHist.class );
+        cr.add( Restrictions.eq( "partNumber", partNumber ) );
+        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
+        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+
+        List<SnTransHist> response = cr.list();
+
+        return response;
+    }
+
     public List<SnSpecInstructions> getSpecificInstructionsInstRel ( SnTransHist req, String businessUnit , Long planNumber, Long planRevision) {
 
         List<SnSpecInstructions> response = new ArrayList<>();

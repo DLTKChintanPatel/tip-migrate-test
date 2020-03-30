@@ -1,17 +1,38 @@
-// LINT_TAG 5A06123985054AA33A11330D28C5F91D2D1EC75D4906897C132758DDE8F96C74
+// LINT_TAG 1E47D7CDDE5CABC3DF6C57A2E31857685D1D6CE91812D35B9FF6C07700BC89FB
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@NoArgsConstructor
 @AllArgsConstructor
 public class StgWorkCenter extends StgMasterBase {
     private long workCenterId;
     private String workCenter;
     private String wcDesc;
+
+    public StgWorkCenter () {
+    }
+
+    public long getWorkCenterId() {
+        return workCenterId;
+    }
+
+    public void setWorkCenterId(long workCenterId) {
+        this.workCenterId = workCenterId;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getWcDesc() {
+        return wcDesc;
+    }
+
+    public void setWcDesc(String wcDesc) {
+        this.wcDesc = wcDesc;
+    }
 }

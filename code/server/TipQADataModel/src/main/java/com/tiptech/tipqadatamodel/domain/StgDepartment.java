@@ -1,19 +1,48 @@
-// LINT_TAG F81F4A3AC0CC9EB67BB29E5954DC832108B63DE9586CFBDA3231C105A7B62BEE
+// LINT_TAG 2365BF4DA5775BCBA5C2B5416C64570BD9BA2115B68CDEFD01586AED88EA651F
 package com.tiptech.tipqadatamodel.domain;
 
 
 import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@NoArgsConstructor
 @AllArgsConstructor
 public class StgDepartment extends StgMasterBase {
     private long departmentId;
     private String deptCode;
     private String deptNumber;
     private String deptName;
+
+    public StgDepartment() {
+    }
+
+    public long getDepartmentId() {
+        return departmentId;
+    }
+
+    public void setDepartmentId(long departmentId) {
+        this.departmentId = departmentId;
+    }
+
+    public String getDeptCode() {
+        return deptCode;
+    }
+
+    public void setDeptCode(String deptCode) {
+        this.deptCode = deptCode;
+    }
+
+    public String getDeptNumber() {
+        return deptNumber;
+    }
+
+    public void setDeptNumber(String deptNumber) {
+        this.deptNumber = deptNumber;
+    }
+
+    public String getDeptName() {
+        return deptName;
+    }
+
+    public void setDeptName(String deptName) {
+        this.deptName = deptName;
+    }
 }

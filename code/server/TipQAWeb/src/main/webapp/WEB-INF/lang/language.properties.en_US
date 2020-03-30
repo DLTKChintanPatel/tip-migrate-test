@@ -9750,12 +9750,17 @@ CANNOT_FIND_IIN = Cannot find Inventory Item Number record by the Inventory Item
 RE_PROCESS_FOR_AUTOMATION = Re-Process for Automation
 MATCHING_SOURCE_INSPECTION_NOT_FOUND = Receiver does not have matching completed Source Inspection
 BU_PARAM_FOR_RI_AUTOMATION_BASED_ON_SI_NOT_ENABLED = Business unit parameter "Process Receivers with matching completed Source Inspection to Completion" is not enabled
+BU_PARAM_FOR_RI_AUTOMATION = No work to be done. all 4 Business Unit Auto Process Parameters are False.
 ONE_OR_MORE_RI_AT_STATUS_W_FOR_AUTOMATION = This Receiver is at Status other than Waiting. Only Receivers at Status of Waiting can be re-processed for automation
 SI_AT_STATUS_C_FOR_AUTOMATION = This Source Inspection is at Status other than Closed. Only Source Inspection at Status of Closed can be used to find the matching Receiver at status Waiting.
 SI_DO_NOT_HAVE_MATCHING_RECEIVER = This Source Inspection does not have any matching Receiver at status Waiting.
 SI_DO_NOT_HAVE_REMAINING_QTY = This Source Inspection does not have remaining accepted quantity.
 RECEIVER_AUTOMATED_USING_MATCHING_SOURCE_INSPECTION = This Receiver has been automated using matching Source Inspection %2%.
-FOLLOWING_RECEIVER_DID_NOT_AUTOMATE = The following Receiver(s) did not Automate:
+RECEIVER_AUTOMATED_USING_SKIP_LOT = This Receiver has been automated using Skip Lot.
+SKIP_LOT_NOT_ELIGIBLE = This Receipt does not qualifies for skipping.
+SKIP_LOT_NOT_ACTIVATED_RI_SETUP = Skip Lot parameter is not activated in RI Setup.
+FOLLOWING_RECEIVER_DID_NOT_AUTOMATE = The following Receiver(s) did not Automated:
+FOLLOWING_RECEIVER_AUTOMATED = The following Receiver(s) has been automated:
 FOLLOWING_RECEIVER_AUTOMATE_WITH_MATCHING_SI = The following Receiver(s) automated with matching Source Inspection:
 RECEIPT_QUALIFIES_FOR_FAI = This Receipt qualifies for First Article
 SELECT_ATLEAST_ONE_RECORD_TO_PROCESS = Select at least one receiver to re-process for automation
@@ -9813,3 +9818,5 @@ DELTEK_METHOD_XML = Method XML
 DELTEK_METHOD_REQUEST = Method Request
 DELTEK_METHOD_RESPONSE = Method Response
 ENTER_PN_ASL_STATUS = Please enter a PN ASL Status before continuing.
+
+#Translated before this line, Mon Mar 30 13:02:19 CDT 2020
