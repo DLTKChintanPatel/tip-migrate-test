@@ -1,4 +1,4 @@
-// LINT_TAG 7F5770F66E8B9F6DE8D0B22DF03A804E74B01BADB10519F9B4D0DE4CF64CBE42
+// LINT_TAG 44565D2E716DA4AC2BE2A99D59924EAC7909B1CEA100B243C0522975E3348C09
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -308,7 +308,7 @@ public class TemperatureControlledMaterialService {
                 if("F".equals(inventoryRecord.getContainerOpened()) && "T".equals(req.getContainerTransacCB())) {
                     inventoryRecord.setContainerOpened("T");
                     inventoryRecord.setDateContainerOpened(dateUtils.getCurrentDBDate());
-                    String inventoryRecordPartNumber = temperatureControlledMaterialDAO.getPartNum(inventoryRecord.getPoLine(),inventoryRecord.getPoNumber(),inventoryRecord.getPoReleaseNum());
+                    String inventoryRecordPartNumber = temperatureControlledMaterialDAO.getPartNum(inventoryRecord.getPoLine(),inventoryRecord.getPoNumber(),inventoryRecord.getPoReleaseNum(), inventoryRecord.getBusinessUnit());
                     if(inventoryRecordPartNumber != null && inventoryRecord.getShelfLifeDaysWip() != null){
                        Date newShelfLifeExpirationDate = dateUtils.addDay( inventoryRecord.getDateContainerOpened(), inventoryRecord.getShelfLifeDaysWip().intValue());
 

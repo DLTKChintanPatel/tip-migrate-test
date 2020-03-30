@@ -1,4 +1,4 @@
-// LINT_TAG 8C8368A40F2060E4C7518EE4D4253D778096096F594ECA5B56F30A274E769316
+// LINT_TAG 21261A7C155D00929DEEC1CA7F701CB75DDE210114E490DCB9B2EE5C124995ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -272,10 +272,13 @@ public class DMTypeDAO extends BaseDAO{
         return true;
     }
      
-     public DmTypeToAprovals getDmTypeToAprovals(String dmTypeCode,String approvalGroup) {
+     public DmTypeToAprovals getDmTypeToAprovals(String dmTypeCode, String approvalGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(DmTypeToAprovals.class);
         ca.add(Restrictions.in("dmTypeCode", dmTypeCode));
+        if(!StringHelper.isNullorEmpty(businessUnit)) {
+            ca.add(Restrictions.eq("businessUnit", businessUnit));
+        }
         if (!StringHelper.isNullorEmpty(approvalGroup)) {
            ca.add(Restrictions.eq("approvalGroup", approvalGroup));
         }
@@ -283,14 +286,15 @@ public class DMTypeDAO extends BaseDAO{
         return dmDocument;
     }
      
-     public Boolean deleteDmTypeToApprovals(String approvalGroup) {
+     public Boolean deleteDmTypeToApprovals(String approvalGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_TYPE_TO_APROVALS \n"
-                + "WHERE APPROVAL_GROUP = :APPROVAL_GROUP");
+                + "WHERE APPROVAL_GROUP = :APPROVAL_GROUP AND BUSINESS_UNIT = :BUSINESS_UNIT");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("APPROVAL_GROUP", approvalGroup);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
         query.executeUpdate();
         return true;
     }
@@ -338,14 +342,15 @@ public class DMTypeDAO extends BaseDAO{
         return dmTypeToCatRel;
     }
      
-     public Boolean deleteDmTypeToCatRel(String dmCategory) {
+     public Boolean deleteDmTypeToCatRel(String dmCategory, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_TYPE_TO_CAT_REL \n"
-                + "WHERE DM_CATEGORY = :DM_CATEGORY");
+                + "WHERE DM_CATEGORY = :DM_CATEGORY AND BUSINESS_UNIT = :businessUnit");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("DM_CATEGORY", dmCategory);
+        query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
         return true;
     }
@@ -354,11 +359,12 @@ public class DMTypeDAO extends BaseDAO{
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DMTC.DM_TYPE_TO_CAT_REL_PK,DMTC.DM_TYPE_CODE,DM.DM_CATEGORY,DMTC.BUSINESS_UNIT ,DM.DM_CATEGORY_DESC  FROM DM_TYPE_TO_CAT_REL DMTC,DM_CATEGORY DM WHERE DMTC.DM_CATEGORY=DM.DM_CATEGORY AND DMTC.DM_TYPE_CODE=:DM_TYPE_CODE");
-         
+        sql.append(" AND DMTC.BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
          List<DmTypeToCategoryRelRequestDTO> result = new ArrayList<>();
         query.setParameter("DM_TYPE_CODE", typeCode);
+        query.setParameter("businessUnit", businessUnit);
         List<Object[]> resultList = query.list();
         for(Object[] element: resultList) {
             DmTypeToCategoryRelRequestDTO record = new DmTypeToCategoryRelRequestDTO(element);
