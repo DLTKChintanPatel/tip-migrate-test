@@ -1,4 +1,4 @@
-// LINT_TAG 2C929ADC8DD09C2FC0A1F89B6E9C5C93849F107EB1F1348524F9CC96CBAA63D2
+// LINT_TAG DFC0DAB121FC31DCCE67FFFCE2300D9A9AC0D8A1F5DCD3BDF7AA7911C5F5718B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,6 +91,31 @@ public class InterfaceERPService extends BaseBackgroundService {
         } else {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     agentInfo.getAgentType() + " is already in RunOnce state. Previous one should be stopped before running again.");
+        }
+
+        return response;
+    }
+
+    public Boolean processScheduledAgent(AgentProcessRequestDTO request) throws Exception {
+        Boolean response = false;
+        AgentInfoDTO agentInfo = null;
+        try {
+            agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
+                    request.getMrpType(), request.getAgentType(), request.getInterfaceType());
+
+            response = processAgent(request, agentInfo);
+
+        } catch (Exception ex) {
+            logger.error("InterfaceERPService.processScheduledAgent Exception ", ex);
+            if (agentInfo != null) {
+                String stackTraceMessage = "";
+                stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(ex);
+                agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "Failed to process Agent " + agentInfo.getAgentType(), stackTraceMessage);
+            }
+
+        } finally {
+
         }
 
         return response;
