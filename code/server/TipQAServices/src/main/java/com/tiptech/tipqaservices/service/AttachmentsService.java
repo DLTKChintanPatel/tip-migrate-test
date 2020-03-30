@@ -293,7 +293,7 @@ public class AttachmentsService {
                 dto.setMasterBusinessUnit( masterBusinessUnit );
                 dto.setLoginId( loginID );
                 //dto.setDm(attachmentFrom.getDmsn());
-                AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(), attachmentFrom.getDocRev(), attachmentFrom.getDmsnBusinessUnit(), false);
+                AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(), null, attachmentFrom.getDmsnBusinessUnit(), false); //Need to get the latest rev of DM template
 
                 copyProperties( dto, updateRequest, getNullPropertyNames( dto ) );
                 updateRequest.setAttachment( attachment.getAttachment() );

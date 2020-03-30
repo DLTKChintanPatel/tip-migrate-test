@@ -3807,7 +3807,7 @@ public class CommonCodeMaintService {
                 crit.setAttachment(attachResponse.getAttachment());
             }
 
-            crit.setResultAttachmentGrp(processDMTemplatesAndGetResultAttachment(crit.getBusinessUnit(), crit));
+            //crit.setResultAttachmentGrp(processDMTemplatesAndGetResultAttachment(crit.getBusinessUnit(), crit));
         }
         return critList;
     }
