@@ -1,4 +1,4 @@
-// LINT_TAG 12881CD716B12767F006FEFD1854BE1930BDB84C28A68F1B02118F88BF42924D
+// LINT_TAG 9F4E528343A8528C231802E07D0C06AB32C97F8D02782AE62869331F8F42F2D3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -477,16 +477,19 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     doSkipLot(params, useCashedParam = true) {
-        let params_ = {};
+        let params_ = {
+            ...this.domain.initiationData
+        };
         if (!useCashedParam) {
             params.risn = this.domain.modifiedRiIdentRec.riRecord.risn;
             params.businessUnit = this.domain.modifiedRiIdentRec.riRecord.businessUnit;
             params.transactList = this.domain.modifiedRiIdentRec.transactList;
             params.userAcceptedAllWarnings = false;
-            params_ = params;
+            params_ = angular.merge({}, params_, params);
         } else {
             params_ = this.domain.skipLotParamsCashed;
             params_.userAcceptedAllWarnings = this.domain.savedDataConfirmMsgs.length == 0;
+            params_ = angular.merge({}, params_, params);
         }
 
         $log.info("doSkipLot params: ", params_);

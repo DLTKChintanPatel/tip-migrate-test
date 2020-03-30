@@ -1,4 +1,4 @@
-// LINT_TAG 35942EC410BF982F6C7B550C5710F86C2B0471A94C93180E735A90FC3790D9ED
+// LINT_TAG CCC4EA851DE4EA690DE57B3A2F1B191D8A78D7ADB5C58E294EEE994656E76EB6
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -24,6 +24,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         this.domain = traceableelementtransactionsdomain;
         this.traceableElementTransactionsFormViewService = traceableElementTransactionsFormViewService;
         this.userData = this.dataService.getUser().getUserData();
+        this.isFromSfe = this.$state.current.name.includes("sfetransaction");
 
         this.historyListGridContainer = this.enums.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = this.enums.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME;

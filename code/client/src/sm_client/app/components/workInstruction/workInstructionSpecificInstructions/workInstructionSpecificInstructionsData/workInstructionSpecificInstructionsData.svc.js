@@ -1,4 +1,4 @@
-// LINT_TAG B08FFFD4BDC530D703CCC98114283D14BEBCB0AA4A83CB0D9FC9A403B1A27C3C
+// LINT_TAG 2ED097A567450659C92FC7D31BC963A8746720304FE279FE92C9A6BBE684EEA8
 'use strict';
 
 class workInstructionSpecificInstructionsDataService {
@@ -6,7 +6,9 @@ class workInstructionSpecificInstructionsDataService {
         this.dataService = dataService;
     }
 
-    
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
 
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
