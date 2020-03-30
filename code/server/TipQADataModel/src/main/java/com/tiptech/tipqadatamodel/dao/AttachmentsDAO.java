@@ -1,4 +1,4 @@
-// LINT_TAG 36F672A6BB30CF32C9A158CAE3ACCD1CD0578CB03A760B684F9C25FABA7D257D
+// LINT_TAG AC360715E22898B94E70CEC876355313A871F29A6D803CA3F96BB2FF25DE682B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -1219,6 +1219,7 @@ public class AttachmentsDAO extends BaseDAO {
         return cnt;
     }
 
+    @Transactional
     public long instantiateAttachments(String module, String busUnit, long oldGrpId) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         return instantiateAttachments(session, module, busUnit, oldGrpId);
