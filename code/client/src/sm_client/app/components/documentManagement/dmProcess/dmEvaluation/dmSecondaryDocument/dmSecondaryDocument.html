@@ -38,7 +38,7 @@
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                                 <input type="text" class="form-control  has-feedback" ng-model="vm.domain.dmData.dmRecord.whoModifiedSecondary"
                                     ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off">
                                 <span ng-click="vm.drilldownAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
@@ -49,7 +49,7 @@
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                                 <input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.dateModifiedSecondary"
                                     ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off">
                             </div>
@@ -63,7 +63,7 @@
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
                                 <input type="number" class="form-control" ng-model="vm.domain.dmData.dmRecord.dmrsnSecondary"
                                     ng-disabled="vm.domain.screenIsViewOnly" readonly>
                             </div>
