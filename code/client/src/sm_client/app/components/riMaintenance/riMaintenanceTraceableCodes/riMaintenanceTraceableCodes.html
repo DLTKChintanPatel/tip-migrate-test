@@ -81,7 +81,7 @@
                 <div class="col-md-7">
                     <div class="row">
                         <div class="col-md-6">
-                            <label>{{vm.vari[0].DATE_CODE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Date_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CODE}}</label>
                         </div>
                         <div class="col-md-6">
                             <input type="text" id="defaultDateCode" style="width: 100px;" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.dateFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultDateCode" name="defaultDateCode" autocomplete="off"/>
@@ -89,7 +89,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-6">
-                            <label>{{vm.vari[0].LOT_CODE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Lot_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODE}}</label>
                         </div>
                         <div class="col-md-6">
                             <input type="text" id="defaultLotCode" style="width: 100px;" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.lotFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultLotCode" name="defaultLotCode" autocomplete="off"/>
@@ -97,7 +97,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-6">
-                            <label>{{vm.vari[0].HEAT_CODE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Heat_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HEAT_CODE}}</label>
                         </div>
                         <div class="col-md-6">
                             <input type="text" id="defaultHeatCode" style="width: 100px;" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.heatFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultHeatCode" name="defaultHeatCode" autocomplete="off"/>

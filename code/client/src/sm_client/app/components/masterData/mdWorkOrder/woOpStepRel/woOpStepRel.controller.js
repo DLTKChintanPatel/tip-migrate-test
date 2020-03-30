@@ -1,4 +1,4 @@
-// LINT_TAG 69C72705317876DEA396BD4345DB4E7B9B0861B0D165823A2BBBE695F4983ED4
+// LINT_TAG 3CAA51F6695A11B3A0CF27241A9CC6DEE2254C71BE553CEF78B53C9D7AF7C3F6
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -163,6 +163,7 @@ class WOOpStepRelController extends MasterDataController {
         this.opStepListGridData.splice(this.selectedStepIndex, 0, params);
         this.selectedStep = params;
         this.newRec = this.selectedStepIndex;
+        this.operationNotes = "";
         let dataGrid = getGridInstance(this.workOrderStepGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedStepIndex);
     }
@@ -254,6 +255,10 @@ class WOOpStepRelController extends MasterDataController {
                 }
                 let dataGrid = getGridInstance(this.workOrderStepGridContainer);
                 dataGrid.selectRows(this.selectedStep, false);
+                this.getOperationNotesData(this.selectedStep);
+            } else {
+                this.stepOrderAttachSettings.attachmentGrp = 0;
+                this.operationNotes = "";
             }
         } else {
             this.selectedStep = this.selectedStepCopy;

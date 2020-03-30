@@ -336,10 +336,15 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                     let message = "";
                     let automatedReceivers = data.automatedReceivers;
                     if (!this.objectIsEmpty(automatedReceivers)) {
-                        message = message + this.vari[0].RECEIVER_AUTOMATED_USING_MATCHING_SOURCE_INSPECTION + "\n";
+                        message = message + this.vari[0].FOLLOWING_RECEIVER_AUTOMATED + "\n";
                         for (let receiverNum in automatedReceivers) {
-                            let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_MATCHING_SOURCE_INSPECTION.replace( "%2%", automatedReceivers[receiverNum] ) + "\n";
-                            message += tempMsg;
+                            if (automatedReceivers[receiverNum] == "SKIP_LOT") {
+                                let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_SKIP_LOT + "\n";
+                                message += tempMsg;
+                            } else {
+                                let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_MATCHING_SOURCE_INSPECTION.replace( "%2%", automatedReceivers[receiverNum] ) + "\n";
+                                message += tempMsg;
+                            }
                         }
                         message += "\n";
                     }

@@ -34,6 +34,7 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
         $scope.$on('OP_STEP_CHANGED', function(event, arg) {
             if (self.domain.workInstructions.specificInstructionList) {
                 self.specificListGridData = self.domain.workInstructions.specificInstructionList;
+                self.changeSeletedRow();
             }
         });
 
@@ -172,7 +173,12 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
 
     changeSeletedRow() {
         let dataGrid = getGridInstance(this.specificListGridContainer);
-        dataGrid.selectRows(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex], false);
+        if (this.domain.workInstructions.specificInstructionList.length > 0) {
+            dataGrid.selectRows(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex], false);
+            this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
+            this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+            this.getInstructionText();
+        }
     }
 }
 

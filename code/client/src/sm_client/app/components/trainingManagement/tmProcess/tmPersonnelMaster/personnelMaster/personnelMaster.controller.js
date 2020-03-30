@@ -1,4 +1,4 @@
-// LINT_TAG F2C316008A92733C4DB8A6B76E05B678C3C4A0E8AEA304F897D8CF7D0413979B
+// LINT_TAG CF3BF442F9DD51D7D7208B361E076B4586760BA94E5142B94FE3B4FA04B535C9
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -46,6 +46,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.convertDate(self.record);
             // $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
@@ -89,6 +90,10 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     convertDate(record) {
         this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
         this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
+        this.record.dateAssessed = this.frmtDateToDate(record.dateAssessed);
+        this.record.dateHired = this.frmtDateToDate(record.dateHired);
+        this.record.nextAssessmentDate = this.frmtDateToDate(record.nextAssessmentDate);
+        this.record.dateAssigned = this.frmtDateToDate(record.dateAssigned);
     }
 
     valChanged () {

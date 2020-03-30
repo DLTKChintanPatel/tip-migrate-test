@@ -7,6 +7,16 @@
                 <div class="col-md-3">
                     <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.OrganizationID" name="none" autocomplete="off">
                 </div> -->
+            <div ng-if="vm.queryData.agentType == 'BOM'">
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-5" style="text-align:right">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPLODE_REF_DESIGNATOR}}">
+                            {{vm.vari[0].EXPLODE_REF_DESIGNATOR}}
+                            <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ExplodeBOM">
+                        </label>
+                    </div>
+                </div>
+            </div>
             <div ng-if="vm.queryData.agentType == 'Commodity'"> 
                 <div class="row margin-btn-rows">     
                     <div class="col-md-3" style="text-align:right; padding-top:8px">

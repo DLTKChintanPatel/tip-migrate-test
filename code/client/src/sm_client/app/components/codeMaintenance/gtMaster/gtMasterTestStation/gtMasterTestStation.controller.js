@@ -1,4 +1,4 @@
-// LINT_TAG 918611C352063D35DD236C9F7513513F692428CDBCB5D2D9E215AED21F406DCA
+// LINT_TAG 9423DA2DBF2E9E3C1BB74DF7662E03AC47B4C5B30972DF658D1C8A7553C624B8
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -33,6 +33,9 @@ class GTMasterTestStationController extends GTMasterController {
         self.gtMasterTestStationListGridData = [];
         if (self.domain.currentSelectedRecord) {
             self.getMasterTestStation();
+            if (this.domain.gtMaster) {
+                this.domain.gtMaster.useAsTstStation = this.domain.currentSelectedRecord.useAsTstStation;
+            }
         } else {
             // this.isUseAsTestStation = false;
         }
