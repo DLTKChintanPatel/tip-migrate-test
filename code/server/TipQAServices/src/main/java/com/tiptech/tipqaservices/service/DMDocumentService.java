@@ -1,4 +1,4 @@
-// LINT_TAG 73D13BFF5F4719EE2F87A41B182FCE41AC375FAD7F7B8BCAC414ED515FF825F4
+// LINT_TAG 7E561D0345C26B80F05B5F30BFF8BC30414497501DA23DDCDD419592D09EF61F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2690,19 +2690,23 @@ public class DMDocumentService {
             if ("T".equals(dmProcessReport.getShowApprovals())) {
                 List<DmAppr> approvalList = dmDocumentDAO.getDmApprovalsList(request.getBusinessUnit(), request.getDmsn());
                 for (DmAppr approval : approvalList) {
-                    if(!isNull(approval.getApprovedBy())) {
+                    if(!isNull(approval.getPresp())) {
                         DmApprovalForReportHeaderDTO approvalForReportHeader = new DmApprovalForReportHeaderDTO();
                         List<String> businessUnitList = new ArrayList<>();
                         businessUnitList.add(request.getBusinessUnit());
-                        FindFormLoginIdDTO userInfo = userDAO.getLoginIdDetails(approval.getApprovedBy(), businessUnitList);
-                        if (userInfo != null) {
-                            approvalForReportHeader.setApprovalFirstName(userInfo.getFirstName());
-                            approvalForReportHeader.setApprovalLastName(userInfo.getLastName());
-                            approvalForReportHeader.setTitle(userInfo.getPersonnelTitle());
+                        if (!isNull(approval.getApprovedBy())) {
+                            approvalForReportHeader.setTransactedBy(approval.getApprovedBy());
+                            FindFormLoginIdDTO userInfo = userDAO.getLoginIdDetails(approval.getApprovedBy(), businessUnitList);
+                            if (userInfo != null) {
+                                approvalForReportHeader.setApprovalFirstName(userInfo.getFirstName());
+                                approvalForReportHeader.setApprovalLastName(userInfo.getLastName());
+                                approvalForReportHeader.setTitle(userInfo.getPersonnelTitle());
+                            }
+                        } else {
+                            approvalForReportHeader.setTransactedBy(approval.getPresp());
                         }
                         approvalForReportHeader.setApprovalStatus(approval.getApprovalStatus());
                         approvalForReportHeader.setRevision(approval.getDocRev());
-                        approvalForReportHeader.setTransactedBy(approval.getApprovedBy());
                         approvalForReportHeader.setTransactionCompleted(approval.getDatetimeAppr());
                         approvalListForReportHeader.add(approvalForReportHeader);
                     }
