@@ -1,4 +1,4 @@
-// LINT_TAG C710B4E15479E4A33BD948D48317BBAB06F0C5693C4D56DA898D3B838546C22C
+// LINT_TAG 8BBF3F063C38A3DD46228A149C3F74D9CAE9CE21B29B1B3E78EDE31696E86F54
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -8,22 +8,24 @@ import com.tiptech.tipqadatamodel.domain.GItemMasterHoldAudit;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
-import java.lang.reflect.InvocationTargetException;
-import java.sql.SQLException;
-import static java.util.Objects.isNull;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Service(value = "ItemMasterHoldService")
 @Scope("singleton")
@@ -154,11 +156,11 @@ public class ItemMasterHoldService {
                 if(req.isIsCreating() && req.getOperationType().equals("HOLD")){
                     BeanUtils.copyProperties(request, itemMasterHoldRecord, PropertyHelper.getNullPropertyNames(request));
                     this.initializeOrUpdateItemMasterHold(itemMasterHoldRecord);
-                    itemMasterHoldDAO.saveOrUpdateItemMasterHold(itemMasterHoldRecord, true);
                     req.getgItemMaster().setPartIsOnHold("T");
                     req.getgItemMaster().setDateModified(dateUtils.getCurrentDBDate());
                     req.getgItemMaster().setWhoModified(userInfo.getLoginId());
                     this.updateHoldMemoText(itemMasterHoldRecord);
+                    itemMasterHoldDAO.saveOrUpdateItemMasterHold(itemMasterHoldRecord, true);
                     itemDAO.saveOrUpdateItemMaster(req.getgItemMaster(), false);
                     response.setgItemMaster(req.getgItemMaster());
                 }

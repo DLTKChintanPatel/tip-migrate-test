@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="792" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="ireport.zoom" value="2.5937424601000068"/>
-	<property name="ireport.x" value="12"/>
-	<property name="ireport.y" value="493"/>
+	<property name="ireport.zoom" value="1.6105100000000037"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
 	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
 		<defaultValueExpression><![CDATA["F:\\TipGit\\server\\TipQABase\\TipQAWeb\\src\\main\\webapp\\WEB-INF\\reports\\riReport\\"]]></defaultValueExpression>
 	</parameter>
@@ -42,8 +42,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{titleText}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="8" y="4" width="86" height="13" uuid="5d158f71-45ee-405d-8690-98685e1d2f60"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="8" y="4" width="531" height="13" uuid="5d158f71-45ee-405d-8690-98685e1d2f60"/>
 				<textElement markup="html">
 					<font size="8" isBold="false"/>
 				</textElement>
@@ -87,14 +87,14 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="248" splitType="Stretch">
+		<band height="256" splitType="Stretch">
 			<subreport>
 				<reportElement positionType="Float" x="24" y="208" width="504" height="29" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{approvalList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["DmPageHeaderApprovalListSubReport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField isBlankWhenNull="true">
-				<reportElement x="113" y="132" width="86" height="14" uuid="7b9d9708-c459-4ecd-a247-a335421a1d77"/>
+				<reportElement x="113" y="132" width="106" height="14" uuid="7b9d9708-c459-4ecd-a247-a335421a1d77"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
@@ -108,14 +108,14 @@
 				<text><![CDATA[Type Code:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="266" y="88" width="88" height="14" uuid="97b091ff-4cf7-481b-b8cd-5e36426bd344"/>
+				<reportElement x="219" y="88" width="135" height="14" uuid="97b091ff-4cf7-481b-b8cd-5e36426bd344"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[DM Revision:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="355" y="73" width="86" height="14" uuid="242083e6-652b-48b9-80be-559c56e7fa14"/>
+				<reportElement x="355" y="73" width="110" height="14" uuid="242083e6-652b-48b9-80be-559c56e7fa14"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
@@ -136,7 +136,7 @@
 				<textFieldExpression><![CDATA[$F{owner}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="113" y="147" width="86" height="14" uuid="5875113a-c538-4214-94a1-0bcc347e60a7"/>
+				<reportElement x="113" y="147" width="106" height="14" uuid="5875113a-c538-4214-94a1-0bcc347e60a7"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
@@ -150,7 +150,7 @@
 				<text><![CDATA[Date Checked Out:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="266" y="43" width="88" height="14" uuid="91ffafd5-01f1-4fca-b04b-7ea21b3b7eba"/>
+				<reportElement x="219" y="43" width="135" height="14" uuid="91ffafd5-01f1-4fca-b04b-7ea21b3b7eba"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -220,7 +220,7 @@
 				<text><![CDATA[Author:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="355" y="43" width="86" height="14" uuid="0676c507-5674-43ed-b760-15cec6b2c2ae"/>
+				<reportElement x="355" y="43" width="110" height="14" uuid="0676c507-5674-43ed-b760-15cec6b2c2ae"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
@@ -234,7 +234,7 @@
 				<textFieldExpression><![CDATA[$F{departmentNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="355" y="58" width="86" height="14" uuid="e7e4eadb-e6ed-45cb-b5c4-671bbc1c8bc9"/>
+				<reportElement x="355" y="58" width="110" height="14" uuid="e7e4eadb-e6ed-45cb-b5c4-671bbc1c8bc9"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
@@ -248,7 +248,7 @@
 				<text><![CDATA[Checked Out By:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="285" y="73" width="69" height="14" uuid="f0b24b56-8759-4fbb-aa9d-6a5c6e6b0e41"/>
+				<reportElement x="219" y="73" width="135" height="14" uuid="f0b24b56-8759-4fbb-aa9d-6a5c6e6b0e41"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -262,7 +262,7 @@
 				<text><![CDATA[Owner:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="266" y="58" width="88" height="14" uuid="daa8eea0-337c-4355-bc1b-bb74e8f1acf7"/>
+				<reportElement x="219" y="58" width="135" height="14" uuid="daa8eea0-337c-4355-bc1b-bb74e8f1acf7"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -283,7 +283,7 @@
 				<textFieldExpression><![CDATA[$F{title}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="355" y="88" width="86" height="14" uuid="a5efa7c3-eade-4878-b5f6-e2f7a0b6aa3d"/>
+				<reportElement x="355" y="88" width="110" height="14" uuid="a5efa7c3-eade-4878-b5f6-e2f7a0b6aa3d"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
@@ -339,7 +339,7 @@
 				<text><![CDATA[Approval Status]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="7" y="228" width="532" height="15" uuid="397b9b3a-8ed7-4ab5-931d-99d19059dde7"/>
+				<reportElement x="7" y="238" width="532" height="15" uuid="397b9b3a-8ed7-4ab5-931d-99d19059dde7"/>
 				<textElement verticalAlignment="Middle">
 					<font size="9" isBold="false"/>
 				</textElement>
@@ -359,8 +359,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="6" y="34" width="86" height="13" uuid="02c91eef-d135-4892-a3cc-8bf97c695891"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="6" y="34" width="533" height="13" uuid="02c91eef-d135-4892-a3cc-8bf97c695891"/>
 				<textElement markup="html">
 					<font size="8" isBold="false"/>
 				</textElement>

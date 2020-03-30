@@ -1,4 +1,4 @@
-// LINT_TAG 18413F8185D3C16FB333B4E715A41A359D27B0DC873A6D6AC5EF92FD28BFB3B
+// LINT_TAG 251E943F3F37A9E0ADDDA9C098F206A2660AF1251E8620473D0A4500A4957837
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GdProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.GdProjectToLogin;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
@@ -1708,7 +1709,7 @@ public class ManufacturingPlanService {
     public void applyApprovalToWOs(UpdateReadyForApprovalStatusRequestDTO request, UpdateReadyForApprovalStatusResponseDTO response) throws Throwable {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         if ("PLAN HEADER".equals(request.getPlanItem()) && "APPROVED".equals(response.getgPlanApprResponse().getPlanApprovalStatus())) {
-            response.setWorkOrderList(applyPlanRoutingToWorkOrders(response.getgPlanApprResponse().getPlanNumber(), response.getgPlanApprResponse().getPlanRevision(), businessUnitList));
+            response.setWorkOrderList(applyPlanRoutingToWorkOrders(response.getgPlanApprResponse().getPlanNumber(), response.getgPlanApprResponse().getPlanRevision(), businessUnitList, true));
         }
     }
 
@@ -1826,15 +1827,19 @@ public class ManufacturingPlanService {
         }
         return response;
     }
-    
+
     private List<String> applyPlanRoutingToWorkOrders(Long planNumber, Long planRevision, List<String> businessUnitList) throws SQLException {
+        return applyPlanRoutingToWorkOrders(planNumber, planRevision, businessUnitList, false);
+    }
+
+    private List<String> applyPlanRoutingToWorkOrders(Long planNumber, Long planRevision, List<String> businessUnitList, boolean increment) throws SQLException {
         SFEFindWorkOrderRequestDTO findWorkOrderReqDto = new SFEFindWorkOrderRequestDTO();
         GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
         findWorkOrderReqDto.setPartNumber(plan.getPartNumber());
         findWorkOrderReqDto.setPartRevision(plan.getPartRevision());
         findWorkOrderReqDto.setAlternate(plan.getAlternate());
         findWorkOrderReqDto.setCheckAlternate(true);
-        findWorkOrderReqDto.setExcludeWorkOrderOpSteps(true);
+        findWorkOrderReqDto.setExcludeWorkOrderOpSteps(!increment);
         SFEWorkOrderListResponseDTO findResponse = shopFloorService.findWorkOrderList(findWorkOrderReqDto);
         List<SFEWorkOrderDTO> findWorkList = findResponse.getList();
         List<String> workOrderStringList = findWorkList.stream().map( e -> e.getWorkOrder()).collect(Collectors.toList());
@@ -1865,10 +1870,12 @@ public class ManufacturingPlanService {
                 workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
                 workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
                 workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
-                workOrder.setPlanNumber(planNumber == null ? 0: planNumber.longValue());
-                workOrder.setPlanRevision(planRevision == null ? 0: planRevision.longValue());
+                workOrder.setPlanNumber(planNumber == null ? 0 : planNumber.longValue());
+                workOrder.setPlanRevision(planRevision == null ? 0 : planRevision.longValue());
                 workOrder.setAlternate(plan.getAlternate());
                 workOrder.setPlanApprovalStatus("APPROVED");
+                workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + (increment ? 1 : 0));
+                workOrder.setRouteRev(!isNull(workOrder.getRouteRev()) ? (workOrder.getRouteRev() + (increment ? 1L : 0L)) : 1L);
 
                 workOrder.setHostLastImportDate(priorPlanRouteCode.getHostLastImportDate());
                 workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());
@@ -1881,6 +1888,12 @@ public class ManufacturingPlanService {
                 workOrder.setDateModifiedRouting(priorPlanRouteCode.getDateModified());
 
                 objectsToSaveOrUpdate.add(workOrder);
+
+                if(increment) {
+                    GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
+                    PropertyHelper.copyProperties(workOrder, gWorkOrdersAudit);
+                    objectsToSaveOrUpdate.add(gWorkOrdersAudit);
+                }
 
                 for (GRouteOperationSteps operationStep : priorRouteSteps) {
                     GWorkOrderOperationSteps workOrderOperationSteps = new GWorkOrderOperationSteps();

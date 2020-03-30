@@ -1,4 +1,4 @@
-// LINT_TAG 81100700A223E1A4B8A72DF72EA408DDB67D0731AB7EF2BC4F8ECE06CE06F31A
+// LINT_TAG C88B529B4E30BC4087D0B0C46FCC5CC3C97AE12BE8A2F337BE0461797BF537DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
@@ -22,8 +24,8 @@ public class SnTransactionsDTO {
      private String serialnum;
      private String partNumber;
      private String operation;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
      private Date opdatetime;
      private String operator;
      private String defectnum;
@@ -65,8 +67,8 @@ public class SnTransactionsDTO {
      private String lotCode;
      private long revision;
      private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateModified;
      private String isTextRevised;
      private String isAttachmentRevised;

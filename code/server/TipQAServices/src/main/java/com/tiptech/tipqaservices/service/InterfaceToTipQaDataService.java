@@ -1,4 +1,4 @@
-// LINT_TAG 37F7EB2019F71AE3504948D150B7FB25D0EBD9379BB15BABCF81D4486817B030
+// LINT_TAG D385351DB40C2369A83EF247AEE6664FC01A032A5E52A51EF60F3D1CF6E4EB22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7322,7 +7322,7 @@ public class InterfaceToTipQaDataService {
         return "Validation error for: " + String.join(", ", pair.keySet());
     }
     void saveGtTstStationWithTrail(StgGtTstStation stgGtTstStation) throws Exception{
-        GtTstStation gtTstStation = gtTstStationDAO.getGtTstStation(stgGtTstStation.getBusinessUnit(), stgGtTstStation.getToolNum());
+        GtTstStation gtTstStation = gtTstStationDAO.getGtTstStation(stgGtTstStation.getBusinessUnit(), stgGtTstStation.getToolNum(), stgGtTstStation.getSubToolNum());
         if(gtTstStation== null) {
             gtTstStation = new GtTstStation();
             copyProperties(stgGtTstStation, gtTstStation);
