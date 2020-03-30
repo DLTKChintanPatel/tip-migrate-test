@@ -1222,7 +1222,7 @@ public class ShopFloorService {
         return response;
     }
     
-    public boolean startWorkOrderOperation(UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException {
+    public boolean startWorkOrderOperation(UpdateWorkOrderOperationStepsRequestDTO request) throws Exception {
         boolean success = false;
         if(request.getOperationStatus().equals("W")) {
             request.setOperationStatus("S");
@@ -1236,6 +1236,24 @@ public class ShopFloorService {
             }
         } else {
             success = true;
+        }
+        //need to check for transHist to make sure we are locking operation steps and specific instructions
+        List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( request.getPartNumber(), request.getStepOrder(), request.getStepOrderSub(), request.getWorkOrder(), request.getBusinessUnit() );
+        if(transHist == null || transHist.isEmpty() || transHist.size() == 0) {
+            WoOperationStepCompletionQtyUpdateRequestDTO req = new WoOperationStepCompletionQtyUpdateRequestDTO();
+            GWorkOrders wo = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
+            GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(), String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "");
+            WorkOrderOperationsResponseDTO currentStep = new WorkOrderOperationsResponseDTO();
+            PropertyHelper.copyProperties( opStep, currentStep );
+            req.setCurrentWoOperationStep(currentStep);
+            req.setNextWoOperationStep(currentStep);
+            UpdateWorkOrderOperationStepsRequestDTO workOrderOperationStep = new UpdateWorkOrderOperationStepsRequestDTO();
+            PropertyHelper.copyProperties( opStep, workOrderOperationStep );
+            req.setWorkOrderOperationStep(workOrderOperationStep);
+            req.getWorkOrderOperationStep().setPartNumber(wo.getPartNumber());
+            req.getWorkOrderOperationStep().setPartRevision(wo.getPartRevision());
+            saveSnTransHistRecordForWo(new SnTransHist(), req, "", null);
+            updateSnTransToSpecificInstructionRelation(req);
         }
         return success;
     }
