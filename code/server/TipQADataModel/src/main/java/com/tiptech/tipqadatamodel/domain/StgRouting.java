@@ -1,4 +1,4 @@
-// LINT_TAG C630177B26D5DBC482DD7B499DBC4E093C34BF0D8E0E2711669F68182C35B3FF
+// LINT_TAG DC8BC8958F1DD4096BE507C700B5EC07594084F21332A5D23C9D8C0004566FD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,15 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.util.Date;
 import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@NoArgsConstructor
+import java.util.Date;
+
 @AllArgsConstructor
 public class StgRouting extends StgMasterBase {
 
@@ -50,4 +45,255 @@ public class StgRouting extends StgMasterBase {
     private String routeType;
     private long routingSequenceId;
     private String alternate;
+
+    public StgRouting() {
+    }
+
+    public long getRouteCodeId() {
+        return routeCodeId;
+    }
+
+    public void setRouteCodeId(long routeCodeId) {
+        this.routeCodeId = routeCodeId;
+    }
+
+    public String getRouteCode() {
+        return routeCode;
+    }
+
+    public void setRouteCode(String routeCode) {
+        this.routeCode = routeCode;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public String getRouteDesc() {
+        return routeDesc;
+    }
+
+    public void setRouteDesc(String routeDesc) {
+        this.routeDesc = routeDesc;
+    }
+
+    public String getSupersedePrev() {
+        return supersedePrev;
+    }
+
+    public void setSupersedePrev(String supersedePrev) {
+        this.supersedePrev = supersedePrev;
+    }
+
+    public long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public String getOperationDesc() {
+        return operationDesc;
+    }
+
+    public void setOperationDesc(String operationDesc) {
+        this.operationDesc = operationDesc;
+    }
+
+    public String getOperationRemarks() {
+        return operationRemarks;
+    }
+
+    public void setOperationRemarks(String operationRemarks) {
+        this.operationRemarks = operationRemarks;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getOperationStatus() {
+        return operationStatus;
+    }
+
+    public void setOperationStatus(String operationStatus) {
+        this.operationStatus = operationStatus;
+    }
+
+    public String getDeptCode() {
+        return deptCode;
+    }
+
+    public void setDeptCode(String deptCode) {
+        this.deptCode = deptCode;
+    }
+
+    public String getReworkType() {
+        return reworkType;
+    }
+
+    public void setReworkType(String reworkType) {
+        this.reworkType = reworkType;
+    }
+
+    public String getProcessCode() {
+        return processCode;
+    }
+
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
+    }
+
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
+    }
+
+    public String getPriorityOverrideType() {
+        return priorityOverrideType;
+    }
+
+    public void setPriorityOverrideType(String priorityOverrideType) {
+        this.priorityOverrideType = priorityOverrideType;
+    }
+
+    public String getSkillLevel() {
+        return skillLevel;
+    }
+
+    public void setSkillLevel(String skillLevel) {
+        this.skillLevel = skillLevel;
+    }
+
+    public String getLaunchExternalType() {
+        return launchExternalType;
+    }
+
+    public void setLaunchExternalType(String launchExternalType) {
+        this.launchExternalType = launchExternalType;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getStepOrderDesc() {
+        return stepOrderDesc;
+    }
+
+    public void setStepOrderDesc(String stepOrderDesc) {
+        this.stepOrderDesc = stepOrderDesc;
+    }
+
+    public String getAltOperation() {
+        return altOperation;
+    }
+
+    public void setAltOperation(String altOperation) {
+        this.altOperation = altOperation;
+    }
+
+    public String getOpControlInspection() {
+        return opControlInspection;
+    }
+
+    public void setOpControlInspection(String opControlInspection) {
+        this.opControlInspection = opControlInspection;
+    }
+
+    public String getOpControlManufacturing() {
+        return opControlManufacturing;
+    }
+
+    public void setOpControlManufacturing(String opControlManufacturing) {
+        this.opControlManufacturing = opControlManufacturing;
+    }
+
+    public String getOpControlOsp() {
+        return opControlOsp;
+    }
+
+    public void setOpControlOsp(String opControlOsp) {
+        this.opControlOsp = opControlOsp;
+    }
+
+    public String getTypeRecord() {
+        return typeRecord;
+    }
+
+    public void setTypeRecord(String typeRecord) {
+        this.typeRecord = typeRecord;
+    }
+
+    public String getRouteReleased() {
+        return routeReleased;
+    }
+
+    public void setRouteReleased(String routeReleased) {
+        this.routeReleased = routeReleased;
+    }
+
+    public String getRouteType() {
+        return routeType;
+    }
+
+    public void setRouteType(String routeType) {
+        this.routeType = routeType;
+    }
+
+    public long getRoutingSequenceId() {
+        return routingSequenceId;
+    }
+
+    public void setRoutingSequenceId(long routingSequenceId) {
+        this.routingSequenceId = routingSequenceId;
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
+    }
 }

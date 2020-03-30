@@ -1,4 +1,4 @@
-// LINT_TAG 3D90246C21671D00AEC6304CA4908C2CBE426D2059BD72EA6E0E9943F479999F
+// LINT_TAG 2505D17D50EB5592DFD9CE96FE2BDD95805BD300AFA781E42710700221CB1E8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,15 +7,9 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.math.BigDecimal;
 
-@Getter
-@Setter
-@NoArgsConstructor
 @AllArgsConstructor
 public class StgWoPickList extends StgMasterBase {
     private long woPickListId;
@@ -42,4 +36,199 @@ public class StgWoPickList extends StgMasterBase {
     private Long taskId;
     private String planningGroup;
     private Long transactionId;
+
+    public StgWoPickList() {
+    }
+
+    public long getWoPickListId() {
+        return woPickListId;
+    }
+
+    public void setWoPickListId(long woPickListId) {
+        this.woPickListId = woPickListId;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public long getPicklistSeqNo() {
+        return picklistSeqNo;
+    }
+
+    public void setPicklistSeqNo(long picklistSeqNo) {
+        this.picklistSeqNo = picklistSeqNo;
+    }
+
+    public String getComponent() {
+        return component;
+    }
+
+    public void setComponent(String component) {
+        this.component = component;
+    }
+
+    public String getComponentDesc() {
+        return componentDesc;
+    }
+
+    public void setComponentDesc(String componentDesc) {
+        this.componentDesc = componentDesc;
+    }
+
+    public String getComponentRev() {
+        return componentRev;
+    }
+
+    public void setComponentRev(String componentRev) {
+        this.componentRev = componentRev;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getOperation() {
+        return operation;
+    }
+
+    public void setOperation(String operation) {
+        this.operation = operation;
+    }
+
+    public String getFloorStockCode() {
+        return floorStockCode;
+    }
+
+    public void setFloorStockCode(String floorStockCode) {
+        this.floorStockCode = floorStockCode;
+    }
+
+    public String getStockLocation() {
+        return stockLocation;
+    }
+
+    public void setStockLocation(String stockLocation) {
+        this.stockLocation = stockLocation;
+    }
+
+    public BigDecimal getQtyRequired() {
+        return qtyRequired;
+    }
+
+    public void setQtyRequired(BigDecimal qtyRequired) {
+        this.qtyRequired = qtyRequired;
+    }
+
+    public BigDecimal getQtyIssued() {
+        return qtyIssued;
+    }
+
+    public void setQtyIssued(BigDecimal qtyIssued) {
+        this.qtyIssued = qtyIssued;
+    }
+
+    public String getBatchLotCode() {
+        return batchLotCode;
+    }
+
+    public void setBatchLotCode(String batchLotCode) {
+        this.batchLotCode = batchLotCode;
+    }
+
+    public String getDateCode() {
+        return dateCode;
+    }
+
+    public void setDateCode(String dateCode) {
+        this.dateCode = dateCode;
+    }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
+    }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
+
+    public String getHeatCode() {
+        return heatCode;
+    }
+
+    public void setHeatCode(String heatCode) {
+        this.heatCode = heatCode;
+    }
+
+    public String getLowerWorkOrder() {
+        return lowerWorkOrder;
+    }
+
+    public void setLowerWorkOrder(String lowerWorkOrder) {
+        this.lowerWorkOrder = lowerWorkOrder;
+    }
+
+    public String getLlComponentBomConfigId() {
+        return llComponentBomConfigId;
+    }
+
+    public void setLlComponentBomConfigId(String llComponentBomConfigId) {
+        this.llComponentBomConfigId = llComponentBomConfigId;
+    }
+
+    public Long getLocatorId() {
+        return locatorId;
+    }
+
+    public void setLocatorId(Long locatorId) {
+        this.locatorId = locatorId;
+    }
+
+    public Long getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(Long projectId) {
+        this.projectId = projectId;
+    }
+
+    public Long getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(Long taskId) {
+        this.taskId = taskId;
+    }
+
+    public String getPlanningGroup() {
+        return planningGroup;
+    }
+
+    public void setPlanningGroup(String planningGroup) {
+        this.planningGroup = planningGroup;
+    }
+
+    public Long getTransactionId() {
+        return transactionId;
+    }
+
+    public void setTransactionId(Long transactionId) {
+        this.transactionId = transactionId;
+    }
 }
