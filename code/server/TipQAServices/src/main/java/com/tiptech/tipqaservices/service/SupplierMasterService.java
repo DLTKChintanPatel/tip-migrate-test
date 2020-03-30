@@ -1,4 +1,4 @@
-// LINT_TAG E2965F9F4674E952911D8460B91053ECA1149F4041ACDE461880A0284EBB2115
+// LINT_TAG 7924263A5F2A2823514ABB9C0A90FB8A9593503208A772A814D576371EFA9939
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1082,7 +1082,8 @@ public class SupplierMasterService {
             if ( !found ) {
                 SrPCodes srPCodes = new SrPCodes();
                 BeanUtils.copyProperties( capabilitiesFromDb.get( j ), srPCodes );
-                supplierProcessCapabilityDAO.deleteProcessCapability( srPCodes );
+                boolean success = supplierProcessCapabilityDAO.deleteProcessCapability( srPCodes );
+                response.setSuccess(success);
             }
         }
         for ( ProcessCapabilityDTO supplierCapability : supplierCapabilities ) {
