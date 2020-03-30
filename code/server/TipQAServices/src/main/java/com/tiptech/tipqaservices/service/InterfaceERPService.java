@@ -1,4 +1,4 @@
-// LINT_TAG 70B4FD913A55F92128F8760A33726ECCF0719C74441A0354D6F6CF256B9658A
+// LINT_TAG 2C872CFFDD67893325DFB456C0C71131E98B8B752F5EA3E301530C1C6D9F3014
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -272,10 +272,10 @@ public class InterfaceERPService extends BaseBackgroundService {
             if(agentInfo.getInterfaceType().contains("TOQA")) {
                 purgeInterfaceRecords(agentInfo);
             }
-            response = processAgent(agentInfo);
+            response = processSpecificAgent(agentInfo);
 
             if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
-                response = (interfaceToTipQaService.processAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE));
+                response = (interfaceToTipQaService.processSpecificAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE));
             }
 
         } catch (Exception e) {
@@ -310,7 +310,7 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
 
-    public Boolean processAgent(AgentInfoDTO agentInfo) throws Exception {
+    public Boolean processSpecificAgent(AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;
         long logId = 0L;
