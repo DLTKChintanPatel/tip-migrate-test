@@ -1,4 +1,4 @@
-// LINT_TAG 47C538CFE3A0EF9592675DE2BAE1AF34469155755FF5C22F885959670E47C64B
+// LINT_TAG 4E2E0A2AA39D51336EC16A5FFA4F6EE5967A7CB8F790EC8DFA0D5641AAB11BFE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6605,6 +6605,7 @@ class ShopFloorExecutionController extends ComponentController {
     getWorkOrderStep() {
         let gWorkOrderStep = {
             "workOrder":       this.domain.selectedWorkOrderData.workOrder,
+            "operationCode":   this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
             "operationStatus": this.domain.currentOperationInfo.woOperationStepRecord.operationStatus,
             "whoModifiedStep": this.userData.loginId,
             "stepOrder":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
