@@ -3470,23 +3470,25 @@ public class ShopFloorService {
         List<SFETraceabilityMissingDTO> missingItemList = new ArrayList<>();
 
         for(SnUpperLevelDTO snUpperLevel : tcConfigListResponse.getTcList()) {
-            for(String serialNumber : request.getSerialNumbers()) {
-                if(Objects.equals(snUpperLevel.getUlSerialNumber(), serialNumber)) {
-                    SFETraceabilityMissingDTO missingItem = new SFETraceabilityMissingDTO();
-                    missingItem.setUlSerialNumber(snUpperLevel.getUlSerialNumber());
-                    List<LowerLevelResponseDTO> lowerLevelList = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(), snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), businessUnits, null);
-                    for (LowerLevelResponseDTO item : lowerLevelList) {
-                        if(Objects.equals(item.getStepOrder(), request.getOperationStepOrder())){
-                            missingItem.setLlComponentPartNumber(item.getLlPartNumber());
+            if(request.getSerialNumbers() != null) {
+                for (String serialNumber : request.getSerialNumbers()) {
+                    if (Objects.equals(snUpperLevel.getUlSerialNumber(), serialNumber)) {
+                        SFETraceabilityMissingDTO missingItem = new SFETraceabilityMissingDTO();
+                        missingItem.setUlSerialNumber(snUpperLevel.getUlSerialNumber());
+                        List<LowerLevelResponseDTO> lowerLevelList = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(), snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), businessUnits, null);
+                        for (LowerLevelResponseDTO item : lowerLevelList) {
+                            if (Objects.equals(item.getStepOrder(), request.getOperationStepOrder())) {
+                                missingItem.setLlComponentPartNumber(item.getLlPartNumber());
 
-                            missingItem.setMissingSerialNumber(StringHelper.isNullorEmpty(item.getLlSerialNumber()) && Objects.equals(item.getTraceBySerialNumber(), "T"));
-                            missingItem.setMissingLotCode(StringHelper.isNullorEmpty(item.getLotCode()) && Objects.equals(item.getTraceByLotCode(), "T"));
-                            missingItem.setMissingDateCode(StringHelper.isNullorEmpty(item.getDateCode()) && Objects.equals(item.getTraceByDateCode(), "T"));
-                            missingItem.setMissingHeatCode(StringHelper.isNullorEmpty(item.getHeatCode()) && Objects.equals(item.getTraceByHeatCode(), "T"));
-                            missingItem.setMissingInventoryNumber(StringHelper.isNullorEmpty(item.getInventoryItemNumber()) && Objects.equals(item.getTraceByInventoryItemNumber(), "T"));
+                                missingItem.setMissingSerialNumber(StringHelper.isNullorEmpty(item.getLlSerialNumber()) && Objects.equals(item.getTraceBySerialNumber(), "T"));
+                                missingItem.setMissingLotCode(StringHelper.isNullorEmpty(item.getLotCode()) && Objects.equals(item.getTraceByLotCode(), "T"));
+                                missingItem.setMissingDateCode(StringHelper.isNullorEmpty(item.getDateCode()) && Objects.equals(item.getTraceByDateCode(), "T"));
+                                missingItem.setMissingHeatCode(StringHelper.isNullorEmpty(item.getHeatCode()) && Objects.equals(item.getTraceByHeatCode(), "T"));
+                                missingItem.setMissingInventoryNumber(StringHelper.isNullorEmpty(item.getInventoryItemNumber()) && Objects.equals(item.getTraceByInventoryItemNumber(), "T"));
 
-                            if (missingItem.hasMissingComponent()) {
-                                missingItemList.add(missingItem);
+                                if (missingItem.hasMissingComponent()) {
+                                    missingItemList.add(missingItem);
+                                }
                             }
                         }
                     }
