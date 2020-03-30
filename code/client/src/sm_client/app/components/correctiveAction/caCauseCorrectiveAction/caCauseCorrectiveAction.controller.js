@@ -1,4 +1,4 @@
-// LINT_TAG E045AAF1F8FF5DB383AE746B09ADC08F9BBC08324EB0E10FB59FEEAF17BA6C7A
+// LINT_TAG AA477A56B6C9642E45BF861D86545884FB2D76A06C659860CD6E8CA52A8C8186
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1523,7 +1523,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 if ( this.caType.mustEnterCaDesc == "M" && this.isZeroNullOrEmpty( this.caData.calineCaCo[i].correctMtsn ) ) {
                     this.savedDataWarningMsgs.push( "correctiveActionDescription" );
                 }
-                if ( this.caType.mustEnterCaDesc == "M" && this.isZeroNullOrEmpty( this.caData.calineCaCo[i].preventMtsn ) ) {
+                if ( this.caType.mustEnterPaDesc == "M" && this.isZeroNullOrEmpty( this.caData.calineCaCo[i].preventMtsn ) ) {
                     this.savedDataWarningMsgs.push( "preventiveActionDescription" );
                 }
             }
