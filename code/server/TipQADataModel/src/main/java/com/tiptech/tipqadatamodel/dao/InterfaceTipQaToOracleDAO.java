@@ -1,4 +1,4 @@
-// LINT_TAG 55D3353CFD11C2DB407FCED21C22BE3C56B018285A274B3C5DA0427119DE0B6F
+// LINT_TAG F91540CCDFBC1937A8F97263512BF636E3C3512C8C93BF50AAA44F919F164D04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,7 +89,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
-        getEBSConnection(MRP_TYPE.ORACLE);
+        getEBSConnection(MRP_TYPE.ORACLE, false);
     }
 
     @PreDestroy
