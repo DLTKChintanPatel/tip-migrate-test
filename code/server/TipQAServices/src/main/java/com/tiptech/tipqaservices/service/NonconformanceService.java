@@ -4367,7 +4367,7 @@ public class NonconformanceService {
                         for (int i = 0; i < approvalGroups.size(); i++) {
                             if(!approvalsWithoutDuplicates.contains(approvalGroups.get(i).getApprovalGroup())) {
                                 //Reassign to fist approval group in list
-                                if (!found) {
+                                if (!found && StringHelper.isNullorEmpty(req.getNcWhoResp())) {
                                     reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, approvalGroups.get(i).getApprovalGroup(), null);
                                     found = true;
                                 }
