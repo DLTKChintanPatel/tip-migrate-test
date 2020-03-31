@@ -1,4 +1,4 @@
-// LINT_TAG 68E34DFC350648062A732F84CF83559B8D57692C5A80A7BF37EE2A53762EA21D
+// LINT_TAG 81C373FD5448FFE807506CC3591E0A825D3CB089501029E98FD7FEF40AE7DF7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
+import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -25,6 +26,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -333,16 +335,18 @@ public class InterfaceERPService extends BaseBackgroundService {
             //interface profile has been updated since last connection settings
             // needs to create new connection
             try {
-                //todo bad design, calling parent method through child, needs to refactor it
-                interfaceOracleToTipQaDAO.getEBSConnection(EnumTypes.MRP_TYPE.getType(agentInfo.getMrpType()), true);
-
+                GInterfaceProfile fetched = interfaceDAO.getInterfaceProfileByMrp(mappedProfile.getBusinessUnit(),
+                        EnumTypes.MRP_TYPE.getType(mappedProfile.getMrpType()), EnumTypes.MRP_VERSION.valueOf(mappedProfile.getMrpVersion()));
+                InterfaceProfileToBuDTO updatedProfile = new InterfaceProfileToBuDTO();
+                BeanUtils.copyProperties(fetched, updatedProfile);
+                updatedProfile.setBusinessUnit(mappedProfile.getBusinessUnit());
+                HostConnectionUtils.generateConnectionFactories(updatedProfile, true);
             } catch (Exception ex) {
                 logger.error("InterfaceERPService.updateConnectionIfNecessary Exception ", ex);
                 agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Failed to Create connection using latest connection configuration");
             }
         }
-        return;
     }
 
     private Boolean shouldRunInterfaceToTipQA(String interfaceType) {
