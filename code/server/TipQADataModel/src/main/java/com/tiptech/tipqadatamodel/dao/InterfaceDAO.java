@@ -1,4 +1,4 @@
-// LINT_TAG 8C7F5271D9F29A02954F6938D7445158CBCAA22CE64D1B39AE2B9C9153C0F6E9
+// LINT_TAG FC17CF834B9B5636E2F75325CED099EF3BB7BCF7E790A6BCE1323F97600C93EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -600,9 +600,9 @@ public class InterfaceDAO {
             sql.append("  and V.INTERFACE_TYPE = :interfaceType ");
             sql.append("  and AGENT_TYPE = :agentType ");
         } else {
-            sql.append("select V.*, P.MRP_VERSION ");
-            sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
-            sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
+            sql.append(" select V.*, P.MRP_VERSION, P.DATE_REVISED MRP_DATE_REVISED ");
+            sql.append(" from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
+            sql.append(" where P.PROFILE_NAME = PB.PROFILE_NAME ");
             sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
             sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
             sql.append("  and V.BUSINESS_UNIT = :businessUnit ");
