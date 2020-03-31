@@ -1,4 +1,4 @@
-// LINT_TAG 617A01C24DAFDC709B757F643BC8BC343801E38161CF39797D8CD94E50F26B58
+// LINT_TAG 62D2F3FC3CA5191EC2BBF7FDFA8AD92F6144410245BFCCD9B2829A0BE98D3565
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -345,6 +345,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 logger.error("InterfaceERPService.updateConnectionIfNecessary Exception ", ex);
                 agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Failed to Create connection using latest connection configuration");
+                throw ex;
             }
         }
     }
