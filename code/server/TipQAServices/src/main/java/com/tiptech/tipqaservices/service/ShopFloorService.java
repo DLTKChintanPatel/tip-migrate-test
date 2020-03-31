@@ -1,4 +1,4 @@
-// LINT_TAG 1D1C82EE122D28F8529D6CD0D085E5128D481FFEA856DF7309366AE4616351B1
+// LINT_TAG 8C68694A6F68FBD543C6516FD0ECED988352CE58668E6B5AF2A1182BC5EEE427
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2810,6 +2810,7 @@ public class ShopFloorService {
             routeCodeRequest.setRoutingNumber(record.getRouteNumber());
             routeCodeRequest.setBusinessUnit(record.getBusinessUnit());
             routeCodeRequest.setHostOrganization(record.getHostOrganization());
+            routeCodeRequest.setPlanNumber(0L);
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(record.getBusinessUnit());
             List<GRouteCode> gRouteCodes = routeCodeDAO.getRouteCodeList(routeCodeRequest, businessUnitList);
