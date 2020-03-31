@@ -1,4 +1,4 @@
-// LINT_TAG 1D0A932153858C92EB787CD2DB500F8FC70CC38CD71DA31A852E271236269048
+// LINT_TAG D39C9BEEA334ADC0A030017508F28ABF86B766B17DD58F3D0D909862F8E487DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2888,6 +2888,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         serialNum.setLotCode( (String) queryResult[6]);
         serialNum.setAction((String) queryResult[7]);
         serialNum.setSerialNumber((String) queryResult[5]);
+        serialNum.setHostSerialLotSubKey(convertBigDecimalToLong(queryResult[9]));
     }
 
     private void processSubAgentSerialNum(StgReceiver stgReceiver, AgentInfoDTO agentInfo, SessionFactory sessionFactoryDel,

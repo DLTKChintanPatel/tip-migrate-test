@@ -1,4 +1,4 @@
-// LINT_TAG A26D9D77049F3049D7F495F3FE1176432DB5FE26EF0014694C4C6C3CE8A1311B
+// LINT_TAG C48329B5E603BF014694A72361FC08F0DD24F22829CDBBAEC8C1F69D3A00BA51
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5853,7 +5853,7 @@ public class InterfaceToTipQaDataService {
                 riTransact.setUsedInReceipt("F");
                 riTransact.setUidConfirmed("F");
                 riTransact.setTraceCode(stgSerialNum.getTraceCode());
-
+                riTransact.setHostSerialLotSubKey(stgSerialNum.getHostSerialLotSubKey());
 
                 Boolean saveResult = true;
                 String errorMessage = null;
