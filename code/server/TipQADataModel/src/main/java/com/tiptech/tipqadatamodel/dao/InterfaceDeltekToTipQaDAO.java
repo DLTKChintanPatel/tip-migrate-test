@@ -1,4 +1,4 @@
-// LINT_TAG AC93ECC97DC0624617B03DCFFAFE7B76FE2B9241536CE52E895BB85B5B574ADB
+// LINT_TAG CB2C1E5F85AA0F16EAFA48790E30F1554EF374C1EA5F028E34DF5C79108B1AD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,7 +42,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
-        getEBSConnection(EnumTypes.MRP_TYPE.DELTEK, false);
+        getEBSConnection(EnumTypes.MRP_TYPE.DELTEK);
     }
 
     @PreDestroy

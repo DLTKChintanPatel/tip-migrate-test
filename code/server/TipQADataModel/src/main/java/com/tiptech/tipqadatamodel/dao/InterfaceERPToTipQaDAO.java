@@ -1,4 +1,4 @@
-// LINT_TAG 5639D14F9FCA816FAC5FDC18CEDBFCD6E3E1CF3ADDDBBFDE303B1205E633F65A
+// LINT_TAG 842BC1AA14E6FE54EB237F76980C1665078D0781BBF67A7C88964CCFC93C66DC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -29,11 +29,11 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
     @Autowired
     private InterfaceDAO interfaceDAO;
 
-    public void getEBSConnection(EnumTypes.MRP_TYPE mrpType, boolean shouldUpdateConnection) throws Exception{
+    public void getEBSConnection(EnumTypes.MRP_TYPE mrpType) throws Exception{
         List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfilesByMrp(mrpType);
 
         for (InterfaceProfileToBuDTO interfaceProfile : interfaceProfiles) {
-            if (!HostConnectionUtils.generateConnectionFactories(interfaceProfile, shouldUpdateConnection)) {
+            if (!HostConnectionUtils.generateConnectionFactories(interfaceProfile, false)) {
                 logger.error("Error generating connection factory for " + interfaceProfile.getSchemaName());
             }
         }
