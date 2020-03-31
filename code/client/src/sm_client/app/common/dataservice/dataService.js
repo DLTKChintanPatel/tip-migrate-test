@@ -1,4 +1,4 @@
-// LINT_TAG 363281E9F338140EF0DEF2CFD2BF9A2FB1A3241FA123466872C2AB8ED7FC96C7
+// LINT_TAG F8EB397552105F6CF550CB761C10EEDA0A34545F1FA07B31269D3A89C0A46135
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8615,6 +8615,9 @@ class DataService {
     }
 
     updateAttachmentWithMultipart(file, additionalAttributes) {
+        if (!additionalAttributes.attachmentGrp) {
+            additionalAttributes.attachmentGrp = 0;
+        }
         return this.uploadFileMultipart('/updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
     }
 
