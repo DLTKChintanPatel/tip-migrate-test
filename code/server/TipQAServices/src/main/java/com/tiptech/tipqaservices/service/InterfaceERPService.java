@@ -1,4 +1,4 @@
-// LINT_TAG 6146CE5576D9509078FD6AAB06291E3C6E942008D9F3C1A2471C56245E3E33C4
+// LINT_TAG 3A2948B4BC010F1BC736FB229795B5DD1D06941C34637BE466A61033F4A0C388
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -297,7 +297,6 @@ public class InterfaceERPService extends BaseBackgroundService {
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
                 agentStatusDAO.update(status);
             }
-            agentStatusDAO.update(status);
 
             // purge record only for Inbound Agents
             if(agentInfo.getInterfaceType().contains("TOQA")) {
