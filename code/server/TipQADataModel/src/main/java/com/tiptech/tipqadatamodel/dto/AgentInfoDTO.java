@@ -1,4 +1,4 @@
-// LINT_TAG 92F51D9E75C0F580F4F861CBE9F91A39072D0FFC6A9A0ABDD04796B28F06A2B5
+// LINT_TAG A33EA3D11E63D2C783099069AEB60DFDC26057223DC3912851F7C10CA0DCB294
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,6 +115,8 @@ public class AgentInfoDTO {
         this.dateRevised = (Date)queryResult[16];
         if (queryResult.length > 17) {
             this.mrpVersion = (String)queryResult[17];
+        }
+        if (queryResult.length > 18) {
             this.mrpDateRevised = (Date) queryResult[18];
         }
     }
