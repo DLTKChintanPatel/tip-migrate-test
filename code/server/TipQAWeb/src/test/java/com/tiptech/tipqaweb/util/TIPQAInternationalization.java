@@ -1,4 +1,4 @@
-// LINT_TAG DF71E0AB39FB06226CFC945A8124D55FC99FDC0EEC19828C3DC6592134D467A1
+// LINT_TAG 258C7B441740452E03007ECDB965AD34A4D014A4B640A4BB5B9AF2BAF631EA29
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,7 @@ public class TIPQAInternationalization {
         Note: These are only special character used in language file while writing this document.
      */
     public static void main(String[] args) {
-        String rootFolderPath = "C:/Work/Git/TIPQAWebGDOTS/server/TipQABase/TipQAWeb/src/main/webapp/WEB-INF/lang/";
+        String rootFolderPath = "C:/TipGit/webserver/TipQABase/TipQAWeb/src/main/webapp/WEB-INF/lang/";
         String english_i18N_file = rootFolderPath + "language.properties.en_US";
         String english_i18N_reorderedFile = rootFolderPath + "language.properties_Sorted.en_US";
 
@@ -42,7 +42,7 @@ public class TIPQAInternationalization {
         String japanese_i18N_file = rootFolderPath + "language.properties_Updated.ja_JP";
         String korean_i18N_file = rootFolderPath + "language.properties_Updated.ko_KR";
 
-        String canadianFrench_i18N_file = rootFolderPath + "language.properties_Updated.fr-CA";
+        //String canadianFrench_i18N_file = rootFolderPath + "language.properties_Updated.fr-CA";
         try {
             FileReader reader = new FileReader(english_i18N_file);
             Properties english = new Properties();
@@ -88,8 +88,8 @@ public class TIPQAInternationalization {
             Properties koreanProperties = new Properties();
             FileWriter koreanWriter = new FileWriter(korean_i18N_file);
 
-            Properties canadianFrenchProperties = new Properties();
-            FileWriter canadianFrenchWriter = new FileWriter(canadianFrench_i18N_file);
+//            Properties canadianFrenchProperties = new Properties();
+//            FileWriter canadianFrenchWriter = new FileWriter(canadianFrench_i18N_file);
 
             //System.getenv().put("Key", "AIzaSyBwY3HQGLSa60R1TVJQSe_B2Dbz317mtM8");
             Translate translate = TranslateOptions.newBuilder().setApiKey("AIzaSyBwY3HQGLSa60R1TVJQSe_B2Dbz317mtM8").build().getService();
@@ -100,23 +100,23 @@ public class TIPQAInternationalization {
                 Map.Entry<String, String> pair = (Map.Entry<String, String>) iter.next();
                 System.out.println(pair.getKey() + " = " + pair.getValue());
 
-                Translation spanishTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("es"));
+                Translation spanishTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("es"), Translate.TranslateOption.model("base"));
                 spanishProperties.setProperty(pair.getKey(), spanishTranslation.getTranslatedText());
 
-                Translation frenchTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("fr"));
+                Translation frenchTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("fr"), Translate.TranslateOption.model("base"));
                 frenchProperties.setProperty(pair.getKey(), frenchTranslation.getTranslatedText());
                 
-                Translation chineseTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("zh-CN"));
+                Translation chineseTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("zh-CN"), Translate.TranslateOption.model("base"));
                 chineseProperties.setProperty(pair.getKey(), chineseTranslation.getTranslatedText());
 
-                Translation japaneseTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("ja"));
+                Translation japaneseTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("ja"), Translate.TranslateOption.model("base"));
                 japaneseProperties.setProperty(pair.getKey(), japaneseTranslation.getTranslatedText());
                 
-                Translation koreanTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("ko"));
+                Translation koreanTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("ko"), Translate.TranslateOption.model("base"));
                 koreanProperties.setProperty(pair.getKey(), koreanTranslation.getTranslatedText());
 
-                Translation canadianFrenchTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("fr-CA"));
-                canadianFrenchProperties.setProperty(pair.getKey(), canadianFrenchTranslation.getTranslatedText());
+//                Translation canadianFrenchTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("fr-CA"), Translate.TranslateOption.model("base"));
+//                canadianFrenchProperties.setProperty(pair.getKey(), canadianFrenchTranslation.getTranslatedText());
             }
 
             spanishProperties.store(spanishWriter, spanish_i18N_file);
@@ -124,7 +124,7 @@ public class TIPQAInternationalization {
             chineseProperties.store(chineseWriter, chinese_i18N_file);
             japaneseProperties.store(japaneseWriter, japanese_i18N_file);
             koreanProperties.store(koreanWriter, korean_i18N_file);
-            canadianFrenchProperties.store(canadianFrenchWriter, canadianFrench_i18N_file);
+            //canadianFrenchProperties.store(canadianFrenchWriter, canadianFrench_i18N_file);
         } catch (Exception e) {
             e.printStackTrace();
         }

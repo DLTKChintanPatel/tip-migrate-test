@@ -1,4 +1,4 @@
-// LINT_TAG 5D38C9EED008D40DFD06BBCF3C1D3B49D3DD025BFCD543AB09BC7707B76BF5C4
+// LINT_TAG 12CE62675B27FE64E5CF39DFF7637DD801784A964183EA8943F14F80733B2D05
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -293,7 +293,7 @@ public class AttachmentsService {
                 dto.setMasterBusinessUnit( masterBusinessUnit );
                 dto.setLoginId( loginID );
                 //dto.setDm(attachmentFrom.getDmsn());
-                AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(), attachmentFrom.getDocRev(), attachmentFrom.getDmsnBusinessUnit(), false);
+                AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(), null, attachmentFrom.getDmsnBusinessUnit(), false); //Need to get the latest rev of DM template
 
                 copyProperties( dto, updateRequest, getNullPropertyNames( dto ) );
                 updateRequest.setAttachment( attachment.getAttachment() );

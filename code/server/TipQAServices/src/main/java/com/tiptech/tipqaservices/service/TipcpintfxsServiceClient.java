@@ -1,4 +1,4 @@
-// LINT_TAG 2926090AE62AE45EAF8834812B2FF375959D5B49D4708F7B1167A7013F0F36A4
+// LINT_TAG 61C7119604932E402E65ECECDC8E472D90D28D1C3C88FBA02C69CE4D1B644176
 package com.tiptech.tipqaservices.service;
 
 import com.ibm.icu.text.SimpleDateFormat;
@@ -64,6 +64,7 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         if(vendaResponse != null) {
             response = new TipcpintfxsServiceClientBaseResponseDTO(vendaResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
+        response.setSoapMethodRequest(request.getDocument());
         return response;
     }
 
@@ -86,6 +87,7 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         if(tipqaaslResponse != null) {
             response = new TipcpintfxsServiceClientBaseResponseDTO(tipqaaslResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
+        response.setSoapMethodRequest(request.getDocument());
         return response;
     }
 
@@ -99,7 +101,6 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
 
         //request.setDocument(processXMLStringForDocumentOfTestSoapConnection(vendorId));
         request.setDocument(soapMethodXml);
-        response.setSoapMethodRequest(request.getDocument());
         VendapprovalResponse vendaResponse = (VendapprovalResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
                 marshaller,
@@ -108,6 +109,7 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         if(vendaResponse != null) {
             response = new TipcpintfxsServiceClientBaseResponseDTO(vendaResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
+        response.setSoapMethodRequest(request.getDocument());
         return response;
     }
 
@@ -128,6 +130,7 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         if(soapResponse != null) {
             response = new TipcpintfxsServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
+        response.setSoapMethodRequest(request.getDocument());
         return response;
     }
 
@@ -216,6 +219,7 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         if(ManufacResponse != null) {
             response = new TipcpintfxsServiceClientBaseResponseDTO(ManufacResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
+        response.setSoapMethodRequest(request.getDocument());
         return response;
     }
 
@@ -288,6 +292,7 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         if (tipqapcminspResponse != null) {
             response = new TipcpintfxsServiceClientBaseResponseDTO(tipqapcminspResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
+        response.setSoapMethodRequest(request.getDocument());
         return response;
     }
 
@@ -362,6 +367,7 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         if(snAssignOutResponse != null) {
             response = new TipcpintfxsServiceClientBaseResponseDTO(snAssignOutResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
+        response.setSoapMethodRequest(request.getDocument());
         return response;
     }
 
