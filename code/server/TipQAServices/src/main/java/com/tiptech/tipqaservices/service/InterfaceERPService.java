@@ -1,4 +1,4 @@
-// LINT_TAG F3CFC9041F6A3BA18F153A9DB81B03533B6D12588183C799FD70ECB9D2C6795C
+// LINT_TAG C5CC6D85E14CBAA6F22BBA2D2E789D885FFD547F77957E0C9201908AB7C9E151
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
@@ -41,6 +42,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     @Autowired
     InterfaceDAO interfaceDAO;
+
+    @Autowired
+    InterfaceOracleToTipQaDAO interfaceOracleToTipQaDAO;
 
     @Autowired
     InterfaceToTipQaService interfaceToTipQaService;
@@ -265,6 +269,8 @@ public class InterfaceERPService extends BaseBackgroundService {
 
         try {
 
+            updateConnectionIfNecessary(agentInfo);
+
             boolean canOpenHostConnection = tryToConnectHost(agentInfo);
             if (!canOpenHostConnection) {
                 return false;
@@ -318,6 +324,24 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
         }
         return response;
+    }
+
+    private void updateConnectionIfNecessary(AgentInfoDTO agentInfo) {
+        InterfaceProfileToBuDTO mappedProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+
+        if (agentInfo.getMrpDateRevised().after(mappedProfile.getDateRevised())) {
+            //interface profile has been updated since last connection settings
+            // needs to create new connection
+            try {
+                //todo bad design, calling parent method through child
+                interfaceOracleToTipQaDAO.getEBSConnection(EnumTypes.MRP_TYPE.getType(agentInfo.getMrpType()), true);
+
+            } catch (Exception ex) {
+                //todo proper error
+                logger.error(ex);
+            }
+        }
+        return;
     }
 
     private Boolean shouldRunInterfaceToTipQA(String interfaceType) {
