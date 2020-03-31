@@ -1,4 +1,4 @@
-// LINT_TAG 81C373FD5448FFE807506CC3591E0A825D3CB089501029E98FD7FEF40AE7DF7E
+// LINT_TAG 617A01C24DAFDC709B757F643BC8BC343801E38161CF39797D8CD94E50F26B58
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -331,15 +331,15 @@ public class InterfaceERPService extends BaseBackgroundService {
     private void updateConnectionIfNecessary(AgentInfoDTO agentInfo) throws Exception{
         InterfaceProfileToBuDTO mappedProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
 
-        if (agentInfo.getMrpDateRevised().after(mappedProfile.getDateRevised())) {
+        if (mappedProfile == null || agentInfo.getMrpDateRevised().after(mappedProfile.getDateRevised())) {
             //interface profile has been updated since last connection settings
             // needs to create new connection
             try {
-                GInterfaceProfile fetched = interfaceDAO.getInterfaceProfileByMrp(mappedProfile.getBusinessUnit(),
-                        EnumTypes.MRP_TYPE.getType(mappedProfile.getMrpType()), EnumTypes.MRP_VERSION.valueOf(mappedProfile.getMrpVersion()));
+                GInterfaceProfile fetched = interfaceDAO.getInterfaceProfileByMrp(agentInfo.getBusinessUnit(),
+                        EnumTypes.MRP_TYPE.getType(agentInfo.getMrpType()), EnumTypes.MRP_VERSION.valueOf(agentInfo.getMrpVersion()));
                 InterfaceProfileToBuDTO updatedProfile = new InterfaceProfileToBuDTO();
                 BeanUtils.copyProperties(fetched, updatedProfile);
-                updatedProfile.setBusinessUnit(mappedProfile.getBusinessUnit());
+                updatedProfile.setBusinessUnit(agentInfo.getBusinessUnit());
                 HostConnectionUtils.generateConnectionFactories(updatedProfile, true);
             } catch (Exception ex) {
                 logger.error("InterfaceERPService.updateConnectionIfNecessary Exception ", ex);
