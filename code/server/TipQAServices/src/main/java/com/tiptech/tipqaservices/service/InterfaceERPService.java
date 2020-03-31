@@ -1,4 +1,4 @@
-// LINT_TAG 6146CE5576D9509078FD6AAB06291E3C6E942008D9F3C1A2471C56245E3E33C4
+// LINT_TAG 3A2948B4BC010F1BC736FB229795B5DD1D06941C34637BE466A61033F4A0C388
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,9 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
+import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -24,6 +26,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -41,6 +44,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     @Autowired
     InterfaceDAO interfaceDAO;
+
+    @Autowired
+    InterfaceOracleToTipQaDAO interfaceOracleToTipQaDAO;
 
     @Autowired
     InterfaceToTipQaService interfaceToTipQaService;
@@ -128,6 +134,8 @@ public class InterfaceERPService extends BaseBackgroundService {
         if (noNeedToTestConnection) {
             return true;
         }
+
+        updateConnectionIfNecessary(agentInfo);
 
         // 3 time while loop, how to determine connection is not available, and how to reconnect
         int reConnectTry = 0;
@@ -289,7 +297,6 @@ public class InterfaceERPService extends BaseBackgroundService {
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
                 agentStatusDAO.update(status);
             }
-            agentStatusDAO.update(status);
 
             // purge record only for Inbound Agents
             if(agentInfo.getInterfaceType().contains("TOQA")) {
@@ -320,6 +327,28 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
         }
         return response;
+    }
+
+    private void updateConnectionIfNecessary(AgentInfoDTO agentInfo) throws Exception{
+        InterfaceProfileToBuDTO mappedProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+
+        if (mappedProfile == null || agentInfo.getMrpDateRevised().after(mappedProfile.getDateRevised())) {
+            //interface profile has been updated since last connection settings
+            // needs to create new connection
+            try {
+                GInterfaceProfile fetched = interfaceDAO.getInterfaceProfileByMrp(agentInfo.getBusinessUnit(),
+                        EnumTypes.MRP_TYPE.getType(agentInfo.getMrpType()), EnumTypes.MRP_VERSION.valueOf(agentInfo.getMrpVersion()));
+                InterfaceProfileToBuDTO updatedProfile = new InterfaceProfileToBuDTO();
+                BeanUtils.copyProperties(fetched, updatedProfile);
+                updatedProfile.setBusinessUnit(agentInfo.getBusinessUnit());
+                HostConnectionUtils.generateConnectionFactories(updatedProfile, true);
+            } catch (Exception ex) {
+                logger.error("InterfaceERPService.updateConnectionIfNecessary Exception ", ex);
+                agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Failed to Create connection using latest connection configuration");
+                throw ex;
+            }
+        }
     }
 
     private Boolean shouldRunInterfaceToTipQA(String interfaceType) {

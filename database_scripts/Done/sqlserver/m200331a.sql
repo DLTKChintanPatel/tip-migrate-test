@@ -30,7 +30,7 @@ Begin
 	set @ex = dbo.columnExists('STG_SERIAL_NUM', 'HOST_SERIAL_LOT_SUB_KEY');
 	if @ex < 1
 	begin
-		ALTER TABLE STG_SERIAL_NUM ADD HOST_SERIAL_LOT_SUB_KEY  NUMERIC(10,0)
+		ALTER TABLE STG_SERIAL_NUM ADD HOST_SERIAL_LOT_SUB_KEY  NUMERIC(10,0);
 	end;
 
 	-- ----------------------------------------------------------------------
