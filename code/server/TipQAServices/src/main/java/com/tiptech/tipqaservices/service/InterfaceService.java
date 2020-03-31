@@ -1,4 +1,4 @@
-// LINT_TAG 299FB16A814A51CA52DAE1DFFE18089807DA96B63CC650A7A20D7129EDFC5F4A
+// LINT_TAG AFE980D5B8C8563B9EC546C884FDE98D7EACB751A022F3E95533FC46695B149
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -247,7 +247,7 @@ public class InterfaceService {
             }
         }
         catch (Exception e) {
-            response.setMessage(e.getMessage());
+            response.setMessage(e.toString());
         }
         if (!Objects.isNull(connection)) {
             connection.close();
