@@ -1,4 +1,4 @@
-// LINT_TAG 6197298A47C6D4FFCDB5909C7F55AD3DF78D015AB56B079493767204B5F43AF9
+// LINT_TAG 7E6FEBBE1654E71BB3A77C5E456BE5AB88B3E8C472982FECA1A7ACF7D0A9508B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,16 +7,37 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@NoArgsConstructor
 @AllArgsConstructor
 public class StgWoCustomer extends StgMasterBase {
     private long workOrderCustomerId;
     private String workOrder;
     private String customerId;
+
+    public StgWoCustomer() {
+    }
+
+    public long getWorkOrderCustomerId() {
+        return workOrderCustomerId;
+    }
+
+    public void setWorkOrderCustomerId(long workOrderCustomerId) {
+        this.workOrderCustomerId = workOrderCustomerId;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
+    }
 }

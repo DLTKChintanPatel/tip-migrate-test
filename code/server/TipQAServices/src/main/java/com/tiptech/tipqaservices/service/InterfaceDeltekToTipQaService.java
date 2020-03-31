@@ -1,4 +1,4 @@
-// LINT_TAG E2CFF44A363E6A8C36E5D69B6557148DBAFABA950FD06D71F3E529F4B597066D
+// LINT_TAG D39C9BEEA334ADC0A030017508F28ABF86B766B17DD58F3D0D909862F8E487DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -192,9 +192,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     @Autowired
     private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
 
-    public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
+    public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
-        return super.processAgent(request);
+        return super.processAgentOnce(request);
     }
 
     private boolean isWorkOrderExist(String workOrder, String businessUnit) {
@@ -2888,6 +2888,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         serialNum.setLotCode( (String) queryResult[6]);
         serialNum.setAction((String) queryResult[7]);
         serialNum.setSerialNumber((String) queryResult[5]);
+        serialNum.setHostSerialLotSubKey(convertBigDecimalToLong(queryResult[9]));
     }
 
     private void processSubAgentSerialNum(StgReceiver stgReceiver, AgentInfoDTO agentInfo, SessionFactory sessionFactoryDel,

@@ -1,4 +1,4 @@
-// LINT_TAG 4E2A242FE1518C0C0BDC76560507285B56BF300536A30E08D0C18C9EF467BFB8
+// LINT_TAG 2231DA89685A1A1ED9F9F09337D6988BDAEFDB66CB17D7A41A195857B209BB5A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -96,8 +96,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     @Autowired
     private DateUtils dateUtils;
     
-    public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
-        return super.processAgent(request);
+    public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
+        return super.processAgentOnce(request);
     }
     
     @Override
@@ -642,6 +642,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             setCommonInspectionRecordsForReceiverOut(receiverOutSoapRequestDTO, hostTrans, hostTransDispList);
 
             TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateReceiverOut(receiverOutSoapRequestDTO, hostTrans.getHostOrganization(), agentInfo);
+
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "wsRequest: " + soapResponse.getSoapMethodRequest(), logs);
 
             switch(soapResponse.getSeverity()) {
                 case WARNING:

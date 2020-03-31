@@ -1,4 +1,4 @@
-// LINT_TAG 47B4A5FF7561D4BF3CC5244AF559E9A543922F42B15FBC215E9AB78F8FCC1E89
+// LINT_TAG FFD3810184E5B10A2C222259BE5B163FE7AB576FAEE94004946B901FAA58DF80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,9 +38,9 @@ public class InterfaceTipQaToOracleService extends InterfaceOracleService {
     @Autowired
     private InterfaceTipQaToOracleDAO interfaceTipQaToOracleDAO;
 
-    public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
+    public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceTipQaToOracleDAO.getEBSConnection();
-        return super.processAgent(request);
+        return super.processAgentOnce(request);
     }
 
     @Override

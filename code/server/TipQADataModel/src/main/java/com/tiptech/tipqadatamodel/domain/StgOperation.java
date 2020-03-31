@@ -1,4 +1,4 @@
-// LINT_TAG 638164A3C0459BB162D56A21D6DA07653C64C22EBA19D635077F7606BF6454D6
+// LINT_TAG BC1B0F4B0F26990CC682B53A456DA7B9BA6749698D614F721E1D3C07F39F1123
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,13 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@NoArgsConstructor
 @AllArgsConstructor
 public class StgOperation extends StgMasterBase {
     private long operationId;
@@ -22,4 +16,55 @@ public class StgOperation extends StgMasterBase {
     private String operationDesc;
     private long departmentId;
     private long standardOperationId;
+
+    public StgOperation() {
+    }
+
+    public long getOperationId() {
+        return operationId;
+    }
+
+    public void setOperationId(long operationId) {
+        this.operationId = operationId;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public String getDepartmentCode() {
+        return departmentCode;
+    }
+
+    public void setDepartmentCode(String departmentCode) {
+        this.departmentCode = departmentCode;
+    }
+
+    public String getOperationDesc() {
+        return operationDesc;
+    }
+
+    public void setOperationDesc(String operationDesc) {
+        this.operationDesc = operationDesc;
+    }
+
+    public long getDepartmentId() {
+        return departmentId;
+    }
+
+    public void setDepartmentId(long departmentId) {
+        this.departmentId = departmentId;
+    }
+
+    public long getStandardOperationId() {
+        return standardOperationId;
+    }
+
+    public void setStandardOperationId(long standardOperationId) {
+        this.standardOperationId = standardOperationId;
+    }
 }

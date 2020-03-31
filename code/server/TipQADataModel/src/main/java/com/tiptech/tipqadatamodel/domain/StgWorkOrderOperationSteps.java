@@ -1,4 +1,4 @@
-// LINT_TAG B54F099C17BDA6294DC7B5AD18E174955F74F68B76FD822D4F539CF3D0F01E3D
+// LINT_TAG BD337E6C5C182E4A5EC1741689033F968E5D41968D468BDFCFF7C4A241EC13CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,15 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.util.Date;
 import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@NoArgsConstructor
+import java.util.Date;
+
 @AllArgsConstructor
 public class StgWorkOrderOperationSteps extends StgBase {
     private long workOrderOperationStepsId;
@@ -39,4 +34,183 @@ public class StgWorkOrderOperationSteps extends StgBase {
     private String opControlOsp;
     private Date hostLastImportDate;
     private Long stepOrderSub;
+
+    public StgWorkOrderOperationSteps() {
+    }
+
+    public long getWorkOrderOperationStepsId() {
+        return workOrderOperationStepsId;
+    }
+
+    public void setWorkOrderOperationStepsId(long workOrderOperationStepsId) {
+        this.workOrderOperationStepsId = workOrderOperationStepsId;
+    }
+
+    public long getWorkOrderRouteHeaderId() {
+        return workOrderRouteHeaderId;
+    }
+
+    public void setWorkOrderRouteHeaderId(long workOrderRouteHeaderId) {
+        this.workOrderRouteHeaderId = workOrderRouteHeaderId;
+    }
+
+    public long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public String getStepOrderDesc() {
+        return stepOrderDesc;
+    }
+
+    public void setStepOrderDesc(String stepOrderDesc) {
+        this.stepOrderDesc = stepOrderDesc;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getOperationStatus() {
+        return operationStatus;
+    }
+
+    public void setOperationStatus(String operationStatus) {
+        this.operationStatus = operationStatus;
+    }
+
+    public String getDeptCode() {
+        return deptCode;
+    }
+
+    public void setDeptCode(String deptCode) {
+        this.deptCode = deptCode;
+    }
+
+    public String getReworkType() {
+        return reworkType;
+    }
+
+    public void setReworkType(String reworkType) {
+        this.reworkType = reworkType;
+    }
+
+    public String getProcessCode() {
+        return processCode;
+    }
+
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
+    }
+
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
+    }
+
+    public String getPriorityOverrideType() {
+        return priorityOverrideType;
+    }
+
+    public void setPriorityOverrideType(String priorityOverrideType) {
+        this.priorityOverrideType = priorityOverrideType;
+    }
+
+    public String getSkillLevel() {
+        return skillLevel;
+    }
+
+    public void setSkillLevel(String skillLevel) {
+        this.skillLevel = skillLevel;
+    }
+
+    public String getLaunchExternalType() {
+        return launchExternalType;
+    }
+
+    public void setLaunchExternalType(String launchExternalType) {
+        this.launchExternalType = launchExternalType;
+    }
+
+    public String getOperationRemarks() {
+        return operationRemarks;
+    }
+
+    public void setOperationRemarks(String operationRemarks) {
+        this.operationRemarks = operationRemarks;
+    }
+
+    public String getAltOperation() {
+        return altOperation;
+    }
+
+    public void setAltOperation(String altOperation) {
+        this.altOperation = altOperation;
+    }
+
+    public String getOperationDesc() {
+        return operationDesc;
+    }
+
+    public void setOperationDesc(String operationDesc) {
+        this.operationDesc = operationDesc;
+    }
+
+    public String getOpControlInspection() {
+        return opControlInspection;
+    }
+
+    public void setOpControlInspection(String opControlInspection) {
+        this.opControlInspection = opControlInspection;
+    }
+
+    public String getOpControlManufacturing() {
+        return opControlManufacturing;
+    }
+
+    public void setOpControlManufacturing(String opControlManufacturing) {
+        this.opControlManufacturing = opControlManufacturing;
+    }
+
+    public String getOpControlOsp() {
+        return opControlOsp;
+    }
+
+    public void setOpControlOsp(String opControlOsp) {
+        this.opControlOsp = opControlOsp;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
 }

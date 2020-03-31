@@ -1,4 +1,4 @@
-// LINT_TAG CA2497D10729E3B51D3439510DB289AE24A67CC82EDE83E7AD777F2680CA691C
+// LINT_TAG 5C9FBCE5F4187647639AFB52749256DB52A191FB2784B87BE01F411A45E7DD41
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -46,10 +46,8 @@ import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
-import com.tiptech.tipqadatamodel.domain.GHostReceiverStatus;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GHostTransactStatus;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
@@ -6012,8 +6010,11 @@ public class ReceivingInspectionService {
 
         GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
         boolean isDeltekInterface = isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu);
-        if(!(isDeltekInterface &&
-                "Receipt".equals(bu.getSerialLotAssignmentAt()))) {
+
+        //removed this unnecessary condition-
+        //if(!(isDeltekInterface &&
+        //       "Receipt".equals(bu.getSerialLotAssignmentAt()))) {
+
             boolean isOracleInterface = isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu);
             for (RiTransact riTransact : transactList) {
                 if(!riTransToUpdate.contains(riTransact.getRiTransactPk())) {
@@ -6112,7 +6113,8 @@ public class ReceivingInspectionService {
                 logger.log(Level.DEBUG, "save gHostTransDisp data");
                 inspectionDAO.saveGHostTransDisp(gHostTransDisp);
             }
-        }
+
+        //}
     }
 
     public void saveGHostTables (BigDecimal riRecordQtyAccepted, BigDecimal riRecordQtyRejected, BigDecimal riRecordQtyMrb, BigDecimal riRecordQtyScrap, BigDecimal riRecordQtyDestroyed, RiRecord riRecord, List<RiTransact> transactList, RiRecord oldRecord, List<InterfaceProfileToBuDTO> webInterfaceProfiles, GBusinessUnit bu, String hostOrderNumber) throws IllegalAccessException, InvocationTargetException, Exception {
@@ -6197,6 +6199,8 @@ public class ReceivingInspectionService {
                 } else {
                     saveGHostTransPerNcline(gHostTrans, riRecord);
                 }
+
+                /* records in GHostReceiverStatus & GHostTransactStatus only need to be maintained during receiverOut agent process.
                 GHostReceiverStatus gHostReceiverStatus = new GHostReceiverStatus();
                 gHostReceiverStatus.setRisn(riRecord.getRisn());
                 gHostReceiverStatus.setQtyAccept(gHostTrans.getQtyAccepted());
@@ -6225,6 +6229,7 @@ public class ReceivingInspectionService {
                     gHostTrans.getQtyDestroyed())))));
                 gHostTransactStatus.setBusinessUnit(gHostTrans.getBusinessUnit());
                 inspectionDAO.saveGHostTransactStatus(gHostTransactStatus);
+                 */
             }
         /*} else if (isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu)) {
             if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
