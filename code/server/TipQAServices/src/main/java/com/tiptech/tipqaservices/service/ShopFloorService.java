@@ -1,4 +1,4 @@
-// LINT_TAG 8538A5D16875B52F87D04B1D2CE532E224B0D8A5CEC2130C6FBCC06AB0556763
+// LINT_TAG 8C68694A6F68FBD543C6516FD0ECED988352CE58668E6B5AF2A1182BC5EEE427
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2810,6 +2810,7 @@ public class ShopFloorService {
             routeCodeRequest.setRoutingNumber(record.getRouteNumber());
             routeCodeRequest.setBusinessUnit(record.getBusinessUnit());
             routeCodeRequest.setHostOrganization(record.getHostOrganization());
+            routeCodeRequest.setPlanNumber(0L);
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(record.getBusinessUnit());
             List<GRouteCode> gRouteCodes = routeCodeDAO.getRouteCodeList(routeCodeRequest, businessUnitList);
@@ -2831,15 +2832,15 @@ public class ShopFloorService {
            
 
             List<GRouteOperationSteps> gRouteOperationStepsOldList =  workOrderOperationStepsDAO.getGRouteOperationStepsRecord(
-                    record.getRouteCode(), 
-                    record.getRouteNumber(), 
-                    record.getRouteRev(),
-                    record.getBusinessUnit(),
-                    record.getHostOrganization(),
-                    record.getPlanNumber(),
-                    record.getPlanRevision(),
-                    record.getMrpRouteRev(),
-                    record.getAlternate()); 
+                    gRouteCodeOld.getRouteCode(),
+                    gRouteCodeOld.getRouteNumber(),
+                    gRouteCodeOld.getRouteRev(),
+                    gRouteCodeOld.getBusinessUnit(),
+                    gRouteCodeOld.getHostOrganization(),
+                    gRouteCodeOld.getPlanNumber(),
+                    gRouteCodeOld.getPlanRevision(),
+                    gRouteCodeOld.getMrpRouteRev(),
+                    gRouteCodeOld.getAlternate());
             
             for(GRouteOperationSteps gRouteOperationStepsOld: gRouteOperationStepsOldList){
                 GRouteOperationSteps gRouteOperationStepsNew = new GRouteOperationSteps();

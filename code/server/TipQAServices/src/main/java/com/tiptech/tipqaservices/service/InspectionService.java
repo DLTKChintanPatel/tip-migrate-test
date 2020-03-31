@@ -1,4 +1,4 @@
-// LINT_TAG 1FDDA4ACE64616E688109F1ACBB4E9BBFA214027051A53582A8A7A9556B1F212
+// LINT_TAG BE9B6DC2B3EF5E8D572C92EE60394978FC4CCB8FA4E2AC79B9D616533B0F3094
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1882,10 +1882,6 @@ public class InspectionService {
             } else {
                 inspectionCriteriaDTO.setResult( "" );
             }
-            // get Instructions attachment
-            if ( !isNull( critCode ) && !isNull( critCode.getAttachmentGrp() ) && critCode.getAttachmentGrp() != 0 ) {
-                inspectionCriteriaDTO.setAttachmentGrp( critCode.getAttachmentGrp() );
-            }
 
             // load existing ip criteria
             if ( "X".equals( ipResult.getCritType() ) ) {
@@ -1962,7 +1958,6 @@ public class InspectionService {
                     inspectionCriteriaDTO.setToolNumbersRequired( ipCommCrit.getToolNumbersRequired() );
                     inspectionCriteriaDTO.setMinimumNumberToolsRequired( ipCommCrit.getMinimumNumberToolsRequired() );
                     inspectionCriteriaDTO.setMinimumDecimalPrecision( ipCommCrit.getMinimumDecimalPrecision() );
-                    inspectionCriteriaDTO.setAttachmentGrp( ipCommCrit.getAttachmentGrp() );
                     inspectionCriteriaDTO.setClassification( ipCommCrit.getClassification() );
                     inspectionCriteriaDTO.setSpcCritSn( ipCommCrit.getSpcCritSn() );
                     //Use sample size from ip_result, don't recalculate.
