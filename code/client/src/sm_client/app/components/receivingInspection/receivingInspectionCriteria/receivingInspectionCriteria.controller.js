@@ -1,4 +1,4 @@
-// LINT_TAG B6272F92B98FBF8000B698B163721D2C2DB07FCA8241983FA6118E716CBAD39B
+// LINT_TAG B53DC33019E3C019133A214CD762B61FA70B8B9B501C47FA27F93B7856015412
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3132,7 +3132,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     disableMachineButton(whereFrom) {
         if (whereFrom == 'inspCriteria') {
             let dataGrid = getGridInstance( this.RICriteriaGridContainer );
-            if (dataGrid && (this.domain.currentSelectedRICriteria.toleranceType != 'C' || this.domain.currentSelectedRICriteria.measurementType != 'V')) {
+            if (dataGrid && this.domain.currentSelectedRICriteria && (this.domain.currentSelectedRICriteria.toleranceType != 'C' || this.domain.currentSelectedRICriteria.measurementType != 'V')) {
                 let row = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
                 if (row && row.length > 0 && this.domain.currentSelectedRI) {
                     return !(row[0].machineCapable == 'T' && this.domain.currentSelectedRI.inspStatus == 'S');

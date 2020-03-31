@@ -1,4 +1,4 @@
-// LINT_TAG 287F8239C0FCDA97E627C403E370F73EB0EF1369565B90650330602E8D50D9F9
+// LINT_TAG A6E6A77C5550130516AED73536D26C74B202948F2BA57CBDCC5BB5E41563664C
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -499,6 +499,7 @@ class WorkInstructionController extends ComponentController {
                     this.getWoStepRelation(this.domain.workInstructions.selectedWo);
                     this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
                     this.setHeader();
+                    this.domain.screenIsViewOnly = false;
                     this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
                 }
             } );

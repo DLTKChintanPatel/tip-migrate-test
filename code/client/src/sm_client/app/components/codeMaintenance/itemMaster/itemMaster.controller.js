@@ -1,4 +1,4 @@
-// LINT_TAG F8F35AB9FD3649DA719FD74B1FBC3D7790C2EF85978FD669667D41A64B2A1781
+// LINT_TAG 92DB529B7CD1953CD114C80C7396A2846719EFC6A3B60A919C086C6224207088
 
 'use strict';
 import $log from 'hlog';
@@ -320,7 +320,7 @@ class ItemMasterController extends ComponentController {
                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER" );
             });
         }
-        
+
         return error;
     }
 
@@ -354,6 +354,7 @@ class ItemMasterController extends ComponentController {
     }
 
     memoTextChanged() {
+        this.currentHoldRecord.memoText = this.reasonForHoldCurrentRecord;
         this.currentHoldRecord.isTextRevised = "T";
         this.dataChanged();
     }
@@ -1115,7 +1116,7 @@ class ItemMasterController extends ComponentController {
         editorConfig.readOnly = 'vm.domain.disableItemControlFields';
         editorConfig.bindingOptions = {
             "value":    'vm.reasonForHoldCurrentRecord',
-            "readOnly": 'vm.domain.disableItemControlFields',
+            "readOnly": 'vm.disableItemControlFields',
             "disabled": 'false'
         };
         return editorConfig;

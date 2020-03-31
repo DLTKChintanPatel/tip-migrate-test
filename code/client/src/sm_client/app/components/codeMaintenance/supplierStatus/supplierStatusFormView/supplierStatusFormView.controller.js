@@ -1,4 +1,4 @@
-// LINT_TAG B386C85149F1DC1B9DC784B0E4EEB780ED50A713F7C1C07696C0198D37D91C53
+// LINT_TAG F31AA1F110C76B308E7144B94A2C87811587C5DB4916A614F9711EBF7F8DD810
 'use strict';
 import $log from 'hlog';
 import SupplierStatusController from '../supplierStatus.controller';
@@ -34,6 +34,7 @@ class SupplierStatusFormViewController extends SupplierStatusController {
             this.record.appliesToSupplier = false;
             this.record.appliesToPart = false;
             this.record.appliesToCommodity = false;
+            this.record.pnAslStatus = null;
         }
 
         this.pnAslStatusList = [
@@ -74,7 +75,6 @@ class SupplierStatusFormViewController extends SupplierStatusController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
-            self.record = [];
             self.record = {
                 "businessUnit":       self.userData.businessUnit,
                 "appliesToSupplier":  false,

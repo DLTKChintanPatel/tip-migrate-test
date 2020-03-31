@@ -1,4 +1,4 @@
-// LINT_TAG 79C15FB8CF50A153266932DAB6D5A922A339C3A45F1A374DE34C5AB706798972
+// LINT_TAG 27468A8A291F06613D19D2538A495818760AA711B082A38227BCF6D528F7AEFA
 'use strict';
 import $log from 'hlog';
 import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller';
@@ -36,7 +36,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
             self.changeRecordTo(self.domain.currentSelectedRecord);
         });
 
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.planCode && this.domain.currentSelectedRecord.businessUnit) {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
     }
