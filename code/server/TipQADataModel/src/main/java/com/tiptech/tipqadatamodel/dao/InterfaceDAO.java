@@ -1,4 +1,4 @@
-// LINT_TAG 42C806124FA8483A9BAA40C870EA8EB9B1D83A1C379AE78E9CCD01A20C40F095
+// LINT_TAG 8C7F5271D9F29A02954F6938D7445158CBCAA22CE64D1B39AE2B9C9153C0F6E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,6 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -290,9 +289,6 @@ public class InterfaceDAO {
                 session.saveOrUpdate(interfaceProfile);
 
                 session.saveOrUpdate(interfaceProfileBu);
-                InterfaceProfileToBuDTO connectionDto = new InterfaceProfileToBuDTO();
-                BeanUtils.copyProperties(request, connectionDto);
-                HostConnectionUtils.generateConnectionFactories(connectionDto);
             }
             tx.commit();
             response = true;
