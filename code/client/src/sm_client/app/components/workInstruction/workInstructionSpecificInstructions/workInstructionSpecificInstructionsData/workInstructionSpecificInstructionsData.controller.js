@@ -121,7 +121,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 self.springlogout();
             }
         } );
-        $("#workInstructionSpecificInstructions").addClass("active");
+        //$("#workInstructionSpecificInstructions").addClass("active");
     }
 
     getSummerNoteConfig() {
@@ -169,8 +169,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             });
         };
         editorConfig.bindingOptions = {
-            "value":    'vm.domain.workInstructions.specificInstructionsHeaderText',
-            "disabled": '!vm.canEditOrDeleteSpecificInstruction()'
+            //"value":    'vm.domain.workInstructions.specificInstructionsHeaderText',
+            "disabled": 'false'
         };
         return editorConfig;
     }
