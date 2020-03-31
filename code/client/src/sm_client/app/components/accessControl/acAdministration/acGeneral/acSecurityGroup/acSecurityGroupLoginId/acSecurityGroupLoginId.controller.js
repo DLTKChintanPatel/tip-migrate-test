@@ -1,4 +1,4 @@
-// LINT_TAG 5BFBC4967E6739F971349396B49EAC7D2760DD40E50DE0E40CA1B22E77E11655
+// LINT_TAG E4765E31345AF2CA513A807E13F6F2C9735AF7CBCC03926B56AB17C43B75B614
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -30,7 +30,6 @@ class acSecurityGroupLoginIdController extends acSecurityGroupController {
             this.initLanguage($timeout);
         }
 
-
         var self = this;
         $scope.$on('RECORD_CHANGED', function (event, arg) {
             if (self.domain.currentSelectedRecord) {
@@ -38,21 +37,28 @@ class acSecurityGroupLoginIdController extends acSecurityGroupController {
             }
         });
 
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            if (self.domain.currentSelectedRecord.securityGroup) {
+                self.saveSecurityGroup(self.domain.currentSelectedRecord);
+            } else {
+                let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        } );
     }
 
     loadSecGrpToLoginIdGridData() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            securityGroup: this.domain.currentSelectedRecord.securityGroup,
-        }
+            "businessUnit":  this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+        };
         this.dataService.getSecGrpToLoginIdList(params)
             .then(data => {
                 $log.info('getSecGrpToLoginIdList: ', data);
                 if (data.data.message) {
                     let warningMessage = data.data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-                else {
+                } else {
                     if (data.data.loginIdList) {
                         this.secGrpToLoginIdGridData = data.data.loginIdList;
                     } else {
@@ -63,7 +69,6 @@ class acSecurityGroupLoginIdController extends acSecurityGroupController {
             });
     }
 
-
     getListGridConfigs() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -71,7 +76,7 @@ class acSecurityGroupLoginIdController extends acSecurityGroupController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": false,
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -92,7 +97,6 @@ class acSecurityGroupLoginIdController extends acSecurityGroupController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
         };
-
 
         return gridConfig;
     }

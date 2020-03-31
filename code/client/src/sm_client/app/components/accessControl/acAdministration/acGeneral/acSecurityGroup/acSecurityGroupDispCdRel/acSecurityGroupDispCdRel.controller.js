@@ -1,4 +1,4 @@
-// LINT_TAG F342D44C6C9A48ED3ED72F73BF758E57D0BB441D11A1AD6C04AEC9465D729915
+// LINT_TAG 485894AF9318BCE49664CAD1A948DF3697940F3507E7B1C58375AF17C360A7B0
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -49,6 +49,15 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
             }
             self.relationDataEdited = false;
         });
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            if (self.domain.currentSelectedRecord.securityGroup) {
+                self.saveSecurityGroup(self.domain.currentSelectedRecord);
+            } else {
+                let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        } );
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.relationDataEdited) {
