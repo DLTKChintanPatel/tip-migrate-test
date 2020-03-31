@@ -257,6 +257,10 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     buildCustomDataElements() {
         let self = this;
+        //unknown why two sets are being made. This is a workaround for now.
+        if (document.getElementsByClassName("form-control input-md summernote")[0]) {
+            document.getElementsByClassName("form-control input-md summernote")[0].innerHTML = "";
+        }
         var fillElements = document.getElementsByClassName("customElement");
         for (var n = 0; n < fillElements.length; n++) {
             if (fillElements[n].id != 0) {
