@@ -1,4 +1,4 @@
-#C:/TipGit/webserver/TipQABase/TipQAWeb/src/main/webapp/WEB-INF/lang/language.properties_Updated.es_ES
+#C:/TipGit/webserver/TipQABase/TipQAWeb/src/main/webapp/WEB-INF/lang/language.properties_Updated.es
 #Mon Mar 30 13:02:19 CDT 2020
 REPORTED_BY_STATE=Reportada por Estado
 NEW_PROCESS_CODE=NUEVO - Proceso Código
