@@ -31,18 +31,6 @@ public final class PropertyUtil {
                 extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
             }
 
-//            File systemLanguageFileToLoad = new File(languageFilesDir + "language.properties."+extensionOfLanguageToUpload);
-//            FileInputStream fileInput = null;
-//            if(systemLanguageFileToLoad.isFile() && systemLanguageFileToLoad.exists() && systemLanguageFileToLoad.canRead()) {
-//                    fileInput = new FileInputStream(systemLanguageFileToLoad);
-//                    languageProperties = new Properties();
-//                    languageProperties.load(fileInput);
-//                    fileInput.close();
-//                    fileInput = null;
-//            } else {
-//                logger.error("We DO NOT have the permission to read the default language property file OR it does NOT exist");
-//            }
-
             File systemLanguageFileToLoad = new File(languageFilesDir + "language.properties."+extensionOfLanguageToUpload);
             if (!systemLanguageFileToLoad.isFile() || !systemLanguageFileToLoad.exists() || !systemLanguageFileToLoad.canRead()) {
                 logger.error("We DO NOT have the permission to read the language property file specified with extension :"+extensionOfLanguageToUpload);
