@@ -96,8 +96,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     @Autowired
     private DateUtils dateUtils;
     
-    public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
-        return super.processAgent(request);
+    public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
+        return super.processAgentOnce(request);
     }
     
     @Override

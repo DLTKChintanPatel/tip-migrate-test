@@ -1,4 +1,4 @@
-// LINT_TAG E2CFF44A363E6A8C36E5D69B6557148DBAFABA950FD06D71F3E529F4B597066D
+// LINT_TAG 1D0A932153858C92EB787CD2DB500F8FC70CC38CD71DA31A852E271236269048
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -192,9 +192,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     @Autowired
     private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
 
-    public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
+    public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
-        return super.processAgent(request);
+        return super.processAgentOnce(request);
     }
 
     private boolean isWorkOrderExist(String workOrder, String businessUnit) {

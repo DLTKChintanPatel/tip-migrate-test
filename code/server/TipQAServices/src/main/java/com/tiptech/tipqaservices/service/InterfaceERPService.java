@@ -1,4 +1,4 @@
-// LINT_TAG 70B4FD913A55F92128F8760A33726ECCF0719C74441A0354D6F6CF256B9658A
+// LINT_TAG F3CFC9041F6A3BA18F153A9DB81B03533B6D12588183C799FD70ECB9D2C6795C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,7 +67,7 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
 
-    public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
+    public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
 
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
@@ -91,6 +91,31 @@ public class InterfaceERPService extends BaseBackgroundService {
         } else {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     agentInfo.getAgentType() + " is already in RunOnce state. Previous one should be stopped before running again.");
+        }
+
+        return response;
+    }
+
+    public Boolean processScheduledAgent(AgentProcessRequestDTO request) throws Exception {
+        Boolean response = false;
+        AgentInfoDTO agentInfo = null;
+        try {
+            agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
+                    request.getMrpType(), request.getAgentType(), request.getInterfaceType());
+
+            response = processAgent(request, agentInfo);
+
+        } catch (Exception ex) {
+            logger.error("InterfaceERPService.processScheduledAgent Exception ", ex);
+            if (agentInfo != null) {
+                String stackTraceMessage = "";
+                stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(ex);
+                agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "Failed to process Agent " + agentInfo.getAgentType(), stackTraceMessage);
+            }
+
+        } finally {
+
         }
 
         return response;
@@ -237,7 +262,6 @@ public class InterfaceERPService extends BaseBackgroundService {
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
         Boolean response = false;
         GAgentStatus status = null;
-        //NOTE: This method can be invoked via runOnce or scheduler(from AgentScheduleExecutor)
 
         try {
 
@@ -272,10 +296,10 @@ public class InterfaceERPService extends BaseBackgroundService {
             if(agentInfo.getInterfaceType().contains("TOQA")) {
                 purgeInterfaceRecords(agentInfo);
             }
-            response = processAgent(agentInfo);
+            response = processSpecificAgent(agentInfo);
 
             if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
-                response = (interfaceToTipQaService.processAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE));
+                response = (interfaceToTipQaService.processSpecificAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE));
             }
 
         } catch (Exception e) {
@@ -310,7 +334,7 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
 
-    public Boolean processAgent(AgentInfoDTO agentInfo) throws Exception {
+    public Boolean processSpecificAgent(AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;
         long logId = 0L;
