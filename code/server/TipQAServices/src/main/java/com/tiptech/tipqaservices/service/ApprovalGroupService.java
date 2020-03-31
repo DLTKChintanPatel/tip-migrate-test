@@ -1,4 +1,4 @@
-// LINT_TAG 73298464A4DD5B651576C8F8C32A686EA95B7073C5DADD877581F97352D287B5
+// LINT_TAG B5235163A5DB13B8362C1A21680EB825813467B53B1F6C27C985776C6E5A15D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -226,6 +226,8 @@ public class ApprovalGroupService {
                 for(NcProgramToLogin ls : programList){
                     ncrLoginIds.add(ls.getLoginid());
                 }
+            } else if (programCode == null || isNullorEmpty(programCode.getProgramCode())) {
+                isValid = true;
             }
         }
         if(!isNullorEmpty(nonconform.getNcProject())){
@@ -235,9 +237,11 @@ public class ApprovalGroupService {
                 for(NcProLog ls : projectList){
                     ncrLoginIds.add(ls.getLoginid());
                 }
+            } else if (projectCode == null || isNullorEmpty(projectCode.getProject())) {
+                isValid = true;
             }
         }
-        if(ncrLoginIds.contains(loginId)){
+        if(ncrLoginIds.contains(loginId) || ncrLoginIds.size() == 0){
             isValid = true;
         }
         return isValid;
