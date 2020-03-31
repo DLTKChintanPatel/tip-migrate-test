@@ -1,4 +1,4 @@
-// LINT_TAG 8538A5D16875B52F87D04B1D2CE532E224B0D8A5CEC2130C6FBCC06AB0556763
+// LINT_TAG 1D1C82EE122D28F8529D6CD0D085E5128D481FFEA856DF7309366AE4616351B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2831,15 +2831,15 @@ public class ShopFloorService {
            
 
             List<GRouteOperationSteps> gRouteOperationStepsOldList =  workOrderOperationStepsDAO.getGRouteOperationStepsRecord(
-                    record.getRouteCode(), 
-                    record.getRouteNumber(), 
-                    record.getRouteRev(),
-                    record.getBusinessUnit(),
-                    record.getHostOrganization(),
-                    record.getPlanNumber(),
-                    record.getPlanRevision(),
-                    record.getMrpRouteRev(),
-                    record.getAlternate()); 
+                    gRouteCodeOld.getRouteCode(),
+                    gRouteCodeOld.getRouteNumber(),
+                    gRouteCodeOld.getRouteRev(),
+                    gRouteCodeOld.getBusinessUnit(),
+                    gRouteCodeOld.getHostOrganization(),
+                    gRouteCodeOld.getPlanNumber(),
+                    gRouteCodeOld.getPlanRevision(),
+                    gRouteCodeOld.getMrpRouteRev(),
+                    gRouteCodeOld.getAlternate());
             
             for(GRouteOperationSteps gRouteOperationStepsOld: gRouteOperationStepsOldList){
                 GRouteOperationSteps gRouteOperationStepsNew = new GRouteOperationSteps();
