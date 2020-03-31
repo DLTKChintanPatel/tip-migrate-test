@@ -1,4 +1,4 @@
-// LINT_TAG 4F26A939D97800A0AA030E3A68D54ECBFDC79F677CDE9D32FC010EB2125247D0
+// LINT_TAG A26D9D77049F3049D7F495F3FE1176432DB5FE26EF0014694C4C6C3CE8A1311B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -861,9 +861,7 @@ public class InterfaceToTipQaDataService {
         }
 
         List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList(srCategory, businessUnit, siteCode, vNumber);
-        List<SrQicWeights> qicWeights = srSetupDAO.getQicWeights(srCategory, businessUnit);
-
-        if(qicRanksList.isEmpty() && !qicWeights.isEmpty()) {
+        if (qicRanksList.isEmpty()) {
             SrQicRanks qicRanks = new SrQicRanks();
             qicRanks.setBusinessUnit(businessUnit);
             qicRanks.setSiteCode(siteCode);
@@ -872,8 +870,12 @@ public class InterfaceToTipQaDataService {
             qicRanks.setRank(100);
             qicRanks.setAttachmentGrp(0);
             qicRanks.setRevision(qicRanks.getRevision() + 1);
+
+            List<SrQicWeights> qicWeights = srSetupDAO.getQicWeights(srCategory, businessUnit);
+            if (!qicWeights.isEmpty()) {
                 qicRanks.setQicCode(qicWeights.get(0).getQicCode());
                 qicRanks.setQicWeight(qicWeights.get(0).getQicWeight());
+            }
 
             qicRanksDAO.saveSrQICRanksRecord(qicRanks);
         }
