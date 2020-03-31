@@ -1,4 +1,4 @@
-// LINT_TAG C5CC6D85E14CBAA6F22BBA2D2E789D885FFD547F77957E0C9201908AB7C9E151
+// LINT_TAG 68E34DFC350648062A732F84CF83559B8D57692C5A80A7BF37EE2A53762EA21D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -326,19 +326,20 @@ public class InterfaceERPService extends BaseBackgroundService {
         return response;
     }
 
-    private void updateConnectionIfNecessary(AgentInfoDTO agentInfo) {
+    private void updateConnectionIfNecessary(AgentInfoDTO agentInfo) throws Exception{
         InterfaceProfileToBuDTO mappedProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
 
         if (agentInfo.getMrpDateRevised().after(mappedProfile.getDateRevised())) {
             //interface profile has been updated since last connection settings
             // needs to create new connection
             try {
-                //todo bad design, calling parent method through child
+                //todo bad design, calling parent method through child, needs to refactor it
                 interfaceOracleToTipQaDAO.getEBSConnection(EnumTypes.MRP_TYPE.getType(agentInfo.getMrpType()), true);
 
             } catch (Exception ex) {
-                //todo proper error
-                logger.error(ex);
+                logger.error("InterfaceERPService.updateConnectionIfNecessary Exception ", ex);
+                agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Failed to Create connection using latest connection configuration");
             }
         }
         return;
