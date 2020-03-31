@@ -1,4 +1,4 @@
-// LINT_TAG C09FF339DCD73B603AE2A6FFF701F5B50D49F221025F68649AEF8CD0546B766D
+// LINT_TAG 6F45A31001793CF5E491EFD6F917BEADD1C09A078F6B8D5D05675BA048CAD849
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -537,7 +537,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenisViewOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridCaCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -555,7 +555,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                                     self.domain.caCodeDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenisViewOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridCaCodeFindForm(${options.rowIndex})">`;
@@ -577,7 +577,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -591,7 +591,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                                     self.domain.caCodeDataEdited = true;
                                 }
                             }).appendTo(cellElement);
-                        if (options.data.businessUnit == self.userData.businessUnit ) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right cell-findform-edit" 
                             style="pointer-events: auto;cursor: pointer;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;

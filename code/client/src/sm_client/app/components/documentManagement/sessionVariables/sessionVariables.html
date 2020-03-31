@@ -6,7 +6,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12 col-md-12" style="padding-left: 0;">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.canEdit" ng-model="vm.sessionVar.enable">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].ENABLE_SESSION_VARIABLES}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}" ng-mouseenter="vm.openHelpInfo('Enable_Session_Variables', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENABLE_SESSION_VARIABLES}}</label>
                         </div>
                     </div>
                 </fieldset><br>
@@ -14,7 +14,7 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WHEN_CRATING_A_DOCUMENT}}">{{vm.vari[0].WHEN_CRATING_A_DOCUMENT}}</legend>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-9 col-md-9 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_TYPE_SELECT }}">{{vm.vari[0].DM_TYPE_SELECT}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_TYPE_SELECT }}" ng-mouseenter="vm.openHelpInfo('DM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_TYPE_SELECT}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
                             <input type="text" ng-disabled="!vm.canEdit" class="form-control" ng-model="vm.sessionVar.dmType" name="none" autocomplete="off">
@@ -35,7 +35,7 @@
                     </div> -->
                     <div class="row margin-btn-rows">
                         <div class="col-sm-9 col-md-9 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}" ng-mouseenter="vm.openHelpInfo('Set_Initial_DM_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO}}</label>
                             <input type="checkbox" ng-disabled="!vm.canEdit" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.sessionVar.enableRev">
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
@@ -44,7 +44,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12 col-md-12 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE }}">{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE }}" ng-mouseenter="vm.openHelpInfo('Set_Initial_DM_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE}}</label>
                         </div>
                         <!-- <div class="col-sm-3 col-md-3" style="padding-left: 0;">
                             {{vm.vari[0].LABEL_FOR_SESSION}}

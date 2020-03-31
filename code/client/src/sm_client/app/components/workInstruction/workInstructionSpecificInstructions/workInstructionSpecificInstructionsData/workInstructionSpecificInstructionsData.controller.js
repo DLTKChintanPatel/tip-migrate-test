@@ -121,7 +121,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 self.springlogout();
             }
         } );
-        $("#workInstructionSpecificInstructions").addClass("active");
+        //$("#workInstructionSpecificInstructions").addClass("active");
     }
 
     getSummerNoteConfig() {
@@ -169,8 +169,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             });
         };
         editorConfig.bindingOptions = {
-            "value":    'vm.domain.workInstructions.specificInstructionsHeaderText',
-            "disabled": '!vm.canEditOrDeleteSpecificInstruction()'
+            //"value":    'vm.domain.workInstructions.specificInstructionsHeaderText',
+            "disabled": 'false'
         };
         return editorConfig;
     }
@@ -257,6 +257,10 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     buildCustomDataElements() {
         let self = this;
+        //unknown why two sets are being made. This is a workaround for now.
+        if (document.getElementsByClassName("form-control input-md summernote")[0]) {
+            document.getElementsByClassName("form-control input-md summernote")[0].innerHTML = "";
+        }
         var fillElements = document.getElementsByClassName("customElement");
         for (var n = 0; n < fillElements.length; n++) {
             if (fillElements[n].id != 0) {
