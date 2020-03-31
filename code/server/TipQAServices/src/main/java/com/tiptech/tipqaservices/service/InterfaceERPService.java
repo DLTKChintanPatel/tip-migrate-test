@@ -133,6 +133,8 @@ public class InterfaceERPService extends BaseBackgroundService {
             return true;
         }
 
+        updateConnectionIfNecessary(agentInfo);
+
         // 3 time while loop, how to determine connection is not available, and how to reconnect
         int reConnectTry = 0;
         boolean canOpen = false;
@@ -268,8 +270,6 @@ public class InterfaceERPService extends BaseBackgroundService {
         GAgentStatus status = null;
 
         try {
-
-            updateConnectionIfNecessary(agentInfo);
 
             boolean canOpenHostConnection = tryToConnectHost(agentInfo);
             if (!canOpenHostConnection) {
