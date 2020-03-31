@@ -30,19 +30,37 @@ public final class PropertyUtil {
             if(extensionOfLanguageToUpload == null || extensionOfLanguageToUpload.trim().length()<=0) {
                 extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
             }
-            
+
+//            File systemLanguageFileToLoad = new File(languageFilesDir + "language.properties."+extensionOfLanguageToUpload);
+//            FileInputStream fileInput = null;
+//            if(systemLanguageFileToLoad.isFile() && systemLanguageFileToLoad.exists() && systemLanguageFileToLoad.canRead()) {
+//                    fileInput = new FileInputStream(systemLanguageFileToLoad);
+//                    languageProperties = new Properties();
+//                    languageProperties.load(fileInput);
+//                    fileInput.close();
+//                    fileInput = null;
+//            } else {
+//                logger.error("We DO NOT have the permission to read the default language property file OR it does NOT exist");
+//            }
+
             File systemLanguageFileToLoad = new File(languageFilesDir + "language.properties."+extensionOfLanguageToUpload);
+            if (!systemLanguageFileToLoad.isFile() || !systemLanguageFileToLoad.exists() || !systemLanguageFileToLoad.canRead()) {
+                logger.error("We DO NOT have the permission to read the language property file specified with extension :"+extensionOfLanguageToUpload);
+                extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
+                systemLanguageFileToLoad = new File(languageFilesDir + "language.properties."+extensionOfLanguageToUpload);
+            }
             FileInputStream fileInput = null;
             if(systemLanguageFileToLoad.isFile() && systemLanguageFileToLoad.exists() && systemLanguageFileToLoad.canRead()) {
-                    fileInput = new FileInputStream(systemLanguageFileToLoad);
-                    languageProperties = new Properties();
-                    languageProperties.load(fileInput);
-                    fileInput.close();
-                    fileInput = null;
+                fileInput = new FileInputStream(systemLanguageFileToLoad);
+                languageProperties = new Properties();
+                languageProperties.load(fileInput);
+                fileInput.close();
+                fileInput = null;
             } else {
                 logger.error("We DO NOT have the permission to read the default language property file OR it does NOT exist");
             }
-            
+
+
             File customLanguageFileToLoad = new File(languageFilesDir + "custom" + File.separator + "language.properties."+extensionOfLanguageToUpload);
             if(customLanguageFileToLoad.isFile() && customLanguageFileToLoad.exists() && customLanguageFileToLoad.canRead()) {
                 fileInput = new FileInputStream(customLanguageFileToLoad);
