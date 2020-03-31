@@ -1,4 +1,4 @@
-// LINT_TAG D44A2B5ECC3AE1D4ACEF91A9470D0D82829CE98968F9B52AAFD72E3F0C712F50
+// LINT_TAG 78E4C7BB9C7410E1C6C20D58DD8D19B8CBAD31D59AF3DAE2081A0709495525E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,8 +13,6 @@ import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -25,13 +23,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author SriHarsha
  */
 @Repository("GtTstStationDAO")
 @Transactional
-public class GtTstStationDAO extends BaseDAO{
+public class GtTstStationDAO extends BaseDAO {
+
     @Autowired
     private SessionFactory sessionFactory;
 
