@@ -1,4 +1,4 @@
-// LINT_TAG 3A2948B4BC010F1BC736FB229795B5DD1D06941C34637BE466A61033F4A0C388
+// LINT_TAG 3F631E3997321083F0874B1E051C70A75F5C3DAF24133D17B3503800DEA8625A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -337,7 +337,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             // needs to create new connection
             try {
                 GInterfaceProfile fetched = interfaceDAO.getInterfaceProfileByMrp(agentInfo.getBusinessUnit(),
-                        EnumTypes.MRP_TYPE.getType(agentInfo.getMrpType()), EnumTypes.MRP_VERSION.valueOf(agentInfo.getMrpVersion()));
+                        EnumTypes.MRP_TYPE.getType(agentInfo.getMrpType()), agentInfo.getMrpVersion());
                 InterfaceProfileToBuDTO updatedProfile = new InterfaceProfileToBuDTO();
                 BeanUtils.copyProperties(fetched, updatedProfile);
                 updatedProfile.setBusinessUnit(agentInfo.getBusinessUnit());

@@ -1,4 +1,4 @@
-// LINT_TAG 2BBA96B6C2CA0A832B6AB471669C369CB2C17208557CE620D24A275114BBF2D5
+// LINT_TAG 7EA3B29674921B09F22C274158C0D69AB56353A0D9D352090AC58A9CFCD63C44
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -144,6 +144,36 @@ public class InterfaceDAO {
         query.setParameter("mrpType", mrpType.getValue());
         if(mrpVersion != null) {
             query.setParameter("mrpVersion", mrpVersion.getValue());
+        }
+        List<Object> resultList = query.list();
+        InterfaceProfileToBuDTO response = null;
+        if (resultList != null && !resultList.isEmpty()) {
+            Object queryResult = resultList.get(0);
+
+            if (!Objects.isNull(queryResult)) {
+                response = new InterfaceProfileToBuDTO((Object[]) queryResult);
+            }
+        }
+        return response;
+    }
+
+    public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, String mrpVersion) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("select B.BUSINESS_UNIT, P.* ");
+        sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
+        sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
+        sql.append("  and B.BUSINESS_UNIT = :businessUnit");
+        sql.append("  and P.MRP_TYPE = :mrpType");
+        if(mrpVersion != null) {
+            sql.append("  and P.MRP_VERSION = :mrpVersion");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("mrpType", mrpType.getValue());
+        if(mrpVersion != null) {
+            query.setParameter("mrpVersion", mrpVersion);
         }
         List<Object> resultList = query.list();
         InterfaceProfileToBuDTO response = null;
