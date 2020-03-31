@@ -1,4 +1,4 @@
-// LINT_TAG F3CFC9041F6A3BA18F153A9DB81B03533B6D12588183C799FD70ECB9D2C6795C
+// LINT_TAG 6146CE5576D9509078FD6AAB06291E3C6E942008D9F3C1A2471C56245E3E33C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,7 +149,7 @@ public class InterfaceERPService extends BaseBackgroundService {
 
         if (!canOpen) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Cant not Connect to host database. Tried 3 times");
+                    "Can not Connect to host database. Tried 3 times");
         }
 
         return canOpen;
@@ -264,13 +264,12 @@ public class InterfaceERPService extends BaseBackgroundService {
         GAgentStatus status = null;
 
         try {
+            status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
 
             boolean canOpenHostConnection = tryToConnectHost(agentInfo);
             if (!canOpenHostConnection) {
                 return false;
             }
-
-            status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
 
             if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) ||
                     EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
@@ -309,7 +308,10 @@ public class InterfaceERPService extends BaseBackgroundService {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Failed to process Agent " + agentInfo.getAgentType(), stackTraceMessage);
         } finally {
-            if (status != null && EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus())) {
+            if (status != null &&
+                    ( EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) 
+                            || EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus()))
+            ) {
                 String scheduleType = AgentUtil.getScheduleType(agentInfo);
                 String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
                 status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate()));
