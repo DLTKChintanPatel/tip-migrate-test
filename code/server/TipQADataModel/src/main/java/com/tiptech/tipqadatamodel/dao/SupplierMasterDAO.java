@@ -1,4 +1,4 @@
-// LINT_TAG B10F0479D9FED50C0A0020BC0E320A20AAC374860AE002DB40C4FAA62BF294FE
+// LINT_TAG 7A0F5FFAB69F766248A502AD87927D01DB330FD2E953EF625DD7E4E88DCD6AD8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -270,6 +270,15 @@ public class SupplierMasterDAO {
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");
         sql.append("OUTER APPLY \n");
+        sql.append("(SELECT \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append("SR_INNER.SUPPLIER_STATUS AS SUPPLIER_STATUS, \n");
+            sql.append("SR_INNER.NEW_STATUS AS NEW_STATUS \n");
+        }else{
+            sql.append("ISNULL(MIN(SR_INNER.SUPPLIER_STATUS), G_VENDOR.SUPPLIER_STATUS) AS SUPPLIER_STATUS, \n");
+            sql.append("ISNULL(MIN(SR_INNER.NEW_STATUS), G_VENDOR.V_STATUS) AS NEW_STATUS \n");
+        }
+        sql.append("FROM \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sql.append("(SELECT \n");
         }else{
@@ -286,7 +295,23 @@ public class SupplierMasterDAO {
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sql.append("AND ROWNUM <= 1 \n ");
         }
-        sql.append("ORDER BY SC.C_DATETIME DESC) SR_STAT \n");
+        sql.append("ORDER BY SC.C_DATETIME DESC) SR_INNER \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("UNION ALL \n");
+            sql.append("SELECT \n");
+            sql.append("G_VENDOR.SUPPLIER_STATUS AS SUPPLIER_STATUS, \n");
+            sql.append("G_VENDOR.V_STATUS AS NEW_STATUS \n");
+            sql.append("FROM dual \n");
+            sql.append("WHERE NOT EXISTS (SELECT * \n");
+            sql.append("FROM SR_STAT_CHANGE SC \n");
+            sql.append("WHERE SC.V_NUMBER = G_VENDOR.V_NUMBER \n");
+            if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
+                sql.append("AND SC.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+            }
+            sql.append("AND SC.BUSINESS_UNIT IN ( :buList ) \n");
+            sql.append("AND ROWNUM <= 1) \n ");
+        }
+        sql.append(") SR_STAT \n");
 
         if (qOptions.getJoins() != null) {
             for (String join : qOptions.getJoins()) {
