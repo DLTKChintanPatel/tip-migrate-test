@@ -247,6 +247,12 @@ class AmSpecificCriteriaController extends ComponentController {
                     angular.element( "#amSpecificCriteriaParentWarningModal" ).modal( "show" );
                     return;
                 }
+                if ( !this.domain.headerData.auditType && !this.domain.headerData.partNumber && !this.domain.headerData.supplier && !this.domain.headerData.location) {
+                    this.warningMessage = this.vari[0].INVALID_CRITERIA_HEADER;
+                    angular.element( "#amSpecificCriteriaParentWarningModal" ).modal( "show" );
+                    return;
+                }
+
                 // else if ( this.checkIfHeaderValuesEmpty() ) {
                 //     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
                 //     angular.element( "#amSpecificCriteriaYesNoParentWarningModal" ).modal( "show" );
