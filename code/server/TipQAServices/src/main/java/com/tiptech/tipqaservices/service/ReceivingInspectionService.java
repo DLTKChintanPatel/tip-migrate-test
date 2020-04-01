@@ -6897,6 +6897,16 @@ public class ReceivingInspectionService {
                         if("T".equals(riSetup.getSkipactive())) {
                             RiRecord riRecord = receivingDAO.getRiRecord(req.getBusinessUnit(), 0, receiverNumber);
                             RiMaster riMaster = getRiMaster(riRecord, riSetup, riRecord.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode(), "S");
+
+                            //Check for FAI
+                            boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
+                            if(isFaiRequired) {
+                                notAutomatedReceivers.put(riRecord.getReceiverNum(), "RECEIPT_QUALIFIES_FOR_FAI");
+                            }
+                            if(isFaiRequired) {
+                                continue;
+                            }
+
                             if (riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster != null && "T".equals(riMaster.getUseAsSkipLot()) && riMaster.getQualLotsReq() != null && riMaster.getQualLotsReq() > -1) {
                                 Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;
                                 Long lotsSkipped = riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0;
@@ -6911,6 +6921,8 @@ public class ReceivingInspectionService {
                                         riMaster.setLastSkipSn(riRecord.getRisn());
                                         riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
                                     }
+                                } else {
+                                    notAutomatedReceivers.put(riRecord.getReceiverNum(), "SKIP_LOT_NOT_ELIGIBLE");
                                 }
                             } else {
                                 notAutomatedReceivers.put(riRecord.getReceiverNum(), "SKIP_LOT_NOT_ELIGIBLE");
