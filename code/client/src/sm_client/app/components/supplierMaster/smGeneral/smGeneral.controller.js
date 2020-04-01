@@ -1,4 +1,4 @@
-// LINT_TAG 69272EE53505525DD0BCE8A6C63CBA3C8F8ED2352701D49D27722F2737A9F5D
+// LINT_TAG 24027AFA55868A7932BA43B01409154993711E3BEFDE798699846BF0A31E7092
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -1106,7 +1106,15 @@ class SmGeneralController extends SupplierMasterController {
         $log.info("assignDataTosmRecord");
         this.smRecord.supplier = data.data.vnumber;
         this.smRecord.supplierName = data.data.vname;
-        this.smRecord.mrp_Status = this.domain.currentSupplier != null ? this.domain.currentSupplier.mrp_Status : data.data.mrp_Status;
+
+        if (this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' && this.domain.currentSupplier) {
+            this.smRecord.mrp_Status = this.domain.currentSupplier.mrp_Status;
+            this.smRecord.supplierStatus = this.domain.currentSupplier.supplierStatus;
+        } else {
+            this.smRecord.mrp_Status = data.data.vstatus;
+            this.smRecord.supplierStatus = data.data.supplierStatus;
+        }
+
         this.smRecord.parentSupplierID = data.data.parentVNumber;
         this.smRecord.poYearToDate = data.data.poYrToDateAmt;
         this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
@@ -1119,7 +1127,6 @@ class SmGeneralController extends SupplierMasterController {
         this.smRecord.fromHost = data.data.fromHost;
         this.smRecord.vstatus = data.data.vstatus;
         this.smRecord.rstatus = data.data.rstatus;
-        this.smRecord.supplierStatus = this.domain.currentSupplier != null ? this.domain.currentSupplier.supplierStatus : data.data.supplierStatus;
         this.smRecord.businessUnit = data.data.businessUnit;
         this.smRecord.isSupplierSubtier = data.data.isVendorSubtier;
 
