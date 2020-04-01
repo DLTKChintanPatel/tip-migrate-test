@@ -186,6 +186,16 @@
         <property name="partPlanner" type="string">
             <column length="12" name="PART_PLANNER"/>
         </property>
+        <property name="dateAssessed" type="timestamp">
+            <column length="7" name="DATE_ASSESSED">
+                <comment>Date Assessed: The last Date when Skill / Training needs were assessed.</comment>
+            </column>
+        </property>
+        <property name="nextAssessmentDate" type="timestamp">
+            <column length="7" name="NEXT_ASSESSMENT_DATE">
+                <comment>Next Assessment Date: The next projected Date to reassess Skill / Training needs for the individual.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
