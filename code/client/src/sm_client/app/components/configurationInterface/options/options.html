@@ -533,6 +533,25 @@
                         </div>
                     </div>
                 </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vm.vari[0].PO_LINE_TYPE}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label
+                            ng-attr-title="{{vm.vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}">
+                            {{vm.vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}
+                            </label>
+                            <input
+                                class="form-control" 
+                                type="text"
+                                ng-attr-title="{{vm.vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}"
+                                ng-model="vm.interfaceAgentOptionsData.POLineTypes"
+                                ng-disabled="vm.screenIsViewOnly"
+                                ng-change="vm.valueChanged()"
+                            />
+                        </div>
+                    </div>
+                </fieldset>
             </div>
             <!-- <div ng-if="vm.queryData.agentType == 'Manufacturing'">
                 <fieldset class="scheduler-border">

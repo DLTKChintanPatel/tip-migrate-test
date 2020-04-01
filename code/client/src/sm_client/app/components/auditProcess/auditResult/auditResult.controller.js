@@ -1,4 +1,4 @@
-// LINT_TAG 8C977EEBBFE709BC62116858E72127030EE97FC9885ED6B80B1D4CE1A6566E04
+// LINT_TAG C5ACA6BCC80068B6C8CE83BD24567ACBF7778DE1C225CDD7B7F4D5A80A6CC74D
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1175,7 +1175,7 @@ class AuditResultController extends AuditProcessController {
             this.uiDataSource.instMtsn = rowData.instMtsn;
             //If criteria is from MBU then load attachment from MBU
             this.instructionAttachSettings.businessUnit = rowData.amResult.origBusinessUnit;
-            this.instructionAttachSettings.attachmentGrp = rowData.attachmentGrp;
+            this.instructionAttachSettings.attachmentGrp = rowData.amResult.instAttachmentGrp;
             this.resultAttachSettings.attachmentGrp = rowData.amResult.resultAttachmentGrp;
             this.getCriteriaSectionMemoText(rowData);
             this.uiDataSource.resultMtsn = rowData.amResult.resultMtsn;
