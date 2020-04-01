@@ -1,4 +1,4 @@
-// LINT_TAG 61017D94691D62712B42E401A358A26B9D352CB08BA63DA01294AC382694ECAE
+// LINT_TAG 4D7A0F45BDE48152E28BE446DC13ABB6AAAEA3C0525DA7F034AE81B48DAD4381
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2466,8 +2466,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     workOrderModified() {
-        if (!this.dataLoading) {
-            this.dataModified();
+        if (!this.dataLoading && !this.getIsStatusViewOnly()) {
             if (this.ncRecord.workOrder) {
                 let params = {
                     "workOrder":    this.ncRecord.workOrder,
@@ -2488,9 +2487,9 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncRecord.ncPn = workOrder.partNumber;
                         setTimeout(() => {
                             this.dataLoading = false;
+                            this.dataModified();
                         }, 600);
                         this.loadPartNumberDetails(workOrder.partNumber);
-                        this.dataModified();
                         this.dataService.changeWorkOrderStatusToWIPIfRel(params).then(response => {
                             if (!response.message) {
                                 if (this.workOrder.workOrderStatus == 'REL') {
@@ -2648,6 +2647,7 @@ class NcIdentificationController extends NonconformanceController {
             "ngClickEventName":        "openWorkOrderFindForm",
             "ngClickEvent2Name":       "openAssociatedWorkOrdersForm",
             "ngBlurEventName":         "workOrderModified",
+            "ngChangeEventName":       "dataModified",
             "maxlength":               50,
             "isAddButtonEnable":       false,
             "isLockIconVisible":       false,

@@ -1,4 +1,4 @@
-// LINT_TAG 1FFF439550487D8EC523A701AB328A893290B9F41FE40265C0422D79269471DD
+// LINT_TAG EE1A48417FC0F2F3A691100F91EE05DBE0E621C621115CC79492EA02A7F2FE0
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -135,7 +135,8 @@ class OperationCodeDetailsController extends OperationCodeController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "useDmTemplate":       true
+            "useDmTemplate":       true,
+            "excludeDocRev":       true
         };
 
         this.isNew = false;

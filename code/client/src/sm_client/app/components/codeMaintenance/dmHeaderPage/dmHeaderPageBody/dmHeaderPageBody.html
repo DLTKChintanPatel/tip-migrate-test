@@ -11,7 +11,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_TITLE}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Body_Group_Box', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_DOCUMENT_TITLE}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                              ng-change="vm.dataModified()"
                                              ng-model="vm.domain.currentSelectedRecord.showTitle"></div>
@@ -21,7 +21,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_TYPE}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Body_Group_Box', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_DOCUMENT_TYPE}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                              ng-change="vm.dataModified()"
                                              ng-model="vm.domain.currentSelectedRecord.showType"></div>
@@ -31,7 +31,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_REVISION}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Body_Group_Box', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_DOCUMENT_REVISION}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                              ng-change="vm.dataModified()"
                                              ng-model="vm.domain.currentSelectedRecord.showRevision"></div>
@@ -41,7 +41,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_CATEGORY}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Body_Group_Box', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_DOCUMENT_CATEGORY}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                              ng-change="vm.dataModified()"
                                              ng-model="vm.domain.currentSelectedRecord.showCategory"></div>
@@ -51,7 +51,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_DEPARTMENT}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Body_Group_Box', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_DOCUMENT_DEPARTMENT}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                              ng-change="vm.dataModified()"
                                              ng-model="vm.domain.currentSelectedRecord.showDepartment"></div>
@@ -61,7 +61,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_CHECK_OUTIN_DETAILS}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Body_Group_Box', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_CHECK_OUTIN_DETAILS}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                              ng-change="vm.dataModified()"
                                              ng-model="vm.domain.currentSelectedRecord.showChkoutinDetails"></div>
@@ -75,7 +75,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_AUTHOR}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Body_Group_Box', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_DOCUMENT_AUTHOR}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                              ng-change="vm.dataModified()"
                                              ng-model="vm.domain.currentSelectedRecord.showAuthor"></div>
@@ -85,7 +85,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_OWNER}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Body_Group_Box', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_DOCUMENT_OWNER}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                              ng-change="vm.dataModified()"
                                              ng-model="vm.domain.currentSelectedRecord.showOwner"></div>
@@ -95,7 +95,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_PROJECT}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Body_Group_Box', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_DOCUMENT_PROJECT}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                              ng-change="vm.dataModified()"
                                              ng-model="vm.domain.currentSelectedRecord.showProject"></div>
@@ -105,7 +105,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DATE_RELEASED}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Body_Group_Box', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_DATE_RELEASED}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                              ng-change="vm.dataModified()"
                                              ng-model="vm.domain.currentSelectedRecord.showDateReleased"></div>
@@ -115,7 +115,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DM_REVISION}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Body_Group_Box', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_DM_REVISION}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                              ng-change="vm.dataModified()"
                                              ng-model="vm.domain.currentSelectedRecord.showDmRevision"></div>
@@ -133,7 +133,7 @@
                     <div class="row">
                         <div class="col-lg-6 col-md-10 col-sm-12">
                             <div>
-                                <label>{{vm.vari[0].SHOW_DOCUMENT_APPROVALS}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Body_Group_Box', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_DOCUMENT_APPROVALS}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                      ng-change="vm.dataModified()"
                                      ng-model="vm.domain.currentSelectedRecord.showApprovals"></div>
@@ -170,7 +170,7 @@
                         <legend class="scheduler-border">{{vm.vari[0].REPORT_FOOTER}}</legend>
                         <div class="row">
                             <div class="col-sm-2 text-right">
-                                <label>{{vm.vari[0].SHOW_FOOTER}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Show_Footer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_FOOTER}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                      ng-change="vm.dataModified()"
                                      ng-model="vm.domain.currentSelectedRecord.addPageFooter"></div>
