@@ -1,4 +1,4 @@
-// LINT_TAG 6E98DF53CE0F7B11A435084020886002C7901E89BE0CD3D4BE37CFFADBDE77EB
+// LINT_TAG 9998F4AAF6F4B127C3DEDC33DA6E463C700D2EE30CBCBFB9E055F534074E051D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -842,11 +842,6 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.scope.letterHighest = this.getHighestNCLine().ncLetter;
                 this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
                 this.getAllocatedBasedOnLetter();
-            } else {
-                //Create one if no letter exist
-                this.scope.currentNumber = -1;
-                this.creatingNC = true;
-                this.clickAdd();
             }
         }
         // this.formatDate();
@@ -2598,6 +2593,16 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                 }
                 this.enableDisableFields();
+
+                //Auto add letter if not letter exist and user has permission to create a letter
+                if ( this.objectIsEmpty( this.ncLineItem ) ) {
+                    //Create one if no letter exist
+                    this.scope.currentNumber = -1;
+                    if (this.canEditThisStatus && this.ncRecord && this.ncRecord.ncStatus != 'VD') {
+                        this.creatingNC = true;
+                        this.clickAdd();
+                    }
+                }
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
