@@ -1,4 +1,4 @@
-// LINT_TAG CB2C1E5F85AA0F16EAFA48790E30F1554EF374C1EA5F028E34DF5C79108B1AD4
+// LINT_TAG 6233D6C5EFD41B9EACDE92FA7AC14510F07AE46CDFDB62E451AEA77D251F6BB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1404,7 +1404,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
     }
 
     public List<Object[]> getHostReceivers(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
-                                           String viewName, Date lastRan) {
+                                           String viewName, Date lastRan, Date startDate, String[] poLineTypes) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT RECPT_HDR_TIME_STAMP, " +
                 "RECPT_LN_TIME_STAMP, " +
@@ -1456,12 +1456,18 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                 "ORG_ID from ");
         sql.append(viewName);
         sql.append(" WHERE 1 = 1  ");
+        if(poLineTypes != null && poLineTypes.length > 0 && !"".equals(poLineTypes[0])) {
+            sql.append(" AND PO_LINE_TYPE IN (:poLineTypes) ");
+        }
         addHostOrganizationFilter(agentOptions, sql);
         addWareHouseFilter(agentOptions, sql);
         if(!isNull(lastRan)) {
             sql.append(" AND (RECPT_HDR_TIME_STAMP > :lastRan  " +
                     "OR RECPT_LN_TIME_STAMP > :lastRan" +
                     " OR PO_LN_TIME_STAMP > :lastRan ) ");
+        }
+        if(!isNull(startDate)) {
+            sql.append(" AND DATE_REC >= :receiptStartDate ");
         }
 
         Session session = null;
@@ -1471,9 +1477,17 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             SQLQuery query = session.createSQLQuery(sql.toString());
             addHostOrganizationQueryParamValue(agentOptions, query);
             setWareHouseFilterParameter(agentOptions, query);
+
             if (!isNull(lastRan)) {
                 String lastRanString = lastRunDateFormat.format(lastRan);
                 query.setParameter("lastRan", lastRanString);
+            }
+            if(!isNull(startDate)) {
+                String startDateStr = lastRunDateFormat.format(startDate);
+                query.setParameter("receiptStartDate", startDateStr);
+            }
+            if(poLineTypes != null && poLineTypes.length > 0  && !"".equals(poLineTypes[0])) {
+                query.setParameterList("poLineTypes", poLineTypes);
             }
             hostReceivers = query.list();
         } finally {

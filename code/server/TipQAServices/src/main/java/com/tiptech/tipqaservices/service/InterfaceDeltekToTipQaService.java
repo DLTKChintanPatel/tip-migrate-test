@@ -1,4 +1,4 @@
-// LINT_TAG D39C9BEEA334ADC0A030017508F28ABF86B766B17DD58F3D0D909862F8E487DE
+// LINT_TAG 61CA89B3CBB9FECA01CA577723DBB56457EFE918191CF372E10CA62B4E4D1F5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2802,18 +2802,21 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
            Date lastRan = hostDateObj.getDateModified();
            String startDateStr = agentOptions.startDate;
-           if(!StringHelper.isNullorEmpty(startDateStr)) {
-               SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
-               Date startDate = dateFormatter.parse(startDateStr);
-               if(lastRan == null || startDate.after(lastRan)) {
-                   lastRan = startDate;
-               }
-           }
+
 
            Date hostRecordDate = null;
            Date currentDate = null;
            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-           if (!isNull(sessionFactoryDel)) {
+            Date startDate = null;
+            if(!StringHelper.isNullorEmpty(startDateStr)) {
+                SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
+                startDate = dateFormatter.parse(startDateStr);
+            }
+            String[] poLineTypes = null;
+            if(!StringHelper.isNullorEmpty(agentOptions.pOLineTypes)) {
+                poLineTypes = agentOptions.pOLineTypes.split(";");
+            }
+            if (!isNull(sessionFactoryDel)) {
                try {
                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
                    Boolean subAgentViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, subAgentViewName, agentInfo);
@@ -2825,8 +2828,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                    if (!subAgentViewPresent) {
                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Serial Num View: " + subAgentViewName + " is missing", logs);
                    }
+
                    List<Object[]> hostReceivers = interfaceDeltekToTipQaDAO.getHostReceivers(sessionFactoryDel, agentOptions,
-                           viewName, lastRan);
+                           viewName, lastRan, startDate, poLineTypes);
                    if (lastRan == null) {
                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
                    }
