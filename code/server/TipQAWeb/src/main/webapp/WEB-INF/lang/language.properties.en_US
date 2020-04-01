@@ -9821,3 +9821,5 @@ ENTER_PN_ASL_STATUS = Please enter a PN ASL Status before continuing.
 PO_LINE_TYPE = Po Line Type
 
 #Translated before this line, Mon Mar 30 13:02:19 CDT 2020
+
+PART_SUPPLIER_STATUS = Part Supplier Status
