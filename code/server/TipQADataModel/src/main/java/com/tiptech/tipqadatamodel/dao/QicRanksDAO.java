@@ -1,4 +1,4 @@
-// LINT_TAG 38431CE0F12A3CD9BE72886B22A132289615E3AFBFABFB0790AEE4D62C1E9A59
+// LINT_TAG 53F0547E91BDB75B4FC3C3B0E4940892805763943DE488DDEE50A9480230FF75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -154,9 +154,9 @@ public class QicRanksDAO extends BaseDAO{
         return true;
     }
     
-    public Boolean addQicOnCategoryUpdate(String supplierNumber, String srCategory, String qicCode, String businessUnit, long qicWeight, String siteCode, long attachmentGrp){
-        String sql = "INSERT INTO SR_QIC_RANKS (SUPPLIER_NUMBER, QIC_CODE, QIC_WEIGHT, QIC_RANK, BUSINESS_UNIT, SR_CATEGORY, SITE_CODE, ATTACHMENT_GRP) \n"+
-                    "values (:supplierNumber, :qicCode, :qicWeight, :qicRank, :businessUnit, :srCategory, :siteCode, :attachmentGrp)";
+    public Boolean addQicOnCategoryUpdate(String supplierNumber, String srCategory, String qicCode, String businessUnit, long qicWeight, String siteCode, long attachmentGrp, long revision){
+        String sql = "INSERT INTO SR_QIC_RANKS (SUPPLIER_NUMBER, QIC_CODE, QIC_WEIGHT, QIC_RANK, BUSINESS_UNIT, SR_CATEGORY, SITE_CODE, ATTACHMENT_GRP, REVISION) \n"+
+                    "values (:supplierNumber, :qicCode, :qicWeight, :qicRank, :businessUnit, :srCategory, :siteCode, :attachmentGrp, :revision)";
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql);
         query.setParameter("supplierNumber", supplierNumber);
@@ -167,6 +167,7 @@ public class QicRanksDAO extends BaseDAO{
         query.setParameter("qicWeight", qicWeight);
         query.setParameter("siteCode", siteCode);
         query.setParameter("attachmentGrp", attachmentGrp);
+        query.setParameter("revision", revision);
         query.executeUpdate();
         return true;
     }
@@ -183,9 +184,9 @@ public class QicRanksDAO extends BaseDAO{
         query.executeUpdate();
     }
     
-    public void addQicOnCategoryUpdate(Session session, String supplierNumber, String srCategory, String qicCode, String businessUnit, long qicWeight, String siteCode, long rank, long attachmentGrp){
-        String sql = "INSERT INTO SR_QIC_RANKS (SUPPLIER_NUMBER, QIC_CODE, QIC_WEIGHT, QIC_RANK, BUSINESS_UNIT, SR_CATEGORY, SITE_CODE, ATTACHMENT_GRP) \n"+
-                    "values (:supplierNumber, :qicCode, :qicWeight, :qicRank, :businessUnit, :srCategory, :siteCode, :attachmentGrp)";
+    public void addQicOnCategoryUpdate(Session session, String supplierNumber, String srCategory, String qicCode, String businessUnit, long qicWeight, String siteCode, long rank, long attachmentGrp , long revision){
+        String sql = "INSERT INTO SR_QIC_RANKS (SUPPLIER_NUMBER, QIC_CODE, QIC_WEIGHT, QIC_RANK, BUSINESS_UNIT, SR_CATEGORY, SITE_CODE, ATTACHMENT_GRP, REVISION) \n"+
+                    "values (:supplierNumber, :qicCode, :qicWeight, :qicRank, :businessUnit, :srCategory, :siteCode, :attachmentGrp, :revision)";
         SQLQuery query = session.createSQLQuery(sql);
         query.setParameter("supplierNumber", supplierNumber);
         query.setParameter("businessUnit", businessUnit);
@@ -195,6 +196,7 @@ public class QicRanksDAO extends BaseDAO{
         query.setParameter("qicWeight", qicWeight);
         query.setParameter("siteCode", siteCode);
         query.setParameter("attachmentGrp", attachmentGrp);
+        query.setParameter("revision", revision);
         query.executeUpdate();
     }
     
