@@ -1,4 +1,4 @@
-// LINT_TAG AFE980D5B8C8563B9EC546C884FDE98D7EACB751A022F3E95533FC46695B149
+// LINT_TAG F0C33B4A0E8AE6E3F93672C2DF4AF160C2587837646EC024F349DAD82175D601
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1708,6 +1708,7 @@ public class InterfaceService {
                         add("businessUnit");
                         add("errorMsg");
                         add("moduleCode");
+                        add("hostInspId");
                     }
                 };
                 break;
@@ -1716,6 +1717,7 @@ public class InterfaceService {
                     {
                         add("transId");
                         add("qaOrderNumber");
+                        add("hostInspId");
                     }
                 };
                 break;
@@ -1972,6 +1974,20 @@ public class InterfaceService {
         }
         return stgSerialNumList;
     }
+
+    public List<GHostTransDisp> filterGhostTransDispData(List<GHostTrans> gHostTransList, List<GHostTransDisp> gHostTransDispList) {
+        List<GHostTransDisp> filteredHostTransDisp = new ArrayList<>();
+        for(GHostTrans gHostTrans : gHostTransList) {
+            for(GHostTransDisp gHostTransDisp : gHostTransDispList) {
+                if(gHostTrans.getQaOrderNumber() != null && gHostTrans.getQaOrderNumber().equals(gHostTransDisp.getQaOrderNumber())
+                        && gHostTrans.getHostInspId() != null && gHostTrans.getHostInspId().equals(gHostTransDisp.getHostInspId())
+                ) {
+                    filteredHostTransDisp.add(gHostTransDisp);
+                }
+            }
+        }
+        return  filteredHostTransDisp;
+    }
     
     public List<StgWorkOrderRouteHeader> filterStgWorkOrderRouteHeaderDataByHostMrpType(List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderList, 
             List<StgWorkOrder> stgWorkOrderList){
@@ -2177,6 +2193,9 @@ public class InterfaceService {
                 case "ReceiverOut":
                     List<GHostTrans> gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "RI");
                     List<GHostTransDisp> gHostTransDispData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTransDisp.class, businessUnit, null, statuses, boundType, "RI");
+                    if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType)) {
+                        gHostTransDispData = filterGhostTransDispData(gHostTransData, gHostTransDispData);
+                    }
                     gridResults.setgHostTransData(gHostTransData);
                     gridResults.setgHostTransDispData(gHostTransDispData);
                     break;
