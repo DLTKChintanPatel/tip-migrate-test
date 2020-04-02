@@ -1,4 +1,4 @@
-// LINT_TAG 1AFC94D5566133F417A895787AEA41BC525A26055B96397FE936E546F33DE2A7
+// LINT_TAG E2E9F9C85C1AE926B3E48C07B8F327122828D6ADEFF8A5D5D7505D8C2B017F22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4488,10 +4488,10 @@ public class InterfaceToTipQaDataService {
                             gClauseCode.setRStatus("I");
                         }
 
-                        ZNextId zNextIdForMemoText = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
+                        ZNextId zNextIdForMemoText = itemDAO.getNext("RI_MEMO_TEXT", businessUnit, "MTSN");
                         long mtsn = zNextIdForMemoText.getNextId();
 
-                        mtsn = memosDAO.updateMemoUsingTransaction("G", stgClauseCode.getClauseText(), businessUnit,
+                        mtsn = memosDAO.updateMemoUsingTransaction("RI", stgClauseCode.getClauseText(), businessUnit,
                                 mtsn);//ToDO: Needs Testing.
                         gClauseCode.setClauseMtsn(mtsn);
 
