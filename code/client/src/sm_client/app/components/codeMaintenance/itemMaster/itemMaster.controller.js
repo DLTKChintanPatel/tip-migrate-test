@@ -1,4 +1,4 @@
-// LINT_TAG 92DB529B7CD1953CD114C80C7396A2846719EFC6A3B60A919C086C6224207088
+// LINT_TAG 82BD0895C849A6C40F676FDB2A0A842C9188CFA14DE5615731F08E5764F0811A
 
 'use strict';
 import $log from 'hlog';
@@ -145,8 +145,19 @@ class ItemMasterController extends ComponentController {
         this.itemMasterScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
-    activateRecord() {
-        this.deleteData(true);
+    activateRecord(confirmed) {
+        if (confirmed) {
+            this.deleteData(true);
+        } else {
+            let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+            warningMessage = warningMessage.replace("%1%", this.vari[0].PART_NUMBER);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.activateRecord(true);
+                    }
+                });
+        }
     }
 
     deleteRecord() {
