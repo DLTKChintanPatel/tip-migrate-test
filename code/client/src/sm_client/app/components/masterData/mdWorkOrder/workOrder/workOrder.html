@@ -53,7 +53,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="subjobNum" ng-mouseenter="vm.openHelpInfo('Subjob_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUB_JOB_NUMBER}}</label>
-                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.subjobNum" capitalize="true">
+                <input class="form-control   input-sm" maxlength="10" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.subjobNum" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="customerId" ng-mouseenter="vm.openHelpInfo('Customer_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER_NUM}}</label>
