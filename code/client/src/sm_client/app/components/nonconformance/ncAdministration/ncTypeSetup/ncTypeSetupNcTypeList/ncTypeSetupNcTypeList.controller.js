@@ -5,9 +5,8 @@ import ncTypeSetupController from '../ncTypeSetup.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../../grid/grid.controller';
 
-
 class ncTypeSetupNcTypeListController extends ncTypeSetupController {
-    constructor(ncTypeSetupNcTypeListService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+    constructor(ncTypeSetupNcTypeListService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
         super('ncTypeSetupNcTypeList', dataService, nctypesetupdomain, ncTypeSetupNcTypeListService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -18,7 +17,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
         this.vari = this.dataService.returnLanguage();
         this.$state = $state;
 
-        if($stateParams && $stateParams.accessType){
+        if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
         this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
@@ -28,19 +27,19 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
         this.getNcTypeList();
 
         let self1 = this;
-        $scope.$on('RECORD_CHANGED', function( event ){
+        $scope.$on('RECORD_CHANGED', function( event ) {
             self1.changeSelectedRow();
-        })
+        });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.ncTypeListGridData,
-            paginate: false
+            "store":    this.domain.ncTypeListGridData,
+            "paginate": false
         });
     }
 
     getNcTypeList ( refresh ) {
         //Clear domain data
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        if(!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.$state.previousState.name.includes("app.nctypesetup") || refresh){
+        if (!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.$state.previousState.name.includes("app.nctypesetup") || refresh) {
             this.ncTypeSetupNcTypeListService.getNcTypeList()
                 .then( data => {
                     $log.info( 'Received: ', data );
@@ -53,18 +52,17 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
                         this.domain.firstLoad = true;
                         this.domain.ncType = {};
                         this.mapSource = new DevExpress.data.DataSource({
-                            store: this.domain.ncTypeListGridData,
-                            paginate: false
+                            "store":    this.domain.ncTypeListGridData,
+                            "paginate": false
                         });
                     }
                 } );
-        }
-        else{
+        } else {
             this.ncTypeListGridData = this.domain.ncTypeListGridData;
             this.domain.firstLoad = true;
             this.mapSource = new DevExpress.data.DataSource({
-                store: this.domain.ncTypeListGridData,
-                paginate: false
+                "store":    this.domain.ncTypeListGridData,
+                "paginate": false
             });
         }
     }
@@ -76,19 +74,19 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = e.component;
-            if(this.domain.ncTypeListGridData.length > 0) {
+            if (this.domain.ncTypeListGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.ncType;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
-                    if(rowData){
+                    if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.setNcType(rowData);
                         this.getDispositionCodes();
@@ -98,26 +96,25 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
                 self.domain.originalGridData = self.mapSource.store()._array;
 
                 let self_ = this;
-                if (filter || sortOptions){
+                if (filter || sortOptions) {
                     self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.originalGridData = items;
-                        if(!self_.domain.firstLoad){
-                            self_.domain.currentRecordIndex = 0;
-                            self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                            self_.changeSelectedRow();
-                        }
-                        else{
-                            self_.domain.firstLoad = false;
-                        }
-                    });
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self_.domain.originalGridData = items;
+                            if (!self_.domain.firstLoad) {
+                                self_.domain.currentRecordIndex = 0;
+                                self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
+                                self_.changeSelectedRow();
+                            } else {
+                                self_.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
         };
@@ -125,14 +122,16 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
             $log.info('onRowClick', e);
             this.domain.setNcType( e.data );
             this.domain.currentRecordIndex = this.domain.ncTypeListGridData.indexOf(e.data);
-            if(gridDoubleClick(e)) {
+            if (gridDoubleClick(e)) {
                 this.getDispositionCodes().then(() => {
                     this.$state.go("app.nctypesetup.nctypesetupactivation.general");
                 });
             } else {
-                setTimeout(() => { this.getDispositionCodes(); }, 400);
+                setTimeout(() => {
+                    this.getDispositionCodes();
+                }, 400);
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.ncTypeListGridContainer, self.ncTypeListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.ncTypeListGridContainer, self.ncTypeListGenericName, self.gridConfigList, self.vari[0]);
@@ -149,7 +148,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
                 }
             };
             e.toolbarOptions.items.push( mr );
-        }
+        };
         return gridConfig;
     }
 
@@ -160,19 +159,18 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
         this.isNcTypeModuleViewOnly();
     }
 
-    getDispositionCodes(){
+    getDispositionCodes() {
         let defer = $.Deferred();
-        if(this.domain.ncType && this.domain.ncType.typeCode){
+        if (this.domain.ncType && this.domain.ncType.typeCode) {
             let params = {
-                ncType: this.domain.ncType.typeCode,
-                businessUnit: this.domain.ncType.businessUnit
-            }
+                "ncType":       this.domain.ncType.typeCode,
+                "businessUnit": this.domain.ncType.businessUnit
+            };
             this.dataService.getDispositionCodeListForNcType(params).then(data =>{
-                if(data.data.message){
+                if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element( "#ncTypeListWarningMess" ).modal( "show" );
-                }
-                else{
+                } else {
                     this.domain.dispositionCodeList = data.data.gNcTypeToDispCodeList ? data.data.gNcTypeToDispCodeList : (data.data.gDispCodes ? data.data.gDispCodes : []);
                 }
                 defer.resolve([]);
@@ -180,7 +178,6 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
         }
         return defer.promise();
     }
-
 }
 
 export default ncTypeSetupNcTypeListController;
