@@ -5799,10 +5799,13 @@ public class NonconformanceService {
             }
             if(!isNullorEmpty(nonconform.getNcProject())){
                 GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( nonconform.getBusinessUnit() );
-                List<String> projectLogins = nonconformanceDAO.getProjectToNCRRelation(nonconform.getNcProject(), userInfo.getLoginId(), busUnit);
-                if(projectLogins.size() > 0){
-                    hasProject = true;
-                    allowedLogins.addAll(projectLogins);
+                GProject projectCode = projectDAO.getProject(nonconform.getNcProject(), businessUnitService.getBusinessUnitList( nonconform.getBusinessUnit() ));
+                if(projectCode != null && !isNullorEmpty(projectCode.getProject())) {
+                    List<String> projectLogins = nonconformanceDAO.getProjectToNCRRelation(nonconform.getNcProject(), userInfo.getLoginId(), busUnit);
+                    if (projectLogins.size() > 0) {
+                        hasProject = true;
+                        allowedLogins.addAll(projectLogins);
+                    }
                 }
 //                GContract project = contractDAO.getProject(nonconform.getNcProject(), businessUnitList);
 //                if(project != null && "T".equals(project.getUseProjMrbAppr())){
