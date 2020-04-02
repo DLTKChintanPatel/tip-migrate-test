@@ -36,7 +36,7 @@ class keywordFindFormController {
         angular.element('#keywordListTab').trigger('click');
         this.keywordListGridData = [];
         let params = {
-            "gKeyword":     this.findForm.keyword ? this.findForm.keyword : null,
+            "keyword":     this.findForm.keyword ? this.findForm.keyword : null,
             "rstatus":      "A",
             "businessUnit": this.userData.businessUnit
         };
