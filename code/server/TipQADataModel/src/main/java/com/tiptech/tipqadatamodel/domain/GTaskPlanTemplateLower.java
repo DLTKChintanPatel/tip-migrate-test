@@ -1,4 +1,4 @@
-// LINT_TAG 5FDE3172E27DF6463B0769887D06C6C61620BFFE4404F5060C98FA920DBD58A2
+// LINT_TAG E80F89637801F672F86BA325D6CE42A884E4754713486269E9521BE5904E29FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,7 @@ public class GTaskPlanTemplateLower extends DomainBase {
      private long templateULSN;
      private String taskCode;
      private String taskDesc;
-     private Long taskPlanMTSN;
+     private Long taskPlanMtsn;
      private long attachGrpTaskPlan;
      private String whoModified;
      @JsonSerialize(using=JsonDateSerializer.class)
@@ -32,7 +32,7 @@ public class GTaskPlanTemplateLower extends DomainBase {
      private Date dateModified;
      private Long taskSequence;
      private String assignTo;
-     private String stringTaskPlanMTSN;
+     private String stringTaskPlanMtsn;
 
     public GTaskPlanTemplateLower() {
     }
@@ -44,19 +44,19 @@ public class GTaskPlanTemplateLower extends DomainBase {
         this.businessUnit = businessUnit;
         this.attachGrpTaskPlan = attachGrpTaskPlan;
     }
-    public GTaskPlanTemplateLower(long templateLLSN, String businessUnit, long templateULSN, String taskCode, String taskDesc, Long taskPlanMTSN, long attachGrpTaskPlan, String stringTaskPlanMTSN,String whoModified, Date dateModified, Long taskSequence, String assignTo) {
+    public GTaskPlanTemplateLower(long templateLLSN, String businessUnit, long templateULSN, String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String stringTaskPlanMtsn,String whoModified, Date dateModified, Long taskSequence, String assignTo) {
        this.templateLLSN = templateLLSN;
        this.businessUnit = businessUnit;
        this.templateULSN = templateULSN;
        this.taskCode = taskCode;
        this.taskDesc = taskDesc;
-       this.taskPlanMTSN = taskPlanMTSN;
+       this.taskPlanMtsn = taskPlanMtsn;
        this.attachGrpTaskPlan = attachGrpTaskPlan;
        this.whoModified = whoModified;
        this.dateModified = dateModified;
        this.taskSequence = taskSequence;
        this.assignTo = assignTo;
-       this.stringTaskPlanMTSN = stringTaskPlanMTSN;
+       this.stringTaskPlanMtsn = stringTaskPlanMtsn;
     }
 
     public long getTemplateLLSN() {
@@ -99,12 +99,12 @@ public class GTaskPlanTemplateLower extends DomainBase {
         this.taskDesc = taskDesc;
     }
 
-    public Long getTaskPlanMTSN() {
-        return taskPlanMTSN;
+    public Long getTaskPlanMtsn() {
+        return taskPlanMtsn;
     }
 
-    public void setTaskPlanMTSN(Long taskPlanMTSN) {
-        this.taskPlanMTSN = taskPlanMTSN;
+    public void setTaskPlanMtsn(Long taskPlanMtsn) {
+        this.taskPlanMtsn = taskPlanMtsn;
     }
 
     public long getAttachGrpTaskPlan() {
@@ -147,14 +147,11 @@ public class GTaskPlanTemplateLower extends DomainBase {
         this.assignTo = assignTo;
     }
 
-    public String getStringTaskPlanMTSN() {
-        return stringTaskPlanMTSN;
+    public String getStringTaskPlanMtsn() {
+        return stringTaskPlanMtsn;
     }
 
-    public void setStringTaskPlanMTSN(String stringTaskPlanMTSN) {
-        this.stringTaskPlanMTSN = stringTaskPlanMTSN;
+    public void setStringTaskPlanMtsn(String stringTaskPlanMtsn) {
+        this.stringTaskPlanMtsn = stringTaskPlanMtsn;
     }
-    
-    
-    
 }
