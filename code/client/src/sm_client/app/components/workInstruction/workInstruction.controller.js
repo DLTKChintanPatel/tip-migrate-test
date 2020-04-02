@@ -199,6 +199,7 @@ class WorkInstructionController extends ComponentController {
     }
 
     clearSpecificInstructionDomain () {
+        this.domain.workInstructions.recordEdited = false;
         this.domain.workInstructions.specificInstructionsIndex = 0;
         this.domain.workInstructions.specificInstructions = [];
         this.domain.workInstructions.specificInstructionsHeader = {};
