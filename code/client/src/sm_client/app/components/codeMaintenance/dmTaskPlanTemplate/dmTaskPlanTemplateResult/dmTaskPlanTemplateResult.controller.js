@@ -1,4 +1,4 @@
-// LINT_TAG 901330DFDB899148797EC41478C59198CBBE1E453FA0F73E3CAC83CF065112D5
+// LINT_TAG F3FDD35E9CE4905D8C9B0F03B6909FD3B0D33D20CCCF59A3BCDBBBBE8A6FACA9
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -546,6 +546,9 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             row.businessUnit = this.userData.businessUnit;
             row.taskSequence = taskSequence++;
             return row;
+        });
+        relationList.forEach(row => {
+            row.dateModified = null;
         });
         let params = {
             "lowerTemplateList": relationList,
