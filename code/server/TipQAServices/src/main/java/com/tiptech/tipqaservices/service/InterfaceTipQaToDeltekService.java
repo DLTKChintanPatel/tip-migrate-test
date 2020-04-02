@@ -1,4 +1,4 @@
-// LINT_TAG 2231DA89685A1A1ED9F9F09337D6988BDAEFDB66CB17D7A41A195857B209BB5A
+// LINT_TAG 91CBFA498837487F3ECD656A8CCEC83F7ACCB038E55E38ED4269049EF277E67C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -609,9 +609,6 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 inspImplId = agentInfo.getInterfaceOptions().qAToDeltekOptions.defaultPIDForAutoRI;
             } else {
                 inspImplId = hostTrans.getPersonnelId();
-                if(StringHelper.isNullorEmpty(inspImplId)) {
-                    inspImplId = agentInfo.getInterfaceOptions().qAToDeltekOptions.defaultPIDForAutoRI;
-                }
             }
 
             if(StringHelper.isNullorEmpty(inspImplId)) {
