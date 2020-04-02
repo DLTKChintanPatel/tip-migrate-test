@@ -1,4 +1,4 @@
-// LINT_TAG BDA6161FF529121CD98D643D2D96EE5D31975137CDDDE195A4078542DC2BDCB5
+// LINT_TAG AB7EC5870F152907F809D49019FDAE1E5C71B64D148015884C5652AE6E57C4A2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3153,7 +3153,36 @@ public class CorrectiveActionService extends BaseDAO {
         ResultDTO response = new ResultDTO();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(req.getBusinessUnit());
-
+        CaTypeHist caTypeDetail = caTypeDAO.getCaType(businessUnitList, req.getTypeRev(), req.getCaType());
+        String caStatus = req.getCaStatus();
+        boolean allowVoid = true;
+        if("NEW".equals(caStatus) && "F".equals(caTypeDetail.getAlwVdFromNew())) {
+            allowVoid = false;
+        }
+        if("WCA".equals(caStatus) && "F".equals(caTypeDetail.getAlwVdFromWca())) {
+            allowVoid = false;
+        }
+        if("WA".equals(caStatus) && "F".equals(caTypeDetail.getAlwVdFromWa())) {
+            allowVoid = false;
+        }
+        if("WFL".equals(caStatus) && "F".equals(caTypeDetail.getAlwVdFromWfl())) {
+            allowVoid = false;
+        }
+        if("WCL".equals(caStatus) && "F".equals(caTypeDetail.getAlwVdFromWcl())) {
+            allowVoid = false;
+        }
+        if("CLS".equals(caStatus) && "F".equals(caTypeDetail.getAlwVdFromCls())) {
+            allowVoid = false;
+        }
+        if(!allowVoid) {
+            response.setSuccess(false);
+            String msg1 = PropertyUtil.getString("CA_VOID_NOT_ALLOWED");
+            msg1 = msg1.replace("%1%", caTypeDetail.getType());
+            msg1 = msg1.replace("%2%", caTypeDetail.getTypeRev()+"");
+            msg1 = msg1.replace("%3%", caStatus);
+            response.setMessage(msg1);
+            return response;
+        }
         RecordLockingResponseDTO lock = recordLockingService.lockRecord(req.getCasn(), "CA", userInfo.getLoginId(), req.getBusinessUnit(), false);
         if (!lock.isSuccess()) {
             response.setSuccess(false);

@@ -1,4 +1,4 @@
-// LINT_TAG 4EE581E726163A0B4F0FA4F8D68A5E01259D117892682EB8801A95792CF77797
+// LINT_TAG 904F3643ED0CAFBF410E211FEA5B1E0B619B6146C4EC80522F1F662F6F2E9C90
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2869,7 +2869,8 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append("CORRECT.DATE_MODIFIED, \n");
         sql.append("(SELECT COUNT(1) FROM CALINE_CA_CO WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_CA_CO,  \n");
         sql.append("(SELECT COUNT(1) FROM CALINE_D WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_DISCREP,  \n");
-        sql.append("(SELECT COUNT(1) FROM CALINE_CLS WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_CLOSE \n");
+        sql.append("(SELECT COUNT(1) FROM CALINE_CLS WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_CLOSE, \n");
+        sql.append("CORRECT.TYPE_REV\n");
         // handle selection additions here
         for ( SelectDTO s : selects ) {
             sql.append(", \n");
@@ -3014,10 +3015,11 @@ public class CorrectiveActionDAO extends BaseDAO {
             dto.setCntCaCo(((Number)item[52]).longValue());
             dto.setCntDiscrep(((Number)item[53]).longValue());
             dto.setCntClose(((Number)item[54]).longValue());
+            dto.setTypeRev(((Number) item[55]).longValue());
             
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 54;
+                int i = 55;
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
