@@ -1,4 +1,4 @@
-// LINT_TAG 467ED86947DDFDE62B955C9BF55B416EFFFCFA7B9655856B60AD76F9E1C9D965
+// LINT_TAG A2C732F26FC199DB248CB7AF37A5AEC7D1893741FC190FDA7F99826A0EC5E054
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -158,7 +158,7 @@ class configurationInterfaceController extends ComponentController {
             "status":           agent.agentStatusValue,
             "scheduleInterval": agent.agentOptions.interfaceAgentOptionsData.ScheduleInterval,
             "scheduleType":     agent.agentOptions.interfaceAgentOptionsData.ScheduleType,
-            "businessUnit":     this.userData.businessUnit,
+            "businessUnit":     this.domain.originalGridDataFromInterface.businessUnit,
             "mrpType":          agent.mrpType
         };
         if (this.domain.currentSelectedAgent && this.domain.currentSelectedAgent.agentType == agent.agentType) {
