@@ -1011,16 +1011,18 @@ public class ManufacturingPlanService {
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
                 routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
         
-        //updateing custom data element relation that were moved to approved
-        if(specificInstResponse != null 
+        //updating custom data element relation that were moved to approved
+        if(specificInstResponse != null && instructionListRelation != null
                 && specificInstResponse.getSpecificInstructionList() != null
                 && specificInstResponse.getSpecificInstructionList().size() > 0) {
             List<SnSpecInstructions> specInstructionsForPlan = specificInstResponse.getSpecificInstructionList();
             for(SnSpecInstructions specInstRecord : specInstructionsForPlan) {
-                //update datasegments
-                SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(instructionListRelation.get(specInstRecord.getSpecInstSn()), specInstRecord.getBusinessUnit(), null);
-                if(newInst != null){
-                    updateSnInstructionsDataSegments(newInst, specInstRecord);
+                if(instructionListRelation.containsKey(specInstRecord.getSpecInstSn())) {
+                    //update datasegments
+                    SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(instructionListRelation.get(specInstRecord.getSpecInstSn()), specInstRecord.getBusinessUnit(), null);
+                    if (newInst != null) {
+                        updateSnInstructionsDataSegments(newInst, specInstRecord);
+                    }
                 }
             }
         }
