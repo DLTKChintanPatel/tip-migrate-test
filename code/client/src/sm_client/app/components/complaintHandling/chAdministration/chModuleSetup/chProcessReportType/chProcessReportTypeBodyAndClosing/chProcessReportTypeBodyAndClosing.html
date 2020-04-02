@@ -111,7 +111,7 @@
                 <legend class="scheduler-border">{{vm.vari[0].AUTHOR}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SHOW_AUTHOR_APP}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Show_Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_AUTHOR_APP}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showAuthorValue"></div>
@@ -119,7 +119,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].AUTHOR}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTHOR}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
                         <input type="text" ng-disabled="vm.domain.isScreenReadOnly" maxlength="225" class="form-control" ng-model="vm.domain.currentSelectedRecord.author" ng-change="vm.dataModified()" name="none" autocomplete="off">
@@ -127,7 +127,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SHOW_TITLE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Show_Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showAuthorTitleValue"></div>
@@ -135,7 +135,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].TITLE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
                         <input type="text" ng-disabled="vm.domain.isScreenReadOnly" maxlength="225" class="form-control" ng-model="vm.domain.currentSelectedRecord.authorTitle" ng-change="vm.dataModified()" name="none" autocomplete="off">
@@ -150,7 +150,7 @@
                 <legend class="scheduler-border">{{vm.vari[0].CLOSING}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SHOW_CLOSING}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Show_Closing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_CLOSING}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showClosingValue"></div>
                     </div>
                     <div class="col-sm-9">
@@ -166,7 +166,7 @@
                 <legend class="scheduler-border">{{vm.vari[0].REPORT_FOOTER}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SHOW_FOOTER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Show_Footer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_FOOTER}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.addPageFooterValue"></div>
                     </div>
                     <div class="col-sm-9">
