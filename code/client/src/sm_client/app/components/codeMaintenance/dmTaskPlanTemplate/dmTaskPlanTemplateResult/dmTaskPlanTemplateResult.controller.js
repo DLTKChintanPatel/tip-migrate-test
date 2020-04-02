@@ -1,4 +1,4 @@
-// LINT_TAG F3FDD35E9CE4905D8C9B0F03B6909FD3B0D33D20CCCF59A3BCDBBBBE8A6FACA9
+// LINT_TAG D56F5AA8EA41AAC0CCB641AB58D41784F1D72F94E5134EBABC718F798E4F3572
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -743,7 +743,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     loadMemoAndAttachments() {
         if (!this.objectIsEmpty(this.domain.currentSelectedRelation)) {
-            this.loadTaskPlanText(this.domain.currentSelectedRelation.taskPlanMTSN, this.domain.currentSelectedRelation.taskCode);
+            this.loadTaskPlanText(this.domain.currentSelectedRelation.taskPlanMtsn, this.domain.currentSelectedRelation.taskCode);
         }
         this.loadAttachmentSettings();
     }
