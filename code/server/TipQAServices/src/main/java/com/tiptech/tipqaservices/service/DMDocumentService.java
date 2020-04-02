@@ -1,4 +1,4 @@
-// LINT_TAG 7E561D0345C26B80F05B5F30BFF8BC30414497501DA23DDCDD419592D09EF61F
+// LINT_TAG E7DF22FDEEE3514E8F79B17D8C8C1CF563802C0605E61C29ED9239A7A83C4862
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1923,6 +1923,7 @@ public class DMDocumentService {
      
     public List<DmAppr> getDmWaApprovalList(String typeCode, long dmsn, String docRev, String businessUnit, String deptNumber){
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        DmDocument dmDocument = dmDocumentDAO.getDmDocument(businessUnit, dmsn);
         
         Comparator<Pair<DmAppr, Integer>> comparator = new Comparator<Pair<DmAppr, Integer>>() {
             @Override
@@ -1958,6 +1959,9 @@ public class DMDocumentService {
         for(DmTypeToCatRel typeTemp : typeToCat){
             catTypes.add(typeTemp.getDmCategory());
         }
+        if (!isNullorEmpty(dmDocument.getDmCategory())) {
+            catTypes.add(dmDocument.getDmCategory());
+        }
         if(catTypes.size() > 0){
             List<DmCatToAprovals> catToApprovals = dmApprDAO.getDmApprToCat(businessUnits, catTypes);
             for(DmCatToAprovals typeTemp : catToApprovals){
@@ -1967,6 +1971,7 @@ public class DMDocumentService {
                 }
             }
         }
+
 
         //get list from departmentNumber
         if(!isNullorEmpty(deptNumber)){
