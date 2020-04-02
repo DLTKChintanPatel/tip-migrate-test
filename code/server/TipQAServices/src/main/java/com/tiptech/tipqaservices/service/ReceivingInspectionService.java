@@ -1,4 +1,4 @@
-// LINT_TAG 5C9FBCE5F4187647639AFB52749256DB52A191FB2784B87BE01F411A45E7DD41
+// LINT_TAG 3EDCD110DC385E3BFB9BF1C44BEFD3CE4DD5A6834BA6B2D3DDD57CE65D310903
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1878,7 +1878,7 @@ public class ReceivingInspectionService {
     private List<String> getSerialList(List<RiTransact> inList) {
         List<String> result = new ArrayList<>();
         for(RiTransact item : inList) {
-            if(result.contains(item.getBeginningSn())) {
+            if(isNullorEmpty(item.getBeginningSn())|| result.contains(item.getBeginningSn())) {
                 continue;
             }
             result.add(item.getBeginningSn());
