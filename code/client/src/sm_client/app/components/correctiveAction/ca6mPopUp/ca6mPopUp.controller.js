@@ -1,4 +1,4 @@
-// LINT_TAG FA1A3D5DADB6FBE7DA65D91F20393D39B024E7EF17736DDC16BE66B28A649BCE
+// LINT_TAG 8D2A55823E7E076EBD36DB692FC818334596A0DF82102C6EB24199B88B890D60
 
 'use strict';
 import $log from 'hlog';
@@ -207,12 +207,14 @@ class Ca6mPopUpController {
     }
 
     addCauseOkClick() {
-        if (this.addCauseSelectedRows == null) {
+        let dataGrid = getTreeListInstance(this.ca6mPopUpAddCodesGridContainer);
+        let selectedCauseRows = dataGrid.getSelectedRowsData();
+        if (selectedCauseRows == null || selectedCauseRows.length == 0) {
             this.showWarningMessage("SELECT_A_RECORD");
         } else {
-            this.addCauseSelectedRows[0].selected = "T";
-            this.addCauseSelectedRows[0].updated = "A";
-            this.updateSelectedRecords(this.addCauseSelectedRows[0].parentPk);
+            selectedCauseRows[0].selected = "T";
+            selectedCauseRows[0].updated = "A";
+            this.updateSelectedRecords(selectedCauseRows[0].parentPk);
             angular.element('#addCa6MCauseModalCodeTreeView').modal('hide');
             this.populatePopupGridData();
             this.dataModified();
