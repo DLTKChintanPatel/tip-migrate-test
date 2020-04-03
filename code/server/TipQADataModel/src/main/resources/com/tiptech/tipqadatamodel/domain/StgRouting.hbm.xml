@@ -129,6 +129,9 @@
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>
         </property>
+        <property name="stepOrderSub" type="java.lang.Long">
+            <column name="STEP_ORDER_SUB" precision="10" scale="0"/>
+        </property>
     </class>
 
   <database-object>

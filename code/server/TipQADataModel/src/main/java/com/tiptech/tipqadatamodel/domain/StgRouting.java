@@ -1,4 +1,4 @@
-// LINT_TAG DC8BC8958F1DD4096BE507C700B5EC07594084F21332A5D23C9D8C0004566FD3
+// LINT_TAG 87848EBE1F7C986A45591EDDD65767E07524C66002D7CC140035F80CC06D593F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ public class StgRouting extends StgMasterBase {
     private String routeType;
     private long routingSequenceId;
     private String alternate;
+    private Long stepOrderSub;
 
     public StgRouting() {
     }
@@ -295,5 +296,17 @@ public class StgRouting extends StgMasterBase {
 
     public void setAlternate(String alternate) {
         this.alternate = alternate;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        if(stepOrderSub == null) {
+            this.stepOrderSub = 1L;
+        } else {
+            this.stepOrderSub = stepOrderSub;
+        }
     }
 }

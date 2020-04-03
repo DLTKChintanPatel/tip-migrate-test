@@ -1,4 +1,4 @@
-// LINT_TAG 456EEF019D8B047785375AD27AAC2496A24E715E5213865994D11477CA4FF912
+// LINT_TAG 54B5D8472F1C9FED4072B220D544D3F30B46467EF41C8B053A9DBFD51C4A3988
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4743,7 +4743,7 @@ public class InterfaceToTipQaDataService {
                         stgRouting.getRoutingSequenceId(), 1L, businessUnit, stgRouting.getMrpRouteRev(),
                         stgRouting.getAlternate());
                 List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(
-                        stgRouting.getRouteCode(), 1L, stgRouting.getStepOrder(), 1L, 0L,
+                        stgRouting.getRouteCode(), 1L, stgRouting.getStepOrder(), stgRouting.getStepOrderSub(), 0L,
                         stgRouting.getRoutingSequenceId(), businessUnit, stgRouting.getMrpRouteRev(),
                         stgRouting.getAlternate());
 
