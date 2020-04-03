@@ -4336,6 +4336,7 @@ public class InterfaceToTipQaDataService {
                  U=Update - If the record does not exist, then it will act as an "A" (add).
                  D=Delete
                  */
+                gCustomer.setRStatus("A");
                 if ("D".equals(stgCustomer.getTransType())) {
                     gCustomer.setRStatus("I");
                 }
@@ -4377,7 +4378,7 @@ public class InterfaceToTipQaDataService {
                 GCustomerSites gCustomerSites = stgCustomerDAO.getGCustomerSites(businessUnit,
                         stgSites.getCustomerNumber(), stgSites.getHostAddressId());
                 Boolean newRecord = !(gCustomerSites.getGCustomerSitesPk() > 0L);
-
+                gCustomerSites.setRStatus("A");
                 if ("D".equals(stgSites.getTransType())) {
                     gCustomerSites.setRStatus("I");
                 }
@@ -4424,7 +4425,7 @@ public class InterfaceToTipQaDataService {
                         stgSiteContacts.getCustomerNumber(), stgSiteContacts.getHostAddressId(),
                         stgSiteContacts.getHostContactId());
                 Boolean newRecord = !(gCustomerSiteContacts.getGCustomerSiteContactsPk() > 0L);
-
+                gCustomerSiteContacts.setRStatus("A");
                 if ("D".equals(stgSiteContacts.getTransType())) {
                     gCustomerSiteContacts.setRStatus("I");
                 }
@@ -5969,8 +5970,8 @@ public class InterfaceToTipQaDataService {
 
                 GDepartments gDepartment = stgDepartmentDAO.getGDepartment(stgDepartment.getDeptNumber(), businessUnit);
                 Boolean newRecord = !(gDepartment.getGdepartmentsPk() > 0L);
+                    gDepartment.setRStatus("A");
 
-                if ("A".equals(gDepartment.getRStatus())) {
                     if ("D".equals(stgDepartment.getTransType()) && !newRecord) {
                         gDepartment.setRStatus("I");
                     }
@@ -6000,7 +6001,6 @@ public class InterfaceToTipQaDataService {
                     stgDepartment.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgDepartment);
                     stgDepartmentDAO.saveStgDepartment(stgDepartment, false, logId, agentInfo, logs);
-                }
             }
             response = true;
 
