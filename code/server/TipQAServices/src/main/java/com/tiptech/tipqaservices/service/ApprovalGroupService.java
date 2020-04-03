@@ -227,7 +227,7 @@ public class ApprovalGroupService {
                     ncrLoginIds.add(ls.getLoginid());
                 }
             } else if (programCode == null || isNullorEmpty(programCode.getProgramCode())) {
-                isValid = true;
+                isValid = false;
             }
         }
         if(!isNullorEmpty(nonconform.getNcProject())){
@@ -238,7 +238,7 @@ public class ApprovalGroupService {
                     ncrLoginIds.add(ls.getLoginid());
                 }
             } else if (projectCode == null || isNullorEmpty(projectCode.getProject())) {
-                isValid = true;
+                isValid = false;
             }
         }
         if(ncrLoginIds.contains(loginId) || ncrLoginIds.size() == 0){
