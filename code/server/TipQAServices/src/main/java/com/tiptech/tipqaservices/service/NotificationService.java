@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.exception.ExceptionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
+import org.apache.commons.validator.EmailValidator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jsmpp.InvalidResponseException;
@@ -336,9 +337,7 @@ public class NotificationService {
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
             msg.addHeader("Content-Transfer-Encoding", "8bit");
-            if (StringUtils.isBlank(fromEmail) || ("SMTP_USERNAME".equals(fromEmail.trim()))) {
-                fromEmail = defaultFrom;
-            }
+            fromEmail = NotificationService.getUpdatedFromEmail(fromEmail);
             msg.setFrom(new InternetAddress(fromEmail, userName));
             msg.setSubject(subject, "UTF-8");
             msg.setText(body);
@@ -352,9 +351,7 @@ public class NotificationService {
     
     public static void sendMultiPart(Session session, String fromEmail, String fromUser, String toEmail, String toUser, String subject, String body, Date sentDate, List<Pair<DataSource, String>> attachments) throws Exception {
         MimeMessage msg = new MimeMessage(session);
-        if (StringUtils.isBlank(fromEmail) || ("SMTP_USERNAME".equals(fromEmail.trim()))) {
-            fromEmail = defaultFrom;
-        }
+        fromEmail = NotificationService.getUpdatedFromEmail(fromEmail);
         msg.setFrom(new InternetAddress(fromEmail, fromUser));
         msg.setSubject(subject, "UTF-8");
         msg.setSentDate(sentDate);
@@ -452,9 +449,7 @@ public class NotificationService {
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
 
-            if (StringUtils.isBlank(fromEmail) || ("SMTP_USERNAME".equals(fromEmail.trim()))) {
-                fromEmail = defaultFrom;
-            }
+            fromEmail = NotificationService.getUpdatedFromEmail(fromEmail);
             msg.setFrom(new InternetAddress(fromEmail));
             msg.setSubject(subject, "UTF-8");
             msg.setContent(
@@ -474,6 +469,14 @@ public class NotificationService {
             }
             throw ex;
         }
+    }
+
+    private static String getUpdatedFromEmail(String fromEmail) {
+        EmailValidator emailValidator = EmailValidator.getInstance();
+        if(!emailValidator.isValid(fromEmail)) {
+            fromEmail = defaultFrom;
+        }
+        return fromEmail;
     }
    
     public void reinitializeNotifications() throws SQLException, Exception {
