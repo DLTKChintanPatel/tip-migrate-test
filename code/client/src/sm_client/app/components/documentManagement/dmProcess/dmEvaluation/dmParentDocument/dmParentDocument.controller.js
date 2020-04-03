@@ -75,6 +75,11 @@ class DmParentDocumentController extends dmEvaluationController {
             }
         }
 
+        if ($stateParams.ncsn) {
+            this.createdNcsn = $stateParams.ncsn;
+            $stateParams.ncsn = null;
+        }
+
         this.dmsn = null;
         //if redirected from an dm-link
         let url = new URL(window.location.href);
@@ -719,6 +724,7 @@ class DmParentDocumentController extends dmEvaluationController {
                             }
                             // TODO: shouldn't we clean this.domain.dmData.attachments?
                             this.domain.makeDmCopy();
+                            this.createdNcsn = null;
                             this.saveCustomElementsData();
                             if (data.data.message && data.data.message === "AUTO_PROCESS") {
                                 this.scope.$emit("PROCESS_DM", "PROCESS_DM");
@@ -1799,6 +1805,9 @@ class DmParentDocumentController extends dmEvaluationController {
                 self = this;
                 setTimeout(function () {
                     self.dataChanged = false;
+                    if (self.createdNcsn) {
+                        self.createLinkedNcCallback({ "ncsn": self.createdNcsn });
+                    }
                 }, 250);
             });
         });

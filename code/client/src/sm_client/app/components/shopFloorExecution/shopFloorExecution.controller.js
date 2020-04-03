@@ -1,4 +1,4 @@
-// LINT_TAG 4E2E0A2AA39D51336EC16A5FFA4F6EE5967A7CB8F790EC8DFA0D5641AAB11BFE
+// LINT_TAG F1370A5F5BC0D6EB6FEFF9C7237664EAF3C0B0EC58B68A29BA8412D5B12A0FDB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5053,6 +5053,10 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     cancelCustomElementsData() {
+        this.isCustomElementEdited = false;
+        this.isBatchRecordEdited = false;
+        this.editCustomDataRow = {};
+
         let promise1 = this.loadCustomElements();
         let promise2 = this.getBatchInfo();
         Promise.all([ promise1, promise2 ]).then(data => {
@@ -8068,7 +8072,7 @@ class ShopFloorExecutionController extends ComponentController {
                     let message = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
                     this.warningMessage = message.replace("%1%", customCalcElement.label);
                     angular.element('#sfeWarningMess').modal('show');
-                    return;
+                    //return;
                 }
             }
         }
@@ -8120,6 +8124,9 @@ class ShopFloorExecutionController extends ComponentController {
                     gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
                     this.manipulateCustomGridData(gridData);
                 }
+                this.isCustomElementEdited = false;
+                this.isBatchRecordEdited = false;
+                this.editCustomDataRow = {};
             }
         });
     }
@@ -8959,8 +8966,8 @@ class ShopFloorExecutionController extends ComponentController {
             let selectedRow = dataGrid.getSelectedRowsData();
             if (selectedRow && selectedRow.length > 0) {
                 return selectedRow[0].retrievalMethod == 'Formula'
-                || selectedRow[0].retrievalMethod == 'Entry'
-                || this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'S';
+                || selectedRow[0].retrievalMethod == 'Entry';
+                //|| this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'S';
             } else {
                 return true;
             }
@@ -8984,6 +8991,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     machineDataPromptClickOk(element) {
         angular.element("#sfeMachineModal" + element.id).modal('hide');
+
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let params = {
