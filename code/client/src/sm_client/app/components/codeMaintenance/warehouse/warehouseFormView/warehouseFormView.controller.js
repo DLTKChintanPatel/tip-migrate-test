@@ -1,4 +1,4 @@
-// LINT_TAG 573317CAC24907FFEE9E62EC175223F8E76DFB6B1F1CF819EA3329D6318A8943
+// LINT_TAG FBCF6419C152A7CEDC8AA81734EC0CAC6DB337077AB5046D5C3E168EF1C3E253
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -23,6 +23,9 @@ class WarehouseFormViewController extends WarehouseController {
             "reqBaanAutomation":    false,
             "autoCompleteReceiver": false
         };
+        this.isDELTEKMrp = false;
+        this.isOracleMrp = false;
+        this.getMrpTypeListoforCurrentBU();
 
         if (this.domain.newRecord) {
             this.domain.recordEdited = true;
@@ -165,6 +168,31 @@ class WarehouseFormViewController extends WarehouseController {
 
     isReadOnly() {
         return this.readOnly || this.domain.currentSelectedRecord.rstatus == 'I';
+    }
+
+    getMrpTypeListoforCurrentBU() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getInterFaceProfile(params).then(result => {
+            if (result.data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.isDELTEKMrp = result.data.interfaceProfileToBuDTO.find(x => x.mrpType == 'DELTEK') ? true : false;
+                this.isOracleMrp = result.data.interfaceProfileToBuDTO.find(x => x.mrpType == 'ORACLE') ? true : false;
+            }
+        });
+    }
+
+    shouldHideItem(groupName) {
+        const itemInterfaceTypeMap = {
+            "costpointQCInspection": !this.isDELTEKMrp,
+            "binLocation":           !this.isOracleMrp,
+            "locationCodeDIT":       !this.isOracleMrp,
+        };
+
+        return itemInterfaceTypeMap[groupName];
     }
 }
 
