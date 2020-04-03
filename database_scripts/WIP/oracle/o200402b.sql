@@ -30,8 +30,8 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  
-	  update q_field set display_name = 'UL_WORK_ORDER' where id = 699;
-	  update q_field set display_name = 'UL_LOT_CODE' where id = 700;
+	  update q_field set display_key = 'UL_WORK_ORDER' where id = 699;
+	  update q_field set display_key = 'UL_LOT_CODE' where id = 700;
 	  
 	  update q_type_quickfield set q_order = 5 where q_type = 'SN_TC' and q_field_id = 725;
 	  update q_type_quickfield set q_order = 6 where q_type = 'SN_TC' and q_field_id = 726;
