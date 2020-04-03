@@ -1,4 +1,4 @@
-// LINT_TAG D245BED9865BB00D04B2E69FBC2B0FEEFE8FEAC6A289F72D253BC095DC9B1B94
+// LINT_TAG F228EEB79D9A8193271DB43C401521C81A7EF515E651D896CFCBEE652D82D3AB
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -852,6 +852,10 @@ class DmParentDocumentController extends dmEvaluationController {
 
     recordEdited() {
         this.domain.saveDataDisable = false;
+        //Lock the record
+        if (this.domain.lockedDmsn != this.domain.dmData.dmRecord.dmsn) {
+            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+        }
     }
 
     cancelChanges() {
