@@ -469,6 +469,7 @@ whenever sqlerror exit sql.sqlcode
 @o200401a.sql
 @o200402a.sql
 @o200402b.sql
+@o200403a.sql
 spool off
 SET FEEDBACK ON
 exit
