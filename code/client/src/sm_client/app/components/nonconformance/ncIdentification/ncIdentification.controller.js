@@ -1,4 +1,4 @@
-// LINT_TAG B1CEC9138B05ED3C3CD6D7690971483CDCC612B08BD268098B240778553D9B18
+// LINT_TAG 86DCE1F27950F001F709F2A89EB644FCE1F9B4DC1F76345D932C57F996067AE4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -770,7 +770,17 @@ class NcIdentificationController extends NonconformanceController {
             ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             ncRecordParams.serialMaster = this.serialMasterList;
             if (this.serialMasterList && this.serialMasterList.findIndex(item => item.serialNumber) != -1) {
-                ncRecordParams.isSerialized = true;
+                for (let index in this.serialMasterList) {
+                    let snValue = this.serialMasterList[index].serialNumber;
+                    if (snValue) {
+                        snValue = snValue.trim();
+                    }
+
+                    if (snValue && snValue.length() > 0) {
+                        ncRecordParams.isSerialized = true;
+                        break;
+                    }
+                }
             }
 
             if (this.dataService.childNcCreating) {

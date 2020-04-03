@@ -1,4 +1,4 @@
-// LINT_TAG BAD9D209047B27DB1472BB613DD9E5729A16EB2FB774D8FCD9F92327D2526A6E
+// LINT_TAG C398CCFD70F3A6315D5A62C0B5E32408CA6819C74EE9A67D2924F60C3114E49
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -12,7 +12,7 @@ import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFind
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class dmProcessController extends ComponentController {
-    constructor(name, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
+    constructor(name, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService) {
         super( name, dataService, $state, $q, $scope, dmprocessdomain );
         this.dmProcessService = dmProcessService;
         this.domain = dmprocessdomain;
@@ -48,7 +48,7 @@ class dmProcessController extends ComponentController {
         this.dmTypeListGridData = [];
         this.inputElem = null;
         this.messageDialogBoxService = messageDialogBoxService;
-
+        this.notificationService = notificationService;
         this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
         if ( !this.domain.getPwadmin() ) {
             this.getPwadmin();
@@ -179,6 +179,7 @@ class dmProcessController extends ComponentController {
         let params = angular.copy(this.domain.dmData.dmRecord);
         params.comments = comments;
         params.dmStatus = 'OBS';
+        params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
         this.dataService.saveOrUpdateDmDocument(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.message;
@@ -678,6 +679,7 @@ class dmProcessController extends ComponentController {
             }
             uploadPromise.then(uploadSuccessful => {
                 if (uploadSuccessful) {
+                    params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
                     this.dataService.saveOrUpdateDmDocument(params).then(data => {
                         $log.info("saveOrUpdateDmDocument response: ", data);
                         if (data.data.message && data.data.message != "AUTO_PROCESS") {
@@ -1141,6 +1143,82 @@ class dmProcessController extends ComponentController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
+            this.domain.lockedDmsn = 0;
+        }
+    }
+
+    unlockDocument(cleanup, hideLoadPanel) {
+        if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "dmsn":         this.domain.dmData.dmRecord.dmsn
+            };
+            $log.info('params: ' + params);
+            this.dataService.unlockDocument(params, cleanup, hideLoadPanel);
+            this.domain.lockedDmsn = 0;
+        }
+    }
+
+    lockDm(lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "DM"
+        };
+        this.dataService.lockRecord(params).then( result => {
+            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                this.domain.lockedByOther = false;
+            }
+        });
+        this.domain.lockedDmsn = lockSn;
+    }
+
+    checkRecordLockStatus(dmsn) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       dmsn,
+            "moduleCode":   "DM"
+        };
+        return this.dataService.recordLockStatus(params).then( result => {
+            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = true;
+            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = false;
+            }
+            return result.data;
+        });
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.domain.screenViewOnly = true;
+            this.screenIsViewOnly = true;
+            if (this.setScreenViewOnly) {
+                this.setScreenViewOnly();
+            }
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = angular.copy(message);
+            this.domain.lockedByOther = true;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        }
+    }
+
+    subscribeRecordLockUpdate(record) {
+        if (this.notificationService) {
+            if (record && record.dmsn > 0) {
+                //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
+                this.notificationService.unsubscribe("DM" + record.dmsn + this.userData.businessUnit, this);
+            }
+            this.notificationService.subscribe("DM" + record.dmsn + this.userData.businessUnit, this);
         }
     }
 

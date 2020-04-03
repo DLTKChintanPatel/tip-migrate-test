@@ -1,4 +1,4 @@
-// LINT_TAG 9474D2B4F649A2241206744767267E1989244A58936CB10C6645362CEAA7B6ED
+// LINT_TAG CF1DA00F921C67925326D052C99E8FE9C254826CB90DFEA320D15ACA19F2264B
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -11,8 +11,8 @@ import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.cont
 import lodash from 'lodash';
 
 class dmReleaseController extends dmProcessController {
-    constructor(dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
-        super('dmRelease', dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
+    constructor(dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService) {
+        super('dmRelease', dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService);
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
         this.domain = dmprocessdomain;
@@ -91,6 +91,10 @@ class dmReleaseController extends dmProcessController {
         }
     }
 
+    setScreenViewOnly() {
+        this.isStatusViewOnly = true;
+    }
+
     loadData(self) {
         self.dataLoading = true;
         this.isStatusViewOnly = false;
@@ -112,6 +116,24 @@ class dmReleaseController extends dmProcessController {
         //     this.canEditThisStatus = true;
         this.initAttachmentBars();
         this.activate();
+
+        if (this.domain.dmData.dmRecord.dmsn > 0) {
+            if (!this.screenIsViewOnly) {
+                //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessNcDiscrep').modal('show');
+                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                        this.warningMessage = this.generateRecordLockInfoMessage(data);
+                        angular.element('#warningMessNcDiscrep').modal('show');
+                        this.setScreenViewOnly();
+                    } else {
+                        this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                    }
+                });
+            }
+        }
         // }
         setTimeout(function () {
             self.dataLoading = false;
@@ -128,7 +150,7 @@ class dmReleaseController extends dmProcessController {
 
     initAttachmentBars() {
         this.commentAttachSettings = {
-            "isViewOnly":          this.screenIsViewOnly,
+            "isViewOnly":          this.isStatusViewOnly,
             "moduleType":          "DM",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -545,9 +567,11 @@ class dmReleaseController extends dmProcessController {
                 }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!super.getGoingToState().includes("dmprocess")) {
+                if (!super.getGoingToState().includes("dmprocess") || super.getGoingToState().includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             case "unloadHandler":
@@ -560,18 +584,7 @@ class dmReleaseController extends dmProcessController {
         return doLogout;
     }
 
-    unlockDocument(cleanup) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn
-        };
-        $log.info('params: ' + params);
-        this.dataService.unlockDocument(params, cleanup);
-    }
-
     /**Used when WD status is disabled and while processing from WPD to WA */
-
     openZoomMemoForm(element) {
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show");
@@ -613,6 +626,10 @@ class dmReleaseController extends dmProcessController {
 
     dataUpdated() {
         this.domain.saveDataDisable = false;
+        //Lock the record
+        if (this.domain.lockedDmsn != this.domain.dmData.dmRecord.dmsn) {
+            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+        }
     }
 
     saveData() {
@@ -642,6 +659,9 @@ class dmReleaseController extends dmProcessController {
                 this.domain.createNewDisable = false;
                 this.domain.deleteDisable = false;
                 this.domain.saveDataDisable = true;
+                if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
+                    this.unlockDocument(this.domain.dmData.dmRecord.dmsn);
+                }
                 this.domain.makeDmCopy();
                 // if (data.data.message && data.data.message === "AUTO_PROCESS") {
                 //     this.scope.$emit("PROCESS_DM", "PROCESS_DM");
