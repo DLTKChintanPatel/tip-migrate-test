@@ -1,4 +1,4 @@
-// LINT_TAG FE92B9FEF91D25D5A4AACF21D421EFA8EC069C4633B77676BF77B816C52F549A
+// LINT_TAG 64B145272F9269B62479DBA02A13A332BF1BCDE2E371CB5BC6C98430B7124B14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -247,6 +247,7 @@ public class GSerialAssignDAO {
         if(!isNullorEmpty(controlMfg)) {
             sql.append(" AND (SN_TRANS_HIST.OP_CONTROL_MANUFACTURING = :controlMfg) ");
         }
+        sql.append("AND SN_TRANS_HIST.SERIALNUM IS NOT null");
         sql.append(" ) ");
 
         Session session = sessionFactory.getCurrentSession();

@@ -1,4 +1,4 @@
-// LINT_TAG 61CA89B3CBB9FECA01CA577723DBB56457EFE918191CF372E10CA62B4E4D1F5B
+// LINT_TAG F9D9926064B4B1E6AEA673D67FF8CAF8B7AC2AC4BCD29D1D7A842C73EDD5845C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2537,7 +2537,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgRouting.setLaunchExternalType("N");
                         stgRouting.setAltOperation("N");
                         stgRouting.setHostLastImportDate(dateUtils.getCurrentDBDate());
-
+                        stgRouting.setStepOrderSub((queryResult[13] != null)? ((Number)queryResult[13]).longValue() : 1L);
                         response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
@@ -2744,8 +2744,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgReceiver.setHostOrganization(queryResult[39].toString());
         stgReceiver.setUnitOfMeasure((String) queryResult[40]);
 
-        if(BigDecimal.ZERO.compareTo(lotQty) >= 0) {
-            stgReceiver.setrStatus("I");
+        if(BigDecimal.ZERO.compareTo(lotQty) == 0) {
+            stgReceiver.setTransType("D");
         }
         stgReceiver.setInspOrigin("R");
         stgReceiver.setTransactionType("RECEIVE");

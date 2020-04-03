@@ -1,4 +1,4 @@
-// LINT_TAG 7AC355FD352BE6EE7BAA57DA61319491ABE46360D817AA1F57E1B5616D9D9FB3
+// LINT_TAG 838D026BAC35391760B7E1184769A37FE16CB8B028E5E6497BA9EDD286C01337
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3791,6 +3791,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgRouting.setAltOperation("N");
                         stgRouting.setRouteReleased("F");
                         stgRouting.setRouteType("S");
+                        stgRouting.setStepOrderSub(1L);
                         response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;

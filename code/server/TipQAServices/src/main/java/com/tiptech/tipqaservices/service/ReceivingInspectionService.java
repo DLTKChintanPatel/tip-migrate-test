@@ -1,4 +1,4 @@
-// LINT_TAG 3EDCD110DC385E3BFB9BF1C44BEFD3CE4DD5A6834BA6B2D3DDD57CE65D310903
+// LINT_TAG 201D5FD0AD2D5758383DBC88DE43B4D59A95365C8CA668B238E027A952D74D22
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -228,6 +228,7 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.util.Strings;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -1878,7 +1879,7 @@ public class ReceivingInspectionService {
     private List<String> getSerialList(List<RiTransact> inList) {
         List<String> result = new ArrayList<>();
         for(RiTransact item : inList) {
-            if(isNullorEmpty(item.getBeginningSn())|| result.contains(item.getBeginningSn())) {
+            if(Strings.isBlank(item.getBeginningSn()) || result.contains(item.getBeginningSn())) {
                 continue;
             }
             result.add(item.getBeginningSn());

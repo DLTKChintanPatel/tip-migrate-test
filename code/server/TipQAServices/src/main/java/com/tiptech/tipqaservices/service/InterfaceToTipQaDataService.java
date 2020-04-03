@@ -1,4 +1,4 @@
-// LINT_TAG E2E9F9C85C1AE926B3E48C07B8F327122828D6ADEFF8A5D5D7505D8C2B017F22
+// LINT_TAG 6728F1DD3B70299754B42F046851ACC138E5FA0CE1C3CA15C5D17022DE9DD305
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,6 +107,7 @@ import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
@@ -255,6 +256,7 @@ import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -671,6 +673,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private SupplierTypeDAO supplierTypeDAO;
+
+    @Autowired
+    private SnSetupDAO snSetupDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) || isNull(stgOp.getDeptCode())) {
@@ -4743,7 +4748,7 @@ public class InterfaceToTipQaDataService {
                         stgRouting.getRoutingSequenceId(), 1L, businessUnit, stgRouting.getMrpRouteRev(),
                         stgRouting.getAlternate());
                 List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(
-                        stgRouting.getRouteCode(), 1L, stgRouting.getStepOrder(), 1L, 0L,
+                        stgRouting.getRouteCode(), 1L, stgRouting.getStepOrder(), stgRouting.getStepOrderSub(), 0L,
                         stgRouting.getRoutingSequenceId(), businessUnit, stgRouting.getMrpRouteRev(),
                         stgRouting.getAlternate());
 
@@ -5540,7 +5545,11 @@ public class InterfaceToTipQaDataService {
             riRecord.setRStatus("A");
             riRecord.setBusinessUnit(businessUnit);
             newRecord = true;
+        } else if("D".equals(stgReceiver.getTransType())) {
+            riRecord.setRStatus("I");
+            receivingDAO.saveRiRecord(riRecord);
         }
+
         if ("A".equals(riRecord.getRStatus())) {
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
             List<String> businessUnits = new ArrayList<>();
@@ -5600,6 +5609,11 @@ public class InterfaceToTipQaDataService {
                 riRecord.setQtyOpen(qtyOpen);
 //                riRecord.setRevision(riRecord.getRevision()+1);  // revision is  setting in save method
             }
+
+            if("D".equals(stgReceiver.getTransType())) {
+                riRecord.setRStatus("I");
+            }
+
             if (isCombined) {
                 riRecord.setHostOrderNumber("MULTIPLE");
             } else {
@@ -7086,7 +7100,7 @@ stgSpecificCriteria.getSiteCode() : null,
             if (!"Success".equals(validationResult)) {
                 errorMessage = processErrorInAgentOperation(validationResult, null, "processStgCalItem", agentInfo,
                         logs, logId);
-            } else if ("A".equals(stgCalRecord.getTransType())) {
+            } else if ("A".equals(stgCalRecord.getTransType()) || "U".equals(stgCalRecord.getTransType())) {
                 gtCalRecord = saveGtCalRecord(stgCalRecord, gtCalRecord, businessUnit);
                 errorMessage = processCalibrationSubAgents(stgCalRecord, businessUnit, agentInfo, logId, logs,
                         gtCalRecord != null ? gtCalRecord.getGtsn() : 0L);
@@ -7229,6 +7243,7 @@ stgSpecificCriteria.getSiteCode() : null,
 
     public Boolean processAgentSnConfig(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         List<AgentLogDTO> logs = new ArrayList<>();
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup(businessUnit);
         Boolean response = false;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -7238,6 +7253,10 @@ stgSpecificCriteria.getSiteCode() : null,
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Sn Config Record: " + stgSnConfig.getStgSnConfigId(), logs);
+
+                if (isNullorEmpty(stgSnConfig.getUlWorkOrder())) {
+                    stgSnConfig.setUlWorkOrder(snSetup.getSubstWorkOrder());
+                }
 
                 SnUpperLevel snUpperLevel = null;
                 List<SnUpperLevel> snUpperLevelList = snUpperLevelDAO.getSnUpperLevelByTraceability(
