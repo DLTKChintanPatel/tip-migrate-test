@@ -1,4 +1,4 @@
-// LINT_TAG A6EA7F8A0EA75A1C58779D391EF4764BD5DB0A1ED6987F8C6656D91E2F4CF6F
+// LINT_TAG 3AA9431D1A2FAB4E553A68199D9F1B0EE41796FC44AE5202577574A2E07E3694
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,6 +95,8 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
+
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -143,6 +145,9 @@ public class DMDocumentController {
     
     @Autowired
     ServletContext context;
+
+    @Autowired
+    private PushNotificationService pushNotificationService;
     
     @LoggableList
     @RequestMapping(value = "/dv/dmDocumentList", method = RequestMethod.PUT)
@@ -1045,7 +1050,10 @@ public class DMDocumentController {
         RecordLockingResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                return recordLockingService.lockRecord(aRequest.getDmsn(), "DM", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+                response = recordLockingService.lockRecord(aRequest.getDmsn(), "DM", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+                if(response.isSuccess()) {
+                    pushNotificationService.publish("DM"+aRequest.getDmsn()+aRequest.getBusinessUnit(), response.getLockStatus());
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
