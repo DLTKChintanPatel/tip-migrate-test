@@ -1,4 +1,4 @@
-// LINT_TAG 61CA89B3CBB9FECA01CA577723DBB56457EFE918191CF372E10CA62B4E4D1F5B
+// LINT_TAG 8FCCA00D8CF2C8B4BAAE1BC04CCAB02094DF1992223B5C404D2E28E0AABC43AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2744,8 +2744,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgReceiver.setHostOrganization(queryResult[39].toString());
         stgReceiver.setUnitOfMeasure((String) queryResult[40]);
 
-        if(BigDecimal.ZERO.compareTo(lotQty) >= 0) {
-            stgReceiver.setrStatus("I");
+        if(BigDecimal.ZERO.compareTo(lotQty) == 0) {
+            stgReceiver.setTransType("D");
         }
         stgReceiver.setInspOrigin("R");
         stgReceiver.setTransactionType("RECEIVE");

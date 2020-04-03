@@ -1,4 +1,4 @@
-// LINT_TAG E2E9F9C85C1AE926B3E48C07B8F327122828D6ADEFF8A5D5D7505D8C2B017F22
+// LINT_TAG 456EEF019D8B047785375AD27AAC2496A24E715E5213865994D11477CA4FF912
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5540,7 +5540,11 @@ public class InterfaceToTipQaDataService {
             riRecord.setRStatus("A");
             riRecord.setBusinessUnit(businessUnit);
             newRecord = true;
+        } else if("D".equals(stgReceiver.getTransType())) {
+            riRecord.setRStatus("I");
+            receivingDAO.saveRiRecord(riRecord);
         }
+
         if ("A".equals(riRecord.getRStatus())) {
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
             List<String> businessUnits = new ArrayList<>();
@@ -5600,6 +5604,11 @@ public class InterfaceToTipQaDataService {
                 riRecord.setQtyOpen(qtyOpen);
 //                riRecord.setRevision(riRecord.getRevision()+1);  // revision is  setting in save method
             }
+
+            if("D".equals(stgReceiver.getTransType())) {
+                riRecord.setRStatus("I");
+            }
+
             if (isCombined) {
                 riRecord.setHostOrderNumber("MULTIPLE");
             } else {
