@@ -1,4 +1,4 @@
-// LINT_TAG AA477A56B6C9642E45BF861D86545884FB2D76A06C659860CD6E8CA52A8C8186
+// LINT_TAG 64B0AAFA766FF486F493451ADAE5DFB44A4BB4D1AF891B768FCC35EDCF7F321E
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -2113,7 +2113,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     openCa6mPopUp(this, false);
                 }, 0);
             }
-            if (this.caData.caTypes.typeDisPopup == 78) {
+            if (this.caData.caTypes.typeCaPopup == 78) {
                 let params = {
                     "casn":         this.caLineItem.casn,
                     "caLetter":     this.caLineItem.caLetter,

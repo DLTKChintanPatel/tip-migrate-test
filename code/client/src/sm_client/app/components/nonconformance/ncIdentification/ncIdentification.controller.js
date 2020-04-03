@@ -1,4 +1,4 @@
-// LINT_TAG 4D7A0F45BDE48152E28BE446DC13ABB6AAAEA3C0525DA7F034AE81B48DAD4381
+// LINT_TAG B1CEC9138B05ED3C3CD6D7690971483CDCC612B08BD268098B240778553D9B18
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6221,6 +6221,7 @@ class NcIdentificationController extends NonconformanceController {
             case "RI":
             case "GT_PROCESS":
             case "GT_REPAIR":
+            case "DM":
                 this.initializeDataToCreateNcFromRI();
                 break;
             default:
@@ -6236,6 +6237,9 @@ class NcIdentificationController extends NonconformanceController {
             case "GT_PROCESS":
             case "GT_REPAIR":
                 this.handleCreatedNcRecordFromGTRepair(this.ncRecord);
+                break;
+            case "DM":
+                this.handleCreatedNcRecordFromRI(this.ncRecord, true);
                 break;
             default:
                 break;
@@ -6264,6 +6268,7 @@ class NcIdentificationController extends NonconformanceController {
             case "RI":
             case "GT_PROCESS":
             case "GT_REPAIR":
+            case "DM":
                 this.setRiDataToNc();
                 break;
             default:
@@ -6295,7 +6300,7 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    handleCreatedNcRecordFromRI(ncRecord) {
+    handleCreatedNcRecordFromRI(ncRecord, isFromDM) {
         let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
         let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
         let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
@@ -6329,12 +6334,16 @@ class NcIdentificationController extends NonconformanceController {
                         }
                         angular.element('#warningMessNcIdent').modal('show');
                     } else {
-                        this.createLinkedNcFromRICallback(ncRecord);
+                        if (!isFromDM) {
+                            this.createLinkedNcFromRICallback(ncRecord);
+                        }
                         // parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
                     }
                 });
         } else {
-            this.createLinkedNcFromRICallback(ncRecord);
+            if (!isFromDM) {
+                this.createLinkedNcFromRICallback(ncRecord);
+            }
             // parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
         }
     }

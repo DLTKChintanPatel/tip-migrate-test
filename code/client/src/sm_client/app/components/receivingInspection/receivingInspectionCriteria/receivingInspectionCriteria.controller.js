@@ -1,4 +1,4 @@
-// LINT_TAG B53DC33019E3C019133A214CD762B61FA70B8B9B501C47FA27F93B7856015412
+// LINT_TAG B7B71473082CF7FBAC4298B50993CF30A389BBF0039D6603DF28FD1CE7FBF5C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2592,6 +2592,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (data.passQty) {
                         //Don't do anything to passQty
                         data.failQty = data.sampleSize - data.passQty;
+                        if (data.failQty < 0) {
+                            data.failQty = 0;
+                        }
                     } else {
                         data.passQty = data.sampleSize;
                         data.failQty = 0;
@@ -2600,6 +2603,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (data.failQty) {
                         //Don't do anything to failQty
                         data.passQty = data.sampleSize - data.failQty;
+                        if (data.passQty < 0) {
+                            data.passQty = 0;
+                        }
                     } else {
                         data.passQty = 0;
                         data.failQty = data.sampleSize;
