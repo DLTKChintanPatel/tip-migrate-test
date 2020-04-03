@@ -1016,11 +1016,11 @@ public class DMDocumentService {
             response.setDmDocument(saveDocument);
             
             //lock new record
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(saveDocument.getDmsn(), "DM", userInfo.getLoginId(), saveDocument.getBusinessUnit(), false);
-            if (!lockResponse.isSuccess()) {
-                response.setMessage(lockResponse.getMessage());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }
+//            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(saveDocument.getDmsn(), "DM", userInfo.getLoginId(), saveDocument.getBusinessUnit(), false);
+//            if (!lockResponse.isSuccess()) {
+//                response.setMessage(lockResponse.getMessage());
+//                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            }
         } else {
             PropertyHelper.copyProperties(req, saveDocument);
             saveDocument.setRevision(dmDocument !=null ? (dmDocument.getRevision()+1) : req.getRevision());
@@ -2333,13 +2333,13 @@ public class DMDocumentService {
         response.setKeyword(keyword);
         
         //Do not lock if Dm is readonly
-        if(req.isLockRecord()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(req.getDmsn(), "DM", req.getLoginId(), req.getBusinessUnit(), false);
-            if (!lockResponse.isSuccess()) {
-                response.setMessage(lockResponse.getMessage());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }
-        }
+//        if(req.isLockRecord()){
+//            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(req.getDmsn(), "DM", req.getLoginId(), req.getBusinessUnit(), false);
+//            if (!lockResponse.isSuccess()) {
+//                response.setMessage(lockResponse.getMessage());
+//                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            }
+//        }
         
         if(!isNull(items)){
             for(DmItemDTO item : items){
