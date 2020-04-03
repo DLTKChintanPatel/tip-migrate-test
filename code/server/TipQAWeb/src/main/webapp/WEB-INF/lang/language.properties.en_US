@@ -9832,3 +9832,5 @@ CLEAR_EXISTING_PART_GROUP = Clear Existing Part Group
 CLEAR_EXISTING_COUNTRY_CODE = Clear Existing Country Code
 PART_NUMBER_SUPPLIER_STATUS=Part Number Supplier Status
 PASS_FAIL_QTY_CANNOT_BE_NEGATIVE = Pass/Fail quantity cannot be less than zero.
+UL_WORK_ORDER = Upper Work Order
+UL_LOT_CODE = Upper Lot Code
