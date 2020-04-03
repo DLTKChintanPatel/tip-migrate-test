@@ -241,7 +241,7 @@ public class ApprovalGroupService {
                 isValid = false;
             }
         }
-        if(ncrLoginIds.contains(loginId) || ncrLoginIds.size() == 0){
+        if(ncrLoginIds.contains(loginId) ){
             isValid = true;
         }
         return isValid;
