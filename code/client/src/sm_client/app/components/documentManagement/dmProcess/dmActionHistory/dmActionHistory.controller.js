@@ -1,4 +1,4 @@
-// LINT_TAG 6D4E2EF22B3C2EE6E39BD7DFC50695241D59545037F46891045C2ECBE978D154
+// LINT_TAG F414B111ACEA3B341D23682CBACF2963105E77C726462504CBEDE1B45314BAE6
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../../grid/grid.controller';
 
 class dmActionHistoryController extends dmProcessController {
-    constructor (dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http ) {
-        super( 'dmActionHistory', dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http );
+    constructor (dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService ) {
+        super( 'dmActionHistory', dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService );
         this.stateName = $state.current.name;
         super.activate();
         this.stateName = $state.current.name;
@@ -226,7 +226,7 @@ class dmActionHistoryController extends dmProcessController {
                 }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!super.getGoingToState().includes("dmprocess")) {
+                if (!super.getGoingToState().includes("dmprocess") || super.getGoingToState().includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
                 doLogout = false;
@@ -239,16 +239,6 @@ class dmActionHistoryController extends dmProcessController {
                 break;
         }
         return doLogout;
-    }
-
-    unlockDocument(cleanup) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn
-        };
-        $log.info('params: ' + params);
-        this.dataService.unlockDocument(params, cleanup);
     }
 
     getEditorConfig() {

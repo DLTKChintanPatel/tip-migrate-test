@@ -160,7 +160,7 @@
             <div class=" col-sm-6 col-md-6 col-xs-12">
                 <fieldset class="scheduler-border tipitem">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                    <textarea id="commentArea" class="form-control" rows="4" ng-model="vm.domain.dmData.dmRecord.relStringMtsn" ng-change="vm.commentChanged()"></textarea>
+                    <textarea id="commentArea" class="form-control" rows="4" ng-model="vm.domain.dmData.dmRecord.relStringMtsn" ng-change="vm.commentChanged()" ng-disabled="vm.isStatusViewOnly"></textarea>
                     <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isStatusViewOnly"></attachmentbar>
                 </fieldset>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 86E20DFA4741DC28255F36E34FC833B94AF8497D7C123B89A721053870BF3069
+// LINT_TAG D245BED9865BB00D04B2E69FBC2B0FEEFE8FEAC6A289F72D253BC095DC9B1B94
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -31,8 +31,8 @@ import { openFracasIdentifierFindForm } from '../../../../common/fracasIdentifie
 import lodash from 'lodash';
 
 class DmParentDocumentController extends dmEvaluationController {
-    constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, dmtypedomain ) {
-        super(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
+    constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService, dmtypedomain ) {
+        super(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService, dmtypedomain);
         this.stateName = $state.current.name;
         this.name = 'dmParentDocument';
         this.scope = $scope;
@@ -670,7 +670,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.recordEdited();
     }
 
-    saveData() {
+    saveData(doNotUnlock) {
         if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn) {
             this.unlockDocument();
         }
@@ -700,6 +700,7 @@ class DmParentDocumentController extends dmEvaluationController {
             }
             uploadPromise.then(uploadSuccessful => {
                 if (uploadSuccessful) {
+                    params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
                     this.dataService.saveOrUpdateDmDocument(params).then(data => {
                         if (data.data.message && data.data.message != "AUTO_PROCESS") {
                             this.handleValidationErrors(data.data.message);
@@ -718,6 +719,9 @@ class DmParentDocumentController extends dmEvaluationController {
                             this.domain.deleteDisable = false;
                             this.domain.saveDataDisable = true;
                             this.dropAutoLink = false;
+                            if (!doNotUnlock && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
+                                this.unlockDocument(this.domain.dmData.dmRecord.dmsn);
+                            }
                             // TODO: shouldn't we clean this.domain.dmData.attachments?
                             this.domain.makeDmCopy();
                             this.createdNcsn = null;
@@ -1399,7 +1403,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     showTaskPlanning() {
-        this.saveData();
+        this.saveData(true);
         this.$state.go("app.documentmanagement.dmprocess.dmtaskplan");
     }
 
@@ -1520,6 +1524,10 @@ class DmParentDocumentController extends dmEvaluationController {
         this.domain.saveDataDisable = false;
         this.domain.dmData.dmRecord.docTitle = this.lookUpUIElementById["1"].dataSource.docTitle;
         this.domain.dmData.dmRecord.detailTaskPlanReq = this.lookUpUIElementById["17"].dataSource.detailTaskPlanReq;
+        //Lock the record
+        if (this.domain.lockedDmsn != this.domain.dmData.dmRecord.dmsn) {
+            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+        }
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -1773,6 +1781,23 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView);
                 this.setAccess();
                 this.enableDisableFields();
+                if (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn > 0) {
+                    if (!this.screenIsViewOnly) {
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMess').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMess').modal('show');
+                                this.setScreenViewOnly();
+                            } else {
+                                this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                            }
+                        });
+                    }
+                }
                 this.enableLink();
                 this.drawAsterisks();
                 this.loadCustomElementsData();
@@ -2901,9 +2926,11 @@ class DmParentDocumentController extends dmEvaluationController {
                 }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!super.getGoingToState().includes("dmprocess")) {
+                if (!super.getGoingToState().includes("dmprocess") || super.getGoingToState().includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             case "unloadHandler":
@@ -2925,6 +2952,7 @@ class DmParentDocumentController extends dmEvaluationController {
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
+        this.domain.lockedDmsn = 0;
     }
 
     openZoomMemoForm ( element ) {

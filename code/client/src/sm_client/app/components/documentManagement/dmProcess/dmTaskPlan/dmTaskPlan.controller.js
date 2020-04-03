@@ -1,4 +1,4 @@
-// LINT_TAG FB5EFF4D9E4A997CCA6C3DFA66B00C0C22A19018E3BF8BC0C2F7CE8512C1829D
+// LINT_TAG 9CA711D431CDB5842F6C1F4C9182889DA40E6ABB448345CC4FFA4D3A717DEF2A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -8,8 +8,8 @@ import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.cont
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class DmTaskPlanController extends dmProcessController {
-    constructor ( dmTaskPlanService, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout, messageDialogBoxService, $http ) {
-        super('dmTaskPlan', dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
+    constructor ( dmTaskPlanService, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout, messageDialogBoxService, $http, notificationService ) {
+        super('dmTaskPlan', dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService);
         this.dmscope = $scope;
         this.fromState = $state.previousState.name;
         this.dmTaskPlanService = dmTaskPlanService;
@@ -98,6 +98,26 @@ class DmTaskPlanController extends dmProcessController {
             this.initAttachmentBars();
             this.loadTaskPlanGrid();
             this.applyEditCapabilities();
+            if (this.domain.dmData.dmRecord.dmsn && this.gridCanEdit) {
+                if (this.gridCanEdit) {
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessDmTask').modal('show');
+                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessDmTask').modal('show');
+                            this.gridCanEdit = false;
+                            this.recordIsViewOnly = true;
+                            this.addDeleteDisable = true;
+                            this.reSeqDisable = true;
+                        } else {
+                            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+                        }
+                    });
+                }   
+            }
         }
     }
 
@@ -1299,9 +1319,10 @@ class DmTaskPlanController extends dmProcessController {
                 }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!super.getGoingToState().includes("dmprocess")) {
+                if ( this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn ) {
                     this.unlockDocument();
                 }
+                this.domain.lockedByOther = false;
                 doLogout = false;
                 break;
             case "unloadHandler":
@@ -1312,16 +1333,6 @@ class DmTaskPlanController extends dmProcessController {
                 break;
         }
         return doLogout;
-    }
-
-    unlockDocument(cleanup) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn
-        };
-        $log.info('params: ' + params);
-        this.dataService.unlockDocument(params, cleanup);
     }
 
     openZoomMemoForm ( element ) {
@@ -1351,7 +1362,7 @@ class DmTaskPlanController extends dmProcessController {
         let isDisabled = false;
         this.dispoTaskInsAttachSettings.isViewOnly = false;
         this.taskResultsAttachSettings.isViewOnly = false;
-        if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
+        if (this.domain.dmData.dmRecord.dmStatus == 'REL' || !this.gridCanEdit) {
             this.dispoTaskInsAttachSettings.isViewOnly = true;
             this.taskResultsAttachSettings.isViewOnly = true;
             return true;
