@@ -1,4 +1,4 @@
-// LINT_TAG D1A166FF82547A26A36F1DCC9806B43515E7785F214B670FAE36C52ABB96269
+// LINT_TAG 6728F1DD3B70299754B42F046851ACC138E5FA0CE1C3CA15C5D17022DE9DD305
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7100,7 +7100,7 @@ stgSpecificCriteria.getSiteCode() : null,
             if (!"Success".equals(validationResult)) {
                 errorMessage = processErrorInAgentOperation(validationResult, null, "processStgCalItem", agentInfo,
                         logs, logId);
-            } else if ("A".equals(stgCalRecord.getTransType())) {
+            } else if ("A".equals(stgCalRecord.getTransType()) || "U".equals(stgCalRecord.getTransType())) {
                 gtCalRecord = saveGtCalRecord(stgCalRecord, gtCalRecord, businessUnit);
                 errorMessage = processCalibrationSubAgents(stgCalRecord, businessUnit, agentInfo, logId, logs,
                         gtCalRecord != null ? gtCalRecord.getGtsn() : 0L);
