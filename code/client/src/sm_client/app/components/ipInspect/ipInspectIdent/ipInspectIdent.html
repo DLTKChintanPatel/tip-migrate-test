@@ -2,11 +2,11 @@
     <div class="white-bk" id="ipInspectIdentId">
         <div class="row col-sm-12">
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                <label>{{vm.vari[0].DATE_REVISED}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.dateModified"  name="none" autocomplete="off"/>
             </div>
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                <label>{{vm.vari[0].REVISED_BY}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                 <div class="row">
                     <div class="col-sm-12">
                         <input type="text" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.whoModified"  name="none" autocomplete="off"/>
@@ -15,7 +15,7 @@
                 </div>
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
-                <label>{{vm.vari[0].REVISION}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
                 <input type="number" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.revision" />
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
