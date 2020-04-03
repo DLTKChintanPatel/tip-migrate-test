@@ -1,4 +1,4 @@
-// LINT_TAG BE9B6DC2B3EF5E8D572C92EE60394978FC4CCB8FA4E2AC79B9D616533B0F3094
+// LINT_TAG 1A73A8AB115BB7E9B68C4FB682E2D9E077DA718D01959DC35DC48D7830B26F0D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -986,18 +986,17 @@ public class InspectionService {
         
         List<InspectionCriteriaDTO> criteriaDTOList = getCriteria( ipRec, buList, userInfo.getLoginId(), procCodes, ipSetup, ipType );
         req.setSpecificCriteriaDTOList( criteriaDTOList );
-        
-        if(!isNull(req.getIsInitiating()) && req.getIsInitiating()){
 
-            InspectionResponseDTO response1 = new InspectionResponseDTO();
-            response1.setSpecificCriteriaDTOList(criteriaDTOList);
-            response1.setBusinessUnit(userInfo.getBusinessUnit());
-            response1.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
-            response1.setLoginId(userInfo.getLoginId());
-            processDMTemplatesAndUpdateCriteriaDTOList(response1);
-            criteriaDTOList = response1.getSpecificCriteriaDTOList();
-            req.setSpecificCriteriaDTOList(criteriaDTOList);
+        InspectionResponseDTO response1 = new InspectionResponseDTO();
+        response1.setSpecificCriteriaDTOList(criteriaDTOList);
+        response1.setBusinessUnit(userInfo.getBusinessUnit());
+        response1.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
+        response1.setLoginId(userInfo.getLoginId());
+        processDMTemplatesAndUpdateCriteriaDTOList(response1);
+        criteriaDTOList = response1.getSpecificCriteriaDTOList();
+        req.setSpecificCriteriaDTOList(criteriaDTOList);
 
+        if(!isNull(req.getIsInitiating()) && req.getIsInitiating()) {
             IpMaster ipMaster = inspectionDAO.getIpMasterRecord(ipRec.getPartNumber(), ipRec.getOperationCode(), ipRec.getBusinessUnit());
             if(ipMaster != null) {
                 for (InspectionCriteriaDTO inspectionCriteriaDTO: criteriaDTOList) {

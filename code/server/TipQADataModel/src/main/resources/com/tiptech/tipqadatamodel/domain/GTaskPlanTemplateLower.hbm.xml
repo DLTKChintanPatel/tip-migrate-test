@@ -25,7 +25,7 @@ and open the template in the editor.
     <property name="templateULSN" type="long">
       <column name="TEMPLATE_ULSN" precision="10" scale="0" not-null="true"/>
     </property>
-    <property name="taskPlanMTSN" type="java.lang.Long">
+    <property name="taskPlanMtsn" type="java.lang.Long">
       <column name="TASK_PLAN_MTSN" precision="10" scale="0">
         <comment>A numerical value used to reference the Task Plan memo field.</comment>
       </column>

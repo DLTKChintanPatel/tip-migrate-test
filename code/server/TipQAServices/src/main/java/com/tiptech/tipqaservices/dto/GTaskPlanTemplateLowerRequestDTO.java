@@ -1,4 +1,4 @@
-// LINT_TAG 3ED63C9035E071DB0D922D88CD83E2086250A4847DBDC6A823B2FFC6B8BF690C
+// LINT_TAG 16CA8CD30972EA47731E014701B7FF4BF0A0DB13350E6FDEF9BB3740198A7223
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,7 @@ public class GTaskPlanTemplateLowerRequestDTO{
      private long templateULSN;
      private String taskCode;
      private String taskDesc;
-     private Long taskPlanMTSN;
+     private Long taskPlanMtsn;
      private long attachGrpTaskPlan;
      private String whoModified;
      @JsonSerialize(using=JsonDateSerializer.class)
@@ -74,12 +74,12 @@ public class GTaskPlanTemplateLowerRequestDTO{
         this.taskDesc = taskDesc;
     }
 
-    public Long getTaskPlanMTSN() {
-        return taskPlanMTSN;
+    public Long getTaskPlanMtsn() {
+        return taskPlanMtsn;
     }
 
-    public void setTaskPlanMTSN(Long taskPlanMTSN) {
-        this.taskPlanMTSN = taskPlanMTSN;
+    public void setTaskPlanMtsn(Long taskPlanMtsn) {
+        this.taskPlanMtsn = taskPlanMtsn;
     }
 
     public long getAttachGrpTaskPlan() {

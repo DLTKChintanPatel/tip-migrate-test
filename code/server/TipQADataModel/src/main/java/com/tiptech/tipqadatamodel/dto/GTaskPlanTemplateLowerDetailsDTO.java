@@ -1,4 +1,4 @@
-// LINT_TAG F2285AF8D686EBE4D99D894FEAF876B8B9BCFF2509CF8E6CF3E3F71B69F9B4C9
+// LINT_TAG EF2EFCC3D4958B0D9126BC7CB5CB683A167C069EFC98BAA14113B97DED64B44A
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -9,7 +9,7 @@ public class GTaskPlanTemplateLowerDetailsDTO {
      private long templateULSN;
      private String taskCode;
      private String taskDesc;
-     private Long taskPlanMTSN;
+     private Long taskPlanMtsn;
      private long attachGrpTaskPlan;
      private String whoModified;
      private Date dateModified;
@@ -26,7 +26,7 @@ public class GTaskPlanTemplateLowerDetailsDTO {
         this.templateULSN = element[2] == null ? null : ((Number) element[2]).longValue();
         this.taskCode = (String) element[3];
         this.taskDesc = (String) element[4];
-        this.taskPlanMTSN = element[5] == null ? null : ((Number) element[5]).longValue();
+        this.taskPlanMtsn = element[5] == null ? null : ((Number) element[5]).longValue();
         this.attachGrpTaskPlan = element[6] == null ? null : ((Number) element[6]).longValue();
         this.whoModified = (String) element[7];
         this.dateModified = (Date) element[8];
@@ -76,12 +76,12 @@ public class GTaskPlanTemplateLowerDetailsDTO {
         this.taskDesc = taskDesc;
     }
 
-    public Long getTaskPlanMTSN() {
-        return taskPlanMTSN;
+    public Long getTaskPlanMtsn() {
+        return taskPlanMtsn;
     }
 
-    public void setTaskPlanMTSN(Long taskPlanMTSN) {
-        this.taskPlanMTSN = taskPlanMTSN;
+    public void setTaskPlanMtsn(Long taskPlanMtsn) {
+        this.taskPlanMtsn = taskPlanMtsn;
     }
 
     public long getAttachGrpTaskPlan() {

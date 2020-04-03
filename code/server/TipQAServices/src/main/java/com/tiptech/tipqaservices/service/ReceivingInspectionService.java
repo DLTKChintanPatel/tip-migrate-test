@@ -2697,6 +2697,14 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
         }
 
+        if(passCnt < 0 || failCnt < 0) {
+            validationType = ValidationType.Validation;
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful(false);
+            resultPair.setMessage("PASS_FAIL_QTY_CANNOT_BE_NEGATIVE");
+            addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
+        }
+
         String tempMessage = "";
         if(fails.size() > 0) {
             tempMessage = new ObjectMapper().writeValueAsString(fails);
