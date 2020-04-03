@@ -173,6 +173,7 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
 
     changeSeletedRow() {
         let dataGrid = getGridInstance(this.specificListGridContainer);
+        this.domain.workInstructions.recordEdited = false;
         if (this.domain.workInstructions.specificInstructionList.length > 0) {
             dataGrid.selectRows(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex], false);
             this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];

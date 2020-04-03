@@ -6,7 +6,7 @@
     </div>
     <div class="row white-bk" style="margin:0">
         <div class="col-sm-2 col-xs-1">
-            <label>Commodity Code</label>
+            <label ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">Commodity Code</label>
         </div>
         <div class="col-sm-2">
             <input type="text" id="commodityCode" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commRefNum" readonly name="commodityCode" name="commodityCode" autocomplete="off">

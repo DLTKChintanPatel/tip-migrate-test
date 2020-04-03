@@ -209,7 +209,7 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-2 col-sm-2">
-                        <label>{{vm.vari[0].SUPPLIER}}</label><span ng-show="vm.isSupplierReq" class="required">*</span>
+                        <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label><span ng-show="vm.isSupplierReq" class="required">*</span>
                     </div>
                     <div class="col-md-5 col-sm-5">
                         <input class="form-control" type="text" ng-model="vm.setParams.supplier" ng-disabled="vm.isSupplierReadOnly" capitalize="true" name="none" autocomplete="off">
@@ -217,7 +217,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].SITE_CODE}}</label><span ng-show="vm.isSiteCodeReq" class="required">*</span>
+                        <label ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label><span ng-show="vm.isSiteCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
                         <select ng-model="vm.setParams.siteCode" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.siteCodeList" ng-disabled="vm.isSiteCodeReadOnly"></select>
@@ -225,7 +225,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].PROJECT}}</label><span ng-show="vm.isProjectReq" class="required">*</span>
+                        <label ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label><span ng-show="vm.isProjectReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
                         <input class="form-control" type="text" ng-model="vm.setParams.project" ng-disabled="vm.isProjectReadOnly" capitalize="true" name="none" autocomplete="off">
@@ -233,7 +233,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].LOCATION_CODE}}</label><span ng-show="vm.isLocationCodeReq" class="required">*</span>
+                        <label ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label><span ng-show="vm.isLocationCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
                         <select ng-model="vm.setParams.locationCode" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.locationCodeList" ng-disabled="vm.isLocationCodeReadOnly"></select>
@@ -241,7 +241,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].FACTORY_CODE}}</label><span ng-show="vm.isFactoryCodeReq" class="required">*</span>
+                        <label ng-mouseenter="vm.openHelpInfo('Factory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FACTORY_CODE}}</label><span ng-show="vm.isFactoryCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
                         <select ng-model="vm.setParams.factoryCode" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.factoryCodeList" ng-disabled="vm.isFactoryCodeReadOnly"></select>
