@@ -1,4 +1,4 @@
-// LINT_TAG 6D434B271F99115F3D34328B93E5CB8BF0F1D8D60E4166F7B6DB1784CB40F13F
+// LINT_TAG 86E20DFA4741DC28255F36E34FC833B94AF8497D7C123B89A721053870BF3069
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -73,6 +73,11 @@ class DmParentDocumentController extends dmEvaluationController {
             } else {
                 this.defaultScreenSetup();
             }
+        }
+
+        if ($stateParams.ncsn) {
+            this.createdNcsn = $stateParams.ncsn;
+            $stateParams.ncsn = null;
         }
 
         this.dmsn = null;
@@ -715,6 +720,7 @@ class DmParentDocumentController extends dmEvaluationController {
                             this.dropAutoLink = false;
                             // TODO: shouldn't we clean this.domain.dmData.attachments?
                             this.domain.makeDmCopy();
+                            this.createdNcsn = null;
                             this.saveCustomElementsData();
                             if (data.data.message && data.data.message === "AUTO_PROCESS") {
                                 this.scope.$emit("PROCESS_DM", "PROCESS_DM");
@@ -1774,6 +1780,9 @@ class DmParentDocumentController extends dmEvaluationController {
                 self = this;
                 setTimeout(function () {
                     self.dataChanged = false;
+                    if (self.createdNcsn) {
+                        self.createLinkedNcCallback({ "ncsn": self.createdNcsn });
+                    }
                 }, 250);
             });
         });
