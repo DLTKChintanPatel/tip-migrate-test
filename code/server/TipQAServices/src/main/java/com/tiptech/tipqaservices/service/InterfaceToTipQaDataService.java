@@ -6172,6 +6172,8 @@ public class InterfaceToTipQaDataService {
                                 "Unable to add the login record for : " + stgPersonnel.getLoginid() + " due to " +
                                         "incorrect setup. The business unit does have a default security group",
                                 logs);
+                        savePersonnelOrAcids = false;
+                        savePersonnelOrAcidsBum = false;
                     } else {
                         //ACIDS UPDATE BEGINS
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
