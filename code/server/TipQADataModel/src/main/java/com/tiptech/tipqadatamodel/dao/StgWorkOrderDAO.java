@@ -21,12 +21,6 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import java.io.IOException;
-import java.sql.SQLException;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -43,6 +37,13 @@ import org.hibernate.transform.AliasToEntityMapResultTransformer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 @Repository(value = "StgWorkOrderDAO")
 @Transactional
@@ -267,7 +268,24 @@ public class StgWorkOrderDAO extends BaseDAO{
             return (Long) routeCode.getRouteRev();
         }
     }
-    
+
+    public Boolean checkIfExistsWarehouse(List<String> businessUnitList, String warehouseId) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GWarehouse.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("warehouse", warehouseId));
+
+        List<GWarehouse> warehouse = (List<GWarehouse>) cr.list();
+
+        if (!warehouse.isEmpty()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+
     public Boolean checkIfExistsWarehouse(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         

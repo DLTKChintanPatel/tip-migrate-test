@@ -2210,16 +2210,15 @@ public class InterfaceToTipQaDataService {
                     List<String> busList = new ArrayList();
                     busList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
 
-                    Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(busList);
-                    if (!warehouseExists) {
-                        String warehouse = stgWorkOrder.getWarehouse();
-                        if (!StringUtils.isBlank(warehouse)) {
+                    String warehouse = stgWorkOrder.getWarehouse();
+                    if(!StringUtils.isBlank(warehouse)) {
+                        Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(busList, warehouse );
+                        if (!warehouseExists) {
                             addWarehouse(stgWorkOrder.getBusinessUnit(), warehouse, null, businessUnitObject);
-                        } else {
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                                    "Warehouse does not exists for work order : " + workOrder.getWorkOrder(), logs);
                         }
-
+                    } else {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                "Warehouse does not exists for work order : " + workOrder.getWorkOrder(), logs);
                     }
 
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
