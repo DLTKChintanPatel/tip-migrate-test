@@ -32,7 +32,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  	
 	  Execute Immediate
-		'ALTER TABLE STG_SN_CONFIG MODIFY UL_WORK_ORDER VARCHAR2(50 CHAR) NULL';
+	  'ALTER TABLE STG_SN_CONFIG MODIFY UL_WORK_ORDER VARCHAR2(50 CHAR) NULL';
 		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
