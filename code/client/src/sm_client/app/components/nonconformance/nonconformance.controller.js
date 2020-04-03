@@ -1,4 +1,4 @@
-// LINT_TAG 12BBE92B206964E1CAC7ED6FC98DDC9F9F98A3A92CE716B0F1DA7DC586FC9553
+// LINT_TAG 958738EF85205E4124ACE677A77D2F87C891F82ACB01DCFAD7A85B0A3D69DE11
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -31,7 +31,7 @@ class NonconformanceController extends ComponentController {
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/traceableresult" || this.$state.previousState.url == "/ipinspectresult") {
+        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/traceableresult" || this.$state.previousState.url == "/ipinspectresult" || this.$state.previousState.url == "/dmparentdocument") {
             this.savePreviousState();
         }
 
@@ -1904,9 +1904,12 @@ class NonconformanceController extends ComponentController {
     onDoneClick() {
         let ncRec = this.domain.getNcData();
         if (this.domain.previousState) {
-            let params = { "ncsn": ncRec.ncsn, "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
-            if (ncRec.modLinkFrom == "RI" && ncRec.modLinkSn) {
-                params.risn = ncRec.modLinkSn;
+            let params = {};
+            if (ncRec) {
+                params = { "ncsn": ncRec.ncsn, "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
+                if (ncRec.modLinkFrom == "RI" && ncRec.modLinkSn) {
+                    params.risn = ncRec.modLinkSn;
+                }
             }
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
