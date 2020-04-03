@@ -1,13 +1,13 @@
 /*
-    Quality Database Modification SQL Script
-    Copyright (C) TIP Technologies, Inc. 1989-2020
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-    date: 04/03/2020
-    versions: WEB
-    issue: 40446
-    desc: Add new field to STG_ROUTE_CODE
-    New Fields: STEP_ORDER_SUB	
+       date: 04/03/2020
+   versions: 10.0.0.11
+      issue: Ontime 40300
+       desc: altering UL_WORK_ORDER column to nullable
 */
+
 
 DECLARE 
   filename varchar(10);
@@ -17,7 +17,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200403a';
+  filename := 'o200403b';
   res := update_begin_step(filename, '10.0.0.11');
   if res = 1 then
     Begin
@@ -30,14 +30,10 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-	  BEGIN
-		Execute Immediate 'ALTER TABLE STG_ROUTE_CODE ADD STEP_ORDER_SUB NUMBER(10,0)';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
-	  END;
-	 
+	  	
+	  Execute Immediate
+	  'ALTER TABLE STG_SN_CONFIG MODIFY UL_WORK_ORDER VARCHAR2(50 CHAR) NULL';
+		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
