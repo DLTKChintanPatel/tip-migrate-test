@@ -264,7 +264,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         let params = {
             "isSpecificInstructionDetailUpdated":  true,
             "isSpecificInstructionCommentUpdated": this.domain.workInstructions.textEdited == true ? true : false,
-            "specificInstructionCommentText":      this.domain.workInstructions.specificInstructionsHeaderText,
+            "specificInstructionCommentText":      this.updateHtml5ToSave(),
             "snSpecificInstruction":               this.domain.workInstructions.specificInstructionsHeader,
         };
 
@@ -302,6 +302,18 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
                 }
             });
+    }
+
+    updateHtml5ToSave() {
+        let saveHtml = "";
+        saveHtml = angular.copy(this.domain.workInstructions.specificInstructionsHeaderText);
+        var elements = document.getElementsByClassName("customElement");
+        for (var i = 0; i < elements.length; i++) {
+            if (elements[i].id != 0) {
+                saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
+            }
+        }
+        return saveHtml;
     }
 
     generalWorkSpecInstructionWarningModalClickOK() {
