@@ -4376,10 +4376,6 @@ public class InterfaceToTipQaDataService {
                 GCustomerSites gCustomerSites = stgCustomerDAO.getGCustomerSites(businessUnit,
                         stgSites.getCustomerNumber(), stgSites.getHostAddressId());
                 Boolean newRecord = !(gCustomerSites.getGCustomerSitesPk() > 0L);
-                gCustomerSites.setRStatus("A");
-                if ("D".equals(stgSites.getTransType())) {
-                    gCustomerSites.setRStatus("I");
-                }
 
                 propertiesToSkip = getNullPropertyNames(stgSites);
                 if (newRecord) {
@@ -4391,6 +4387,10 @@ public class InterfaceToTipQaDataService {
                 }
 
                 copyProperties(stgSites, gCustomerSites, propertiesToSkip);
+                gCustomerSites.setRStatus("A");
+                if ("D".equals(stgSites.getTransType())) {
+                    gCustomerSites.setRStatus("I");
+                }
                 long maxSiteId = stgCustomerDAO.getMaxSiteIdOfCustomerSite(stgSites.getCustomerNumber(), businessUnit);
                 gCustomerSites.setSiteId(maxSiteId + 1L);
 
