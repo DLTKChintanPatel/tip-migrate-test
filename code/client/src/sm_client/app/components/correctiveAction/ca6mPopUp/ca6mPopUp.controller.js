@@ -1,4 +1,4 @@
-// LINT_TAG 8D2A55823E7E076EBD36DB692FC818334596A0DF82102C6EB24199B88B890D60
+// LINT_TAG F4651C37CFDC3C388EA917B569F4B1050F725A7BD760C95ED9DE034E120CC544
 
 'use strict';
 import $log from 'hlog';
@@ -89,21 +89,22 @@ class Ca6mPopUpController {
     }
 
     clickCa6mPopUpOkFunction() {
-        if (this.ca6mPopupData.primaryCause != null && this.ca6mPopupData.primaryCause > 0) {
-            let params = {
-                "ca6MPopupCodes": this.ca6mPopupCodes,
-                "ca6MPopupData":  this.ca6mPopupData
-            };
-            this.dataService.saveCa6MPopupData(params).then(data => {
-                if (data.data.message) {
-                    this.showWarningMessage(data.data.message);
-                } else {
-                    angular.element('#ca6mPopUpForm').modal('hide');
-                }
-            });
-        } else {
-            this.showWarningMessage("SELECT_PRIMARY_CAUSE");
-        }
+        // if (this.ca6mPopupData.primaryCause != null && this.ca6mPopupData.primaryCause > 0) {
+        let params = {
+            "ca6MPopupCodes": this.ca6mPopupCodes,
+            "ca6MPopupData":  this.ca6mPopupData
+        };
+        this.dataService.saveCa6MPopupData(params).then(data => {
+            if (data.data.message) {
+                this.showWarningMessage(data.data.message);
+            } else {
+                angular.element('#ca6mPopUpForm').modal('hide');
+            }
+        });
+        // }
+        //  else {
+        //     this.showWarningMessage("SELECT_PRIMARY_CAUSE");
+        // }
     }
 
     showWarningMessage(msg) {
