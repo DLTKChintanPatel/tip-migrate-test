@@ -49,6 +49,7 @@ export class NotificationService {
 
     subscribe(topic, scope) {
         this.TopicSubscibers.push({ "topic": topic, "scope": scope });
+        console.log("Websocket: (subscribe)connection status: " + this.ws.ws.readyState);
         if (this.connected && this.isOpen()) {
             this.topicSubscribe(topic, scope);
         } else {
@@ -71,6 +72,7 @@ export class NotificationService {
     }
 
     unsubscribe(topic, scope) {
+        console.log("Websocket: (unsubscribe)connection status: " + this.ws.ws.readyState);
         let sub = this.getSubscription(topic, scope);
         if (sub && sub.subscriptionId) {
             sub.subscriptionId.unsubscribe(sub.subscriptionId.id);
