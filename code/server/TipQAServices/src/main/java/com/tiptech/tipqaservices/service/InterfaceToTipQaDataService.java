@@ -1712,12 +1712,13 @@ public class InterfaceToTipQaDataService {
                         "Commodity record: " + stgCommodity.getCommRefNum(), logs);
                 GCommCode commodity = stgCommCodeDAO.getCommodityCode(businessUnit, stgCommodity.getCommRefNum());
                 Boolean newRecord = !(commodity.getGCommCodePk() > 0L);
-                if ("A".equals(commodity.getRStatus())) {
+
                     /** transType -
                      A=Add
                      U=Update - If the record does not exist, then it will act as an "A" (add).
                      D=Delete
                      */
+                    commodity.setRStatus("A");
                     if ("D".equals(stgCommodity.getTransType()) && !newRecord) {
                         commodity.setRStatus("I");  //Inactivate the commodity in main table
                     }
@@ -1746,7 +1747,6 @@ public class InterfaceToTipQaDataService {
                     stgCommodity.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgCommodity);
                     stgCommCodeDAO.saveCommodityCode(stgCommodity, false, logId, agentInfo, logs);
-                }
             }
             response = true;
         } catch (Exception e) {
@@ -1780,12 +1780,12 @@ public class InterfaceToTipQaDataService {
                         "Project record: " + stgProject.getProject(), logs);
                 GProject project = stgProjectDAO.getProject(businessUnit, stgProject.getProject());
                 Boolean newRecord = !(project.getgProjectPK() > 0L);
-                if ("A".equals(project.getrStatus())) {
                     /** transType -
                      A=Add
                      U=Update - If the record does not exist, then it will act as an "A" (add).
                      D=Delete
                      */
+                    project.setrStatus("A");
                     if ("D".equals(stgProject.getTransType()) && !newRecord) {
                         project.setrStatus("I");  //Inactivate the commodity in main table
                     }
@@ -1820,15 +1820,15 @@ public class InterfaceToTipQaDataService {
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgProject);
                     errorFound = !saveResult;
                     stgProjectDAO.saveProject(stgProject, false, logId, agentInfo, logs);
-                }
+
 
                 if (!isNull(stgProject.getTaskNumber())) {
                     errorMessage = null;
                     GProjectTask projectTask = stgProjectDAO.getProjectTask(businessUnit, stgProject.getProject(),
                             stgProject.getTaskId());
                     newRecord = !(projectTask.getgProjectTaskPK() > 0L);
-                    if ("A".equals(projectTask.getrStatus())) {
 
+                        projectTask.setrStatus("A");
                         if ("D".equals(stgProject.getTransType()) && !newRecord) {
                             projectTask.setrStatus("I");  //Inactivate the commodity in main table
                         }
@@ -1848,7 +1848,6 @@ public class InterfaceToTipQaDataService {
                         ignorePropertiesCopy[ignoreProperties.length] = "projectId";
                         copyProperties(stgProject, projectTask, ignorePropertiesCopy);
 
-                        Boolean saveResult = false;
                         try {
                             saveResult = stgProjectDAO.saveOrUpdateProject(projectTask);
                         } catch (Exception ex) {
@@ -1871,7 +1870,7 @@ public class InterfaceToTipQaDataService {
                             // do nothing
                             logger.error(e);
                         }
-                    }
+
                 }
             }
             response = true;
@@ -1936,7 +1935,7 @@ public class InterfaceToTipQaDataService {
                     stgRepairOrder.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgRepairOrder);
                     stgRepairOrderDAO.saveRepairOrder(stgRepairOrder, false, logId, agentInfo, logs);
-                }
+            }
             }
             response = true;
         } catch (Exception e) {
@@ -1989,8 +1988,7 @@ public class InterfaceToTipQaDataService {
                             stgItemMaster.getPartNumber());
                     SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
                     Boolean newRecord = !(itemMaster.getGItemMasterPk() > 0L);
-                    if ("A".equals(itemMaster.getRStatus())) {
-
+                        itemMaster.setRStatus("A");
                         if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
                             itemMaster.setRStatus("I");  //Inactivate the itemMaster in main table
                         }
@@ -2053,19 +2051,19 @@ public class InterfaceToTipQaDataService {
                             errorMessage = e.getMessage();
                             logger.error(e);
                         }
-                    }
                 } else {
                     GWarehouseToItemRel warehouseToItemRel = warehouseToItemRelDAO.getWarehouseToItemRel(businessUnit,
                             stgItemMaster.getPartNumber(), stgItemMaster.getWarehouse());
 
                     Boolean newRecord = warehouseToItemRel.getWarehouse() == null ? true : false;
 
-                    if ("A".equals(warehouseToItemRel.getrStatus())) {
+
                     /* transType -
                      A=Add
                      U=Update - If the record does not exist, then it will act as an "A" (add).
                      D=Delete
                      */
+                    warehouseToItemRel.setrStatus("A");
                         if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
                             warehouseToItemRel.setrStatus("I");  //Inactivate the itemMaster in main table
                         }
@@ -2081,7 +2079,7 @@ public class InterfaceToTipQaDataService {
                             logger.error(ex);
                         }
 
-                    }
+
 
                 }
                 stgItemMaster.setrStatus(saveResult ? "C" : "E");
@@ -2252,7 +2250,7 @@ public class InterfaceToTipQaDataService {
                     if (responseStgWorkOrder && hasSavedWorkOrder) {
                         stgWorkOrdersForSn.add(stgWorkOrder);
                     }
-                }
+            }
             }
             response = true;
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -3875,8 +3873,8 @@ public class InterfaceToTipQaDataService {
                                 "Vendor record: " + stgVendor.getvNumber(), logs);
                         GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getvNumber());
                         Boolean newRecord = !(gVendor.getGVendorPk() > 0L);
-                        if ("A".equals(gVendor.getRStatus())) {
 
+                            gVendor.setRStatus("A");
                             if ("D".equals(stgVendor.getTransType()) && !newRecord) {
                                 gVendor.setRStatus("I");
                             }
@@ -3946,7 +3944,7 @@ public class InterfaceToTipQaDataService {
                             stgVendor.setrStatus(saveResult ? "C" : "E");
                             ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgVendor);
                             stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
-                        }
+
                     }
                 } catch (Exception e) {
                     String stackTrace = AgentUtil.getStackTraceMessage(e);
@@ -3999,7 +3997,8 @@ public class InterfaceToTipQaDataService {
                             updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
                         }
 
-                        if ("A".equals(vendorSites.getRStatus())) {
+
+                            vendorSites.setRStatus("A");
                             if ("D".equals(stgSites.getTransType()) && !newRecord) {
                                 vendorSites.setRStatus("I");
                             }
@@ -4061,7 +4060,7 @@ public class InterfaceToTipQaDataService {
                                             gBusinessUnit.getParentBu());
                                 }
                             }
-                        }
+
                     }
                 } catch (Exception ex) {
                     logger.error("InterfaceToTipQaDAO.processAgentVendor Exception: [3348]", ex);
@@ -4377,10 +4376,6 @@ public class InterfaceToTipQaDataService {
                 GCustomerSites gCustomerSites = stgCustomerDAO.getGCustomerSites(businessUnit,
                         stgSites.getCustomerNumber(), stgSites.getHostAddressId());
                 Boolean newRecord = !(gCustomerSites.getGCustomerSitesPk() > 0L);
-                gCustomerSites.setRStatus("A");
-                if ("D".equals(stgSites.getTransType())) {
-                    gCustomerSites.setRStatus("I");
-                }
 
                 propertiesToSkip = getNullPropertyNames(stgSites);
                 if (newRecord) {
@@ -4392,6 +4387,10 @@ public class InterfaceToTipQaDataService {
                 }
 
                 copyProperties(stgSites, gCustomerSites, propertiesToSkip);
+                gCustomerSites.setRStatus("A");
+                if ("D".equals(stgSites.getTransType())) {
+                    gCustomerSites.setRStatus("I");
+                }
                 long maxSiteId = stgCustomerDAO.getMaxSiteIdOfCustomerSite(stgSites.getCustomerNumber(), businessUnit);
                 gCustomerSites.setSiteId(maxSiteId + 1L);
 
@@ -4424,10 +4423,7 @@ public class InterfaceToTipQaDataService {
                         stgSiteContacts.getCustomerNumber(), stgSiteContacts.getHostAddressId(),
                         stgSiteContacts.getHostContactId());
                 Boolean newRecord = !(gCustomerSiteContacts.getGCustomerSiteContactsPk() > 0L);
-                gCustomerSiteContacts.setRStatus("A");
-                if ("D".equals(stgSiteContacts.getTransType())) {
-                    gCustomerSiteContacts.setRStatus("I");
-                }
+
 
                 String[] nullPropertyNames = getNullPropertyNames(stgSiteContacts);
                 if (newRecord) {
@@ -4442,7 +4438,10 @@ public class InterfaceToTipQaDataService {
                 }
 
                 copyProperties(stgSiteContacts, gCustomerSiteContacts, propertiesToSkip);
-
+                gCustomerSiteContacts.setRStatus("A");
+                if ("D".equals(stgSiteContacts.getTransType())) {
+                    gCustomerSiteContacts.setRStatus("I");
+                }
                 Boolean saveResult = true;
                 try {
                     gCustomerDAO.saveOrUpdateCustomerSiteContact(gCustomerSiteContacts);
