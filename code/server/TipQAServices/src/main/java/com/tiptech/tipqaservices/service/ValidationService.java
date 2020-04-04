@@ -1938,15 +1938,19 @@ public class ValidationService {
             if(inValid && shelfLifeWipExpirValidationType.equals(ValidationType.Lookup)){
                 shelfLifeWipExpirValidationResult.setMessage( "THE_SHELF_LIFE_WIP_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION_DO_YOU_WISH_TO_CONTINUE");
                 shelfLifeWipExpirValidationResult.setIsSuccessful(false);
-            }
-            if(isNull(shelfLifeWipExpiration) && !shelfLifeWipExpirValidationType.equals(ValidationType.NullAllow)) {
+            } else if(inValid) {
                 shelfLifeWipExpirValidationResult.setMessage( "SHELF_LIFE_WIP_EXPIRATION_DATE");
                 shelfLifeWipExpirValidationResult.setIsSuccessful(false);
             }
-            if(inValid && (shelfLifeWipExpirValidationType.equals(ValidationType.Validation) || shelfLifeWipExpirValidationType.equals(ValidationType.NullAllow))){
-                shelfLifeWipExpirValidationResult.setMessage( "SHELF_LIFE_WIP_EXPIRATION_DATE");
-                shelfLifeWipExpirValidationResult.setIsSuccessful(false);
-            }
+            // 40467 - removed validation for self life WIP expiration date if value is null
+//            if(isNull(shelfLifeWipExpiration) && !shelfLifeWipExpirValidationType.equals(ValidationType.NullAllow)) {
+//                shelfLifeWipExpirValidationResult.setMessage( "SHELF_LIFE_WIP_EXPIRATION_DATE");
+//                shelfLifeWipExpirValidationResult.setIsSuccessful(false);
+//            }
+//            if(inValid && (shelfLifeWipExpirValidationType.equals(ValidationType.Validation) || shelfLifeWipExpirValidationType.equals(ValidationType.NullAllow))){
+//                shelfLifeWipExpirValidationResult.setMessage( "SHELF_LIFE_WIP_EXPIRATION_DATE");
+//                shelfLifeWipExpirValidationResult.setIsSuccessful(false);
+//            }
         } else {
             shelfLifeWipExpirValidationResult.setIsSuccessful(true);
         }
