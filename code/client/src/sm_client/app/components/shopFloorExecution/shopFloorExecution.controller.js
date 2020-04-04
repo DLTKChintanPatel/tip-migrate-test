@@ -6662,7 +6662,7 @@ class ShopFloorExecutionController extends ComponentController {
             comboFilter.push(opFilter);
         }
 
-        if (self.showOpenQuantityOnly) {
+        if (self.showOpenQuantityOnly &&  this.currentLowerRecord) {
             opFilter = [
                 [ "totalIssuedQuantity", "<", this.currentLowerRecord.totalRequiredQuantity ]
             ];
