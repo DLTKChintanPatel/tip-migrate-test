@@ -168,7 +168,7 @@ class TraceableResultController extends RIResultController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 300;
         gridConfig.bindingOptions = {
@@ -196,7 +196,7 @@ class TraceableResultController extends RIResultController {
                     if (self.receivingInspectionTraceableResultRowData) {
                         this.domain.currentRITraceableResultRecord = self.receivingInspectionTraceableResultRowData;
                     }
-                } else if (lastSelectedRow) {
+                } else if ( keys.length < 1 && lastSelectedRow) {
                     this.changeSelectedRow();
                 }
 
@@ -232,6 +232,11 @@ class TraceableResultController extends RIResultController {
             this.domain.currentRITraceableResultRecord = e.data;
             this.domain.currentRITraceableResultIndex = this.domain.RITraceableResultData.indexOf(e.data);
             this.changeSelectedRow();
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, index) => {
