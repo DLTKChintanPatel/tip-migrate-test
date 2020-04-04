@@ -1,4 +1,4 @@
-// LINT_TAG 86DCE1F27950F001F709F2A89EB644FCE1F9B4DC1F76345D932C57F996067AE4
+// LINT_TAG F49CA3F5B85D12F280532E7B3C7F57CD342C192F82B14480FA8C3F9A68CE6968
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -776,7 +776,7 @@ class NcIdentificationController extends NonconformanceController {
                         snValue = snValue.trim();
                     }
 
-                    if (snValue && snValue.length() > 0) {
+                    if (snValue && snValue.length > 0) {
                         ncRecordParams.isSerialized = true;
                         break;
                     }

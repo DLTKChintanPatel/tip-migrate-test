@@ -1,4 +1,4 @@
-// LINT_TAG D908C7508042618CBE45682192186BF45A25744C33ED43B004BF8CB70301FDF4
+// LINT_TAG 75A00CC1EA5A8F2E4C7337C1C585FAA254DFE331527324DA01C959D0C37ABAEB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1461,7 +1461,7 @@ class RIResultController extends ReceivingInspectionController {
                     beginningSnValue = mrbSerials[index].beginningSn.trim();
                 }
 
-                if (beginningSnValue && beginningSnValue.length() > 0) {
+                if (beginningSnValue && beginningSnValue.length > 0) {
                     isSerialControlled = true;
                     break;
                 }
