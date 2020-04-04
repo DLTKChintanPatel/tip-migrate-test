@@ -1,4 +1,4 @@
-// LINT_TAG 3167E4E0EA868A883C1C9EB3908681796ACABE60355931911190C2B5FABBA7F2
+// LINT_TAG C14A187BB18C55257ECDDBA7D973D3EEA258719515ABB3C0B16890C64E116CE0
 export var protocol = 'ws';
 // export const baseURL = 'localhost:8080/TipQAWeb/connect';
 import Stomp from 'stompjs';
@@ -7,13 +7,18 @@ export class NotificationService {
     constructor() {
         let host = window.location.host;
         host = host == 'localhost:3000' ? 'localhost:8080' : host;
+        let fullPath = window.location.pathname;
+        let pathPrefix = fullPath.substring(0, fullPath.indexOf("/TipQAWeb"));   //+CSCO+0075676763663A2F2F31302E302E312E313338++/TipQAWeb/views/index.spa.html#!/app/dashboard
+        host = pathPrefix ? host + pathPrefix : host;
         let baseURL = host + '/TipQAWeb/connect';
         protocol = window.location.protocol == 'https:' ? 'wss' : 'ws';
         const s = new WebSocket(`${protocol}://${baseURL}`);
         s.onerror = () =>         {
+            console.log("Error in websocket connection");
             this.connect();
         };
         s.onclose = () => {
+            console.log("Websocket connection closed");
             this.connect();
         };
         this.ws = Stomp.over(s);
@@ -28,6 +33,7 @@ export class NotificationService {
 
     connect() {
         this.ws.connect({}, () => {
+            console.log("Websocket: connection success");
             this.connected = true;
             let length = this.TopicSubscibers.length;
             for (let i = 0; i < length; i++) {
@@ -47,6 +53,7 @@ export class NotificationService {
             this.topicSubscribe(topic, scope);
         } else {
             this.ws.connect({}, () => {
+                console.log("Websocket: connection success 2");
                 this.topicSubscribe(topic, scope);
             });
         }
@@ -54,6 +61,7 @@ export class NotificationService {
 
     topicSubscribe(topic, scope) {
         let subscriptionId = this.ws.subscribe(`/topics/${topic}`, (data) => {
+            console.log("Websocket: subscribed");
             scope.onNotificationArrived(JSON.parse(data.body));
         });
         let sub = this.getSubscription(topic, scope);

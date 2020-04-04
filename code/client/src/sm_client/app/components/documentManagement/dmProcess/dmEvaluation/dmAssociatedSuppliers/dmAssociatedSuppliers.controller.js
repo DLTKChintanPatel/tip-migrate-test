@@ -1,4 +1,4 @@
-// LINT_TAG 8B3D13A4022E56C517A21C30266E812B28AEF7C1DD387881CBF234A1670458F5
+// LINT_TAG CBB263FF98847C25372AC38E1DF6C0D7DBB949065BA4D9AC245653310819B1D
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -206,7 +206,6 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         this.domain.findFormLoaded.tipsupplierfindform = true;
         this.timeout(() => {
             //this.selectMultipleRelation=false;
-            this.userData.restrictSupplier = false;
             // if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             angular.element('#supplierQuery').modal('show');
             openSupplierFindForm(this);
