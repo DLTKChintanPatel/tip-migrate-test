@@ -1,4 +1,4 @@
-// LINT_TAG E1E025BDA8FA03CA949EC6F591BA145A7E8A7A4E47159EED77F6AE2C9766263
+// LINT_TAG D908C7508042618CBE45682192186BF45A25744C33ED43B004BF8CB70301FDF4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1456,17 +1456,12 @@ class RIResultController extends ReceivingInspectionController {
         let isSerialControlled = false;
         if (mrbSerials && mrbSerials.length > 0) {
             for (let index in mrbSerials) {
-                let snValue = mrbSerials[index].sn;
-                if (snValue) {
-                    snValue = snValue.trim();
-                }
                 let beginningSnValue = mrbSerials[index].beginningSn;
                 if (beginningSnValue) {
                     beginningSnValue = mrbSerials[index].beginningSn.trim();
                 }
 
-                if ((snValue && snValue.length() > 0) ||
-                (beginningSnValue && beginningSnValue.length() > 0)) {
+                if (beginningSnValue && beginningSnValue.length() > 0) {
                     isSerialControlled = true;
                     break;
                 }
