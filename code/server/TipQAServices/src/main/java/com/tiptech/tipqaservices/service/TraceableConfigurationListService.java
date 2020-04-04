@@ -2470,7 +2470,7 @@ public class TraceableConfigurationListService {
         responseDTO.setAskToContinue(false);
         Date now = dateUtils.getCurrentDBDate();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit());
-        String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : "N/A";
+        String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : snSetup.getSubstWorkOrder();
         String substPartRev = !isNullorEmpty(snSetup.getSubstPartRev()) ? snSetup.getSubstPartRev() : "N/A";
 
         //Validate Traceable Configuration
@@ -2657,7 +2657,7 @@ public class TraceableConfigurationListService {
             }
         }
 
-        if(!isNullorEmpty(requestDTO.getWorkOrder())) {
+        if(!isNullorEmpty(requestDTO.getWorkOrder()) && (snSetup.getWoValidate().equals("V") || snSetup.getWoValidate().equals("L"))) {
             GWorkOrders wo = workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), businessUnitList);
             if(!isNull(wo)) {
                 if(!wo.getPartNumber().equals(requestDTO.getUlPartNumber())) {
