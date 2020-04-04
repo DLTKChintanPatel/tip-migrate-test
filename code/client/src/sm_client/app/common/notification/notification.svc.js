@@ -32,6 +32,7 @@ export class NotificationService {
     }
 
     connect() {
+        console.log("Websocket: ready to connect");
         this.ws.connect({}, () => {
             console.log("Websocket: connection success");
             this.connected = true;
@@ -40,6 +41,8 @@ export class NotificationService {
                 this.topicSubscribe(this.TopicSubscibers[i].topic,
                     this.TopicSubscibers[i].scope);
             }
+        }, (error) => {
+            console.log("Websocket: connection failed :" + error);
         });
     }
 
@@ -49,6 +52,7 @@ export class NotificationService {
 
     subscribe(topic, scope) {
         this.TopicSubscibers.push({ "topic": topic, "scope": scope });
+        console.log("Websocket: (subscribe)connection status: " + this.ws.ws.readyState);
         if (this.connected && this.isOpen()) {
             this.topicSubscribe(topic, scope);
         } else {
@@ -71,6 +75,7 @@ export class NotificationService {
     }
 
     unsubscribe(topic, scope) {
+        console.log("Websocket: (unsubscribe)connection status: " + this.ws.ws.readyState);
         let sub = this.getSubscription(topic, scope);
         if (sub && sub.subscriptionId) {
             sub.subscriptionId.unsubscribe(sub.subscriptionId.id);
