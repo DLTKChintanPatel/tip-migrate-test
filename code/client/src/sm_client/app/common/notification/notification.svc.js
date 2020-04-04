@@ -14,9 +14,11 @@ export class NotificationService {
         protocol = window.location.protocol == 'https:' ? 'wss' : 'ws';
         const s = new WebSocket(`${protocol}://${baseURL}`);
         s.onerror = () =>         {
+            console.log("Error in websocket connection");
             this.connect();
         };
         s.onclose = () => {
+            console.log("Websocket connection closed");
             this.connect();
         };
         this.ws = Stomp.over(s);
@@ -31,6 +33,7 @@ export class NotificationService {
 
     connect() {
         this.ws.connect({}, () => {
+            console.log("Websocket: connection success");
             this.connected = true;
             let length = this.TopicSubscibers.length;
             for (let i = 0; i < length; i++) {
@@ -50,6 +53,7 @@ export class NotificationService {
             this.topicSubscribe(topic, scope);
         } else {
             this.ws.connect({}, () => {
+                console.log("Websocket: connection success 2");
                 this.topicSubscribe(topic, scope);
             });
         }
@@ -57,6 +61,7 @@ export class NotificationService {
 
     topicSubscribe(topic, scope) {
         let subscriptionId = this.ws.subscribe(`/topics/${topic}`, (data) => {
+            console.log("Websocket: subscribed");
             scope.onNotificationArrived(JSON.parse(data.body));
         });
         let sub = this.getSubscription(topic, scope);
