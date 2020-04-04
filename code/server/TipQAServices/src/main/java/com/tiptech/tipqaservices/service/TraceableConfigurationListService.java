@@ -1,4 +1,4 @@
-// LINT_TAG 7D0C8E39D095DE36BAF2D05A7C7382FC053B379FF819A161CB8D90B4348D0605
+// LINT_TAG 213E46E8AFC23C973368FE0507FD91293D8174BC9D2D56F994310FA015815A96
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2473,6 +2473,8 @@ public class TraceableConfigurationListService {
         String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : snSetup.getSubstWorkOrder();
         String substPartRev = !isNullorEmpty(snSetup.getSubstPartRev()) ? snSetup.getSubstPartRev() : "N/A";
 
+        requestDTO.setWorkOrder(workOrder);
+
         //Validate Traceable Configuration
         String errorMessage = validateStandAloneTcCreate(requestDTO, snSetup, buList);
         if(!isNullorEmpty(errorMessage)) {
@@ -2657,7 +2659,7 @@ public class TraceableConfigurationListService {
             }
         }
 
-        if(!isNullorEmpty(requestDTO.getWorkOrder()) && (snSetup.getWoValidate().equals("V") || snSetup.getWoValidate().equals("L"))) {
+        if(!isNullorEmpty(requestDTO.getWorkOrder()) && (isNull(snSetup.getSubstWorkOrder()) || !snSetup.getSubstWorkOrder().equals(requestDTO.getWorkOrder())) && (snSetup.getWoValidate().equals("V") || snSetup.getWoValidate().equals("L"))) {
             GWorkOrders wo = workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), businessUnitList);
             if(!isNull(wo)) {
                 if(!wo.getPartNumber().equals(requestDTO.getUlPartNumber())) {
