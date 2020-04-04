@@ -221,9 +221,9 @@ class TraceableResultController extends RIResultController {
                 }
             }
         };
-        gridConfig.onSelectionChanged = ( selectedRows ) => {
-            self.canCreateConfig = self.canCreateConfiguration( selectedRows.selectedRowsData );
-        };
+        // gridConfig.onSelectionChanged = ( selectedRows ) => {
+        //     self.canCreateConfig = self.canCreateConfiguration( selectedRows.selectedRowsData );
+        // };
         gridConfig.stateStoring = initGridStateStoring(self, self.RITraceableResultGridContainer, self.RITraceableResultGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.RITraceableResultGridContainer, self.RITraceableResultGenericName, self.gridConfigList, self.vari[0]);
@@ -233,10 +233,10 @@ class TraceableResultController extends RIResultController {
             this.domain.currentRITraceableResultIndex = this.domain.RITraceableResultData.indexOf(e.data);
             this.changeSelectedRow();
         };
-        let superOnRowScroll = gridConfig.onRowScroll;
+        // let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            superOnRowScroll(e);
+            // superOnRowScroll(e);
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, index) => {
