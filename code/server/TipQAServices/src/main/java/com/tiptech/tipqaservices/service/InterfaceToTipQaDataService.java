@@ -4423,10 +4423,7 @@ public class InterfaceToTipQaDataService {
                         stgSiteContacts.getCustomerNumber(), stgSiteContacts.getHostAddressId(),
                         stgSiteContacts.getHostContactId());
                 Boolean newRecord = !(gCustomerSiteContacts.getGCustomerSiteContactsPk() > 0L);
-                gCustomerSiteContacts.setRStatus("A");
-                if ("D".equals(stgSiteContacts.getTransType())) {
-                    gCustomerSiteContacts.setRStatus("I");
-                }
+
 
                 String[] nullPropertyNames = getNullPropertyNames(stgSiteContacts);
                 if (newRecord) {
@@ -4441,7 +4438,10 @@ public class InterfaceToTipQaDataService {
                 }
 
                 copyProperties(stgSiteContacts, gCustomerSiteContacts, propertiesToSkip);
-
+                gCustomerSiteContacts.setRStatus("A");
+                if ("D".equals(stgSiteContacts.getTransType())) {
+                    gCustomerSiteContacts.setRStatus("I");
+                }
                 Boolean saveResult = true;
                 try {
                     gCustomerDAO.saveOrUpdateCustomerSiteContact(gCustomerSiteContacts);
