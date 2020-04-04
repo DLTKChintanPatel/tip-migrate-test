@@ -32,6 +32,7 @@ export class NotificationService {
     }
 
     connect() {
+        console.log("Websocket: ready to connect");
         this.ws.connect({}, () => {
             console.log("Websocket: connection success");
             this.connected = true;
@@ -40,6 +41,8 @@ export class NotificationService {
                 this.topicSubscribe(this.TopicSubscibers[i].topic,
                     this.TopicSubscibers[i].scope);
             }
+        }, (error) => {
+            console.log("Websocket: connection failed :" + error);
         });
     }
 
