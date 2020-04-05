@@ -1,4 +1,4 @@
-// LINT_TAG F1B56DF2194DC289919DD0A5BED7AA180B8E914F0C21FC666C54750227C4EA0F
+// LINT_TAG BB437CB76103F36C276FA9E62D21C4379C5B05EB23FCE086BA3F5C472B261C25
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -147,7 +147,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 //     console.log('Key is released:', e.keyCode);
                 // },
                 "onChange": function(contents, $editable) {
-                    if (self.domain.workInstructions.recordEdited == false) {
+                    if (this.canEditOrDeleteSpecificInstruction() && self.domain.workInstructions.recordEdited == false) {
                         self.updateSpecificInstructionText();
                     }
                 }
