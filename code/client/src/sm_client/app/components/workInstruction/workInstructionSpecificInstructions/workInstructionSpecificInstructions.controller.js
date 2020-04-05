@@ -13,7 +13,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         this.domain = workinstructiondomain;
         this.scope = $scope;
         this.$timeout = $timeout;
-
+        this.$state = $state;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -108,11 +108,13 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     }
 
     cancelChanges() {
+        this.domain.workInstructions.specificInstructionsHeaderText = "";
         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
         this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
         this.domain.workInstructions.recordEdited = false;
         this.domain.workInstructions.textEdited = false;
-        this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+        this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+        //this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
     }
 
     getInstructionText() {
@@ -142,6 +144,15 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     }
 
     createSpecificInstruction() {
+        if (this.domain.workInstructions.queryType == 'routing' || !this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk) {
+            this.createSpecInstruction();
+        } else {
+            this.loadElements();
+        }
+    }
+
+    createSpecInstruction() {
+        this.domain.workInstructions.header.workOrder = this.domain.workInstructions.selectedOperationStep.workOrder;
         let params = {
             "operationCode":         this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.operationCode : null,
             "stepOrder":             this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.stepOrder : null,
@@ -173,6 +184,39 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         this.navToSpecificInstructions();
     }
 
+    loadElements () {
+        let params = {
+            "moduleFk":   this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
+            "moduleRev":  this.domain.workInstructions.specificInstructionsHeader.specInstRev,
+            "moduleName": "SN",
+            "screenName": "specificInstructions"
+        };
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            $log.info("params: ", params);
+            this.dataService.getAllCustomElements(params).then(data => {
+                data = data.data;
+                $log.info("getAllCustomElements: ", data);
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#generalWorkInstructionDataWarningModal').modal('show');
+                } else {
+                    if (data.elements && data.elements.length > 0) {
+                        data.elements.forEach(element => {
+                            element.embeddedHtml = true;
+                            element.isVisible = true;
+                            element.isReadOnly = true;
+                        });
+                        this.domain.customDataCaptureView = data.elements;
+                    }
+                    this.domain.workInstructions.recordEdited = false;
+                    this.domain.workInstructions.textEdited = false;
+                    this.createSpecInstruction();
+                }
+            });
+        }
+    }
+
     canEditOrDeleteSpecificInstruction() {
         let record = this.domain.workInstructions.specificInstructionsHeader;
         let header = this.domain.workInstructions.header;
@@ -181,7 +225,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         || (this.domain.workInstructions.queryType == 'routing'
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
         || (this.domain.workInstructions.queryType == 'workOrder'
-        && (record.workOrder == header.workOrder || record.workOrder == 'N/A'))
+        && (record.workOrder == header.workOrder))
         && (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus != 'C' && this.domain.canEditCurrentOperationStep)
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         );
@@ -284,6 +328,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                         this.domain.workInstructions.specificInstructionsIndex = this.domain.workInstructions.specificInstructionList.length - 1;
                         this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction;
                         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+                        this.scope.$broadcast('SAVE_ELEMENT_REL');
                     } else {
                         if (!this.domain.workInstructions.specificInstructionList) {
                             this.domain.workInstructions.specificInstructionList = [];

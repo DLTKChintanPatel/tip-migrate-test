@@ -172,13 +172,17 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
     }
 
     changeSeletedRow() {
-        let dataGrid = getGridInstance(this.specificListGridContainer);
-        this.domain.workInstructions.recordEdited = false;
-        if (this.domain.workInstructions.specificInstructionList.length > 0) {
-            dataGrid.selectRows(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex], false);
-            this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
-            this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
-            this.getInstructionText();
+        if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
+            let dataGrid = getGridInstance(this.specificListGridContainer);
+            if (this.domain.workInstructions.specificInstructionList.length > 0 ) {
+                if (!this.domain.workInstructions || !this.domain.workInstructions.specificInstructionsHeader || this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
+                    this.domain.workInstructions.recordEdited = false;
+                    dataGrid.selectRows(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex], false);
+                    this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
+                    this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+                    this.getInstructionText();
+                }
+            }
         }
     }
 }
