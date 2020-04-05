@@ -2558,10 +2558,15 @@ public class InterfaceToTipQaDataService {
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                         Arrays.stream(defaultProperties)).toArray(String[]::new);
                 copyProperties(stgWoPickList, gWoPickList, propertiesToSkip);
-                BigDecimal sequenceNo = stgWoPickListDAO.getPickListSequenceNo(gWoPickList.getWorkOrder(),
-                        gWoPickList.getHostOrganization(), businessUnit);
-                if (newRecord) {
-                    gWoPickList.setPicklistSeqNo(sequenceNo);
+
+               if (newRecord) {
+                   if(stgWoPickList.getPicklistSeqNo() <= 0L) {
+                       BigDecimal sequenceNo = stgWoPickListDAO.getPickListSequenceNo(gWoPickList.getWorkOrder(),
+                               gWoPickList.getHostOrganization(), businessUnit);
+                       gWoPickList.setPicklistSeqNo(sequenceNo);
+                   } else {
+                       gWoPickList.setPicklistSeqNo(BigDecimal.valueOf(stgWoPickList.getPicklistSeqNo()));
+                   }
                 }
                 if (stgWoPickList.getProjectId() != null) {
                     gWoPickList.setProjectId(stgWoPickList.getProjectId());
@@ -2618,8 +2623,8 @@ public class InterfaceToTipQaDataService {
                         }
                     }
                 } catch (Exception ex) {
+                    ex.printStackTrace();
                     saveResult = false;
-                    errorMessage = ex.getMessage();
                     logger.error(ex);
                 }
 

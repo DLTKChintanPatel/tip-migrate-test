@@ -151,7 +151,10 @@ public class StgWoPickListDAO {
         if(!Objects.isNull(stgWoPickList.getPlanningGroup())) {
             cr.add(Restrictions.eq("planningGroup", stgWoPickList.getPlanningGroup()));
         }
-        
+
+        if(!Objects.isNull(stgWoPickList.getComponent())) {
+            cr.add(Restrictions.eq("component", stgWoPickList.getComponent()));
+        }
         cr.addOrder(Order.desc("picklistSeqNo"));
         cr.setMaxResults(1);
 
