@@ -15,12 +15,6 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import java.io.IOException;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -33,6 +27,13 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.Date;
+import java.util.List;
+import java.util.Objects;
 
 @Repository(value = "StgWoPickListDAO")
 @Transactional
@@ -118,10 +119,17 @@ public class StgWoPickListDAO {
         Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
         cr.add(Restrictions.eq("businessUnit", stgWoPickList.getBusinessUnit()));
         cr.add(Restrictions.eq("workOrder", stgWoPickList.getWorkOrder()));
-        cr.add(Restrictions.eq("llComponentBomConfigId", stgWoPickList.getLlComponentBomConfigId()));
-        cr.add(Restrictions.eq("hostOrganization", stgWoPickList.getHostOrganization()));
+        //cr.add(Restrictions.eq("llComponentBomConfigId", stgWoPickList.getLlComponentBomConfigId()));
+        //cr.add(Restrictions.eq("hostOrganization", stgWoPickList.getHostOrganization()));
         cr.add(Restrictions.eq("RStatus", "A"));
-        
+
+        if (!Objects.isNull(stgWoPickList.getLlComponentBomConfigId())) {
+            cr.add(Restrictions.eq("llComponentBomConfigId", stgWoPickList.getLlComponentBomConfigId()));
+        }
+        if (!Objects.isNull(stgWoPickList.getHostOrganization())) {
+            cr.add(Restrictions.eq("hostOrganization", stgWoPickList.getHostOrganization()));
+        }
+
         if (!Objects.isNull(stgWoPickList.getBatchLotCode())) {
             cr.add(Restrictions.eq("batchLotCode", stgWoPickList.getBatchLotCode()));
         }
