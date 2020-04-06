@@ -1,4 +1,4 @@
-// LINT_TAG 6532F4B966B53659D86B9B90AD05FBFCF78589E9BF25056AD2ACD82D4AF6292D
+// LINT_TAG AC27D7C971B63FD8DB985766722B23A51D051F4428A4DF2966DFD85E04ECD60D
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -85,7 +85,7 @@ class globalProductParametersCommentController extends globalProductParametersCo
     }
 
     saveGlobalParamsAttachment(attachGrp) {
-        self.domain.currentSelectedRecord.attachmentGrp = attachGrp;
+        self.domain.currentSelectRecord.attachmentGrp = attachGrp;
         self.domain.recordIsEdited();
     }
 
