@@ -8,7 +8,7 @@ import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 @Configuration(value = "TipcpintfxsServiceConfiguration")
 public class TipcpintfxsServiceConfiguration {
     
-  @Bean
+  @Bean(value = "marshaller")
   public Jaxb2Marshaller marshaller() {
     Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
     // this package must match the package in the <generatePackage> specified in
