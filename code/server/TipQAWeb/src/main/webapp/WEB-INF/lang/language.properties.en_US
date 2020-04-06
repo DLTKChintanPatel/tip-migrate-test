@@ -9834,3 +9834,4 @@ PART_NUMBER_SUPPLIER_STATUS=Part Number Supplier Status
 PASS_FAIL_QTY_CANNOT_BE_NEGATIVE = Pass/Fail quantity cannot be less than zero.
 UL_WORK_ORDER = Upper Work Order
 UL_LOT_CODE = Upper Lot Code
+WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE_SUB = The Work Instruction for Operation Step (%step%) Sub (%sub%) of this Work Order (%wo%) are in the Processs of being changed.\nChanged by\:\nLogin-ID\:%loginid%\nFirst Name\:%fname%\nLast Name\:%lname%
