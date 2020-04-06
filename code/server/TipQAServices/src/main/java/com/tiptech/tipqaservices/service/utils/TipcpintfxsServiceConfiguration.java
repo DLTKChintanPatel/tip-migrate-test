@@ -5,7 +5,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 
-@Configuration
+@Configuration(value = "TipcpintfxsServiceConfiguration")
 public class TipcpintfxsServiceConfiguration {
     
   @Bean
