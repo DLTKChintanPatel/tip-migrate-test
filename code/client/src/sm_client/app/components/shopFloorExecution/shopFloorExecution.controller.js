@@ -1,4 +1,4 @@
-// LINT_TAG F1370A5F5BC0D6EB6FEFF9C7237664EAF3C0B0EC58B68A29BA8412D5B12A0FDB
+// LINT_TAG 2A7CB5C220938B656728AF4D21F1F7B33968C93E2D500318BF2480AF2F202837
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1046,7 +1046,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.stepsToColor = [];
 
         self.domain.disableWOButtons = this.hasViewOnlyAccess() || (rowData && rowData.planApprovalStatus != null &&
-            rowData.planApprovalStatus != 'APPROVED') || self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED';
+            rowData.planApprovalStatus != 'APPROVED') || (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED');
         if (rowData) {
             let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
             let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self, fromNotification);
@@ -4427,6 +4427,12 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customDataCaptureView[i].spcDataEntryList = this.customDataCaptureView[i].spcDataEntryList || [];
                                 this.customDataCaptureView[i].spcDataEntryListConfig = this.getSpcDataEntryGridConfig(this.customDataCaptureView[i]);
                                 this.customDataCaptureView[i].spcDataEntryCanEdit = this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
+                            }
+                            if (this.customDataCaptureView[i].elementType === 'input' || this.customDataCaptureView[i].elementType === 'number') {
+                                this.customDataCaptureView[i].isMachineCapable = this.customDataCaptureView[i].machineCapable == 'T';
+                                this.customDataCaptureView[i].disableMachineEvent = this.isMachineDisabled;
+                                this.customDataCaptureView[i].machineEventName = 'machine';
+                                this.customDataCaptureView[i].acceptPolingValueEventName = 'acceptPolingValueForMachineFunction';
                             }
                             if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
                                 this.getMinStepSn().then(minStepSn => {
@@ -8287,18 +8293,49 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    setMachineData(customCalcElement) {
-        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
-        let selectedRow = dataGrid.getSelectedRowsData()[0];
-        let rows = dataGrid.getVisibleRows();
-        this.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
-        this.machineDataRetrievalMethod = '';
-        this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (customCalcElement.machineDataDeviceId ? customCalcElement.machineDataDeviceId : "");
-        this.testName = selectedRow.testName ? selectedRow.testName : (customCalcElement.machineDataTestName ? customCalcElement.machineDataTestName : "");
+    setMachineData(element) {
+        if (element.elementType === 'input' || element.elementType === 'number') {
+            this.machineDataRetrievalMethod = element.machineDataRetrievalMethod || "";
+            this.deviceId = element.machineDataDeviceId || "";
+            this.testName = element.machineDataTestName || "";
+        } else {
+            let dataGrid = getGridInstance(this.customDataCalcGridContainer + element.id);
+            let selectedRow = dataGrid.getSelectedRowsData()[0];
+            let rows = dataGrid.getVisibleRows();
+            this.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
+            this.machineDataRetrievalMethod = '';
+            this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (element.machineDataDeviceId ? element.machineDataDeviceId : "");
+            this.testName = selectedRow.testName ? selectedRow.testName : (element.machineDataTestName ? element.machineDataTestName : "");
 
-        if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
-            this.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];
+            if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
+                this.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];
+            }
         }
+    }
+
+    getMachineDataParams(element) {
+        let params = {};
+        if (element.elementType === 'input' || element.elementType === 'number') {
+            params.machineDataRetrievalMethod = element.machineDataRetrievalMethod || "";
+            params.deviceId = element.machineDataDeviceId || "";
+            params.testName = element.machineDataTestName || "";
+        } else {
+            let dataGrid = getGridInstance(this.customDataCalcGridContainer + element.id);
+            let selectedRow = dataGrid.getSelectedRowsData()[0];
+            let rows = dataGrid.getVisibleRows();
+            element.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
+            params.machineDataRetrievalMethod = '';
+            params.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (element.machineDataDeviceId ? element.machineDataDeviceId : "");
+            params.testName = selectedRow.testName ? selectedRow.testName : (element.machineDataTestName ? element.machineDataTestName : "");
+
+            if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
+                params.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];
+            }
+        }
+
+        params.orderNumber = this.domain.selectedWorkOrderData.workOrder;
+        params.operationCode = element.label;
+        return params;
     }
 
     disableForwardCustom(customCalcElement) {
@@ -8961,28 +8998,37 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isMachineDisabled(element) {
-        let dataGrid = getGridInstance( this.customDataCalcGridContainer + element.id);
-        if (dataGrid) {
-            let selectedRow = dataGrid.getSelectedRowsData();
-            if (selectedRow && selectedRow.length > 0) {
-                return selectedRow[0].retrievalMethod == 'Formula'
-                || selectedRow[0].retrievalMethod == 'Entry';
-                //|| this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'S';
+        if (element.elementType === 'input' || element.elementType === 'number') {
+            // return this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'S';
+            return false;
+        } else {
+            let dataGrid = getGridInstance( this.customDataCalcGridContainer + element.id);
+            if (dataGrid) {
+                let selectedRow = dataGrid.getSelectedRowsData();
+                if (selectedRow && selectedRow.length > 0) {
+                    return selectedRow[0].retrievalMethod == 'Formula'
+                        || selectedRow[0].retrievalMethod == 'Entry';
+                    //|| this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'S';
+                } else {
+                    return true;
+                }
             } else {
                 return true;
             }
-        } else {
-            return true;
         }
     }
 
     acceptPolingValueForMachineFunction(element) {
-        this.editCustomDataRow[element.id] = true;
-        this.isInPollingMode = false;
+        element.isInPollingMode = false;
+        if (element.elementType === 'input' || element.elementType === 'number') {
+            this.isCustomElementEdited = true;
+        } else {
+            this.editCustomDataRow[element.id] = true;
+        }
     }
 
-    hideAcceptForMachine() {
-        return !(this.isInPollingMode);
+    hideAcceptForMachine(element) {
+        return !element.isInPollingMode;
     }
 
     disableMachineDataPromptOk(deviceId) {
@@ -8994,18 +9040,13 @@ class ShopFloorExecutionController extends ComponentController {
 
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
-            let params = {
-                "deviceId":      this.deviceId,
-                "testName":      this.testName,
-                "orderNumber":   this.domain.selectedWorkOrderData.workOrder,
-                "operationCode": element.label,
-            };
-            if (this.machineDataRetrievalMethod == 'S') {
-                this.machineFunction(element, url, params, this.selectedRowIndex);
-            } else if (this.machineDataRetrievalMethod == 'P') {
-                this.isInPollingMode = true;
-                if (this.isInPollingMode) {
-                    this.machineFunction(element, url, params, this.selectedRowIndex);
+            let params = this.getMachineDataParams(element);
+            if (params.machineDataRetrievalMethod == 'S') {
+                this.machineFunction(element, url, params, element.selectedRowIndex);
+            } else if (params.machineDataRetrievalMethod == 'P') {
+                element.isInPollingMode = true;
+                if (element.isInPollingMode) {
+                    this.machineFunction(element, url, params, element.selectedRowIndex);
                 }
             }
         } else {
@@ -9018,19 +9059,25 @@ class ShopFloorExecutionController extends ComponentController {
                 this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.value || (params.testName && data[params.testName])) {
-                    if (this.isInPollingMode
-                        || this.machineDataRetrievalMethod == 'S') {
-                        this.customDataCalcGridData[element.id][index].measure = data.value ? data.value : data[params.testName];
-                        getGridInstance(this.customDataCalcGridContainer + element.id).saveEditData().then(() => {
-                            this.evaluateFormula(element.id);
-                        });
-                        if (!this.isInPollingMode)  {
-                            this.editCustomDataRow[element.id] = true;
+                    if (element.isInPollingMode || params.machineDataRetrievalMethod == 'S') {
+                        if (element.elementType === 'input' || element.elementType === 'number') {
+                            this.customElementData[element.id] = data.value ? data.value : data[params.testName];
+                            if (!element.isInPollingMode)  {
+                                this.isCustomElementEdited = true;
+                            }
+                        } else {
+                            this.customDataCalcGridData[element.id][index].measure = data.value ? data.value : data[params.testName];
+                            getGridInstance(this.customDataCalcGridContainer + element.id).saveEditData().then(() => {
+                                this.evaluateFormula(element.id);
+                            });
+                            if (!element.isInPollingMode)  {
+                                this.editCustomDataRow[element.id] = true;
+                            }
                         }
                     }
-                    if (this.isInPollingMode) {
+                    if (element.isInPollingMode) {
                         this.timeout(() => {
-                            if (this.isInPollingMode) {
+                            if (element.isInPollingMode) {
                                 this.machineFunction(element, url, params, index);
                             }
                         }, 500);
