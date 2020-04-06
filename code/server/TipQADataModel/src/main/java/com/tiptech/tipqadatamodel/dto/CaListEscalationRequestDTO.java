@@ -1,4 +1,4 @@
-// LINT_TAG 52DD7A7BDF2ED529517F53A71E9414BD00EF3BF793858EF3F210A83EE782D3DB
+// LINT_TAG 9C9EBD434334E987894E3CC40CF8708232C2A090F7ECC7BA097834F7ED474567
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -14,7 +14,7 @@ import java.util.List;
  * @author Anand
  */
 public class CaListEscalationRequestDTO {
-    private String caType;
+    private List<String> caType;
     private String canumber;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -23,11 +23,11 @@ public class CaListEscalationRequestDTO {
     private List<String> selectedCaType;
     private String businessUnit;
 
-    public String getCaType() {
+    public List<String> getCaType() {
         return caType;
     }
 
-    public void setCaType(String caType) {
+    public void setCaType(List<String> caType) {
         this.caType = caType;
     }
 

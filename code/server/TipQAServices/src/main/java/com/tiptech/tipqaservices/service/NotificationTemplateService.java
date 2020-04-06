@@ -1,4 +1,4 @@
-// LINT_TAG 1E58816B1B56814B3BCC171D932F59295E689F3B46128C00EAC2E3FF90F5626A
+// LINT_TAG A17EF43D8E9A781654527900C032714CE460783BA0CBBAD71E4DA529522C6ADD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -651,7 +651,14 @@ public class NotificationTemplateService {
 
             ccLogins.removeAll(primaryLogins);
 
-            primaryLogins.remove(userInfo.getLoginId());
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception e) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+            primaryLogins.remove(userLogin);
+            ccLogins.remove(userLogin);
 
             result = sendNcEmail(session, notificationTemplate, templateDescription, escalation, ncRecord, emailOptions,
                     rtype, ncTaskPlanAssignTo, comments, primaryLogins, ccLogins, emailByLogin, nameByLogin);
@@ -679,7 +686,7 @@ public class NotificationTemplateService {
                 getNcSubscriptions(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), subscriberLogins,
                         subscriberEmailByLogin, subscriberNameByLogin);
                 subscriberLogins.removeAll(primaryLogins);
-                subscriberLogins.remove(userInfo.getLoginId());
+                subscriberLogins.remove(userLogin);
                 result &= sendNcEmail(session, subscriberNotificationTemplate, templateDescription, escalation,
                         ncRecord, emailOptions, rtype, ncTaskPlanAssignTo, comments, subscriberLogins, new HashSet<>(),
                         subscriberEmailByLogin, subscriberNameByLogin);
@@ -961,7 +968,14 @@ public class NotificationTemplateService {
 
             ccLogins.removeAll(primaryLogins);
 
-            primaryLogins.remove(userInfo.getLoginId());
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception e) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+            primaryLogins.remove(userLogin);
+            ccLogins.remove(userLogin);
 
             if (!primaryLogins.isEmpty()) {
                 populateTemplateFieldsForDM(notificationTemplate, dmRecord, comments, emailOptions);
@@ -1018,8 +1032,7 @@ public class NotificationTemplateService {
         boolean result = false;
         if (caRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
-                templateDescription = escalation ? "Default CA Escalation Template" : "Default CA Notification " +
-                 "Template";
+                templateDescription = escalation ? "Default CA Escalation Template" : "Default CA Notification Template";
             }
             AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, caRecord.getBusinessUnit(), "CRONS", "EMAIL",
                     "CRONS");
@@ -1101,7 +1114,14 @@ public class NotificationTemplateService {
 
             ccLogins.removeAll(primaryLogins);
 
-            primaryLogins.remove(userInfo.getLoginId());
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception e) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+            primaryLogins.remove(userLogin);
+            ccLogins.remove(userLogin);
 
             result = sendCaEmail(notificationTemplate, templateDescription, escalation, caRecord, emailOptions, rtype,
                     comments, primaryLogins, ccLogins, emailByLogin, nameByLogin);
@@ -1123,7 +1143,7 @@ public class NotificationTemplateService {
                 getCaSubscriptions(caRecord.getCasn(), caRecord.getBusinessUnit(), subscriberLogins,
                         subscriberEmailByLogin, subscriberNameByLogin);
                 subscriberLogins.removeAll(primaryLogins);
-                subscriberLogins.remove(userInfo.getLoginId());
+                subscriberLogins.remove(userLogin);
                 result &= sendCaEmail(subscriberNotificationTemplate, templateDescription, escalation, caRecord,
                         emailOptions, rtype, comments, subscriberLogins, new HashSet<>(), subscriberEmailByLogin,
                         subscriberNameByLogin);
@@ -1332,8 +1352,15 @@ public class NotificationTemplateService {
                     templateDescription, "CH", businessUnitList);
             populateTemplateFieldsForCH(notificationTemplate, chRecord, comments, emailOptions);
 
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception e) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+
             String whoResp = chRecord.getChWhoResp();
-            if (!userInfo.getLoginId().equals(whoResp)) {
+            if (!userLogin.equals(whoResp)) {
                 AcIds acIds = businessUnitDAO.getAcIds(whoResp);
                 if (acIds != null) {
                     Date today = dateUtils.getCurrentDBDate();
@@ -1459,8 +1486,15 @@ public class NotificationTemplateService {
                     templateDescription, "DM", businessUnitList);
             populateTemplateFieldsForDM(notificationTemplate, dmRecord, comments, emailOptions);
 
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception e) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+
             String whoResp = dmRecord.getWhoResp();
-            if (!userInfo.getLoginId().equals(whoResp)) {
+            if (!userLogin.equals(whoResp)) {
                 AcIds acIds = businessUnitDAO.getAcIds(whoResp);
                 if (acIds != null) {
                     Date today = dateUtils.getCurrentDBDate();
@@ -1552,7 +1586,15 @@ public class NotificationTemplateService {
         } else {
             toId = ncTaskPlanAssignTo;
         }
-        if (!StringHelper.isNullorEmpty(toId) && !userInfo.getLoginId().equals(toId)) {
+
+        String userLogin = "";
+        try {
+            userLogin = userInfo.getLoginId();
+        } catch (Exception e) {
+            // will arrive here if coming from cron job, as there is no userInfo object
+        }
+
+        if (!StringHelper.isNullorEmpty(toId) && !userLogin.equals(toId)) {
             response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "",
                     ncTaskPlanAssignTo);
             acIds = businessUnitDAO.getAcIds(toId);
@@ -1722,7 +1764,14 @@ public class NotificationTemplateService {
 
             ccLogins.removeAll(primaryLogins);
 
-            primaryLogins.remove(userInfo.getLoginId());
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception e) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+            primaryLogins.remove(userLogin);
+            ccLogins.remove(userLogin);
 
             if (!primaryLogins.isEmpty()) {
                 populateTemplateFieldsForCH(notificationTemplate, chRecord, comments, emailOptions);
@@ -1787,7 +1836,15 @@ public class NotificationTemplateService {
         } else {
             toId = dmRecord.getWhoResp();
         }
-        if (!userInfo.getLoginId().equals(toId)) {
+
+        String userLogin = "";
+        try {
+            userLogin = userInfo.getLoginId();
+        } catch (Exception e) {
+            // will arrive here if coming from cron job, as there is no userInfo object
+        }
+
+        if (!userLogin.equals(toId)) {
 
             if (!StringHelper.isNullorEmpty(toId)) {
                 acIds = businessUnitDAO.getAcIds(toId);
@@ -1808,7 +1865,7 @@ public class NotificationTemplateService {
                     dmRecord.getWhoResp(), buList);
             if (approvalToLoginRel != null && approvalToLoginRel.size() > 0) {
                 for (GApprGroupsToLoginRel relRecord : approvalToLoginRel) {
-                    if (!userInfo.getLoginId().equals(relRecord.getLoginid())) {
+                    if (!userLogin.equals(relRecord.getLoginid())) {
                         acIds = businessUnitDAO.getAcIds(relRecord.getLoginid());
                         boolean sent = writeEmailRecordForDm(dmRecord, templateDescription, comments, escalation,
                                 acIds);
@@ -1827,7 +1884,15 @@ public class NotificationTemplateService {
     public Boolean writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, String comments,
                                          boolean escalation, AcIds acIds) throws Exception {
         Boolean response = false;
-        if (dmRecord != null && acIds != null && !userInfo.getLoginId().equals(acIds.getLoginid())) {
+
+        String userLogin = "";
+        try {
+            userLogin = userInfo.getLoginId();
+        } catch (Exception e) {
+            // will arrive here if coming from cron job, as there is no userInfo object
+        }
+
+        if (dmRecord != null && acIds != null && !userLogin.equals(acIds.getLoginid())) {
             if (templateDescription == null || templateDescription.isEmpty()) {
                 templateDescription = escalation ? "Default DM Escalation Template" : "Default DM Notification " +
                  "Template";
@@ -2213,7 +2278,14 @@ public class NotificationTemplateService {
 
             ccLogins.removeAll(primaryLogins);
 
-            primaryLogins.remove(userInfo.getLoginId());
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception e) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+            primaryLogins.remove(userLogin);
+            ccLogins.remove(userLogin);
 
             if (!primaryLogins.isEmpty()) {
 
@@ -2457,7 +2529,14 @@ public class NotificationTemplateService {
 
             ccLogins.removeAll(primaryLogins);
 
-            primaryLogins.remove(userInfo.getLoginId());
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception e) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+            primaryLogins.remove(userLogin);
+            ccLogins.remove(userLogin);
 
             if (!primaryLogins.isEmpty()) {
 
@@ -2777,7 +2856,15 @@ public class NotificationTemplateService {
                                                  String templateDescription, AgentInfoDTO agentInfo,
                                                  AcIds acIds) throws Exception {
         Boolean response = false;
-        if (!userInfo.getLoginId().equals(acIds.getLoginid())) {
+
+        String userLogin = "";
+        try {
+            userLogin = userInfo.getLoginId();
+        } catch (Exception e) {
+            // will arrive here if coming from cron job, as there is no userInfo object
+        }
+
+        if (!userLogin.equals(acIds.getLoginid())) {
             agentInfo = interfaceDAO.getAgentInfo(gWorkOrders.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
             TEmailOptions emailOptions = new TEmailOptions();
             if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
