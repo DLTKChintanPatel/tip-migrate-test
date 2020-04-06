@@ -1,4 +1,4 @@
-// LINT_TAG F1370A5F5BC0D6EB6FEFF9C7237664EAF3C0B0EC58B68A29BA8412D5B12A0FDB
+// LINT_TAG 1A80176FC8BA447CC5318865F050A487689EE9000E748CCDEEC72D53ECAA3DE7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5626,7 +5626,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     canAddDataSegmentInvRecord(element) {
-        if (element.dataSource) {
+        if (element.dataSource && !this.objectIsEmpty(this.currentSelectedBatch) && this.currentSelectedBatch.batchNumber ) {
             return element.dataSource[element.bindValue2] && this.partNumberRecordWithExtention.cureType == 'Multiple Cure';
         } else {
             return false;
@@ -5637,7 +5637,8 @@ class ShopFloorExecutionController extends ComponentController {
         let dataGrid = getGridInstance(this.invItemNumberGridContainer + element.elementId);
         if (dataGrid) {
             let selectedRow = dataGrid.getSelectedRowsData();
-            return selectedRow && selectedRow.length && this.partNumberRecordWithExtention.cureType == 'Multiple Cure';
+            return (selectedRow && selectedRow.length && this.partNumberRecordWithExtention.cureType == 'Multiple Cure') &&
+                !this.objectIsEmpty(this.currentSelectedBatch) && this.currentSelectedBatch.batchNumber;
         }
         return false;
     }
@@ -7630,7 +7631,9 @@ class ShopFloorExecutionController extends ComponentController {
     // }
 
     isTimeLapseEndTimeStampDisabled() {
-        return this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus == 'C' ? true : false;
+        return (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
+            && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus == 'C')
+            || this.objectIsEmpty(this.currentSelectedBatch) || !this.currentSelectedBatch.batchNumber ? true : false;
     }
 
     getTimeLapseInfoGridConfig() {
@@ -8030,9 +8033,11 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
                 e.component.selectRowsByIndexes([ e.row.dataIndex ]);
-                if (e.row.data.retrievalMethod == "Formula") {
-                    if (e.dataField == "measure") {
+                if (e.dataField == "measure") {
+                    if (e.row.data.retrievalMethod == "Formula" || this.objectIsEmpty(this.currentSelectedBatch) || !this.currentSelectedBatch.batchNumber) {
                         e.editorOptions.readOnly = true;
+                    } else {
+                        e.editorOptions.readOnly = false;
                     }
                 }
                 if (self.recordIsViewOnly) {
@@ -9597,7 +9602,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     setElementReadOnly(element) {
         let batchViewOnly =  false;
-        if (!this.objectIsEmpty(this.currentSelectedBatch) && this.currentSelectedBatch.status == 'C') {
+        if (this.objectIsEmpty(this.currentSelectedBatch) || !this.currentSelectedBatch.batchNumber
+            || this.currentSelectedBatch.status == 'C') {
             batchViewOnly = true;
         }
         element.isReadOnly = element.isReadOnly || batchViewOnly;
