@@ -1,4 +1,4 @@
-// LINT_TAG 92463F8623ED6053ED1D6CD36768390D98A6B9A02BB7867B0BC5A12926380F3
+// LINT_TAG B9742029F39E808462E78446DC59D072C362A3701959D41E0201E9101D4F6647
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5092,7 +5092,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess').modal('show');
         } else {
+            angular.element("#shopDataModal").modal("show");
             angular.element("#shopDataModal").modal("hide");
+            $('.modal-backdrop').hide();
         }
     }
 
@@ -8991,6 +8993,14 @@ class ShopFloorExecutionController extends ComponentController {
     machine(customCalcElement) {
         this.setMachineData(customCalcElement);
         angular.element("#sfeMachineModal" + customCalcElement.id).modal('show');
+        angular.element("#sfeMachineModal" + customCalcElement.id).on('hide.bs.modal', () => {
+            angular.element("#sfeMachineModal" + customCalcElement.id).on('hide.bs.modal', () => {});
+            setTimeout(() => {
+                if ($('.modal').hasClass('in')) {
+                    $('body').addClass('modal-open');
+                }
+            }, 100);
+        });
     }
 
     hideMachineModal(element) {
