@@ -2473,12 +2473,12 @@ public class InterfaceToTipQaDataService {
                 gWoOpSteps.setWorkOrder(gWorkOrder.getWorkOrder());
                 gWoOpSteps.setHostMrpType(agentInfo.getMrpType());
                 gWoOpSteps.setRouteRev((gWorkOrder.getRouteRev() != null) ? gWorkOrder.getRouteRev() : 1L);
-                String[] ignoreProperties = {"stepOrderSub", "RStatus"};
+                String[] ignoreProperties = {"RStatus"};
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                         Arrays.stream(ignoreProperties)).toArray(String[]::new);
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
             } else {
-                String[] defaultProperties = {"stepOrderSub", "RStatus"};
+                String[] defaultProperties = {"RStatus"};
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                         Arrays.stream(defaultProperties)).toArray(String[]::new);
 
