@@ -61,17 +61,19 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     generateMap(nodeData) {
-        if (nodeData.description) {
-            let desc = nodeData.description;
-            // if (nodeData.description.indexOf('<') > -1) {
-            desc = desc.replace(/<\/?[^>]+(>|$)/g, "");
-            // }
+        if (nodeData) {
+            if (nodeData.description) {
+                let desc = nodeData.description;
+                // if (nodeData.description.indexOf('<') > -1) {
+                desc = desc.replace(/<\/?[^>]+(>|$)/g, "");
+                // }
 
-            this.nodeMap[desc] =  nodeData;
-        }
-        if (nodeData.children && nodeData.children.length > 0) {
-            for (let i = 0;i < nodeData.children.length;i++) {
-                this.generateMap(nodeData.children[i]);
+                this.nodeMap[desc] =  nodeData;
+            }
+            if (nodeData.children && nodeData.children.length > 0) {
+                for (let i = 0;i < nodeData.children.length;i++) {
+                    this.generateMap(nodeData.children[i]);
+                }
             }
         }
     }

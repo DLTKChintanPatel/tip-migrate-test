@@ -1,4 +1,4 @@
-// LINT_TAG B7B71473082CF7FBAC4298B50993CF30A389BBF0039D6603DF28FD1CE7FBF5C8
+// LINT_TAG 7ADB3319973C1950DA9AC01DAE28C8AD26EC78CBD701874F5C1B452E41153F14
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3210,9 +3210,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
             if (rows && rows.length > 0) {
                 let params = {
-                    "deviceId":    this.currentCritCodeDeviceId,
-                    "testName":    rows[0].critCode,
-                    "orderNumber": this.domain.currentSelectedRI.receiverNum
+                    "deviceId":      this.currentCritCodeDeviceId,
+                    "testName":      rows[0].critCode,
+                    "orderNumber":   this.domain.currentSelectedRI.receiverNum,
+                    "operationCode": rows[0].critCode
                 };
                 var index;
                 if (this.customDataMachineFunctioning) {
@@ -3257,19 +3258,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }
         }
         this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
-            if (data.data.message) {
+            if (data.message) {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.data.value) {
+                if (data.value) {
                     if (this.isInPollingMode || this.isInAutoAcceptMode
                         || this.currentCritCodeMachineDataRetrievalMethod == 'S') {
                         if (this.customDataMachineFunctioning) {
-                            this.customDataCalcGridData[customIndex].measure = data.data.value;
+                            this.customDataCalcGridData[index].measure = data.value;
                             getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
                                 this.evaluateFormula();
                             });
                         } else {
-                            this.domain.RICriteriaListData[index].measure = data.data.value;
+                            this.domain.RICriteriaListData[index].measure = data.value;
                         }
                         if (this.isInAutoAcceptMode) {
                             this.domain.RICriteriaListData[index].machineDataChanged = true;
