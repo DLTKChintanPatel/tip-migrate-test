@@ -1,4 +1,4 @@
-// LINT_TAG B9742029F39E808462E78446DC59D072C362A3701959D41E0201E9101D4F6647
+// LINT_TAG A2D600CE50CB48DF828AB54D644E1E2FBCEA1A229BC181F30BD99618EABC1E4A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8080,7 +8080,7 @@ class ShopFloorExecutionController extends ComponentController {
                     let message = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
                     this.warningMessage = message.replace("%1%", customCalcElement.label);
                     angular.element('#sfeWarningMess').modal('show');
-                    //return;
+                    return;
                 }
             }
         }
