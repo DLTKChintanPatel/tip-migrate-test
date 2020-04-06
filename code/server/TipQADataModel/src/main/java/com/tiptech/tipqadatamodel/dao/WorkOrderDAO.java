@@ -2622,6 +2622,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("        AND SPI.PART_REVISION = WO.PART_REVISION\n");
         sb.append("        AND SPI.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n");
         sb.append("        AND SPI.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
+        sb.append("        AND SPI.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
+        sb.append("        AND SPI.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
         sb.append(" LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT SPIEX ON SPI.SPEC_INST_SN = SPIEX.SPEC_INST_SN\n");
         sb.append("        AND SPI.SPEC_INST_REV = SPIEX.SPEC_INST_REV\n");
         sb.append("        AND SPI.BUSINESS_UNIT = SPIEX.BUSINESS_UNIT\n");
