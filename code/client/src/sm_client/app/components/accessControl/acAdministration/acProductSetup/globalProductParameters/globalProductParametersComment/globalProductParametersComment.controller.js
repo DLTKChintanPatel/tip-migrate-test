@@ -1,4 +1,4 @@
-// LINT_TAG 5D8C7F94D95639AE063B2DDCAB0D79644B398F61085C50D4D77D72907AC6713A
+// LINT_TAG 6532F4B966B53659D86B9B90AD05FBFCF78589E9BF25056AD2ACD82D4AF6292D
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -11,6 +11,10 @@ class globalProductParametersCommentController extends globalProductParametersCo
         this.domain = globalproductparametersdomain;
         this.globalProductParametersCommentService = globalProductParametersCommentService;
         this.userData = this.dataService.getUser().getUserData();
+
+        if ( !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
+            this.getGSetup();
+        }
 
         // hard coded bu of "???" as gSetup is not bu specific
         this.globalParamsAttachmentSettings = {
@@ -83,6 +87,25 @@ class globalProductParametersCommentController extends globalProductParametersCo
     saveGlobalParamsAttachment(attachGrp) {
         self.domain.currentSelectedRecord.attachmentGrp = attachGrp;
         self.domain.recordIsEdited();
+    }
+
+    getGSetup() {
+        let params = {
+        };
+        this.dataService.getGSetup(params)
+            .then(result => {
+                if (result.data.message) {
+                    this.warningMessage = result.data.message;
+                    angular.element('#globalCommentWarningModal').modal('show');
+                } else {
+                    if (result.data.gsetupSn) {
+                        this.domain.currentSelectedRecord = result.data;
+                    } else {
+                        this.secGrpToSprTypeRelationGridData = [];
+                    }
+                    this.domain.currentSelectedRecordOriginal = angular.copy(this.domain.currentSelectedRecord);
+                }
+            });
     }
 }
 
