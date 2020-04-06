@@ -1,4 +1,4 @@
-// LINT_TAG 2A7CB5C220938B656728AF4D21F1F7B33968C93E2D500318BF2480AF2F202837
+// LINT_TAG 92463F8623ED6053ED1D6CD36768390D98A6B9A02BB7867B0BC5A12926380F3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8316,17 +8316,17 @@ class ShopFloorExecutionController extends ComponentController {
     getMachineDataParams(element) {
         let params = {};
         if (element.elementType === 'input' || element.elementType === 'number') {
-            params.machineDataRetrievalMethod = element.machineDataRetrievalMethod || "";
-            params.deviceId = element.machineDataDeviceId || "";
-            params.testName = element.machineDataTestName || "";
+            params.machineDataRetrievalMethod = this.machineDataRetrievalMethod || "";
+            params.deviceId = this.machineDataDeviceId || "";
+            params.testName = this.machineDataTestName || "";
         } else {
             let dataGrid = getGridInstance(this.customDataCalcGridContainer + element.id);
             let selectedRow = dataGrid.getSelectedRowsData()[0];
             let rows = dataGrid.getVisibleRows();
             element.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
             params.machineDataRetrievalMethod = '';
-            params.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (element.machineDataDeviceId ? element.machineDataDeviceId : "");
-            params.testName = selectedRow.testName ? selectedRow.testName : (element.machineDataTestName ? element.machineDataTestName : "");
+            params.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (this.machineDataDeviceId ? this.machineDataDeviceId : "");
+            params.testName = selectedRow.testName ? selectedRow.testName : (this.machineDataTestName ? this.machineDataTestName : "");
 
             if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
                 params.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];
