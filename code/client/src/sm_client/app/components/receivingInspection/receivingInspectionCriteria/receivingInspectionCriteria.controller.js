@@ -1,4 +1,4 @@
-// LINT_TAG B70621D3AA83285943BFB1DBE159F1AEF9C24CA3398A49E79D3CEC619F18D984
+// LINT_TAG 7ADB3319973C1950DA9AC01DAE28C8AD26EC78CBD701874F5C1B452E41153F14
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3265,7 +3265,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (this.isInPollingMode || this.isInAutoAcceptMode
                         || this.currentCritCodeMachineDataRetrievalMethod == 'S') {
                         if (this.customDataMachineFunctioning) {
-                            this.customDataCalcGridData[customIndex].measure = data.value;
+                            this.customDataCalcGridData[index].measure = data.value;
                             getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
                                 this.evaluateFormula();
                             });
