@@ -76,6 +76,7 @@
             <class name="com.tiptech.tipqadatamodel.util.TipSqlServerDialect"/>
             <class name="com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory"/>-->                
             <class name="com.tiptech.tipqadatamodel.dto.BaseDTO"/>
+            <class name="com.tiptech.tipqaservices.service.utils.TipcpintfxsServiceConfiguration"/>
             <class name="com.tiptech.tipqaservices.service.utils.Ns1UserTokenWebServiceCallback"/>
             <class classes="private"
                    methods="private"
