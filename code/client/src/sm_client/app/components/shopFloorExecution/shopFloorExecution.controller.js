@@ -1219,8 +1219,9 @@ class ShopFloorExecutionController extends ComponentController {
                             message = message.replace('%wo%', selectedWorkOrderData.workOrder);
                             if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
                                 data.data.operationListModifiedNotApproved.forEach(row => {
-                                    let rowMessage = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE;
+                                    let rowMessage = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE_SUB;
                                     rowMessage = rowMessage.replace('%step%', row.operationStep);
+                                    rowMessage = rowMessage.replace('%sub%', row.operationStepSub);
                                     rowMessage = rowMessage.replace('%wo%', selectedWorkOrderData.workOrder);
                                     rowMessage = rowMessage.replace('%loginid%', row.loginId);
                                     rowMessage = rowMessage.replace('%fname%', row.firstName);

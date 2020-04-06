@@ -166,7 +166,8 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             "snSpecInstructionsPk":  0,
             "RStatus":               "A",
             "planNumber":            this.domain.workInstructions.header.planNumber ? this.domain.workInstructions.header.planNumber : null,
-            "planRevision":          this.domain.workInstructions.header.planRevision ? this.domain.workInstructions.header.planRevision : null
+            "planRevision":          this.domain.workInstructions.header.planRevision ? this.domain.workInstructions.header.planRevision : null,
+            "changeEventNum":        this.domain.workInstructions.selectedWo.changeEventNum
         };
         this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText ? this.domain.workInstructions.specificInstructionsHeaderText : "";
         if (this.domain.workInstructions.queryType == 'routing') {

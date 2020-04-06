@@ -147,7 +147,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 //     console.log('Key is released:', e.keyCode);
                 // },
                 "onChange": function(contents, $editable) {
-                    if (this.canEditOrDeleteSpecificInstruction() && self.domain.workInstructions.recordEdited == false) {
+                    if (self.canEditOrDeleteSpecificInstruction() && self.domain.workInstructions.recordEdited == false) {
                         self.updateSpecificInstructionText();
                     }
                 }
