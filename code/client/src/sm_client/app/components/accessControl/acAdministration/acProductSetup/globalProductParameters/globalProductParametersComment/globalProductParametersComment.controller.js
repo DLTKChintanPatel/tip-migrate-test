@@ -1,4 +1,4 @@
-// LINT_TAG AC27D7C971B63FD8DB985766722B23A51D051F4428A4DF2966DFD85E04ECD60D
+// LINT_TAG A0B06642EACC6EF839FFA2423CFE0415C04677F449D02270B7D081ED82B42783
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -11,6 +11,8 @@ class globalProductParametersCommentController extends globalProductParametersCo
         this.domain = globalproductparametersdomain;
         this.globalProductParametersCommentService = globalProductParametersCommentService;
         this.userData = this.dataService.getUser().getUserData();
+
+        let self = this;
 
         if ( !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
             this.getGSetup();
@@ -28,8 +30,6 @@ class globalProductParametersCommentController extends globalProductParametersCo
             "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
             "viewingDoc":          false
         };
-
-        let self = this;
 
         $scope.$on('RECORD_SAVED', function (event, arg) {
             self.populateComment(self);
@@ -85,25 +85,26 @@ class globalProductParametersCommentController extends globalProductParametersCo
     }
 
     saveGlobalParamsAttachment(attachGrp) {
-        self.domain.currentSelectRecord.attachmentGrp = attachGrp;
-        self.domain.recordIsEdited();
+        this.domain.currentSelectedRecord.attachmentGrp = attachGrp;
+        this.domain.recordIsEdited();
     }
 
     getGSetup() {
+        let self = this;
         let params = {
         };
         this.dataService.getGSetup(params)
             .then(result => {
                 if (result.data.message) {
-                    this.warningMessage = result.data.message;
+                    self.warningMessage = result.data.message;
                     angular.element('#globalCommentWarningModal').modal('show');
                 } else {
                     if (result.data.gsetupSn) {
-                        this.domain.currentSelectedRecord = result.data;
+                        self.domain.currentSelectedRecord = result.data;
                     } else {
-                        this.secGrpToSprTypeRelationGridData = [];
+                        self.secGrpToSprTypeRelationGridData = [];
                     }
-                    this.domain.currentSelectedRecordOriginal = angular.copy(this.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecordOriginal = angular.copy(self.domain.currentSelectedRecord);
                 }
             });
     }
