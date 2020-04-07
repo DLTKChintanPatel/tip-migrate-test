@@ -8,9 +8,9 @@ import org.springframework.web.multipart.support.StandardServletMultipartResolve
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
 @EnableWebMvc
-@Configuration
+@Configuration(value = "MultipartConfiguration")
 public class MultipartConfiguration {
-    @Bean
+    @Bean(value = "multipartResolver")
     public MultipartResolver multipartResolver(){
         StandardServletMultipartResolver resolver = new StandardServletMultipartResolver();
         return resolver;
