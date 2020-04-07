@@ -1,4 +1,4 @@
-// LINT_TAG EE1A48417FC0F2F3A691100F91EE05DBE0E621C621115CC79492EA02A7F2FE0
+// LINT_TAG 254B78380ED834E50397534CC718FD2C522F29F94D0C3FEA8C167B0C3BD876F2
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -591,27 +591,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.domain.createNewDisable = false;
                             this.isNew = false;
                             this.updateIsApprovalStatus();
-                            if (this.isFromMfgPlan && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == this.operationRecord.planNumber
-                                && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision == this.operationRecord.planRevision) {
-                                if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
-                                    let params = {
-                                        "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode ],
-                                        "operationRecord":       this.operationRecord
-                                    };
-                                    this.dataService.updateRouteCodeTemplateList( params ).then( data =>{
-                                        if ( data.data.message ) {
-                                            this.warningMessage = data.data.message;
-                                            angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-                                        }
-                                    } );
-                                }
-                            } else {
-                                let formParams = {
-                                    "isFromMfgPlan":   this.isFromMfgPlan,
-                                    "operationRecord": this.operationRecord
-                                };
-                                openOperationUpdateForm(this, formParams);
-                            }
+                            this.updateOperationRevisionForTemplates(this.operationRecord);
                         }
                     } );
                 }
@@ -621,6 +601,29 @@ class OperationCodeDetailsController extends OperationCodeController {
                 this.warningMessage = this.vari[0].ENTER_OPERATION_CODE;
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             }
+        }
+    }
+
+    updateOperationRevisionForTemplates(operationRecord) {
+        if (this.isFromMfgPlan && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == operationRecord.planNumber
+            && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision == operationRecord.planRevision) {
+            if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
+                let params = {
+                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode ],
+                    "operationRecord":       operationRecord
+                };
+                this.dataService.updateRouteCodeTemplateList( params ).then( data =>{
+                    if ( data.data.message ) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } );
+            }
+        } else if (!operationRecord.planNumber && !operationRecord.planRevision) { // checking both null and 0
+            let formParams = {
+                "isFromMfgPlan":   this.isFromMfgPlan,
+                "operationRecord": operationRecord
+            };
+            openOperationUpdateForm(this, formParams);
         }
     }
 

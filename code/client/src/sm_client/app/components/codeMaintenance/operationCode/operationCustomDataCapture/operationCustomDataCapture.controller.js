@@ -1,4 +1,4 @@
-// LINT_TAG ABB515EE2B5A5C18C0610CF7D2ED1968E8F64988F5244D07A3980126A411C495
+// LINT_TAG 3EB264944DCA223CEACD1194AF584233647365DC88A90AAA6C17514BF48D7042
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -151,10 +151,11 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                             this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
                                 this.domain.saveDataDisable = true;
                                 if (data.operationUpdated) {
-                                    let formParams = {
-                                        "operationRecord": this.operationRecord
-                                    };
-                                    openOperationUpdateForm(this, formParams);
+                                    this.updateOperationRevisionForTemplates(this.operationRecord);
+                                    // let formParams = {
+                                    //     "operationRecord": this.operationRecord
+                                    // };
+                                    // openOperationUpdateForm(this, formParams);
                                 }
                                 this.loadElements();
                             });
@@ -164,15 +165,39 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                             this.operationRecord = data.operationRecord;
                             this.domain.currentSelectedOperationRecord = this.operationRecord;
                             if (data.operationUpdated) {
-                                let formParams = {
-                                    "operationRecord": this.operationRecord
-                                };
-                                openOperationUpdateForm(this, formParams);
+                                this.updateOperationRevisionForTemplates(this.operationRecord);
+                                // let formParams = {
+                                //     "operationRecord": this.operationRecord
+                                // };
+                                // openOperationUpdateForm(this, formParams);
                             }
                         }
                     }
                 } );
             }
+        }
+    }
+
+    updateOperationRevisionForTemplates(operationRecord) {
+        if (this.isFromMfgPlan && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == operationRecord.planNumber
+            && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision == operationRecord.planRevision) {
+            if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
+                let params = {
+                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode ],
+                    "operationRecord":       operationRecord
+                };
+                this.dataService.updateRouteCodeTemplateList( params ).then( data =>{
+                    if ( data.data.message ) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } );
+            }
+        } else if (!operationRecord.planNumber && !operationRecord.planRevision) { // checking both null and 0
+            let formParams = {
+                "isFromMfgPlan":   this.isFromMfgPlan,
+                "operationRecord": operationRecord
+            };
+            openOperationUpdateForm(this, formParams);
         }
     }
 
