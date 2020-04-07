@@ -590,4 +590,20 @@ public class WorkOrderController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/workOrderPlanApprovalUpdate", method = RequestMethod.PUT)
+    public WorkInstChangeEventResponseDTO workOrderPlanApprovalUpdate(@RequestBody WorkInstChangeEventRequestDTO req) {
+        WorkInstChangeEventResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.workOrderPlanApprovalUpdate(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkInstChangeEventResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

@@ -1433,4 +1433,15 @@ public class WorkOrderService {
         response.setOpSteps(opSteps);
         return response;
     }
+
+    public WorkInstChangeEventResponseDTO workOrderPlanApprovalUpdate(WorkInstChangeEventRequestDTO req) throws Exception {
+        WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getQryResult().getWorkOrder(), req.getBusinessUnit());
+        workOrder.setPlanningApprovalType(req.getQryResult().getPlanningApprovalType());
+        workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+        workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+        workOrderDAO.saveGWorkOrders(workOrder);
+        return response;
+    }
 }
