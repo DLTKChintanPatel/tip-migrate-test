@@ -1,4 +1,4 @@
-// LINT_TAG 64B0AAFA766FF486F493451ADAE5DFB44A4BB4D1AF891B768FCC35EDCF7F321E
+// LINT_TAG E8534C5B3B85BDBC6905293748320455BD926297501C6324D0CD9C1E21035AB6
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1893,8 +1893,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     this.standardTextGridData = data.standardTexts;
                     let params1 = {
                         "standardText": {
-                            "businessUnit": this.userData.businessUnit,
-                            "RStatus":      'A'
+                            "appliesToCaCause": 'T',
+                            "businessUnit":     this.userData.businessUnit,
+                            "RStatus":          'A'
                         },
                         "businessUnit": this.userData.businessUnit,
                         "rStatus":      'A'
