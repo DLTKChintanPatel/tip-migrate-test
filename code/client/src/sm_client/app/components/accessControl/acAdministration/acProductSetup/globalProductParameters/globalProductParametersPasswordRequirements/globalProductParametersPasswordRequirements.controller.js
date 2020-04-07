@@ -1,4 +1,4 @@
-// LINT_TAG F1E4B0A80E5A8C337BF552D09A171D0E6C0E59CE6C62080579A349DA7A914B1E
+// LINT_TAG 6DF099FEEC0203BC0FA39657DA3AC8B88BBA489CE3923A67A18275997FAAD436
 'use strict';
 //import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -12,11 +12,11 @@ class globalProductParametersPasswordRequirementsController extends globalProduc
         this.globalProductParametersPasswordRequirementsService = globalProductParametersPasswordRequirementsService;
         this.userData = this.dataService.getUser().getUserData();
         let self = this;
-        
-        if( !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn){
+
+        if ( !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
             this.getGSetup();
         }
-        
+
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             // if(self.record.securityGroup && self.record.securityGroup != ""){
             //     self.saveSecurityGroup(self.record);
@@ -29,7 +29,7 @@ class globalProductParametersPasswordRequirementsController extends globalProduc
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
         } );
@@ -37,14 +37,13 @@ class globalProductParametersPasswordRequirementsController extends globalProduc
 
     getGSetup() {
         let params = {
-        }
+        };
         this.dataService.getGSetup(params)
             .then(result => {
                 if (result.data.message) {
                     this.warningMessage = result.data.message;
                     angular.element('#globalPasswordRequirementsWarningModal').modal('show');
-                }
-                else {
+                } else {
                     if (result.data.gsetupSn) {
                         this.domain.currentSelectedRecord = result.data;
                     } else {
