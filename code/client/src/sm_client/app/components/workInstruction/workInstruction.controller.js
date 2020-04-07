@@ -1,4 +1,4 @@
-// LINT_TAG A6E6A77C5550130516AED73536D26C74B202948F2BA57CBDCC5BB5E41563664C
+// LINT_TAG E771B4FC748C62EAC594DA01597207BA7BAA33327CB998DC065394098A9D0386
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -359,6 +359,9 @@ class WorkInstructionController extends ComponentController {
         this.domain.workInstructions.header = header;
 
         if ( type == "workOrder" ) {
+            this.domain.workInstructions.header.manufacturingPlanRequired = this.domain.workInstructions.selectedWo.manufacturingPlanRequired;
+            this.domain.workInstructions.header.planApprovalStatus = this.domain.workInstructions.selectedWo.planApprovalStatus;
+            this.domain.workInstructions.header.changeEventNum = this.domain.workInstructions.selectedWo.changeEventNum;
             this.domain.workInstructions.selectedWo = this.domain.workInstructions.header;
         } else {
             this.domain.workInstructions.selectedRouting = this.domain.workInstructions.header;
