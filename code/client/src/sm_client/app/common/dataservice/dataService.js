@@ -2309,6 +2309,10 @@ class DataService {
         return this.doPut('subscription/updateNcSubscriptionRelation', params);
     }
 
+    workOrderPlanApprovalUpdate(params) {
+        return this.doPut('workOrderPlanApprovalUpdate', params);
+    }
+
     saveNcSubscriptionRelation(params) {
         return this.doPut('subscription/saveNcSubscriptionRelation', params);
     }
