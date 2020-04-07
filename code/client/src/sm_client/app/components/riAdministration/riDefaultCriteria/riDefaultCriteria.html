@@ -132,7 +132,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}" ng-mouseenter="vm.openHelpInfo('Quantity_Percent', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                            <input type="number" ng-model="vm.critRecord.percentageQty" ng-disabled="vm.isScreenReadOnly || vm.percentageQtyDisable" ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
+                            <input type="number" ng-model="vm.critRecord.percentQty" ng-disabled="vm.isScreenReadOnly || vm.percentageQtyDisable" ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
