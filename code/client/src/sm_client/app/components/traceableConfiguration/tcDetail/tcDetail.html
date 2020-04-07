@@ -75,77 +75,77 @@
             <div class='row' style="width: 92%">
                 <div class='col-md-4 col-sm-6 col-xs-12'>    
                     <div class='form-group'>
-                        <label for="user_title">{{vm.vari[0].UPPER_LEVEL_SERIAL_NUMBER}}</label>
+                        <label for="user_title" ng-mouseenter="vm.openHelpInfo('Upper_Level_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UPPER_LEVEL_SERIAL_NUMBER}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-disabled="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
-                        <label for="user_firstname">{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
+                        <label for="user_firstname" ng-mouseenter="vm.openHelpInfo('Customer_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-disabled="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
-                        <label for="user_lastname">{{vm.vari[0].PART_REVISION}}</label>
+                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-readonly="vm.configurationComplete || vm.lockPartRev(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-disabled="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
-                        <label for="user_lastname">{{vm.vari[0].LOT_CODE}}</label>
+                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Lot_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODE}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-disabled="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
-                        <label for="user_lastname">{{vm.vari[0].HEAT_CODE}}</label>
+                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Heat_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HEAT_CODE}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-disabled="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
-                        <label for="user_lastname">{{vm.vari[0].DATE_CODE}}</label>
+                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Date_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CODE}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-disabled="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
-                        <label for="user_lastname">{{vm.vari[0].WORK_ORDER}}</label>
+                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-disabled="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
-                        <label for="user_lastname">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Receiver_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-disabled="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
-                        <label for="user_lastname">{{vm.vari[0].TRACE_CODE}}</label>
+                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Trace_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRACE_CODE}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-disabled="true"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
-                        <label for="user_lastname">{{vm.vari[0].OPERATION}}</label> 
+                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION}}</label> 
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-disabled="true"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
-                        <label for="user_lastname">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulPartNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.ulPartNumber" type="text" ng-disabled="true"  name="none" autocomplete="off"/>
                     </div>
@@ -159,21 +159,21 @@
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
-                        <label for="user_lastname">{{vm.vari[0].DRAWING_NUMBER}}</label>
+                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Drawing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DRAWING_NUMBER}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-disabled="true"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
-                        <label for="user_lastname">{{vm.vari[0].CONFIGURATION_REVISION}}</label>
+                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Configuration_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONFIGURATION_REVISION}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="number" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" /> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="number" ng-disabled="true"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
-                        <label for="user_lastname">{{vm.vari[0].SYSTEM_VERSION}}</label>
+                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('System_Version', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SYSTEM_VERSION}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-disabled="true"  name="none" autocomplete="off"/>
                     </div>
