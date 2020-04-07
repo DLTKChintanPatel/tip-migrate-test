@@ -1,4 +1,4 @@
-// LINT_TAG EBB4FEB620E6CCB25CC1BD681591A1E422504506EDD91490463CF136825D76B4
+// LINT_TAG 28A535CBEF60E050A65B5DFA1484D5B1056D288EFB08D47F7F8EC961E54D6A18
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +11,6 @@ import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.dto.CriteriaDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
@@ -23,6 +22,19 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.codec.binary.Base64;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+import javax.imageio.ImageIO;
+import javax.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -38,20 +50,10 @@ import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import static java.util.Objects.isNull;
 import java.util.Properties;
-import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
-import net.sf.jasperreports.engine.JREmptyDataSource;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.apache.commons.codec.binary.Base64;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -279,7 +281,7 @@ public class AuditProcessReportService {
                 memoRequest.setBusinessUnit(criteria.getAmResult().getBusinessUnit());
                 MemoResponseDTO memoResponse = new MemoResponseDTO();
                 memoResponse = auditService.getMemoText(memoRequest);
-                criteriaDetailReportRow.setDescriptionText1(memoResponse.getText());
+                criteriaDetailReportRow.setDescriptionText1(memoResponse.getText().replaceAll("\\<.*?\\>", ""));
             }
             if(criteria.getAmResult().getResultMtsn() != 0){
                 MemoRequestDTO memoRequest = new MemoRequestDTO();
@@ -287,7 +289,7 @@ public class AuditProcessReportService {
                 memoRequest.setBusinessUnit(criteria.getAmResult().getBusinessUnit());
                 MemoResponseDTO memoResponse = new MemoResponseDTO();
                 memoResponse = auditService.getMemoText(memoRequest);
-                criteriaDetailReportRow.setDescriptionText2(memoResponse.getText());
+                criteriaDetailReportRow.setDescriptionText2(memoResponse.getText().replaceAll("\\<.*?\\>", ""));
             }
             
             List<LabelValuePairDTO> criteriaContents = new ArrayList<>();
