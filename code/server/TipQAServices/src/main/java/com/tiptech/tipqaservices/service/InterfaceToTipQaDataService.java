@@ -1,4 +1,4 @@
-// LINT_TAG 6728F1DD3B70299754B42F046851ACC138E5FA0CE1C3CA15C5D17022DE9DD305
+// LINT_TAG CA068578F4090FF0190FF7F08AA35DEAD7C161A7210AB24E4756D069F2328615
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6104,7 +6104,7 @@ public class InterfaceToTipQaDataService {
                     applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord, new HashMap<>(),
                             defaultAuditPropToSkip);
                     tmPersonnel.setRStatus("A");
-                    if ("D".equals(stgPersonnel.getTransType()) || "I".equals(stgPersonnel.getrStatus())) {
+                    if ("D".equals(stgPersonnel.getTransType())) {
                         tmPersonnel.setRStatus("I");
                     }
                     // Overwrite settings will not affect this field
@@ -6197,7 +6197,7 @@ public class InterfaceToTipQaDataService {
                         acIds.setDateModified(dateUtils.getCurrentDBDate());
                         acIds.setRevision(acIds.getRevision() + 1);
                         acIds.setRStatus("A");
-                        if ("D".equals(stgPersonnel.getTransType()) || "I".equals(stgPersonnel.getrStatus())) {
+                        if ("D".equals(stgPersonnel.getTransType())) {
                             acIds.setRStatus("I");
                         }
                         acIds.setAttachmentGrpSignature(0);
@@ -6261,7 +6261,7 @@ public class InterfaceToTipQaDataService {
                     stgPersonnelBum.setrStatus(savePersonnelOrAcidsBum ? "C" : "E");
                     stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum);
                 }
-                if ("D".equals(stgPersonnel.getTransType()) || "I".equals(stgPersonnel.getrStatus())) {
+                if ("D".equals(stgPersonnel.getTransType())) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Removing Approval group to Login Relation for : " + stgPersonnel.getLoginid(), logs);
                     List<String> businessUnitList = new ArrayList<>();
