@@ -1,4 +1,4 @@
-// LINT_TAG 71BCE2C0AF7AB46C7A7E5BD7B7FCCF9BAED8B68AF5D7233485172A7432CE4B1F
+// LINT_TAG 6FECDA7022A9C0CB998BE6C449EF17C18EDD95575575994BBA08895CC7D117FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -763,9 +763,6 @@ public class GageAndToolService {
         }
         if(StringUtils.isNotEmpty(req.getSkippable())) {
             sb.append("AND (GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(req.getSkippable())).append(") \n");
-        }
-        if(StringUtils.isNotEmpty(req.getAssetNumber())) {
-            sb.append("AND (GT_MASTER.TOOL_NUM = ").append(StringHelper.stringToSQLString(req.getAssetNumber())).append(") \n");
         }
         String temp = buildGtTypeRoomLimits(pairs);
         sb.append(temp);
