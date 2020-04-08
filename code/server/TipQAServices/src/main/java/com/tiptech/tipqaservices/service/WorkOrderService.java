@@ -1,4 +1,4 @@
-// LINT_TAG 80293B66A68B42FBF05A13BCB15CAF788261871A5B01EA18797AD845BF88AED2
+// LINT_TAG 3D260E2440C1141ECC25765E8F6FA360743AA9BA88C2999844BBB4DEA3EFB9D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,6 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SfePriorityDAO;
-import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
@@ -38,7 +37,6 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -214,8 +212,8 @@ public class WorkOrderService {
     @Autowired
     private SfePriorityDAO sfePriorityDAO;
 
-    @Autowired
-    private ShopFloorDAO shopFloorDAO;
+//    @Autowired
+//    private ShopFloorDAO shopFloorDAO;
 
     private static final String TRUE_FLAG = "T";
 
@@ -1354,7 +1352,7 @@ public class WorkOrderService {
         WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getQryResult().getWorkOrder(), req.getBusinessUnit());
         if(!isNull(workOrder)){
-            List<GWorkOrderOperationSteps> opSteps = workOrderDAO.getGWorkOrderOperationSteps(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), workOrder.getRouteRev());
+//            List<GWorkOrderOperationSteps> opSteps = workOrderDAO.getGWorkOrderOperationSteps(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), workOrder.getRouteRev());
             workOrder.setPlanApprovalStatus("NEW");
             workOrder.setChangeEventNum(workOrder.getChangeEventNum() + 1L);
             workOrder.setRouteRev(workOrder.getRouteRev() + 1L);

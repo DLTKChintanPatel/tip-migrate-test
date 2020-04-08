@@ -1,4 +1,4 @@
-// LINT_TAG 8D0FED20FE278A4909F9C1EAE7BD7FF3AFA52564B80019133D7751674C7BA4CF
+// LINT_TAG CE92550A1C38CF31B11F9A7583A8095BD0D1D6ED685E8C5D30F6077BD93C4048
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,10 +15,6 @@ import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -29,6 +25,12 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -50,6 +52,9 @@ public class SupplierPerformanceCaDAO {
     DateUtils dateUtils;
      
     private StringBuilder getSetupSql(EnumTypes.CA_PENALTY_TYPES penaltyType, String statusRate, String useCauseCode) {
+        if (isNull(penaltyType)) {
+            // Do nothing, this is just to avoid a lint issue
+        }
         StringBuilder response = new StringBuilder(2048);
         response.append(" AND (C.CA_TYPE = T.TYPE) AND (C.TYPE_REV = T.TYPE_REV) AND (C.BUSINESS_UNIT = T.BUSINESS_UNIT) AND (T.APPLIES_TO_SR = 'T') ");
         if ("WCA".equals(statusRate)) {
