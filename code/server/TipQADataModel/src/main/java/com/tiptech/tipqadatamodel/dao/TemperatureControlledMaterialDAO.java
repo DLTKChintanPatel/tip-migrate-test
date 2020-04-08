@@ -1,4 +1,4 @@
-// LINT_TAG 44038021FEA569B39CC1A8FA0F055499F0DEEB88462686B8C3BD4348614DF40
+// LINT_TAG 8CA4BF2B00F22CABF146454246549CE3D794867DDE1ECBC4417C5F775C7E82E9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -567,19 +567,21 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         }
         return response;
     }
-   public String  getPartNum(Long po_line, String po_number, Long po_release_num) {
+   public String  getPartNum(Long po_line, String po_number, Long po_release_num, String businessUnit) {
          StringBuilder sql = new StringBuilder();
         sql.append(" SELECT PART_NUMBER FROM ");
         sql.append("    RI_PO_LINE_ITEM WHERE ");
         sql.append(" 	PO_NUMBER= :po_number AND ");
         sql.append(" 	PO_LINE= :po_line AND ");
         sql.append(" 	RELEASE_NUM= :po_release_num ");
-        
+        sql.append("    AND BUSINESS_UNIT = :businessUnit");
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("po_number", po_number);
         query.setParameter("po_line", po_line);
         query.setParameter("po_release_num", po_release_num);
+        query.setParameter("businessUnit", businessUnit);
         List<String> records = query.list();
         
         return (records.size() > 0) ? records.get(0) : null;

@@ -1,4 +1,4 @@
-// LINT_TAG E7DF22FDEEE3514E8F79B17D8C8C1CF563802C0605E61C29ED9239A7A83C4862
+// LINT_TAG 6FA87648A7F71C953A242F95C7C4A1BF3D9BD46F73D63B10A80E5B8AADA45162
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,7 +137,6 @@ import com.tiptech.tipqaservices.dto.GetDmEscalationListResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmResponseDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
@@ -291,9 +290,9 @@ public class DMDocumentService {
     @Autowired
     private NonconformanceService ncService;
     
-    @Autowired
-    private RecordLockingService recordLockingService;
-    
+//    @Autowired
+//    private RecordLockingService recordLockingService;
+
     @Autowired
     private NotificationTemplateService notificationTemplateService;
     
@@ -890,7 +889,7 @@ public class DMDocumentService {
         DmTypeToAprovals dmTypeToAprovals =null;
        
         for(DmTypeToAprovals dmTypeToAproval:req.getDmTypeToAprovalsList()){
-             dmTypeToAprovals = dmTypeDAO.getDmTypeToAprovals(req.getDmTypeCode(), dmTypeToAproval.getApprovalGroup());
+             dmTypeToAprovals = dmTypeDAO.getDmTypeToAprovals(req.getDmTypeCode(), dmTypeToAproval.getApprovalGroup(), dmTypeToAproval.getBusinessUnit());
             if (dmTypeToAprovals != null && dmTypeToAproval.getDmTypeToAprovalsPk() == 0) {
                 response.setMessage("DUPLICATE_APPROVALS_CODE");
                 return response;
