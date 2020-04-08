@@ -1,4 +1,4 @@
-// LINT_TAG F49CA3F5B85D12F280532E7B3C7F57CD342C192F82B14480FA8C3F9A68CE6968
+// LINT_TAG E37CB687A7CAD323D7AFF1B950EF68611DE7864A627B08120733F3142A99FABE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4065,8 +4065,9 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
         this.traceByLotGridConfig = this.getTraceByLotGridConfig();
-        if (!this.isTraceBySerial) {
-            this.traceByLotGridConfig.columns[0].visible = false;
+        let dataGrid = getGridInstance(this.traceByLotGridContainer);
+        if (dataGrid != null) {
+            dataGrid.columnOption("serialNumber", "visible", this.isTraceBySerial);
         }
     }
 
