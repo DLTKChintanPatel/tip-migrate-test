@@ -1,4 +1,4 @@
-// LINT_TAG CE74E7626CEA2169385470684A22EDD771FED5C5F27F2DC5AC66FED6FF2C1673
+// LINT_TAG ECC7E42DCBE6F4080AB4311701B43D51A1DAC86A89F7477FD35E43271BDFD213
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -24,6 +24,8 @@ class CauseCodeController extends CodeMaintenanceController {
         } else {
             this.domain.viewOnly = true;
         }
+        this.isDELTEKMrp = false;
+        this.getMrpTypeListoforCurrentBU();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
@@ -232,6 +234,20 @@ class CauseCodeController extends CodeMaintenanceController {
 
     navToFormViewTab() {
         this.$state.go('app.codemaintenance.causecode.causecodeformview');
+    }
+
+    getMrpTypeListoforCurrentBU() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getInterFaceProfile(params).then(result => {
+            if (result.data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.isDELTEKMrp = result.data.interfaceProfileToBuDTO.find(x => x.mrpType == 'DELTEK') ? true : false;
+            }
+        });
     }
 }
 

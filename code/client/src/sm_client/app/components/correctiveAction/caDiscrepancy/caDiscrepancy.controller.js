@@ -1,4 +1,4 @@
-// LINT_TAG C62246224B68A0286E6A81C438E4E1A6DF54FA85892A7D40D057C236BB4457B3
+// LINT_TAG E7A134B3F8BB7C2AC99E935B71AD783EF38BA27B03A42A3B95C477CCA93052A0
 
 'use strict';
 import $log from 'hlog';
@@ -1898,8 +1898,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                     this.standardTextGridData = data.standardTexts;
                     let params1 = {
                         "standardText": {
-                            "businessUnit": this.userData.businessUnit,
-                            "RStatus":      'A'
+                            "appliesToCaDiscrepancy": 'T',
+                            "businessUnit":           this.userData.businessUnit,
+                            "RStatus":                'A'
                         },
                         "businessUnit": this.userData.businessUnit,
                         "rStatus":      'A'
