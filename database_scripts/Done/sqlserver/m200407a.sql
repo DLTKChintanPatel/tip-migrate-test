@@ -1,5 +1,5 @@
 /*
-   Quality Database Modification Oracle Script
+   Quality Database Modification SQL Server Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: pkk
        date: 04/07/2020
