@@ -2235,28 +2235,30 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     public List<RiTransact> getRiTransactForList(Session session, String partNum, List<String> buList, String receiverNum, List<String> serialNums) {
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
-        Root<RiTransact> root = criteria.from(RiTransact.class);
+        List<RiTransact> response = new ArrayList<>();
+        if (buList != null && !buList.isEmpty()) {
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
+            Root<RiTransact> root = criteria.from(RiTransact.class);
 
-        final List<Predicate> predicates = new ArrayList<>(4);
-        predicates.add(builder.in(root.get("businessUnit")).value(buList));
-        predicates.add(builder.equal(root.get("partNumber"), partNum));
-        if (serialNums != null && !serialNums.isEmpty()) {
-            predicates.add(builder.in(root.get("beginningSn")).value(serialNums));
-        }
-        predicates.add(builder.equal(root.get("RStatus"), "A"));
-        if (StringUtils.isNotEmpty(receiverNum)) {
-            predicates.add(builder.notEqual(root.get("receiverNum"), receiverNum));
-        }
-        // Build Predicate List Ends 
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            final List<Predicate> predicates = new ArrayList<>(4);
+            predicates.add(builder.in(root.get("businessUnit")).value(buList));
+            predicates.add(builder.equal(root.get("partNumber"), partNum));
+            if (serialNums != null && !serialNums.isEmpty()) {
+                predicates.add(builder.in(root.get("beginningSn")).value(serialNums));
+            }
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
+            if (StringUtils.isNotEmpty(receiverNum)) {
+                predicates.add(builder.notEqual(root.get("receiverNum"), receiverNum));
+            }
+            // Build Predicate List Ends
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-        if(serialNums != null && !serialNums.isEmpty()) {
-            criteria.orderBy(builder.asc(root.get("beginningSn")));
+            if (serialNums != null && !serialNums.isEmpty()) {
+                criteria.orderBy(builder.asc(root.get("beginningSn")));
+            }
+            response = session.createQuery(criteria).getResultList();
         }
-        List<RiTransact> response = session.createQuery(criteria).getResultList();
-
         return response;
     }
 
