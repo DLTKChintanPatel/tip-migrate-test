@@ -1,4 +1,4 @@
-// LINT_TAG 8EC841412CA01C5E9578F94E98C40B2A53333CF00135CB09F01349DA475F7A04
+// LINT_TAG 9F45E92D17D2F402C98BEE637B473ED3BDC32AB1343CCB20DC055F6101CD5217
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1204,22 +1204,29 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     self.scope.$broadcast('LOAD_OPERATIONS');
                     $log.info("broadcast LOAD_OPERATIONS");
-                    self.domain.operationListModifiedNotApproved = data.data.operationListModifiedNotApproved;
-                    if ((data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) || selectedWorkOrderData.planApprovalStatus != 'APPROVED') {
-                        if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
-                            self.domain.stepsToColor = data.data.operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
-                        }
+
+                    let workOrderRefreshed = false;
+                    if (this.domain.prevWo && this.domain.prevWo == selectedWorkOrderData.workOrder) {
+                        workOrderRefreshed = true;
+                    } else {
+                        this.domain.prevWo = selectedWorkOrderData.workOrder;
+                    }
+
+                    // edge case that user is refreshing screen waiting for wo to be approved if this is the case keep rows highlighted so they know what was changed
+                    if (workOrderRefreshed && self.domain.operationListModifiedNotApproved && self.domain.operationListModifiedNotApproved.length > 0 && (!data.data.operationListModifiedNotApproved || data.data.operationListModifiedNotApproved.length == 0)) {
+                        //steps were approved since last refresh
+                        self.domain.stepsToColor = self.domain.operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
                         if (fromNotification) {
                             let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
                             dataGrid.refresh();
                             dataGrid = getGridInstance(this.domain.opGridController);
                             dataGrid.refresh();
                         } else {
-                            let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
+                            let message = this.vari[0].WORK_INST_HAS_BEEN_CHANGED + "\n\n";
                             message = message.replace('%wo%', selectedWorkOrderData.workOrder);
-                            if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
-                                data.data.operationListModifiedNotApproved.forEach(row => {
-                                    let rowMessage = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE_SUB;
+                            if (self.domain.operationListModifiedNotApproved && self.domain.operationListModifiedNotApproved.length > 0) {
+                                self.domain.operationListModifiedNotApproved.forEach(row => {
+                                    let rowMessage = this.vari[0].WO_INSTRUCTION_HAS_CHANGED_NOTIFICATION_MESSAGE_SUB;
                                     rowMessage = rowMessage.replace('%step%', row.operationStep);
                                     rowMessage = rowMessage.replace('%sub%', row.operationStepSub);
                                     rowMessage = rowMessage.replace('%wo%', selectedWorkOrderData.workOrder);
@@ -1228,8 +1235,38 @@ class ShopFloorExecutionController extends ComponentController {
                                     rowMessage = rowMessage.replace('%lname%', row.lastName);
                                     message += rowMessage + "\n\n";
                                 });
+
+                                this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
-                            this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    } else {
+                        self.domain.operationListModifiedNotApproved = data.data.operationListModifiedNotApproved;
+                        if ((data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) || selectedWorkOrderData.planApprovalStatus != 'APPROVED') {
+                            if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
+                                self.domain.stepsToColor = data.data.operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
+                            }
+                            if (fromNotification) {
+                                let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
+                                dataGrid.refresh();
+                                dataGrid = getGridInstance(this.domain.opGridController);
+                                dataGrid.refresh();
+                            } else {
+                                let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
+                                message = message.replace('%wo%', selectedWorkOrderData.workOrder);
+                                if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
+                                    data.data.operationListModifiedNotApproved.forEach(row => {
+                                        let rowMessage = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE_SUB;
+                                        rowMessage = rowMessage.replace('%step%', row.operationStep);
+                                        rowMessage = rowMessage.replace('%sub%', row.operationStepSub);
+                                        rowMessage = rowMessage.replace('%wo%', selectedWorkOrderData.workOrder);
+                                        rowMessage = rowMessage.replace('%loginid%', row.loginId);
+                                        rowMessage = rowMessage.replace('%fname%', row.firstName);
+                                        rowMessage = rowMessage.replace('%lname%', row.lastName);
+                                        message += rowMessage + "\n\n";
+                                    });
+                                }
+                                this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
                         }
                     }
                 }
