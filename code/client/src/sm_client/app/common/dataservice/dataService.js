@@ -1,4 +1,4 @@
-// LINT_TAG F8EB397552105F6CF550CB761C10EEDA0A34545F1FA07B31269D3A89C0A46135
+// LINT_TAG ACE973714650A9E8DE1E9E788653F662D77682C5D7E7BC1F81C0753912B25733
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8074,6 +8074,10 @@ class DataService {
 
     readyForPlanApproval(params) {
         return this.doPut("gd/readyForApproval", params);
+    }
+
+    cancelPlanApproval(params) {
+        return this.doPut("gd/cancelPlanApproval", params);
     }
 
     sortPlanApprovals(params) {
