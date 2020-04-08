@@ -25,36 +25,10 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.io.IOException;
-import java.sql.SQLException;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Properties;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-import javax.activation.DataHandler;
-import javax.activation.DataSource;
-import javax.annotation.PostConstruct;
-import javax.mail.AuthenticationFailedException;
-import javax.mail.Authenticator;
-import javax.mail.BodyPart;
-import javax.mail.Message;
-import javax.mail.MessagingException;
-import javax.mail.Multipart;
-import javax.mail.PasswordAuthentication;
-import javax.mail.SendFailedException;
-import javax.mail.Session;
-import javax.mail.Transport;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeBodyPart;
-import javax.mail.internet.MimeMessage;
-import javax.mail.internet.MimeMultipart;
 import org.apache.commons.lang.exception.ExceptionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
+import org.apache.commons.validator.EmailValidator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jsmpp.InvalidResponseException;
@@ -78,6 +52,34 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import javax.activation.DataHandler;
+import javax.activation.DataSource;
+import javax.annotation.PostConstruct;
+import javax.mail.AuthenticationFailedException;
+import javax.mail.Authenticator;
+import javax.mail.BodyPart;
+import javax.mail.Message;
+import javax.mail.MessagingException;
+import javax.mail.Multipart;
+import javax.mail.PasswordAuthentication;
+import javax.mail.SendFailedException;
+import javax.mail.Session;
+import javax.mail.Transport;
+import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeBodyPart;
+import javax.mail.internet.MimeMessage;
+import javax.mail.internet.MimeMultipart;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Properties;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 @Service(value = "NotificationService")
 @Scope("singleton")
@@ -335,9 +337,7 @@ public class NotificationService {
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
             msg.addHeader("Content-Transfer-Encoding", "8bit");
-            if (StringUtils.isBlank(fromEmail)) {
-                fromEmail = defaultFrom;
-            }
+            fromEmail = NotificationService.getUpdatedFromEmail(fromEmail);
             msg.setFrom(new InternetAddress(fromEmail, userName));
             msg.setSubject(subject, "UTF-8");
             msg.setText(body);
@@ -349,43 +349,9 @@ public class NotificationService {
         }
     }
     
-    public static void sendMultiPart(Session session, String fromEmail, String fromUser, String toEmail, String toUser, String subject, String body, Date sentDate, DataSource source, String fileName) throws Exception {
-        MimeMessage msg = new MimeMessage(session);
-        if (StringUtils.isBlank(fromEmail)) {
-            fromEmail = defaultFrom;
-        }
-        msg.setFrom(new InternetAddress(fromEmail, fromUser));
-        msg.setSubject(subject, "UTF-8");
-        msg.setSentDate(sentDate);
-        InternetAddress[] addresses = InternetAddress.parse(toEmail, false);
-        if (addresses.length == 1) {
-            addresses[0].setPersonal(toUser);
-        }
-        msg.setRecipients(Message.RecipientType.TO, addresses);
-        
-        BodyPart messageBodyPart1 = new MimeBodyPart();
-        messageBodyPart1.setContent(body, "text/html");
-        
-        MimeBodyPart messageBodyPart2 = new MimeBodyPart();
-        messageBodyPart2.setDataHandler(new DataHandler(source));
-        messageBodyPart2.setFileName(fileName);
-        
-        Multipart multipart = new MimeMultipart();
-        multipart.addBodyPart(messageBodyPart1);
-        multipart.addBodyPart(messageBodyPart2);
-
-        msg.setContent(multipart);
-        
-        msg.saveChanges();
-        
-        Transport.send(msg);
-    }
-    
     public static void sendMultiPart(Session session, String fromEmail, String fromUser, String toEmail, String toUser, String subject, String body, Date sentDate, List<Pair<DataSource, String>> attachments) throws Exception {
         MimeMessage msg = new MimeMessage(session);
-        if (StringUtils.isBlank(fromEmail)) {
-            fromEmail = defaultFrom;
-        }
+        fromEmail = NotificationService.getUpdatedFromEmail(fromEmail);
         msg.setFrom(new InternetAddress(fromEmail, fromUser));
         msg.setSubject(subject, "UTF-8");
         msg.setSentDate(sentDate);
@@ -415,16 +381,7 @@ public class NotificationService {
         Transport.send(msg);
     }
     
-    /**
-     * @return javax Email session
-     */
-    public static Session getDefaultEmailSession() {
-        return createEmailSession(PropertyUtil.getSystemPropertiesValue("SMTP_HOST"),
-                PropertyUtil.getSystemPropertiesValue("SMTP_PORT"),
-                PropertyUtil.getSystemPropertiesValue("SMTP_USERNAME"),
-                PropertyUtil.getSystemPropertiesValue("SMTP_PASSWORD"));
-    }
-    
+
     public static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword) {
         return createEmailSession(smtpHost, smtpPort, smtpUserName, smtpPassword, true, true);
     }
@@ -492,9 +449,7 @@ public class NotificationService {
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
 
-            if (StringUtils.isBlank(fromEmail)) {
-                fromEmail = defaultFrom;
-            }
+            fromEmail = NotificationService.getUpdatedFromEmail(fromEmail);
             msg.setFrom(new InternetAddress(fromEmail));
             msg.setSubject(subject, "UTF-8");
             msg.setContent(
@@ -514,6 +469,14 @@ public class NotificationService {
             }
             throw ex;
         }
+    }
+
+    private static String getUpdatedFromEmail(String fromEmail) {
+        EmailValidator emailValidator = EmailValidator.getInstance();
+        if(!emailValidator.isValid(fromEmail)) {
+            fromEmail = defaultFrom;
+        }
+        return fromEmail;
     }
    
     public void reinitializeNotifications() throws SQLException, Exception {

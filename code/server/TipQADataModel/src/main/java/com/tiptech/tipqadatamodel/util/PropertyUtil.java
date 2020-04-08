@@ -1,19 +1,21 @@
-// LINT_TAG E1C8BB5395D6A80CF423DA68B2CF02CCEA931E259311CDD4EBBD88F0FCB50E78
+// LINT_TAG D48AF65ACD049254E49FF6216E91041F4D90783F8E3EBEECD8BEA2EA3755C8A8
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.Enumeration;
 import java.util.Iterator;
 import java.util.Properties;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 public final class PropertyUtil {
 
@@ -30,26 +32,37 @@ public final class PropertyUtil {
             if(extensionOfLanguageToUpload == null || extensionOfLanguageToUpload.trim().length()<=0) {
                 extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
             }
-            
+
             File systemLanguageFileToLoad = new File(languageFilesDir + "language.properties."+extensionOfLanguageToUpload);
+            if (!systemLanguageFileToLoad.isFile() || !systemLanguageFileToLoad.exists() || !systemLanguageFileToLoad.canRead()) {
+                logger.error("We DO NOT have the permission to read the language property file specified with extension :"+extensionOfLanguageToUpload);
+                extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
+                systemLanguageFileToLoad = new File(languageFilesDir + "language.properties."+extensionOfLanguageToUpload);
+            }
             FileInputStream fileInput = null;
+            InputStreamReader inputRead = null;
             if(systemLanguageFileToLoad.isFile() && systemLanguageFileToLoad.exists() && systemLanguageFileToLoad.canRead()) {
-                    fileInput = new FileInputStream(systemLanguageFileToLoad);
-                    languageProperties = new Properties();
-                    languageProperties.load(fileInput);
-                    fileInput.close();
-                    fileInput = null;
+                fileInput = new FileInputStream(systemLanguageFileToLoad);
+                inputRead = new InputStreamReader(fileInput, "UTF8");
+                languageProperties = new Properties();
+                languageProperties.load(inputRead);
+                inputRead.close();
+                fileInput.close();
+                fileInput = null;
             } else {
                 logger.error("We DO NOT have the permission to read the default language property file OR it does NOT exist");
             }
-            
+
+
             File customLanguageFileToLoad = new File(languageFilesDir + "custom" + File.separator + "language.properties."+extensionOfLanguageToUpload);
             if(customLanguageFileToLoad.isFile() && customLanguageFileToLoad.exists() && customLanguageFileToLoad.canRead()) {
                 fileInput = new FileInputStream(customLanguageFileToLoad);
+                inputRead = new InputStreamReader(fileInput, "UTF8");
                 if(languageProperties == null) {
                     languageProperties = new Properties();
                 }
-                languageProperties.load(fileInput);
+                languageProperties.load(inputRead);
+                inputRead.close();
                 fileInput.close();
                 fileInput = null;
             } else {

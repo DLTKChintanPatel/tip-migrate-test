@@ -1,4 +1,4 @@
-// LINT_TAG 57585ECCB7C4627F5506E38D1215DC7C94DFC1D519767860DCA6F1D49942909D
+// LINT_TAG 805B8F5CF84AC2244EF693B59644B397EDBC6D718080C56B42C33CE8346A6074
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,7 +37,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
     private InterfaceToTipQaDataService interfaceToTipQaDAO;
 
     @Override
-    public Boolean processAgent(AgentInfoDTO agentInfo) throws Exception {
+    public Boolean processSpecificAgent(AgentInfoDTO agentInfo) throws Exception {
         Boolean response = false;
 
         switch (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType())) {

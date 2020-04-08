@@ -1,4 +1,4 @@
-// LINT_TAG 7D0C8E39D095DE36BAF2D05A7C7382FC053B379FF819A161CB8D90B4348D0605
+// LINT_TAG 213E46E8AFC23C973368FE0507FD91293D8174BC9D2D56F994310FA015815A96
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -49,6 +49,8 @@ import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedChartView;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListRec;
@@ -57,29 +59,26 @@ import com.tiptech.tipqadatamodel.dto.TraceableIndenturedTreeView;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.NcBaseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SnBOMResponse;
 import com.tiptech.tipqaservices.dto.SnBOMResponseListDTO;
 import com.tiptech.tipqaservices.dto.SnBomLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.TcBOMDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
-import com.tiptech.tipqaservices.dto.TcBOMDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
-import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqaservices.dto.NcBaseDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterItemResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
 import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
+import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
@@ -88,12 +87,12 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDT
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetResponseDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationListResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLowerLevelAuditTrailRepsonseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLowerLevelAuditTrailRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationReportRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
@@ -110,7 +109,26 @@ import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.traceableConfigurationCompleteRequestDTO;
 import com.tiptech.tipqaservices.util.CSVField;
-import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang3.tuple.ImmutableTriple;
+import org.apache.commons.lang3.tuple.Triple;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.servlet.ServletContext;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -123,6 +141,8 @@ import java.math.RoundingMode;
 import java.nio.file.Files;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -132,32 +152,14 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
-import javax.servlet.ServletContext;
-import net.sf.jasperreports.engine.JREmptyDataSource;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.apache.commons.beanutils.BeanUtils;
-import org.apache.commons.io.FileUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.apache.maven.shared.utils.StringUtils;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import org.apache.commons.lang3.tuple.ImmutableTriple;
-import org.apache.commons.lang3.tuple.Triple;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import static java.util.Objects.isNull;
 
 @Service(value = "TraceableConfigurationListService")
 @Scope("singleton")
@@ -1653,7 +1655,7 @@ public class TraceableConfigurationListService {
                 response.setTiList(testInspectListDAO.getTestInspectList(indentRecList.getTiList(), businessUnits));
             }
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(upperLevel.getWorkOrder(), upperLevel.getBusinessUnit());
-            response.setRouterList(workOrderDAO.getWorkOrderOperationsList(upperLevel.getWorkOrder(), upperLevel.getBusinessUnit(), businessUnits, workOrder.getRouteRev(), true));
+            response.setRouterList(workOrderDAO.getWorkOrderOperationsList(upperLevel.getWorkOrder(), upperLevel.getBusinessUnit(), businessUnits, ((workOrder.getRouteRev() != null) ? workOrder.getRouteRev():0L), true));
             response.setSerialRelation(gSerialAssignDAO.getGSerialAssignRecord(upperLevel.getUlSerialNumber(), upperLevel.getUlPartNumber(), upperLevel.getBusinessUnit()));
         }
 
@@ -2468,8 +2470,10 @@ public class TraceableConfigurationListService {
         responseDTO.setAskToContinue(false);
         Date now = dateUtils.getCurrentDBDate();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit());
-        String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : "N/A";
+        String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : snSetup.getSubstWorkOrder();
         String substPartRev = !isNullorEmpty(snSetup.getSubstPartRev()) ? snSetup.getSubstPartRev() : "N/A";
+
+        requestDTO.setWorkOrder(workOrder);
 
         //Validate Traceable Configuration
         String errorMessage = validateStandAloneTcCreate(requestDTO, snSetup, buList);
@@ -2655,7 +2659,7 @@ public class TraceableConfigurationListService {
             }
         }
 
-        if(!isNullorEmpty(requestDTO.getWorkOrder())) {
+        if(!isNullorEmpty(requestDTO.getWorkOrder()) && (isNull(snSetup.getSubstWorkOrder()) || !snSetup.getSubstWorkOrder().equals(requestDTO.getWorkOrder())) && (snSetup.getWoValidate().equals("V") || snSetup.getWoValidate().equals("L"))) {
             GWorkOrders wo = workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), businessUnitList);
             if(!isNull(wo)) {
                 if(!wo.getPartNumber().equals(requestDTO.getUlPartNumber())) {

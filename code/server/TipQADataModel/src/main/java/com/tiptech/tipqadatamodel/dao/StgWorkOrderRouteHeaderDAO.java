@@ -12,12 +12,6 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-
-import java.io.IOException;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -29,6 +23,12 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 @Repository(value = "StgWorkOrderRouteHeaderDAO")
 @Transactional
@@ -119,7 +119,7 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
         stgWorkOrderRouteHeader.setMrpRouteRev(stgWorkOrderRouteHeader.validate("MRP_ROUTE_REV", stgWorkOrderRouteHeader.getMrpRouteRev(), 6, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrderRouteHeader.setHostMrpType(stgWorkOrderRouteHeader.validate("HOST_MRP_TYPE", stgWorkOrderRouteHeader.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrderRouteHeader.setHostOrganization(stgWorkOrderRouteHeader.validate("HOST_ORGANIZATION", stgWorkOrderRouteHeader.getHostOrganization(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderRouteHeader.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.validate("TEMPLATE_ROUTE_CODE_USED", stgWorkOrderRouteHeader.getTemplateRouteCodeUsed(), 3, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderRouteHeader.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.validate("TEMPLATE_ROUTE_CODE_USED", stgWorkOrderRouteHeader.getTemplateRouteCodeUsed(), 32, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrderRouteHeader.setWorkOrderStatus(stgWorkOrderRouteHeader.validate("WORK_ORDER_STATUS", stgWorkOrderRouteHeader.getWorkOrderStatus(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
     }
     

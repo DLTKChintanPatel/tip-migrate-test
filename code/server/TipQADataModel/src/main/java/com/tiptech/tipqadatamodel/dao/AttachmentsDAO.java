@@ -1,4 +1,4 @@
-// LINT_TAG 36F672A6BB30CF32C9A158CAE3ACCD1CD0578CB03A760B684F9C25FABA7D257D
+// LINT_TAG 80D27CBB4B34B77C6BE0F0D326C7E632B5253F3CC1EE10C02A1A96095965C221
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -46,7 +46,6 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -71,6 +70,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 /**
@@ -337,25 +337,25 @@ public class AttachmentsDAO extends BaseDAO {
         if(req.getDmsn() != null) {
             sql.append("  AND (D.DMSN = :dmsn) ");
         }
-        if(!StringHelper.isNullorEmpty(req.getTitle())) {
+        if(!isNullorEmpty(req.getTitle())) {
             sql.append("  AND (D.DOC_TITLE LIKE :title) ");
         }
-        if(!StringHelper.isNullorEmpty(req.getDmType())) {
+        if(!isNullorEmpty(req.getDmType())) {
             sql.append("  AND (D.DM_TYPE_CODE LIKE :dmType) ");
         }
-        if(!StringHelper.isNullorEmpty(req.getDmCategoryCode())) {
+        if(!isNullorEmpty(req.getDmCategoryCode())) {
             sql.append("  AND (D.DM_CATEGORY LIKE :dmCategoryCode) ");
         }
-        if(!StringHelper.isNullorEmpty(req.getReferenceDocument())) {
+        if(!isNullorEmpty(req.getReferenceDocument())) {
             sql.append("  AND (D.DM_REFERENCE_DOC LIKE :referenceDocument) ");
         }
-        if(!StringHelper.isNullorEmpty(req.getFactoryCode())) {
+        if(!isNullorEmpty(req.getFactoryCode())) {
             sql.append("  AND (D.FACTORY_CODE LIKE :factoryCode) ");
         }
-        if(!StringHelper.isNullorEmpty(req.getLocationCode())) {
+        if(!isNullorEmpty(req.getLocationCode())) {
             sql.append("  AND (D.LOCATION LIKE :locationCode) ");
         }
-        if(!StringHelper.isNullorEmpty(req.getKeyword())) {
+        if(!isNullorEmpty(req.getKeyword())) {
             sql.append("  AND d.DMSN IN ");
             sql.append("      (SELECT DMSN ");
             sql.append("       FROM DM_DOCUMENT_TO_KEYWORD ");
@@ -368,39 +368,39 @@ public class AttachmentsDAO extends BaseDAO {
             sql.append("  AND d.IS_FILL_IN_TEMPLATE <> 'T' ");
         }
         
-        if(!StringHelper.isNullorEmpty(req.getIdentifier())) {
+        if(!isNullorEmpty(req.getIdentifier())) {
             sql.append(" AND d.DOCUMENT_IDENTIFIER LIKE :identifier ");
         }
         
-        if(!StringHelper.isNullorEmpty(req.getDepartmentNumber())) {
+        if(!isNullorEmpty(req.getDepartmentNumber())) {
             sql.append(" AND d.DEPT_NUMBER LIKE :departmentNumber ");
         }
         
-        if(!StringHelper.isNullorEmpty(req.getProgramCode())) {
+        if(!isNullorEmpty(req.getProgramCode())) {
             sql.append(" AND d.PROGRAM_CODE LIKE :programCode "); 
         }
         
-        if(!StringHelper.isNullorEmpty(req.getAssignedTo())) {
+        if(!isNullorEmpty(req.getAssignedTo())) {
             sql.append(" AND d.WHO_RESP LIKE :assignedTo ");
         }
         
-        if(!StringHelper.isNullorEmpty(req.getAuthor())) {
+        if(!isNullorEmpty(req.getAuthor())) {
             sql.append(" AND d.DOC_AUTHOR LIKE :author ");
         }
         
-        if(!StringHelper.isNullorEmpty(req.getOwner())) {
+        if(!isNullorEmpty(req.getOwner())) {
             sql.append(" AND d.OWNER LIKE :owner ");
         }
         
-        if(!StringHelper.isNullorEmpty(req.getContract())) {
+        if(!isNullorEmpty(req.getContract())) {
             sql.append(" AND d.CONTRACT LIKE :contract ");
         }
         
-        if(!StringHelper.isNullorEmpty(req.getProject())) {
+        if(!isNullorEmpty(req.getProject())) {
             sql.append(" AND d.PROJECT LIKE :project ");
         }
         
-        if(!StringHelper.isNullorEmpty(req.getPriorityRating())) {
+        if(!isNullorEmpty(req.getPriorityRating())) {
             sql.append(" AND d.PRIORITY_RATING LIKE :priorityRating ");
         }
         
@@ -425,7 +425,7 @@ public class AttachmentsDAO extends BaseDAO {
             sql.append(" and d.DOC_REVIEW_DATE >= :datePeriodicReviewFrom \n");
         }
         
-        if(!StringHelper.isNullorEmpty(req.getPartNumber())) {
+        if(!isNullorEmpty(req.getPartNumber())) {
             sql.append("  AND d.DMSN IN ");
             sql.append("      (SELECT DMSN ");
             sql.append("       FROM G_DM_ITEM_MASTER_REL ");
@@ -433,7 +433,7 @@ public class AttachmentsDAO extends BaseDAO {
             sql.append("         AND BUSINESS_UNIT = d.BUSINESS_UNIT) ");
         }
         
-        if(!StringHelper.isNullorEmpty(req.getCustomer())) {
+        if(!isNullorEmpty(req.getCustomer())) {
             sql.append("  AND d.DMSN IN ");
             sql.append("      (SELECT DD.DMSN ");
             sql.append("       FROM G_DM_CUSTOMER_REL DCL, DM_DOCUMENT DD, G_CUSTOMER GC ");
@@ -452,61 +452,61 @@ public class AttachmentsDAO extends BaseDAO {
         if(req.getDmsn() != null) {
             query.setParameter("dmsn", req.getDmsn());
         }
-        if(!StringHelper.isNullorEmpty(req.getTitle())) {
+        if(!isNullorEmpty(req.getTitle())) {
             query.setParameter("title", req.getTitle());
         }
-        if(!StringHelper.isNullorEmpty(req.getDmType())) {
+        if(!isNullorEmpty(req.getDmType())) {
             query.setParameter("dmType", req.getDmType());
         }
-        if(!StringHelper.isNullorEmpty(req.getDmCategoryCode())) {
+        if(!isNullorEmpty(req.getDmCategoryCode())) {
             query.setParameter("dmCategoryCode", req.getDmCategoryCode());
         }
-        if(!StringHelper.isNullorEmpty(req.getReferenceDocument())) {
+        if(!isNullorEmpty(req.getReferenceDocument())) {
             query.setParameter("referenceDocument", req.getReferenceDocument());
         }
-        if(!StringHelper.isNullorEmpty(req.getFactoryCode())) {
+        if(!isNullorEmpty(req.getFactoryCode())) {
             query.setParameter("factoryCode", req.getFactoryCode());
         }
-        if(!StringHelper.isNullorEmpty(req.getLocationCode())) {
+        if(!isNullorEmpty(req.getLocationCode())) {
             query.setParameter("locationCode", req.getLocationCode());
         }
-        if(!StringHelper.isNullorEmpty(req.getKeyword())) {
+        if(!isNullorEmpty(req.getKeyword())) {
             query.setParameter("keyword", req.getKeyword());
         }
         
-        if(!StringHelper.isNullorEmpty(req.getIdentifier())) {
+        if(!isNullorEmpty(req.getIdentifier())) {
             query.setParameter("identifier", req.getIdentifier());
         }
         
-        if(!StringHelper.isNullorEmpty(req.getDepartmentNumber())) {
+        if(!isNullorEmpty(req.getDepartmentNumber())) {
             query.setParameter("departmentNumber", req.getDepartmentNumber());
         }
         
-        if(!StringHelper.isNullorEmpty(req.getProgramCode())) {
+        if(!isNullorEmpty(req.getProgramCode())) {
             query.setParameter("programCode", req.getProgramCode()); 
         }
         
-        if(!StringHelper.isNullorEmpty(req.getAssignedTo())) {
+        if(!isNullorEmpty(req.getAssignedTo())) {
             query.setParameter("assignedTo", req.getAssignedTo());
         }
         
-        if(!StringHelper.isNullorEmpty(req.getAuthor())) {
+        if(!isNullorEmpty(req.getAuthor())) {
             query.setParameter("author", req.getAuthor());
         }
         
-        if(!StringHelper.isNullorEmpty(req.getOwner())) {
+        if(!isNullorEmpty(req.getOwner())) {
             query.setParameter("owner", req.getOwner());
         }
         
-        if(!StringHelper.isNullorEmpty(req.getContract())) {
+        if(!isNullorEmpty(req.getContract())) {
             query.setParameter("contract", req.getContract());
         }
         
-        if(!StringHelper.isNullorEmpty(req.getProject())) {
+        if(!isNullorEmpty(req.getProject())) {
             query.setParameter("project", req.getProject());
         }
         
-        if(!StringHelper.isNullorEmpty(req.getPriorityRating())) {
+        if(!isNullorEmpty(req.getPriorityRating())) {
             query.setParameter("priorityRating", req.getPriorityRating());
         }
         
@@ -534,11 +534,11 @@ public class AttachmentsDAO extends BaseDAO {
             query.setParameter("datePeriodicReviewFrom", req.getDatePeriodicReviewFrom());
         }
         
-        if(!StringHelper.isNullorEmpty(req.getPartNumber())) {
+        if(!isNullorEmpty(req.getPartNumber())) {
             query.setParameter("partNumber", req.getPartNumber());
         }
         
-        if(!StringHelper.isNullorEmpty(req.getCustomer())) {
+        if(!isNullorEmpty(req.getCustomer())) {
             query.setParameter("customer", req.getCustomer());
         }
         
@@ -638,7 +638,7 @@ public class AttachmentsDAO extends BaseDAO {
     public AttachmentResponseDTO getDMDocumentFileByRev(Session session, long dmsn, String docRev, String businessUnit, boolean useDmDocument) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
 
-        if (StringUtils.isEmpty(docRev) || "null".equals(docRev)) {
+        if (isNullorEmpty(docRev) || "null".equals(docRev)) {
             docRev = dmDocumentDAO.getLatestReleasedDocRev(session, businessUnit, dmsn);
         }
         
@@ -646,13 +646,13 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append(" from DM_REPOSITORY ");
         sql.append(" where ((DMRSN = (select DMRSN from DM_DOCUMENT where ");
         sql.append(" DMSN = :DMSN "); 
-        if(!StringHelper.isNullorEmpty(docRev)) {
+        if(!isNullorEmpty(docRev)) {
             sql.append(" AND DOC_REV = :DOC_REV ");
         }
         sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT))");
         sql.append(" or (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
         sql.append(" DMSN = :DMSN "); 
-        if(!StringHelper.isNullorEmpty(docRev)) {
+        if(!isNullorEmpty(docRev)) {
             sql.append(" AND DOC_REV = :DOC_REV ");
         }
         sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT)))");
@@ -676,7 +676,7 @@ public class AttachmentsDAO extends BaseDAO {
         query.addEntity(DmRepository.class);
         query.setParameter("DMSN", dmsn);
         
-        if(!StringHelper.isNullorEmpty(docRev)) {
+        if(!isNullorEmpty(docRev)) {
             query.setParameter("DOC_REV", docRev);
         }
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -993,7 +993,7 @@ public class AttachmentsDAO extends BaseDAO {
             sql.append(" WHERE BUSINESS_UNIT IN (:businessUnits) AND AMSN = :tbsn ) ");
         }
         if("RI_GRP_TO_ATTACH".equals(tableName)){
-            if(!StringHelper.isNullorEmpty(poNumber)){
+            if(!isNullorEmpty(poNumber)){
                 sql.append(" RI_PO_LINE_ITEM ");
                 sql.append(" WHERE BUSINESS_UNIT IN (:businessUnits) AND PO_NUMBER = :poNumber AND RELEASE_NUM = :releaseNum AND PO_LINE = :poLine ) ");
             } else {
@@ -1019,7 +1019,7 @@ public class AttachmentsDAO extends BaseDAO {
             query.setParameter("tbsn", tbsn);
         } 
         if("RI_GRP_TO_ATTACH".equals(tableName)){
-            if(!StringHelper.isNullorEmpty(poNumber)){
+            if(!isNullorEmpty(poNumber)){
                 query.setParameter("poNumber", poNumber);
                 query.setParameter("poLine", poLine);
                 query.setParameter("releaseNum", releaseNum);
@@ -1219,6 +1219,7 @@ public class AttachmentsDAO extends BaseDAO {
         return cnt;
     }
 
+    @Transactional
     public long instantiateAttachments(String module, String busUnit, long oldGrpId) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         return instantiateAttachments(session, module, busUnit, oldGrpId);

@@ -73,6 +73,9 @@
         <property name="traceCode" type="string">
             <column name="TRACE_CODE" length="60"/>
         </property>
+        <property name="hostSerialLotSubKey" type="java.lang.Long">
+            <column name="HOST_SERIAL_LOT_SUB_KEY" precision="10" scale="0"/>
+        </property>
      </class>
 
   <database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG C286B2B5C5360476B5511090C393707FFE58A4C05D1891538B7EC36D3FA9135B
+// LINT_TAG B6A1B0D8BAA1D53A31D6B923B76DE0D89C46833E88CDDEBFA22083FF94AD0D4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,13 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@NoArgsConstructor
 @AllArgsConstructor
 public class StgCustomerSiteContacts extends StgBase {
     private long customerSiteContactsId;
@@ -25,4 +19,79 @@ public class StgCustomerSiteContacts extends StgBase {
     private String phoneNumber;
     private String faxNumber;
     private String emailAddress;
+
+    public StgCustomerSiteContacts() {
+    }
+
+    public long getCustomerSiteContactsId() {
+        return customerSiteContactsId;
+    }
+
+    public void setCustomerSiteContactsId(long customerSiteContactsId) {
+        this.customerSiteContactsId = customerSiteContactsId;
+    }
+
+    public String getCustomerNumber() {
+        return customerNumber;
+    }
+
+    public void setCustomerNumber(String customerNumber) {
+        this.customerNumber = customerNumber;
+    }
+
+    public String getHostAddressId() {
+        return hostAddressId;
+    }
+
+    public void setHostAddressId(String hostAddressId) {
+        this.hostAddressId = hostAddressId;
+    }
+
+    public String getHostContactId() {
+        return hostContactId;
+    }
+
+    public void setHostContactId(String hostContactId) {
+        this.hostContactId = hostContactId;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getFaxNumber() {
+        return faxNumber;
+    }
+
+    public void setFaxNumber(String faxNumber) {
+        this.faxNumber = faxNumber;
+    }
+
+    public String getEmailAddress() {
+        return emailAddress;
+    }
+
+    public void setEmailAddress(String emailAddress) {
+        this.emailAddress = emailAddress;
+    }
 }

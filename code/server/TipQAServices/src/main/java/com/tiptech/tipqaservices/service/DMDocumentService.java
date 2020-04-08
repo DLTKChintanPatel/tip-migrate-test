@@ -1016,11 +1016,11 @@ public class DMDocumentService {
             response.setDmDocument(saveDocument);
             
             //lock new record
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(saveDocument.getDmsn(), "DM", userInfo.getLoginId(), saveDocument.getBusinessUnit(), false);
-            if (!lockResponse.isSuccess()) {
-                response.setMessage(lockResponse.getMessage());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }
+//            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(saveDocument.getDmsn(), "DM", userInfo.getLoginId(), saveDocument.getBusinessUnit(), false);
+//            if (!lockResponse.isSuccess()) {
+//                response.setMessage(lockResponse.getMessage());
+//                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            }
         } else {
             PropertyHelper.copyProperties(req, saveDocument);
             saveDocument.setRevision(dmDocument !=null ? (dmDocument.getRevision()+1) : req.getRevision());
@@ -1923,6 +1923,7 @@ public class DMDocumentService {
      
     public List<DmAppr> getDmWaApprovalList(String typeCode, long dmsn, String docRev, String businessUnit, String deptNumber){
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        DmDocument dmDocument = dmDocumentDAO.getDmDocument(businessUnit, dmsn);
         
         Comparator<Pair<DmAppr, Integer>> comparator = new Comparator<Pair<DmAppr, Integer>>() {
             @Override
@@ -1958,6 +1959,9 @@ public class DMDocumentService {
         for(DmTypeToCatRel typeTemp : typeToCat){
             catTypes.add(typeTemp.getDmCategory());
         }
+        if (!isNullorEmpty(dmDocument.getDmCategory())) {
+            catTypes.add(dmDocument.getDmCategory());
+        }
         if(catTypes.size() > 0){
             List<DmCatToAprovals> catToApprovals = dmApprDAO.getDmApprToCat(businessUnits, catTypes);
             for(DmCatToAprovals typeTemp : catToApprovals){
@@ -1967,6 +1971,7 @@ public class DMDocumentService {
                 }
             }
         }
+
 
         //get list from departmentNumber
         if(!isNullorEmpty(deptNumber)){
@@ -2328,13 +2333,13 @@ public class DMDocumentService {
         response.setKeyword(keyword);
         
         //Do not lock if Dm is readonly
-        if(req.isLockRecord()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(req.getDmsn(), "DM", req.getLoginId(), req.getBusinessUnit(), false);
-            if (!lockResponse.isSuccess()) {
-                response.setMessage(lockResponse.getMessage());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }
-        }
+//        if(req.isLockRecord()){
+//            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(req.getDmsn(), "DM", req.getLoginId(), req.getBusinessUnit(), false);
+//            if (!lockResponse.isSuccess()) {
+//                response.setMessage(lockResponse.getMessage());
+//                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            }
+//        }
         
         if(!isNull(items)){
             for(DmItemDTO item : items){

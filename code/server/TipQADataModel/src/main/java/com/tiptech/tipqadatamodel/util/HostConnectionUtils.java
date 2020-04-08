@@ -1,4 +1,4 @@
-// LINT_TAG 8FA0261546BA5CAFB6200AB15120AECB0A2CAB0658AEFC73DB921CED198F99CC
+// LINT_TAG D1297D4BD63574E57D553D1A2C97A72C858D710CB55048200DE7CC6D25C852CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,13 +51,13 @@ public final class HostConnectionUtils {
      *  ..so forth
      *  Once complete, probably we can rename the calling method getOracleEBSConnection to getHostConnections and move to InterfaceDAO
      */
-    public static Boolean generateConnectionFactories(InterfaceProfileToBuDTO interfaceProfile) throws SQLException {
+    public static Boolean generateConnectionFactories(InterfaceProfileToBuDTO interfaceProfile, boolean shouldUpdateConnection) throws SQLException {
         Boolean response = false;
 
         String sessionFactoryKey = interfaceProfile.getBusinessUnit() + interfaceProfile.getMrpType() + interfaceProfile.getMrpVersion();
         if (isNullorEmpty(sessionFactoryKey)) {
             //
-        } else if (sessionFactories.containsKey(sessionFactoryKey)) {
+        } else if (sessionFactories.containsKey(sessionFactoryKey) && !shouldUpdateConnection) {
             response = true;
         } else { 
             try {
@@ -66,8 +66,8 @@ public final class HostConnectionUtils {
                     SessionFactory sessionFactoryHost = getSessionFactoryForConfiguration(interfaceProfile.getInterfaceDbType(),
                             interfaceProfile.getDbConnUrl(), interfaceProfile.getSchemaName(), interfaceProfile.getSchemaPassword());
                     
-                    sessionFactories.putIfAbsent(sessionFactoryKey, sessionFactoryHost);
-                    interfaceProfilesForERP.putIfAbsent(sessionFactoryKey, interfaceProfile);
+                    sessionFactories.put(sessionFactoryKey, sessionFactoryHost);
+                    interfaceProfilesForERP.put(sessionFactoryKey, interfaceProfile);
 
                     response = true;
                 }

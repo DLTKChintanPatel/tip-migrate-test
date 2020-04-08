@@ -1,4 +1,4 @@
-// LINT_TAG E2CFF44A363E6A8C36E5D69B6557148DBAFABA950FD06D71F3E529F4B597066D
+// LINT_TAG F9D9926064B4B1E6AEA673D67FF8CAF8B7AC2AC4BCD29D1D7A842C73EDD5845C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -192,9 +192,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     @Autowired
     private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
 
-    public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
+    public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
-        return super.processAgent(request);
+        return super.processAgentOnce(request);
     }
 
     private boolean isWorkOrderExist(String workOrder, String businessUnit) {
@@ -2537,7 +2537,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgRouting.setLaunchExternalType("N");
                         stgRouting.setAltOperation("N");
                         stgRouting.setHostLastImportDate(dateUtils.getCurrentDBDate());
-
+                        stgRouting.setStepOrderSub((queryResult[13] != null)? ((Number)queryResult[13]).longValue() : 1L);
                         response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
@@ -2744,8 +2744,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgReceiver.setHostOrganization(queryResult[39].toString());
         stgReceiver.setUnitOfMeasure((String) queryResult[40]);
 
-        if(BigDecimal.ZERO.compareTo(lotQty) >= 0) {
-            stgReceiver.setrStatus("I");
+        if(BigDecimal.ZERO.compareTo(lotQty) == 0) {
+            stgReceiver.setTransType("D");
         }
         stgReceiver.setInspOrigin("R");
         stgReceiver.setTransactionType("RECEIVE");
@@ -2802,18 +2802,21 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
            Date lastRan = hostDateObj.getDateModified();
            String startDateStr = agentOptions.startDate;
-           if(!StringHelper.isNullorEmpty(startDateStr)) {
-               SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
-               Date startDate = dateFormatter.parse(startDateStr);
-               if(lastRan == null || startDate.after(lastRan)) {
-                   lastRan = startDate;
-               }
-           }
+
 
            Date hostRecordDate = null;
            Date currentDate = null;
            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-           if (!isNull(sessionFactoryDel)) {
+            Date startDate = null;
+            if(!StringHelper.isNullorEmpty(startDateStr)) {
+                SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
+                startDate = dateFormatter.parse(startDateStr);
+            }
+            String[] poLineTypes = null;
+            if(!StringHelper.isNullorEmpty(agentOptions.pOLineTypes)) {
+                poLineTypes = agentOptions.pOLineTypes.split(";");
+            }
+            if (!isNull(sessionFactoryDel)) {
                try {
                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
                    Boolean subAgentViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, subAgentViewName, agentInfo);
@@ -2825,8 +2828,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                    if (!subAgentViewPresent) {
                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Serial Num View: " + subAgentViewName + " is missing", logs);
                    }
+
                    List<Object[]> hostReceivers = interfaceDeltekToTipQaDAO.getHostReceivers(sessionFactoryDel, agentOptions,
-                           viewName, lastRan);
+                           viewName, lastRan, startDate, poLineTypes);
                    if (lastRan == null) {
                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
                    }
@@ -2888,6 +2892,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         serialNum.setLotCode( (String) queryResult[6]);
         serialNum.setAction((String) queryResult[7]);
         serialNum.setSerialNumber((String) queryResult[5]);
+        serialNum.setHostSerialLotSubKey(convertBigDecimalToLong(queryResult[9]));
     }
 
     private void processSubAgentSerialNum(StgReceiver stgReceiver, AgentInfoDTO agentInfo, SessionFactory sessionFactoryDel,

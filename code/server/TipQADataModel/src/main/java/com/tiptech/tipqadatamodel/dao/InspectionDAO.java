@@ -1,4 +1,4 @@
-// LINT_TAG 78C217BF1C7DF8484CC13A10CE8DA349162FB640799F83136C8A0CEA3B609395
+// LINT_TAG 8868B7CEAEA1EC83CFA88FE69CA8826051D274A5758F81B43DFA00E98BB437E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -47,19 +47,6 @@ import com.tiptech.tipqadatamodel.dto.IpTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.sql.Clob;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -74,6 +61,21 @@ import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.sql.Clob;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Repository( value = "InspectionDAO" )
 @Transactional
@@ -1683,16 +1685,16 @@ public class InspectionDAO extends BaseDAO {
         sb.append( tableName + " c " );
         switch ( criteriaType ) {
             case "C":
-                sb.append( " , ip_comm_to_crit x " );
+                sb.append( " , ip_comm_to_crit x,  ip_comm_to_crit_ext x1 " );
                 break;
             case "P":
-                sb.append( " , ip_pgrp_to_crit x " );
+                sb.append( " , ip_pgrp_to_crit x,  ip_pgrp_to_crit_ext x1 " );
                 break;
             case "R":
-                sb.append( " , ip_process_to_crit x " );
+                sb.append( " , ip_process_to_crit x,  ip_process_to_crit_ext x1 " );
                 break;
             case "O":
-                sb.append( " , ip_operation_to_crit x  " );
+                sb.append( " , ip_operation_to_crit x,  ip_operation_to_crit_ext x1 " );
                 break;
             default:
                 break;
@@ -1709,6 +1711,7 @@ public class InspectionDAO extends BaseDAO {
                     sb.append( " AND ((x.operation_code IS NULL) or (x.operation_code = '')) " );
 
                 }
+                sb.append(" AND (x.IP_COMM_TO_CRIT_PK = x1.IP_COMM_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
                 break;
             case "P":
                 sb.append( " AND (x.part_group = :PART_GROUP)  " );
@@ -1717,12 +1720,15 @@ public class InspectionDAO extends BaseDAO {
                 } else {
                     sb.append( " AND (x.operation_code IS NULL or x.operation_code = '' ) " );
                 }
+                sb.append(" AND (x.IP_PGRP_TO_CRIT_PK = x1.IP_PGRP_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
                 break;
             case "R":
                 sb.append( " AND (x.process_code in (:PROCESS_CODE)) " );
+                sb.append(" AND (x.IP_PROCESS_TO_CRIT_PK = x1.IP_PROCESS_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
                 break;
             case "O":
                 sb.append( " AND (x.operation_code = :OPERATION_CODE) " );
+                sb.append(" AND (x.IP_OPERATION_TO_CRIT_PK = x1.IP_OPERATION_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
                 break;
             default:
                 break;

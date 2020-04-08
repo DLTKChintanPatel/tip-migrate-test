@@ -1,4 +1,4 @@
-// LINT_TAG 5A09E3E6189104812D31684270234E9AB5E3BFBE2A770ED0C8D4FC54843B6AC4
+// LINT_TAG 1F983F81E7A0A19276D498BFE87F6D129A99B8222904BC6E774952E2C600E134
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,41 +13,41 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
+import javax.xml.bind.annotation.XmlRootElement;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.FetchType;
-import javax.persistence.Lob;
-import javax.xml.bind.annotation.XmlRootElement;
 
 /**
- *
  * @author mob
  */
 @XmlRootElement(name = "StgBase")
 public class StgBase extends DomainBase {
- 
+
     private EnumTypes.AGENT_STAT agentStat;
 
     private String businessUnit;
     private String rStatus;
     private String transType;
     private Integer errorCode;
-    
+
     @JsonIgnore
     @Lob
     @Basic(fetch = FetchType.EAGER)
     @Column(name = "ERROR_MSG", columnDefinition = "CLOB", nullable = true)
     private Clob errorMsgClob;
-    
+
     // Non-DB field
     private String errorMsg;
-    
+
     public StgBase() {
         setAgentStat(EnumTypes.AGENT_STAT.SUCCESS);
     }
@@ -57,25 +57,25 @@ public class StgBase extends DomainBase {
         this.setrStatus("A");
         this.setBusinessUnit(agentInfo.getBusinessUnit());
     }
-    
-    public String validate(String propName, String value, int length, boolean required, long logId, 
-            AgentInfoDTO agentInfo, AgentLog agentLog, Date currentTime, List<AgentLogDTO> list) throws SQLException, IOException {
+
+    public String validate(String propName, String value, int length, boolean required, long logId,
+                           AgentInfoDTO agentInfo, AgentLog agentLog, Date currentTime,
+                           List<AgentLogDTO> list) throws SQLException, IOException {
         String response = value;
-        
+
         try {
             if (StringHelper.isNullorEmpty(value) && required) {
                 setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
                 list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR.getValue(),
                         "NULL value not allowed for property: " + propName, currentTime));
-            }
-            else if (!StringHelper.isNullorEmpty(value) && value.length() > length) {
+            } else if (!StringHelper.isNullorEmpty(value) && value.length() > length) {
                 setAgentStat(EnumTypes.AGENT_STAT.WARNING);
-                response = value.substring(0, length-1);
+                response = value.substring(0, length - 1);
                 list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(),
-                        String.format("Trimming value for property '%s' from '%s' to '%s'", propName, value, response), currentTime));
+                        String.format("Trimming value for property '%s' from '%s' to '%s'", propName, value, response),
+                        currentTime));
             }
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
                     "StgBase.validate Exception: " + e.getMessage(), currentTime));
         }
@@ -83,25 +83,24 @@ public class StgBase extends DomainBase {
         return response;
     }
 
-    public String validate(String propName, String value, int length, boolean required, long logId, AgentInfoDTO agentInfo, AgentLog agentLog) throws SQLException, IOException {
+    public String validate(String propName, String value, int length, boolean required, long logId,
+                           AgentInfoDTO agentInfo, AgentLog agentLog) throws SQLException, IOException {
         String response = value;
-        
+
         try {
             if (StringHelper.isNullorEmpty(value) && required) {
                 setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, 
-                            "NULL value not allowed for property: " + propName);
-            }
-            else if (!StringHelper.isNullorEmpty(value) && value.length() > length) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "NULL value not allowed for property: " + propName);
+            } else if (!StringHelper.isNullorEmpty(value) && value.length() > length) {
                 setAgentStat(EnumTypes.AGENT_STAT.WARNING);
-                response = value.substring(0, length-1);
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, 
-                            String.format("Trimming value for property '%s' from '%s' to '%s'", propName, value, response));
+                response = value.substring(0, length - 1);
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                        String.format("Trimming value for property '%s' from '%s' to '%s'", propName, value, response));
             }
-        }
-        catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+        } catch (Exception e) {
+            String stackTrace = AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "StgBase.validate Exception: " + e.getMessage(), stackTrace);
         }
 
@@ -115,7 +114,7 @@ public class StgBase extends DomainBase {
     public void setAgentStat(EnumTypes.AGENT_STAT agentStat) {
         this.agentStat = agentStat;
     }
-    
+
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -177,14 +176,14 @@ public class StgBase extends DomainBase {
     }
 
     public Long convertToLong(Object object) {
-        if(object == null) {
-            return  null;
+        if (object == null) {
+            return null;
         }
         String objectValue = String.valueOf(object);
-        String longValue = objectValue.split("\\.")[0]; 
+        String longValue = objectValue.split("\\.")[0];
         return Long.parseLong(longValue);
     }
-    
+
     public Clob stringToClob(String str) throws SQLException {
         Clob clobObject = null;
         if (str != null) {

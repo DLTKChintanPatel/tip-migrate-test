@@ -1,4 +1,4 @@
-// LINT_TAG 6325E3A347A6A895229CC3CC27D2E0B0131F4D1ACEB523F8EE4151850F2939EE
+// LINT_TAG 80E89B9FDDF358C7CE3BA91478E1BB0089C74927D0CAA3621E1D1F8647050EC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,231 +6,8 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
-import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
-import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
-import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
-import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
-import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
-import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
-import com.tiptech.tipqadatamodel.dao.CustomerTypeDAO;
-import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
-import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
-import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
-import com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO;
-import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
-import com.tiptech.tipqadatamodel.dao.FactoryDAO;
-import com.tiptech.tipqadatamodel.dao.GActionCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
-import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
-import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
-import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
-import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
-import com.tiptech.tipqadatamodel.dao.GDllFormsDAO;
-import com.tiptech.tipqadatamodel.dao.GFindingCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
-import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
-import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
-import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
-import com.tiptech.tipqadatamodel.dao.GPlanApprTypeApprGrpDAO;
-import com.tiptech.tipqadatamodel.dao.GPlanningApprovalTypeDAO;
-import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
-import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
-import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
-import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
-import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
-import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
-import com.tiptech.tipqadatamodel.dao.GTransactLogDAO;
-import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
-import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
-import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
-import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
-import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
-import com.tiptech.tipqadatamodel.dao.GtCommCritHistDAO;
-import com.tiptech.tipqadatamodel.dao.GtCommToCritDAO;
-import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
-import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
-import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GtIndustrialSecClassDAO;
-import com.tiptech.tipqadatamodel.dao.GtIntervalDAO;
-import com.tiptech.tipqadatamodel.dao.GtInventoryDAO;
-import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
-import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
-import com.tiptech.tipqadatamodel.dao.GtMasterHistDAO;
-import com.tiptech.tipqadatamodel.dao.GtMasterUsageDAO;
-import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
-import com.tiptech.tipqadatamodel.dao.GtProcessDAO;
-import com.tiptech.tipqadatamodel.dao.GtProgramToLoginDAO;
-import com.tiptech.tipqadatamodel.dao.GtRepairCdDAO;
-import com.tiptech.tipqadatamodel.dao.GtRepairDAO;
-import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
-import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
-import com.tiptech.tipqadatamodel.dao.GtStdUsedDAO;
-import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
-import com.tiptech.tipqadatamodel.dao.GtToolClassDAO;
-import com.tiptech.tipqadatamodel.dao.GtToolCriteriaDAO;
-import com.tiptech.tipqadatamodel.dao.GtToolCriticalityDAO;
-import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
-import com.tiptech.tipqadatamodel.dao.GtToolLimitationsDAO;
-import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
-import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
-import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
-import com.tiptech.tipqadatamodel.dao.GtTypeHistDAO;
-import com.tiptech.tipqadatamodel.dao.GtVendUseDAO;
-import com.tiptech.tipqadatamodel.dao.IpTypeDAO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
-import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
-import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
-import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
-import com.tiptech.tipqadatamodel.dao.ProgramDAO;
-import com.tiptech.tipqadatamodel.dao.ProjectDAO;
-import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO;
-import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
-import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
-import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
-import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
-import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
-import com.tiptech.tipqadatamodel.dao.TablesNameDAO;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
-import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
-import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.domain.AcExportClassification;
-import com.tiptech.tipqadatamodel.domain.AcExportClassificationRequestDTO;
-import com.tiptech.tipqadatamodel.domain.AcExportClassificationResponseDTO;
-import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveRequestDTO;
-import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveResponeDTO;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
-import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
-import com.tiptech.tipqadatamodel.domain.ChCustomerType;
-import com.tiptech.tipqadatamodel.domain.ChEnvironment;
-import com.tiptech.tipqadatamodel.domain.ChEventLocation;
-import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
-import com.tiptech.tipqadatamodel.domain.ChSource;
-import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
-import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
-import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
-import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
-import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
-import com.tiptech.tipqadatamodel.domain.GActionCodes;
-import com.tiptech.tipqadatamodel.domain.GAqlSample;
-import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
-import com.tiptech.tipqadatamodel.domain.GAutoLevel;
-import com.tiptech.tipqadatamodel.domain.GAutoLevelExt;
-import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
-import com.tiptech.tipqadatamodel.domain.GCaCode;
-import com.tiptech.tipqadatamodel.domain.GCauseCodes;
-import com.tiptech.tipqadatamodel.domain.GClassCode;
-import com.tiptech.tipqadatamodel.domain.GClassCodeExt;
-import com.tiptech.tipqadatamodel.domain.GClauseCode;
-import com.tiptech.tipqadatamodel.domain.GCommCode;
-import com.tiptech.tipqadatamodel.domain.GCommCodeToClauseRel;
-import com.tiptech.tipqadatamodel.domain.GCommCodeToLoginRel;
-import com.tiptech.tipqadatamodel.domain.GComplaintCode;
-import com.tiptech.tipqadatamodel.domain.GCountryCode;
-import com.tiptech.tipqadatamodel.domain.GDefectCodes;
-import com.tiptech.tipqadatamodel.domain.GDefectLocation;
-import com.tiptech.tipqadatamodel.domain.GDepartments;
-import com.tiptech.tipqadatamodel.domain.GDesignAuthority;
-import com.tiptech.tipqadatamodel.domain.GDispCodes;
-import com.tiptech.tipqadatamodel.domain.GDllCodes;
-import com.tiptech.tipqadatamodel.domain.GDllForms;
-import com.tiptech.tipqadatamodel.domain.GFactoryCode;
-import com.tiptech.tipqadatamodel.domain.GFindingCodes;
-import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
-import com.tiptech.tipqadatamodel.domain.GLocationCodes;
-import com.tiptech.tipqadatamodel.domain.GManufacturer;
-import com.tiptech.tipqadatamodel.domain.GManufacturerExt;
-import com.tiptech.tipqadatamodel.domain.GOperationStatus;
-import com.tiptech.tipqadatamodel.domain.GPartCriticality;
-import com.tiptech.tipqadatamodel.domain.GPartGroup;
-import com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel;
-import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
-import com.tiptech.tipqadatamodel.domain.GPlanningApprovalType;
-import com.tiptech.tipqadatamodel.domain.GProcessCodes;
-import com.tiptech.tipqadatamodel.domain.GProgramCode;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GRepairOrders;
-import com.tiptech.tipqadatamodel.domain.GSampleLetters;
-import com.tiptech.tipqadatamodel.domain.GSampleLettersExt;
-import com.tiptech.tipqadatamodel.domain.GSampleLevels;
-import com.tiptech.tipqadatamodel.domain.GSampleLevelsExt;
-import com.tiptech.tipqadatamodel.domain.GSamplePlans;
-import com.tiptech.tipqadatamodel.domain.GSamplePlansExt;
-import com.tiptech.tipqadatamodel.domain.GStandardClosure;
-import com.tiptech.tipqadatamodel.domain.GStandardDisp;
-import com.tiptech.tipqadatamodel.domain.GStandardText;
-import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
-import com.tiptech.tipqadatamodel.domain.GTransactLog;
-import com.tiptech.tipqadatamodel.domain.GWarehouse;
-import com.tiptech.tipqadatamodel.domain.GWorkCenter;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
-import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
-import com.tiptech.tipqadatamodel.domain.GtCalRecord;
-import com.tiptech.tipqadatamodel.domain.GtCategory;
-import com.tiptech.tipqadatamodel.domain.GtCommCode;
-import com.tiptech.tipqadatamodel.domain.GtCommCrit;
-import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
-import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
-import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
-import com.tiptech.tipqadatamodel.domain.GtCustTrans;
-import com.tiptech.tipqadatamodel.domain.GtCustTransResDTO;
-import com.tiptech.tipqadatamodel.domain.GtFedSupplyClass;
-import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
-import com.tiptech.tipqadatamodel.domain.GtFedSupplyCodeExt;
-import com.tiptech.tipqadatamodel.domain.GtIndustrialSecClass;
-import com.tiptech.tipqadatamodel.domain.GtInterval;
-import com.tiptech.tipqadatamodel.domain.GtInventoryRequestDTO;
-import com.tiptech.tipqadatamodel.domain.GtLocation;
-import com.tiptech.tipqadatamodel.domain.GtMaster;
-import com.tiptech.tipqadatamodel.domain.GtMasterHist;
-import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
-import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
-import com.tiptech.tipqadatamodel.domain.GtProgramToLogin;
-import com.tiptech.tipqadatamodel.domain.GtPwadmin;
-import com.tiptech.tipqadatamodel.domain.GtRepair;
-import com.tiptech.tipqadatamodel.domain.GtRepairCd;
-import com.tiptech.tipqadatamodel.domain.GtRepairExt;
-import com.tiptech.tipqadatamodel.domain.GtStatus;
-import com.tiptech.tipqadatamodel.domain.GtStdUsed;
-import com.tiptech.tipqadatamodel.domain.GtStockRoom;
-import com.tiptech.tipqadatamodel.domain.GtStockRoomExt;
-import com.tiptech.tipqadatamodel.domain.GtToolClass;
-import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
-import com.tiptech.tipqadatamodel.domain.GtToolFamily;
-import com.tiptech.tipqadatamodel.domain.GtToolLimitations;
-import com.tiptech.tipqadatamodel.domain.GtToolUse;
-import com.tiptech.tipqadatamodel.domain.GtTstStation;
-import com.tiptech.tipqadatamodel.domain.GtType;
-import com.tiptech.tipqadatamodel.domain.GtTypeExt;
-import com.tiptech.tipqadatamodel.domain.GtTypeExtHist;
-import com.tiptech.tipqadatamodel.domain.GtTypeHist;
-import com.tiptech.tipqadatamodel.domain.GtVendUse;
-import com.tiptech.tipqadatamodel.domain.IpType;
-import com.tiptech.tipqadatamodel.domain.NcTaskCode;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
-import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
-import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentRequestDTO;
-import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentResponseDTO;
-import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
-import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
-import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
-import com.tiptech.tipqadatamodel.domain.TmWorkShift;
+import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.ActionCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionCodeListResponseDTO;
@@ -457,7 +234,6 @@ import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseListDTO;
-import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -957,6 +733,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private ShopFloorDAO shopFloorDAO;
+
+    @Autowired
+    private CaStdLinesDAO caStdLinesDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -3731,7 +3510,6 @@ public class CommonCodeMaintService {
                 crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
                 crit.setPreloadQtyType(calHist.getPreloadQtyType());
                 crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
-                crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
 
@@ -3761,7 +3539,6 @@ public class CommonCodeMaintService {
                 crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
                 crit.setPreloadQtyType(calHist.getPreloadQtyType());
                 crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
-                crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
             } else {
@@ -3807,42 +3584,42 @@ public class CommonCodeMaintService {
                 crit.setAttachment(attachResponse.getAttachment());
             }
 
-            crit.setResultAttachmentGrp(processDMTemplatesAndGetResultAttachment(crit.getBusinessUnit(), crit));
+            //crit.setResultAttachmentGrp(processDMTemplatesAndGetResultAttachment(crit.getBusinessUnit(), crit));
         }
         return critList;
     }
 
-    private long processDMTemplatesAndGetResultAttachment (
-            String businessUnit, gtToolCriteriaDTO criteria ) throws Exception {
-        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
-        AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
-        AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
-        copyFromRequestDTO.setModuleType( "GT" );
-        copyFromRequestDTO.setrStatus( "A" );
-        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
-
-        if ( criteria != null && criteria.getAttachmentGrpTemplate() > 0 ) {
-            copyFromRequestDTO.setBusinessUnit( criteria.getBusinessUnit() );
-            copyFromRequestDTO.setAttachmentGrp( criteria.getAttachmentGrpTemplate() );
-
-            attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
-            attachmentCopyRequestDTO.setCopyFromAttachmentDTO( copyFromRequestDTO );
-
-            org.apache.commons.beanutils.BeanUtils.copyProperties( copyToRequestDTO, copyFromRequestDTO );
-            copyToRequestDTO.setBusinessUnit( businessUnit );
-            attachmentCopyRequestDTO.setCopyToAttachmentDTO( copyToRequestDTO );
-
-            long resultAttachmentGrp
-                    = attachmentService.copyDMTemplatesToModule(
-                    attachmentCopyRequestDTO,
-                    buList.get(1),
-                    userInfo.getLoginId() );
-
-            return resultAttachmentGrp;
-        } else {
-            return 0;
-        }
-    }
+//    private long processDMTemplatesAndGetResultAttachment (
+//            String businessUnit, gtToolCriteriaDTO criteria ) throws Exception {
+//        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
+//        AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
+//        AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
+//        copyFromRequestDTO.setModuleType( "GT" );
+//        copyFromRequestDTO.setrStatus( "A" );
+//        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+//
+//        if ( criteria != null && criteria.getAttachmentGrpTemplate() > 0 ) {
+//            copyFromRequestDTO.setBusinessUnit( criteria.getBusinessUnit() );
+//            copyFromRequestDTO.setAttachmentGrp( criteria.getAttachmentGrpTemplate() );
+//
+//            attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
+//            attachmentCopyRequestDTO.setCopyFromAttachmentDTO( copyFromRequestDTO );
+//
+//            org.apache.commons.beanutils.BeanUtils.copyProperties( copyToRequestDTO, copyFromRequestDTO );
+//            copyToRequestDTO.setBusinessUnit( businessUnit );
+//            attachmentCopyRequestDTO.setCopyToAttachmentDTO( copyToRequestDTO );
+//
+//            long resultAttachmentGrp
+//                    = attachmentService.copyDMTemplatesToModule(
+//                    attachmentCopyRequestDTO,
+//                    buList.get(1),
+//                    userInfo.getLoginId() );
+//
+//            return resultAttachmentGrp;
+//        } else {
+//            return 0;
+//        }
+//    }
 
     private void critType(StringBuilder sql, QuerySpecificDTO curr) {
         List vals = curr.getValues();
@@ -4949,6 +4726,12 @@ public class CommonCodeMaintService {
         StandardTextListResponseDTO response = new StandardTextListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setStandardTextList(gStandardTextDAO.getStandardTextListForCa(request.getStandardText(), request.getrStatus(), businessUnits));
+        //also need to get ca_std_line
+        List<CaStdLines> stdLines =  caStdLinesDAO.getStandardText(businessUnits, null, "F");
+        for(CaStdLines ln : stdLines) {
+            GStandardText txt = new GStandardText(ln.getMessagenum(), ln.getStandMessMtsn(), ln.getBusinessUnit(), ln.getAttachmentGrp());
+            response.addStandardText(txt);
+        }
         return response;
     }
 

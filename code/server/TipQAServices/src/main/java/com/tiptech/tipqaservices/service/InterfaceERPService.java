@@ -1,4 +1,4 @@
-// LINT_TAG 70B4FD913A55F92128F8760A33726ECCF0719C74441A0354D6F6CF256B9658A
+// LINT_TAG 3F631E3997321083F0874B1E051C70A75F5C3DAF24133D17B3503800DEA8625A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,9 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
+import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -24,6 +26,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -41,6 +44,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     @Autowired
     InterfaceDAO interfaceDAO;
+
+    @Autowired
+    InterfaceOracleToTipQaDAO interfaceOracleToTipQaDAO;
 
     @Autowired
     InterfaceToTipQaService interfaceToTipQaService;
@@ -67,7 +73,7 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
 
-    public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
+    public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
 
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
@@ -96,6 +102,31 @@ public class InterfaceERPService extends BaseBackgroundService {
         return response;
     }
 
+    public Boolean processScheduledAgent(AgentProcessRequestDTO request) throws Exception {
+        Boolean response = false;
+        AgentInfoDTO agentInfo = null;
+        try {
+            agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
+                    request.getMrpType(), request.getAgentType(), request.getInterfaceType());
+
+            response = processAgent(request, agentInfo);
+
+        } catch (Exception ex) {
+            logger.error("InterfaceERPService.processScheduledAgent Exception ", ex);
+            if (agentInfo != null) {
+                String stackTraceMessage = "";
+                stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(ex);
+                agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "Failed to process Agent " + agentInfo.getAgentType(), stackTraceMessage);
+            }
+
+        } finally {
+
+        }
+
+        return response;
+    }
+
     private Boolean tryToConnectHost(AgentInfoDTO agentInfo) throws Exception {
         Boolean noNeedToTestConnection = (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()))
                 || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue()))
@@ -103,6 +134,8 @@ public class InterfaceERPService extends BaseBackgroundService {
         if (noNeedToTestConnection) {
             return true;
         }
+
+        updateConnectionIfNecessary(agentInfo);
 
         // 3 time while loop, how to determine connection is not available, and how to reconnect
         int reConnectTry = 0;
@@ -124,7 +157,7 @@ public class InterfaceERPService extends BaseBackgroundService {
 
         if (!canOpen) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Cant not Connect to host database. Tried 3 times");
+                    "Can not Connect to host database. Tried 3 times");
         }
 
         return canOpen;
@@ -237,16 +270,14 @@ public class InterfaceERPService extends BaseBackgroundService {
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
         Boolean response = false;
         GAgentStatus status = null;
-        //NOTE: This method can be invoked via runOnce or scheduler(from AgentScheduleExecutor)
 
         try {
+            status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
 
             boolean canOpenHostConnection = tryToConnectHost(agentInfo);
             if (!canOpenHostConnection) {
                 return false;
             }
-
-            status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
 
             if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) ||
                     EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
@@ -266,16 +297,15 @@ public class InterfaceERPService extends BaseBackgroundService {
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
                 agentStatusDAO.update(status);
             }
-            agentStatusDAO.update(status);
 
             // purge record only for Inbound Agents
             if(agentInfo.getInterfaceType().contains("TOQA")) {
                 purgeInterfaceRecords(agentInfo);
             }
-            response = processAgent(agentInfo);
+            response = processSpecificAgent(agentInfo);
 
             if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
-                response = (interfaceToTipQaService.processAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE));
+                response = (interfaceToTipQaService.processSpecificAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE));
             }
 
         } catch (Exception e) {
@@ -285,7 +315,10 @@ public class InterfaceERPService extends BaseBackgroundService {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Failed to process Agent " + agentInfo.getAgentType(), stackTraceMessage);
         } finally {
-            if (status != null && EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus())) {
+            if (status != null &&
+                    ( EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) 
+                            || EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus()))
+            ) {
                 String scheduleType = AgentUtil.getScheduleType(agentInfo);
                 String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
                 status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate()));
@@ -294,6 +327,28 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
         }
         return response;
+    }
+
+    private void updateConnectionIfNecessary(AgentInfoDTO agentInfo) throws Exception{
+        InterfaceProfileToBuDTO mappedProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+
+        if (mappedProfile == null || agentInfo.getMrpDateRevised().after(mappedProfile.getDateRevised())) {
+            //interface profile has been updated since last connection settings
+            // needs to create new connection
+            try {
+                GInterfaceProfile fetched = interfaceDAO.getInterfaceProfileByMrp(agentInfo.getBusinessUnit(),
+                        EnumTypes.MRP_TYPE.getType(agentInfo.getMrpType()), agentInfo.getMrpVersion());
+                InterfaceProfileToBuDTO updatedProfile = new InterfaceProfileToBuDTO();
+                BeanUtils.copyProperties(fetched, updatedProfile);
+                updatedProfile.setBusinessUnit(agentInfo.getBusinessUnit());
+                HostConnectionUtils.generateConnectionFactories(updatedProfile, true);
+            } catch (Exception ex) {
+                logger.error("InterfaceERPService.updateConnectionIfNecessary Exception ", ex);
+                agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Failed to Create connection using latest connection configuration");
+                throw ex;
+            }
+        }
     }
 
     private Boolean shouldRunInterfaceToTipQA(String interfaceType) {
@@ -310,7 +365,7 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
 
-    public Boolean processAgent(AgentInfoDTO agentInfo) throws Exception {
+    public Boolean processSpecificAgent(AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;
         long logId = 0L;

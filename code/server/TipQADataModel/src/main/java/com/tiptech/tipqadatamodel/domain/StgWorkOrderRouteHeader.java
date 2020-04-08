@@ -1,4 +1,4 @@
-// LINT_TAG 48E539160A7C438AC5DD5F97B0AE1D95AB152B7B52E386FEA0F4A65491986487
+// LINT_TAG FD28C367834B517190C12245B7FF7B5B7A64FD6E3848ACAE4E2964D30A907E58
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,13 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@NoArgsConstructor
 @AllArgsConstructor
 public class StgWorkOrderRouteHeader extends StgMasterBase {
     private long workOrderRouteHeaderId;
@@ -24,4 +18,63 @@ public class StgWorkOrderRouteHeader extends StgMasterBase {
     private Long templateRouteRevUsed;
     private Long templateRouteNumberUsed;
     private String workOrderStatus;
+
+    public StgWorkOrderRouteHeader() {
+    }
+
+    public long getWorkOrderRouteHeaderId() {
+        return workOrderRouteHeaderId;
+    }
+
+    public void setWorkOrderRouteHeaderId(long workOrderRouteHeaderId) {
+        this.workOrderRouteHeaderId = workOrderRouteHeaderId;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public String getTemplateRouteCodeUsed() {
+        return templateRouteCodeUsed;
+    }
+
+    public void setTemplateRouteCodeUsed(String templateRouteCodeUsed) {
+        this.templateRouteCodeUsed = templateRouteCodeUsed;
+    }
+
+    public Long getTemplateRouteRevUsed() {
+        return templateRouteRevUsed;
+    }
+
+    public void setTemplateRouteRevUsed(Long templateRouteRevUsed) {
+        this.templateRouteRevUsed = templateRouteRevUsed;
+    }
+
+    public Long getTemplateRouteNumberUsed() {
+        return templateRouteNumberUsed;
+    }
+
+    public void setTemplateRouteNumberUsed(Long templateRouteNumberUsed) {
+        this.templateRouteNumberUsed = templateRouteNumberUsed;
+    }
+
+    public String getWorkOrderStatus() {
+        return workOrderStatus;
+    }
+
+    public void setWorkOrderStatus(String workOrderStatus) {
+        this.workOrderStatus = workOrderStatus;
+    }
 }

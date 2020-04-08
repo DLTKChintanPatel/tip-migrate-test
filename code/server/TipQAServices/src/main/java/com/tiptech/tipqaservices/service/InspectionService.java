@@ -1,4 +1,4 @@
-// LINT_TAG 1FDDA4ACE64616E688109F1ACBB4E9BBFA214027051A53582A8A7A9556B1F212
+// LINT_TAG 1A73A8AB115BB7E9B68C4FB682E2D9E077DA718D01959DC35DC48D7830B26F0D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -986,18 +986,17 @@ public class InspectionService {
         
         List<InspectionCriteriaDTO> criteriaDTOList = getCriteria( ipRec, buList, userInfo.getLoginId(), procCodes, ipSetup, ipType );
         req.setSpecificCriteriaDTOList( criteriaDTOList );
-        
-        if(!isNull(req.getIsInitiating()) && req.getIsInitiating()){
 
-            InspectionResponseDTO response1 = new InspectionResponseDTO();
-            response1.setSpecificCriteriaDTOList(criteriaDTOList);
-            response1.setBusinessUnit(userInfo.getBusinessUnit());
-            response1.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
-            response1.setLoginId(userInfo.getLoginId());
-            processDMTemplatesAndUpdateCriteriaDTOList(response1);
-            criteriaDTOList = response1.getSpecificCriteriaDTOList();
-            req.setSpecificCriteriaDTOList(criteriaDTOList);
+        InspectionResponseDTO response1 = new InspectionResponseDTO();
+        response1.setSpecificCriteriaDTOList(criteriaDTOList);
+        response1.setBusinessUnit(userInfo.getBusinessUnit());
+        response1.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
+        response1.setLoginId(userInfo.getLoginId());
+        processDMTemplatesAndUpdateCriteriaDTOList(response1);
+        criteriaDTOList = response1.getSpecificCriteriaDTOList();
+        req.setSpecificCriteriaDTOList(criteriaDTOList);
 
+        if(!isNull(req.getIsInitiating()) && req.getIsInitiating()) {
             IpMaster ipMaster = inspectionDAO.getIpMasterRecord(ipRec.getPartNumber(), ipRec.getOperationCode(), ipRec.getBusinessUnit());
             if(ipMaster != null) {
                 for (InspectionCriteriaDTO inspectionCriteriaDTO: criteriaDTOList) {
@@ -1882,10 +1881,6 @@ public class InspectionService {
             } else {
                 inspectionCriteriaDTO.setResult( "" );
             }
-            // get Instructions attachment
-            if ( !isNull( critCode ) && !isNull( critCode.getAttachmentGrp() ) && critCode.getAttachmentGrp() != 0 ) {
-                inspectionCriteriaDTO.setAttachmentGrp( critCode.getAttachmentGrp() );
-            }
 
             // load existing ip criteria
             if ( "X".equals( ipResult.getCritType() ) ) {
@@ -1962,7 +1957,6 @@ public class InspectionService {
                     inspectionCriteriaDTO.setToolNumbersRequired( ipCommCrit.getToolNumbersRequired() );
                     inspectionCriteriaDTO.setMinimumNumberToolsRequired( ipCommCrit.getMinimumNumberToolsRequired() );
                     inspectionCriteriaDTO.setMinimumDecimalPrecision( ipCommCrit.getMinimumDecimalPrecision() );
-                    inspectionCriteriaDTO.setAttachmentGrp( ipCommCrit.getAttachmentGrp() );
                     inspectionCriteriaDTO.setClassification( ipCommCrit.getClassification() );
                     inspectionCriteriaDTO.setSpcCritSn( ipCommCrit.getSpcCritSn() );
                     //Use sample size from ip_result, don't recalculate.
