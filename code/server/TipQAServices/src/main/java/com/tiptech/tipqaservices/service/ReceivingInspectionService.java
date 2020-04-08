@@ -4210,20 +4210,26 @@ public class ReceivingInspectionService {
             }
         }
 
-        if(!"T".equals(riRecord.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn()) && !req.getTransactList().isEmpty() && (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
+        if(!"T".equals(riRecord.getReinspect()) &&
+                !"N".equals(riSetup.getCheckDupPnSn()) &&
+                !req.getTransactList().isEmpty() &&
+                (buList != null && !buList.isEmpty()) &&
+                (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
             List<String> serialNumbers = getSerialList(req.getTransactList());
-            List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
-            if(!curList.isEmpty()) {
-                resultPair = new ResultAndMessage();
-                resultPair.setIsSuccessful(false);
-                if("M".equals(riSetup.getCheckDupPnSn())) {
-                    resultPair.setMessage("DUP_SN_FOR_INSPECT_WARN");
-                    addThisFailure(fails, resultPair, ValidationType.Lookup, "serialNum", warningsAccepted);
-                } else {
-                    resultPair.setMessage("DUP_SN_FOR_INSPECT");
-                    addThisFailure(fails, resultPair, ValidationType.Validation, "serialNum", warningsAccepted);
-                }
+            if(serialNumbers != null && !serialNumbers.isEmpty()) {
+                List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+                if (!curList.isEmpty()) {
+                    resultPair = new ResultAndMessage();
+                    resultPair.setIsSuccessful(false);
+                    if ("M".equals(riSetup.getCheckDupPnSn())) {
+                        resultPair.setMessage("DUP_SN_FOR_INSPECT_WARN");
+                        addThisFailure(fails, resultPair, ValidationType.Lookup, "serialNum", warningsAccepted);
+                    } else {
+                        resultPair.setMessage("DUP_SN_FOR_INSPECT");
+                        addThisFailure(fails, resultPair, ValidationType.Validation, "serialNum", warningsAccepted);
+                    }
 //                return response;
+                }
             }
         }
 
