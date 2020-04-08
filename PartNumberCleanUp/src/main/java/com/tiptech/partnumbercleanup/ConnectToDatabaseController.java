@@ -23,6 +23,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Background;
@@ -109,6 +110,12 @@ public class ConnectToDatabaseController implements Initializable {
     @FXML
     public void clickOnTestConnection() {
         this.testConnectionStatusField.setText("I am okay");
+    }
+
+
+    @FXML
+    public void clickOnSaveButton() {
+        this.testConnectionStatusField.setText("Saved Connection");
     }
 
     // Getters
