@@ -60,9 +60,8 @@ public class MainWindowController implements Initializable {
     }
 
     @FXML
-    public void createNewClicked(ActionEvent event) throws Exception {
-        Stage stage = (Stage) createNewBtn.getScene().getWindow();
-        //(new CreateNewDatabaseController()).start(stage);
+    public void startProcessClicked(ActionEvent event) throws Exception {
+        // TODO
     }
 
 

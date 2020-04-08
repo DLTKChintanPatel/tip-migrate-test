@@ -26,7 +26,7 @@
                 <Font name="System Bold" size="14.0" />
             </font>
          <content>
-                  <JFXButton fx:id="startProcessButton" prefHeight="40.0" prefWidth="227.0" styleClass="button-raised" text="Start Process" />
+                  <JFXButton fx:id="startProcessButton" onAction="#startProcessClicked" prefHeight="40.0" prefWidth="227.0" styleClass="button-raised" text="Start Process" />
          </content>
         </TitledPane>
         <JFXButton fx:id="connectButton" layoutX="24.0" layoutY="22.0" onAction="#connectButtonClicked" prefHeight="40.0" prefWidth="255.0" styleClass="button-raised" text="Connect" />
