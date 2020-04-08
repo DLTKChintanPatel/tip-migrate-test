@@ -9839,3 +9839,5 @@ CANCEL_PLAN_APPROVAL = Cancel Plan Approval
 DO_YOU_WISH_TO_CANCEL_PLAN_APPROVAL = Do you wish to cancel this Plan Approval and revert the Plan Approval Status to "NEW"?
 WORK_INST_HAS_BEEN_CHANGED = Work Instruction has been updated
 WO_INSTRUCTION_HAS_CHANGED_NOTIFICATION_MESSAGE_SUB = The Work Instruction for Operation Step (%step%) Sub (%sub%) of this Work Order (%wo%) have been changed.\nChanged by\:\nLogin-ID\:%loginid%\nFirst Name\:%fname%\nLast Name\:%lname%
+CANCEL_APPROVAL = Cancel Approval
+DO_YOU_WISH_TO_CANCEL_APPROVAL = Do you wish to cancel this Approval and revert the Approval Status to "NEW"?
