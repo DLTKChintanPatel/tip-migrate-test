@@ -1,4 +1,4 @@
-// LINT_TAG E7DF22FDEEE3514E8F79B17D8C8C1CF563802C0605E61C29ED9239A7A83C4862
+// LINT_TAG F622B87E0F7F09C65175A9B9DA5F660FDD2E664CEDBFF15142EA91EB7F4985F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -890,7 +890,7 @@ public class DMDocumentService {
         DmTypeToAprovals dmTypeToAprovals =null;
        
         for(DmTypeToAprovals dmTypeToAproval:req.getDmTypeToAprovalsList()){
-             dmTypeToAprovals = dmTypeDAO.getDmTypeToAprovals(req.getDmTypeCode(), dmTypeToAproval.getApprovalGroup());
+             dmTypeToAprovals = dmTypeDAO.getDmTypeToAprovals(req.getDmTypeCode(), dmTypeToAproval.getApprovalGroup(), dmTypeToAproval.getBusinessUnit());
             if (dmTypeToAprovals != null && dmTypeToAproval.getDmTypeToAprovalsPk() == 0) {
                 response.setMessage("DUPLICATE_APPROVALS_CODE");
                 return response;

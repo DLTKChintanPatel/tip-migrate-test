@@ -1,4 +1,4 @@
-// LINT_TAG 2DEB223B07CED2BE224BC9B3C1DDC21D5902DF1A3D10E124607F7DC84DCE5693
+// LINT_TAG D0A299860BEC76F5776D335FF434FF8DBF9BCF61AF297E4BC02478CDE34CB2C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -245,12 +245,13 @@ public class RiRecordDAO extends BaseDAO{
         return siRecords; 
     }
       
-    public  List<RiRecord> getSiRecordsbyPo(String poNumber){
+    public  List<RiRecord> getSiRecordsbyPo(String poNumber, String businessUnit){
       List<RiRecord> siRecords = new ArrayList<>();
       if (poNumber != null) {
       Session session = sessionFactory.getCurrentSession();
       Criteria cr = session.createCriteria(RiRecord.class);
       cr.add(Restrictions.eq("poNumber", poNumber));
+      cr.add(Restrictions.eq("businessUnit", businessUnit));
       siRecords = (List<RiRecord>)cr.list();
      } 
       return siRecords;

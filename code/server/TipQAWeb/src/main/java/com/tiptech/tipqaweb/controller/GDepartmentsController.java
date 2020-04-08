@@ -1,4 +1,4 @@
-// LINT_TAG 32DF3406290DF4A17ADF1487D340BBA376CF04346C3B5BEEB4103852ADC89166
+// LINT_TAG 9E489F702D048AC70E2977C0C84DBE8B91E9247142A2B0D9BE4747F6705B4FD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,7 +48,7 @@ public class GDepartmentsController {
         try {
             if(req != null && req.validate()) {
                 if (req.getGdepartmentsPk()== 0) {
-                    if (gDepartmentsDAO.checkGDepartNumber(req.getDeptNumber())!=null) {
+                    if (gDepartmentsDAO.checkGDepartNumber(req.getDeptNumber(), req.getBusinessUnit())!=null) {
                             response.setMessage("DUPLICATE");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
                     }else {

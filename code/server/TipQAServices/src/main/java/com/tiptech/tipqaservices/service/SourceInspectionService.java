@@ -1,4 +1,4 @@
-// LINT_TAG BA3A1D15016625A5127578ECDBE6674FBDC6885855D8674B945B561C76CEA6B9
+// LINT_TAG 6DD7888DFCB34F27FB16DA315424BEDDF382EC68CB9F1D626EEB06D2C2C141A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -426,7 +426,7 @@ public class SourceInspectionService {
             GItemMaster siItem = itemDAO.getItemMaster(siRecord.getPartNumber(), businessUnits);
             response.setSiPartRecord(siItem);
         }
-        List<RiRecord> SiResults = riRecordDAO.getSiRecordsbyPo(request.getPoNumber());
+        List<RiRecord> SiResults = riRecordDAO.getSiRecordsbyPo(request.getPoNumber(), request.getBusinessUnit());
         
         int createdQty = 0;
         for(RiRecord siRecordList : SiResults){

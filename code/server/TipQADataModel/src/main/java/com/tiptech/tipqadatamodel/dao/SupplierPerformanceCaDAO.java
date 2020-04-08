@@ -354,11 +354,12 @@ public class SupplierPerformanceCaDAO {
         return resultList;
     }
     
-    public List<CalineCaCo> getCALineCaCoWithAssociatedTaskPlan(long casn) {
+    public List<CalineCaCo> getCALineCaCoWithAssociatedTaskPlan(long casn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(CalineCaCo.class);
         cr.add(Restrictions.eq("casn", casn));
         cr.add(Restrictions.eq("detailTaskPlanReq", "T"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<CalineCaCo> result = cr.list();
         return result;
     }
@@ -370,6 +371,7 @@ public class SupplierPerformanceCaDAO {
             Criteria cr = session.createCriteria(CaTaskPlan.class);
             cr.add(Restrictions.eq("casn", caLine.getCasn()));
             cr.add(Restrictions.eq("caLetter", caLine.getCaLetter()));
+            cr.add(Restrictions.eq("businessUnit", caLine.getBusinessUnit()));
             result.addAll(cr.list());
         }
         return result;

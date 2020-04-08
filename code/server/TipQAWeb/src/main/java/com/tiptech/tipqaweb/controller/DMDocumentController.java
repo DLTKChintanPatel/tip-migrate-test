@@ -1,4 +1,4 @@
-// LINT_TAG 3AA9431D1A2FAB4E553A68199D9F1B0EE41796FC44AE5202577574A2E07E3694
+// LINT_TAG B7514E062A2EBD733A5F99EDBA2B0E530E13A87AD166E21888B228E2D285AE55
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -418,7 +418,7 @@ public class DMDocumentController {
         try {
 
             if (req != null) {
-                isDeleted = dmTypeDAO.deleteDmTypeToApprovals(req.getApprovalGroup());
+                isDeleted = dmTypeDAO.deleteDmTypeToApprovals(req.getApprovalGroup(), req.getBusinessUnit());
                 if (isDeleted) {
                     response.setSuccess(isDeleted);
                     response.setMessage("RECORD_DELETED");
@@ -473,7 +473,7 @@ public class DMDocumentController {
         try {
 
             if (req != null) {
-                isDeleted = dmTypeDAO.deleteDmTypeToCatRel(req.getDmCategory());
+                isDeleted = dmTypeDAO.deleteDmTypeToCatRel(req.getDmCategory(), req.getBusinessUnit());
                 if (isDeleted) {
                     response.setSuccess(isDeleted);
                     response.setMessage("RECORD_DELETED");
