@@ -1,4 +1,4 @@
-// LINT_TAG 29641076772FADD057876BCFFA7731660A3C6F2FC3F106B9971D6E7EDA9CC822
+// LINT_TAG B3B2427603084AD2AB08D0028494905618C09261CBD9412E6125C3295549E031
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -197,7 +197,7 @@ class TcListController extends TraceableConfigurationController {
                     "workOrder":    this.domain.externalDomain.selectedWorkOrderData.workOrder,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.tcListService.queryTraceableList(wparams).then(data => {
+                this.tcListService.getTraceableConfigList(wparams).then(data => {
                     let message = data.message;
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
