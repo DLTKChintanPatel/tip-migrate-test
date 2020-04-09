@@ -1,4 +1,4 @@
-// LINT_TAG 24E035FB039D06D8F9DBDDAA289F7E2D3BA834117B7BFE0D340D515AAE1911B3
+// LINT_TAG A97703B261B511AB1B5BC81C72CCF6A2D629A006FF2907BB4BAACF8863DF32F2
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -7,8 +7,8 @@ import { getGridInstance } from '../../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class DmApprovalsController extends dmProcessController {
-    constructor( dmApprovalsService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
-        super( 'dmApprovals', dmApprovalsService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
+    constructor( dmApprovalsService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService) {
+        super( 'dmApprovals', dmApprovalsService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService);
         this.stateName = $state.current.name;
         this.scope = $scope;
         this.stateName = $state.current.name;
@@ -542,6 +542,7 @@ class DmApprovalsController extends dmProcessController {
         params.attachGrpAppr = this.updatecommentsAttachSettings.attachmentGrp;
         params.approvalStringMtsn = this.descriptionTextUpdate;
         params.approvalMtsnEdited = true;
+        params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
         this.dataService.saveOrUpdateDmDocument(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
@@ -585,7 +586,7 @@ class DmApprovalsController extends dmProcessController {
                 }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!super.getGoingToState().includes("dmprocess")) {
+                if (!super.getGoingToState().includes("dmprocess") || super.getGoingToState().includes("dmprocess.dmlist") ) {
                     this.unlockDocument();
                 }
                 doLogout = false;
@@ -598,16 +599,6 @@ class DmApprovalsController extends dmProcessController {
                 break;
         }
         return doLogout;
-    }
-
-    unlockDocument(cleanup) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn
-        };
-        $log.info('params: ' + params);
-        this.dataService.unlockDocument(params, cleanup);
     }
 
     drilldownApprovedBy(index) {

@@ -230,11 +230,11 @@
                         </div>
                     </div>
                     <div class="row" style="margin-top:10px; margin-left:0px">
-                        <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
+                        <label class="col-sm-2 col-md-3 col-xs-12" ng-mouseenter="vm.openHelpInfo('Physical_Accountability_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
                         <div class="col-sm-4 col-md-3 col-xs-6">
                             <input class="form-control" id="checkoutDate" type="text" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateCheckedOut" name="checkoutDate" autocomplete="off">
                         </div>
-                        <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_OUT_BY}}</label>
+                        <label class="col-sm-2 col-xs-12"ng-mouseenter="vm.openHelpInfo('Physical_Accountability_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHECKED_OUT_BY}}</label>
                         <div class="col-sm-4 col-xs-6">
                             <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedOutBy" name="none" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -243,12 +243,12 @@
                         </div>
                     </div>
                     <div class="row" style="margin-top:10px; margin-left:0px">
-                        <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_CHECKED_IN}}</label>
+                        <label class="col-sm-2 col-md-3 col-xs-12" ng-mouseenter="vm.openHelpInfo('Physical_Accountability_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CHECKED_IN}}</label>
                         <div class="col-sm-4 col-md-3 col-xs-6">
                             <input class="col-sm-3 col-xs-6 form-control" id="checkinDate" type="text" ng-disabled="true"
                                 ng-model="vm.currentPhysAccountability.dateCheckedIn" name="checkinDate" autocomplete="off">
                         </div>
-                        <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_IN_BY}}</label>
+                        <label class="col-sm-2 col-xs-12" ng-mouseenter="vm.openHelpInfo('Physical_Accountability_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHECKED_IN_BY}}</label>
                         <div class="col-sm-4 col-xs-6">
                             <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedInBy" name="none" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -257,11 +257,11 @@
                         </div>
                     </div>
                     <div class="row" style="margin-top:10px; margin-left:0px">
-                        <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_RELEASED}}</label>
+                        <label class="col-sm-2 col-md-3 col-xs-12" ng-mouseenter="vm.openHelpInfo('Physical_Accountability_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_RELEASED}}</label>
                         <div class="col-sm-4 col-md-3 col-xs-6">
                             <input class="form-control" id="releasedDate" type="text" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateReleased" name="releasedDate" autocomplete="off">
                         </div>
-                        <label class="col-sm-2 col-xs-12">{{vm.vari[0].RELEASED_BY}}</label>
+                        <label class="col-sm-2 col-xs-12" ng-mouseenter="vm.openHelpInfo('Physical_Accountability_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RELEASED_BY}}</label>
                         <div class="col-sm-4 col-xs-6">
                             <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.releasedBy" name="none" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -270,7 +270,7 @@
                         </div>
                     </div>
                     <div class="row" style="margin-top:10px; margin-left:0px">
-                        <label class="col-sm-3 col-xs-12">{{vm.vari[0].LOCATION_CODE}}</label>
+                        <label class="col-sm-3 col-xs-12" ng-mouseenter="vm.openHelpInfo('Physical_Accountability_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
                         <div class=" col-xs-6">
                             <input type="text" class="form-control" ng-model="vm.currentPhysAccountability.ncLocation" name="none" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -279,7 +279,7 @@
                     </div>
                     <div class="row">
                         <div class="col-xs-6 col-xs-offset-3 panel panel-default" style="text-align:center; margin-top:10px;">
-                            <label class="row">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_STATUS}}</label>
+                            <label class="row" ng-mouseenter="vm.openHelpInfo('Physical_Accountability_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_STATUS}}</label>
                             <div class="form-inline">
                                 <input type="radio" name="status" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedStatus"
                                     value="O">Out</input>
@@ -293,7 +293,7 @@
                     <div class="tipitem margin-betn-divs ng-pristine ng-untouched ng-valid ng-isolate-scope ng-not-empty">
                         <div class="row">
                             <div class="col-xs-12">
-                                <label>{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Physical_Accountability_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS}}</label>
                                 <textarea id="paComments" name="paComments" maxlength="255" class="form-control form-control-static ng-pristine ng-valid ng-touched ng-valid-maxlength"
                                     ng-model="vm.currentPhysAccountability.paComments"></textarea>
                             </div>
@@ -430,7 +430,7 @@
                     <div class="col-md-4 col-sm-4">
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
-                        <label ng-attr-title="{{vm.vari[0].LOT_CODE}}" style="float:left">{{vm.vari[0].LOT_CODE}}</label>
+                        <label ng-attr-title="{{vm.vari[0].LOT_CODE}}" style="float:left" ng-mouseenter="vm.openHelpInfo('Lot_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODE}}</label>
                         <input type="text" class="form-control" ng-model="vm.defaultLotCode" capitalize="true" name="none" ng-disabled="!vm.traceByLotGridCanEdit" autocomplete="off">
                         <!-- </div>
                         </div> -->
@@ -438,7 +438,7 @@
                     <div class="col-md-4 col-sm-4">
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
-                        <label ng-attr-title="{{vm.vari[0].HEAT_CODE}}" style="float:left">{{vm.vari[0].HEAT_CODE}}</label>
+                        <label ng-attr-title="{{vm.vari[0].HEAT_CODE}}" style="float:left" ng-mouseenter="vm.openHelpInfo('Heat_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HEAT_CODE}}</label>
                         <input type="text" class="form-control input-width" ng-model="vm.defaultHeatCode" capitalize="true" ng-disabled="!vm.traceByLotGridCanEdit" name="none" autocomplete="off">
                         <!-- </div>
                         </div> -->
@@ -446,7 +446,7 @@
                     <div class="col-md-4 col-sm-4">
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
-                        <label ng-attr-title="{{vm.vari[0].DATE_CODE}}" style="float:left">{{vm.vari[0].DATE_CODE}}</label>
+                        <label ng-attr-title="{{vm.vari[0].DATE_CODE}}" style="float:left" ng-mouseenter="vm.openHelpInfo('Date_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CODE}}</label>
                         <input type="text" class="form-control input-width" ng-model="vm.defaultDateCode" capitalize="true" ng-disabled="!vm.traceByLotGridCanEdit" name="none" autocomplete="off">
                         <!-- </div>
                         </div> -->
@@ -503,7 +503,7 @@
                     <div class="col-md-7 col-sm-7">
                         <div class="row">
                             <div class="col-sm-4">
-                                <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.ncPn" readonly name="none" autocomplete="off">
@@ -511,7 +511,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].QTY_NC}}">{{vm.vari[0].QTY_NC}}</label>
+                                <label ng-attr-title="{{vm.vari[0].QTY_NC}}" ng-mouseenter="vm.openHelpInfo('Quantity_Nonconforming', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QTY_NC}}</label>
                             </div>
                             <div class="col-sm-3">
                                 <input type="text" class="form-control input-width" readonly ng-model="vm.ncRecord.ncQtyNc" name="none" autocomplete="off">
@@ -525,7 +525,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-4">
-                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}" ng-mouseenter="vm.openHelpInfo('SN_Pattern_Format', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.serialPattern"
@@ -534,7 +534,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-4">
-                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Starting_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.startSerialNum"
@@ -543,7 +543,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-4">
-                                <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Ending_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.endSerialNum"
@@ -610,15 +610,15 @@
             <div class="modal-body">
                 <div class="row margin-betn-divs">
                     <div class="col-xs-12 col-md-4">
-                        <label for="ncNumber">{{vm.vari[0].NC_NUMBER}}</label>
+                        <label for="ncNumber" ng-mouseenter="vm.openHelpInfo('NC_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_NUMBER}}</label>
                         <input type="text" class="form-control" id="ncNumber" ng-disabled="true" ng-value="vm.ncRecord.ncnumber" name="ncNumber" autocomplete="off">
                     </div>
                     <div class="col-xs-12 col-md-4">
-                        <label for="ncPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label for="ncPartNumber" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                         <input type="text" class="form-control" id="ncPartNumber" ng-disabled="true" ng-value="vm.ncRecord.ncPn" name="ncPartNumber" autocomplete="off">
                     </div>
                     <div class="col-xs-12 col-md-4">
-                        <label for="assocRecNum">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                        <label for="assocRecNum" ng-mouseenter="vm.openHelpInfo('Receiver_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         <input type="text" class="form-control" id="assocRecNum" ng-disabled="true" ng-value="vm.currentAssocReceiver.receiverNum" name="assocRecNum" autocomplete="off">
                     </div>
                 </div>
@@ -873,15 +873,15 @@
 
                 <div class="row margin-betn-divs">
                     <div class="col-xs-12 col-md-4">
-                        <label for="ncNumber">{{vm.vari[0].NC_NUMBER}}</label>
+                        <label for="ncNumber" ng-mouseenter="vm.openHelpInfo('NC_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_NUMBER}}</label>
                         <input type="text" class="form-control" id="ncNumber" ng-disabled="true" ng-value="vm.ncRecord.ncnumber" name="ncNumber" autocomplete="off">
                     </div>
                     <div class="col-xs-12 col-md-4">
-                        <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label for="partNumber" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                         <input type="text" class="form-control" id="partNumber" ng-disabled="true" ng-value="vm.ncRecord.ncPn" name="partNumber" autocomplete="off">
                     </div>
                     <div class="col-xs-12 col-md-4">
-                        <label for="workOrder">{{vm.vari[0].WORK_ORDER}}</label>
+                        <label for="workOrder" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                         <input type="text" class="form-control" id="workOrder" ng-disabled="true" ng-value="vm.currentAssocWo.workOrder" name="workOrder" autocomplete="off">
                     </div>
                 </div>

@@ -1,7 +1,7 @@
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="col-md-3 col-sm-6">
-            <label>{{vm.vari[0].PART_GROUP}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_GROUP}}</label>
             <div class="input-group add-on" style="width: 100%;">
                 <input id="partGroup" type="text" class="form-control" maxlength="20" ng-model="vm.record.partGroup" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true" name="partGroup" autocomplete="off"/><span ng-click="vm.openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
@@ -15,19 +15,19 @@
     </div>
     <div class="row equal-margin">
         <div class="col-md-3 col-sm-6">
-            <label>{{vm.vari[0].OVERRIDE_DAYS}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Override_Num_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OVERRIDE_DAYS}}</label>
             <input type="number" min="0" step="1" class="form-control" ng-model="vm.record.overrideDays" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-3 col-sm-6">
-            <label>{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Qualifying_Lots_Rqstd', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
             <input type="number" min="0" step="1" class="form-control" ng-model="vm.record.qualLotsReq" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-3 col-sm-6">
-            <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
             <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()" name="none" autocomplete="off"/>
         </div>
     </div>

@@ -1,12 +1,12 @@
-// LINT_TAG DDEF3A50D928B7DF0406D43CF8D82C4B8A1C40AD766A82075B07714CBEF63925
+// LINT_TAG 58BFC2A7823C65CBA38BA628DB487967A35A1B8A173221857EF6DA815624A1B8
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 
 class dmSecondaryDocumentController extends dmEvaluationController {
-    constructor(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
-        super(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
+    constructor(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService) {
+        super(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService);
         // super.activate();
         this.stateName = $state.current.name;
         this.dataService = dataService;
@@ -82,17 +82,27 @@ class dmSecondaryDocumentController extends dmEvaluationController {
 
     insertSecondary(fileSelected) {
         if (fileSelected) {
-            let params = this.insertReqDto;
-            params.dmsn = this.domain.dmData.dmRecord.dmsn;
-            params.businessUnit = this.domain.dmData.dmRecord.businessUnit;
-            params.loginId = this.userData.loginId;
-            this.dataService.updateSecondaryDmDocument(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element("#warningMess").modal("show");
-                } else if (data.data.dmDocument) {
-                    this.domain.dmData.dmRecord = data.data.dmDocument;
-                    this.domain.makeDmCopy();
+            let uploadPromise = this.uploadDmDocumentFileAndGetUploadedFileInfo(this.fileRef, "S");
+            uploadPromise.then(uploadResponse => {
+                if (uploadResponse.message) {
+                    this.showWarningMessage(uploadResponse.message);
+                } else {
+                    let params = {};
+                    params.filename = uploadResponse.filename;
+                    params.dmrsn = uploadResponse.dmrsn;
+
+                    params.dmsn = this.domain.dmData.dmRecord.dmsn;
+                    params.businessUnit = this.domain.dmData.dmRecord.businessUnit;
+                    params.loginId = this.userData.loginId;
+                    this.dataService.updateSecondaryDmDocument(params).then(data => {
+                        if (data.data.message) {
+                            this.warningMessage = this.getVariMessage(data.data.message);
+                            angular.element("#warningMess").modal("show");
+                        } else if (data.data.dmDocument) {
+                            this.domain.dmData.dmRecord = data.data.dmDocument;
+                            this.domain.makeDmCopy();
+                        }
+                    });
                 }
             });
         } else {
@@ -101,51 +111,52 @@ class dmSecondaryDocumentController extends dmEvaluationController {
     }
 
     preparedInsertFile(fileInfo) {
-        let attachmentUploadDTO = {};
-        attachmentUploadDTO.filename = fileInfo.name;
-        attachmentUploadDTO.businessUnit = this.userData.businessUnit;
-        attachmentUploadDTO.documentStoredAs = "P";
+        // let attachmentUploadDTO = {};
+        // attachmentUploadDTO.filename = fileInfo.name;
+        // attachmentUploadDTO.businessUnit = this.userData.businessUnit;
+        // attachmentUploadDTO.documentStoredAs = "P";
 
-        var item = fileInfo; // item is a file
-        var BYTES_PER_CHUNK = 1000 * 1024;
-        var start = 0;
-        var temp_end = start + BYTES_PER_CHUNK;
-        var end = parseInt(item.size);
-        if (temp_end > end) {
-            temp_end = end;
-        }
-        var content = ''; // to be filled by the content of the file
-        var uploading_file = item;
-        let self = this;
-        let defer = $.Deferred();
-        let promise = defer.promise();
-        let uploadDefer = $.Deferred();
+        // var item = fileInfo; // item is a file
+        // var BYTES_PER_CHUNK = 1000 * 1024;
+        // var start = 0;
+        // var temp_end = start + BYTES_PER_CHUNK;
+        // var end = parseInt(item.size);
+        // if (temp_end > end) {
+        //     temp_end = end;
+        // }
+        // var content = ''; // to be filled by the content of the file
+        // var uploading_file = item;
+        // let self = this;
+        // let defer = $.Deferred();
+        // let promise = defer.promise();
+        // let uploadDefer = $.Deferred();
 
-        self.upload(start, end, temp_end, content, uploading_file, uploadDefer).then(content => {
-            attachmentUploadDTO.document = window.btoa( content );
-            self.insertReqDto = attachmentUploadDTO;
-            self.insertSecondary(true);
-            defer.resolve(true);
-        });
+        // self.upload(start, end, temp_end, content, uploading_file, uploadDefer).then(content => {
+        //     attachmentUploadDTO.document = window.btoa( content );
+        //     self.insertReqDto = attachmentUploadDTO;
+        //     self.insertSecondary(true);
+        //     defer.resolve(true);
+        // });
 
-        /*let self = this;
-        //converting Base64
-        var reader = new FileReader();
-        reader.onload = (function (evt) {
-            var binary = '';
-            var bytes = new Uint8Array(evt.target.result);
-            var len = bytes.byteLength;
-            for (var i = 0; i < len; i++) {
-                binary += String.fromCharCode(bytes[i]);
-            }
-            attachmentUploadDTO.attachment = window.btoa(binary);
-            self.insertReqDto = attachmentUploadDTO;
-            self.insertSecondary(true);
-        });
-        reader.readAsArrayBuffer(fileInfo);
-        // this.documentNames.push(attachmentUploadDTO.filename);
-        */
-        return promise;
+        // /*let self = this;
+        // //converting Base64
+        // var reader = new FileReader();
+        // reader.onload = (function (evt) {
+        //     var binary = '';
+        //     var bytes = new Uint8Array(evt.target.result);
+        //     var len = bytes.byteLength;
+        //     for (var i = 0; i < len; i++) {
+        //         binary += String.fromCharCode(bytes[i]);
+        //     }
+        //     attachmentUploadDTO.attachment = window.btoa(binary);
+        //     self.insertReqDto = attachmentUploadDTO;
+        //     self.insertSecondary(true);
+        // });
+        // reader.readAsArrayBuffer(fileInfo);
+        // // this.documentNames.push(attachmentUploadDTO.filename);
+        // */
+        // return promise;
+        return Promise.resolve();
     }
 
     selectFilesForInsert() {
@@ -156,11 +167,16 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         this.checkInFileChooser = document.createElement("INPUT");
         this.checkInFileChooser.setAttribute("type", "file");
         this.checkInFileChooser.setAttribute("ng-model", "file");
-        this.checkInFileChooser.setAttribute("ng-change", "insertFileChecks()");
+        // this.checkInFileChooser.setAttribute("ng-change", "insertFileChecks()");
         this.checkInFileChooser.addEventListener('change', function (evt) {
             let selectedFiles = evt.target.files;
-            self.fileRef = selectedFiles[0];
-            self.insertFileChecks();
+            if (selectedFiles != null) {
+                self.fileRef = selectedFiles[0];
+                if (self.fileRef != null) {
+                    self.insertSecondary(true);
+                }
+                // self.insertFileChecks();
+            }
             evt.target.value = null;
         }, false);
         // }
@@ -176,7 +192,7 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         }
     }
 
-    delete() {
+    delete() { // could not found any usage
         if (this.fileRef.name != this.domain.dmData.dmRecord.filename) {
             let warningMessage = this.vari[0].CHECK_IN_DOCUMENT_WARN_ON_NEW_DOC;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -317,7 +333,7 @@ class dmSecondaryDocumentController extends dmEvaluationController {
                 }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!super.getGoingToState().includes("dmprocess")) {
+                if (!super.getGoingToState().includes("dmprocess") || super.getGoingToState().includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
                 doLogout = false;
@@ -330,16 +346,6 @@ class dmSecondaryDocumentController extends dmEvaluationController {
                 break;
         }
         return doLogout;
-    }
-
-    unlockDocument(cleanup) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn
-        };
-        $log.info('params: ' + params);
-        this.dataService.unlockDocument(params, cleanup);
     }
 }
 

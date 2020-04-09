@@ -69,4 +69,14 @@
             </div>
         </div>
     </div>
+    <div class="row" ng-if="vm.isBUDeltekIntegrated">
+        <div class="col-md-2 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PN_ASL_STATUS}}">{{vm.vari[0].PN_ASL_STATUS}}</label>
+                <select ng-model="vm.record.pnAslStatus" ng-change="vm.domain.recordIsEdited()"
+                 ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || (!vm.domain.currentSelectedRecord && !vm.domain.newRecord)"
+                 class="form-control input-sm" ng-options="x.id as x.name for x in vm.pnAslStatusList"></select>
+            </div>
+        </div>
+    </div>
 </div>

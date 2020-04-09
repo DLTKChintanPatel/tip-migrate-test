@@ -528,7 +528,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     "businessUnit":       this.userData.businessUnit,
                     "moduleFk":           this.domain.currentOperationInfo.operation.goperationPk,
                     "moduleRev":          this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
-                    "screenName":         "specificInstructions"
+                    "screenName":         "specificInstructions",
+                    "customDataEdited":   true
                 };
                 this.instructionService.saveCustomElementDataForSn(params).then(data => {
                     let message = data.message;

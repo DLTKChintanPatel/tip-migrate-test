@@ -2,7 +2,7 @@
     <div class="margin-btn-rows">
         <div class="row">
             <div class="col-sm-12">
-                <label>{{ vm.vari[0].COMMENTS }}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].COMMENTS }}</label>
                 <div id="commentsMemo" dx-html-editor="vm.getEditorConfig()"></div>
             </div>
         </div>

@@ -3,7 +3,7 @@
         <div class="col-md-8 col-sm-8">
             <div class="row">
                 <div class="col-md-6">
-                    <label>{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Receiver_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" ng-model="vm.domain.query.receiverNum" capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
@@ -14,7 +14,7 @@
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <label>{{vm.vari[0].PO_NUMBER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="poNumberMRUList" ng-model="vm.domain.query.poNumber" capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
@@ -28,13 +28,13 @@
             </div>
             <div class="row">
                 <div class="col-md-4">
-                    <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                     <input type="number" min="0" step="1" class="form-control" ng-model="vm.domain.query.lineNumber">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <label>{{vm.vari[0].PART_NUMBER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.domain.query.partNumber" capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
@@ -48,7 +48,7 @@
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <label>{{vm.vari[0].SUPPLIER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="supplierMRUList" ng-model="vm.domain.query.supplier" ng-change="vm.updateSiteCode()"
                             capitalize="true" name="none" autocomplete="off">
@@ -63,13 +63,13 @@
             </div>
             <div class="row">
                 <div class="col-md-4">
-                    <label>{{vm.vari[0].SITE_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
                     <select ng-model="vm.domain.query.siteCode" class="form-control" ng-options="x for x in vm.siteCodes"></select>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-2">
-                    <label>{{vm.vari[0].PRIORITY}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY}}</label>
                     <select class="form-control" ng-model="vm.domain.query.inspPriority" ng-options="x for x in vm.inspPriorities" style="width: 100px;"></select>
                 </div>
             </div>

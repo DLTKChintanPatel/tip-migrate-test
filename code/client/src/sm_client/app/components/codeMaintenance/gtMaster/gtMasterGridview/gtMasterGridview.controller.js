@@ -1,4 +1,4 @@
-// LINT_TAG 1949DE438C1C12282BBA78D995087D1FF437400C53076E4E731F559A67B1DFB2
+// LINT_TAG F5C8D6B1134F6E047E835B7F6EF16C46B6E3C117112EC5642479E23237DE99FC
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -270,8 +270,10 @@ class GTMasterGridViewController extends GTMasterController {
     }
 
     loadGTAssetTransData(params) {
-        params.type = this.userData.gtData.gtype;
-        params.skippable = this.userData.gtData.stockRoom;
+        params.type = params.gtType;
+        params.skippable = params.stockroom;
+        // params.type = this.userData.gtData.gtype;
+        // params.skippable = this.userData.gtData.stockRoom;
         //this.gtMasterViewTransactionService.queryGtAssetTrans(params).then(data => {
         this.dataService.queryGtAssetTrans(params).then( result => {
             $log.info("queryGtAssetTrans result: ", result);

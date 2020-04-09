@@ -1,4 +1,4 @@
-// LINT_TAG 49CE317BF54B6838D3BCBD6EB62AA0352D9DA4C4879031C6FD97A941394360C9
+// LINT_TAG 75A00CC1EA5A8F2E4C7337C1C585FAA254DFE331527324DA01C959D0C37ABAEB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -140,7 +140,7 @@ class RIResultController extends ReceivingInspectionController {
             let params = {
                 "risn":         this.domain.currentSelectedRI.risn,
                 "businessUnit": this.userData.businessUnit,
-                "inspOrigin":   this.domain.currentSelectedRI.inspOrigin 
+                "inspOrigin":   this.domain.currentSelectedRI.inspOrigin
             };
             this.dataService.getRiCritRequiredToolsValidationData(params).then(result => {
                 let data = result.data;
@@ -775,7 +775,7 @@ class RIResultController extends ReceivingInspectionController {
         if (fai && !this.validateFai()) {
             return;
         }
-        
+
         if (this.resultAcceptedWarnings.length == 0 && this.isInspectionComplete) {
             this.resultAcceptedWarnings = [];
             // this.validateRiResult(fai);  //All validation already happens at the server, so we don't need to validate now
@@ -1456,7 +1456,12 @@ class RIResultController extends ReceivingInspectionController {
         let isSerialControlled = false;
         if (mrbSerials && mrbSerials.length > 0) {
             for (let index in mrbSerials) {
-                if (mrbSerials[index].sn || mrbSerials[index].beginningSn) {
+                let beginningSnValue = mrbSerials[index].beginningSn;
+                if (beginningSnValue) {
+                    beginningSnValue = mrbSerials[index].beginningSn.trim();
+                }
+
+                if (beginningSnValue && beginningSnValue.length > 0) {
                     isSerialControlled = true;
                     break;
                 }
