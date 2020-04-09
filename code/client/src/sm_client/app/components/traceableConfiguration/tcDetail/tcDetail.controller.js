@@ -1173,6 +1173,7 @@ class TcDetailController extends TraceableConfigurationController {
             $log.info( 'onRowClick', e );
             this.tcDetailService.onRowClick( e );
             this.customEditField = e.data;
+            this.oldDataForCancel = angular.copy(e.data);
         };
         gridConfig.onRowUpdated = ( e ) => {
             let rowdata = {};
@@ -1964,6 +1965,8 @@ class TcDetailController extends TraceableConfigurationController {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         if (dataGrid.hasEditData()) {
             dataGrid.cancelEditData();
+            this.currentLowerRecord.totalQuantity = this.oldDataForCancel.totalQuantity;
+            dataGrid.refresh();
         }
         if (this.lowerLevelPartNumberEditingStart == true) {
             this.lowerLevelPartNumberEditingStart = false;
