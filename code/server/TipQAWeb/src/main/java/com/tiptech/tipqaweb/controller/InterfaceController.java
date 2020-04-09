@@ -1,4 +1,4 @@
-// LINT_TAG 36BD3579AB29A1FF1ACCC7DDF1F858026ECCB69F86D5EF7D74E79621BB3D3BE4
+// LINT_TAG CD74F7589EC4E78773A249838F13D0F86DDFF0E872843BAFF8B9C074DE5F3F59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -212,7 +212,7 @@ public class InterfaceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage(e.toString());
         }
         return response;
     }

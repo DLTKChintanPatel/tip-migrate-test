@@ -1,4 +1,4 @@
-// LINT_TAG 6325E3A347A6A895229CC3CC27D2E0B0131F4D1ACEB523F8EE4151850F2939EE
+// LINT_TAG 12EFAB6896E1B1375B7AA74DA4E275E972C7C9842A78BCCCFAF6EE8C0F611C53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
 import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
@@ -111,6 +112,7 @@ import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveRequestDTO;
 import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveResponeDTO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
+import com.tiptech.tipqadatamodel.domain.CaStdLines;
 import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEnvironment;
@@ -457,7 +459,6 @@ import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseListDTO;
-import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -957,6 +958,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private ShopFloorDAO shopFloorDAO;
+
+    @Autowired
+    private CaStdLinesDAO caStdLinesDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -3731,7 +3735,6 @@ public class CommonCodeMaintService {
                 crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
                 crit.setPreloadQtyType(calHist.getPreloadQtyType());
                 crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
-                crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
 
@@ -3761,7 +3764,6 @@ public class CommonCodeMaintService {
                 crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
                 crit.setPreloadQtyType(calHist.getPreloadQtyType());
                 crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
-                crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
             } else {
@@ -3807,42 +3809,42 @@ public class CommonCodeMaintService {
                 crit.setAttachment(attachResponse.getAttachment());
             }
 
-            crit.setResultAttachmentGrp(processDMTemplatesAndGetResultAttachment(crit.getBusinessUnit(), crit));
+            //crit.setResultAttachmentGrp(processDMTemplatesAndGetResultAttachment(crit.getBusinessUnit(), crit));
         }
         return critList;
     }
 
-    private long processDMTemplatesAndGetResultAttachment (
-            String businessUnit, gtToolCriteriaDTO criteria ) throws Exception {
-        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
-        AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
-        AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
-        copyFromRequestDTO.setModuleType( "GT" );
-        copyFromRequestDTO.setrStatus( "A" );
-        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
-
-        if ( criteria != null && criteria.getAttachmentGrpTemplate() > 0 ) {
-            copyFromRequestDTO.setBusinessUnit( criteria.getBusinessUnit() );
-            copyFromRequestDTO.setAttachmentGrp( criteria.getAttachmentGrpTemplate() );
-
-            attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
-            attachmentCopyRequestDTO.setCopyFromAttachmentDTO( copyFromRequestDTO );
-
-            org.apache.commons.beanutils.BeanUtils.copyProperties( copyToRequestDTO, copyFromRequestDTO );
-            copyToRequestDTO.setBusinessUnit( businessUnit );
-            attachmentCopyRequestDTO.setCopyToAttachmentDTO( copyToRequestDTO );
-
-            long resultAttachmentGrp
-                    = attachmentService.copyDMTemplatesToModule(
-                    attachmentCopyRequestDTO,
-                    buList.get(1),
-                    userInfo.getLoginId() );
-
-            return resultAttachmentGrp;
-        } else {
-            return 0;
-        }
-    }
+//    private long processDMTemplatesAndGetResultAttachment (
+//            String businessUnit, gtToolCriteriaDTO criteria ) throws Exception {
+//        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
+//        AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
+//        AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
+//        copyFromRequestDTO.setModuleType( "GT" );
+//        copyFromRequestDTO.setrStatus( "A" );
+//        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+//
+//        if ( criteria != null && criteria.getAttachmentGrpTemplate() > 0 ) {
+//            copyFromRequestDTO.setBusinessUnit( criteria.getBusinessUnit() );
+//            copyFromRequestDTO.setAttachmentGrp( criteria.getAttachmentGrpTemplate() );
+//
+//            attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
+//            attachmentCopyRequestDTO.setCopyFromAttachmentDTO( copyFromRequestDTO );
+//
+//            org.apache.commons.beanutils.BeanUtils.copyProperties( copyToRequestDTO, copyFromRequestDTO );
+//            copyToRequestDTO.setBusinessUnit( businessUnit );
+//            attachmentCopyRequestDTO.setCopyToAttachmentDTO( copyToRequestDTO );
+//
+//            long resultAttachmentGrp
+//                    = attachmentService.copyDMTemplatesToModule(
+//                    attachmentCopyRequestDTO,
+//                    buList.get(1),
+//                    userInfo.getLoginId() );
+//
+//            return resultAttachmentGrp;
+//        } else {
+//            return 0;
+//        }
+//    }
 
     private void critType(StringBuilder sql, QuerySpecificDTO curr) {
         List vals = curr.getValues();
@@ -4949,6 +4951,12 @@ public class CommonCodeMaintService {
         StandardTextListResponseDTO response = new StandardTextListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setStandardTextList(gStandardTextDAO.getStandardTextListForCa(request.getStandardText(), request.getrStatus(), businessUnits));
+        //also need to get ca_std_line
+        List<CaStdLines> stdLines =  caStdLinesDAO.getStandardText(businessUnits, null, "F");
+        for(CaStdLines ln : stdLines) {
+            GStandardText txt = new GStandardText(ln.getMessagenum(), ln.getStandMessMtsn(), ln.getBusinessUnit(), ln.getAttachmentGrp());
+            response.addStandardText(txt);
+        }
         return response;
     }
 

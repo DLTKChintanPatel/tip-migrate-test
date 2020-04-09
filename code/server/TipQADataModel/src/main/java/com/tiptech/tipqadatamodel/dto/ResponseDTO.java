@@ -1,14 +1,16 @@
-// LINT_TAG B237654DCC1FDDA2CB03D2417F858DE5F02EFEA90621908C9635E5439D42F8D0
+// LINT_TAG C67B6DC5BFE87E4CA49D52C851A364BBE97F6B1913033BFA7150D226AF102D73
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import lombok.NoArgsConstructor;
 
-@NoArgsConstructor
 public class ResponseDTO<T> extends BaseDTO {
     @JsonProperty(value = "data")
     private T data;
+
+    public ResponseDTO() {
+
+    }
 
     public ResponseDTO(T data) {
         this.setData(data);

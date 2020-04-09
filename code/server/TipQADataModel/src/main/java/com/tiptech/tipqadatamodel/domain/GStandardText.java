@@ -1,4 +1,4 @@
-// LINT_TAG 8D94231B1E91BFC3EB0BD9B8CD7CDD223D603A1C296C6E1C6F8CA2F0BCF97CF0
+// LINT_TAG F5377633620045F69EA9B6066B27B48EA235D9BD777F8F813329697FA4E2F783
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -95,6 +95,14 @@ public class GStandardText  extends DomainBase {
        this.appliesToChCause = appliesToChCause;
        this.appliesToChClose = appliesToChClose;
        this.RStatus = RStatus;
+    }
+
+    public GStandardText(String shortDesc, Long standardTextMtsn, String businessUnit, Long attachmentGrp) {
+        this.shortDesc = shortDesc;
+        this.standardTextMtsn = standardTextMtsn;
+        this.businessUnit = businessUnit;
+        this.attachmentGrp = attachmentGrp;
+        this.RStatus = "A";
     }
    
     public long getGStandardTextPk() {

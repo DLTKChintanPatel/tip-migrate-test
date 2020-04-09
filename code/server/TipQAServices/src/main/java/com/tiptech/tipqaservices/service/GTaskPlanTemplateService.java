@@ -1,4 +1,4 @@
-// LINT_TAG 23A5B883AEFFE4718EA46260AFDFC3E00B868894FF2574F38C0076A1650DEB61
+// LINT_TAG DCEABDBCA5E9FD2A80CF8F3032A8730BD1E70A4F131BA97A5C2D9F85B29E472E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -78,7 +78,7 @@ public class GTaskPlanTemplateService {
                if (gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()!= null && gTaskPlanTemplateUpper.getGtaskPlanTemplateLower().size() > 0 ) {
                     List<GTaskPlanTemplateLower> gtaskPlanTemplateLoweList = new ArrayList<GTaskPlanTemplateLower>();
                     for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
-                        gTaskPlanTemplateLower.setTaskPlanMTSN(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMTSN(), new Long(0)));
+                        gTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMtsn(), new Long(0)));
                         gtaskPlanTemplateLoweList.add(gTaskPlanTemplateLower);
                     }
                     gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(gtaskPlanTemplateLoweList);
@@ -104,10 +104,10 @@ public class GTaskPlanTemplateService {
                         GTaskPlanTemplateLower gTaskPlanTemplateLowerExisted = null;
                         gTaskPlanTemplateLowerExisted = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerData(gTaskPlanTemplateLower.getTemplateLLSN(), gTaskPlanTemplateLower.getBusinessUnit());
                         if(gTaskPlanTemplateLower.getTemplateLLSN()!=0){
-                        gTaskPlanTemplateLower.setTaskPlanMTSN(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMTSN(), gTaskPlanTemplateLowerExisted.getTaskPlanMTSN()));
+                        gTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMtsn(), gTaskPlanTemplateLowerExisted.getTaskPlanMtsn()));
                         }
                         if(gTaskPlanTemplateLower.getTemplateLLSN()==0){
-                            gTaskPlanTemplateLower.setTaskPlanMTSN(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMTSN(), new Long(0)));
+                            gTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMtsn(), new Long(0)));
                         }
                         
                         gtaskPlanTemplateLoweList.add(gTaskPlanTemplateLower);
@@ -140,7 +140,7 @@ public class GTaskPlanTemplateService {
 
                 for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
 
-                    gTaskPlanTemplateLower.setStringTaskPlanMTSN(getConvertedTextOfMemo("G", gTaskPlanTemplateLower.getBusinessUnit(), gTaskPlanTemplateLower.getTaskPlanMTSN(), null));
+                    gTaskPlanTemplateLower.setStringTaskPlanMtsn(getConvertedTextOfMemo("G", gTaskPlanTemplateLower.getBusinessUnit(), gTaskPlanTemplateLower.getTaskPlanMtsn(), null));
                     finalLowerResult.add(gTaskPlanTemplateLower);
                 }
 
@@ -239,7 +239,7 @@ public class GTaskPlanTemplateService {
                 lowerRecord.setDateModified(dateUtils.getCurrentDBDate());
                 lowerRecord.setWhoModified(userInfo.getLoginId());
                 lowerRecord.setTaskDesc(currentTaskCode.getTaskDesc());
-                lowerRecord.setTaskPlanMTSN(handleMemoTextForSaveOrUpdateTaskPlanLower(lowerRecord, currentTaskCode, req));
+                lowerRecord.setTaskPlanMtsn(handleMemoTextForSaveOrUpdateTaskPlanLower(lowerRecord, currentTaskCode, req));
                 if (req.isIsNew() || req.isMultipleInsert()) {
                     ZNextId gTaskPlanTemplateLowerNext = null;
                     gTaskPlanTemplateLowerNext = gTaskPlanTemplateDAO.getNext("G_TASK_PLAN_TEMPLATE_LOWER", lowerRecord.getBusinessUnit(), "TEMPLATE_LLSN");
@@ -264,9 +264,9 @@ public class GTaskPlanTemplateService {
             String memoText = memoService.getMemoText(memoRequestDTO, taskCode.getBusinessUnit()).getText();
             mtsn = memoService.saveMemo("G", taskCode.getBusinessUnit(), memoText, 0L);
         } else {
-            mtsn = lowerRecord.getTaskPlanMTSN() == null ? 0L: ((Number)lowerRecord.getTaskPlanMTSN()).longValue();
+            mtsn = lowerRecord.getTaskPlanMtsn() == null ? 0L: ((Number)lowerRecord.getTaskPlanMtsn()).longValue();
             if(req.isTemplateTextUpdated()) {
-                mtsn = memoService.saveMemo("G", taskCode.getBusinessUnit(), req.getTemplateText(), lowerRecord.getTaskPlanMTSN());
+                mtsn = memoService.saveMemo("G", taskCode.getBusinessUnit(), req.getTemplateText(), lowerRecord.getTaskPlanMtsn());
             }
         }
         return mtsn;

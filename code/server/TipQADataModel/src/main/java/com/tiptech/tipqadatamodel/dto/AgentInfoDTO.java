@@ -1,4 +1,4 @@
-// LINT_TAG CCD68979AA5648521126A2EEE5CFCC66DF8B00BC3D6A419CC3BEC72396DD01C1
+// LINT_TAG A33EA3D11E63D2C783099069AEB60DFDC26057223DC3912851F7C10CA0DCB294
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,7 @@ public class AgentInfoDTO {
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
     private String mrpVersion;
+    private Date mrpDateRevised;
     
     private String interfaceOptionsString;
     private String agentOptionsString;
@@ -114,6 +115,9 @@ public class AgentInfoDTO {
         this.dateRevised = (Date)queryResult[16];
         if (queryResult.length > 17) {
             this.mrpVersion = (String)queryResult[17];
+        }
+        if (queryResult.length > 18) {
+            this.mrpDateRevised = (Date) queryResult[18];
         }
     }
 
@@ -301,6 +305,14 @@ public class AgentInfoDTO {
 
     public void setLastImportDate(Date lastImportDate) {
         this.lastImportDate = lastImportDate;
+    }
+
+    public Date getMrpDateRevised() {
+        return mrpDateRevised;
+    }
+
+    public void setMrpDateRevised(Date mrpDateRevised) {
+        this.mrpDateRevised = mrpDateRevised;
     }
 
     @Override

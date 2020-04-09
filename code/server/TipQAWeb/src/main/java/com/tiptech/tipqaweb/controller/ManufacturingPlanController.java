@@ -1,4 +1,4 @@
-// LINT_TAG 28B9AB5473CC46800B62AE1D9DECF77FB5AEC52F60B667DC8C85F90A2343F479
+// LINT_TAG 4DD80AE43012882F1D3F1C6CF818EB815A6DD390C81CEC39916DF02E25BEDD09
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -14,6 +14,7 @@ import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateUpdatePlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
@@ -564,7 +565,22 @@ public class ManufacturingPlanController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "gd/cancelPlanApproval", method = RequestMethod.PUT)
+    public BaseDTO cancelPlanApproval(@RequestBody CancelPlanApprovalRequestDTO request) throws Throwable {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = manufacturingPlanService.cancelPlanApproval(request);
+            }
+        }catch(Exception e) {
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
     @RequestMapping(value ="gd/getMfgPlanByNumberAndRevision", method = RequestMethod.PUT)
     public SavePlanApprovalCommentsRequestDTO getMfgPlanByNumberAndRevision(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request){
         SavePlanApprovalCommentsRequestDTO response = null;

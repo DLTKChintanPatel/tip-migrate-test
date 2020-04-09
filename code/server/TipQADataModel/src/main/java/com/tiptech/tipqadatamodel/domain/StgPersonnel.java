@@ -1,4 +1,4 @@
-// LINT_TAG 83030B836FA42D4E007A80172EA1B93376E7A1FDB9DFC3B1C6A4B949E58644BA
+// LINT_TAG ACC6B509BF79279EB797E0F6E2921717FE7BB7678704C7ABAFFEC643AC8991A5
 package com.tiptech.tipqadatamodel.domain;
 import java.util.Date;
 
@@ -37,6 +37,8 @@ public class StgPersonnel extends StgMasterBase {
     private String receiveGtEmail;
     private String partBuyer;
     private String partPlanner;
+    private Date dateAssessed;
+    private Date nextAssessmentDate;
 
     public StgPersonnel() {
     }
@@ -327,4 +329,12 @@ public class StgPersonnel extends StgMasterBase {
     }
 
     public String getReceiveGtEmail() { return receiveGtEmail; }
+
+    public Date getDateAssessed() { return dateAssessed; }
+
+    public void setDateAssessed(Date dateAssessed) { this.dateAssessed = dateAssessed; }
+
+    public Date getNextAssessmentDate() { return nextAssessmentDate; }
+
+    public void setNextAssessmentDate(Date nextAssessmentDate) { this.nextAssessmentDate = nextAssessmentDate; }
 }

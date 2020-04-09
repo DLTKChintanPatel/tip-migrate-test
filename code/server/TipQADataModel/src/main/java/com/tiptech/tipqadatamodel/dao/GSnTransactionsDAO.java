@@ -1,4 +1,4 @@
-// LINT_TAG FBC583DAEFD0C60EDC4B2C1ED86DB7B05F25FAB374712862FDD26048720C0ABE
+// LINT_TAG 634A9EBD138E7FDEB16A771FA7065D5BB9C68F3DA5EC98604158508BBBE74AE0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
@@ -32,6 +32,8 @@ public class GSnTransactionsDAO {
         cr.add(Restrictions.eq("taskId",stgSnTransactions.getTaskId()));
         cr.add(Restrictions.eq("lotNumber",stgSnTransactions.getLotNumber()));
         cr.add(Restrictions.eq("planningGroup",stgSnTransactions.getPlanningGroup()));
+        cr.add(Restrictions.eq("businessUnit", stgSnTransactions.getBusinessUnit()));
+        
         cr.setMaxResults(1);
         List<GSnTransactions> gSnTransactionsList =  cr.list();
         GSnTransactions gSnTransactions;

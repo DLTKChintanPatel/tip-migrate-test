@@ -1,4 +1,4 @@
-// LINT_TAG A30CA1ED85CF634833BC813091674F8D7A9C7857BCD782A91FFD7500CDD6D837
+// LINT_TAG A7DB0B70E818296B184BF4A5A9B2478E2893AAAAB8A49CD6905DDDD8EB249316
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -326,13 +326,13 @@ public class SupplierCategoryService {
                             
                             for(GVendorSites gVendorSites: gVendorSitesList){
                                 if(!gVendorSites.getSiteCode().equalsIgnoreCase(buObj.getDefaultSiteCode())){ // Do not insert record with N/A Site Code 
-                                    qicRanksDao.addQicOnCategoryUpdate(gVendorSites.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode), gVendorSites.getSiteCode(), 0L);
+                                    qicRanksDao.addQicOnCategoryUpdate(gVendorSites.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode), gVendorSites.getSiteCode(), 0L, 1L);
                                 }
                             }
                         }
                         else {
                             String siteCode = buObj.getDefaultSiteCode();
-                            qicRanksDao.addQicOnCategoryUpdate(gVendor.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode), siteCode, 0L);
+                            qicRanksDao.addQicOnCategoryUpdate(gVendor.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode), siteCode, 0L, 1L);
                         }
                         
                     }
@@ -355,12 +355,12 @@ public class SupplierCategoryService {
             GBusinessUnit buObj = businessUnitDao.getGBusinessUnit(businessUnit);
             if(buObj.getActivateSupplierBySiteCode().equals("T")){
                 if(!siteCode.equalsIgnoreCase(buObj.getDefaultSiteCode())){ // Do not insert record with N/A Site Code 
-                    qicRanksDao.addQicOnCategoryUpdate(supplier, srCategory, qicCode, businessUnit, newWeights.get(qicCode), siteCode, 0L);
+                    qicRanksDao.addQicOnCategoryUpdate(supplier, srCategory, qicCode, businessUnit, newWeights.get(qicCode), siteCode, 0L, 1L);
                 }
             }
             else {
                 String defaultSiteCode = buObj.getDefaultSiteCode();
-                qicRanksDao.addQicOnCategoryUpdate(supplier, srCategory, qicCode, businessUnit, newWeights.get(qicCode), defaultSiteCode, 0L);
+                qicRanksDao.addQicOnCategoryUpdate(supplier, srCategory, qicCode, businessUnit, newWeights.get(qicCode), defaultSiteCode, 0L, 1L);
             }
         }
     }

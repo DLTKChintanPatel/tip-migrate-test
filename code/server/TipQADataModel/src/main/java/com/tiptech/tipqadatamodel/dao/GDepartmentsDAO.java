@@ -1,4 +1,4 @@
-// LINT_TAG D1A7EF67361C6BA84812B88189945B2770E6D502A2A14F782344F22C7DD21016
+// LINT_TAG 905D017D185DB251C2A8A233E1601A0E2D22B6FCAB4A6D715D358E32DC17F449
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,11 +142,14 @@ public class GDepartmentsDAO {
     }
     
     
-    public GDepartments checkGDepartNumber(String gDepartmentNumber) {
+    public GDepartments checkGDepartNumber(String gDepartmentNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDepartments.class);
         
         cr.add(Restrictions.eq("deptNumber", gDepartmentNumber));
+        if(!StringHelper.isNullorEmpty(businessUnit)) {
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+        }
         GDepartments gDepartmentsRecord = (GDepartments) cr.uniqueResult();
         if(isNull(gDepartmentsRecord)){
             return null;

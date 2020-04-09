@@ -1,4 +1,4 @@
-// LINT_TAG 42C806124FA8483A9BAA40C870EA8EB9B1D83A1C379AE78E9CCD01A20C40F095
+// LINT_TAG 7EA3B29674921B09F22C274158C0D69AB56353A0D9D352090AC58A9CFCD63C44
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,6 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -145,6 +144,36 @@ public class InterfaceDAO {
         query.setParameter("mrpType", mrpType.getValue());
         if(mrpVersion != null) {
             query.setParameter("mrpVersion", mrpVersion.getValue());
+        }
+        List<Object> resultList = query.list();
+        InterfaceProfileToBuDTO response = null;
+        if (resultList != null && !resultList.isEmpty()) {
+            Object queryResult = resultList.get(0);
+
+            if (!Objects.isNull(queryResult)) {
+                response = new InterfaceProfileToBuDTO((Object[]) queryResult);
+            }
+        }
+        return response;
+    }
+
+    public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, String mrpVersion) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("select B.BUSINESS_UNIT, P.* ");
+        sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
+        sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
+        sql.append("  and B.BUSINESS_UNIT = :businessUnit");
+        sql.append("  and P.MRP_TYPE = :mrpType");
+        if(mrpVersion != null) {
+            sql.append("  and P.MRP_VERSION = :mrpVersion");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("mrpType", mrpType.getValue());
+        if(mrpVersion != null) {
+            query.setParameter("mrpVersion", mrpVersion);
         }
         List<Object> resultList = query.list();
         InterfaceProfileToBuDTO response = null;
@@ -290,9 +319,6 @@ public class InterfaceDAO {
                 session.saveOrUpdate(interfaceProfile);
 
                 session.saveOrUpdate(interfaceProfileBu);
-                InterfaceProfileToBuDTO connectionDto = new InterfaceProfileToBuDTO();
-                BeanUtils.copyProperties(request, connectionDto);
-                HostConnectionUtils.generateConnectionFactories(connectionDto);
             }
             tx.commit();
             response = true;
@@ -507,7 +533,7 @@ public class InterfaceDAO {
             sql.append(" from G_AGENT_STATUS_V V");
             sql.append(" WHERE AGENT_SERVER = :agentServer ");
         } else if ( mrpType == null){
-            sql.append("select V.*, P.MRP_VERSION");
+            sql.append("select V.*, P.MRP_VERSION, P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V");
             sql.append(" LEFT JOIN G_INTERFACE_PROFILE P");
             sql.append(" ON V.SERVICE_TYPE = P.MRP_TYPE");
@@ -517,7 +543,7 @@ public class InterfaceDAO {
             sql.append(" where AGENT_SERVER = :agentServer");
             sql.append(" ");
         } else {
-            sql.append("select V.*, P.MRP_VERSION ");
+            sql.append("select V.*, P.MRP_VERSION, P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
             sql.append("where AGENT_SERVER = :agentServer ");
             sql.append(" AND P.PROFILE_NAME = PB.PROFILE_NAME ");
@@ -604,9 +630,9 @@ public class InterfaceDAO {
             sql.append("  and V.INTERFACE_TYPE = :interfaceType ");
             sql.append("  and AGENT_TYPE = :agentType ");
         } else {
-            sql.append("select V.*, P.MRP_VERSION ");
-            sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
-            sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
+            sql.append(" select V.*, P.MRP_VERSION, P.DATE_REVISED MRP_DATE_REVISED ");
+            sql.append(" from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
+            sql.append(" where P.PROFILE_NAME = PB.PROFILE_NAME ");
             sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
             sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
             sql.append("  and V.BUSINESS_UNIT = :businessUnit ");

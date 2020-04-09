@@ -1,4 +1,4 @@
-// LINT_TAG 5D38C9EED008D40DFD06BBCF3C1D3B49D3DD025BFCD543AB09BC7707B76BF5C4
+// LINT_TAG FA4B95670E89E45D838533DC7B445FDBA5AA00FFDF6249B81C3D12D956314C78
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -126,7 +126,7 @@ public class AttachmentsService {
                     attachmentsDAO.markAttachmentAsViewed(session, aRequest.getModuleType(), tempRequest.getBusinessUnit(), tempRequest.getAtSn(), tempRequest.getAtRev());
                 }
             } 
-        }  else if(aRequest.getDmsn() !=0 && aRequest.getDocRev() != null && aRequest.getDmsnBusinessUnit() != null) {
+        }  else if(aRequest.getDmsn() !=0 && aRequest.getDmsnBusinessUnit() != null) {
             response = attachmentsDAO.getDMDocumentFileByRev(session, aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false);
             response.setFilename("Rev_" + response.getDocRev() + "_" + response.getFilename());
             if ( StringUtils.isEmpty(response.getMessage()) || response.getMessage().startsWith("Success") ) {
@@ -293,7 +293,7 @@ public class AttachmentsService {
                 dto.setMasterBusinessUnit( masterBusinessUnit );
                 dto.setLoginId( loginID );
                 //dto.setDm(attachmentFrom.getDmsn());
-                AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(), attachmentFrom.getDocRev(), attachmentFrom.getDmsnBusinessUnit(), false);
+                AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(), null, attachmentFrom.getDmsnBusinessUnit(), false); //Need to get the latest rev of DM template
 
                 copyProperties( dto, updateRequest, getNullPropertyNames( dto ) );
                 updateRequest.setAttachment( attachment.getAttachment() );
