@@ -1,4 +1,4 @@
-// LINT_TAG 7D1AF5E2A4A6DFAB8837BD8C7ED2680F170104B5E46C59EC76955A7C7D0DFFA6
+// LINT_TAG 75B5027AFB50D536428F2A8B938A6422C15D39868F86343095FDECDB8A3E438
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,8 +56,6 @@ public class IpTypeService {
         else if(request.isIsUpdating()){
             ipTypeOld = ipTypeDAO.getIpTypeRecord(requestData.getTypeCode(),requestData.getBusinessUnit());
             ipTypeOld.setRStatus("I");
-            ipTypeOld.setRevisedBy(userInfo.getLoginId());
-            ipTypeOld.setRevisionDate(dateUtil.getCurrentDBDate());
             if(!isNull(requestData)){
                 ipTypePk = ipTypeOld.getIpTypePk();
                 requestData.setTypeRev(ipTypeOld.getTypeRev()+1);
