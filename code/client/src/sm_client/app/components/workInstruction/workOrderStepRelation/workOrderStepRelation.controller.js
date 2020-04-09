@@ -1,4 +1,4 @@
-// LINT_TAG ABCDC62EF1A359AD1741A9DF7E20E8B8CBD1687C487D2A46F22147E020B34D0A
+// LINT_TAG ADFA990596574182CFF31DBF23C8A773F8B939F39D89065725EEBDED88E9A87C
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -119,9 +119,19 @@ class WOOpStepRelController extends WorkInstructionController {
                 "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',  //can edit
-                "dataField": 'operationStatus',
-                "caption":   lang.OPERATION_STATUS
+                "alignment":    'center',  //can edit
+                "dataField":    'operationStatus',
+                "caption":      lang.OPERATION_STATUS,
+                "cellTemplate": function (container, options) {
+                    if (options.data.operationStatus == "W") {
+                        container.addClass('tip-light-blue-background');
+                    } else if (options.data.operationStatus == "C") {
+                        container.addClass('tip-green-background');
+                    } else if (options.data.operationStatus == "S") {
+                        container.addClass('tip-yellow-background');
+                    }
+                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                },
             },
             {
                 "alignment": 'center',  //can edit

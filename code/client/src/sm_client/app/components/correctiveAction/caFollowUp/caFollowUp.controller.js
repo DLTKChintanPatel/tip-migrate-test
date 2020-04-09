@@ -1,4 +1,4 @@
-// LINT_TAG 1988F9E5AB6B9CCE2BBFF762C601834F1472169A5A3FCF6752F61F90A3C9ABA5
+// LINT_TAG 64FC18D5D60F6752CEC0E9D6D1B591770B0BC08946FC206848DFAA2F094017DD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1389,8 +1389,9 @@ class CaFollowUpController extends CorrectiveActionController {
                     this.standardTextGridData = data.standardTexts;
                     let params1 = {
                         "standardText": {
-                            "businessUnit": this.userData.businessUnit,
-                            "RStatus":      'A'
+                            "appliesToCaFollowup": 'T',
+                            "businessUnit":        this.userData.businessUnit,
+                            "RStatus":             'A'
                         },
                         "businessUnit": this.userData.businessUnit,
                         "rStatus":      'A'

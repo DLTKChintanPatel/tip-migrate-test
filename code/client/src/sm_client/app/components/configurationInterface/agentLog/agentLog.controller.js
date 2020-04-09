@@ -1,4 +1,4 @@
-// LINT_TAG 67CEB23A28082261F3FF8DE8F7499237F810E2D25AD795501F784BDFA95A967E
+// LINT_TAG EB2322C581C7195F9C537C96AEC1C9E05BC020BCE600F36689A478FDA52F93C8
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -45,7 +45,7 @@ class agentLogController extends configurationInterface {
                     params.requireTotalCount = true;
                     params = {
                         ...params,
-                        "businessUnit": this.userData.businessUnit,
+                        "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
                         "serviceType":  this.queryData.mrpType,
                         "processType":  this.queryData.interfaceType,
                         "agentType":    this.queryData.agentType
@@ -92,7 +92,7 @@ class agentLogController extends configurationInterface {
     refreshDataFields() {
         let params = {
             "agentStatusPk": this.queryData.agentStatusPk,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit":  this.domain.originalGridDataFromInterface.businessUnit
         };
         this.dataService.getAgentInfo(params)
             .then(result => result.data)

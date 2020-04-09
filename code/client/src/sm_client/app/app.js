@@ -1,4 +1,4 @@
-// LINT_TAG E6D9F056032EDD165978F6A71BC573A0528C3E14E62716E602E846073B421359
+// LINT_TAG 4B7B22665114F98F94941A31CE50FE0D5D20320DAF2F62DCA979A558DD1A9CAB
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -106,7 +106,9 @@ let appModule = angular.module( 'app', [
             "restrict": 'A',
             "link":     function(scope, elm, attr, ngModel) {
                 function updateViewValue() {
-                    ngModel.$setViewValue(this.innerHTML);
+                    if (this.contentEditable && this.contentEditable != 'false') {
+                        ngModel.$setViewValue(this.innerHTML);
+                    }
                 }
                 //Or bind it to any other events
                 elm.on('keyup', updateViewValue);

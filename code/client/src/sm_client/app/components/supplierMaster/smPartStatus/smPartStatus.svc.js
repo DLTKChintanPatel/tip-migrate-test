@@ -1,4 +1,4 @@
-// LINT_TAG 24E9AFC20357F9253178FAE5C05DF8C1BB28E1F60567D95AE1269DA11419D72B
+// LINT_TAG 7C00B763DCB29748D82CD23F96C31CE43800359B569A3476338085F0566898C
 'use strict';
 import $log from 'hlog';
 
@@ -74,7 +74,7 @@ class smPartStatusService {
             {
                 "alignment":    'center',
                 "dataField":    'supplierStatus',
-                "caption":      lang.SM_SUPPLIER_STATUS,
+                "caption":      lang.PART_SUPPLIER_STATUS,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
                 }

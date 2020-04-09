@@ -1,4 +1,4 @@
-// LINT_TAG 2B4613AF4E2E013CCE24F02A3CC710BBCEB68CF7D148696F1CDE8BC71066244B
+// LINT_TAG E00CC528FDB24863A3973D105FC88CAFE1955330E3F5A74949BB370886CB571F
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -110,7 +110,7 @@ class maintainenceController extends configurationInterface {
             "hostMrpType":      this.queryData.mrpType,
             "filteredStatuses": filteredStatuses,
             "boundType":        this.boundType,
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit":     this.domain.originalGridDataFromInterface.businessUnit
         };
         this.dataService.getAgentMaintenanceGridData(params).then(data => {
             let message = data.data.message;
@@ -280,7 +280,7 @@ class maintainenceController extends configurationInterface {
         }
         let params = {
             "agentType":    this.queryData.agentType,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
             "hostMrpType":  this.queryData.mrpType,
             "boundType":    this.getBoundType(),
         };
@@ -1008,7 +1008,7 @@ class maintainenceController extends configurationInterface {
         let params = {
             "savedOrUpdatedObj": saveRequest,
             "agentType":         this.queryData.agentType,
-            "businessUnit":      this.userData.businessUnit
+            "businessUnit":      this.domain.originalGridDataFromInterface.businessUnit
         };
 
         this.dataService.saveAgentMaintenanceGridData(params).then(data => {

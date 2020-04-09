@@ -1,4 +1,4 @@
-// LINT_TAG 77FF6D0FCE8E80A6DFDEDA3E69022FCA53A72BA2CEE769B5650E1D3CD78460A9
+// LINT_TAG E98DCE62B5069741918AB90B7F058D8F78BBB7B7255C6CEFB56B2E05CEBF3630
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
@@ -7,7 +7,6 @@ import { openNonconformanceFindForm } from '../../../common/nonconformanceFindFo
 // import { openDmNumberFindForm } from '../../../common/dmNumberFindForm/dmNumberFindForm.controller';
 // import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 // import { openDmNumbersFindForm } from '../../../common/dmNumbersFindForm/dmNumbersFindForm.controller';
-
 
 class gtEscalationQueryController extends gtEscalationController {
     constructor(gtEscalationQueryService, dataService, $state, gtescalationdomain, $stateParams, $q, $scope, $timeout) {
@@ -22,9 +21,9 @@ class gtEscalationQueryController extends gtEscalationController {
         this.domain.escalationDataEdited = false;
         this.domain.disabledNavigationBar = false;
         this.queryData = [];
-        this.queryData.dmStatusList = ["WE","WA","WR","REL"];
+        this.queryData.dmStatusList = [ "WE", "WA", "WR", "REL" ];
         this.allOpenStatusSelected = true;
-       // this.toggleBtn = this.vari[0].CLEAR;
+        // this.toggleBtn = this.vari[0].CLEAR;
         var self = this;
         $scope.$on('tip:logout', () => {
             $log.info("gtEscalationQuery tip:logout");
@@ -70,15 +69,15 @@ class gtEscalationQueryController extends gtEscalationController {
         if (this.queryData.dmStatusList) {
             this.domain.queriedData = this.queryData;
             let params = {
-               // dmTypeCode: this.queryData.dmTypeCode ? this.queryData.dmTypeCode : null,
+                // dmTypeCode: this.queryData.dmTypeCode ? this.queryData.dmTypeCode : null,
                 //dmsn: this.queryData.dmsn ? this.queryData.dmsn : 0,
                 //nextEscDate: this.queryData.nextEscDate ? this.queryData.nextEscDate : null,
                 //businessUnit: this.userData.businessUnit,
                 //dmStatusList: this.queryData.dmStatusList,
                 //dmTypeList:[]
-                businessUnit: this.userData.businessUnit,
-                
-            }
+                "businessUnit": this.userData.businessUnit,
+
+            };
             // this.dataService.getGtEscalationResultList(params)
             //     .then(data => {
             //         $log.info('GtEscalationResultList: ', data);
@@ -94,23 +93,21 @@ class gtEscalationQueryController extends gtEscalationController {
             //     });
 
             this.dataService.getGtEscalationResultList(params)
-            .then(data => {
-                $log.info('GtEscalationResultList: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#gtEscalationQueryWarningModal').modal('show');
-                }
-                else {
-                    this.domain.EscalationList = data.data.gtMasterResponseList;
-                    this.domain.selectedEscalation = null;
-                    this.navigateToListTab();
-                }
-            });
-        }else{
+                .then(data => {
+                    $log.info('GtEscalationResultList: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#gtEscalationQueryWarningModal').modal('show');
+                    } else {
+                        this.domain.EscalationList = data.data.gtMasterResponseList;
+                        this.domain.selectedEscalation = null;
+                        this.navigateToListTab();
+                    }
+                });
+        } else {
             this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
             angular.element('#gtEscalationQueryWarningModal').modal('show');
         }
-
     }
 
     navigateToListTab() {
@@ -123,11 +120,11 @@ class gtEscalationQueryController extends gtEscalationController {
         openNonconformanceFindForm(this);
     }
 
-    nonconformanceFindFormGridClickOK(rowData){
+    nonconformanceFindFormGridClickOK(rowData) {
         angular.element('#nonconformanceQuery').modal('hide');
         this.queryData.dmsn = rowData.dmsn;
     }
-    
+
     openDmTypeFindForm() {
         angular.element('#typeQuery').modal('show');
         openDmTypeFindForm(this);
@@ -135,7 +132,7 @@ class gtEscalationQueryController extends gtEscalationController {
 
     dmTypeFindFormGridClickOK (selectedRow) {
         angular.element('#typeQuery').modal('hide');
-        if(selectedRow && selectedRow[0].deptNumber) {
+        if (selectedRow && selectedRow[0].deptNumber) {
             this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNumber;
             this.domain.currentBusinessUnitDetail.deptNumDescription = selectedRow[0].deptName;
             this.currentBusinessUnitDataChanged();
@@ -148,7 +145,7 @@ class gtEscalationQueryController extends gtEscalationController {
 
     dmNumberFindFormGridClickOK (selectedRow) {
         angular.element('#dmNumberQuery').modal('hide');
-        if(selectedRow && selectedRow[0].deptNumber) {
+        if (selectedRow && selectedRow[0].deptNumber) {
             this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNumber;
             this.domain.currentBusinessUnitDetail.deptNumDescription = selectedRow[0].deptName;
             this.currentBusinessUnitDataChanged();
@@ -170,26 +167,19 @@ class gtEscalationQueryController extends gtEscalationController {
         angular.element('#dmNumbersQuery').modal('show');
         openDmNumbersFindForm(this);
     }
-    departmentFindFormGridClickOK(selectedRows) {
-        if (selectedRows != null && selectedRows[0] != null) {
-            this.domain.loginIdQuery.departmentNumber = selectedRows[0].deptNumber;
-        }
-        angular.element('#departmentQuery').modal('hide');
-    }
-    
+
     //Find Form End
 
-    selectAllOpenStatus(){
-        if(!this.allOpenStatusSelected){
-            this.queryData.dmStatusList = ["WE","WA","WR","REL"];
+    selectAllOpenStatus() {
+        if (!this.allOpenStatusSelected) {
+            this.queryData.dmStatusList = [ "WE", "WA", "WR", "REL" ];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
-        }else{
+        } else {
             this.queryData.dmStatusList = "";
             this.toggleBtn = this.vari[0].ALL_OPEN;
             this.allOpenStatusSelected = false;
         }
-
     }
 
     clearQueryData() {

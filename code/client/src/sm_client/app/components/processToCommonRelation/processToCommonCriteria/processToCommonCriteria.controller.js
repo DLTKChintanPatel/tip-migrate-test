@@ -277,23 +277,25 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                         "businessUnit":  this.userData.businessUnit
                     };
                     defer.resolve();
-                    this.processToCommonCriteriaService.getProcessToCommonCriteria( params2 ).then( data2 =>{
-                        $log.info( 'getting full row data' );
-                        let element = this.processToCommonCriteriaGridData.find( function ( item ) {
-                            return item.criteriaCode == data2.criteriaCode;
-                        } );
+                    this.loadProcessCommonCriteriaList();
+                    getGridInstance(this.processToCommonCriteriaGridContainer).refresh();
+                    // this.processToCommonCriteriaService.getProcessToCommonCriteria( params2 ).then( data2 =>{
+                    //     $log.info( 'getting full row data' );
+                    //     let element = this.processToCommonCriteriaGridData.find( function ( item ) {
+                    //         return item.criteriaCode == data2.criteriaCode;
+                    //     } );
 
-                        element.criteriaCode = data2.criteriaCode;
-                        element.description = data2.description;
-                        element.critCodeOrder = data2.critCodeOrder;
-                        element.operationCode = data2.operationCode;
-                        element.revisedBy = data2.revisedBy;
-                        element.dateRevised = data2.dateRevised;
-                        element.originatingBusinessUnit = data2.originatingBusinessUnit;
-                        element.businessUnit = data2.businessUnit;
+                    //     element.criteriaCode = data2.criteriaCode;
+                    //     element.description = data2.description;
+                    //     element.critCodeOrder = data2.critCodeOrder;
+                    //     element.operationCode = data2.operationCode;
+                    //     element.revisedBy = data2.revisedBy;
+                    //     element.dateRevised = data2.dateRevised;
+                    //     element.originatingBusinessUnit = data2.originatingBusinessUnit;
+                    //     element.businessUnit = data2.businessUnit;
 
-                        getGridInstance( this.processToCommonCriteriaGridContainer ).refresh();
-                    } );
+                    //     getGridInstance( this.processToCommonCriteriaGridContainer ).refresh();
+                    // } );
                 }
             } );
         }

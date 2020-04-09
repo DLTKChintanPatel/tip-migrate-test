@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Letter_Setup_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.chLetterType" ng-disabled='!vm.domain.newRecord'
                     ng-change="vm.valueChanged()" maxlength='20'  name="none" autocomplete="off"/>
             </div>
@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].LETTER_SETUP_ORDER}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Letter_Setup_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LETTER_SETUP_ORDER}}</label>
                 <input type="number" class="form-control" ng-model="vm.domain.modifiedRecord.chLetterTypeOrder"
                     ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('chLetterTypeOrder')"/>
             </div>
@@ -23,7 +23,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].CH_BLANK_LINES_IN_HEADER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('In_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_BLANK_LINES_IN_HEADER}}</label>
                     <input type="number" class="form-control" ng-model="vm.domain.modifiedRecord.dfltLinesHeader"
                         ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('dfltLinesHeader')"/>
                 </div>
@@ -32,7 +32,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].CH_BLANK_LINES_IN_FOOTER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('In_Footer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_BLANK_LINES_IN_FOOTER}}</label>
                     <input type="number" class="form-control" ng-model="vm.domain.modifiedRecord.dfltLinesFooter"
                         ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('dfltLinesFooter')"/>
                 </div>

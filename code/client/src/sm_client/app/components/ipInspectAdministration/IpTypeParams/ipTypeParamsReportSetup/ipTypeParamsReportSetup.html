@@ -5,12 +5,12 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_LAYOUT}}">{{vm.vari[0].REPORT_LAYOUT}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="radio"  value="S" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultReportLayout"/><label>{{vm.vari[0].STANDARD_INSPECTION_REPORT}}</label>
+                        <input type="radio"  value="S" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultReportLayout"/><label ng-mouseenter="vm.openHelpInfo('Standard_Inspection_Report', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STANDARD_INSPECTION_REPORT}}</label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="radio" value="A"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultReportLayout"/><label>{{vm.vari[0].ABBREVIATED_SUMMARY_FOR_REPORT}}</label>
+                        <input type="radio" value="A"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultReportLayout"/><label ng-mouseenter="vm.openHelpInfo('Report_Layout', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ABBREVIATED_SUMMARY_FOR_REPORT}}</label>
                     </div>
                 </div>
             </fieldset>
@@ -22,7 +22,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_HEADER}}">{{vm.vari[0].REPORT_HEADER}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-2 col-sm-3 col-xs-4 ">
-                        <label>{{vm.vari[0].SHOW_HEADER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Show_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_HEADER}}</label>
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.addPageHeader"/>
                     </div>
                     <div class="col-md-10 col-sm-9 col-xs-8">
@@ -38,7 +38,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_FOOTER}}">{{vm.vari[0].REPORT_FOOTER}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-2 col-sm-3 col-xs-4">
-                        <label>{{vm.vari[0].SHOW_FOOTER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Show_Footer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_FOOTER}}</label>
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.addPageFooter"/>
                     </div>
                     <div class="col-md-10 col-sm-9 col-xs-8">

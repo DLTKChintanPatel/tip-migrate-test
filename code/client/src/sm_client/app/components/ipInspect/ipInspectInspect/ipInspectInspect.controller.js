@@ -1,4 +1,4 @@
-// LINT_TAG 293A7DD2B0E39130082CB5A664EA2CA8C2970EACA84EA6068A890F51B764F543
+// LINT_TAG DE1C3F67CC7138D61FBF4DC6CD5F0221490C82E57A9B8955225C7F50743B114C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3003,7 +3003,7 @@ class IpInspectInspectController extends IpInspectController {
                     "deviceId":      this.currentCritCodeDeviceId,
                     "testName":      rows[0].critCode,
                     "orderNumber":   this.domain.ipSelectRow.workOrder,
-                    "operationCode": this.domain.ipSelectRow.operationCode,
+                    "operationCode": rows[0].critCode
                 };
                 var index;
                 if (this.customDataMachineFunctioning) {

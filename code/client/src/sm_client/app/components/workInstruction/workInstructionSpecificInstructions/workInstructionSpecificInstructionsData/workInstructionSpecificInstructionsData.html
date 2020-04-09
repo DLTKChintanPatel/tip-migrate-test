@@ -29,7 +29,7 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-12 col-sm-12">
             <button class="btn btn-md btn-primary" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_SEGMENT}}</button>
             <summernote class="form-control input-md" id="summernote" height="450" style="margin-bottom: 0px;" config="vm.summerNoteConfig" ng-model="vm.domain.workInstructions.specificInstructionsHeaderText"></summernote>
             <attachmentbar  settings="vm.specificAttachSettings" save-parent="vm.savespecificAttachments(attachmentGrp)"></attachmentbar>
