@@ -1,4 +1,4 @@
-// LINT_TAG 4F0FC744E74572147A471AF99AA1D0FDF79769678E5857E7FEAAFC9229CE3989
+// LINT_TAG 9080FA861DF2E091852058DB3CBCAD50D57A9CF61E725C480A840E83FB44E276
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -190,6 +190,13 @@ class IpInspectListController extends IpInspectController {
             "mode": 'multiple'
         };
         gridConfig.paginate = false;
+
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 9
+        };
+        gridConfig.height = 510;
+
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
@@ -361,6 +368,20 @@ class IpInspectListController extends IpInspectController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.gridContainer );
         dataGrid.selectRows( [ this.domain.ipSelectRow ], false );
+        if (!this.objectIsEmpty(this.domain.currentIpGridResults)) {
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentIpGridResults.indexOf(this.domain.ipSelectRow));
+        }
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0 && dataGrid) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 }
 

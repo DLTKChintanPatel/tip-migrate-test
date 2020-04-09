@@ -1,4 +1,4 @@
-// LINT_TAG 38A6E1409CAFA1DDCD5FE847859C776EF9D96A011E63B43F5A43105D2E3842EB
+// LINT_TAG 9C1BBF14D7F0CB9B28ADDF7923E32B6BC7A588968E5C6EEDB6A7295BE191191C
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -15,7 +15,7 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService
-
+        this.$timeout = $timeout;
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -78,13 +78,17 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
     reportHeaderChanged(){
         this.domain.selectedListRow.reportHeaderCommentsText = this.reportHeaderCommentsText;
         this.domain.selectedListRow.isHeaderTextRevised = "T";
-        this.dataChanged()
+        this.$timeout(() => {
+            this.dataChanged();
+        }, 0);
     }
 
     reportFooterChanged(){
-        this.domain.selectedListRow.reportFooterCommentsText = this.reportHeaderCommentsText;
+        this.domain.selectedListRow.reportFooterCommentsText = this.reportFooterCommentsText;
         this.domain.selectedListRow.isFooterTextRevised = "T";
-        this.dataChanged()
+        this.$timeout(() => {
+            this.dataChanged();
+        }, 0);
     }
 
     cleanup ( eventType, event ) {

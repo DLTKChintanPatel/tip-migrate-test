@@ -1,4 +1,4 @@
-// LINT_TAG 6651A9768E56DD24742C86E66C0EF78C032BE2F7993BB4309E6BF7A681AB784F
+// LINT_TAG 3DAF1BDE45A9EDC4B6437D44DC57185E11F347FFC01B931202FA81B1E0CAF1CA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -245,6 +245,11 @@ class LinkedNcCreationPromptController {
             //For GT REPAIR
             this.$timeout(() => {
                 this.$state.go('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.$state.current.name, "fromModule": "GT_PROCESS", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+            }, 0);
+        } else if (this.parentModule == 'DM') {
+            //For DM
+            this.$timeout(() => {
+                this.$state.go('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.$state.current.name, "fromModule": "DM", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
             }, 0);
         } else {
             //TODO - Need to handle other module similar to RI

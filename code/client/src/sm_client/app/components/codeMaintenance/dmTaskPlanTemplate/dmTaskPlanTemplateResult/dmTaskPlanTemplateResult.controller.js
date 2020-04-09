@@ -1,4 +1,4 @@
-// LINT_TAG 901330DFDB899148797EC41478C59198CBBE1E453FA0F73E3CAC83CF065112D5
+// LINT_TAG D56F5AA8EA41AAC0CCB641AB58D41784F1D72F94E5134EBABC718F798E4F3572
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -547,6 +547,9 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             row.taskSequence = taskSequence++;
             return row;
         });
+        relationList.forEach(row => {
+            row.dateModified = null;
+        });
         let params = {
             "lowerTemplateList": relationList,
             "isNew":             true,
@@ -740,7 +743,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     loadMemoAndAttachments() {
         if (!this.objectIsEmpty(this.domain.currentSelectedRelation)) {
-            this.loadTaskPlanText(this.domain.currentSelectedRelation.taskPlanMTSN, this.domain.currentSelectedRelation.taskCode);
+            this.loadTaskPlanText(this.domain.currentSelectedRelation.taskPlanMtsn, this.domain.currentSelectedRelation.taskCode);
         }
         this.loadAttachmentSettings();
     }

@@ -2,20 +2,20 @@
     <div class="row">
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}" ng-mouseenter="vm.openHelpInfo('Task_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TASK_CODE}}</label>
                 <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.record.taskCode" 
                 ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || !vm.domain.newRecord" 
                 ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.record.taskDesc" ng-disabled="vm.domain.isScreenReadOnly"
                 ng-change="vm.dataModified()" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group">
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                         <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.userData.businessUnit" readonly name="none" autocomplete="off">
                     </div>
                 </div>
@@ -24,7 +24,7 @@
             <div class="equal-margin form-group">
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.record.whoModified" readonly name="none" autocomplete="off">
                     </div>
                 </div>
@@ -32,7 +32,7 @@
             <div class="equal-margin form-group">
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="text" maxlength="50" class="form-control input-sm" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)" readonly name="none" autocomplete="off">
                     </div>
                 </div>
@@ -67,10 +67,10 @@
     </div>
 
     <fieldset ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" >
-            <label>{{TASK_INSTRUCTIONS}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{TASK_INSTRUCTIONS}}</label>
         <div class="row mt50">
             <div class="col-md-12">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_INSTRUCTIONS}}">{{vm.vari[0].TASK_INSTRUCTIONS}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_INSTRUCTIONS}}" ng-mouseenter="vm.openHelpInfo('Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TASK_INSTRUCTIONS}}</label>
                 <div id="dmTaskCodeMemo" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropup" settings="vm.dmTaskCodeAttachSettings" save-parent="vm.saveTaskCodeAttachments(attachmentGrp)"></attachmentbar>
             </div>

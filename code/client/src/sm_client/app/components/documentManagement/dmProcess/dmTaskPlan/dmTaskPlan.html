@@ -120,7 +120,7 @@
                                 <tipgrid gridcontainer="vm.taskPlanTemplateLowerGridContainer" gridconfig="vm.taskPlanTemplateLowerGridConfig" results="vm.taskPlanTemplateLower"></tipgrid>
                             </div>
                             <div class="col-sm-12">
-                                <textarea id="" class="form-control" rows="5" ng-model="vm.dmTaskTemplateCodeText" readonly ></textarea>
+                                <div contenteditable="false" class="form-control input-md" style="overflow:auto;height:100px" readonly id="taskTemplateText" readonly ng-model="vm.dmTaskTemplateCodeText" rows="4" cols="55"></div>
                                 <attachmentbar class="dropdown" settings="vm.dmTaskTemplateCodeAttachSettings"></attachmentbar>
                             </div>
                         </div>

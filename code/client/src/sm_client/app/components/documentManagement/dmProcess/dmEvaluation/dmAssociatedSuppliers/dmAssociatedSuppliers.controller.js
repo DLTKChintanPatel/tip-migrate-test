@@ -1,4 +1,4 @@
-// LINT_TAG F02E3722D94786E8D7C0589D5653325DEF580B30B5AAAF97EB94678DB6280EA3
+// LINT_TAG CBB263FF98847C25372AC38E1DF6C0D7DBB949065BA4D9AC245653310819B1D
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -9,8 +9,8 @@ import { getGridInstance } from './../../../../grid/grid.controller';
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 
 class DmAssociatedSuppliersController extends dmEvaluationController {
-    constructor(dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
-        super(dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
+    constructor(dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService) {
+        super(dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService);
         this.stateName = $state.current.name;
         this.scope = $scope;
         this.location = $location;
@@ -206,7 +206,6 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         this.domain.findFormLoaded.tipsupplierfindform = true;
         this.timeout(() => {
             //this.selectMultipleRelation=false;
-            this.userData.restrictSupplier = false;
             // if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             angular.element('#supplierQuery').modal('show');
             openSupplierFindForm(this);
@@ -467,7 +466,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                 }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!super.getGoingToState().includes("dmprocess")) {
+                if (!super.getGoingToState().includes("dmprocess") || super.getGoingToState().includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
                 doLogout = false;
@@ -480,16 +479,6 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                 break;
         }
         return doLogout;
-    }
-
-    unlockDocument(cleanup) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn
-        };
-        $log.info('params: ' + params);
-        this.dataService.unlockDocument(params, cleanup);
     }
 
     supplierChanged(supplierCode) {
