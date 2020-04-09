@@ -974,6 +974,34 @@ class TcDetailController extends TraceableConfigurationController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    let params = {
+                                        "partNumber": e.value,
+                                        "businessUnit": self.userData.businessUnit
+                                    };
+                                    self.tcDetailService.getPartData(params).then(data => {
+                                        if (data.message) {
+                                            self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                                            angular.element('#warningMessageTcDetail').modal('show');
+                                            console.log(data.message);
+                                        } else {
+                                            if (data.itemMaster) {
+                                                let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
+                                                let i = dataGrid.getRowIndexByKey(options.key );
+                                                dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
+                                                dataGrid.cellValue( i, "partCriticality", data.itemMaster.partCriticalityCode );
+                                                dataGrid.cellValue( i, "traceByTraceCode", data.itemMaster.traceByTraceCode );
+                                                dataGrid.cellValue( i, "traceByLotCode", data.itemMaster.traceByLotCode );
+                                                dataGrid.cellValue( i, "traceByHeatCode", data.itemMaster.traceByHeatCode );
+                                                dataGrid.cellValue( i, "traceByDateCode", data.itemMaster.traceByDateCode );
+                                                dataGrid.cellValue( i, "traceBySerialNumber", data.itemMaster.traceBySerialNumber );
+                                                dataGrid.cellValue( i, "traceByWorkOrder", data.itemMaster.traceByWorkOrder );
+                                                dataGrid.cellValue( i, "traceByShelfLife", data.itemMaster.traceByShelfLife );
+                                                dataGrid.cellValue( i, "traceByUid", data.itemMaster.traceByUid );
+                                                dataGrid.cellValue( i, "traceByReceiverNumber", data.itemMaster.traceByReceiverNumber );
+                                                dataGrid.cellValue( i, "traceByInventoryItemNumber", data.itemMaster.traceByInventoryItemNumber );
+                                            }
+                                        }
+                                    });
                                 }
                             });
                         if (self.gridCanEdit) {
