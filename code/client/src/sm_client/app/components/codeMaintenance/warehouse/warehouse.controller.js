@@ -1,4 +1,4 @@
-// LINT_TAG 9674C42D450A5D5B36C2953A519A969680A4C1D39BC598F8D21C125BFE472E85
+// LINT_TAG 1410D114439A573D96C186C95A27703B825DD50EA0EB853D1894669F3C239D1E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,17 +40,6 @@ class WarehouseController extends ComponentController {
 
         this.readOnly = this.userData.menuAccessMap.MDfrmWarehouse953.accessType == 'E' ? false : true;
         this.showPartNumberRelation = (this.userData.businessUnitObj.enableWarehouseItemRel == 'T');
-    }
-
-    shouldHideItem(groupName) {
-        const { interfaceType, secInterfaceType } = this.userData.businessUnitObj;
-        const itemInterfaceTypeMap = {
-            "costpointQCInspection": 'DELTEK',
-            "binLocation":           'ORACLE',
-            "locationCodeDIT":       'ORACLE',
-        };
-
-        return !(interfaceType === itemInterfaceTypeMap[groupName] || secInterfaceType === itemInterfaceTypeMap[groupName]);
     }
 
     prevRecord() {

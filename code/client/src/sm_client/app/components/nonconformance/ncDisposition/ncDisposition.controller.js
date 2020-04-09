@@ -1,4 +1,4 @@
-// LINT_TAG E0432D45A9ABAAF2AC63B8FA1FE8CE484132CED4E4E384384165B5E8345DEC51
+// LINT_TAG 761CAFD9ADA933896BBBC2C36735EFC87B13BC009069D6781A6E0A8AE7256249
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -4330,9 +4330,13 @@ class ncDispositionController extends NonconformanceController {
         this.splitQty = null;
     }
 
+    isCurrentRowSerialized(rowData) {
+        return !this.isNullOrEmpty(rowData.serialNumber);
+    }
+
     enableDisableSplitButton(rowData) {
         this.isSplitDisabled = true;
-        if (rowData.quantity > 1) {
+        if (rowData.quantity > 0 && !this.isCurrentRowSerialized(rowData)) {
             this.isSplitDisabled = false;
         }
     }

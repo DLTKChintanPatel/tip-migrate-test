@@ -6,11 +6,11 @@
                 <button class="btn btn-md btn-primary" ng-click="vm.readyForApproval()" ng-disabled="vm.isScreenReadOnly || !vm.critRecord || vm.critRecord.critStatus =='W' || vm.critRecord.critStatus =='A'">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
             </div>
             <div class="col-sm-3">
-                <label >{{ vm.vari[0].DATE_COMPLETED }}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Date_Completed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_COMPLETED }}</label>
                 <input type="text" class="form-control" ng-model="vm.dateCompleted" readonly name="none" autocomplete="off">
             </div>
             <div class="col-sm-3">
-                <label >{{ vm.vari[0].COMPLETED_BY }}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Completed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].COMPLETED_BY }}</label>
                 <input type="text" class="form-control" ng-model="vm.critRecord.completedBy" readonly name="none" autocomplete="off">
             </div>
         </div>
@@ -22,11 +22,11 @@
                 <button class="btn btn-md btn-primary" ng-click="vm.markAsApproved()" ng-disabled="vm.isScreenReadOnly || !vm.critRecord || vm.critRecord.critStatus !='W' ">{{vm.vari[0].MARK_AS_APPROVED}}</button>
             </div>
             <div class="col-sm-3">
-                <label >{{ vm.vari[0].DATE_APPROVED }}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Date_Approved', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_APPROVED }}</label>
                 <input type="text" class="form-control" ng-model="vm.dateApproved" readonly name="none" autocomplete="off">
             </div>
             <div class="col-sm-3">
-                <label >{{ vm.vari[0].APPROVED_BY }}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Approved_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].APPROVED_BY }}</label>
                 <input type="text" class="form-control" ng-model="vm.critRecord.approvedBy" readonly name="none" autocomplete="off">
             </div>
         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG B7A828E4691C463AB12A4B7C2A326E9EC8B13A0A9205AC5D18F7A19E781A4592
+// LINT_TAG 355B96A36C7569ED1471B13213D445505772374A7D470744D88459AC045EF975
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -11,19 +11,32 @@ class GtMasterViewTransactionController extends GTMasterController {
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.gtMasterViewTransactionService = gtMasterViewTransactionService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = gtmasterdomain;
-        if (this.domain.currentSelectedRecord) {
-            this.viewTransactionListGridData = this.domain.viewTransactionListGridData;
-        } else {
-            this.viewTransactionListGridData = [];
-        }
 
         this.gridListContainer = this.enums.GT_ASSET_TRANS_GRID_CONTAINER;
         this.gridListGenericName = this.enums.GT_ASSET_TRANS_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
+
+        $scope.$on('RECORD_CHANGED', () => {
+            this.updateViewTransaction();
+        });
+
+        this.updateViewTransaction();
+    }
+
+    updateViewTransaction () {
+        if (this.domain.currentSelectedRecord) {
+            this.viewTransactionListGridData = this.domain.viewTransactionListGridData.filter(item => item.toolNum == this.domain.currentSelectedRecord.toolNum);
+        } else {
+            this.viewTransactionListGridData = [];
+        }
+        this.timeout(() => {
+            getGridInstance(this.gridListContainer).refresh();
+        }, 0);
     }
 
     getListGridConfigs(self) {

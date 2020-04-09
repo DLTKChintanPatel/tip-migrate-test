@@ -6,7 +6,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div>
-                            <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                            <label ng-mouseenter="vm.openHelpInfo('Activate_Skip_Lot_Control', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                     ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipactive" />
                                 {{vm.vari[0].ACTIVATE_SKIPLOT_CONTROL}}</label>
                         </div>
@@ -18,14 +18,14 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <div>
-                                <label>{{vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Reset_Skip_Lot_Status_values', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON}}</label>
                             </div>
                         </div>
                     </div>
                     <div class="row" style="">
                         <div class="col-md-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                                <label ng-mouseenter="vm.openHelpInfo('RTV_Disposition_Qty', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotReject" />
                                     {{vm.vari[0].RTV_DISPOSITION_QUANTITY}}</label>
                             </div>
@@ -34,7 +34,7 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                                <label ng-mouseenter="vm.openHelpInfo('Scrap_Disposition_Qty', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotScrap" />
                                     {{vm.vari[0].SCRAP_DISPOSITION_QUANTITY}}</label>
                             </div>
@@ -46,7 +46,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div>
-                            <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                            <label ng-mouseenter="vm.openHelpInfo('Reset_Skip_Lot_Status_values', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                     ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotMrb" />
                                 {{vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING}}</label>
                         </div>
@@ -54,7 +54,7 @@
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Date_Last_Cron_Run', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
                         <input type="date" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.skipLotRunDate" ng-change="vm.valueChanged()" />
                     </div>
@@ -62,7 +62,7 @@
 
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.skipLotEmailTo" ng-change="vm.valueChanged()"  name="none" autocomplete="off"/><span ng-hide="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -74,17 +74,17 @@
                     <legend class="scheduler-border">{{vm.vari[0].SKIP_LOT_RELATION}}</legend>
                     <div class="row equal-margin">
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="S"
+                            <label ng-mouseenter="vm.openHelpInfo('Skip_Lot_Relation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="S"
                                     ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="M"
+                            <label ng-mouseenter="vm.openHelpInfo('Skip_Lot_Relation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="M"
                                     ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="B"
+                            <label ng-mouseenter="vm.openHelpInfo('Skip_Lot_Relation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="B"
                                     ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>
                         </div>

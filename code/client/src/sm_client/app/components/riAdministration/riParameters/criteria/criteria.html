@@ -114,13 +114,13 @@
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Display_Order_Commodity_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.commGrpOrd" class="form-control" ng-options="type for type in vm.commGrpOrdOptions" style="width: 15%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Display_Order_Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.pgrpGrpOrd" class="form-control" ng-options="type for type in vm.pgrpGrpOrdOptions" style="width: 15%;"></select>
                     </div>
                 </div>
@@ -139,7 +139,7 @@
                     <legend class="scheduler-border">{{vm.vari[0].CRITERIA_REVIEW_APPROVAL}}</legend>
                     <div class="row" style="">
                         <div class="col-md-12">
-                            <div><label>
+                            <div><label ng-mouseenter="vm.openHelpInfo('Criteria_Review_Approval_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                 <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                     ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqCritApproval" />
                                 {{vm.vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS}}</label>
@@ -148,7 +148,7 @@
                     </div>
                     <div class="row" style="">
                         <div class="col-md-12">
-                            <div><label>
+                            <div><label ng-mouseenter="vm.openHelpInfo('Criteria_Review_Approval_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                 <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.reqCritApproval == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                     ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqApprovalDiff" />
                                 {{vm.vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT}}</label>
@@ -157,7 +157,7 @@
                     </div>
                     <div class="row has-feedback" style="">
                         <div class="col-md-12">
-                            <label>{{vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEWAPPROVE_CRITERIA}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Approval_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEWAPPROVE_CRITERIA}}</label>
                             <div class="input-group add-on">
                                 <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.reqCritApproval == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                     class="form-control" max-length="8" ng-model="vm.domain.currentSelectedRevision.approvalGroup"

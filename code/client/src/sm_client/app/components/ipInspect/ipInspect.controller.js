@@ -1,4 +1,4 @@
-// LINT_TAG 422CAB649BA19196BCF689636580F418EC0A315C1D32825791549D0C7D65F2BA
+// LINT_TAG 94E86BEC2E2870331A19824A043A1A4FA18A37088000E15FA6BB2D999FDBD2CC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1919,6 +1919,7 @@ class IpInspectController extends ComponentController {
     }
 
     openCreateIpModalForStandaloneIP() {
+        this.isInitiating = false;
         this.setDataForNewRecord();
         this.loadHeaderAndLayout();
         this.getSerialNumbersData();

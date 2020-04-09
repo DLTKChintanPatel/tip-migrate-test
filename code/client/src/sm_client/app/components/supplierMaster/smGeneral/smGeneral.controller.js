@@ -1,4 +1,4 @@
-// LINT_TAG 2F6FF058D53D20B1025256C812C81A6F1C9FA4CF14F625238E3BE9C9D5B8B849
+// LINT_TAG 24027AFA55868A7932BA43B01409154993711E3BEFDE798699846BF0A31E7092
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -250,7 +250,7 @@ class SmGeneralController extends SupplierMasterController {
                 "elementType":       "input",
                 "displayLabelID":    "SM_SUPPLIER",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        this.domain.isCreating ? false : true,
                 "isRequired":        true,
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",
@@ -379,6 +379,28 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "supplierLimitedToToolManufacturing",
                 "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":             "mrp_Status",
+                "elementType":    "input",
+                "displayLabelID": "SM_MRP_STATUS",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "smRecord",
+                "bindValue":      "mrp_Status",
+            },
+            {
+                "id":             "supplierStatus",
+                "elementType":    "input",
+                "displayLabelID": "SM_SUPPLIER_STATUS",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "smRecord",
+                "bindValue":      "supplierStatus",
             }
         ];
         this.quantityView = [
@@ -1084,7 +1106,15 @@ class SmGeneralController extends SupplierMasterController {
         $log.info("assignDataTosmRecord");
         this.smRecord.supplier = data.data.vnumber;
         this.smRecord.supplierName = data.data.vname;
-        this.smRecord.mrp_Status = data.data.mrp_Status;
+
+        if (this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' && this.domain.currentSupplier) {
+            this.smRecord.mrp_Status = this.domain.currentSupplier.mrp_Status;
+            this.smRecord.supplierStatus = this.domain.currentSupplier.supplierStatus;
+        } else {
+            this.smRecord.mrp_Status = data.data.vstatus;
+            this.smRecord.supplierStatus = data.data.supplierStatus;
+        }
+
         this.smRecord.parentSupplierID = data.data.parentVNumber;
         this.smRecord.poYearToDate = data.data.poYrToDateAmt;
         this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
@@ -1097,7 +1127,6 @@ class SmGeneralController extends SupplierMasterController {
         this.smRecord.fromHost = data.data.fromHost;
         this.smRecord.vstatus = data.data.vstatus;
         this.smRecord.rstatus = data.data.rstatus;
-        this.smRecord.supplierStatus = data.data.supplierStatus;
         this.smRecord.businessUnit = data.data.businessUnit;
         this.smRecord.isSupplierSubtier = data.data.isVendorSubtier;
 
@@ -1177,6 +1206,7 @@ class SmGeneralController extends SupplierMasterController {
     }
 
     cancelClick() {
+        this.loadUILayout();
         if (this.orignalSmRecord) {
             this.assignDataTosmRecord(this.orignalSmRecord);
         } else if (this.domain.currentSupplierNumber) {

@@ -94,7 +94,7 @@ class DmTaskCodeFindFormController {
         angular.element('#fndDmTaskCoResult').trigger('click');
         this.taskCodeListGridData = [];
         let params = {
-            "dmTaskCode":   this.findForm.dmTaskCode,
+            "taskCode":   this.findForm.dmTaskCode,
             "taskDesc":     this.findForm.taskDesc,
             "rStatus":      "A",
             "businessUnit": this.userData.businessUnit,

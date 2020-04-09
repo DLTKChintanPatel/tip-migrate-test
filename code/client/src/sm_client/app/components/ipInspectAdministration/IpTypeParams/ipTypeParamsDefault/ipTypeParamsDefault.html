@@ -5,7 +5,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].IN_PROCESS_INSPECTION}}">{{vm.vari[0].IN_PROCESS_INSPECTION}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <label>{{vm.vari[0].DEFAULT_INSPECTION_TYPE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Default_Inspection_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_INSPECTION_TYPE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6  ">
                         <select class="form-control" ng-model="vm.domain.selectedListRow.dfltNewInspType" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -15,7 +15,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3 col-xs-6 ">
-                        <label>{{vm.vari[0].COUNTRY_OF_ORIGIN}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Country_of_Origin', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTRY_OF_ORIGIN}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6 ">
                         <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.country" name="none" autocomplete="off"/>

@@ -63,7 +63,16 @@ class ItemMasterIntegration extends ItemMasterController {
         this.itemmasterdomain.deleteDisable = false;
 
         // this.isDataModified = false
-        this.tcmOverConsumptionValidationArray = [ "N", "M", "P" ];
+        this.tcmOverConsumptionValidationArray = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE 
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE 
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
         this.kDefectLimitArray = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
         this.reworkLimitArray = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
         this.dellidingLimitArray = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];

@@ -1,4 +1,4 @@
-// LINT_TAG 61017D94691D62712B42E401A358A26B9D352CB08BA63DA01294AC382694ECAE
+// LINT_TAG E37CB687A7CAD323D7AFF1B950EF68611DE7864A627B08120733F3142A99FABE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -770,7 +770,17 @@ class NcIdentificationController extends NonconformanceController {
             ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             ncRecordParams.serialMaster = this.serialMasterList;
             if (this.serialMasterList && this.serialMasterList.findIndex(item => item.serialNumber) != -1) {
-                ncRecordParams.isSerialized = true;
+                for (let index in this.serialMasterList) {
+                    let snValue = this.serialMasterList[index].serialNumber;
+                    if (snValue) {
+                        snValue = snValue.trim();
+                    }
+
+                    if (snValue && snValue.length > 0) {
+                        ncRecordParams.isSerialized = true;
+                        break;
+                    }
+                }
             }
 
             if (this.dataService.childNcCreating) {
@@ -2466,8 +2476,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     workOrderModified() {
-        if (!this.dataLoading) {
-            this.dataModified();
+        if (!this.dataLoading && !this.getIsStatusViewOnly()) {
             if (this.ncRecord.workOrder) {
                 let params = {
                     "workOrder":    this.ncRecord.workOrder,
@@ -2488,9 +2497,9 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncRecord.ncPn = workOrder.partNumber;
                         setTimeout(() => {
                             this.dataLoading = false;
+                            this.dataModified();
                         }, 600);
                         this.loadPartNumberDetails(workOrder.partNumber);
-                        this.dataModified();
                         this.dataService.changeWorkOrderStatusToWIPIfRel(params).then(response => {
                             if (!response.message) {
                                 if (this.workOrder.workOrderStatus == 'REL') {
@@ -2648,6 +2657,7 @@ class NcIdentificationController extends NonconformanceController {
             "ngClickEventName":        "openWorkOrderFindForm",
             "ngClickEvent2Name":       "openAssociatedWorkOrdersForm",
             "ngBlurEventName":         "workOrderModified",
+            "ngChangeEventName":       "dataModified",
             "maxlength":               50,
             "isAddButtonEnable":       false,
             "isLockIconVisible":       false,
@@ -4055,8 +4065,9 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
         this.traceByLotGridConfig = this.getTraceByLotGridConfig();
-        if (!this.isTraceBySerial) {
-            this.traceByLotGridConfig.columns[0].visible = false;
+        let dataGrid = getGridInstance(this.traceByLotGridContainer);
+        if (dataGrid != null) {
+            dataGrid.columnOption("serialNumber", "visible", this.isTraceBySerial);
         }
     }
 
@@ -6221,6 +6232,7 @@ class NcIdentificationController extends NonconformanceController {
             case "RI":
             case "GT_PROCESS":
             case "GT_REPAIR":
+            case "DM":
                 this.initializeDataToCreateNcFromRI();
                 break;
             default:
@@ -6236,6 +6248,9 @@ class NcIdentificationController extends NonconformanceController {
             case "GT_PROCESS":
             case "GT_REPAIR":
                 this.handleCreatedNcRecordFromGTRepair(this.ncRecord);
+                break;
+            case "DM":
+                this.handleCreatedNcRecordFromRI(this.ncRecord, true);
                 break;
             default:
                 break;
@@ -6264,6 +6279,7 @@ class NcIdentificationController extends NonconformanceController {
             case "RI":
             case "GT_PROCESS":
             case "GT_REPAIR":
+            case "DM":
                 this.setRiDataToNc();
                 break;
             default:
@@ -6295,7 +6311,7 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    handleCreatedNcRecordFromRI(ncRecord) {
+    handleCreatedNcRecordFromRI(ncRecord, isFromDM) {
         let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
         let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
         let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
@@ -6329,12 +6345,16 @@ class NcIdentificationController extends NonconformanceController {
                         }
                         angular.element('#warningMessNcIdent').modal('show');
                     } else {
-                        this.createLinkedNcFromRICallback(ncRecord);
+                        if (!isFromDM) {
+                            this.createLinkedNcFromRICallback(ncRecord);
+                        }
                         // parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
                     }
                 });
         } else {
-            this.createLinkedNcFromRICallback(ncRecord);
+            if (!isFromDM) {
+                this.createLinkedNcFromRICallback(ncRecord);
+            }
             // parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
         }
     }

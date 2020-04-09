@@ -92,7 +92,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
+                        <div class="row" ng-hide="!vm.shouldHideItem('costpointQCInspection')">
                             <div class="col-md-6 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label ng-mouseenter="vm.openHelpInfo('Location_Code_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SCRAP_LOCATION_CODE}}</label>
