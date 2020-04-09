@@ -1,4 +1,4 @@
-// LINT_TAG 99DDB6338548B6F2634CD204725C6B795FC69972A53ADF00A6D4EDF927CD0A25
+// LINT_TAG 8B3C2BC1E2C89CE426FF2AB4501878C37B35787660E12F1A543C366800BA0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,7 +126,7 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
                         gTaskPlanTemplateLower.setTemplateLLSN(gTaskPlanTemplateLowerNext.getNextId());
                     }
                     GTaskCode gTaskCode=null;
-                        gTaskCode = getDMTaskCode(gTaskPlanTemplateLower.getTaskCode());
+                        gTaskCode = getDMTaskCode(gTaskPlanTemplateLower.getTaskCode(), gTaskPlanTemplateLower.getBusinessUnit());
                         if(gTaskCode==null){
                         return false;
                         }else{
@@ -162,11 +162,13 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         return gTaskPlanTemplateUpper;
     }
     
-     public GTaskCode getDMTaskCode(String taskCode) {
+     public GTaskCode getDMTaskCode(String taskCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GTaskCode.class);
         cr.add(Restrictions.eq("taskCode", taskCode));
-        GTaskCode dmTaskCodeRecord = (GTaskCode) cr.uniqueResult();
+         cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+         GTaskCode dmTaskCodeRecord = (GTaskCode) cr.uniqueResult();
         if(isNull(dmTaskCodeRecord)){
             return null;
         }

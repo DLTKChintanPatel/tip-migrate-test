@@ -1,4 +1,4 @@
-// LINT_TAG 4EE581E726163A0B4F0FA4F8D68A5E01259D117892682EB8801A95792CF77797
+// LINT_TAG C22EF8CF0DA8DC1FBF8906747957CE8B662F2CDFA4C599992591B63C428B060D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,8 +58,8 @@ import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
-import com.tiptech.tipqadatamodel.dto.CaResponsePendingResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaResponsePendingResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaSuprecPopDetailDTO;
 import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
@@ -72,28 +72,9 @@ import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationCaDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.text.SimpleDateFormat;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-import java.util.TreeMap;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -106,10 +87,29 @@ import org.hibernate.criterion.LogicalExpression;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
-import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
+import static org.springframework.beans.BeanUtils.copyProperties;
 
 /**
  *
@@ -2641,13 +2641,11 @@ public class CorrectiveActionDAO extends BaseDAO {
         return sb.toString();
     }
     
-    public List<Correct> getCaEscList(CaListEscalationRequestDTO request, List<String> caTypeList) {
+    public List<Correct> getCaEscList(CaListEscalationRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Correct.class);
-        if (!isNullorEmpty(request.getCaType())) {
-            cr.add(Restrictions.eq("caType", request.getCaType()));
-        } else {
-            cr.add(Restrictions.in("caType", caTypeList));
+        if ( request.getSelectedCaType() != null && !request.getSelectedCaType().isEmpty() ) {
+            cr.add(Restrictions.in("caType", request.getSelectedCaType()));
         }
         if (!isNullorEmpty(request.getCanumber())) {
             if (request.getCanumber().contains("%") || request.getCanumber().contains("_")) {
@@ -2869,7 +2867,8 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append("CORRECT.DATE_MODIFIED, \n");
         sql.append("(SELECT COUNT(1) FROM CALINE_CA_CO WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_CA_CO,  \n");
         sql.append("(SELECT COUNT(1) FROM CALINE_D WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_DISCREP,  \n");
-        sql.append("(SELECT COUNT(1) FROM CALINE_CLS WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_CLOSE \n");
+        sql.append("(SELECT COUNT(1) FROM CALINE_CLS WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_CLOSE, \n");
+        sql.append("CORRECT.TYPE_REV\n");
         // handle selection additions here
         for ( SelectDTO s : selects ) {
             sql.append(", \n");
@@ -3014,10 +3013,11 @@ public class CorrectiveActionDAO extends BaseDAO {
             dto.setCntCaCo(((Number)item[52]).longValue());
             dto.setCntDiscrep(((Number)item[53]).longValue());
             dto.setCntClose(((Number)item[54]).longValue());
+            dto.setTypeRev(((Number) item[55]).longValue());
             
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 54;
+                int i = 55;
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();

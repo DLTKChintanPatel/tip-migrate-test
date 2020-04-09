@@ -1,4 +1,4 @@
-// LINT_TAG 2231DA89685A1A1ED9F9F09337D6988BDAEFDB66CB17D7A41A195857B209BB5A
+// LINT_TAG 3225C1307626059F6AC3ED39F84A5566C557CDC1343CCCD800506606BF998610
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -609,9 +609,6 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 inspImplId = agentInfo.getInterfaceOptions().qAToDeltekOptions.defaultPIDForAutoRI;
             } else {
                 inspImplId = hostTrans.getPersonnelId();
-                if(StringHelper.isNullorEmpty(inspImplId)) {
-                    inspImplId = agentInfo.getInterfaceOptions().qAToDeltekOptions.defaultPIDForAutoRI;
-                }
             }
 
             if(StringHelper.isNullorEmpty(inspImplId)) {
@@ -643,7 +640,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
             TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateReceiverOut(receiverOutSoapRequestDTO, hostTrans.getHostOrganization(), agentInfo);
 
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "wsRequest: " + soapResponse.getSoapMethodRequest(), logs);
+            logger.debug("InterfaceTIipQaToDeltekService.processSingleReceiverOutHostTrans wsRequest: " + soapResponse.getSoapMethodRequest());
+            //agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "wsRequest: " + soapResponse.getSoapMethodRequest(), logs);
 
             switch(soapResponse.getSeverity()) {
                 case WARNING:

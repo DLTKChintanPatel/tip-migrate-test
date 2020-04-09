@@ -1,4 +1,4 @@
-// LINT_TAG 251E943F3F37A9E0ADDDA9C098F206A2660AF1251E8620473D0A4500A4957837
+// LINT_TAG D1EEF208631305F23A24EAC1DF39B4CCC3B88A37B9301EF2857429A1E4865BBD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -59,7 +59,6 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
@@ -67,6 +66,7 @@ import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CloneOperationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateUpdatePlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
@@ -145,6 +145,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
@@ -782,7 +783,7 @@ public class ManufacturingPlanService {
         for ( GRouteOperationSteps step : steps ) {
             if (!toDeleteSteps.contains(step)) {
                 GRouteOperationSteps newstep = new GRouteOperationSteps();
-                PropertyHelper.copyProperties(step, newstep);
+                copyProperties(step, newstep);
                 newstep.setGRouteOperationStepsPk(0);
                 newstep.setRouteRev(newRouteRev);
                 gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(newstep, true);
@@ -815,7 +816,7 @@ public class ManufacturingPlanService {
             newOperationList.add(newop);
             
             GRouteOperationSteps newstep = new GRouteOperationSteps();
-            PropertyHelper.copyProperties(addstep, newstep);
+            copyProperties(addstep, newstep);
             newstep.setGRouteOperationStepsPk(0);
             newstep.setRouteCode(routeCode.getRouteCode());
             newstep.setRouteNumber(routeCode.getRouteNumber());
@@ -837,7 +838,7 @@ public class ManufacturingPlanService {
         gRouteCodeDAO.saveOrUpdateRouteCode(routeCode, false);
         
         GRouteCode newRouteCode = new GRouteCode();
-        PropertyHelper.copyProperties(routeCode, newRouteCode);
+        copyProperties(routeCode, newRouteCode);
         newRouteCode.setGRouteCodePk(0);
         newRouteCode.setRStatus("A");
         newRouteCode.setRouteRev(newRouteRev);
@@ -1011,16 +1012,18 @@ public class ManufacturingPlanService {
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
                 routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
         
-        //updateing custom data element relation that were moved to approved
-        if(specificInstResponse != null 
+        //updating custom data element relation that were moved to approved
+        if(specificInstResponse != null && instructionListRelation != null
                 && specificInstResponse.getSpecificInstructionList() != null
                 && specificInstResponse.getSpecificInstructionList().size() > 0) {
             List<SnSpecInstructions> specInstructionsForPlan = specificInstResponse.getSpecificInstructionList();
             for(SnSpecInstructions specInstRecord : specInstructionsForPlan) {
-                //update datasegments
-                SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(instructionListRelation.get(specInstRecord.getSpecInstSn()), specInstRecord.getBusinessUnit(), null);
-                if(newInst != null){
-                    updateSnInstructionsDataSegments(newInst, specInstRecord);
+                if(instructionListRelation.containsKey(specInstRecord.getSpecInstSn())) {
+                    //update datasegments
+                    SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(instructionListRelation.get(specInstRecord.getSpecInstSn()), specInstRecord.getBusinessUnit(), null);
+                    if (newInst != null) {
+                        updateSnInstructionsDataSegments(newInst, specInstRecord);
+                    }
                 }
             }
         }
@@ -1112,19 +1115,19 @@ public class ManufacturingPlanService {
             GManufacturingChangeRecord manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
 
             //For Routing
-            PropertyHelper.copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
+            copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
             manufacturingChangeRecordToSave.setChangeEvent("R");
             saveObjectList.add(manufacturingChangeRecordToSave);
 
             //For Specific Instruction
             manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
-            PropertyHelper.copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
+            copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
             manufacturingChangeRecordToSave.setChangeEvent("S");
             saveObjectList.add(manufacturingChangeRecordToSave);
 
             //For Operation Code
             manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
-            PropertyHelper.copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
+            copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
             manufacturingChangeRecordToSave.setChangeEvent("O");
             saveObjectList.add(manufacturingChangeRecordToSave);
             
@@ -1185,7 +1188,7 @@ public class ManufacturingPlanService {
                         itemMasterExt = new GItemMasterExt();
                         GItemMaster itemMaster = itemDAO.getItemMaster(manufacturinPlan.getPartNumber(), businessUnitList);
                         if(itemMaster != null) {
-                            PropertyHelper.copyProperties(itemMaster, itemMasterExt);
+                            copyProperties(itemMaster, itemMasterExt);
                         }
                     }
                     if(!isNullorEmpty(request.getPlanningApprovalType()) || isNullorEmpty(itemMasterExt.getManufacturingPlanRequired()) || itemMasterExt.getManufacturingPlanRequired().equals("F") || isNullorEmpty(itemMasterExt.getPlanningApprovalType())) {
@@ -1205,19 +1208,19 @@ public class ManufacturingPlanService {
                     GManufacturingChangeRecord manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
                     
                     //For Routing
-                    PropertyHelper.copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
+                    copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
                     manufacturingChangeRecordToSave.setChangeEvent("R");
                     additionalObjectsToSave.add(manufacturingChangeRecordToSave);
                     
                     //For Specific Instruction
                     manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
-                    PropertyHelper.copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
+                    copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
                     manufacturingChangeRecordToSave.setChangeEvent("S");
                     additionalObjectsToSave.add(manufacturingChangeRecordToSave);
                     
                     //For Operation Code
                     manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
-                    PropertyHelper.copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
+                    copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
                     manufacturingChangeRecordToSave.setChangeEvent("O");
                     additionalObjectsToSave.add(manufacturingChangeRecordToSave);
                     
@@ -1891,7 +1894,7 @@ public class ManufacturingPlanService {
 
                 if(increment) {
                     GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
-                    PropertyHelper.copyProperties(workOrder, gWorkOrdersAudit);
+                    copyProperties(workOrder, gWorkOrdersAudit);
                     objectsToSaveOrUpdate.add(gWorkOrdersAudit);
                 }
 
@@ -2223,6 +2226,97 @@ public class ManufacturingPlanService {
 
         return response;
     }
+
+    public BaseDTO cancelPlanApproval(CancelPlanApprovalRequestDTO request) throws Throwable {
+        BaseDTO response = new UpdateReadyForApprovalStatusResponseDTO();
+
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+
+            tx = session.beginTransaction();
+            tx.setTimeout(3000);
+
+            try {
+
+                GManufacturingChangeRecord changeRecord = null;
+
+                GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null, session);
+                plan.setPlanApprovalStatus("NEW");
+                plan.setDateModified(null);
+                plan.setWhoModified("");
+                plan.setAuditRevision(plan.getAuditRevision() + 1);
+                session.saveOrUpdate(plan);
+                GManufacturingPlanAudit planAudit = new GManufacturingPlanAudit();
+                copyProperties(plan, planAudit);
+                session.save(planAudit);
+
+                manufacturingPlanDAO.cancelGRouteCode(request.getPlanNumber(),
+                        request.getPlanRevision(),
+                        request.getBusinessUnit(),
+                        userInfo.getLoginId(),
+                        session);
+
+                changeRecord = updateChangeEventForAll(request.getPlanNumber(),
+                        request.getPlanRevision(),
+                        businessUnitList,
+                        "R", "NEW");
+                if (!isNull(changeRecord)) {
+                    session.update(changeRecord);
+                }
+
+                manufacturingPlanDAO.cancelGOperation(request.getPlanNumber(),
+                        request.getPlanRevision(),
+                        request.getBusinessUnit(),
+                        userInfo.getLoginId(),
+                        session);
+
+                changeRecord = updateChangeEventForAll(request.getPlanNumber(),
+                        request.getPlanRevision(),
+                        businessUnitList,
+                        "O", "NEW");
+                if (!isNull(changeRecord)) {
+                    session.update(changeRecord);
+                }
+
+                if(!isNull(request.getSpecInstSn()) && request.getSpecInstSn() > 0) {
+                    manufacturingPlanDAO.cancelGInstruction(request.getSpecInstSn(),
+                            request.getBusinessUnit(),
+                            userInfo.getLoginId(),
+                            session);
+
+                    changeRecord = updateChangeEventForAll(request.getPlanNumber(),
+                            request.getPlanRevision(),
+                            businessUnitList,
+                            "S", "NEW");
+                    if (!isNull(changeRecord)) {
+                        session.update(changeRecord);
+                    }
+                }
+
+//                manufacturingPlanDAO.cancelGWorkOrders(
+//                        request.getPlanNumber(),
+//                        request.getPlanRevision(),
+//                        request.getBusinessUnit(),
+//                        request.getgPlanningApprovalType(),
+//                        userInfo.getLoginId(),
+//                        businessUnitList,
+//                        session);
+
+
+                manufacturingPlanDAO.deletePlanApprs(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit(), session);
+
+                tx.commit();
+            } catch (Exception e) {
+                if (tx != null) {
+                    tx.rollback();
+                }
+            }
+        }
+
+        return response;
+    }
+
     public SavePlanApprovalCommentsRequestDTO getMfgPlanByNumberAndRevision(MfgPlanApplyRoutingStepsRequestDTO request){
         SavePlanApprovalCommentsRequestDTO response = new SavePlanApprovalCommentsRequestDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -2701,7 +2795,7 @@ public class ManufacturingPlanService {
         JRBeanCollectionDataSource routeDataSource = null;
         GRouteCode routeCode = routeCodeDetails.getgRouteCode();
         if(routeCode != null) {
-            PropertyHelper.copyProperties(routeCode, routeData);
+            copyProperties(routeCode, routeData);
             routeData.convertRouteTypeKeyToValue();
             routeData.setRoutingStep(new JRBeanCollectionDataSource(getRouteOperationStepsDetailsForRoute(routeCode)));
             fillManufacturingPlanGenericApprovalData(routeData, request, routeCode, attachmentList);

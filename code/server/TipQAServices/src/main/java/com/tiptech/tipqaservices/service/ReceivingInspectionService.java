@@ -1,4 +1,4 @@
-// LINT_TAG 5C9FBCE5F4187647639AFB52749256DB52A191FB2784B87BE01F411A45E7DD41
+// LINT_TAG 201D5FD0AD2D5758383DBC88DE43B4D59A95365C8CA668B238E027A952D74D22
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -228,6 +228,7 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.util.Strings;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -1878,7 +1879,7 @@ public class ReceivingInspectionService {
     private List<String> getSerialList(List<RiTransact> inList) {
         List<String> result = new ArrayList<>();
         for(RiTransact item : inList) {
-            if(result.contains(item.getBeginningSn())) {
+            if(Strings.isBlank(item.getBeginningSn()) || result.contains(item.getBeginningSn())) {
                 continue;
             }
             result.add(item.getBeginningSn());
@@ -2694,6 +2695,14 @@ public class ReceivingInspectionService {
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);
             resultPair.setMessage("PASS_FAIL_QTY_GREATER_THAN_LOT_QTY");
+            addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
+        }
+
+        if(passCnt < 0 || failCnt < 0) {
+            validationType = ValidationType.Validation;
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful(false);
+            resultPair.setMessage("PASS_FAIL_QTY_CANNOT_BE_NEGATIVE");
             addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
         }
 
@@ -4201,20 +4210,26 @@ public class ReceivingInspectionService {
             }
         }
 
-        if(!"T".equals(riRecord.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn()) && !req.getTransactList().isEmpty() && (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
+        if(!"T".equals(riRecord.getReinspect()) &&
+                !"N".equals(riSetup.getCheckDupPnSn()) &&
+                !req.getTransactList().isEmpty() &&
+                (buList != null && !buList.isEmpty()) &&
+                (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
             List<String> serialNumbers = getSerialList(req.getTransactList());
-            List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
-            if(!curList.isEmpty()) {
-                resultPair = new ResultAndMessage();
-                resultPair.setIsSuccessful(false);
-                if("M".equals(riSetup.getCheckDupPnSn())) {
-                    resultPair.setMessage("DUP_SN_FOR_INSPECT_WARN");
-                    addThisFailure(fails, resultPair, ValidationType.Lookup, "serialNum", warningsAccepted);
-                } else {
-                    resultPair.setMessage("DUP_SN_FOR_INSPECT");
-                    addThisFailure(fails, resultPair, ValidationType.Validation, "serialNum", warningsAccepted);
-                }
+            if(serialNumbers != null && !serialNumbers.isEmpty()) {
+                List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+                if (!curList.isEmpty()) {
+                    resultPair = new ResultAndMessage();
+                    resultPair.setIsSuccessful(false);
+                    if ("M".equals(riSetup.getCheckDupPnSn())) {
+                        resultPair.setMessage("DUP_SN_FOR_INSPECT_WARN");
+                        addThisFailure(fails, resultPair, ValidationType.Lookup, "serialNum", warningsAccepted);
+                    } else {
+                        resultPair.setMessage("DUP_SN_FOR_INSPECT");
+                        addThisFailure(fails, resultPair, ValidationType.Validation, "serialNum", warningsAccepted);
+                    }
 //                return response;
+                }
             }
         }
 
