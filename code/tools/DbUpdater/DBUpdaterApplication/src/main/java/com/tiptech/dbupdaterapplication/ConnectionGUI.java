@@ -105,19 +105,23 @@ public class ConnectionGUI extends JFrame {
 
         hostName = new JTextField();
         hostName.setBounds(xAxis,125,width,height);
+        hostName.setToolTipText(databaseType.getSelectedIndex() == 0 ? Settings.InputFieldPlaceHolders.CONNECTION_URL_ORACLE.getValue() :
+                Settings.InputFieldPlaceHolders.CONNECTION_URL_MSSQL.getValue());
         connectionPanel.add(hostName);
 
         databaseName = new JTextField();
         databaseName.setBounds(xAxis,155,width,height);
+        databaseName.setToolTipText(Settings.InputFieldPlaceHolders.DATABASE_NAME.getValue());
         connectionPanel.add(databaseName);
 
         dbaUsername = new JTextField();
         dbaUsername.setBounds(xAxis,185,width,height);
+        dbaUsername.setToolTipText(Settings.InputFieldPlaceHolders.DATABASE_USERNAME.getValue());
         connectionPanel.add(dbaUsername);
 
         dbaPasswordField = new JPasswordField();
         dbaPasswordField.setBounds(xAxis,215,width,height);
-        dbaPasswordField.setEchoChar('●');
+        dbaPasswordField.setToolTipText(Settings.InputFieldPlaceHolders.DATABASE_PASSWORD.getValue());
         connectionPanel.add(dbaPasswordField);
 
         testConnection = new JButton("Test Connection");
@@ -168,24 +172,21 @@ public class ConnectionGUI extends JFrame {
                 }
             }
         });
-        
-        // When database type changes the placeholder for connection URL changes
+
         databaseType.addItemListener(new ItemListener() {
             @Override
             public void itemStateChanged(ItemEvent e) {
                 clearForm();
                 if (databaseType.getSelectedIndex() == 0) {
-                    hostNamePh.setPlaceHolderText(Settings.InputFieldPlaceHolders.CONNECTION_URL_ORACLE.getValue());
+                    hostName.setToolTipText(Settings.InputFieldPlaceHolders.CONNECTION_URL_ORACLE.getValue());
                 } else {
-                    hostNamePh.setPlaceHolderText(Settings.InputFieldPlaceHolders.CONNECTION_URL_MSSQL.getValue());
+                    hostName.setToolTipText(Settings.InputFieldPlaceHolders.CONNECTION_URL_MSSQL.getValue());
                 }
-                hostNamePh.updatePlaceHolderOnFocusLost(hostNamePh.getjTextField(), hostNamePh.getPlaceHolderText(), 0);
             }
         });
 
         addLabels(connectionPanel);
         changeLabels();
-        addPlaceholders();
         return connectionPanel;
     }
 
@@ -202,13 +203,19 @@ public class ConnectionGUI extends JFrame {
             databaseName.setEditable(isNewDatabase);
             databaseNameLabel.setEnabled(isNewDatabase);
             if(isNewDatabase) {
-                databaseNameLabel.setText("Schema Name");
+                databaseNameLabel.setText("Create Schema");
             } else {
                 dbaUsernameLabel.setText("Schema Name/Username");
             }
+            databaseName.setToolTipText(Settings.InputFieldPlaceHolders.SCHEMA_NAME.getValue());
         } else {
             databaseName.setEditable(true);
-            databaseNameLabel.setText("Database Name");
+            if (isNewDatabase) {
+                databaseNameLabel.setText("Create Database");
+            } else {
+                databaseNameLabel.setText("Database Name");
+            }
+            databaseName.setToolTipText(Settings.InputFieldPlaceHolders.DATABASE_NAME.getValue());
             dbaUsernameLabel.setText("Username");
             databaseNameLabel.setEnabled(true);
         }
