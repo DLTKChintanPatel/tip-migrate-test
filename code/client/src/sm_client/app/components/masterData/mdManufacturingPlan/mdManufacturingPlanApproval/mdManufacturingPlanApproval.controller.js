@@ -1,4 +1,4 @@
-// LINT_TAG 9574E02FBAC6129381E1A71DFCA863A64FAC18B553F5B3524425116CB39D52A5
+// LINT_TAG D8396EA2DAE2071AAAB8A7DA9EC891ED2B7E6ECB4D6B838BDF198A2225DE7918
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -326,6 +326,28 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         });
     }
 
+    cancelPlanApproval () {
+        let message = this.getVariMessage('DO_YOU_WISH_TO_CANCEL_PLAN_APPROVAL');
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let params = {
+                    "specInstSn":            this.specInstSn,
+                    "planNumber":            this.planNumber,
+                    "businessUnit":          this.businessUnit,
+                    "planRevision":          this.planRevision,
+                    "gPlanningApprovalType": this.planningApprovalType
+                };
+                this.mdManufacturingPlanApprovalService.cancelPlanApproval(params).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.refreshParentData();
+                    }
+                });
+            }
+        });
+    }
+
     addRequirement() {
         this.addApprovalGrp = true;
         openPersonApprovalGroupModal(this, "CA_APPROVALS_NO_DEFAULT");
@@ -606,6 +628,14 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         } else {
             this.dateCompleted = '';
             this.whoModified = '';
+            return false;
+        }
+    }
+
+    isCancelPlanApprovalDisabled() {
+        if ((this.sfeSetup && this.sfeSetup.alwAssocMfgPlan != 'T') || this.isViewOnly() || this.planApprovalStatus != 'WAITING' ) {
+            return true;
+        } else {
             return false;
         }
     }

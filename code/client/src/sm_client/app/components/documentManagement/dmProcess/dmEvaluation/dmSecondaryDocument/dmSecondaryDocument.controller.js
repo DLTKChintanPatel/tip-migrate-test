@@ -1,12 +1,12 @@
-// LINT_TAG 4507900A5BD081C3737283DF1CB25B77DE802AAED64AD145461FA3F45FE2F4
+// LINT_TAG 58BFC2A7823C65CBA38BA628DB487967A35A1B8A173221857EF6DA815624A1B8
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 
 class dmSecondaryDocumentController extends dmEvaluationController {
-    constructor(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
-        super(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
+    constructor(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService) {
+        super(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService);
         // super.activate();
         this.stateName = $state.current.name;
         this.dataService = dataService;
@@ -333,7 +333,7 @@ class dmSecondaryDocumentController extends dmEvaluationController {
                 }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!super.getGoingToState().includes("dmprocess")) {
+                if (!super.getGoingToState().includes("dmprocess") || super.getGoingToState().includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
                 doLogout = false;
@@ -346,16 +346,6 @@ class dmSecondaryDocumentController extends dmEvaluationController {
                 break;
         }
         return doLogout;
-    }
-
-    unlockDocument(cleanup) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn
-        };
-        $log.info('params: ' + params);
-        this.dataService.unlockDocument(params, cleanup);
     }
 }
 

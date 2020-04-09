@@ -1,7 +1,7 @@
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].CH_NUMBER}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('CH_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_NUMBER}}</label>
             <input type="text" class="form-control" ng-model="vm.record.chnumber" readonly name="none" autocomplete="off"/>
         </div>
     </div>
@@ -13,13 +13,13 @@
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
             <input type="date" class="form-control" ng-model="vm.record.nextEscDateObject" ng-disabled='vm.domain.isScreenReadOnly || vm.record.chStatus == "CLS" || vm.record.chStatus == "VD"' ng-change="vm.dataModified()"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].LAST_ESCALATION_ID}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Last_Escalation_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_ESCALATION_ID}}</label>
             <input type="text" class="form-control" ng-model="vm.record.lastEscLoginid" readonly name="none" autocomplete="off"/>
         </div>
     </div>

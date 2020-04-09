@@ -12,10 +12,12 @@ import workInstructionSpecificInstructionsDataService from './workInstructionSpe
 import DataSegmentFindForm  from './../../../common/dataSegmentFindForm/dataSegmentFindForm';
 
 import 'angular-ui-sortable';
+import 'angular-summernote';
 
 let workInstructionSpecificInstructionsData = angular.module('workinstructionspecificinstructionsData', [
     'ui.router',
     'ui.bootstrap',
+    'summernote',
     DataSegmentFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

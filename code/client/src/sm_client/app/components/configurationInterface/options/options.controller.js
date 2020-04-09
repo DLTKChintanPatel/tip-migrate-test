@@ -1,4 +1,4 @@
-// LINT_TAG 5001AD98F5675DA9DF7474349AC887EF5F89BA3650425467A1C94F7668538B25
+// LINT_TAG 5742FCB4E01503358B0C691F1D934AEDEF3A6E923D25B96F0098688DD28DB0BB
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -168,7 +168,7 @@ class optionsController extends configurationInterface {
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {
             "agentStatusPk":    this.queryData.agentStatusPk,
-            "businessUnit":     this.userData.businessUnit,
+            "businessUnit":     this.domain.originalGridDataFromInterface.businessUnit,
             "interfaceOptions": agentOptionsString,
             "updateSchedule":   false,
             "updateOptions":    true
@@ -212,7 +212,7 @@ class optionsController extends configurationInterface {
             "oraPurchaseSupplierOnly": this.currentBuRecord.oraPurchaseSupplierOnly,
             "oraDeleteSupplier":       this.currentBuRecord.oraDeleteSupplier,
             "currentBusinessUnit":     this.currentBuRecord.businessUnit,
-            "businessUnit":            this.userData.businessUnit
+            "businessUnit":            this.domain.originalGridDataFromInterface.businessUnit
         };
         return this.dataService.saveAgentsInfo(params)
             .then(result => result.data)

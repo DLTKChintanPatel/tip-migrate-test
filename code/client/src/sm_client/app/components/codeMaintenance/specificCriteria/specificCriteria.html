@@ -36,37 +36,37 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
-            <label>{{ vm.vari[0].OPERATION_CODE}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].OPERATION_CODE}}</label>
             <input type="text" id="operationCode" ng-model="vm.domain.headerData.operationCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="operationCode" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
-            <label>{{ vm.vari[0].STEP_ORDER}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].STEP_ORDER}}</label>
             <input type="number" ng-model="vm.domain.headerData.stepOrder" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
         </div>
         <div class="col-md-3 col-sm-3">
-            <label>{{ vm.vari[0].SUB_STEP_ORDER}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUB_STEP_ORDER}}</label>
             <input type="number" ng-model="vm.domain.headerData.stepOrderSub" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
-            <label>{{ vm.vari[0].CUSTOMER}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CUSTOMER}}</label>
             <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable || vm.userData.restrictCustomer" capitalize="true" name="none" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
-            <label>{{ vm.vari[0].PART_NUMBER}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER}}</label>
             <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="partNumber" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
-            <label>{{ vm.vari[0].PART_REVISION}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_REVISION}}</label>
             <input type="text" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.ipSetup.ignorePartRev =='T' || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
-            <label>{{ vm.vari[0].PROCESS_CODE}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Process_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PROCESS_CODE}}</label>
             <input id="processCode" type="text" ng-model="vm.domain.headerData.processCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="processCode" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
-            <label>{{ vm.vari[0].CRITERIA_STATUS}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Criteria_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CRITERIA_STATUS}}</label>
             <input type="text" ng-model="vm.domain.headerData.critStatus" class="form-control" ng-disabled="true" name="none" autocomplete="off">
         </div>
     </div>
@@ -188,7 +188,7 @@
                     </br>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].OPERATION_CODE }}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
@@ -199,13 +199,13 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].STEP_ORDER}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
                             <input type="number" class="form-control input-sm " ng-model="vm.copyWizQuery.stepOrder" />
                         </div>
                         <div class="col-sm-2">
-                            <label >{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUB_STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
                             <input type="number" class="form-control input-sm " ng-model="vm.copyWizQuery.stepOrderSub" />
@@ -213,7 +213,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].PART_NUMBER}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
@@ -224,7 +224,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].PART_REVISION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-6">
                             <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partRevision" capitalize="true" name="none" autocomplete="off"/>
@@ -232,7 +232,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].PROCESS_CODE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Process_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCESS_CODE}}</label>
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
@@ -282,7 +282,7 @@
                     </br>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].OPERATION_CODE }}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
@@ -293,13 +293,13 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].STEP_ORDER}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
                             <input type="number" class="form-control input-sm " ng-model="vm.newHeaderObj.stepOrder" />
                         </div>
                         <div class="col-sm-2">
-                            <label >{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUB_STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
                             <input type="number" class="form-control input-sm " ng-model="vm.newHeaderObj.stepOrderSub" />
@@ -307,7 +307,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].PART_NUMBER}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
@@ -318,7 +318,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].PART_REVISION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-6">
                             <input type="text" class="form-control input-sm uppercase" ng-disabled="vm.domain.ipSetup.ignorePartRev =='T'" ng-model="vm.newHeaderObj.partRevision"  capitalize="true"  name="none" autocomplete="off"/>
@@ -326,7 +326,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].PROCESS_CODE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Process_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCESS_CODE}}</label>
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">

@@ -1,4 +1,4 @@
-// LINT_TAG 37715905F83D3464BABE27A5AF020F30CEE276D8CD5C034C8EED96836FFA0B62
+// LINT_TAG 9D1723771C5357BCEB8FDCE0784F9DD5737C6C0FDD415C9AD69DE35D148427B7
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -14,8 +14,8 @@ import {
 import { openCaTaskPlanTemplateFindForm } from '../../../../common/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.controller';
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 class DmAssociatedCustomersController extends dmEvaluationController {
-    constructor(dmAssociatedCustomersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
-        super(dmAssociatedCustomersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
+    constructor(dmAssociatedCustomersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService) {
+        super(dmAssociatedCustomersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService);
         this.stateName = $state.current.name;
         this.scope = $scope;
         this.location = $location;
@@ -549,7 +549,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                 }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!super.getGoingToState().includes("dmprocess")) {
+                if (!super.getGoingToState().includes("dmprocess") || super.getGoingToState().includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
                 doLogout = false;
@@ -562,16 +562,6 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                 break;
         }
         return doLogout;
-    }
-
-    unlockDocument(cleanup) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn
-        };
-        $log.info('params: ' + params);
-        this.dataService.unlockDocument(params, cleanup);
     }
 }
 

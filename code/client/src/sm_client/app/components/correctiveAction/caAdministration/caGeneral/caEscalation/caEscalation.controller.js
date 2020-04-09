@@ -1,4 +1,4 @@
-// LINT_TAG F78DCF24A99BA5293BCF4C02B37A8C1AA7D4481DB4379282EA4B1B72E4B512D2
+// LINT_TAG F3E36BB3A42BBCF83A6FDA7362364C9E6F5A55639BA35B7B18C4C164189E4D45
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19,13 +19,13 @@ class CaEscalationController extends ComponentController {
             this.domain.screenIsViewOnly = true;
         }
     }
-    saveEscalationData(){
+    saveEscalationData() {
         this.Scope.$broadcast('SAVE_ESCALATION_DATA');
     }
-    rowCancelChanges(){
+    rowCancelChanges() {
         this.Scope.$broadcast('CANCEL_ESCALATION_UPDATE');
     }
-    
+
     getCurrentDate() {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
@@ -57,7 +57,6 @@ class CaEscalationController extends ComponentController {
             this.Scope.$broadcast('CA_CHANGED');
             //this.getContractData(this.domain.selectedEscalation)
         }
-
     }
 
     firstRecord() {
@@ -67,7 +66,6 @@ class CaEscalationController extends ComponentController {
             this.Scope.$broadcast('CA_CHANGED');
             // this.getContractData(this.domain.selectedEscalation)
         }
-
     }
 
     lastRecord() {

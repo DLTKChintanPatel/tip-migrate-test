@@ -43,6 +43,8 @@
                         </div>
 
                         <div class="pull-right">
+                            <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedDmsn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedDmsn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
                             <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                             <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -244,7 +246,7 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-8 col-md-8">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].DOCUMENT_REVISION
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}" ng-mouseenter="vm.openHelpInfo('Document_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DOCUMENT_REVISION
                             }}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
@@ -297,7 +299,7 @@
                     <div class="col-sm-4">
                         <div class="row">
                             <div class="col-sm-3" style="padding-right: 0px">
-                                <label>{{ vm.vari[0].DM_TYPE}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('DM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DM_TYPE}}</label>
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
                                 <input type="text" ng-model="vm.createDm.dmTypeCode" class="form-control" ng-disabled="true"
@@ -306,7 +308,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-3" style="padding-right: 0px">
-                                <label>{{ vm.vari[0].DESCRIPTION}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DESCRIPTION}}</label>
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
                                 <input type="text" ng-model="vm.createDm.type.typeDesc" class="form-control"
@@ -315,7 +317,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-3" style="padding-right: 0px">
-                                <label>{{ vm.vari[0].AUTHOR}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].AUTHOR}}</label>
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
                                 <input type="text" ng-model="vm.createDm.docAuthor" class="form-control" ng-change="vm.createMultipleModified()"
