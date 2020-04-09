@@ -1,4 +1,4 @@
-// LINT_TAG B7CF6ABFB876F7E2316DA011FF814DD6FC828FD84BCD061959721482EF1D0B47
+// LINT_TAG 47D3A55B6CAEE166B4E1E7FF6678EE29C08711FBC813DDD5BB123D4CAF3630
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,6 +87,7 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -98,6 +99,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.LogicalExpression;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projection;
@@ -3137,7 +3139,11 @@ public class NonconformanceDAO extends BaseDAO {
     public List<Nonconform> getNonconformList(List<Long> ncsn, String businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Nonconform.class);
-        cr.add(Restrictions.in("ncsn", ncsn));
+        Disjunction disjunction = Restrictions.disjunction();
+        for (List<?> chunkList: ListUtils.partition(ncsn, 1000)) {
+            disjunction.add(Restrictions.in("ncsn", chunkList));
+        }
+        cr.add(disjunction);
         cr.add(Restrictions.not(Restrictions.in("ncStatus", "VD")));
         cr.add(Restrictions.eq("businessUnit", businessUnits));
         List<Nonconform> ncList = cr.list();
