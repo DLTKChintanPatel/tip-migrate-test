@@ -931,7 +931,11 @@ class TcDetailController extends TraceableConfigurationController {
                         e.row.data.shelfLifeExpiration = keyValuePair['EXPIR'];
                     }
                 }
-                superOnValueChanged(args);
+                if ( e.dataField == "llQuantity" ) {
+                    e.row.data.totalQuantity =  args.value * self.domain.tcSelectedRow.ulQuantity;
+                    self.gridValueChanged('totalQuantity',  e.row.data.totalQuantity);
+                }
+              superOnValueChanged(args);
             };
         };
         gridConfig.onEditingStart = (e) => {
@@ -1182,6 +1186,13 @@ class TcDetailController extends TraceableConfigurationController {
             getToolBarConfig( e, this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.gridConfigList, this.vari[0] );
         };
         return gridConfig;
+    }
+
+    
+    gridValueChanged(field, value) {
+        if (this.currentLowerRecord) {
+            this.currentLowerRecord[field] = value;
+        }
     }
 
     removeRowConfirm ( key ) {
