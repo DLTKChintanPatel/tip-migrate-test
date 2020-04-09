@@ -1,4 +1,4 @@
-// LINT_TAG BB437CB76103F36C276FA9E62D21C4379C5B05EB23FCE086BA3F5C472B261C25
+// LINT_TAG C1BD85FDD44D5CAC9275FAA7D69ED43E2E80195AB8333BE8275640B439C41B9C
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -230,7 +230,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
         || (self.domain.workInstructions.queryType == 'workOrder'
         && (record.workOrder == header.workOrder))
-        && (self.domain.workInstructions.selectedOperationStep && (self.domain.workInstructions.selectedOperationStep.operationStatus != 'C' && self.domain.canEditCurrentOperationStep)
+        && (self.domain.workInstructions.selectedOperationStep && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'W' && self.domain.canEditCurrentOperationStep)
         && (self.domain.workInstructions.selectedWo && (self.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || self.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         );
     }
