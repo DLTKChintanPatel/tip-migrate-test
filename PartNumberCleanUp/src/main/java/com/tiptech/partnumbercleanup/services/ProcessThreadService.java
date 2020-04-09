@@ -1,16 +1,16 @@
-package com.tiptech.partnumbercleanup;
+package com.tiptech.partnumbercleanup.services;
 
 import com.jfoenix.controls.JFXTextField;
 import com.tiptech.partnumbercleanup.uielements.RingProgressIndicator;
 import javafx.application.Platform;
 
 
-public class ProcessThread extends Thread{
+public class ProcessThreadService extends Thread{
     RingProgressIndicator ringProgressIndicator;
     int progress;
     JFXTextField currentAction;
 
-    public ProcessThread(RingProgressIndicator ringProgressIndicator, JFXTextField currentAction) {
+    public ProcessThreadService(RingProgressIndicator ringProgressIndicator, JFXTextField currentAction) {
         this.ringProgressIndicator = ringProgressIndicator;
         this.currentAction = currentAction;
         this.progress = 0;

@@ -6,6 +6,8 @@ import com.jfoenix.controls.JFXTextField;
 import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import com.tiptech.partnumbercleanup.services.ProcessThreadService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -74,7 +76,7 @@ public class MainWindowController implements Initializable {
         ringProgressIndicator.setInnerCircleRadius(300);
 //        ringProgressIndicator.makeIndeterminate();
         progressStackPane.getChildren().add(ringProgressIndicator);
-        ProcessThread processThread = new ProcessThread(ringProgressIndicator, currentAction);
+        ProcessThreadService processThread = new ProcessThreadService(ringProgressIndicator, currentAction);
         processThread.start();
     }
 
