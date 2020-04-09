@@ -1,4 +1,4 @@
-// LINT_TAG 2AC19973412CC0B9E98AD670A3300D1831CFB65843010A00DD9F1F083C1E020C
+// LINT_TAG 34470EC44D4A04807C0A137673EA965AFF677B7FE9079B2606AA0A8E1B235804
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -187,9 +187,21 @@ class IpTypeParamsController extends ComponentController {
 
                 if ( params.isUpdating ) {
                     this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] = data.data.ipTypeRecord;
+
+                    let rowIndex = -1;
+                    for (let i = 0; i < this.domain.ipTypeParamsGridData.length; ++i) {
+                        if (this.domain.ipTypeParamsGridData[i].typeCode == data.data.ipTypeRecord.typeCode) {
+                            rowIndex = i;
+                            break;
+                        }
+                    }
+                    if (rowIndex > -1) {
+                        this.domain.ipTypeParamsGridData[rowIndex] = data.data.ipTypeRecord;
+                    }
                 } else if (params.isCreating) {
                     this.domain.ipTypeParamsGridData.push( data.data.ipTypeRecord );
-                    this.domain.currentIpTypeParamsRecordIndex = this.domain.ipTypeParamsGridData.length - 1;
+                    this.domain.currentGridResults.push(data.data.ipTypeRecord);
+                    this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.length - 1;
                 } else if (params.isDeleting) {
                     // if ( this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 ) {
                     //     let rowIndex = this.domain.ipTypeParamsGridData.indexOf( this.domain.selectedListRow );
@@ -201,6 +213,12 @@ class IpTypeParamsController extends ComponentController {
                         let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
                         if ( rowIndex > -1 ) {
                             this.domain.currentGridResults.splice( rowIndex, 1 );
+                        }
+                    }
+                    if (this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0) {
+                        let rowIndex = this.domain.ipTypeParamsGridData.indexOf(this.domain.selectedListRow);
+                        if (rowIndex > -1) {
+                            this.domain.ipTypeParamsGridData.splice(rowIndex, 1);
                         }
                     }
                     this.domain.selectedListRow = null;
