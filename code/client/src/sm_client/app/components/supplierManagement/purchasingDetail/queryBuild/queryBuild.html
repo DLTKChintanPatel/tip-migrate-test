@@ -5,7 +5,7 @@
             <div class="col-sm-6">
             </div>
             <div class="col-sm-6">
-                <label>
+                <label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                     <input type="checkbox" id="activeStatus"  ng-model="vm.purchaseData.activeStatus">
                     {{vm.vari[0].ACTIVE_STATUS}}
                 </label>
@@ -17,7 +17,7 @@
             <div class="col-sm-12 col-md-6">
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="poNumberSearch" style="float:right">{{vm.vari[0].PO_NUMBER}}</label>
+                        <label for="poNumberSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="text" class="form-control input-sm" id="poNumberSearch" ng-model="vm.purchaseData.poNumberSearch" capitalize="true" name="poNumberSearch" autocomplete="off">
@@ -25,7 +25,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="releaseNumSearch" style="float:right">{{vm.vari[0].RELEASE_NUMBER}}</label>
+                        <label for="releaseNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Release_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RELEASE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="number" step="1" class="form-control input-sm" id="releaseNumSearch" ng-model="vm.purchaseData.releaseNumSearch">
@@ -33,7 +33,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="poLineNumSearch" style="float:right">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                        <label for="poLineNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="number" step="1" class="form-control input-sm" id="poLineNumSearch" ng-model="vm.purchaseData.poLineNumSearch">
@@ -49,7 +49,7 @@
                 </div> -->
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="partNumSearch" style="float:right">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label for="partNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
@@ -62,7 +62,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="altPartNumSearch" style="float:right">{{vm.vari[0].ALT_PART_NUMBER}}</label>
+                        <label for="altPartNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Alternate_Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALT_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="text" class="form-control input-sm" id="altPartNumSearch" ng-model="vm.purchaseData.altPartNumSearch" capitalize="true" name="altPartNumSearch" autocomplete="off">
@@ -70,7 +70,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="mfgPartNumSearch" style="float:right">{{vm.vari[0].MFG_PART_NUMBER}}</label>
+                        <label for="mfgPartNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Mfg_Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MFG_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="text" class="form-control input-sm" id="mfgPartNumSearch" ng-model="vm.purchaseData.mfgPartNumSearch" capitalize="true" name="mfgPartNumSearch" autocomplete="off">
@@ -78,7 +78,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="supplierPartNumSearch" style="float:right">{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
+                        <label for="supplierPartNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Supplier_Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="text" class="form-control input-sm" id="supplierPartNumSearch" ng-model="vm.purchaseData.supplierPartNumSearch" capitalize="true" name="supplierPartNumSearch" autocomplete="off">
@@ -86,7 +86,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="supplierSearch" style="float:right">{{vm.vari[0].SUPPLIER}}</label>
+                        <label for="supplierSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
@@ -99,7 +99,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="siteCodeSearch" style="float:right">{{vm.vari[0].SITE_CODE}}</label>
+                        <label for="siteCodeSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
                         <select class="form-control input-sm" ng-model="vm.purchaseData.siteCodeSearch" ng-disabled="vm.userData.restrictSupplier" ng-options="item for item in vm.siteCodeArray" id="siteCodeSearch"></select>
@@ -107,7 +107,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="partFamily" style="float:right">{{vm.vari[0].PART_FAMILY}}</label>
+                        <label for="partFamily" style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Family', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_FAMILY}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
@@ -120,7 +120,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="partCriticalityCode" style="float:right">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
+                        <label for="partCriticalityCode" style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Criticality', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
@@ -133,7 +133,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="commodityCode" style="float:right">{{vm.vari[0].COMMODITY_CODE}}</label>
+                        <label for="commodityCode" style="float:right" ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
@@ -148,7 +148,7 @@
             <div class="col-sm-12 col-md-6">
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="partGroup" style="float:right">{{vm.vari[0].PART_GROUP}}</label>
+                        <label for="partGroup" style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_GROUP}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
@@ -161,7 +161,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="routeCode" style="float:right">{{vm.vari[0].ROUTE_CODE}}</label>
+                        <label for="routeCode" style="float:right" ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
                         <select class="form-control input-sm" id="routeCode" ng-model="vm.purchaseData.routeCode" ng-options="x for x in vm.queryBuildService.routeCodeList"></select>
@@ -169,7 +169,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="contractHeader" style="float:right">{{vm.vari[0].CONTRACT_HEADER}}</label>
+                        <label for="contractHeader" style="float:right" ng-mouseenter="vm.openHelpInfo('Contract_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT_HEADER}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="text" class="form-control input-sm" id="contractHeader" ng-model="vm.purchaseData.contractHeader" capitalize="true" name="contractHeader" autocomplete="off">
@@ -185,7 +185,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="priorityRating" style="float:right">{{vm.vari[0].PRIORITY_RATING}}</label>
+                        <label for="priorityRating" style="float:right" ng-mouseenter="vm.openHelpInfo('Priority_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY_RATING}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="text" class="form-control input-sm" id="priorityRating" ng-model="vm.purchaseData.priorityRating" capitalize="true" name="priorityRating" autocomplete="off">
@@ -193,7 +193,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="planningStatus" style="float:right">{{vm.vari[0].PLANNING_STATUS}}</label>
+                        <label for="planningStatus" style="float:right" ng-mouseenter="vm.openHelpInfo('Planning_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PLANNING_STATUS}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="text" class="form-control input-sm" id="planningStatus" ng-model="vm.purchaseData.planningStatus" name="planningStatus" autocomplete="off">
@@ -201,7 +201,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="dateScheduled" style="float:right">{{vm.vari[0].DATE_SCHEDULED}}</label>
+                        <label for="dateScheduled" style="float:right" ng-mouseenter="vm.openHelpInfo('Date_Scheduled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_SCHEDULED}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="date" class="form-control input-sm" id="dateScheduled" ng-model="vm.purchaseData.dateScheduled">
@@ -209,7 +209,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label ng-attr-title="vm.vari[0].PO_LINE_STATUS" class="wrap-lablel" style="float:right">{{vm.vari[0].PO_LINE_STATUS}}</label>
+                        <label ng-attr-title="vm.vari[0].PO_LINE_STATUS" class="wrap-lablel" style="float:right" ng-mouseenter="vm.openHelpInfo('PO_Line_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_STATUS}}</label>
                     </div>
                     <div class="col-sm-7">
                         <select type="text" class="form-control input-sm" id="poLineStatus" ng-options="key as value for (key, value) in vm.poLineStatus" ng-model="vm.purchaseData.poLineStatus"></select>
@@ -217,7 +217,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="dateOriginallyPromised" style="float:right">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
+                        <label for="dateOriginallyPromised" style="float:right" ng-mouseenter="vm.openHelpInfo('Date_Originally_Promised', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="date" class="form-control input-sm" id="dateOriginallyPromised" ng-model="vm.purchaseData.dateOriginallyPromised">
@@ -225,7 +225,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label ng-attr-title="{{vm.vari[0].PURCHASE_TYPE}}" class="wrap-lablel" style="float:right">{{vm.vari[0].PURCHASE_TYPE}}</label>
+                        <label ng-attr-title="{{vm.vari[0].PURCHASE_TYPE}}" class="wrap-lablel" style="float:right" ng-mouseenter="vm.openHelpInfo('Purchase_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PURCHASE_TYPE}}</label>
                     </div>
                     <div class="col-sm-7">
                         <select type="text" class="form-control input-sm" id="purchaseType" ng-options="key as value for (key, value) in vm.purchaseType" ng-model="vm.purchaseData.purchaseType"></select>
@@ -233,7 +233,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="dateProcessed" style="float:right">{{vm.vari[0].DATE_PROCESSED}}</label>
+                        <label for="dateProcessed" style="float:right" ng-mouseenter="vm.openHelpInfo('Date_Processed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_PROCESSED}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="date" class="form-control input-sm" id="dateProcessed" ng-model="vm.purchaseData.dateProcessed">
@@ -241,7 +241,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="dateMrpNeeded" style="float:right">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
+                        <label for="dateMrpNeeded" style="float:right" ng-mouseenter="vm.openHelpInfo('Date_MRP_Needs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="date" class="form-control input-sm" id="dateMrpNeeded" ng-model="vm.purchaseData.dateMrpNeeded">
@@ -257,7 +257,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="{{vm.vari[0].INSPECTION_REQUIRED}}" style="float:right">{{vm.vari[0].INSPECTION_REQUIRED}}</label>
+                        <label for="{{vm.vari[0].INSPECTION_REQUIRED}}" style="float:right" ng-mouseenter="vm.openHelpInfo('Inspection_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTION_REQUIRED}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div id="inspectionRequired" 

@@ -1,4 +1,4 @@
-// LINT_TAG 51E51C887AE5D3D3778733524C351C38C686316E7DE9361C7981C3F1C815F7F
+// LINT_TAG 2BD05E3FCA9EEF8E8D014DD43754FECA10A12BE2C51495B6B5AF1222B4AC2406
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -34,6 +34,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     thisScope.hasAttachments = false;
     thisScope.holdDmDocumentOpen = false;
     thisScope.isCameraAvailable = window.location.protocol == 'https:' || window.location.hostname == 'localhost' || window.location.hostname == '127.0.0.1';
+    thisScope.dataService = dataService;
     $scope.vari = dataService.returnLanguage();
     $scope.dataService = dataService;
     if (dataService.getUser()) {
@@ -181,13 +182,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         attachmentUploadDTO.docViewed = "F";
         attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
 
-        //var jsonData = JSON.stringify(attachmentUploadDTO);
-        var jsonData = angular.toJson( attachmentUploadDTO );
-
-        var url = API_BASE_URL + "updateAttachment";
-
-        $http.put( url, jsonData )
-            .then( function ( response ) {
+        thisScope.dataService.updateAttachmentWithMultipart(attachmentUploadDTO.attachmentFile, attachmentUploadDTO) // using dataService to enable the loading screen
+            .then(response => {
                 if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
                     thisScope.attachments = $filter( 'filter' )( thisScope.attachments,
                         { "filename": '!' + attachmentUploadDTO.filename } );
@@ -208,7 +204,36 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
                     showModal( modalSettings );
                 }
-            }, function ( response ) { } );
+            });
+
+        //var jsonData = JSON.stringify(attachmentUploadDTO);
+        // var jsonData = angular.toJson( attachmentUploadDTO );
+
+        // var url = API_BASE_URL + "updateAttachment";
+
+        // $http.put( url, jsonData )
+        //     .then( function ( response ) {
+        //         if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
+        //             thisScope.attachments = $filter( 'filter' )( thisScope.attachments,
+        //                 { "filename": '!' + attachmentUploadDTO.filename } );
+
+        //             attachmentUploadDTO.atSn = response.data.atSn;
+        //             attachmentUploadDTO.atRev = response.data.atRev;
+        //             thisScope.attachments.push( Object.assign({}, attachmentUploadDTO) );
+        //             thisScope.settings.attachmentGrp = response.data.attachmentGrp;
+        //             thisScope.attachments.forEach( function ( element, index, array ) {
+        //                 element.attachmentGrp = response.data.attachmentGrp;
+        //             }, this );
+        //             // $scope.response = response.data;
+        //             thisScope.saveParent( { "attachmentGrp": response.data.attachmentGrp } );
+        //         } else {
+        //             var modalSettings = getDefaultModalSettings();
+        //             modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
+        //             modalSettings.modalMessage = response.data.message;
+
+        //             showModal( modalSettings );
+        //         }
+        //     }, function ( response ) { } );
     };
 
     var linkUrl = function (params) {
@@ -264,49 +289,52 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         // }
 
         var item = fileRef ? fileRef : fileData; // item is a file
-        var BYTES_PER_CHUNK = 1000 * 1024;
-        var start = 0;
-        var temp_end = start + BYTES_PER_CHUNK;
-        var end = parseInt(item.size);
-        if (temp_end > end) {
-            temp_end = end;
-        }
-        var content = ''; // to be filled by the content of the file
-        var uploading_file = item;
-        var uploadDefer = $.Deferred();
+        // var BYTES_PER_CHUNK = 1000 * 1024;
+        // var start = 0;
+        // var temp_end = start + BYTES_PER_CHUNK;
+        // var end = parseInt(item.size);
+        // if (temp_end > end) {
+        //     temp_end = end;
+        // }
+        // var content = ''; // to be filled by the content of the file
+        // var uploading_file = item;
+        // var uploadDefer = $.Deferred();
 
-        var upload = function (start, end, temp_end, content, uploading_file, defer) {
-            var BYTES_PER_CHUNK = 1000 * 1024;
-            if (start < end) {
-                var chunk = uploading_file.slice(start, temp_end);
-                var reader = new FileReader();
-                reader.readAsArrayBuffer(chunk);
-                reader.onload = function(e) {
-                    if (e.target.readyState == 2) {
-                        var bytes = new Uint8Array( e.target.result );
-                        var len = bytes.byteLength;
-                        for ( var i = 0; i < len; i++ ) {
-                            content += String.fromCharCode( bytes[i] );
-                        }
-                        start = temp_end;
-                        temp_end = start + BYTES_PER_CHUNK;
-                        if (temp_end > end) {
-                            temp_end = end;
-                        }
-                        upload(start, end, temp_end, content, uploading_file, defer);
-                    }
-                };
-            } else {
-                uploading_file = null;
-                defer.resolve(content);
-            }
-            return defer.promise();
-        };
+        // var upload = function (start, end, temp_end, content, uploading_file, defer) {
+        //     var BYTES_PER_CHUNK = 1000 * 1024;
+        //     if (start < end) {
+        //         var chunk = uploading_file.slice(start, temp_end);
+        //         var reader = new FileReader();
+        //         reader.readAsArrayBuffer(chunk);
+        //         reader.onload = function(e) {
+        //             if (e.target.readyState == 2) {
+        //                 var bytes = new Uint8Array( e.target.result );
+        //                 var len = bytes.byteLength;
+        //                 for ( var i = 0; i < len; i++ ) {
+        //                     content += String.fromCharCode( bytes[i] );
+        //                 }
+        //                 start = temp_end;
+        //                 temp_end = start + BYTES_PER_CHUNK;
+        //                 if (temp_end > end) {
+        //                     temp_end = end;
+        //                 }
+        //                 upload(start, end, temp_end, content, uploading_file, defer);
+        //             }
+        //         };
+        //     } else {
+        //         uploading_file = null;
+        //         defer.resolve(content);
+        //     }
+        //     return defer.promise();
+        // };
 
-        upload(start, end, temp_end, content, uploading_file, uploadDefer).then(content => {
-            attachmentUploadDTO.attachment = window.btoa( content );
-            uploadFile();
-        });
+        // upload(start, end, temp_end, content, uploading_file, uploadDefer).then(content => {
+        //     attachmentUploadDTO.attachment = window.btoa( content );
+        //     uploadFile();
+        // });
+        attachmentUploadDTO.attachment = undefined;
+        attachmentUploadDTO.attachmentFile = item;
+        uploadFile();
     };
 
     thisScope.$watch( function ( scope ) {

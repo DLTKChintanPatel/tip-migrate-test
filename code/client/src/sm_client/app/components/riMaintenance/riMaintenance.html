@@ -278,7 +278,7 @@
                 </div>
                 <div class="col-md-12">
                     <input type="radio" value="S" ng-model="vm.createInspOrigin" id="sourceInspectionType">
-                    <label for="sourceInspectionType">{{vm.vari[0].SOURCE_INSPECTION}}</label>
+                    <label for="sourceInspectionType" ng-mouseenter="vm.openHelpInfo('Source_Inspection', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SOURCE_INSPECTION}}</label>
                 </div>
             </div>
             <div class="modal-footer">
@@ -315,7 +315,7 @@
                     <div class="col-xs-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <label>{{ vm.vari[0].CLAUSE_ID_NOTES }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Clause_ID_Notes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CLAUSE_ID_NOTES }}</label>
                                 <div id="clauseIdNotesContainer" dx-html-editor="vm.getEditorConfigClauseNote()"></div>
                             </div>
                         </div>

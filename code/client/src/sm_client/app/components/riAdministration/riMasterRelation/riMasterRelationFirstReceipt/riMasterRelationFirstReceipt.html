@@ -3,7 +3,7 @@
         <div class="col-md-8 col-sm-9">
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-6">
-                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING}}">{{vm.vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING}}</label>
+                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING}}" ng-mouseenter="vm.openHelpInfo('Record_used_in_First_Receipt', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING}}</label>
                 </div>
                 <div class="col-md-1 col-sm-6">
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.useAsFirstRcpt" ng-change="vm.dataModified()" ng-disabled="vm.isRiMasterViewOnly()">
@@ -11,7 +11,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-6">
-                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_OF_FIRST_RECEIPT}}</label>
+                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_First_Receipt', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_FIRST_RECEIPT}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
                     <input type="date" class="form-control" ng-model="vm.domain.selectedListRow.firstDate" ng-change="vm.dataModified()"  ng-disabled="vm.isRiMasterViewOnly()">
@@ -19,7 +19,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-6">
-                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT}}">{{vm.vari[0].MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT}}</label>
+                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT}}" ng-mouseenter="vm.openHelpInfo('Mark_Inspection_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT}}</label>
                 </div>
                 <div class="col-md-1 col-sm-6">
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.forceFOnNextR" ng-change="vm.dataModified()"  ng-disabled="vm.isRiMasterViewOnly()">
@@ -37,7 +37,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
                     </div>
                     <div class="col-md-4 col-sm-6">
                         <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.frstRcptRev" ng-disabled="true">
@@ -48,7 +48,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6">
                         <input type="text" class="form-control" ng-model="vm.frstRcptDateMod" ng-disabled="true" name="none" autocomplete="off">
@@ -56,7 +56,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6">
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.frstRcptWhoMod" ng-disabled="true" name="none" autocomplete="off">
@@ -92,13 +92,13 @@
             <div class="modal-body" >
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.partNumber" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-2">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{ vm.vari[0].MANUFACTURER }}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}" ng-mouseenter="vm.openHelpInfo('Manufacturer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].MANUFACTURER }}</label>
                     </div>
                     <div class="col-md-3 col-sm-4">
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.manufacturer" readonly name="none" autocomplete="off">
@@ -106,13 +106,13 @@
                 </div>
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.partRevision" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{ vm.vari[0].SUPPLIER }}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUPPLIER }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.supplier" readonly name="none" autocomplete="off">
@@ -120,13 +120,13 @@
                 </div>
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.siteCode" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].REVISION}}">{{ vm.vari[0].REVISION }}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISION }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly>
@@ -140,7 +140,7 @@
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.rstatus" readonly name="none" autocomplete="off"> 
                     </div>
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{ vm.vari[0].ASSIGNED_TO }}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}" ng-mouseenter="vm.openHelpInfo('Assigned_To', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ASSIGNED_TO }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.frstRcptWhoMod" readonly name="none" autocomplete="off">

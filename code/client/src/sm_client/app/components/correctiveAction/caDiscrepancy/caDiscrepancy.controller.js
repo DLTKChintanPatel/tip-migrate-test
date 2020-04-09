@@ -1,4 +1,4 @@
-// LINT_TAG 127D77C0C3DF1189D1A4798A1C5AA49F9C346E8C53F9C5BEB22A32B344A6CCD0
+// LINT_TAG E7A134B3F8BB7C2AC99E935B71AD783EF38BA27B03A42A3B95C477CCA93052A0
 
 'use strict';
 import $log from 'hlog';
@@ -819,6 +819,14 @@ class caDiscrepancyController extends CorrectiveActionController {
                 $('#descriptionText').attr('contenteditable', !this.lookUpUIElementById["descriptionText"].isReadOnly);
                 $('#containmentText').attr('contenteditable', !this.lookUpUIElementById["containmentText"].isReadOnly);
             });
+        }
+        if (this.isFromCaUIConfig) {
+            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaType416)) {
+                if (!super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAfrmCaType416)) {
+                    this.lookUpUIElementById["eraImplemented"].isReadOnly = true;
+                    this.lookUpUIElementById["containImplemented"].isReadOnly = true;
+                }
+            }
         }
         this.setElementState( "eraText", "F", "O", "F" );
         this.setElementState( "riskAssessmentText", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F" );
@@ -1890,8 +1898,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                     this.standardTextGridData = data.standardTexts;
                     let params1 = {
                         "standardText": {
-                            "businessUnit": this.userData.businessUnit,
-                            "RStatus":      'A'
+                            "appliesToCaDiscrepancy": 'T',
+                            "businessUnit":           this.userData.businessUnit,
+                            "RStatus":                'A'
                         },
                         "businessUnit": this.userData.businessUnit,
                         "rStatus":      'A'

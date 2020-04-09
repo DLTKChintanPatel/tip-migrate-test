@@ -1,4 +1,4 @@
-// LINT_TAG DBDB4CE9DFA992DD53B1864895FA37F2CA4D8EAFD41E1CC80ED567B3576BD484
+// LINT_TAG ACE973714650A9E8DE1E9E788653F662D77682C5D7E7BC1F81C0753912B25733
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -498,6 +498,50 @@ class DataService {
         //return the promise
         return promise;
     */
+    }
+
+    uploadFileMultipart(api, file, additionalFormAttributes, fileAttributeName, hideLoadPanel) {
+        const url = this.API_BASE_URL + api;
+        this.updateLoggedInUsers("ServiceCall");
+
+        let ms = new Date().getTime();
+        $log.info('DataService::uploadFileMultipart Url and parameters: ', [ url ]);
+
+        this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
+        fileAttributeName = fileAttributeName ? fileAttributeName : "file";
+        let formData = new FormData();
+        let ignoredFields = [ fileAttributeName ];
+        if (file) { // only send file when file exist, otherwise sending null will give exception
+            formData.append(fileAttributeName, file);
+        }
+
+        if (additionalFormAttributes &&  Object.keys(additionalFormAttributes).length) {
+            for (let key in additionalFormAttributes) {
+                if (ignoredFields.indexOf(key) == -1) {
+                    formData.append(key, additionalFormAttributes[key]);
+                }
+            }
+        }
+
+        return HTTP.get(this)({
+            "url":     this.API_BASE_URL + api,
+            "headers": { "Content-Type": undefined },
+            "data":    formData,
+            "method":  "POST"
+        }).then(data => {
+            $log.info('DataService::uploadFileMultipart Url and ms: ', [ url, new Date().getTime() - ms ]);
+            this.updateReponses(hideLoadPanel);
+            return data;
+        }, response => {
+            $log.error('Server Request Error: ', response);
+            $log.info('response: ', response.statusText);
+            if (response.status == 401 || response.statusText == 'Unauthorized') {
+                $('#loggedoutMessage').modal('show'); //Modal will redirect user to home.html
+            }
+            this.updateReponses(hideLoadPanel);
+            return Q.get(this).reject(response);
+        });
     }
 
     //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
@@ -2263,6 +2307,10 @@ class DataService {
 
     updateNcSubscriptionRelation(params) {
         return this.doPut('subscription/updateNcSubscriptionRelation', params);
+    }
+
+    workOrderPlanApprovalUpdate(params) {
+        return this.doPut('workOrderPlanApprovalUpdate', params);
     }
 
     saveNcSubscriptionRelation(params) {
@@ -7291,8 +7339,12 @@ class DataService {
         return this.doPut('interface/testDbConnection', params);
     }
 
-    testSoapConnection(params) {
-        return this.doPut('interface/testSoapConnection', params);
+    testSoapMethod(params) {
+        return this.doPut('interface/testSoapMethod', params);
+    }
+
+    fetchSoapMethodXml() {
+        return this.doPut('interface/fetchSoapMethodXml');
     }
 
     getAgentServers() {
@@ -8028,6 +8080,10 @@ class DataService {
         return this.doPut("gd/readyForApproval", params);
     }
 
+    cancelPlanApproval(params) {
+        return this.doPut("gd/cancelPlanApproval", params);
+    }
+
     sortPlanApprovals(params) {
         return this.doPut("gd/sortPlanApprovals", params);
     }
@@ -8560,6 +8616,17 @@ class DataService {
 
     getAllGtPwadminList(params) {
         return this.doPut('/getAllGtPwadminList', params);
+    }
+
+    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P') {
+        return this.uploadFileMultipart('/dm/uploadDmDocument', file, { documentStoredAs });
+    }
+
+    updateAttachmentWithMultipart(file, additionalAttributes) {
+        if (!additionalAttributes.attachmentGrp) {
+            additionalAttributes.attachmentGrp = 0;
+        }
+        return this.uploadFileMultipart('/updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
     }
 
     static factory($q, $http, restService) {

@@ -377,14 +377,14 @@
                 <br> 
                 <div class="row form-inline">
                     <div class="col-sm-12">
-                        <label for="txtDefectQty">{{vm.vari[0].DEFECT_QUANTITY}}</label>
+                        <label for="txtDefectQty" ng-mouseenter="vm.openHelpInfo('Defect_Qty', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_QUANTITY}}</label>
                         <input type="number" id="txtDefectQty" min="0" ng-model="vm.defectQty">
                     </div>
                 </div>  
                 <br>  
                 <div class="row form-inline">
                     <div class="col-sm-12">
-                        <label for="defectCode">{{vm.vari[0].DEFECT_CODE}}</label>
+                        <label for="defectCode" ng-mouseenter="vm.openHelpInfo('Defect_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_CODE}}</label>
                         <select id="defectCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.defectCode.required}" ng-model="vm.defectCode.defectCodes" ng-change="vm.updateDefectCodeFromSelect()"  ng-attr-title="{{vm.validations.defectCode.tooltip}}"> 
                             <option ng-repeat="option in vm.defectCodes" value="{{option.defectCodes}}" title="{{option.defLongDesc}}">{{option.defectCodes}}</option>
                         </select>
@@ -429,7 +429,7 @@
                 <br>
                 <div class="row form-inline">
                     <div class="col-sm-12">
-                        <label for="taskCodeSelect">{{vm.vari[0].TASK_CODE}}</label>
+                        <label for="taskCodeSelect" ng-mouseenter="vm.openHelpInfo('Task_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TASK_CODE}}</label>
                         <select id="taskCodeSelect" class="form-control input-sm" ng-class="{'required-field': vm.validations.taskCode.required}" ng-model="vm.taskCode" ng-attr-title="{{vm.validations.taskCode.tooltip}}"> 
                             <option value="A">{{vm.vari[0].ACTION_ONLY}}</option>
                             <option value="I">{{vm.vari[0].INSPECTION_ONLY}}</option>

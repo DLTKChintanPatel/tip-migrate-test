@@ -1,4 +1,4 @@
-// LINT_TAG F8F35AB9FD3649DA719FD74B1FBC3D7790C2EF85978FD669667D41A64B2A1781
+// LINT_TAG 82BD0895C849A6C40F676FDB2A0A842C9188CFA14DE5615731F08E5764F0811A
 
 'use strict';
 import $log from 'hlog';
@@ -145,8 +145,19 @@ class ItemMasterController extends ComponentController {
         this.itemMasterScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
-    activateRecord() {
-        this.deleteData(true);
+    activateRecord(confirmed) {
+        if (confirmed) {
+            this.deleteData(true);
+        } else {
+            let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+            warningMessage = warningMessage.replace("%1%", this.vari[0].PART_NUMBER);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.activateRecord(true);
+                    }
+                });
+        }
     }
 
     deleteRecord() {
@@ -320,7 +331,7 @@ class ItemMasterController extends ComponentController {
                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER" );
             });
         }
-        
+
         return error;
     }
 
@@ -354,6 +365,7 @@ class ItemMasterController extends ComponentController {
     }
 
     memoTextChanged() {
+        this.currentHoldRecord.memoText = this.reasonForHoldCurrentRecord;
         this.currentHoldRecord.isTextRevised = "T";
         this.dataChanged();
     }
@@ -1115,7 +1127,7 @@ class ItemMasterController extends ComponentController {
         editorConfig.readOnly = 'vm.domain.disableItemControlFields';
         editorConfig.bindingOptions = {
             "value":    'vm.reasonForHoldCurrentRecord',
-            "readOnly": 'vm.domain.disableItemControlFields',
+            "readOnly": 'vm.disableItemControlFields',
             "disabled": 'false'
         };
         return editorConfig;

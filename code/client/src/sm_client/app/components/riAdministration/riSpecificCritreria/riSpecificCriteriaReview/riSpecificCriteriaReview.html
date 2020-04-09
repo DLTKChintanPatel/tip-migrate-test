@@ -6,11 +6,11 @@
                 <button class="btn btn-md btn-primary" ng-click="vm.markAsApproved()" ng-disabled="vm.isScreenReadOnly || !vm.domain.selectedListRow || vm.domain.selectedListRow.critStatus =='N' || vm.domain.selectedListRow.critStatus =='A' ">{{vm.vari[0].MARK_AS_APPROVED}}</button>
             </div>
             <div class="col-sm-3">
-                <label >{{ vm.vari[0].DATE_APPROVED }}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Date_Approved', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_APPROVED }}</label>
                 <input type="text" class="form-control" ng-model="vm.dateApproved" readonly name="none" autocomplete="off">
             </div>
             <div class="col-sm-3">
-                <label >{{ vm.vari[0].APPROVED_BY }}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Approved_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].APPROVED_BY }}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.approvedBy" readonly name="none" autocomplete="off">
             </div>
         </div>

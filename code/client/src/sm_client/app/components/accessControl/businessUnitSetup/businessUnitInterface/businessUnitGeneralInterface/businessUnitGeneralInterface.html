@@ -233,7 +233,7 @@
                         </select>
                     </div>
                     <div class="col-md-3">
-                        <button type="button" class="btn btn-default" ng-hide="vm.queryData.mrpType != 'DELTEK'" ng-click="vm.deltekWebServiceConfig()" ng-attr-title="{{vm.vari[0].DELTEK_WEBSERVICE_CONFIG}}">
+                        <button type="button" class="btn btn-primary" ng-hide="vm.queryData.mrpType != 'DELTEK'" ng-click="vm.deltekWebServiceConfig()" ng-attr-title="{{vm.vari[0].DELTEK_WEBSERVICE_CONFIG}}">
                             {{vm.vari[0].DELTEK_WEBSERVICE_CONFIG}}
                         </button>
                     </div>
@@ -349,16 +349,17 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3">
-                        <label style="float:right" ng-attr-title="{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}">{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}</label>
+                        <label for="wstPassword" style="float:right" ng-attr-title="{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}" ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text"
+                        <input type="password"
+                            id="wstPassword"
                             ng-model="vm.deltekWebServiceConfigObject.WSTokenPassword"
                             ng-change="vm.deltekWebServiceConfigObject.handleConfigurationChanged()"
                             class="form-control" ng-disabled="vm.screenIsViewOnly"/>
                     </div>
                     <div class="col-md-3">
-                        <button type="button" class="btn btn-default" ng-hide="vm.queryData.mrpType != 'DELTEK'" ng-click="vm.testDeltekWebServiceConfig()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                        <button type="button" class="btn btn-primary" ng-hide="vm.queryData.mrpType != 'DELTEK'" ng-click="vm.deltekWebServiceMethod()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
                             {{vm.vari[0].TEST_CONNECTION}}
                         </button>
                     </div>
@@ -399,6 +400,110 @@
                     ng-click="vm.deltekWebServiceConfigObject.cancelChanges()"
                     class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}">
                     <div style="width: 35px;">{{vm.vari[0].CANCEL}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Deltek Test Costpoint WebService Method Modal (including connection) -->
+<div class="modal" id="deltekWebServiceMethodModal" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="width: 850px;" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].TEST_DELTEK_WEBSERVICE_METHOD}}">
+                    <div class="fixed-length" style="width: 270px;"><strong>{{vm.vari[0].TEST_DELTEK_WEBSERVICE_METHOD}}</strong></div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].DELTEK_SYSTEM_DB}}">{{vm.vari[0].DELTEK_SYSTEM_DB}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text"
+                            ng-model="vm.deltekWebServiceMethodObject.DeltekSystem"
+                            class="form-control" ng-disabled="vm.screenIsViewOnly"/>
+                    </div>
+                    <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].CASE_SENSITIVE_SHOULD_MATCH_HOST}}"><i>{{vm.vari[0].CASE_SENSITIVE_SHOULD_MATCH_HOST}}</i></label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].DELTEK_COMPANY_ID}}">{{vm.vari[0].DELTEK_COMPANY_ID}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text"
+                            ng-model="vm.deltekWebServiceMethodObject.CompanyID"
+                            class="form-control" ng-disabled="vm.screenIsViewOnly"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}">{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text"
+                            ng-model="vm.deltekWebServiceMethodObject.WSTokenUsername"
+                            class="form-control" ng-disabled="vm.screenIsViewOnly"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label for="wstPassword" style="float:right" ng-attr-title="{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}" ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="password"
+                            id="wstPassword"
+                            ng-model="vm.deltekWebServiceMethodObject.WSTokenPassword"
+                            class="form-control" ng-disabled="vm.screenIsViewOnly"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].DELTEK_WEBSERVICE_URL}}">{{vm.vari[0].DELTEK_WEBSERVICE_URL}}</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input type="text"
+                            ng-model="vm.deltekWebServiceMethodObject.WebServiceURL"
+                            ng-disabled="vm.screenIsViewOnly"
+                            class="form-control" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <!-- @TODO Add other methods in the drop-down
+                            vendorapproval
+                            rcvinsp
+                            tipqapcmcomp
+                            and so on... -->
+                    <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].DELTEK_METHOD}}">{{vm.vari[0].DELTEK_METHOD}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text"
+                            value="test vendor"
+                            class="form-control" ng-disabled="vm.screenIsViewOnly"/>
+                    </div>
+                </div>
+                <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DELTEK_METHOD_XML}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DELTEK_METHOD_XML}}</label>
+                    <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" rows="4" ng-model="vm.deltekWebServiceMethodObject.soapMethodXml"></textarea>
+                    <!-- <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DELTEK_METHOD_REQUEST}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DELTEK_METHOD_REQUEST}}</label>
+                    <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" rows="4" ng-model="vm.deltekWebServiceMethodObject.soapMethodRequest"></textarea> -->
+                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DELTEK_METHOD_RESPONSE}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DELTEK_METHOD_RESPONSE}}</label>
+                    <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" rows="4" ng-model="vm.deltekWebServiceMethodObject.soapMethodResponse"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.testDeltekWebServiceMethod()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                    {{vm.vari[0].TEST_CONNECTION}}
+                    <!-- @TODO: make it toggle - Test Method / Test Connection -->
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"
+                    ng-disabled="vm.screenIsViewOnly" ng-click="">
+                    <div style="width: 35px;">{{vm.vari[0].OK}}</div>
                 </button>
             </div>
         </div>

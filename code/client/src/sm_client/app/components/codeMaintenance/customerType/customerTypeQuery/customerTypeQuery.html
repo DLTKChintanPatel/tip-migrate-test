@@ -4,13 +4,13 @@
             <div class="col-sm-6">
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <label>{{vm.vari[0].CUSTOMER_TYPE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Customer_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER_TYPE}}</label>
                         <input type="text" maxlength="6" class="form-control" ng-model="vm.domain.queryData.customerType" capitalize="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].DESCRIPTION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                         <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.customerTypeDesc" autocomplete="off"  name="none"/>
                     </div>
                 </div>

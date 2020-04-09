@@ -1,4 +1,4 @@
-// LINT_TAG 95D276309BCC1F13DEB6A5F13CBB8CB1516CDAA3995C1AF8FC13ED4A201D18B7
+// LINT_TAG D67BDABF43EA862F5B4ED04F4488ED6FEB67CA935909F81D6FA37EDE37A9D9FC
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -32,15 +32,8 @@ class caEscalationResultController extends caEscalationController {
             this.lastEscLoginid = this.resultObject.lastEscLoginid;
         }
         var self = this;
-        $scope.$on('CA_CHANGED', function (event, arg) {
-            self.resultObject = self.domain.selectedEscalation;
-            self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
-            self.caFlwActionDue = self.frmtDateToDate( self.resultObject.caFlwActionDue, true);
-            self.caDateReq = self.frmtDateToDate( self.resultObject.caDateReq, true);
-            self.caExtension = self.frmtDateToDate( self.resultObject.caExtension, true);
-            self.customerDueDate = self.frmtDateToDate( self.resultObject.customerDueDate, true);
-            self.lastEscLoginid = self.resultObject.lastEscLoginid;
-            self.domain.escalationDataEdited = false;
+        $scope.$on('CA_CHANGED', function () {
+            self.caChanged(self);
         });
 
         $scope.$on('SAVE_ESCALATION_DATA', function (event, arg) {
@@ -83,6 +76,17 @@ class caEscalationResultController extends caEscalationController {
         });
     }
 
+    caChanged(self) {
+        self.resultObject = self.domain.selectedEscalation;
+        self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
+        self.caFlwActionDue = self.frmtDateToDate( self.resultObject.caFlwActionDue, true);
+        self.caDateReq = self.frmtDateToDate( self.resultObject.caDateReq, true);
+        self.caExtension = self.frmtDateToDate( self.resultObject.caExtension, true);
+        self.customerDueDate = self.frmtDateToDate( self.resultObject.customerDueDate, true);
+        self.lastEscLoginid = self.resultObject.lastEscLoginid;
+        self.domain.escalationDataEdited = false;
+    }
+
     escalationUpdated() {
         this.domain.escalationDataEdited = true;
         this.domain.disabledNavigationBar = true;
@@ -100,7 +104,7 @@ class caEscalationResultController extends caEscalationController {
                 "correct":          this.domain.selectedEscalation,
                 "caType":           this.domain.queriedData.caType ? this.domain.queriedData.caType : null,
                 "canumber":         this.domain.queriedData.canumber ? this.domain.queriedData.canumber : null,
-                "nextEscDate":      this.nextEscDate ? this.dateToFrmtDate(this.nextEscDate) : null,
+                "nextEscDate":      this.domain.queriedData.nextEscDate ? this.dateToFrmtDate(this.domain.queriedData.nextEscDate) : null,
                 "businessUnit":     this.userData.businessUnit,
                 "selectedNcStatus": this.domain.queriedData.selectedStatus // DDD: TODO - Change name
             };
@@ -117,7 +121,7 @@ class caEscalationResultController extends caEscalationController {
                         }
                     } else {
                         this.domain.EscalationList = data.data.caList;
-                        this.domain.escalationDataEdited = false;
+                        this.caChanged(this);
                         this.domain.disabledNavigationBar = false;
                     }
                 });

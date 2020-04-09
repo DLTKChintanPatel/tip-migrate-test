@@ -1,11 +1,11 @@
 <div id="itemMasterIntegration" class="white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
-        <div class="col-md-7 col-sm-12">
+        <div class="col-md-10 col-sm-12">
             <div class="margin-betn-divs">
                 <span style="padding:0 !important">{{vm.vari[0].EXPORT_CONTROL}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-12">
-                        <div class="margin-btn-rows" style="margin-top:2px;margin-bottom: 30px"> 
+                        <div class="margin-btn-rows" style="margin-top:2px;margin-bottom: 30px;margin-left:-18px"> 
                             <label ng-mouseenter="vm.openHelpInfo('Proprietary_Export_Restricted', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.proprietary" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].PROPRITERY_EXPORT_RESTRICTED}}</span></label>
                         </div>
                         <div class="margin-btn-rows has-feedback">
@@ -14,8 +14,8 @@
                         <div class="margin-btn-rows has-feedback">
                             <label>{{vm.vari[0].TCM_OVER_CONSUMPTION_VALIDATION }} </label> 
                             <span>
-                                <select class="form-control" ng-model="vm.itemMasterRecord.tcmOverConsumptionVld" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly">
-                                    <option ng-repeat="select in vm.tcmOverConsumptionValidationArray" value="{{select}}">{{select}}</option>
+                                <select class="form-control" ng-model="vm.itemMasterRecord.tcmOverConsumptionVld" ng-change="vm.dataChanged()" ng-options="x.id as x.name for x in vm.tcmOverConsumptionValidationArray" ng-disabled="vm.isScreenReadOnly">
+                                    <!-- <option ng-repeat="select in vm.tcmOverConsumptionValidationArray" value="{{select}}">{{select}}</option> -->
                                 </select> 
                             </span>                    
                         </div>
@@ -27,7 +27,7 @@
                         <div class="margin-btn-rows has-feedback">
                             <label ng-mouseenter="vm.openHelpInfo('Design_Authority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESIGN_AUTHORITY}} </label><span><input type="text" maxlength="10" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.designAuthority" capitalize="true" name="none" autocomplete="off"><span ng-hide = "vm.isScreenReadOnly" ng-click="vm.openDesignAuthFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
-                        <div class="margin-btn-rows has-feedback">
+                        <div class="margin-btn-rows has-feedback" style="margin-left:-18px">
                             <div ng-hide="vm.itemMasterRecord.tcmOverConsumptionVld == 'N'">
                                 <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.sendBuyerMatOverConsNotif" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].SEND_PLANNER_MATERIAL_OVER_CONSUMPTION_NOTIFICATION}}</span></label>
                             </div>
@@ -38,7 +38,7 @@
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-md-7 col-sm-12">
+        <div class="col-md-10 col-sm-12">
             <div class="margin-betn-divs">
                 <span style="padding:0 !important">{{vm.vari[0].PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF}}</span>
                 <div class="row margin-btn-rows">
