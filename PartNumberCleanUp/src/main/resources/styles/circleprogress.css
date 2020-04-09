@@ -4,7 +4,7 @@
 }
 .circleindicator-container > .circleindicator-label {
 	-fx-font-weight: bold; 
- 	-fx-font-size: 2.5em;
+ 	-fx-font-size: 2em;
 	-fx-text-fill: circleindicator-color;
-	-fx-padding: 5.0;
+	-fx-padding: 2.0;
 }

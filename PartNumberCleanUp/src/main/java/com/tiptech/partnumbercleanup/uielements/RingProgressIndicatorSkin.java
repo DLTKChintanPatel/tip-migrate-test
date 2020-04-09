@@ -36,6 +36,7 @@ public class RingProgressIndicatorSkin implements Skin<RingProgressIndicator> {
     private final StackPane container = new StackPane();
     private final Arc fillerArc = new Arc();
     private final RotateTransition transition = new RotateTransition(Duration.millis(2000), fillerArc);
+    private int total;
 
     public RingProgressIndicatorSkin(final RingProgressIndicator indicator) {
         this.indicator = indicator;
@@ -57,9 +58,10 @@ public class RingProgressIndicatorSkin implements Skin<RingProgressIndicator> {
         this.indicator.progressProperty().addListener((o, oldVal, newVal) -> {
             if (newVal.intValue() >= 0) {
                 setProgressLabel(newVal.intValue());
-                fillerArc.setLength(newVal.intValue() * -3.6);
+                fillerArc.setLength(((float)newVal.intValue()/total) * -360);
             }
         });
+        setTotal(this.indicator.totalProperty().get());
         this.indicator.ringWidthProperty().addListener((o, oldVal, newVal) -> {
             updateRadii();
         });
@@ -84,7 +86,7 @@ public class RingProgressIndicatorSkin implements Skin<RingProgressIndicator> {
 
     private void setProgressLabel(int value) {
         if (value >= 0) {
-            percentLabel.setText(String.format("%d%%", value));
+            percentLabel.setText(String.format("%d /\n %d", value, total));
         }
     }
 
@@ -100,7 +102,7 @@ public class RingProgressIndicatorSkin implements Skin<RingProgressIndicator> {
         fillerArc.setManaged(false);
         fillerArc.getStyleClass().add("ringindicator-filler");
         fillerArc.setStartAngle(90);
-        fillerArc.setLength(indicator.getProgress() * -3.6);
+        fillerArc.setLength(((float)indicator.getProgress()/total) * -360);
     }
 
     private void initContainer(final RingProgressIndicator indicator) {
@@ -156,4 +158,7 @@ public class RingProgressIndicatorSkin implements Skin<RingProgressIndicator> {
         transition.stop();
     }
 
+    public void setTotal(int total) {
+        this.total = total;
+    }
 }

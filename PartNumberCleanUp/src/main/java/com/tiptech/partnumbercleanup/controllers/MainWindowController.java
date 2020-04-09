@@ -1,12 +1,14 @@
 package com.tiptech.partnumbercleanup.controllers;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXProgressBar;
 import com.jfoenix.controls.JFXTextField;
 
 import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import com.jfoenix.skins.JFXProgressBarSkin;
 import com.tiptech.partnumbercleanup.services.ProcessThreadService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -15,6 +17,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuBar;
+import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
@@ -27,7 +31,10 @@ public class MainWindowController implements Initializable {
     //private ConnectToDatabaseController connectToDb;
 
     @FXML
-    JFXButton connectButton;
+    MenuBar mainMenuBar;
+
+    @FXML
+    MenuItem editConnectionMenuItem;
 
     @FXML
     JFXButton fileChooser;
@@ -50,10 +57,9 @@ public class MainWindowController implements Initializable {
     @FXML
     AnchorPane mainAnchorPane;
 
-
     @FXML
-    public void connectButtonClicked(ActionEvent event) throws Exception {
-        Stage stage = (Stage) connectButton.getScene().getWindow();
+    public void editConnectionClicked(ActionEvent event) throws Exception {
+        Stage stage = (Stage) mainMenuBar.getScene().getWindow();
         (new ConnectToDatabaseController()).start(stage);
     }
 
@@ -71,11 +77,16 @@ public class MainWindowController implements Initializable {
         currentActionLabel.setVisible(true);
         currentAction.setVisible(true);
         detailedLogButton.setVisible(true);
+        if (progressStackPane.getChildren().size() > 0) {
+            progressStackPane.getChildren().clear();
+        }
         RingProgressIndicator ringProgressIndicator = new RingProgressIndicator();
         ringProgressIndicator.setMinSize(300, 300);
         ringProgressIndicator.setInnerCircleRadius(300);
+        ringProgressIndicator.setTotal(70000);
 //        ringProgressIndicator.makeIndeterminate();
         progressStackPane.getChildren().add(ringProgressIndicator);
+//        overallProgressBar.setSkin(new JFXProgressBarSkin(overallProgressBar));
         ProcessThreadService processThread = new ProcessThreadService(ringProgressIndicator, currentAction);
         processThread.start();
     }

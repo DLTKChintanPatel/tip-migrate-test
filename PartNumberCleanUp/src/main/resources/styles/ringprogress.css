@@ -1,5 +1,5 @@
 .ringindicator{
-	-fx-ring-width: 22=5.0;
+	-fx-ring-width: 25.0;
 	-fx-inner-radius: 80.0;
 }
 .ringindicator-inner-circle {

@@ -3,38 +3,39 @@ package com.tiptech.partnumbercleanup.services;
 import com.jfoenix.controls.JFXTextField;
 import com.tiptech.partnumbercleanup.uielements.RingProgressIndicator;
 import javafx.application.Platform;
+import javafx.scene.control.ProgressBar;
 
 
 public class ProcessThreadService extends Thread{
     RingProgressIndicator ringProgressIndicator;
-    int progress;
+    int moduleProgress;
     JFXTextField currentAction;
 
     public ProcessThreadService(RingProgressIndicator ringProgressIndicator, JFXTextField currentAction) {
         this.ringProgressIndicator = ringProgressIndicator;
         this.currentAction = currentAction;
-        this.progress = 0;
-
+        this.moduleProgress = 0;
     }
 
     @Override
     public void run(){
         while(true) {
             try {
-                Thread.sleep(100);
+                Thread.sleep(1);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
             Platform.runLater(() -> {
-                ringProgressIndicator.setProgress(progress++);
-                currentAction.setText("Deleting Part Number: Enosis_"+progress+" From Module: NC");
+                ringProgressIndicator.setProgress(moduleProgress);
+                currentAction.setText("Deleting Part Number: Enosis_"+moduleProgress+" From Module: RI ");
             });
-            if(progress > 100) {
+            if(moduleProgress >= 70000) {
                 Platform.runLater(() -> {
                     currentAction.setText("Process Finished!");
                 });
                 break;
             }
+            moduleProgress++;
         }
     }
 }

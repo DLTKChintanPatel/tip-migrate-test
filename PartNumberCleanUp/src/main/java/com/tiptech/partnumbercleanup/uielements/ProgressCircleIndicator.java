@@ -36,6 +36,7 @@ abstract class ProgressCircleIndicator extends Control {
     private static final int INDETERMINATE_PROGRESS = -1;
 
     private ReadOnlyIntegerWrapper progress = new ReadOnlyIntegerWrapper(0);
+    private ReadOnlyIntegerWrapper total = new ReadOnlyIntegerWrapper(0);
     private ReadOnlyBooleanWrapper indeterminate = new ReadOnlyBooleanWrapper(false);
 
     public ProgressCircleIndicator() {
@@ -48,17 +49,26 @@ abstract class ProgressCircleIndicator extends Control {
 
     /**
      * Set the value for the progress, it cannot be more then 100 (meaning 100%). A negative value means indeterminate progress.
-     * 
+     *
      * @param progressValue
      * @see ProgressCircleIndicator#makeIndeterminate()
      */
     public void setProgress(int progressValue) {
-        progress.set(defaultToHundred(progressValue));
+        progress.set(progressValue);
         indeterminate.set(progressValue < 0);
+    }
+
+    public void setTotal(int totalValue) {
+        total.set(0);
+        total.set(totalValue);
     }
 
     public ReadOnlyIntegerProperty progressProperty() {
         return progress.getReadOnlyProperty();
+    }
+
+    public ReadOnlyIntegerProperty totalProperty() {
+        return total.getReadOnlyProperty();
     }
 
     public boolean isIndeterminate() {
