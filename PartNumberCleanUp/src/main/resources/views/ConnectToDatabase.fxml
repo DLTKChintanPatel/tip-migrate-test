@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="562.0" prefWidth="529.0" style="-fx-background-color: FFFFFF;" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8.0.121" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tiptech.partnumbercleanup.ConnectToDatabaseController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="562.0" prefWidth="529.0" style="-fx-background-color: FFFFFF;" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8.0.121" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tiptech.partnumbercleanup.controllers.ConnectToDatabaseController">
     <children>
         <Label layoutX="32.0" layoutY="42.0" prefHeight="20.0" prefWidth="119.0" styleClass="labels" text="Database Type">
             <font>

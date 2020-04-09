@@ -1,9 +1,4 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-package com.tiptech.partnumbercleanup;
+package com.tiptech.partnumbercleanup.controllers;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXComboBox;
@@ -14,10 +9,9 @@ import java.util.ResourceBundle;
 import com.jfoenix.controls.JFXPasswordField;
 import com.jfoenix.controls.JFXTextArea;
 import com.jfoenix.controls.JFXTextField;
-import com.tiptech.partnumbercleanup.utils.Enums;
+import com.tiptech.partnumbercleanup.entities.enums.Enums;
 import com.tiptech.partnumbercleanup.utils.StringUtils;
 import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -26,7 +20,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
-import javafx.scene.layout.Background;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -68,7 +61,7 @@ public class ConnectToDatabaseController implements Initializable {
         newWindow.initOwner(window);
 
         newWindow.setTitle("Connect to a database");
-        Image icon = new Image("/Images/TIPQA.png");
+        Image icon = new Image("/images/TIPQA.png");
         if (icon != null) {
             newWindow.getIcons().add(icon);
         }

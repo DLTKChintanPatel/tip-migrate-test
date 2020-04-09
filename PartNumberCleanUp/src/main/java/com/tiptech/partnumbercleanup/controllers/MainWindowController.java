@@ -1,9 +1,4 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-package com.tiptech.partnumbercleanup;
+package com.tiptech.partnumbercleanup.controllers;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
@@ -77,7 +72,7 @@ public class MainWindowController implements Initializable {
         Scene scene = new Scene(root);
         stage.setScene(scene);
 
-        Image icon = new Image("/Images/TIPQA.png");
+        Image icon = new Image("/images/TIPQA.png");
         if (icon != null) {
             stage.getIcons().add(icon);
         }

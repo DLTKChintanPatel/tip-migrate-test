@@ -1,14 +1,8 @@
 package com.tiptech.partnumbercleanup;
 
-import java.io.FileInputStream;
-import java.net.URL;
+import com.tiptech.partnumbercleanup.controllers.MainWindowController;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.image.Image;
 import javafx.stage.Stage;
-import javax.swing.ImageIcon;
 
 /**
  *

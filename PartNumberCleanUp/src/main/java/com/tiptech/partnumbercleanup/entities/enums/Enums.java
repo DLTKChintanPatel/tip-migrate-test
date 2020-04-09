@@ -1,4 +1,4 @@
-package com.tiptech.partnumbercleanup.utils;
+package com.tiptech.partnumbercleanup.entities.enums;
 
 public final class Enums {
 
