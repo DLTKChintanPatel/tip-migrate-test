@@ -1478,7 +1478,7 @@ class IpInspectController extends ComponentController {
     faiCheckAdjust ( self ) {
         $log.info( "faiCheckAdjust" );
         let ipType = self.getIPType( self.newRec.typeCode );
-        if ( ipType.activateFaiButton == 'T' && self.domain.operation && self.domain.operation.useForFaiProcessing === 'T' ) {
+        if ( ipType && ipType.activateFaiButton && ipType.activateFaiButton == 'T' && self.domain.operation && self.domain.operation.useForFaiProcessing === 'T' ) {
             // get ipType
             //let ipType = self.getIPType( self.newRec.typeCode );
             if ( !ipType ) {

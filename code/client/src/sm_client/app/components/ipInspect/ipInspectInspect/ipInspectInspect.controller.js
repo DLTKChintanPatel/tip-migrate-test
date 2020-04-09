@@ -348,7 +348,7 @@ class IpInspectInspectController extends IpInspectController {
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'onRowPrepared', e );
             if ( e.rowType == 'data' ) {
-                if ( self.inspectionData.ipTypeObj.activateFaiButton == 'T' && e.data.firstarticle == 'T' ) {
+                if (  self.inspectionData && self.inspectionData.ipTypeObj && self.inspectionData.ipTypeObj.activateFaiButton && self.inspectionData.ipTypeObj.activateFaiButton == 'T' && e.data.firstarticle == 'T' ) {
                     $log.info( 'firstarticle', e );
                     e.rowElement.css( 'background', 'yellow' );
                 }

@@ -420,7 +420,7 @@ class ipInspectInspectService {
                 "alignment":          "center",
                 "dataField":          'faiComplete',
                 "caption":            lang.FAI_COMPLETE,
-                "visible":            (ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true : false,
+                "visible":            ( ipType && ipType.activateFaiButton && ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true : false,
                 "allowEditing":       true,
                 "cssClass":           '',
                 "calculateCellValue": function (rdata) {
