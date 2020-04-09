@@ -2,16 +2,16 @@
 
 <?import com.jfoenix.controls.JFXButton?>
 <?import com.jfoenix.controls.JFXProgressBar?>
-<?import com.jfoenix.controls.JFXTextArea?>
 <?import com.jfoenix.controls.JFXTextField?>
 <?import javafx.scene.control.Accordion?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="792.0" style="-fx-background-color: FFFFFF;" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8.0.121" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tiptech.partnumbercleanup.controllers.MainWindowController">
+<AnchorPane fx:id="mainAnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="792.0" style="-fx-background-color: FFFFFF;" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8.0.121" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tiptech.partnumbercleanup.MainWindowController">
     <children>
         <Label layoutX="24.0" layoutY="86.0" prefHeight="28.0" prefWidth="114.0" text="TipQA Directory">
             <font>
@@ -30,10 +30,17 @@
          </content>
         </TitledPane>
         <JFXButton fx:id="connectButton" layoutX="24.0" layoutY="22.0" onAction="#connectButtonClicked" prefHeight="40.0" prefWidth="255.0" styleClass="button-raised" text="Connect" />
-        <JFXTextArea fx:id="logArea" disable="true" editable="false" layoutX="24.0" layoutY="134.0" prefHeight="522.0" prefWidth="464.0" style="-fx-background-color: f0f0f0;" />
         <JFXTextField fx:id="direcotryTxtBox" disable="true" editable="false" layoutX="142.0" layoutY="88.0" prefHeight="25.0" prefWidth="587.0" />
         <JFXProgressBar fx:id="logProgressBar" layoutX="24.0" layoutY="661.0" prefHeight="40.0" prefWidth="464.0" progress="0.0" />
       <JFXButton fx:id="fileChooser" layoutX="734.0" layoutY="85.0" onAction="#chooseTipDirectory" prefHeight="30.0" prefWidth="36.0" styleClass="fileChooser" text="..." textAlignment="CENTER" />
+      <StackPane fx:id="progressStackPane" layoutX="26.0" layoutY="157.0" prefHeight="240.0" prefWidth="464.0" />
+      <Label fx:id="currentActionLabel" alignment="CENTER" layoutX="193.0" layoutY="473.0" prefHeight="28.0" prefWidth="131.0" text="Current Action" visible="false">
+         <font>
+            <Font name="System Bold" size="16.0" />
+         </font>
+      </Label>
+      <JFXTextField fx:id="currentAction" alignment="CENTER" disable="true" editable="false" layoutX="26.0" layoutY="442.0" prefHeight="31.0" prefWidth="464.0" style="-fx-opacity: 90;" visible="false" />
+      <JFXButton fx:id="detailedLogButton" layoutX="145.0" layoutY="523.0" prefHeight="40.0" prefWidth="227.0" styleClass="button-raised" text="See Detailed Log" visible="false" />
     </children>
     <effect>
         <DropShadow />

@@ -102,13 +102,13 @@ public class ConnectToDatabaseController implements Initializable {
 
     @FXML
     public void clickOnTestConnection() {
-        this.testConnectionStatusField.setText("I am okay");
+        this.testConnectionStatusField.setText("Test Connection Clicked");
     }
 
 
     @FXML
     public void clickOnSaveButton() {
-        this.testConnectionStatusField.setText("Saved Connection");
+        this.testConnectionStatusField.setText("Save Connection Clicked");
     }
 
     // Getters

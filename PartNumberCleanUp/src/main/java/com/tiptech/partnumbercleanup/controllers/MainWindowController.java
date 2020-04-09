@@ -2,6 +2,7 @@ package com.tiptech.partnumbercleanup.controllers;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
+
 import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -11,9 +12,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.StackPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import com.tiptech.partnumbercleanup.uielements.RingProgressIndicator;
 
 public class MainWindowController implements Initializable {
 
@@ -29,15 +34,20 @@ public class MainWindowController implements Initializable {
     JFXTextField direcotryTxtBox;
 
     @FXML
-    JFXButton compareDatabaseBtn;
+    StackPane progressStackPane;
 
     @FXML
-    JFXButton applyLicenceBtn;
+    JFXTextField currentAction;
 
     @FXML
-    JFXButton createNewBtn;
+    JFXButton detailedLogButton;
 
-    //private Stage mainStage;
+    @FXML
+    Label currentActionLabel;
+
+    @FXML
+    AnchorPane mainAnchorPane;
+
 
     @FXML
     public void connectButtonClicked(ActionEvent event) throws Exception {
@@ -56,7 +66,16 @@ public class MainWindowController implements Initializable {
 
     @FXML
     public void startProcessClicked(ActionEvent event) throws Exception {
-        // TODO
+        currentActionLabel.setVisible(true);
+        currentAction.setVisible(true);
+        detailedLogButton.setVisible(true);
+        RingProgressIndicator ringProgressIndicator = new RingProgressIndicator();
+        ringProgressIndicator.setMinSize(300, 300);
+        ringProgressIndicator.setInnerCircleRadius(300);
+//        ringProgressIndicator.makeIndeterminate();
+        progressStackPane.getChildren().add(ringProgressIndicator);
+        ProcessThread processThread = new ProcessThread(ringProgressIndicator, currentAction);
+        processThread.start();
     }
 
 
