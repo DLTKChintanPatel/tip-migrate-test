@@ -1,4 +1,4 @@
-// LINT_TAG 9F45E92D17D2F402C98BEE637B473ED3BDC32AB1343CCB20DC055F6101CD5217
+// LINT_TAG A6891C28F796EEB849C6E64FDCBFF191484EA4DE786264D1B793EEADBEF56327
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2938,11 +2938,18 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.editing = false;
         gridConfig.onSelectionChanged = false;
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            let selectedRow = e.data;
-            this.domain.opResIndex = this.domain.originalOperationGridData.indexOf(selectedRow);
-            this.setCurrentOperation(selectedRow, this);
-            this.changeSelectedOpRow(selectedRow);
+            if (this.domain.customElementsUpdated) {
+                e.cancel = true;
+                e.component.selectRowsByIndexes(this.domain.opResIndex);
+                let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
+                this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                $log.info('onRowClick', e);
+                let selectedRow = e.data;
+                this.domain.opResIndex = this.domain.originalOperationGridData.indexOf(selectedRow);
+                this.setCurrentOperation(selectedRow, this);
+                this.changeSelectedOpRow(selectedRow);
+            }
         };
 
         gridConfig.onRowPrepared = (e) => {
