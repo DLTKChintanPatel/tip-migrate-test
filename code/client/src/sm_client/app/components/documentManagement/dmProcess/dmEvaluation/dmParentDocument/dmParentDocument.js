@@ -1,4 +1,4 @@
-// LINT_TAG C8168D28BC00262AC2AD9F1A866EBC14DAE3D9A783B4F8677F0197A82FF45859
+// LINT_TAG 1FF0504502A310231A2A3B49ED45399E441F80AB55BC3F16EAF9801FD2D86C2A
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -47,7 +47,8 @@ let dmParentDocument = angular.module('dmparentdocument', [
                 "url":      '/dmparentdocument',
                 "template": '<dmparentdocument></dmparentdocument>',
                 "params":   {
-                    "dmsn": null
+                    "dmsn": null,
+                    "ncsn": null
                 },
             });
     })

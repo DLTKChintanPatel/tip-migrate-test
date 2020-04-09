@@ -740,7 +740,7 @@ class RiDefaultCriteriaController extends ComponentController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(this.riDefaultCriteriaHistoryListGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
-            if (!selectedRows || selectedRows.length == 0) {
+            if ((!selectedRows || selectedRows.length == 0) && this.riDefaultCriteriaHistoryList) {
                 dataGrid.selectRows(this.riDefaultCriteriaHistoryList[0], false);
             }
         };

@@ -1,4 +1,4 @@
-// LINT_TAG EAD41DC120D9A73D89B93ECEB48E8309C065F61D78AF5B6EF676FC00D2849EBB
+// LINT_TAG 96CED78B3DED382D293C93917DAF518347A692ABA44245932926AD636E90804D
 'use strict';
 
 import $log from 'hlog';
@@ -16,8 +16,8 @@ import { openLocationFindForm } from '../../../../common/locationFindForm/locati
 // import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openDmNumberFindForm } from '../../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
 class DmAssociatedChildDocumentController extends dmEvaluationController {
-    constructor ( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
-        super( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
+    constructor ( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService) {
+        super( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService);
         this.stateName = $state.current.name;
         this.scope = $scope;
         this.location = $location;
@@ -580,7 +580,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                 }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!super.getGoingToState().includes("dmprocess")) {
+                if (!super.getGoingToState().includes("dmprocess") || super.getGoingToState().includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
                 doLogout = false;
@@ -620,7 +620,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             params.createAttach = this.domain.dmData.attachedDocuments[0];
             params.filename = this.domain.dmData.attachedDocuments[0].filename;
         }
-
+        params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
         this.dataService.saveOrUpdateDmDocument(params).then(data => {
             if (data.data.message && data.data.message != "AUTO_PROCESS") {
                 this.warningMessage = this.getVariMessage(data.data.message);
@@ -645,16 +645,6 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                 }
             }
         });
-    }
-
-    unlockDocument(cleanup) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn
-        };
-        $log.info('params: ' + params);
-        this.dataService.unlockDocument(params, cleanup);
     }
 
     hasDuplicateChildRelation() {

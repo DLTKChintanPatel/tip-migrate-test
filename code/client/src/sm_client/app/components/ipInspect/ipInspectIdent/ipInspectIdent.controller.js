@@ -1,4 +1,4 @@
-// LINT_TAG F118FCBCC571A5743890B1564D8705BC4FC24DF5BE85D9856E5AA5D34F81986F
+// LINT_TAG 84996BFC3DC6E8C680CDB4EBF1C4BB68A232F8EF7F2DE28607732F1D5F256B42
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1710,6 +1710,15 @@ class IpInspectIdentController extends IpInspectController {
         } else {
             this.inspectionIdentSerialGridData = [];
         }
+    }
+
+    canAddOrRemoveTraceability() {
+        //nontraceable button should always be avaliable
+        return (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.inspStatus != "W" && ((this.domain.inspectDetails.ipRec.isSerialized == 'T') ? (this.domain.inspectDetails.serialList && this.domain.inspectDetails.serialList.length) : true));
+    }
+
+    canAddOrRemoveSerial() {
+        return (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.inspStatus != "W");
     }
 
     getInspectionIdentSerialConfig () {

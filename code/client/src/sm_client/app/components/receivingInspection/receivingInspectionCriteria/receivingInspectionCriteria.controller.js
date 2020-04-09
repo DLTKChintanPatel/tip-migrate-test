@@ -1,4 +1,4 @@
-// LINT_TAG B6272F92B98FBF8000B698B163721D2C2DB07FCA8241983FA6118E716CBAD39B
+// LINT_TAG 7ADB3319973C1950DA9AC01DAE28C8AD26EC78CBD701874F5C1B452E41153F14
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2592,6 +2592,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (data.passQty) {
                         //Don't do anything to passQty
                         data.failQty = data.sampleSize - data.passQty;
+                        if (data.failQty < 0) {
+                            data.failQty = 0;
+                        }
                     } else {
                         data.passQty = data.sampleSize;
                         data.failQty = 0;
@@ -2600,6 +2603,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (data.failQty) {
                         //Don't do anything to failQty
                         data.passQty = data.sampleSize - data.failQty;
+                        if (data.passQty < 0) {
+                            data.passQty = 0;
+                        }
                     } else {
                         data.passQty = 0;
                         data.failQty = data.sampleSize;
@@ -3132,7 +3138,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     disableMachineButton(whereFrom) {
         if (whereFrom == 'inspCriteria') {
             let dataGrid = getGridInstance( this.RICriteriaGridContainer );
-            if (dataGrid && (this.domain.currentSelectedRICriteria.toleranceType != 'C' || this.domain.currentSelectedRICriteria.measurementType != 'V')) {
+            if (dataGrid && this.domain.currentSelectedRICriteria && (this.domain.currentSelectedRICriteria.toleranceType != 'C' || this.domain.currentSelectedRICriteria.measurementType != 'V')) {
                 let row = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
                 if (row && row.length > 0 && this.domain.currentSelectedRI) {
                     return !(row[0].machineCapable == 'T' && this.domain.currentSelectedRI.inspStatus == 'S');
@@ -3204,9 +3210,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
             if (rows && rows.length > 0) {
                 let params = {
-                    "deviceId":    this.currentCritCodeDeviceId,
-                    "testName":    rows[0].critCode,
-                    "orderNumber": this.domain.currentSelectedRI.receiverNum
+                    "deviceId":      this.currentCritCodeDeviceId,
+                    "testName":      rows[0].critCode,
+                    "orderNumber":   this.domain.currentSelectedRI.receiverNum,
+                    "operationCode": rows[0].critCode
                 };
                 var index;
                 if (this.customDataMachineFunctioning) {
@@ -3251,19 +3258,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }
         }
         this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
-            if (data.data.message) {
+            if (data.message) {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.data.value) {
+                if (data.value) {
                     if (this.isInPollingMode || this.isInAutoAcceptMode
                         || this.currentCritCodeMachineDataRetrievalMethod == 'S') {
                         if (this.customDataMachineFunctioning) {
-                            this.customDataCalcGridData[customIndex].measure = data.data.value;
+                            this.customDataCalcGridData[index].measure = data.value;
                             getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
                                 this.evaluateFormula();
                             });
                         } else {
-                            this.domain.RICriteriaListData[index].measure = data.data.value;
+                            this.domain.RICriteriaListData[index].measure = data.value;
                         }
                         if (this.isInAutoAcceptMode) {
                             this.domain.RICriteriaListData[index].machineDataChanged = true;

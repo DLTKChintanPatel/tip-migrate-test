@@ -1,4 +1,4 @@
-// LINT_TAG 9FE660F33CA056114D289F6871D5C1EB004E7A62722BDE74514D4F81A59DA565
+// LINT_TAG 8E3F2B3006955E2DF82028820BA3A42B951F4E2A8B26BAD98BD1E2DD4AB45B8D
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -7,8 +7,8 @@ import NodeViewController from '../../../nodeView/nodeView.controller';
 import { getTreeListInstance } from '../../../treeList/treeList.controller';
 
 class DmReleasedDocumentController extends dmProcessController {
-    constructor(dmReleasedDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, messageDialogBoxService, $http) {
-        super('dmReleasedDocument', dmReleasedDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
+    constructor(dmReleasedDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, messageDialogBoxService, $http, notificationService) {
+        super('dmReleasedDocument', dmReleasedDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService);
         this.$scope = $scope;
         this.$compile = $compile;
         this.stateName = $state.current.name;
@@ -236,7 +236,7 @@ class DmReleasedDocumentController extends dmProcessController {
                 }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!super.getGoingToState().includes("dmprocess")) {
+                if (!super.getGoingToState().includes("dmprocess") || super.getGoingToState().includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
                 doLogout = false;
@@ -249,16 +249,6 @@ class DmReleasedDocumentController extends dmProcessController {
                 break;
         }
         return doLogout;
-    }
-
-    unlockDocument(cleanup) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn
-        };
-        $log.info('params: ' + params);
-        this.dataService.unlockDocument(params, cleanup);
     }
 }
 

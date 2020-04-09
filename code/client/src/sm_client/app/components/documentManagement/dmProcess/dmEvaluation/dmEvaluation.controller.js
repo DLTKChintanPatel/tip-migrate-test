@@ -1,4 +1,4 @@
-// LINT_TAG 2E0730786F97D28858F4A8289DF9DFF962D0230DDCAF2F5C1FCEA9BB8F810395
+// LINT_TAG 83A8CF052B231C972324C950BFBFE7ED8771190828BA0B57250085550617F08F
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 import { openDataSegmentFindForm } from '../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 class DmEvaluationController extends dmProcessController {
-    constructor(dmEvaluationService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
-        super('dmEvaluation', dmEvaluationService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
+    constructor(dmEvaluationService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService, dmtypedomain) {
+        super('dmEvaluation', dmEvaluationService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService, dmtypedomain);
 
         this.scope = $scope;
         this.location = $location;
@@ -35,7 +35,7 @@ class DmEvaluationController extends dmProcessController {
         this.repaintGrid = false;
         this.clickTimer = null;
         this.lastRowCLickedId = null;
-
+        this.notificationService = notificationService;
         this.$compile = $compile;
         this.win = $window;
         this.additionalColumns = [];

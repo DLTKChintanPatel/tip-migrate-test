@@ -10,17 +10,17 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <input type="radio" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="M"/>
-                                    <label>{{vm.vari[0].MANUAL}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Update_Supplier_Survey_Results', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUAL}}</label>
                                 </div>
                                 <div class="col-md-6">
                                     <input type="radio" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="A"/>
-                                    <label>{{vm.vari[0].AUTOMATIC}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Update_Supplier_Survey_Results', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTOMATIC}}</label>
                                 </div>
                             </div>
                         </fieldset>
                     </div>
                     <div class="col-md-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_GT_OR_EQ}}">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_GT_OR_EQ}}" ng-mouseenter="vm.openHelpInfo('Percent_Quality_Passed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_GT_OR_EQ }}
                         </label>
                         <div class="row">
@@ -47,7 +47,7 @@
                         </div> 
                     </div>
                     <div class="col-md-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_LT}}">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_LT}}" ng-mouseenter="vm.openHelpInfo('Supplier_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_LT }}
                         </label>
                         <div class="row">
@@ -72,10 +72,10 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <div class="tipitem margin-betn-divs">
-                <label class="section-font-size-header">{{ vm.vari[0].CA }}</label>
+                <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Corrective_Action', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CA }}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Require_Linked_CA_Closure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.screenIsViewOnly" 
                                 ng-true-value="'T'" 
@@ -87,7 +87,7 @@
                         </label>
                     </div>
                     <div class="col-sm-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ALLOW_AUDIT_TO_BE_COMPLETED_WHEN_A_CRITERIA_LINE_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED}}">{{vm.vari[0].ALLOW_AUDIT_TO_BE_COMPLETED_WHEN_A_CRITERIA_LINE_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ALLOW_AUDIT_TO_BE_COMPLETED_WHEN_A_CRITERIA_LINE_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED}}" ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_AUDIT_TO_BE_COMPLETED_WHEN_A_CRITERIA_LINE_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED }}</label>
                         <select class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.allowCompleteWithoutCa"
                             ng-change="vm.dataChanged()"
@@ -97,7 +97,7 @@
                         </select>               
                     </div>
                     <div class="col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Transfer_Crit_Instr_when_gen_CA', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.screenIsViewOnly" 
                                 ng-true-value="'T'" 
@@ -109,7 +109,7 @@
                         </label>
                     </div>
                     <div class="col-sm-12">
-                        <label>
+                        <label ng-mouseenter="vm.openHelpInfo('Use_AM_to_CA_Type_Rel', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.screenIsViewOnly" 
                                 ng-true-value="'T'" 

@@ -1,42 +1,41 @@
-<div class="white-bk" style="margin-bottom: 100px">
-        <div class="row">
-            <div class="col-md-4">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.dateModified" class="form-control" readonly name="none" autocomplete="off">
-            </div>
-            <div class="col-md-4">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.whoModified" class="form-control" readonly name="none" autocomplete="off">
-            </div>
-            <div class="col-md-2">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
-                <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.specInstRev" class="form-control" readonly name="none" autocomplete="off">
-            </div>
-            <div class="col-md-2">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
-                <input type="number" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.editRecord()" ng-model="vm.domain.workInstructions.specificInstructionsHeader.specInstOrder" class="form-control">
-            </div>
+<div id="reporting" class="white-bk" style="margin-bottom: 100px">
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.dateModified" class="form-control" readonly name="none" autocomplete="off">
         </div>
-        <div class="row">
-            <div class="col-md-4">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].VISIBLE_ATTACHMENT}}">{{vm.vari[0].VISIBLE_ATTACHMENT}}</label>
-                <attachmentbar  settings="vm.visibleAttachSettings" save-parent="vm.saveVisibleAttachments(attachmentGrp)"></attachmentbar>
-            </div>
-            <div class="col-md-8">
-                <div class="pull-right" style="padding-top:10px">
-                    <button class="btn btn-md btn-primary"  ng-click="vm.openAuditTrailModal()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{vm.vari[0].AUDIT_TRAIL}}</button> 
-                </div>
-            </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.whoModified" class="form-control" readonly name="none" autocomplete="off">
         </div>
-        <div class="row">
-            <div class="col-md-12">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                <!-- <textarea ng-model="vm.domain.workInstructions.specificInstructionsHeaderText" ng-change="vm.editRecord()" class="form-control textarea-smaller" rows="10"></textarea> -->
-                <div id="htmlEditorContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                <attachmentbar  settings="vm.specificAttachSettings" save-parent="vm.savespecificAttachments(attachmentGrp)"></attachmentbar>
+        <div class="col-md-2">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
+            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.specInstRev" class="form-control" readonly name="none" autocomplete="off">
+        </div>
+        <div class="col-md-2">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
+            <input type="number" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.editRecord()" ng-model="vm.domain.workInstructions.specificInstructionsHeader.specInstOrder" class="form-control">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].VISIBLE_ATTACHMENT}}">{{vm.vari[0].VISIBLE_ATTACHMENT}}</label>
+            <attachmentbar  settings="vm.visibleAttachSettings" save-parent="vm.saveVisibleAttachments(attachmentGrp)"></attachmentbar>
+        </div>
+        <div class="col-md-8">
+            <div class="pull-right" style="padding-top:10px">
+                <button class="btn btn-md btn-primary"  ng-click="vm.openAuditTrailModal()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{vm.vari[0].AUDIT_TRAIL}}</button> 
             </div>
         </div>
     </div>
+    <div class="row">
+        <div class="col-md-12 col-sm-12">
+            <button class="btn btn-md btn-primary" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_SEGMENT}}</button>
+            <summernote class="form-control input-md" id="summernote" height="450" style="margin-bottom: 0px;" config="vm.summerNoteConfig" ng-model="vm.domain.workInstructions.specificInstructionsHeaderText"></summernote>
+            <attachmentbar  settings="vm.specificAttachSettings" save-parent="vm.savespecificAttachments(attachmentGrp)"></attachmentbar>
+        </div>
+    </div>
+</div>
 
     <!-- General warning model -->
 <div class="modal" id="generalWorkInstructionDataWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -101,3 +100,5 @@
         </div>
     </div>
 </div>
+<!-- Data segment find form -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

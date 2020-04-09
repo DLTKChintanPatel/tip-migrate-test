@@ -3,7 +3,7 @@
         <div class="col-md-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{ vm.vari[0].PRIORITY }}</label>
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PRIORITY }}</label>
                 </div>
                 <div class="col-md-2 col-sm-2 has-feedback">
                     <select class="form-control" style="width: 100px;" ng-model="vm.domain.currentSelectedRecord.inspPriority" ng-change="vm.dataChanged()" ng-disabled="vm.domain.readOnly" ng-options="x for x in vm.inspPriorities"></select>
@@ -11,7 +11,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{ vm.vari[0].PO_NUMBER }}</label>
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PO_NUMBER }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.poNumber" readonly name="none" autocomplete="off"/>
@@ -19,7 +19,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{ vm.vari[0].PO_LINE_NUMBER }}</label>
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PO_LINE_NUMBER }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
                     <input type="number" class="form-control" ng-model="vm.domain.currentSelectedRecord.lineNumber" readonly/>
@@ -27,7 +27,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{ vm.vari[0].LOT_QUANTITY }}</label>
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Lot_Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOT_QUANTITY }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.lotQty" readonly name="none" autocomplete="off"/>
@@ -35,7 +35,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{ vm.vari[0].LOCATION_CODE }}</label>
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOCATION_CODE }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.location" readonly name="none" autocomplete="off"/>
@@ -43,7 +43,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{ vm.vari[0].PART_NUMBER }}</label>
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber" readonly name="none" autocomplete="off"/>
@@ -51,7 +51,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{ vm.vari[0].SUPPLIER }}</label>
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUPPLIER }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.supplier" readonly name="none" autocomplete="off"/>
@@ -59,7 +59,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{ vm.vari[0].SITE_CODE }}</label>
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SITE_CODE }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.siteCode" readonly name="none" autocomplete="off"/>
@@ -67,7 +67,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{ vm.vari[0].DATE_MRP_NEEDED }}</label>
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Date_MRP_Needs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_MRP_NEEDED }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.dueDate" readonly name="none" autocomplete="off"/>
@@ -75,7 +75,7 @@
             </div> 
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{ vm.vari[0].DATE_RECEIVED }}</label>
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Date_Received', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_RECEIVED }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.dateRec" readonly name="none" autocomplete="off"/>

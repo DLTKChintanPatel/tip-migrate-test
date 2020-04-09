@@ -1,4 +1,4 @@
-// LINT_TAG 4A68C485A774EFF50E85E73D458BE013D7AF6EDFE63228ADEDD4C4851E289E8F
+// LINT_TAG D53CBA9B5BF22DB5A4A2C4A27EB2955E2F67DCE4B0C80D0791A74DA58BBA0222
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -39,7 +39,6 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     listAllowedMRPTypes(editMRP) {
         var allowedMrpTypes = [];
-        console.log(this.mrpTypes);
         const mapForMrps = {
             "ORACLE":      "iOracle",
             "DELTEK":      "iDeltek",
@@ -313,6 +312,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             "WSTokenUsername":            "",
             "WSTokenPassword":            "",
             "DeltekSystem":               "",
+            "CompanyID":                  "",
             "DefaultPIDForAutoRI":        "",
             "outboundAgents":             [],
             "optionKey":                  "TQAToDeltekOptions.Data",
@@ -343,6 +343,8 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 options.WSTokenPassword;
             this.deltekWebServiceConfigObject.DeltekSystem =
                 options.DeltekSystem;
+            this.deltekWebServiceConfigObject.CompanyID =
+                options.CompanyID;
             this.deltekWebServiceConfigObject.DefaultPIDForAutoRI =
                 options.DefaultPIDForAutoRI;
         }
@@ -432,18 +434,28 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             });
     }
 
-    testDeltekWebServiceConfig() {
+    testDeltekWebServiceMethod() {
+        this.deltekWebServiceMethodObject.soapMethodRequest = "";
+        this.deltekWebServiceMethodObject.soapMethodResponse = "";
         if (this.queryData) {
             const params = {
-                "mrpType":      this.queryData.mrpType,
-                "businessUnit": this.queryData.businessUnit,
-                "companyId":    "1",
-                "agentType":    "VendorApproval",
-                "systemName":   "DELTEKCP",
-                "vendorId":     ""
+                "mrpType":         this.queryData.mrpType,
+                "businessUnit":    this.queryData.businessUnit,
+                "agentType":       "VendorApproval",
+                "systemName":      this.deltekWebServiceMethodObject.DeltekSystem, /* "DELTEKCP" */
+                "companyId":       this.deltekWebServiceMethodObject.CompanyID,  /* "1" */
+                "wsTokenUserName": this.deltekWebServiceMethodObject.WSTokenUsername,
+                "wsTokenPassword": this.deltekWebServiceMethodObject.WSTokenPassword,
+                "vendorId":        "TESTVENDOR",
+                "soapMethodXml":   this.deltekWebServiceMethodObject.soapMethodXml,
             };
 
-            this.dataService.testSoapConnection(params).then(data => {
+            this.dataService.testSoapMethod(params).then(data => {
+                if (data.data) {
+                    this.deltekWebServiceMethodObject.soapMethodRequest = data.data.soapMethodRequest;
+                    this.deltekWebServiceMethodObject.soapMethodResponse = data.data.soapMethodResponse;
+                } 
+                
                 if (data.data.message === "CONNECTION_SUCCESS_TO_SOAP" ) {
                     this.warningMessage = this.vari[0].CONNECTION_SUCCESS_TO_SOAP;
                     angular.element("#interfaceProfileWarningModal").modal("show");
@@ -455,6 +467,52 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                     angular.element("#interfaceProfileWarningModal").modal("hide");
                 }
             });
+        }
+    }
+
+    deltekWebServiceMethod() {
+        this.deltekWebServiceMethodObject = {
+            "WebServiceURL":      "",
+            "WSTokenUsername":    "",
+            "WSTokenPassword":    "",
+            "DeltekSystem":       "",
+            "CompanyID":          "", 
+            "method":             "test vendor",
+            "soapMethodXml":      "",
+            "soapMethodRequest":  "",
+            "soapMethodResponse": ""
+        };
+        this.fetchSoapMethodXml().then(() => {
+            this.generateDeltekWebServiceMethodRequest();
+        });
+        angular.element("#deltekWebServiceMethodModal").modal("show");
+    }
+
+    fetchSoapMethodXml() {
+        return this.dataService
+            .fetchSoapMethodXml()
+            .then(result => result.data)
+            .then(data => {
+                if (data.message && data.messageType == "ERROR") {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular
+                        .element("#interfaceProfileWarningModal")
+                        .modal("show");
+                } else {
+                    if (data.message && data.messageType == "INFO") {
+                        this.deltekWebServiceMethodObject.soapMethodXml = data.message;
+                    }
+                }
+            });
+    }
+
+    generateDeltekWebServiceMethodRequest() {
+        if (this.deltekWebServiceMethodObject.soapMethodXml.length) {
+            this.deltekWebServiceMethodObject.WebServiceURL = this.deltekWebServiceConfigObject.WebServiceURL;
+            this.deltekWebServiceMethodObject.WSTokenUsername = this.deltekWebServiceConfigObject.WSTokenUsername;
+            this.deltekWebServiceMethodObject.WSTokenPassword = this.deltekWebServiceConfigObject.WSTokenPassword;
+            this.deltekWebServiceMethodObject.DeltekSystem = this.deltekWebServiceConfigObject.DeltekSystem;
+            this.deltekWebServiceMethodObject.CompanyID = this.deltekWebServiceConfigObject.CompanyID;
         }
     }
 }

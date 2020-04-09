@@ -1,4 +1,4 @@
-// LINT_TAG 2420F3B0CFF783D906FE9A17FBAA677F48620D494452D1FFD365F38C49373F82
+// LINT_TAG D8396EA2DAE2071AAAB8A7DA9EC891ED2B7E6ECB4D6B838BDF198A2225DE7918
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -309,6 +309,12 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                             if (data.message === "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST") {
                                 this.refreshParentData();
                             }
+                        } else if (data.gPlanApprResponse.planApprovalStatus == "APPROVED" && data.workOrderList && data.workOrderList.length > 0) {
+                            let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
+                            message = message.replace("%1%", data.workOrderList.join(','));
+                            this.showWarningMessage(message).then(res => {
+                                this.refreshParentData();
+                            });
                         } else {
                             this.refreshParentData();
                         }
@@ -316,6 +322,28 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                 } else {
                     this.showWarningMessage("ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST");
                 }
+            }
+        });
+    }
+
+    cancelPlanApproval () {
+        let message = this.getVariMessage('DO_YOU_WISH_TO_CANCEL_PLAN_APPROVAL');
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let params = {
+                    "specInstSn":            this.specInstSn,
+                    "planNumber":            this.planNumber,
+                    "businessUnit":          this.businessUnit,
+                    "planRevision":          this.planRevision,
+                    "gPlanningApprovalType": this.planningApprovalType
+                };
+                this.mdManufacturingPlanApprovalService.cancelPlanApproval(params).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.refreshParentData();
+                    }
+                });
             }
         });
     }
@@ -600,6 +628,14 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         } else {
             this.dateCompleted = '';
             this.whoModified = '';
+            return false;
+        }
+    }
+
+    isCancelPlanApprovalDisabled() {
+        if ((this.sfeSetup && this.sfeSetup.alwAssocMfgPlan != 'T') || this.isViewOnly() || this.planApprovalStatus != 'WAITING' ) {
+            return true;
+        } else {
             return false;
         }
     }

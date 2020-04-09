@@ -36,13 +36,13 @@ class globalProductParametersHistoryController extends globalProductParametersCo
             // }
         });
 
-        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if (self.domain.recordEdited) {
-                event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
-                angular.element('#warningMess').modal('show');
-            }
-        });
+        // $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+        //     if (self.domain.recordEdited) {
+        //         event.preventDefault();
+        //         self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
+        //         angular.element('#warningMess').modal('show');
+        //     }
+        // });
     }
 
     getHistoryGridData() {

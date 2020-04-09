@@ -2,7 +2,7 @@
     <div id="" class="white-bk">
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-3">
-                <label>{{vm.vari[0].PART_GROUP}}</label>    
+                <label ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_GROUP}}</label>    
             </div> 
             <div class="col-md-4 co-md-6">
                 <input type="text" class="form-control" ng-model="vm.partGroup" capitalize="true" name="none" autocomplete="off">    
@@ -14,7 +14,7 @@
         </div> 
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-4">
-                <label>{{vm.vari[0].DESCRIPTION}}</label>    
+                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>    
             </div> 
             <div class="col-md-4 co-md-8">
                 <input type="text" class="form-control" ng-model="vm.partGroupDesc" name="none" autocomplete="off">    

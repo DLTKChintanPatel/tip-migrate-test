@@ -1,4 +1,4 @@
-// LINT_TAG FA52E1D6C2E06491FA693862E30C39CB0295090ECB5AAEB5B1F745D48B117ABC
+// LINT_TAG 94E86BEC2E2870331A19824A043A1A4FA18A37088000E15FA6BB2D999FDBD2CC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1919,6 +1919,7 @@ class IpInspectController extends ComponentController {
     }
 
     openCreateIpModalForStandaloneIP() {
+        this.isInitiating = false;
         this.setDataForNewRecord();
         this.loadHeaderAndLayout();
         this.getSerialNumbersData();
@@ -2341,7 +2342,7 @@ class IpInspectController extends ComponentController {
     saveTraceable () {
         let qtySum = 0;
         for (let item of this.ipTraceGridData) {
-            qtySum += item.quantity;
+            qtySum = parseFloat(qtySum) + parseFloat(item.quantity);
         }
         if ( this.domain.locus == 'SFE' ) {
             if (qtySum > this.domain.woInfo.orderQty) {

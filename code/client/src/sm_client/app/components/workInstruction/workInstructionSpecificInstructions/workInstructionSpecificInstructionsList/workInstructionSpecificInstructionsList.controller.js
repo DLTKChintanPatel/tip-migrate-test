@@ -34,6 +34,7 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
         $scope.$on('OP_STEP_CHANGED', function(event, arg) {
             if (self.domain.workInstructions.specificInstructionList) {
                 self.specificListGridData = self.domain.workInstructions.specificInstructionList;
+                self.changeSeletedRow();
             }
         });
 
@@ -171,8 +172,18 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
     }
 
     changeSeletedRow() {
-        let dataGrid = getGridInstance(this.specificListGridContainer);
-        dataGrid.selectRows(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex], false);
+        if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
+            let dataGrid = getGridInstance(this.specificListGridContainer);
+            if (this.domain.workInstructions.specificInstructionList.length > 0 ) {
+                if (!this.domain.workInstructions || !this.domain.workInstructions.specificInstructionsHeader || this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
+                    this.domain.workInstructions.recordEdited = false;
+                    dataGrid.selectRows(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex], false);
+                    this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
+                    this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+                    this.getInstructionText();
+                }
+            }
+        }
     }
 }
 

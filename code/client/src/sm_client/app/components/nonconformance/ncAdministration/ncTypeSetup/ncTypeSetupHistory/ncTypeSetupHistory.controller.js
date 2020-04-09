@@ -6,7 +6,7 @@ import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../../grid/grid.controller';
 
 class ncTypeSetupHistoryController extends ncTypeSetupController {
-    constructor(ncTypeSetupHistoryService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+    constructor(ncTypeSetupHistoryService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
         super('ncTypeSetupHistory', dataService, nctypesetupdomain, ncTypeSetupHistoryService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -24,7 +24,7 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         this.ncTypeHistoryListGridConfig = this.getHistoryGridConfig(self);
         this.initAttachmentBars();
         this.loadNcTypeHistory();
-        
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
             self.ncTypeHistoryListGridConfig = self.getHistoryGridConfig(self);
@@ -41,27 +41,25 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.loadNcTypeHistory();
         } );
-        
     }
 
-    loadNcTypeHistory(){
+    loadNcTypeHistory() {
         let params = {
-            businessUnit: this.domain.ncType.businessUnit,
-            typeCode:     this.domain.ncType.typeCode
-        }
+            "businessUnit": this.domain.ncType.businessUnit,
+            "typeCode":     this.domain.ncType.typeCode
+        };
         this.ncTypeSetupHistoryService.ncTypeHistoryList(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message
+            if (data.message) {
+                this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
+            } else {
+                this.ncTypeHistoryList = data.ncTypeHistList ? data.ncTypeHistList : [];
             }
-            else{
-                this.ncTypeHistoryList = data.ncTypeHistList ? data.ncTypeHistList : []
-            }
-        })
+        });
     }
 
     initAttachmentBars () {
-        this.commentAttachmentSetting ={
+        this.commentAttachmentSetting = {
             "isViewOnly":          true,
             "moduleType":          "NC",
             "canInsertAttachment": false,
@@ -71,12 +69,12 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-        }
+        };
 
         this.setupAttachBars( this.commentAttachmentSetting );
     }
 
-    getHistoryGridConfig(){
+    getHistoryGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncTypeSetupHistoryService.getNcTypeHistoryListGridColumns( this.vari[0] );
@@ -96,9 +94,9 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = e.component;
-            if(this.ncTypeHistoryList.length > 0) {
+            if (this.ncTypeHistoryList.length > 0) {
                 let keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 ) {
                     e.component.selectRowsByIndexes(0);
@@ -112,23 +110,23 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-        }
-        gridConfig.stateStoring = initGridStateStoring(self, self.ncTypeListGridContainer, self.ncTypeListGenericName);
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.ncTypeHistoryListGridContainer, self.ncTypeHistoryListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.ncTypeListGridContainer, self.ncTypeListGenericName, self.gridConfigList, self.vari[0]);
-        }
+            getToolBarConfig(e, self, self.ncTypeHistoryListGridContainer, self.ncTypeHistoryListGenericName, self.gridConfigList, self.vari[0]);
+        };
         return gridConfig;
     }
 
-    loadHistoryData(currentSelectedRowKeys){
-        if(currentSelectedRowKeys && currentSelectedRowKeys[0]){
+    loadHistoryData(currentSelectedRowKeys) {
+        if (currentSelectedRowKeys && currentSelectedRowKeys[0]) {
             this.loadCommentData(currentSelectedRowKeys[0]);
             this.commentAttachmentSetting.attachmentGrp = currentSelectedRowKeys[0].attachmentGrp;
         }
     }
 
     loadCommentData (ncTypeHist) {
-        if(ncTypeHist && ncTypeHist.commentsMtsn > 0){
+        if (ncTypeHist && ncTypeHist.commentsMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "NC",
                 "rStatus":      "A",
@@ -143,8 +141,7 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
             } else {
                 this.commentsForType = "";
             }
-        }
-        else{
+        } else {
             this.commentsForType = "";
         }
     }
@@ -161,7 +158,6 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         };
         return editorConfig;
     }
-
 }
 
 export default ncTypeSetupHistoryController;

@@ -739,7 +739,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 this.preventiveMaintenanceDataEdited = false;
                 this.preventiveMaintenanceNewRecord = false;
                 this.currentSelectedRecord = this.preventiveMaintenanceListGridData[0] ? this.preventiveMaintenanceListGridData[0] : {};
-                this.currentSelectedRecordCopy = anguolar.copy(this.currentSelectedRecord);
+                this.currentSelectedRecordCopy = angular.copy(this.currentSelectedRecord);
                 getGridInstance(this.preventiveMaintenanceGridContainer).refresh();
             }
         });

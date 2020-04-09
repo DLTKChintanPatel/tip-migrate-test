@@ -2594,9 +2594,10 @@ class AppController extends ComponentController {
                             }
                         ]
                     },
-                    {
-                        "menuName": lang.REPORTS
-                    },
+                    // TO DO
+                    // {
+                    //     "menuName": lang.REPORTS
+                    // },
                     {
                         "menuName": lang.ADMINISTRATION,
                         "ul":       [

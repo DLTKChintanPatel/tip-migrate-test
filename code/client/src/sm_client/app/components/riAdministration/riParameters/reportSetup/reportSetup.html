@@ -3,7 +3,7 @@
         <legend class="scheduler-border">{{vm.vari[0].PROCESS_REPORT_HEADER}}</legend>
         <div class="row">
             <div class="col-md-2">
-                <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                <label ng-mouseenter="vm.openHelpInfo('Show_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.addPageHeader" />
                     {{vm.vari[0].SHOW_HEADER}}</label>
             </div>
@@ -16,7 +16,7 @@
         <legend class="scheduler-border">{{vm.vari[0].PROCESS_REPORT_FOOTER}}</legend>
         <div class="row">
             <div class="col-md-2">
-                <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                <label ng-mouseenter="vm.openHelpInfo('Show_Footer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.addPageFooter" />
                     {{vm.vari[0].SHOW_FOOTER}}</label>
             </div>
