@@ -5,7 +5,7 @@
                 <legend class="scheduler-border">{{vm.vari[0].GENERAL}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Allow_Record_View_from_Portal', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.allowPortalViewWoCauseValue"></div>
                     </div>
                 </div>
@@ -19,19 +19,19 @@
                 <legend class="scheduler-border">{{vm.vari[0].CORRECTIVE_ACTION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Allow_Generation_of_Linked_CAs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.usingCaTraceValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Require_Linked_CA_Closure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pventClsWOpnCaValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CH_TYPE_TO_CA_TYPE_RELATION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Use_CH_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CH_TYPE_TO_CA_TYPE_RELATION}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useTypeToCaTypeRelValue"></div>
                     </div>
                 </div>
@@ -45,25 +45,25 @@
                 <legend class="scheduler-border">{{vm.vari[0].NONCONFORMANCE}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_NONCONFORMANCES}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Allow_Generation_of_Linked_NCs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_NONCONFORMANCES}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.usingNcTraceValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].REQUIRE_LINKED_NC_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Require_Linked_NC_Closure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_LINKED_NC_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pventClsWOpnNcValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].REQUIRE_NONCONFORMANCE_IF_VALID_COMPLAINT}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Require_Nonconformance_if', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_NONCONFORMANCE_IF_VALID_COMPLAINT}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.reqNcIfValidValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-9 text-right">
-                        <label>{{vm.vari[0].NC_TYPE_IF_NC_IS_REQUIRED}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('NC_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_TYPE_IF_NC_IS_REQUIRED}}</label>
                     </div>
                     <div class="col-sm-3">
                         <select ng-model="vm.domain.currentSelectedRecord.ncType" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.domain.ncTypes"></select>

@@ -1,4 +1,4 @@
-// LINT_TAG DF258898E08F638CD7FE503944E32EC9BD6154C524D451A1D6B9B7570A95C78D
+// LINT_TAG 9636A02B0EF828FEE4C0E2EDE6BB14080E47430AAEFA2EDED646AFCC8256F68B
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -221,11 +221,6 @@ class SmProcessCapabilityController extends SupplierMasterController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
         };
-        gridConfig['onRowRemoved'] = (e) => {
-            $log.info('onRowRemoved', e);
-            gridSaveEditData(this.smProcessCapabilityGridContainer);
-            this.saveProcessCapability(true);
-        };
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smProcessCapabilityGridContainer, this.smProcessCapabilityGridGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smProcessCapabilityGridContainer, this.smProcessCapabilityGridGenericName, this.gridConfigList, this.vari[0]);
 
@@ -405,15 +400,24 @@ class SmProcessCapabilityController extends SupplierMasterController {
         }
     }
 
-    clickDelete() {
-        $log.info('clickDelete getSelectedRowKeys', this.gridInstance.getSelectedRowKeys());
-        let rowKeys = this.gridInstance.getSelectedRowKeys();
+    deleteProcessCapability() {
+        let dataGrid = getGridInstance(this.smProcessCapabilityGridContainer);
+        let rowData = dataGrid.getSelectedRowKeys();
+        if (rowData) {
+            let index = dataGrid.getRowIndexByKey(rowData[0]);
+            this.smProcessCapabilityGridData.splice(index, 1);
+            this.saveProcessCapability(true);
+        }
+    }
 
-        let self = this;
-        angular.forEach(rowKeys, (row, key) => {
-            $log.info('clickDelete row', row);
-            let rIndex = gridGetRowIndexByKey(self.smProcessCapabilityGridContainer, row);
-            gridDeleteRow(self.smProcessCapabilityGridContainer, rIndex);
+    clickDeleteModal() {
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteProcessCapability();
+            } else {
+                return;
+            }
         });
     }
 

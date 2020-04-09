@@ -1,4 +1,4 @@
-// LINT_TAG F1B56DF2194DC289919DD0A5BED7AA180B8E914F0C21FC666C54750227C4EA0F
+// LINT_TAG BB437CB76103F36C276FA9E62D21C4379C5B05EB23FCE086BA3F5C472B261C25
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -81,7 +81,10 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         this.setSpecificInstructionData();
         var self = this;
         $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event, arg) {
-            self.setSpecificInstructionData();
+            //$('#summernote').summernote('reset');
+            setTimeout(() => {
+                self.setSpecificInstructionData();
+            }, 50);
             self.visibleAttachSettings.isViewOnly = !self.canEditOrDeleteSpecificInstruction();
             self.specificAttachSettings.isViewOnly = !self.canEditOrDeleteSpecificInstruction();
             // if(self.domain.workInstructions.specificInstructions && (self.domain.workInstructions.specificInstructions.partNumber == null || self.domain.workInstructions.specificInstructions.partNumber == "N/A")){
@@ -121,7 +124,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 self.springlogout();
             }
         } );
-        $("#workInstructionSpecificInstructions").addClass("active");
+        //$("#workInstructionSpecificInstructions").addClass("active");
     }
 
     getSummerNoteConfig() {
@@ -144,7 +147,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 //     console.log('Key is released:', e.keyCode);
                 // },
                 "onChange": function(contents, $editable) {
-                    if (self.domain.workInstructions.recordEdited == false) {
+                    if (self.canEditOrDeleteSpecificInstruction() && self.domain.workInstructions.recordEdited == false) {
                         self.updateSpecificInstructionText();
                     }
                 }
@@ -169,8 +172,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             });
         };
         editorConfig.bindingOptions = {
-            "value":    'vm.domain.workInstructions.specificInstructionsHeaderText',
-            "disabled": '!vm.canEditOrDeleteSpecificInstruction()'
+            //"value":    'vm.domain.workInstructions.specificInstructionsHeaderText',
+            "disabled": 'false'
         };
         return editorConfig;
     }
@@ -192,19 +195,30 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0;
         //set custom data
         if (this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) {
-            this.loadElements();
-        }
-        let self = this;
-        setTimeout(() => {
-            if (!this.checkEditOrDeleteSpecificInstruction(self)) {
-                $('.note-editable').attr('contenteditable', false);
-                $('#summernote').summernote('disable');
+            if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
+                this.loadElements();
+                let self = this;
+                setTimeout(() => {
+                    if (!this.checkEditOrDeleteSpecificInstruction(self)) {
+                        $('.note-editable').attr('contenteditable', false);
+                        $('#summernote').summernote('disable');
+                    } else {
+                        $('.note-editable').attr('contenteditable', true);
+                        $('#summernote').summernote('enable');
+                    }
+                    this.domain.workInstructions.recordEdited = false;
+                }, 500);
             } else {
-                $('.note-editable').attr('contenteditable', true);
-                $('#summernote').summernote('enable');
+                this.customDataCaptureView = angular.copy(this.domain.customDataCaptureView);
+                setTimeout(() => {
+                    this.assignUILayoutDataSources(this.customDataCaptureView);
+                    this.buildCustomDataElements();
+                    $('.note-editable').attr('contenteditable', true);
+                    $('#summernote').summernote('enable');
+                    this.updateSpecificInstructionText();
+                }, 50);
             }
-            this.domain.workInstructions.recordEdited = false;
-        }, 500);
+        }
     }
 
     checkEditOrDeleteSpecificInstruction(self) {
@@ -215,7 +229,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         || (self.domain.workInstructions.queryType == 'routing'
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
         || (self.domain.workInstructions.queryType == 'workOrder'
-        && (record.workOrder == header.workOrder || record.workOrder == 'N/A'))
+        && (record.workOrder == header.workOrder))
         && (self.domain.workInstructions.selectedOperationStep && (self.domain.workInstructions.selectedOperationStep.operationStatus != 'C' && self.domain.canEditCurrentOperationStep)
         && (self.domain.workInstructions.selectedWo && (self.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || self.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         );
@@ -248,8 +262,6 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                         this.assignUILayoutDataSources(this.customDataCaptureView);
                         this.buildCustomDataElements();
                     }
-                    this.domain.workInstructions.recordEdited = false;
-                    this.domain.workInstructions.textEdited = false;
                 }
             });
         }
@@ -257,6 +269,10 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     buildCustomDataElements() {
         let self = this;
+        //unknown why two sets are being made. This is a workaround for now.
+        if (document.getElementsByClassName("form-control input-md summernote")[0]) {
+            document.getElementsByClassName("form-control input-md summernote")[0].innerHTML = "";
+        }
         var fillElements = document.getElementsByClassName("customElement");
         for (var n = 0; n < fillElements.length; n++) {
             if (fillElements[n].id != 0) {
@@ -266,11 +282,15 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 element.append(html);
                 html = self.$compile(html)(self.$scope);
             }
+            if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
+                this.domain.workInstructions.recordEdited = false;
+                this.domain.workInstructions.textEdited = false;
+            }
+        }
+        if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
             this.domain.workInstructions.recordEdited = false;
             this.domain.workInstructions.textEdited = false;
         }
-        this.domain.workInstructions.recordEdited = false;
-        this.domain.workInstructions.textEdited = false;
     }
 
     addDataSegment() {

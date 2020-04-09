@@ -1,4 +1,4 @@
-// LINT_TAG 3872ECC340487BAD58B541B4C0F31B162533C06DF631E12C0ADE2C43437ECFBC
+// LINT_TAG B51DB971A64BDA427A7B7A69E21B48FD8AD547E22C4CFF9E8A6EC58D0B9387BB
 /**
  * Base controller class
  */
@@ -689,6 +689,16 @@ class ComponentController {
                 if (element.clearEventName) {
                     element.clearEvent = (id) => {
                         this[element.clearEventName](id);
+                    };
+                }
+                if (element.machineEventName) {
+                    element.machineEvent = (id) => {
+                        this[element.machineEventName](id);
+                    };
+                }
+                if (element.acceptPolingValueEventName) {
+                    element.acceptPolingValueEvent = (id) => {
+                        this[element.acceptPolingValueEventName](id);
                     };
                 }
             });

@@ -462,7 +462,7 @@
                         </div>
                     </div>
                     <div class = "col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableMachineButton('customDataCalc')" ng-click="vm.machine('customDataCalc')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE_DATA }}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableMachineButton('customDataCalc')" ng-click="vm.machine('customDataCalc')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE_DATA }}</button>
                         <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction()"> {{ vm.vari[0].ACCEPT }}</button>
                     </div>
                     <div class = "col-mid-5">

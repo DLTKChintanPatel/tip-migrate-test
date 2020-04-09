@@ -1,4 +1,4 @@
-// LINT_TAG 363281E9F338140EF0DEF2CFD2BF9A2FB1A3241FA123466872C2AB8ED7FC96C7
+// LINT_TAG ACE973714650A9E8DE1E9E788653F662D77682C5D7E7BC1F81C0753912B25733
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2307,6 +2307,10 @@ class DataService {
 
     updateNcSubscriptionRelation(params) {
         return this.doPut('subscription/updateNcSubscriptionRelation', params);
+    }
+
+    workOrderPlanApprovalUpdate(params) {
+        return this.doPut('workOrderPlanApprovalUpdate', params);
     }
 
     saveNcSubscriptionRelation(params) {
@@ -8076,6 +8080,10 @@ class DataService {
         return this.doPut("gd/readyForApproval", params);
     }
 
+    cancelPlanApproval(params) {
+        return this.doPut("gd/cancelPlanApproval", params);
+    }
+
     sortPlanApprovals(params) {
         return this.doPut("gd/sortPlanApprovals", params);
     }
@@ -8615,6 +8623,9 @@ class DataService {
     }
 
     updateAttachmentWithMultipart(file, additionalAttributes) {
+        if (!additionalAttributes.attachmentGrp) {
+            additionalAttributes.attachmentGrp = 0;
+        }
         return this.uploadFileMultipart('/updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
     }
 

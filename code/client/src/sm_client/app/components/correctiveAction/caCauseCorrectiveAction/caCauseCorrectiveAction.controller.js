@@ -1,4 +1,4 @@
-// LINT_TAG AA477A56B6C9642E45BF861D86545884FB2D76A06C659860CD6E8CA52A8C8186
+// LINT_TAG E8534C5B3B85BDBC6905293748320455BD926297501C6324D0CD9C1E21035AB6
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1893,8 +1893,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     this.standardTextGridData = data.standardTexts;
                     let params1 = {
                         "standardText": {
-                            "businessUnit": this.userData.businessUnit,
-                            "RStatus":      'A'
+                            "appliesToCaCause": 'T',
+                            "businessUnit":     this.userData.businessUnit,
+                            "RStatus":          'A'
                         },
                         "businessUnit": this.userData.businessUnit,
                         "rStatus":      'A'
@@ -2113,7 +2114,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     openCa6mPopUp(this, false);
                 }, 0);
             }
-            if (this.caData.caTypes.typeDisPopup == 78) {
+            if (this.caData.caTypes.typeCaPopup == 78) {
                 let params = {
                     "casn":         this.caLineItem.casn,
                     "caLetter":     this.caLineItem.caLetter,

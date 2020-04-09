@@ -1,4 +1,4 @@
-// LINT_TAG A6E6A77C5550130516AED73536D26C74B202948F2BA57CBDCC5BB5E41563664C
+// LINT_TAG E771B4FC748C62EAC594DA01597207BA7BAA33327CB998DC065394098A9D0386
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -109,7 +109,7 @@ class WorkInstructionController extends ComponentController {
                     this.domain.workInstructions.header.planRevision = angular.copy(this.domain.workInstructions.selectedWo.planRevision);
                     this.domain.workInstructions.header.approvalStatus = angular.copy(this.domain.workInstructions.selectedWo.planApprovalStatus);
                     this.domain.workInstructions.header.changeEventNum = angular.copy(this.domain.workInstructions.selectedWo.changeEventNum);
-                    this.domain.planningApprovalType = angular.copy( (this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW' || !this.domain.workInstructions.selectedWo.woplanningApprovalType) ? this.domain.workInstructions.selectedWo.planningApprovalType : this.domain.workInstructions.selectedWo.woplanningApprovalType);
+                    this.domain.planningApprovalType = this.domain.workInstructions.selectedWo.woPlanningApprovalType ? angular.copy(this.domain.workInstructions.selectedWo.woPlanningApprovalType) : angular.copy(this.domain.workInstructions.selectedWo.planningApprovalType);
                 }
                 break;
             default:
@@ -199,6 +199,7 @@ class WorkInstructionController extends ComponentController {
     }
 
     clearSpecificInstructionDomain () {
+        this.domain.workInstructions.recordEdited = false;
         this.domain.workInstructions.specificInstructionsIndex = 0;
         this.domain.workInstructions.specificInstructions = [];
         this.domain.workInstructions.specificInstructionsHeader = {};
@@ -358,6 +359,9 @@ class WorkInstructionController extends ComponentController {
         this.domain.workInstructions.header = header;
 
         if ( type == "workOrder" ) {
+            this.domain.workInstructions.header.manufacturingPlanRequired = this.domain.workInstructions.selectedWo.manufacturingPlanRequired;
+            this.domain.workInstructions.header.planApprovalStatus = this.domain.workInstructions.selectedWo.planApprovalStatus;
+            this.domain.workInstructions.header.changeEventNum = this.domain.workInstructions.selectedWo.changeEventNum;
             this.domain.workInstructions.selectedWo = this.domain.workInstructions.header;
         } else {
             this.domain.workInstructions.selectedRouting = this.domain.workInstructions.header;
@@ -429,9 +433,9 @@ class WorkInstructionController extends ComponentController {
 
     setWorkOrderApprovalStatus(status) {
         this.domain.workInstructions.header.approvalStatus = status;
-        if (status === "NEW") {
-            this.domain.planningApprovalType = "TEST";
-        }
+        // if (status === "NEW") {
+        //     this.domain.planningApprovalType = "TEST";
+        // }
         if (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0) {
             this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex].planApprovalStatus =  status;
             this.domain.workInstructions.selectedWo.planApprovalStatus =  status;
@@ -733,6 +737,32 @@ class WorkInstructionController extends ComponentController {
             workOrderStepsString += this.travelerReportSelectedSteps[i].stepOrder + " ";
         }
         return workOrderStepsString;
+    }
+
+    planApprovalTypeChanged() {
+        this.approvalTypeChanged = true;
+    }
+
+    planApprovalTypeSave() {
+        //auto saving aplan approval type
+        if (this.approvalTypeChanged) {
+            this.domain.workInstructions.selectedWo.planningApprovalType = angular.copy(this.domain.planningApprovalType);
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "qryResult":    this.domain.workInstructions.selectedWo
+            };
+            this.dataService.workOrderPlanApprovalUpdate( params )
+                .then( data => {
+                    data = data.data;
+                    $log.info( 'workInstruction: ', data );
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
+                    } else {
+                        this.approvalTypeChanged = false;
+                    }
+                } );
+        }
     }
 }
 

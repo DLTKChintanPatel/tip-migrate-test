@@ -1,4 +1,4 @@
-// LINT_TAG 70A774050AC22720339E600ECE50C02D79D469B81AD40F79D2D12E3F2D160F14
+// LINT_TAG ECDEB1A24EC002E56C9F7E8652AD5D42478EA4BA4656CF56A6B9F1241C7F9BC1
 'use strict';
 
 class MdManufacturingPlanApprovalService {
@@ -32,6 +32,10 @@ class MdManufacturingPlanApprovalService {
 
     readyForApproval(request) {
         return this.dataService.readyForPlanApproval(request).then(result => result.data);
+    }
+
+    cancelPlanApproval(request) {
+        return this.dataService.cancelPlanApproval(request).then(result => result.data);
     }
 
     getMfgPlanByNumberAndRevision(request) {

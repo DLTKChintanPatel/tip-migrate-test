@@ -78,31 +78,31 @@
                                             <div class="panel-body">
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
-                                                            <label>{{vm.vari[0].TOTAL_POSSIBLE_SCORE}}</label>
+                                                            <label ng-mouseenter="vm.openHelpInfo('Total_Possible_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_POSSIBLE_SCORE}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.totalPossible" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
-                                                            <label>{{vm.vari[0].TOTAL_SCORE}}</label>
+                                                            <label ng-mouseenter="vm.openHelpInfo('Total_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_SCORE}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.totalScore" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label>{{vm.vari[0].TOTAL_POSSIBLE_WEIGHTED_SCORE}}</label>
+                                                            <label ng-mouseenter="vm.openHelpInfo('Total_Possible_Weighted_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_POSSIBLE_WEIGHTED_SCORE}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.totalPosWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label>{{vm.vari[0].TOTAL_WEIGHTED_SCORE}}</label>
+                                                            <label ng-mouseenter="vm.openHelpInfo('Total_Weighted_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_WEIGHTED_SCORE}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.totalWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label>{{vm.vari[0].PERCENT_QUANTITY_PASSED}}</label>
+                                                            <label ng-mouseenter="vm.openHelpInfo('Percent_Quality_Passed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERCENT_QUANTITY_PASSED}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.qtyPassedPercent" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
@@ -114,13 +114,13 @@
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label>{{vm.vari[0].TOTAL_PASSED}}</label>
+                                                            <label ng-mouseenter="vm.openHelpInfo('Total_Passed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_PASSED}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.totalPassed" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label>{{vm.vari[0].TOTAL_FAILED}}</label>
+                                                            <label ng-mouseenter="vm.openHelpInfo('Total_Failed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_FAILED}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.totalFailed" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
@@ -312,7 +312,7 @@
                 <div ng-hide="vm.insertCriteriaObj.insertCommon != true">  
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Common_Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMON_CRITERIA }}</label>
                             <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"/><span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
@@ -320,7 +320,7 @@
                 <div ng-hide="vm.insertCriteriaObj.insertBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                             <input type="text" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"/>
                         </div> 
                     </div>
@@ -329,7 +329,7 @@
                 <div ng-hide="vm.insertCriteriaObj.editBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                             <input type="text" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"/>
                         </div> 
                     </div>
@@ -337,7 +337,7 @@
                 <div ng-hide="vm.insertCriteriaObj.editInstructions != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{vm.vari[0].INSTRUCTIONS}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSTRUCTIONS}}</label>
                         </div>
                     </div>
                     <div class="row">

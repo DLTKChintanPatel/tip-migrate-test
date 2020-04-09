@@ -1,4 +1,4 @@
-// LINT_TAG 28AE52A0669BDC6B75EBB1F439259AD83C04C84AC1EEDD9380F13736A196B335
+// LINT_TAG B105916A45C10672143B268B964C73294AE3862A0B431B30FF3F591BAF985B19
 'use strict';
 import $log from 'hlog';
 
@@ -144,7 +144,7 @@ class SupplierMasterDomain {
     }
 
     setCurrentSupplier(currentSupplier) {
-        this.currentSupplier = currentSupplier;
+        this.currentSupplier = angular.copy(currentSupplier);
         this.setCurrentSupplierNumber(this.currentSupplier.supplier);
         this.setSupplierBusinessUnit(this.currentSupplier.businessUnit);
     }

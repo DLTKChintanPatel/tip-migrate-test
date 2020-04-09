@@ -1,4 +1,4 @@
-// LINT_TAG 90972A5D13BA7C3498572DDC18748E1278781853C4ED26E817B1BC1044496E94
+// LINT_TAG 785E9A13CE58D8E89C2A79C72C148394017575B4A1BC05CC7F71258422910410
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +16,7 @@ class DmProcessDomain {
         this.processEnabled = false;
         this.reassignEnabled = false;
         this.fracasIdentifierList = [];
+        this.lockedDmsn = 0;
         this.isProcessEnable = false;
         this.createNewDisable = false;
         this.saveDataDisable = true;

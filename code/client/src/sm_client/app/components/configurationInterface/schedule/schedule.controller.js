@@ -1,4 +1,4 @@
-// LINT_TAG 15E3B6C8794A96A66BD9004DE1526F9D81E09B1B1CB42F77ED3ECE46B6A11F4D
+// LINT_TAG D1B7027823F735D32ECD6C14D89C9EE1306CE4EE01F6113D53F9F799AF77D006
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -256,7 +256,7 @@ class scheduleController extends configurationInterface {
             agentOptionsString = JSON.stringify(agentOptionsJson);
             let params = {
                 "agentStatusPk":  this.queryData.agentStatusPk,
-                "businessUnit":   this.userData.businessUnit,
+                "businessUnit":   this.domain.originalGridDataFromInterface.businessUnit,
                 "agentOptions":   agentOptionsString,
                 "updateSchedule": true,
                 "updateOptions":  false,
@@ -309,7 +309,7 @@ class scheduleController extends configurationInterface {
     refreshDataFields() {
         let params = {
             "agentStatusPk": this.queryData.agentStatusPk,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit":  this.domain.originalGridDataFromInterface.businessUnit
         };
         this.dataService.getAgentInfo(params)
             .then(result => result.data)

@@ -80,7 +80,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label ng-mouseenter="vm.openHelpInfo('When_Reversing_or_Reassigning', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.reasCmntPrmptValue"></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.reasCmntPrmptValueModified()" ng-model="vm.domain.currentSelectedRecord.reasCmntPrmptValue"></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
