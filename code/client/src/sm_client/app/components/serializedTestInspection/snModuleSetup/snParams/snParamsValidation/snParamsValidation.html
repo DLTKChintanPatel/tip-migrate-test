@@ -5,16 +5,16 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].VALIDATION_CODES}}">{{vm.vari[0].VALIDATION_CODES}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-12 col-xs-12 ">
-                        <label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}">{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
-                        <label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}">{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
-                        <label ng-attr-title="{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}">{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
-                        <label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}">{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
-                        <label ng-attr-title="{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}">{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}</label>
+                        <label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
+                        <label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
+                        <label ng-attr-title="{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
+                        <label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
+                        <label ng-attr-title="{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}</label>
                     </div>
                     <div class="col-md-7 col-sm-12 col-xs-12">
                        <div class="row margin-btn-rows">
                             <div class="col-md-6">
-                                <label>{{ vm.vari[0].PART_NUMBER }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER }}</label>
                             </div>
                             <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.pnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -24,7 +24,7 @@
                        </div>
                        <div class="row margin-btn-rows">
                             <div class="col-md-6">
-                                <label>{{ vm.vari[0].WORK_ORDER }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].WORK_ORDER }}</label>
                             </div>
                             <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.woValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -34,7 +34,7 @@
                        </div>
                        <div class="row margin-btn-rows">
                             <div class="col-md-6">
-                                <label>{{ vm.vari[0].DEFECT_CODE }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DEFECT_CODE }}</label>
                             </div>
                             <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.defectValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -44,7 +44,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6">
-                                <label>{{ vm.vari[0].OPERATOR }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].OPERATOR }}</label>
                             </div>
                             <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.employeeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -54,7 +54,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6">
-                                <label>{{ vm.vari[0].OPERATION_CODE }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].OPERATION_CODE }}</label>
                             </div>
                             <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.operationValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -64,7 +64,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6">
-                                <label>{{ vm.vari[0].WORK_CENTER }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].WORK_CENTER }}</label>
                             </div>
                             <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.workCenterValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -74,7 +74,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6">
-                                <label>{{ vm.vari[0].PHANTOM_NEXT_ASSEMBLY }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PHANTOM_NEXT_ASSEMBLY }}</label>
                             </div>
                             <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.validatePhantomNextAssembly" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -84,7 +84,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6">
-                                <label>{{ vm.vari[0].CONTRACT }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CONTRACT }}</label>
                             </div>
                             <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.contractValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -92,12 +92,12 @@
                                 </select>
                             </div>
                             <div class="col-md-2">
-                               <label>{{vm.vari[0].LOCK}}</label> <input type="checkbox" ng-model="vm.domain.selectedListRow.lockContractFld" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                               <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCK}}</label> <input type="checkbox" ng-model="vm.domain.selectedListRow.lockContractFld" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6">
-                                <label>{{ vm.vari[0].PROJECT }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PROJECT }}</label>
                             </div>
                             <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.projectValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -105,7 +105,7 @@
                                 </select>
                             </div>
                             <div class="col-md-2">
-                                <label>{{vm.vari[0].LOCK}}</label><input type="checkbox" ng-model="vm.domain.selectedListRow.lockProjectFld" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCK}}</label><input type="checkbox" ng-model="vm.domain.selectedListRow.lockProjectFld" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                             </div>
                         </div>
                     </div>
@@ -116,7 +116,7 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMPONENT_DETAILS_TEST_INSPECTION_SCREEN}}">{{vm.vari[0].COMPONENT_DETAILS_TEST_INSPECTION_SCREEN}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].HEAT_CODE }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].HEAT_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.componentHeatValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -124,7 +124,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].PART_NUMBER }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.componentValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -134,7 +134,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].TRACE_CODE }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].TRACE_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.componentTraceValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -142,7 +142,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].SERIAL_NUMBER }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SERIAL_NUMBER }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.componentSnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -152,7 +152,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].DATE_CODE }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.componentDateValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -160,7 +160,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].SUPPLIER }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUPPLIER }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.supplierValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -170,7 +170,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].LOT_CODE }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOT_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.componentLotValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -178,7 +178,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].REFERENCE_DESIGNATOR }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REFERENCE_DESIGNATOR }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.componentRefDesigValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -195,7 +195,7 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_MANAGMENT}}">{{vm.vari[0].TRACEABLE_CONFIGURATION_MANAGMENT}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].HEAT_CODE }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].HEAT_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.heatCodeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -203,7 +203,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].RECEIVER_NUMBER }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].RECEIVER_NUMBER }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.receiverValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -213,7 +213,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].TRACE_CODE }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].TRACE_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.traceCodeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -221,7 +221,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].DATE_CODE }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.dateCodeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -231,7 +231,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].WORK_ORDER }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].WORK_ORDER }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.lowerWorkOrderValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -239,7 +239,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].LOT_CODE }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOT_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.lotCodeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -249,7 +249,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].SHELF_LIFE_WIP_EXPIRATION }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SHELF_LIFE_WIP_EXPIRATION }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.shelfLifeWipExpireValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -257,7 +257,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].SHELF_LIFE_EXPIRATION }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SHELF_LIFE_EXPIRATION }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.shelfLifeExpireValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -267,7 +267,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3">
-                                    <label>{{ vm.vari[0].INVENTORY_ITEM_NUMBER }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].INVENTORY_ITEM_NUMBER }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.inventoryItemNumberValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -285,7 +285,7 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TOOL_USAGE_CONTROL}}">{{vm.vari[0].TOOL_USAGE_CONTROL}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-9">
-                                    <label>{{ vm.vari[0].TOOL_NUMBER }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].TOOL_NUMBER }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.gageValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -295,7 +295,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-9">
-                                    <label>{{ vm.vari[0].VALIDATE_NUMBERS_OF_TOOLS_ENTERED }}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].VALIDATE_NUMBERS_OF_TOOLS_ENTERED }}</label>
                                 </div>
                                 <div class="col-md-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.toolNumbersEntered" ng-disabled="!vm.domain.setScreenAccess()" ng-options="item.id as item.name for item in vm.nmpOptions" ng-change="vm.dataChanged()">
@@ -314,7 +314,7 @@
                     <div class="col-md-12 col-sm-12 col-xs-12 ">
                         <div class="row margin-btn-rows">
                             <div class="col-md-9 col-sm-8 col-xs-10">
-                                <label style="float:right">{{vm.vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_COMBO}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Internal_Assembly_Unq_SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_COMBO}}</label>
                             </div>
                             <div class="col-md-3 col-sm-4 col-xs-2 ">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.snUniqueOrSnPn" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -328,7 +328,7 @@
                                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ALL_SCREEN_EXCEPT_CM}}">{{vm.vari[0].ALL_SCREEN_EXCEPT_CM}}</legend>
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-9 col-sm-8 col-xs-10">
-                                            <label style="float:right">{{vm.vari[0].SERIALIZED_ASSEMBLY_VALIDATION}}</label>
+                                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIALIZED_ASSEMBLY_VALIDATION}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
                                             <select class="form-control" ng-model="vm.domain.selectedListRow.snValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -345,7 +345,7 @@
                                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_MANAGMENT}}">{{vm.vari[0].TRACEABLE_CONFIGURATION_MANAGMENT}}</legend>
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-9 col-sm-8 col-xs-10">
-                                            <label style="float:right">{{vm.vari[0].UPPER_LEVEL_SERIALIZED_ASSEMBLY}}</label>
+                                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UPPER_LEVEL_SERIALIZED_ASSEMBLY}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
                                             <select class="form-control" ng-model="vm.domain.selectedListRow.cnfgUSnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -356,7 +356,7 @@
                                     <fieldset class="scheduler-border">
                                         <div class="row margin-btn-rows">
                                             <div class="col-md-9 col-sm-8 col-xs-10">
-                                                <label style="float:right">{{vm.vari[0].LOWER_LEVEL_SERIALIZED_ASSEMBLY}}</label>
+                                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOWER_LEVEL_SERIALIZED_ASSEMBLY}}</label>
                                             </div>
                                             <div class="col-md-3 col-sm-4 col-xs-2 ">
                                                 <select class="form-control" ng-model="vm.domain.selectedListRow.cnfgLSnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -366,7 +366,7 @@
                                         </div>
                                         <div class="row margin-btn-rows">
                                             <div class="col-md-9 col-sm-8 col-xs-10">
-                                                <label style="float:right">{{vm.vari[0].ALSO_VALIDATE_USING_SERIAL_NUMBERS_ENTERED_IN_RECEIVING_INSPECTION}}</label>
+                                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Also_Validate_Using_Serial_Numbers_Entered', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALSO_VALIDATE_USING_SERIAL_NUMBERS_ENTERED_IN_RECEIVING_INSPECTION}}</label>
                                             </div>
                                             <div class="col-md-3 col-sm-4 col-xs-2 ">
                                                 <input type="checkbox" ng-model="vm.domain.selectedListRow.useSnFromRi" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">  
@@ -376,7 +376,7 @@
                                     <fieldset class="scheduler-border">
                                         <div class="row margin-btn-rows">
                                             <div class="col-md-9 col-sm-8 col-xs-10">
-                                                <label style="float:right">{{vm.vari[0].ALLOW_A_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_MULTIPLE_LOWER_LEVEL_CONFIGS}}</label>
+                                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Unique_serial_config_Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_A_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_MULTIPLE_LOWER_LEVEL_CONFIGS}}</label>
                                             </div>
                                             <div class="col-md-3 col-sm-4 col-xs-2 ">
                                                     <input type="checkbox" ng-model="vm.domain.selectedListRow.allowDupLl" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">    
@@ -384,7 +384,7 @@
                                         </div>
                                         <div class="row margin-btn-rows">
                                             <div class="col-md-9 col-sm-8 col-xs-10">
-                                                <label style="float:right">{{vm.vari[0].PERFORM_NON_NULL_VALIDATION_WHEN_POSTING_OR_APPLYING_CHANGES_TO_A_CONFIGURATION__INSTEAD_OF_WAITING_UNITL_PRESSING_COMPLETE_BUTTON}}</label>
+                                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Perform_Validation_when_Applying', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERFORM_NON_NULL_VALIDATION_WHEN_POSTING_OR_APPLYING_CHANGES_TO_A_CONFIGURATION__INSTEAD_OF_WAITING_UNITL_PRESSING_COMPLETE_BUTTON}}</label>
                                             </div>
                                             <div class="col-md-3 col-sm-4 col-xs-2 ">
                                                 <input type="checkbox" ng-model="vm.domain.selectedListRow.validateConfigAfterChange" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">  
@@ -400,7 +400,7 @@
                                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CUSTOMER_ASSEMBLY}}">{{vm.vari[0].CUSTOMER_ASSEMBLY}}</legend>
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-9 col-sm-8 col-xs-10">
-                                            <label style="float:right">{{vm.vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_NUMBER_COMB}}</label>
+                                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Customer_Assembly_Unique_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_NUMBER_COMB}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
                                             <select class="form-control" ng-model="vm.domain.selectedListRow.csnUniqOrSnPn" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -410,7 +410,7 @@
                                     </div>
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-9 col-sm-8 col-xs-10">
-                                            <label style="float:right">{{vm.vari[0].SERIALIZED_ASSEMBLY_DUPLICATION}}</label>
+                                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIALIZED_ASSEMBLY_DUPLICATION}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
                                             <select class="form-control" ng-model="vm.domain.selectedListRow.custSnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -427,7 +427,7 @@
                                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL_PROCESSING}}">{{vm.vari[0].GENERAL_PROCESSING}}</legend>
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-9 col-sm-8 col-xs-10">
-                                            <label style="float:right">{{vm.vari[0].ALLOW_PHANTOM_PART_SERIAL_NUMBER_ASSIGNMENT}}</label>
+                                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Phantom_Part_SN_Assignment', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_PHANTOM_PART_SERIAL_NUMBER_ASSIGNMENT}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
                                             <input type="checkbox" ng-model="vm.domain.selectedListRow.allowPhantomSnAssign" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">     
@@ -435,7 +435,7 @@
                                     </div>
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-9 col-sm-8 col-xs-10">
-                                            <label style="float:right">{{vm.vari[0].ALLOW_SUPPRESSION_OF_EXTERNALLY_MANAGED_PART_NUMBERS}}</label>
+                                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Suppression_Externally_Managed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_SUPPRESSION_OF_EXTERNALLY_MANAGED_PART_NUMBERS}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
                                             <input type="checkbox" ng-model="vm.domain.selectedListRow.allowSuppressExtParts" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">     
@@ -443,7 +443,7 @@
                                     </div>
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-9 col-sm-8 col-xs-10">
-                                            <label style="float:right">{{vm.vari[0].ALLOW_MORE_SERIAL_NUMBER_ASSIGNMENTS_THAN_WO_QTY}}</label>
+                                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_More_Serial_Number_Entries', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_MORE_SERIAL_NUMBER_ASSIGNMENTS_THAN_WO_QTY}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
                                             <select class="form-control" ng-model="vm.domain.selectedListRow.snGtrThanWoQty" ng-disabled="!vm.domain.setScreenAccess()" ng-options="item.id as item.name for item in vm.nmpOptions" ng-change="vm.dataChanged()">                            
