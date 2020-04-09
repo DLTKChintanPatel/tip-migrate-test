@@ -1,4 +1,4 @@
-// LINT_TAG 2988425E37A797498EC9A71445B5EFABB665CDA9FF966F32A8A71E97AC00871A
+// LINT_TAG 872AC803E405D447840BE550276114024BB1C3691B1F426F589CB6C18DF9AA8
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -136,24 +136,28 @@ class IpTypeParamsListController extends IpTypeParamsController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
-            if ( this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 && this.firstLoad ) {
-                self.domain.setCurrentGridResults( self.mapSource.store()._array );
+            if ( this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0) {
+                if (this.firstLoad) {
+                    self.domain.setCurrentGridResults( self.mapSource.store()._array );
+
+                    let lastSelectedRow = self.domain.getSelectedListRow();
+                    if (lastSelectedRow == null ) {
+                        e.component.selectRowsByIndexes( 0 );
+                        self.ipGlobalRowData = e.component.getSelectedRowsData( 0 )[0];
+                        self.domain.setSelectedListRow( self.ipGlobalRowData );
+                        this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.indexOf( self.ipGlobalRowData );
+                        // self.updateHeaderInfo(self.ipGlobalRowData);
+                    } else if ( lastSelectedRow ) {
+                        this.changeSelectedRow();
+                    }
+                }
+
                 this.firstLoad = false;
+
                 var dataGrid = getGridInstance( self.ipTypeParamsListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                var lastSelectedRow = self.domain.getSelectedListRow();
-                if (lastSelectedRow == null ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.ipGlobalRowData = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.setSelectedListRow( self.ipGlobalRowData );
-                    this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.indexOf( self.ipGlobalRowData );
-                    // self.updateHeaderInfo(self.ipGlobalRowData);
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
-                }
 
                 self.mapSource.filter( filter ? filter : null );
                 self.mapSource.sort( sortOptions ? sortOptions : null );
@@ -165,8 +169,8 @@ class IpTypeParamsListController extends IpTypeParamsController {
                             $log.info( 'My filtered datasource', items );
                             self_.domain.setCurrentGridResults( items );
                             if ( !self_.firstLoad ) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
+                                self_.domain.currentIpTypeParamsRecordIndex = 0;
+                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentIpTypeParamsRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
                                 self_.domain.createNewDisable = true;
                             // } else {

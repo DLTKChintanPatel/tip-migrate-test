@@ -1,4 +1,4 @@
-// LINT_TAG 5E4A648C65B7A0740915478758B21FF6FC83DF8922FF1E93345B4015151674EF
+// LINT_TAG 98CDF0E2B9EECE792E56F34C89274BD3F8D9AD5FAD185F725205854DF9BFEED
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -195,7 +195,6 @@ class LocationCodeBinLocationController extends LocationCodeController {
             self.domain.recordEdited = true;
             self.domain.saveDataDisable = true;
             self.selectedRelationKey = null;
-            self.deleteRelation(e.data);
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.locationCodeBinLocationListGridContainer, self.locationCodeBinLocationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -247,6 +246,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
         if (selectedRow && selectedRow[0].binLocationCode) {
             let grid = getGridInstance(this.locationCodeBinLocationListGridContainer);
             let rows = grid.getVisibleRows();
+            this.domain.recordIsEdited();
             rows[grid.getRowIndexByKey(this.binKey)].data.binLocationCode = selectedRow[0].binLocationCode;
         }
     }
@@ -312,25 +312,10 @@ class LocationCodeBinLocationController extends LocationCodeController {
         angular.element('#warningDelete').modal('show');
     }
 
-    triggerDeleteRelation () {
-        let dataGrid = getGridInstance( this.locationCodeBinLocationListGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData();
-        if ( selectedRows && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.locateCode ) {
-            $log.info( 'clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys() );
-            let rowKeys = dataGrid.getSelectedRowKeys();
-            let self = this;
-            angular.forEach( rowKeys, ( row, key ) => {
-                $log.info( 'clickDelete row', row );
-                let rIndex = gridGetRowIndexByKey( self.locationCodeBinLocationListGridContainer, row );
-                gridDeleteRow( self.locationCodeBinLocationListGridContainer, rIndex );
-            } );
-        }
-    }
-
-    deleteRelation (record) {
-        if (this.domain.recordEdited) {
+    deleteRelation() {
+        if (this.selectedRelationKey && this.selectedRelationKey.binLocationCode) {
             let locList = [];
-            locList.push(record);
+            locList.push(this.selectedRelationKey);
             let params = {
                 "isDeleting":     true,
                 "locationCode":   this.domain.currentSelectedRecord,
