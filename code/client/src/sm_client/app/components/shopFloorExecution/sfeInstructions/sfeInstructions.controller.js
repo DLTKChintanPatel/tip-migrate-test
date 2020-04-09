@@ -1,4 +1,4 @@
-// LINT_TAG B68EDC5C1B98BC9B745C52E579927372C1E2DA247262989C1E9E341BBCC7C1E7
+// LINT_TAG 89771C73E6C5C1378639087BB7C6962168E926E586F73D57504736FCC1C92EB4
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -36,7 +36,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
         this.customDataCaptureInstView = [];
         this.customElementInstData = {};
-        this.customElementsUpdated = false;
+        this.domain.customElementsUpdated = false;
 
         var self = this;
         $scope.$on( 'OPERATION_CHANGED', function ( event, arg ) {
@@ -341,13 +341,13 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     html = self.$compile(html)(self.$scope);
                 }
             }
-            this.customElementsUpdated = false;
+            this.domain.customElementsUpdated = false;
             this.assignUILayoutDataSources(this.customDataCaptureInstView);
         }
     }
 
     customeElementDataInstUpdated() {
-        this.customElementsUpdated = true;
+        this.domain.customElementsUpdated = true;
     }
 
     // toggleImage () {
@@ -544,7 +544,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             this.setSpecificInstructions();
                             this.getSavedElementsInstData();
                         });
-                        this.customElementsUpdated = false;
+                        this.domain.customElementsUpdated = false;
                         //this.domain.externalDomain.refreshData = true;
                         this.$scope.$emit('UPDATE_OP_STATUS');
                         // this.materialExpirSupOverrides = [];
@@ -799,11 +799,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     allowPrevInstDataCapture () {
-        return ( this.snTransHistSnList && !this.customElementsUpdated && this.dataCaptureIndex > 0 ) ? true : false;
+        return ( this.snTransHistSnList && !this.domain.customElementsUpdated && this.dataCaptureIndex > 0 ) ? true : false;
     }
 
     allowNextInstDataCapture () {
-        return ( this.snTransHistSnList && !this.customElementsUpdated && this.dataCaptureIndex < ( this.snTransHistSnList.length - 1 ) ) ? true : false;
+        return ( this.snTransHistSnList && !this.domain.customElementsUpdated && this.dataCaptureIndex < ( this.snTransHistSnList.length - 1 ) ) ? true : false;
     }
 
     prevRecordInstDataCapture() {
@@ -845,7 +845,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     cancelInstCustomElementsData() {
-        this.customElementsUpdated = false;
+        this.domain.customElementsUpdated = false;
         this.setSpecificInstructions();
         this.getSavedElementsInstData();
     }
@@ -895,7 +895,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 element.dataSource[element.bindValue] = "";
             }
         }
-        this.customElementsUpdated = true;
+        this.domain.customElementsUpdated = true;
     }
 
     stopStampEvent(element) {
@@ -925,7 +925,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 break;
             case "stateChange":
                 if (event) {
-                    if (this.customElementsUpdated) {
+                    if (this.domain.customElementsUpdated) {
                         this.warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
                         angular.element('#sfeInstWarningMess').modal('show');
                         event.preventDefault();
