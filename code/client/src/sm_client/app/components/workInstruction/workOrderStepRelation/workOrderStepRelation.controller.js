@@ -1,4 +1,4 @@
-// LINT_TAG ADFA990596574182CFF31DBF23C8A773F8B939F39D89065725EEBDED88E9A87C
+// LINT_TAG 8EC5AFAEA28D27D59CF480F2E82937C3072AE9BAFEC4999EE9EC327E620BEAA2
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -727,7 +727,7 @@ class WOOpStepRelController extends WorkInstructionController {
             //     e.component.selectRowsByIndexes(self.newRec);
             // }
             var index = self.opStepListGridData.indexOf(e.data);
-            if ((self.opRecordedEdited == true && e.key != self.selectedStep) || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)) {
+            if ((self.opRecordedEdited == true && e.key != self.selectedStep) || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost) || (e.key && e.key.operationStatus != 'W')) {
                 e.cancel = true;
             }
         };
@@ -939,7 +939,7 @@ class WOOpStepRelController extends WorkInstructionController {
     openOperationFindForm(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if ((self.opRecordedEdited && this.gridKey != this.selectedStep) || (this.gridKey && this.gridKey.fromHost == "T" && !this.allowEditRouteFromHost)) {
+        if ((self.opRecordedEdited && this.gridKey != this.selectedStep) || (this.gridKey && this.gridKey.fromHost == "T" && !this.allowEditRouteFromHost) || (this.gridKey && this.gridKey.operationStatus != 'W')) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
