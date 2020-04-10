@@ -1,4 +1,4 @@
-// LINT_TAG A6891C28F796EEB849C6E64FDCBFF191484EA4DE786264D1B793EEADBEF56327
+// LINT_TAG 3888E9CCFC54DB2185A38A38C9E6DCCC7ACA849EE611666433830FF55F183413
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -742,7 +742,9 @@ class ShopFloorExecutionController extends ComponentController {
             "mode":           'standard',
             "preloadEnabled": true
         };
-        gridConfig.height = 850;
+        gridConfig.height = function() {
+            return window.innerHeight / 1.35;
+        };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
