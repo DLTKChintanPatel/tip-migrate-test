@@ -20,5 +20,6 @@ DbUpdater/DBUpdaterApplication/.settings/
 DbUpdater/.idea/
 DbUpdater/dbupdater/
 DbUpdater/domainXmlFiles/
-PartNumberCleanUp/target/
-PartNumberCleanUp/.idea/
+CleanDBTool/.idea/
+CleanDBTool/CleanDBToolApplication/target/
+CleanDBTool/CleanDBToolApplication/.idea/
