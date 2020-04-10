@@ -1,0 +1,65 @@
+/*
+   Quality Database Modification Oracle Script
+   Copyright (C) TIP Technologies, Inc. 1989-2020
+    mods by: enosis
+       date: 04/10/2020
+   versions: 10.0.0.12
+      issue: TQ-2307
+       desc: Add column in GT Type Ext for Program notification template. Insert the default template for all business unit. Update the program notification template value to default for existing gtType 
+*/
+
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o200410a';
+  res := update_begin_step(filename, '10.0.0.12');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	
+
+    ALTER TABLE GT_TYPE_EXT ADD NOTI_TEMPLT_PROGRAM VARCHAR2(100 CHAR) DEFAULT 'Default GT Program Notification Template' NULL;
+    ALTER TABLE GT_TYPE_EXT_HIST ADD NOTI_TEMPLT_PROGRAM VARCHAR2(100 CHAR) DEFAULT 'Default GT Program Notification Template' NULL;
+
+    UPDATE GT_TYPE_EXT SET NOTI_TEMPLT_PROGRAM = 'Default GT Program Notification Template';
+    UPDATE GT_TYPE_EXT_HIST SET NOTI_TEMPLT_PROGRAM = 'Default GT Program Notification Template';
+
+    INSERT INTO 
+      G_NOTIFICATION_TEMPLATE
+      (DESCRIPTION,
+      BUSINESS_UNIT,
+      MODULE_TYPE,
+      SUBJECT,
+      FROM_EMAIL,
+      CONTENT)
+    SELECT 'Default GT Program Notification Template',
+      BUSINESS_UNIT,
+      'GT',
+      'Asset Number <ASSET_NUMBER> has Been Checked out to Customer <CUSTOMER_NUMBER>',
+      'SMTP_USERNAME',
+      '<p>GT Asset &lt;ASSET_NUMBER&gt; in  Asset Type(&lt;GT_TYPE&gt;) and Stock Room Location (&lt;STOCK_ROOM&gt;) has Been Checked out to Customer (&lt;CUSTOMER_NUMBER&gt;).</p><p><br></p><p>Calibration Due (&lt;CALIBRATION_DUE_DATE&gt;), Transaction Due (&lt;TRANSACTION_DUE_DATE&gt;) or Preventive Maintenance Due (&lt;PM_DUE_DATE&gt;) in Business Unit &lt;BUSINESS_UNIT&gt;</p><p>&lt;CHECKED_OUT_BY&gt; &lt;CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL&gt;</p>'
+    FROM G_BUSINESS_UNIT
+    WHERE R_STATUS = 'A'
+      AND BUSINESS_UNIT NOT IN (
+        SELECT BUSINESS_UNIT
+      FROM G_NOTIFICATION_TEMPLATE
+      WHERE DESCRIPTION = 'Default GT Program Notification Template');
+  
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      commit;
+	  
+    end;
+  End If;	 
+END;
