@@ -1,4 +1,4 @@
-// LINT_TAG 23F69023E752A3637FFDB8451AE6CD7E86B8177BF18732EC408A358D331D8839
+// LINT_TAG E2A0D1D9369B0D64C829ABF4EFF9958859C3A1636D150CEBE53CA3B6D38826ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -176,8 +176,9 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
             if (transaction != null) {
                 transaction.rollback();
             }
-            session.close();
             throw e;
+        } finally {
+            session.close();
         }
     }
     
