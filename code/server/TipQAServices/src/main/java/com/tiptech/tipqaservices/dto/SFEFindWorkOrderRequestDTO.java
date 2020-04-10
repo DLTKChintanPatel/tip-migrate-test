@@ -1,4 +1,4 @@
-// LINT_TAG 9FF1499651D3A1965CB1D995292D4B2EC90106FD9BA183BD28A536DC0C63079B
+// LINT_TAG C16DB3DC25E7BEC2C2106C989E641DD75F32671E8511273225D68749820FED7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,7 @@ public class SFEFindWorkOrderRequestDTO {
     private String acctClassCode;
     private BigDecimal orderQty;
     private String routeReleased;
-    private String workOrderStatus;
+    private List<String> workOrderStatus;
     private String planner;
     private String subjobNum;
     private String customerId;
@@ -168,11 +168,11 @@ public class SFEFindWorkOrderRequestDTO {
         this.routeReleased = routeReleased;
     }
 
-    public String getWorkOrderStatus () {
+    public List<String> getWorkOrderStatus () {
         return workOrderStatus;
     }
 
-    public void setWorkOrderStatus ( String workOrderStatus ) {
+    public void setWorkOrderStatus ( List<String> workOrderStatus ) {
         this.workOrderStatus = workOrderStatus;
     }
 

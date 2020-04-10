@@ -1,4 +1,4 @@
-// LINT_TAG BB62C8A040282FF32DC0167872D87E2DF12AC98FBC2F3EF8AC0C0367D2A426B2
+// LINT_TAG 6E31230DD1B0857668F58E6AD68B1F5A6AD53181EF36FAD729F8661523C50352
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2175,10 +2175,19 @@ public class ShopFloorService {
         if (!str.isEmpty()) {
             criteria.add( str );
         }
-        
-        str = likeOrEqual("G_WORK_ORDERS.WORK_ORDER_STATUS", req.getWorkOrderStatus());
-        if (!str.isEmpty()) {
-            criteria.add( str );
+
+        if (req.getWorkOrderStatus() != null && !req.getWorkOrderStatus().isEmpty()) {
+            List<String> workOrderStatus = req.getWorkOrderStatus();
+            StringBuilder sb = new StringBuilder(128);
+            sb.append("G_WORK_ORDERS.WORK_ORDER_STATUS IN (");
+            for (int i = 0; i < workOrderStatus.size(); ++i) {
+                if (i > 0) {
+                    sb.append(", ");
+                }
+                sb.append("'" + workOrderStatus.get(i) + "'");
+            }
+            sb.append(")");
+            criteria.add(sb.toString());
         }
         
         str = likeOrEqual("G_WORK_ORDERS.PLANNER", req.getPlanner());
