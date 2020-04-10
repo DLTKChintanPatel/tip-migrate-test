@@ -1,4 +1,4 @@
-// LINT_TAG 2AC44BE4F83423E7A9E8D7B8259CC8A024776BA24B059373D84CB7C5F98B0509
+// LINT_TAG 39FACD983F63B5F6DD26395BA75745C8822B847DBD1D1B7D637E83E7142F2B7
 'use strict';
 import $log from 'hlog';
 
@@ -445,6 +445,11 @@ class sfeListService {
                 "alignment": 'center',
                 "dataField": 'opcodeRevision',
                 "caption":   lang.OPERATION_CODE_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE
             }
         ];
         return columns;

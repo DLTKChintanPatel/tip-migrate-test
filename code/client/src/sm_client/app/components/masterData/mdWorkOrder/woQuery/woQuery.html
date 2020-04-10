@@ -247,6 +247,13 @@
                 <input type="number" class="form-control input-sm" ng-model="vm.dataObject.mdTotalIncurCost">
             </div>
         </div>
+
+        <div class = "row">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="lotCode" ng-mouseenter="vm.openHelpInfo('LOT_CODE', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODE}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.dataObject.lotCode">
+            </div>
+        </div>
         
         <div class="grooveBorder row" style="margin-top: 10px;">
             <div class="row">

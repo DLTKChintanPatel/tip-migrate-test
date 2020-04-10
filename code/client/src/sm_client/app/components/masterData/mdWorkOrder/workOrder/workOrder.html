@@ -213,6 +213,12 @@
                 <input type="number" min="0" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.totalIncurredCost">
             </div>
         </div>
+        <div class = "row">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="lotCode" ng-mouseenter="vm.openHelpInfo('LOT_CODE', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODE}}</label>
+                <input type="text" class="form-control input-sm" ng-change="vm.dataChanged()" capitalize="true" ng-disabled="true" ng-model="vm.workOrderData.lotCode">
+            </div>
+        </div>
 
 
         <div class="grooveBorder row" style="margin-top: 10px;">

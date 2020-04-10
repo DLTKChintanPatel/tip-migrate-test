@@ -1,4 +1,4 @@
-// LINT_TAG AC3D5684746246BDCAA55EEED0565959418C8227EBC05CA7C6406E29D85A3756
+// LINT_TAG 2E9BCED0D2BEDD973B49EAFC53CEC1C45188578D03E7346743597BDB25A17782
 'use strict';
 
 class woListService {
@@ -231,6 +231,11 @@ class woListService {
                 "dataField": 'alternate',
                 "caption":   lang.ALTERNATE
             },
+            {
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE,
+            }
         ];
         return columns;
     }

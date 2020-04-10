@@ -1,4 +1,4 @@
-// LINT_TAG 4D3DD83BECBFDFFE4A518A6E7815A02752FCDEB9D8F9F8678AAE64BE85B37140
+// LINT_TAG 324A7CF34E2A49FF15B180F06807E82C9BA9D05BDBBC5BAC1BF0BC83A47DB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -118,7 +118,8 @@ class WorkOrderFindFormController extends ComponentController {
             "planNumber":              this.findForm.planNumber,
             "planRevision":            this.findForm.planRevision,
             "alternate":               this.findForm.alternate,
-            "excludeWorkOrderOpSteps": this.excludeWorkOrderOpSteps
+            "excludeWorkOrderOpSteps": this.excludeWorkOrderOpSteps,
+            "lotCode":                 this.findForm.lotCode
         };
         this.dataService.findWorkOrderList( params ).then( data => {
             if ( data.data.message ) {
@@ -344,6 +345,11 @@ class WorkOrderFindFormController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'alternate',
                 "caption":   lang.ALTERNATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE
             }
 
         ];
