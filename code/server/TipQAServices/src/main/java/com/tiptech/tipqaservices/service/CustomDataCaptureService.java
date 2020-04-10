@@ -1,4 +1,4 @@
-// LINT_TAG A2CAFB635A6E79DBE8B24E92B4C9071DD79469D95613B083F2D8F35F7A690F1C
+// LINT_TAG 6686DD21608EFDD1B5F6F4EBAACE1A4E5F412E5E7E5B9C5E2AEDBC46F78C4BEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -839,9 +839,10 @@ public class CustomDataCaptureService {
         ObjectNode root = (ObjectNode)mapper.readTree(req.getAttributes());
         root.set("spcCritSn", new LongNode(insertResponse.getCritSn()));
         customElementCreateReq = new CustomElementCreateRequestDTO();
+        BeanUtils.copyProperties(customElementCreateResponse.getElement(), customElementCreateReq);
         customElementCreateResponse = new CustomElementCreateResponseDTO();
-        req.setAttributes(root.toString());
-        BeanUtils.copyProperties(req, customElementCreateReq);
+        customElementCreateReq.setAttributes(root.toString());
+        customElementCreateReq.setLoginId(req.getLoginId());
         customElementCreateReq.setNonUpdateRevision(true);
         if(customElementCreateReq.getGUiElementsPk() == 0) {
             List<GUiElements> customElements = customElementDao.findCustomElements(
@@ -1189,7 +1190,7 @@ public class CustomDataCaptureService {
         } else {
             //Only for SPC
             uiElement = oldUiElement;
-            this.initializeCustomElement(uiElement, request);
+//            this.initializeCustomElement(uiElement, request);
         }
         boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
         // custom Logic for timeLapse
