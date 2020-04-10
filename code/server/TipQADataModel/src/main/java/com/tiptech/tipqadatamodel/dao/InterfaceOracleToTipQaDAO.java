@@ -1,4 +1,4 @@
-// LINT_TAG 838D026BAC35391760B7E1184769A37FE16CB8B028E5E6497BA9EDD286C01337
+// LINT_TAG 6ED8B790486AC4E228AABA4A10097681CA8BD28B25DCE2EBA78FF385FBB33E41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -188,6 +188,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     @Autowired
     private StgLotTransactionsDAO stgLotTransactionsDAO;
 
+    @Autowired
+    private TraceableConfigurationListDAO traceableConfigurationListDAO;
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
@@ -733,6 +735,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 return false;
             }
 
+            String assignWoAsLotCode = traceableConfigurationListDAO.checkWOasLotCode(agentInfo.getBusinessUnit());
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
             lastRan = hostDateObj.getDateModified();
@@ -887,8 +890,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setCompletionSubinventory(queryResult[19] != null ? String.valueOf(queryResult[19]) : "");
                         stgWorkOrder.setMrpRouteRev((String)queryResult[20]);
                         stgWorkOrder.setAlternate((String)queryResult[21]);
-                        stgWorkOrder.setLotCode((String)queryResult[22]);
-                        
+
+                        stgWorkOrder.setLotCode("T".equals(assignWoAsLotCode) ? stgWorkOrder.getWorkOrder(): (String)queryResult[22]);
+
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);
 
