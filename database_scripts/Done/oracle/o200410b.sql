@@ -32,7 +32,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	  BEGIN
-		Execute Immediate 'ALTER TABLE G_WORK_ORDERS ADD LOT_CODE VARCHAR2(80)';
+		Execute Immediate 'ALTER TABLE G_WORK_ORDERS ADD LOT_CODE VARCHAR2(80 CHAR)';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;

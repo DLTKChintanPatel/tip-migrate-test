@@ -24,10 +24,18 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
+	select @cnt = count(1) from q_type_quickfield where q_type = 'SN_TC' and q_field_id = 892;
+	if @cnt < 1
+	BEGIN
+	  INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) VALUES(892, 'LOT_CODE', 'SFE_WO_GROUP', 'text', 'G_WORK_ORDERS.LOT_CODE', 'T');
+	End;
 	
-	INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) VALUES(892, 'LOT_CODE', 'SFE_WO_GROUP', 'text', 'G_WORK_ORDERS.LOT_CODE', 'T');
+	select @cnt = count(1) from q_type_quickfield where q_type = 'SFE_WO' and q_field_id = 892;
+	if @cnt < 1
+	BEGIN
+	  INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) VALUES('SFE_WO', 892, 270, 'SFE_WO_GROUP', 'text', NULL, NULL);
+	End;
 	
-	INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) VALUES('SFE_WO', 892, 270, 'SFE_WO_GROUP', 'text', NULL, NULL);
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
