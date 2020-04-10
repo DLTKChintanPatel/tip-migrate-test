@@ -1,4 +1,4 @@
-// LINT_TAG 43EBB1EE91E6D23670323E3A41C7196037DCAB7C1BBCA145D2F6CB512268C9E1
+// LINT_TAG 66AD9FF507777B1C2E60F891F86F4154F91A9076A229409E99B7C20246D3FD05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -190,7 +190,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.TASK_ID, \n" );
         sb.append( "G_WORK_ORDERS.PLANNING_GROUP, \n" );
         sb.append( "G_PROJECT_TASK.TASK_NAME, \n" );
-        sb.append( "G_WORK_ORDERS.ALTERNATE \n" );
+        sb.append( "G_WORK_ORDERS.ALTERNATE, \n" );
+        sb.append( "G_WORK_ORDERS.LOT_CODE \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -336,6 +337,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPlanningGroup((String)item[62]);
             dto.setTask((String)item[63]);
             dto.setAlternate((String) item[64]);
+            dto.setLotCode((String) item[65]);
             response.add( dto );
         }
         return response;
@@ -1014,7 +1016,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.PART_BUYER,  \n" );
         sb.append( "G_ITEM_MASTER.PART_FAMILY,  \n" );
         sb.append( "G_PROJECT.PRIORITY_RATING, \n" );
-        sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP \n" );
+        sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP, \n" );
+        sb.append( " G_WORK_ORDERS.LOT_CODE ");
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
             sb.append( join );
@@ -1109,6 +1112,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartFamily( (String) item[36] );
             dto.setPriorityRating( (String) item[37] );
             dto.setAttachmentGrp(( (BigDecimal) item[38] ).longValue() );
+            dto.setLotCode((String) item[39]);
             response.add( dto );
         }
 

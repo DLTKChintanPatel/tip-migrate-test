@@ -1,4 +1,4 @@
-// LINT_TAG 4A597F4E1861C269906BC68FA04996C0ACEB871E97F1A2A5BD351F7A1F5A1F8C
+// LINT_TAG BE1198F17CCC4DDBF421996C2CB630388459FBEFBEC51DC832D2139F83FA196C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1344,7 +1344,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_PROJECT_TASK.TASK_NAME, \n ");
         sb.append("G_WORK_ORDERS.PLANNING_GROUP, \n ");
         sb.append("G_WORK_ORDERS.WORK_ORDER_REVISION, \n ");
-        sb.append("G_WORK_ORDERS.CHANGE_EVENT_NUM \n ");
+        sb.append("G_WORK_ORDERS.CHANGE_EVENT_NUM, \n ");
+        sb.append("G_WORK_ORDERS.LOT_CODE \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1563,6 +1564,13 @@ public class WorkOrderDAO extends BaseDAO {
                 sb.append(" AND G_WORK_ORDERS.PLANNING_GROUP = :planningGroup \n");
             }
         }
+        if(!isNullorEmpty(req.getLotCode())) {
+            if(req.getLotCode().contains("%")) {
+                sb.append(" AND G_WORK_ORDERS.LOT_CODE LIKE :lotCode \n");
+            } else {
+                sb.append(" AND G_WORK_ORDERS.LOT_CODE = :lotCode \n");
+            }
+        }
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
         }
@@ -1715,7 +1723,9 @@ public class WorkOrderDAO extends BaseDAO {
         if(!isNullorEmpty(req.getPlanningGroup())) {
             query.setParameter("planningGroup", req.getPlanningGroup());
         }
-        
+        if(!isNullorEmpty(req.getLotCode())) {
+            query.setParameter("lotCode", req.getLotCode());
+        }
         if(req.isIsFromDashboard()) {
             query.setParameter("businessUnit", req.getBusinessUnit());
             query.setParameterList("approvalGroup", approvalGroup);
@@ -1793,6 +1803,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setPlanningGroup((String) element[64]);
 			record.setWorkOrderRevision((element[65] != null) ? ((BigDecimal) element[65]).longValue() : 0L);
 			record.setChangeEventNum((element[66] != null) ? ((BigDecimal) element[66]).longValue() : 0L);
+			record.setLotCode((String) element[67]);
 			response.add(record);
         }
         return response;

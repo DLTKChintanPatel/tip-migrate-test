@@ -1,4 +1,4 @@
-// LINT_TAG 31EA631BE5BEF33997FF21E6A2010E684F0B09EA31A292779CC8F3CC2B2CC4D5
+// LINT_TAG 6E31230DD1B0857668F58E6AD68B1F5A6AD53181EF36FAD729F8661523C50352
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2175,10 +2175,19 @@ public class ShopFloorService {
         if (!str.isEmpty()) {
             criteria.add( str );
         }
-        
-        str = likeOrEqual("G_WORK_ORDERS.WORK_ORDER_STATUS", req.getWorkOrderStatus());
-        if (!str.isEmpty()) {
-            criteria.add( str );
+
+        if (req.getWorkOrderStatus() != null && !req.getWorkOrderStatus().isEmpty()) {
+            List<String> workOrderStatus = req.getWorkOrderStatus();
+            StringBuilder sb = new StringBuilder(128);
+            sb.append("G_WORK_ORDERS.WORK_ORDER_STATUS IN (");
+            for (int i = 0; i < workOrderStatus.size(); ++i) {
+                if (i > 0) {
+                    sb.append(", ");
+                }
+                sb.append("'" + workOrderStatus.get(i) + "'");
+            }
+            sb.append(")");
+            criteria.add(sb.toString());
         }
         
         str = likeOrEqual("G_WORK_ORDERS.PLANNER", req.getPlanner());
@@ -2218,6 +2227,11 @@ public class ShopFloorService {
         
         if ( req.getTemplateRouteRevUsed() != null ) {
             str = "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED = " + req.getTemplateRouteRevUsed().toString();
+            criteria.add( str );
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getLotCode())) {
+            str = likeOrEqual("G_WORK_ORDERS.LOT_CODE" , req.getLotCode()) ;
             criteria.add( str );
         }
         

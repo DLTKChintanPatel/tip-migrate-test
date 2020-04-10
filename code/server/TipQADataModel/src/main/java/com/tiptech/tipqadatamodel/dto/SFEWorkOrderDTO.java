@@ -1,4 +1,4 @@
-// LINT_TAG F14CC8D5C439930707932E00A345165D2450C66C58F5A9FCF81C9ED537A44467
+// LINT_TAG 30D11168C61211F23FC2B21A3B8B5B37AA4FF3A9D75087FE0B713DA03863522
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,6 +103,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String planningGroup;
     private String task;
     private String alternate;
+    private String lotCode;
     
 
     public String getPlanApprovalStatus() {
@@ -683,5 +684,13 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setAlternate(String alternate) {
         this.alternate = alternate;
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
     }
 }

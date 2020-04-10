@@ -125,6 +125,9 @@
         <property name="alternate" type="string">
             <column name="ALTERNATE" length="10"/>
         </property>
+        <property name="lotCode" type="string">
+            <column name="LOT_CODE" length="80"/>
+        </property>
     </class>
 
   <database-object>

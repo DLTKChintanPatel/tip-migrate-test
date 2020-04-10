@@ -1,4 +1,4 @@
-// LINT_TAG FF57CC84819C78375AE7C61BA2B0C30DF7B3624D2D2B2A97E8D2BD70976F03D2
+// LINT_TAG C16DB3DC25E7BEC2C2106C989E641DD75F32671E8511273225D68749820FED7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,7 @@ public class SFEFindWorkOrderRequestDTO {
     private String acctClassCode;
     private BigDecimal orderQty;
     private String routeReleased;
-    private String workOrderStatus;
+    private List<String> workOrderStatus;
     private String planner;
     private String subjobNum;
     private String customerId;
@@ -43,6 +43,7 @@ public class SFEFindWorkOrderRequestDTO {
     private boolean excludeWorkOrderOpSteps;
     private String alternate;
     private boolean checkAlternate; // if true then will check alternate; if null then check for null alternate
+    private String lotCode;
 
     public SFEFindWorkOrderRequestDTO () {
     }
@@ -167,11 +168,11 @@ public class SFEFindWorkOrderRequestDTO {
         this.routeReleased = routeReleased;
     }
 
-    public String getWorkOrderStatus () {
+    public List<String> getWorkOrderStatus () {
         return workOrderStatus;
     }
 
-    public void setWorkOrderStatus ( String workOrderStatus ) {
+    public void setWorkOrderStatus ( List<String> workOrderStatus ) {
         this.workOrderStatus = workOrderStatus;
     }
 
@@ -269,5 +270,13 @@ public class SFEFindWorkOrderRequestDTO {
 
     public void setCheckAlternate(boolean checkAlternate) {
         this.checkAlternate = checkAlternate;
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
     }
 }

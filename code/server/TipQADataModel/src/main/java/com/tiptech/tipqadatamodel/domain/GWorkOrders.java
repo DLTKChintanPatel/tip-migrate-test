@@ -1,4 +1,4 @@
-// LINT_TAG D7DF9BF32B79487831950805F4CAB2AE09ADB12ED372A3FB89F41BC5469D307C
+// LINT_TAG 9600BDB17BDACECE536CDEA065E63F69C56CB2A57D0963B5452B17C954CE0ED3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -103,6 +103,8 @@ public class GWorkOrders  extends DomainBase {
     private String planningApprovalType;
 
     private long workOrderRevision;
+
+    private String lotCode;
 
     public GWorkOrders() {
         super();
@@ -623,6 +625,13 @@ public class GWorkOrders  extends DomainBase {
         this.changeEventNum = changeEventNum;
     }
 
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
 
     @Override
     public String toString() {
