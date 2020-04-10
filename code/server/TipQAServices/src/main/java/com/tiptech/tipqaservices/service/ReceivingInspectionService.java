@@ -1,4 +1,4 @@
-// LINT_TAG 201D5FD0AD2D5758383DBC88DE43B4D59A95365C8CA668B238E027A952D74D22
+// LINT_TAG AE51389E800C4D7E2BD603DF67E0AB930A57D80DFBCD26AC921EB2E37BA57FF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4946,10 +4946,10 @@ public class ReceivingInspectionService {
                 if(!isNull(riMaster.getSkipFrequency()) && !isNull(riMaster.getLotsSkipped()) && riMaster.getSkipFrequency() > 0 && riMaster.getLotsSkipped() >= riMaster.getSkipFrequency()){
                     resetSkipLot = true;
                 }
-                else if("T".equals(riSetup.getSkipLotReject()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyRejected()) < 0) {
+                else if("T".equals(riSetup.getSkipLotReject()) && req.getRiRecord().getQtyRejected() != null && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyRejected()) < 0) {
                     resetSkipLot = true;
                 }
-                else if("T".equals(riSetup.getSkipLotScrap()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyScrap()) < 0) {
+                else if("T".equals(riSetup.getSkipLotScrap()) && req.getRiRecord().getQtyScrap() != null && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyScrap()) < 0) {
                     resetSkipLot = true;
                 }
             }
