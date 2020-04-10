@@ -2473,21 +2473,21 @@ public class InterfaceToTipQaDataService {
                                        HostToQAOptions hostToQaOptions) {
         return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || (agentInfo.getMrpType().equals(
                 EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(
-                agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting == true);
+                agentInfo.getMrpType()) && hostToQaOptions != null &&  hostToQaOptions.activateWORouting != null && hostToQaOptions.activateWORouting == true);
     }
 
     private boolean shouldRunWoBom(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
                                    HostToQAOptions hostToQaOptions) {
         return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || (agentInfo.getMrpType().equals(
                 EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM == true) || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(
-                agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOBOM == true);
+                agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOBOM != null && hostToQaOptions.activateWOBOM == true);
     }
 
     private boolean shouldRunWoOperations(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
                                           HostToQAOptions hostToQaOptions) {
         return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || (agentInfo.getMrpType().equals(
                 EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(
-                agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting == true);
+                agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting != null && hostToQaOptions.activateWORouting == true);
     }
 
 
