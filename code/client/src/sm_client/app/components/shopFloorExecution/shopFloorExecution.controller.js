@@ -1,4 +1,4 @@
-// LINT_TAG 3888E9CCFC54DB2185A38A38C9E6DCCC7ACA849EE611666433830FF55F183413
+// LINT_TAG DE86A6F3E10D1F55080042FE6DD38B3960A7360528AAE0EAACC7E2CF2CA41CF7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4413,6 +4413,7 @@ class ShopFloorExecutionController extends ComponentController {
                             } else {
                                 this.customDataCaptureView[i].isReadOnly = false;
                             }
+                            this.customDataCaptureView[i].isReadOnlyOrig = this.customDataCaptureView[i].isReadOnly;
                             this.customDataCaptureView[i].isVisible = true;
                             this.customDataCaptureView[i].canDelete = false;
                             this.customDataCaptureView[i].startStampClickEventName = 'startStampClickEvent';
@@ -5139,9 +5140,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess').modal('show');
         } else {
-            angular.element("#shopDataModal").modal("show");
             angular.element("#shopDataModal").modal("hide");
-            $('.modal-backdrop').hide();
         }
     }
 
@@ -8348,7 +8347,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setMachineData(element) {
-        if (element.elementType === 'input' || element.elementType === 'number') {
+        this.currentMachineElement = element;
+        
+        if (element.elementType === 'input' || element.elementType === 'number' || element.elementType === 'spcDataEntry') {
             this.machineDataRetrievalMethod = element.machineDataRetrievalMethod || "";
             this.deviceId = element.machineDataDeviceId || "";
             this.testName = element.machineDataTestName || "";
@@ -9042,34 +9043,27 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    machine(customCalcElement) {
-        this.setMachineData(customCalcElement);
-        angular.element("#sfeMachineModal" + customCalcElement.id).modal('show');
-        angular.element("#sfeMachineModal" + customCalcElement.id).on('hide.bs.modal', () => {
-            angular.element("#sfeMachineModal" + customCalcElement.id).on('hide.bs.modal', () => {});
-            setTimeout(() => {
-                if ($('.modal').hasClass('in')) {
-                    $('body').addClass('modal-open');
-                }
-            }, 100);
-        });
+    machine(element) {
+        this.setMachineData(element);
+        angular.element("#sfeMachineModal").modal('show');
     }
 
-    hideMachineModal(element) {
-        angular.element("#sfeMachineModal" + element.id).modal("hide");
+    hideMachineModal() {
+        angular.element("#sfeMachineModal").modal("hide");
     }
 
     isMachineDisabled(element) {
         if (element.elementType === 'input' || element.elementType === 'number') {
             // return this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'S';
-            return false;
+            return element.isReadOnly;
         } else {
             let dataGrid = getGridInstance( this.customDataCalcGridContainer + element.id);
             if (dataGrid) {
                 let selectedRow = dataGrid.getSelectedRowsData();
                 if (selectedRow && selectedRow.length > 0) {
                     return selectedRow[0].retrievalMethod == 'Formula'
-                        || selectedRow[0].retrievalMethod == 'Entry';
+                        || selectedRow[0].retrievalMethod == 'Entry'
+                        || element.isReadOnly;
                     //|| this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'S';
                 } else {
                     return true;
@@ -9098,7 +9092,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     machineDataPromptClickOk(element) {
-        angular.element("#sfeMachineModal" + element.id).modal('hide');
+        angular.element("#sfeMachineModal").modal('hide');
 
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
@@ -9710,7 +9704,7 @@ class ShopFloorExecutionController extends ComponentController {
             || this.currentSelectedBatch.status == 'C') {
             batchViewOnly = true;
         }
-        element.isReadOnly = element.isReadOnly || batchViewOnly;
+        element.isReadOnly = element.isReadOnlyOrig || batchViewOnly;
     }
 
     completeAllOpenQtyValidation(completableQty) {
