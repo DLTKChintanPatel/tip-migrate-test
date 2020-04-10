@@ -187,13 +187,22 @@
                                     <label ng-attr-title="{{vm.vari[0].DEFLT_STTING_SEND_NOTIF_PRGM}}">{{vm.vari[0].DEFLT_STTING_SEND_NOTIF_PRGM}}</label>
                                     <br>
                                 </div>
-                                <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
+                                <div class="col-xs-1 col-sm-1 col-md-1 col-lg-1">
                                     <input type="checkbox" id="sendProgramNotification" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.sendProgramNotification" ng-disabled="vm.domain.screenIsViewOnly"
                                         ng-change="vm.domain.setRecordEdited()" />
                                 </div>
-                                <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
-                                <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
+                                <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
+                                        <label ng-attr-title="{{vm.vari[0].PROGRAM_NOTIFICATION_TEMPLATE}">{{vm.vari[0].PROGRAM_NOTIFICATION_TEMPLATE}}</label>     
+                                </div>
+                                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 has has-feedback">
+                                        <input type="text" maxlength="100" id="notiTempltProgram" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I'"
+                                        class="form-control" ng-model="vm.domain.gtType.gtTypeExt.notiTempltProgram" ng-change="vm.domain.setRecordEdited()"
+                                        >
+                                        <span ng-click="vm.openNotificationTemplateFindForm('notiTempltProgram')"
+                                            ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
                             </div>
                     </fieldset>
                 </div>
@@ -289,3 +298,5 @@
                     </fieldset>
                 </div>
             </div>
+            
+    <tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>
