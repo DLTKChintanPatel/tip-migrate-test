@@ -1,12 +1,11 @@
 package com.tiptech.partnumbercleanup.repositories;
 
-import com.tiptech.partnumbercleanup.entities.enums.Settings;
 import com.tiptech.partnumbercleanup.dto.ConnectionSettings;
+import com.tiptech.partnumbercleanup.entities.enums.Settings;
 import com.tiptech.partnumbercleanup.utils.Log;
-import com.tiptech.partnumbercleanup.utils.Utils;
 import com.tiptech.partnumbercleanup.utils.SwingWorker;
+import com.tiptech.partnumbercleanup.utils.Utils;
 
-import javax.swing.*;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -21,7 +20,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Arrays;
 import java.util.Objects;
-import java.util.Properties;
 
 public class DatabaseConnectionRepository {
 

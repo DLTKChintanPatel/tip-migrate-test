@@ -4,10 +4,6 @@ import com.tiptech.partnumbercleanup.controllers.MainWindowController;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-/**
- *
- * @author arifin
- */
 public class PartNumberCleanUp extends Application {
 
     @Override

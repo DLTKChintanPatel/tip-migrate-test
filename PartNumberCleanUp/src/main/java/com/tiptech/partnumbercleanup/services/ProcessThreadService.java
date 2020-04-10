@@ -27,7 +27,7 @@ public class ProcessThreadService extends Thread{
             }
             Platform.runLater(() -> {
                 ringProgressIndicator.setProgress(moduleProgress);
-                currentAction.setText("Deleting Part Number: Enosis_"+moduleProgress+" From Module: RI ");
+                currentAction.setText("Processing Part Number: Enosis_"+moduleProgress+" For Module: RI ");
             });
             if(moduleProgress >= 70000) {
                 Platform.runLater(() -> {

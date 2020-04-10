@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="mainAnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" style="-fx-background-color: FFFFFF;" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8.0.121" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tiptech.partnumbercleanup.controllers.MainWindowController">
+<AnchorPane fx:id="mainAnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" style="-fx-background-color: FFFFFF;" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8.0.241" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tiptech.partnumbercleanup.controllers.MainWindowController">
     <children>
         <Accordion layoutX="527.0" layoutY="133.0" />
         <Accordion layoutX="523.0" layoutY="357.0" />
@@ -39,7 +39,7 @@
          </opaqueInsets>
          <children>
                   <JFXButton fx:id="startProcessButton" layoutX="273.0" layoutY="18.0" onAction="#startProcessClicked" prefHeight="40.0" prefWidth="230.0" styleClass="button-raised" text="Start Process" AnchorPane.leftAnchor="235.0" AnchorPane.rightAnchor="235.0" AnchorPane.topAnchor="20.0" />
-            <Label fx:id="currentActionLabel1" alignment="CENTER" layoutX="178.0" layoutY="79.0" prefHeight="28.0" prefWidth="340.0" text="Total Part Numbers: " AnchorPane.leftAnchor="180.0" AnchorPane.rightAnchor="180.0" AnchorPane.topAnchor="80.0">
+            <Label fx:id="currentActionLabel1" alignment="CENTER" layoutX="178.0" layoutY="79.0" prefHeight="28.0" prefWidth="340.0" text="Total Part Numbers:  70000" AnchorPane.leftAnchor="180.0" AnchorPane.rightAnchor="180.0" AnchorPane.topAnchor="80.0">
                <font>
                   <Font name="System Bold" size="16.0" />
                </font>
