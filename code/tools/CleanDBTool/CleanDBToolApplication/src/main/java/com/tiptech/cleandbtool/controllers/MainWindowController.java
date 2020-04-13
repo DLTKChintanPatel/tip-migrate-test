@@ -7,6 +7,7 @@ import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.services.ProcessThreadService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -58,6 +59,8 @@ public class MainWindowController implements Initializable {
     @FXML
     Label totalPartNumberLabel;
 
+    ConnectToDatabaseService connectToDatabaseService;
+
     @FXML
     public void editConnectionClicked(ActionEvent event) throws Exception {
         Stage stage = (Stage) mainMenuBar.getScene().getWindow();
@@ -104,6 +107,8 @@ public class MainWindowController implements Initializable {
 //        currentActionLabel.setDisable(true);
 //        currentAction.setDisable(true);
 //        detailedLogButton.setDisable(true);
+        connectToDatabaseService = new ConnectToDatabaseService();
+        connectToDatabaseService.checkConnection();
     }
 
     public void start(Stage stage) throws Exception {
