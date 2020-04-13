@@ -40,8 +40,27 @@ Begin
     begin
       ALTER TABLE GT_TYPE_EXT_HIST ADD GT_PRG_NOTIF_TEMPLT nvarchar(100) DEFAULT 'Default GT Program Notification Template' NULL;
     end;
+  
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
 
-    UPDATE GT_TYPE_EXT SET GT_PRG_NOTIF_TEMPLT = 'Default GT Program Notification Template' WHERE GT_PRG_NOTIF_TEMPLT IS NULL;
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm200413a'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.12';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	UPDATE GT_TYPE_EXT SET GT_PRG_NOTIF_TEMPLT = 'Default GT Program Notification Template' WHERE GT_PRG_NOTIF_TEMPLT IS NULL;
     UPDATE GT_TYPE_EXT_HIST SET GT_PRG_NOTIF_TEMPLT = 'Default GT Program Notification Template' WHERE GT_PRG_NOTIF_TEMPLT IS NULL;
 
     INSERT INTO 
@@ -64,7 +83,6 @@ Begin
         SELECT BUSINESS_UNIT
       FROM G_NOTIFICATION_TEMPLATE
       WHERE DESCRIPTION = 'Default GT Program Notification Template' AND MODULE_TYPE = 'GT');
-  
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
