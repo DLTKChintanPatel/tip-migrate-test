@@ -1,4 +1,4 @@
-// LINT_TAG 5B17CF943FB7FA55826B906353FF26F088B58A2A8A26D89488A2021D05D8FA8F
+// LINT_TAG FA752C3D9E58107DA35419511A5F1F9E4E3C265895E90EA2B47D613926352C3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1089,7 +1089,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                                 response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo, logs);
 
-                                if (currentDate != null && hostRecordDate.after(currentDate)) {
+                                if (currentDate == null || (currentDate != null && hostRecordDate.after(currentDate))) {
                                     currentDate = hostRecordDate;
                                 }
                             }
@@ -2119,7 +2119,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgWoPickList.setTransactionId(transactionId == null ? null : transactionId.longValue());
 
                     response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo, logs);
-                    if (currentDate != null && hostRecordDate.after(currentDate)) {
+                    if (currentDate == null || (currentDate != null && hostRecordDate.after(currentDate))) {
                         currentDate = hostRecordDate;
                     }
                 }
@@ -3986,7 +3986,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         response = stgWoCustomerDAO.saveWoCustomer(stgWoCustomer, true, logId, agentInfo, logs);
 
-                        if (hostRecordDate.after(currentDate)) {
+                        if (currentDate == null || (currentDate != null && hostRecordDate.after(currentDate))) {
                             currentDate = hostRecordDate;
                         }
                     }
