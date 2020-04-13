@@ -40,17 +40,17 @@ public class ConnectToDatabaseService {
         }
     }
 
-    public String checkConnection() {
+    public ConnectionSettings checkConnection() {
         ConnectionSettings connectionSettings = databaseConnection.generateConnection();
         if (connectionSettings != null) {
             String testConnectionMessage = testConnection(connectionSettings);
             if ("Connection Successfull".equals(testConnectionMessage)) {
-                return "Connected to " + connectionSettings.getDatabaseName();
+                return connectionSettings;
             } else {
-                return testConnectionMessage;
+                return null;
             }
         } else {
-            return "No saved connection found.";
+            return null;
         }
     }
 

@@ -24,6 +24,8 @@ import javafx.scene.image.Image;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import static java.util.Objects.isNull;
+
 public class ConnectToDatabaseController implements Initializable {
 
     @FXML
@@ -53,24 +55,7 @@ public class ConnectToDatabaseController implements Initializable {
     @FXML
     private ConnectToDatabaseService connectToDatabaseService;
 
-    public void start(Stage window) throws Exception {
-
-        Parent root = FXMLLoader.load(
-                getClass().getClassLoader().getResource("views/ConnectToDatabase.fxml"));
-        Scene scene = new Scene(root);
-
-        Stage newWindow = new Stage();
-        newWindow.setScene(scene);
-        newWindow.initModality(Modality.WINDOW_MODAL);
-        newWindow.initOwner(window);
-
-        newWindow.setTitle("Connect to a database");
-        Image icon = new Image("/images/TIPQA.png");
-        if (icon != null) {
-            newWindow.getIcons().add(icon);
-        }
-        newWindow.show();
-    }
+    ConnectionSettings currentConnectionSettings;
 
     /**
      * Initializes the controller class.
@@ -121,6 +106,9 @@ public class ConnectToDatabaseController implements Initializable {
         ConnectionSettings connectionSettings = new ConnectionSettings(getConnectionUrl(), getUsername(),
                 getPassword(), getDatabaseName(), getDatabaseType());
         String saveConnectionMessage = connectToDatabaseService.saveConnection(connectionSettings);
+        if ("Connection saved successfully.".equals(saveConnectionMessage)) {
+            this.currentConnectionSettings = connectionSettings;
+        }
         testConnectionStatusField.setText(saveConnectionMessage);
     }
 
@@ -139,5 +127,18 @@ public class ConnectToDatabaseController implements Initializable {
     }
     private String getPassword() {
         return StringUtils.toStringValue(this.passwordField.getText());
+    }
+    public ConnectionSettings getCurrentConnectionSettings() {
+        return currentConnectionSettings;
+    }
+
+    public void populateFields(ConnectionSettings connectionSettings) {
+        if (!isNull(connectionSettings)) {
+            databaseTypeComboBox.setValue(connectionSettings.getDatabaseType());
+            databaseNameField.setText(connectionSettings.getDatabaseName());
+            userNameField.setText(connectionSettings.getUserName());
+            passwordField.setText(connectionSettings.getPassword());
+            connectionUrlField.setText(connectionSettings.getConnectionUrl());
+        }
     }
 }

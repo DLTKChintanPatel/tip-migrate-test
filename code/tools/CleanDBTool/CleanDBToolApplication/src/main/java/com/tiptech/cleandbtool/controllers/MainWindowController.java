@@ -7,6 +7,7 @@ import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.services.ProcessThreadService;
 import javafx.event.ActionEvent;
@@ -22,6 +23,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.FileChooser;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import com.tiptech.cleandbtool.uielements.RingProgressIndicator;
 
@@ -66,10 +68,29 @@ public class MainWindowController implements Initializable {
 
     ConnectToDatabaseService connectToDatabaseService;
 
+    ConnectionSettings currentConnectionSettings;
+
     @FXML
     public void editConnectionClicked(ActionEvent event) throws Exception {
         Stage stage = (Stage) mainMenuBar.getScene().getWindow();
-        (new ConnectToDatabaseController()).start(stage);
+        FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("views/ConnectToDatabase.fxml"));
+        Parent root = loader.load();
+        Scene scene = new Scene(root);
+        Stage newWindow = new Stage();
+        newWindow.setScene(scene);
+        newWindow.initModality(Modality.WINDOW_MODAL);
+        newWindow.initOwner(stage);
+        newWindow.setTitle("Connect to a database");
+        Image icon = new Image("/images/TIPQA.png");
+        if (icon != null) {
+            newWindow.getIcons().add(icon);
+        }
+        ConnectToDatabaseController connectToDatabaseController = loader.getController();
+        connectToDatabaseController.populateFields(currentConnectionSettings);
+        newWindow.showAndWait();
+        if (!isNull(connectToDatabaseController.getCurrentConnectionSettings())) {
+            this.currentConnectionSettings = connectToDatabaseController.getCurrentConnectionSettings();
+        }
     }
 
     @FXML
@@ -118,7 +139,7 @@ public class MainWindowController implements Initializable {
         detailedLogButton.setDisable(true);
         startProcessButton.setDisable(true);
         connectToDatabaseService = new ConnectToDatabaseService();
-        connectToDatabaseService.checkConnection();
+        this.currentConnectionSettings = connectToDatabaseService.checkConnection();
     }
 
     public void start(Stage stage) throws Exception {
