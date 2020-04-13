@@ -28,7 +28,7 @@
         </property>
         <property name="gtPrgNotifTemplt" type="string">
             <column name="GT_PRG_NOTIF_TEMPLT" length="100" default="'Default GT Program Notification Template'">
-                <comment></comment>
+                <comment>Notification Template used for sending emails to the users associated to a program</comment>
             </column>
         </property>
 
