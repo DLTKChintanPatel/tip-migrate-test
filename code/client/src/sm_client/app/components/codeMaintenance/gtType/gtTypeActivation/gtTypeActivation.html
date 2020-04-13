@@ -196,10 +196,10 @@
                                         <label ng-attr-title="{{vm.vari[0].PROGRAM_NOTIFICATION_TEMPLATE}">{{vm.vari[0].PROGRAM_NOTIFICATION_TEMPLATE}}</label>     
                                 </div>
                                 <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 has has-feedback">
-                                        <input type="text" maxlength="100" id="notiTempltProgram" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I'"
-                                        class="form-control" ng-model="vm.domain.gtType.gtTypeExt.notiTempltProgram" ng-change="vm.domain.setRecordEdited()"
+                                        <input type="text" maxlength="100" id="gtPrgNotifTemplt" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I'"
+                                        class="form-control" ng-model="vm.domain.gtType.gtTypeExt.gtPrgNotifTemplt" ng-change="vm.domain.setRecordEdited()"
                                         >
-                                        <span ng-click="vm.openNotificationTemplateFindForm('notiTempltProgram')"
+                                        <span ng-click="vm.openNotificationTemplateFindForm('gtPrgNotifTemplt')"
                                             ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
