@@ -25,6 +25,8 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import com.tiptech.cleandbtool.uielements.RingProgressIndicator;
 
+import static java.util.Objects.isNull;
+
 public class MainWindowController implements Initializable {
 
     //private ConnectToDatabaseController connectToDb;
@@ -59,6 +61,9 @@ public class MainWindowController implements Initializable {
     @FXML
     Label totalPartNumberLabel;
 
+    @FXML
+    JFXButton startProcessButton;
+
     ConnectToDatabaseService connectToDatabaseService;
 
     @FXML
@@ -68,30 +73,35 @@ public class MainWindowController implements Initializable {
     }
 
     @FXML
-    public void chooseTipDirectory(ActionEvent event) throws Exception {
+    public void chooseTipDirectory(ActionEvent event) {
         Stage stage = (Stage) fileChooser.getScene().getWindow();
         FileChooser fc = new FileChooser();
         File selectedFile = fc.showOpenDialog(stage);
-
-        direcotryTxtBox.setText(selectedFile.getAbsolutePath());
+        if (!isNull(selectedFile)) {
+            startProcessButton.setDisable(false);
+            direcotryTxtBox.setText(selectedFile.getAbsolutePath());
+            totalPartNumberLabel.setText("Total Part Number: 70000");
+            totalPartNumberLabel.setVisible(true);
+        }
     }
 
     @FXML
-    public void startProcessClicked(ActionEvent event) throws Exception {
+    public void startProcessClicked(ActionEvent event) {
         currentActionLabel.setDisable(false);
         currentAction.setDisable(false);
         detailedLogButton.setDisable(false);
+        startProcessButton.setDisable(true);
+        fileChooser.setDisable(true);
+        mainMenuBar.setDisable(true);
         if (progressStackPane.getChildren().size() > 0) {
             progressStackPane.getChildren().clear();
         }
         RingProgressIndicator ringProgressIndicator = new RingProgressIndicator();
         ringProgressIndicator.setMinSize(300, 300);
         ringProgressIndicator.setInnerCircleRadius(300);
-        ringProgressIndicator.setTotal(70000);
-//        ringProgressIndicator.makeIndeterminate();
+        ringProgressIndicator.setTotal(7000);
         progressStackPane.getChildren().add(ringProgressIndicator);
-//        overallProgressBar.setSkin(new JFXProgressBarSkin(overallProgressBar));
-        ProcessThreadService processThread = new ProcessThreadService(ringProgressIndicator, currentAction);
+        ProcessThreadService processThread = new ProcessThreadService(ringProgressIndicator, this);
         processThread.start();
     }
     @FXML
@@ -100,13 +110,13 @@ public class MainWindowController implements Initializable {
         (new LogDetailsController()).start(stage);
     }
 
-
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-//        totalPartNumberLabel.setVisible(false);
-//        currentActionLabel.setDisable(true);
-//        currentAction.setDisable(true);
-//        detailedLogButton.setDisable(true);
+        totalPartNumberLabel.setVisible(false);
+        currentActionLabel.setDisable(true);
+        currentAction.setDisable(true);
+        detailedLogButton.setDisable(true);
+        startProcessButton.setDisable(true);
         connectToDatabaseService = new ConnectToDatabaseService();
         connectToDatabaseService.checkConnection();
     }
@@ -119,12 +129,20 @@ public class MainWindowController implements Initializable {
         stage.setScene(scene);
 
         Image icon = new Image("/images/TIPQA.png");
-        if (icon != null) {
-            stage.getIcons().add(icon);
-        }
+        stage.getIcons().add(icon);
         stage.setTitle("TipQA Part Number Cleanup");
 
         stage.show();
     }
 
+    public void updateCurrentActionText(String partNumber, String module) {
+        currentAction.setText("Processing Part Number: " + partNumber + " for Module: " + module);
+    }
+
+    public void processFinished() {
+        startProcessButton.setDisable(false);
+        fileChooser.setDisable(false);
+        mainMenuBar.setDisable(false);
+        currentAction.setText("Process Finished!");
+    }
 }

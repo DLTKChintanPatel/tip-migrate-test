@@ -32,6 +32,10 @@ abstract class ProgressCircleIndicator extends Control {
         return progress.get();
     }
 
+    public int getTotal() {
+        return total.get();
+    }
+
     /**
      * Set the value for the progress, it cannot be more then 100 (meaning 100%). A negative value means indeterminate progress.
      *

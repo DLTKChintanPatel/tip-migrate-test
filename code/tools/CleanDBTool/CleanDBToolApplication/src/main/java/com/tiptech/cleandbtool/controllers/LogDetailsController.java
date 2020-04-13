@@ -10,7 +10,6 @@ import javafx.scene.image.Image;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-import java.awt.*;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -33,9 +32,7 @@ public class LogDetailsController implements Initializable {
 
         newWindow.setTitle("Part Number Log Details");
         javafx.scene.image.Image icon = new Image("/images/TIPQA.png");
-        if (icon != null) {
-            newWindow.getIcons().add(icon);
-        }
+        newWindow.getIcons().add(icon);
         newWindow.show();
     }
 

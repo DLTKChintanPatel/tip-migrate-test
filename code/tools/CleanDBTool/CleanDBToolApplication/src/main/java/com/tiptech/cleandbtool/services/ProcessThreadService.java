@@ -1,6 +1,6 @@
 package com.tiptech.cleandbtool.services;
 
-import com.jfoenix.controls.JFXTextField;
+import com.tiptech.cleandbtool.controllers.MainWindowController;
 import com.tiptech.cleandbtool.uielements.RingProgressIndicator;
 import javafx.application.Platform;
 
@@ -8,11 +8,11 @@ import javafx.application.Platform;
 public class ProcessThreadService extends Thread{
     RingProgressIndicator ringProgressIndicator;
     int moduleProgress;
-    JFXTextField currentAction;
+    MainWindowController mainWindowController;
 
-    public ProcessThreadService(RingProgressIndicator ringProgressIndicator, JFXTextField currentAction) {
+    public ProcessThreadService(RingProgressIndicator ringProgressIndicator, MainWindowController mainWindowController) {
         this.ringProgressIndicator = ringProgressIndicator;
-        this.currentAction = currentAction;
+        this.mainWindowController = mainWindowController;
         this.moduleProgress = 0;
     }
 
@@ -26,12 +26,13 @@ public class ProcessThreadService extends Thread{
             }
             Platform.runLater(() -> {
                 ringProgressIndicator.setProgress(moduleProgress);
-                currentAction.setText("Processing Part Number: Enosis_"+moduleProgress+" For Module: RI ");
+                String partNumber = "sample_pn_" + moduleProgress/4;
+                String []modules = {"RI", "NC", "CA", "CH"};
+                String module = modules[moduleProgress%4];
+                mainWindowController.updateCurrentActionText(partNumber, module);
             });
-            if(moduleProgress >= 70000) {
-                Platform.runLater(() -> {
-                    currentAction.setText("Process Finished!");
-                });
+            if(moduleProgress >= ringProgressIndicator.getTotal()) {
+                Platform.runLater(() -> mainWindowController.processFinished());
                 break;
             }
             moduleProgress++;

@@ -25,7 +25,7 @@ public class RingProgressIndicator extends ProgressCircleIndicator {
         return new RingProgressIndicatorSkin(this);
     }
 
-    public final void setpRingWidth(int value) {
+    public final void setRingWidth(int value) {
         ringWidthProperty().set(value);
     }
 
