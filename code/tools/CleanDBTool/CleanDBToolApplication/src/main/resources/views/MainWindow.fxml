@@ -46,7 +46,7 @@
                   <Font name="System Bold" size="16.0" />
                </font>
             </Label>
-            <JFXButton fx:id="detailedLogButton" layoutX="237.0" layoutY="453.0" prefHeight="40.0" prefWidth="230.0" styleClass="button-raised" text="See Detailed Log" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="235.0" AnchorPane.rightAnchor="235.0" />
+            <JFXButton fx:id="detailedLogButton" layoutX="237.0" layoutY="453.0" onAction="#detailedLogButtonClicked" prefHeight="40.0" prefWidth="230.0" styleClass="button-raised" text="See Detailed Log" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="235.0" AnchorPane.rightAnchor="235.0" />
          </children>
       </AnchorPane>
       <JFXTextField fx:id="direcotryTxtBox" alignment="CENTER" editable="false" layoutX="192.0" layoutY="62.0" prefHeight="40.0" prefWidth="567.0" style="-fx-opacity: 90;" AnchorPane.leftAnchor="190.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="70.0" />

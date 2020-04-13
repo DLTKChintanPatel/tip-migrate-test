@@ -91,6 +91,11 @@ public class MainWindowController implements Initializable {
         ProcessThreadService processThread = new ProcessThreadService(ringProgressIndicator, currentAction);
         processThread.start();
     }
+    @FXML
+    public void detailedLogButtonClicked(ActionEvent event) throws Exception {
+        Stage stage = (Stage) detailedLogButton.getScene().getWindow();
+        (new LogDetailsController()).start(stage);
+    }
 
 
     @Override
