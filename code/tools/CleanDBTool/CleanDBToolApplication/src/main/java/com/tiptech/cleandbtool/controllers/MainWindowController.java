@@ -56,6 +56,9 @@ public class MainWindowController implements Initializable {
     AnchorPane mainAnchorPane;
 
     @FXML
+    Label totalPartNumberLabel;
+
+    @FXML
     public void editConnectionClicked(ActionEvent event) throws Exception {
         Stage stage = (Stage) mainMenuBar.getScene().getWindow();
         (new ConnectToDatabaseController()).start(stage);
@@ -72,9 +75,9 @@ public class MainWindowController implements Initializable {
 
     @FXML
     public void startProcessClicked(ActionEvent event) throws Exception {
-        currentActionLabel.setVisible(true);
-        currentAction.setVisible(true);
-        detailedLogButton.setVisible(true);
+        currentActionLabel.setDisable(false);
+        currentAction.setDisable(false);
+        detailedLogButton.setDisable(false);
         if (progressStackPane.getChildren().size() > 0) {
             progressStackPane.getChildren().clear();
         }
@@ -92,7 +95,10 @@ public class MainWindowController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+//        totalPartNumberLabel.setVisible(false);
+//        currentActionLabel.setDisable(true);
+//        currentAction.setDisable(true);
+//        detailedLogButton.setDisable(true);
     }
 
     public void start(Stage stage) throws Exception {

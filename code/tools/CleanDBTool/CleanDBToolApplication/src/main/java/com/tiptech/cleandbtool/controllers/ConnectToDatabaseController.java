@@ -17,10 +17,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+import static java.util.Objects.isNull;
 
 public class ConnectToDatabaseController implements Initializable {
 
@@ -101,13 +104,40 @@ public class ConnectToDatabaseController implements Initializable {
 
     @FXML
     public void clickOnTestConnection() {
-        this.testConnectionStatusField.setText("Test Connection Clicked");
+        if (validateConnectionClicked()) {
+            this.testConnectionStatusField.setText("Test Connection Clicked");
+        }
     }
 
 
     @FXML
     public void clickOnSaveButton() {
-        this.testConnectionStatusField.setText("Save Connection Clicked");
+        if (validateConnectionClicked()) {
+            this.testConnectionStatusField.setText("Save Connection Clicked");
+        }
+    }
+
+    public boolean validateConnectionClicked() {
+        String nullField = "";
+        if (StringUtils.isNullorEmpty((getConnectionUrl()))) {
+            nullField = "Connection Url";
+        } else if (StringUtils.isNullorEmpty(getDatabaseName())) {
+            nullField = Enums.DATABASE_TYPE.ORACLE.equals(getDatabaseType()) ? "Schema Name" : "Database Name";
+        } else if (StringUtils.isNullorEmpty(getUsername())) {
+            nullField = "User Name";
+        } else if (StringUtils.isNullorEmpty(getUsername())) {
+            nullField = "Password";
+        }
+
+        if (StringUtils.isNullorEmpty(nullField)) {
+            return true;
+        } else  {
+            Alert a = new Alert(Alert.AlertType.ERROR);
+            a.setHeaderText(null);
+            a.setContentText(nullField + " cannot be empty.");
+            a.show();
+            return false;
+        }
     }
 
     // Getters
