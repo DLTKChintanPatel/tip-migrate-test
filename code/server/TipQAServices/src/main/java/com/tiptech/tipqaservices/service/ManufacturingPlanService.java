@@ -1,4 +1,4 @@
-// LINT_TAG D1EEF208631305F23A24EAC1DF39B4CCC3B88A37B9301EF2857429A1E4865BBD
+// LINT_TAG 966E6DCCBEF51E8AAA6AFFAFB21CD3F6BDBD8596FD41A376AAF3B408BFF78306
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -58,12 +58,15 @@ import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.CancelChangeEventRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
@@ -2227,6 +2230,79 @@ public class ManufacturingPlanService {
         return response;
     }
 
+    public WorkInstChangeEventResponseDTO cancelChangeEvent(CancelChangeEventRequestDTO request) throws Exception {
+        WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
+
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+
+            tx = session.beginTransaction();
+            tx.setTimeout(3000);
+
+            try {
+
+                if (!isNull(request.getPlanItem())) {
+                    switch (request.getPlanItem()) {
+                        case "WORK ORDER": {
+                            GWorkOrders gWorkOrders =
+                                    workOrderDAO.getGWorkOrder(session, request.getItemValue(), businessUnitList);
+                            gWorkOrders.setChangeEventNum(gWorkOrders.getChangeEventNum() - 1);
+                            long routeRev = gWorkOrders.getRouteRev();
+                            gWorkOrders.setRouteRev(routeRev + 1);
+                            gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision() + 1);
+                            gWorkOrders.setPlanApprovalStatus("APPROVED");
+                            session.update(gWorkOrders);
+
+                            GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
+                            copyProperties(gWorkOrders, gWorkOrdersAudit);
+                            session.save(gWorkOrdersAudit);
+
+                            List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrder(request.getItemValue(), request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
+                            for(SnSpecInstructions instruction : instructionList) {
+                                manufacturingPlanDAO.revertGInstruction(
+                                        instruction.getSpecInstSn(),
+                                        request.getBusinessUnit(),
+                                        session);
+                            }
+
+                            List<GWorkOrderOperationSteps> oldOperationRecords =
+                                    workOrderDAO.getGWorkOrderOperationSteps(session, request.getItemValue(), request.getBusinessUnit(), routeRev, "I");
+
+                            List<GWorkOrderOperationSteps> operationRecordsToRevert =
+                                    workOrderDAO.getGWorkOrderOperationSteps(session, request.getItemValue(), request.getBusinessUnit(), routeRev);
+
+                            for (GWorkOrderOperationSteps record : operationRecordsToRevert) {
+                                record.setRStatus("I");
+                                session.update(record);
+                            }
+
+                            for (GWorkOrderOperationSteps record : oldOperationRecords) {
+                                workOrderDAO.revertGWorkOrderOperationSteps(session, record, routeRev + 1, userInfo.getLoginId());
+                            }
+
+                            WorkOrderQueryResult result = new WorkOrderQueryResult();
+                            copyProperties(gWorkOrders, result);
+
+                            response.setWorkOrder(result);
+                        }
+                        break;
+                        default:
+                            break;
+                    }
+                }
+                tx.commit();
+            } catch(Exception e) {
+                if (!isNull(tx)) {
+                    tx.rollback();
+                }
+                throw e;
+            }
+        }
+
+        return response;
+    }
+
     public BaseDTO cancelPlanApproval(CancelPlanApprovalRequestDTO request) throws Throwable {
         BaseDTO response = new UpdateReadyForApprovalStatusResponseDTO();
 
@@ -2239,78 +2315,92 @@ public class ManufacturingPlanService {
 
             try {
 
-                GManufacturingChangeRecord changeRecord = null;
+                if(!isNull(request.getPlanItem())) {
+                    switch (request.getPlanItem()) {
+                        case "PLAN HEADER": {
 
-                GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null, session);
-                plan.setPlanApprovalStatus("NEW");
-                plan.setDateModified(null);
-                plan.setWhoModified("");
-                plan.setAuditRevision(plan.getAuditRevision() + 1);
-                session.saveOrUpdate(plan);
-                GManufacturingPlanAudit planAudit = new GManufacturingPlanAudit();
-                copyProperties(plan, planAudit);
-                session.save(planAudit);
+                            GManufacturingChangeRecord changeRecord = null;
 
-                manufacturingPlanDAO.cancelGRouteCode(request.getPlanNumber(),
-                        request.getPlanRevision(),
-                        request.getBusinessUnit(),
-                        userInfo.getLoginId(),
-                        session);
+                            GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null, session);
+                            plan.setPlanApprovalStatus("NEW");
+                            plan.setDateModified(null);
+                            plan.setWhoModified("");
+                            plan.setAuditRevision(plan.getAuditRevision() + 1);
+                            session.saveOrUpdate(plan);
+                            GManufacturingPlanAudit planAudit = new GManufacturingPlanAudit();
+                            copyProperties(plan, planAudit);
+                            session.save(planAudit);
 
-                changeRecord = updateChangeEventForAll(request.getPlanNumber(),
-                        request.getPlanRevision(),
-                        businessUnitList,
-                        "R", "NEW");
-                if (!isNull(changeRecord)) {
-                    session.update(changeRecord);
-                }
+                            manufacturingPlanDAO.cancelGRouteCode(request.getPlanNumber(),
+                                    request.getPlanRevision(),
+                                    request.getBusinessUnit(),
+                                    userInfo.getLoginId(),
+                                    session);
 
-                manufacturingPlanDAO.cancelGOperation(request.getPlanNumber(),
-                        request.getPlanRevision(),
-                        request.getBusinessUnit(),
-                        userInfo.getLoginId(),
-                        session);
+                            changeRecord = updateChangeEventForAll(request.getPlanNumber(),
+                                    request.getPlanRevision(),
+                                    businessUnitList,
+                                    "R", "NEW");
+                            if (!isNull(changeRecord)) {
+                                session.update(changeRecord);
+                            }
 
-                changeRecord = updateChangeEventForAll(request.getPlanNumber(),
-                        request.getPlanRevision(),
-                        businessUnitList,
-                        "O", "NEW");
-                if (!isNull(changeRecord)) {
-                    session.update(changeRecord);
-                }
+                            manufacturingPlanDAO.cancelGOperation(request.getPlanNumber(),
+                                    request.getPlanRevision(),
+                                    request.getBusinessUnit(),
+                                    userInfo.getLoginId(),
+                                    session);
 
-                if(!isNull(request.getSpecInstSn()) && request.getSpecInstSn() > 0) {
-                    manufacturingPlanDAO.cancelGInstruction(request.getSpecInstSn(),
-                            request.getBusinessUnit(),
-                            userInfo.getLoginId(),
-                            session);
+                            changeRecord = updateChangeEventForAll(request.getPlanNumber(),
+                                    request.getPlanRevision(),
+                                    businessUnitList,
+                                    "O", "NEW");
+                            if (!isNull(changeRecord)) {
+                                session.update(changeRecord);
+                            }
 
-                    changeRecord = updateChangeEventForAll(request.getPlanNumber(),
-                            request.getPlanRevision(),
-                            businessUnitList,
-                            "S", "NEW");
-                    if (!isNull(changeRecord)) {
-                        session.update(changeRecord);
+                            if (!isNull(request.getSpecInstSn()) && request.getSpecInstSn() > 0) {
+                                manufacturingPlanDAO.cancelGInstruction(request.getSpecInstSn(),
+                                        request.getBusinessUnit(),
+                                        userInfo.getLoginId(),
+                                        session);
+
+                                changeRecord = updateChangeEventForAll(request.getPlanNumber(),
+                                        request.getPlanRevision(),
+                                        businessUnitList,
+                                        "S", "NEW");
+                                if (!isNull(changeRecord)) {
+                                    session.update(changeRecord);
+                                }
+                            }
+
+                            manufacturingPlanDAO.deletePlanApprs(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit(), session);
+                        }
+                        break;
+                        case "WORK ORDER": {
+                            manufacturingPlanDAO.cancelGWorkOrders(
+                                    request.getItemValue(),
+                                    request.getPlanNumber(),
+                                    request.getPlanRevision(),
+                                    request.getBusinessUnit(),
+                                    request.getgPlanningApprovalType(),
+                                    userInfo.getLoginId(),
+                                    businessUnitList,
+                                    session);
+
+                            manufacturingPlanDAO.deleteGWorkOrdersPlanApprs(request.getItemValue(), request.getBusinessUnit(), session);
+                        }
+                        break;
+                        default:
+                            break;
                     }
                 }
-
-//                manufacturingPlanDAO.cancelGWorkOrders(
-//                        request.getPlanNumber(),
-//                        request.getPlanRevision(),
-//                        request.getBusinessUnit(),
-//                        request.getgPlanningApprovalType(),
-//                        userInfo.getLoginId(),
-//                        businessUnitList,
-//                        session);
-
-
-                manufacturingPlanDAO.deletePlanApprs(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit(), session);
-
                 tx.commit();
             } catch (Exception e) {
                 if (tx != null) {
                     tx.rollback();
                 }
+                throw e;
             }
         }
 
