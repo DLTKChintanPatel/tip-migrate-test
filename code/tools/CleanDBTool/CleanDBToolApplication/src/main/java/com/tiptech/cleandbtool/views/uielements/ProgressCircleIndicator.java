@@ -1,4 +1,4 @@
-package com.tiptech.cleandbtool.uielements;
+package com.tiptech.cleandbtool.views.uielements;
 
 import java.util.ArrayList;
 import java.util.Collections;

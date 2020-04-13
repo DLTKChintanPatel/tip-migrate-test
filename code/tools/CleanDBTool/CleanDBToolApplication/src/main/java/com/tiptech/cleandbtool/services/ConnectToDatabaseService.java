@@ -17,7 +17,7 @@ public class ConnectToDatabaseService {
             try {
                 Connection connection = databaseConnection.makeConnection(connectionSettings);
                 connection.close();
-                return "Connection Successfull";
+                return "Connection successful";
             } catch (Exception e) {
                 return e.getMessage();
             }
@@ -28,7 +28,7 @@ public class ConnectToDatabaseService {
 
     public String saveConnection(ConnectionSettings connectionSettings) {
         String testConnectionMessage = testConnection(connectionSettings);
-        if ("Connection Successfull".equals(testConnectionMessage)) {
+        if ("Connection successful".equals(testConnectionMessage)) {
             try {
                 databaseConnection.saveConnection(connectionSettings);
                 return "Connection saved successfully.";
@@ -44,7 +44,7 @@ public class ConnectToDatabaseService {
         ConnectionSettings connectionSettings = databaseConnection.generateConnection();
         if (connectionSettings != null) {
             String testConnectionMessage = testConnection(connectionSettings);
-            if ("Connection Successfull".equals(testConnectionMessage)) {
+            if ("Connection successful".equals(testConnectionMessage)) {
                 return connectionSettings;
             } else {
                 return null;
