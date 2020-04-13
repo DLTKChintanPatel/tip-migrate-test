@@ -1,4 +1,4 @@
-// LINT_TAG 896FCCE441246B7C13E80EA3BDAAABBB9E2D4B8FAE30E84EA09A22FBB2631EB
+// LINT_TAG E794B2844B1108D51C552D0D6C55473BDC1D713B9AD5E5A9B2549E1B966DFB7A
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -235,6 +235,9 @@ class DataSegmentDetailController extends DataSegmentController {
                 this.isCustomDataCalculation = false;
             }
 
+            if (this.previewElement.elementType === 'input' || this.previewElement.elementType === 'number' ) {
+                this.previewElement.isMachineCapable = this.previewElement.machineCapable == 'T';
+            }
             if (this.newRecord == true) {
                 this.initializeAppliesTo();
             }
@@ -480,6 +483,7 @@ class DataSegmentDetailController extends DataSegmentController {
             newElement.machineDataRetrievalMethod = this.segmentRecord.machineDataRetrievalMethod;
             newElement.machineDataDeviceId = this.segmentRecord.machineDataDeviceId;
             newElement.machineDataTestName = this.segmentRecord.machineDataTestName;
+            newElement.dataCaptureLevel = this.segmentRecord.dataCaptureLevel;
             newElement.isVisible = true;
             newElement.canDelete = true;
             newElement.mruCapable = this.segmentRecord.mruCapable;

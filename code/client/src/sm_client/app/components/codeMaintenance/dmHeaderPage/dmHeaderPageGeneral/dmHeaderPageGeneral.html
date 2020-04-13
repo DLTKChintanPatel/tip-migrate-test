@@ -67,7 +67,7 @@
             <fieldset>
                 <legend>{{vm.vari[0].REPORT_HEADER}}</legend>
                 <div class="row">
-                    <div class="col-md-4 col-lg-4">
+                    <div class="col-md-2 col-lg-2">
                         <div class="form-group">
                             <label ng-mouseenter="vm.openHelpInfo('Show_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_HEADER}}</label>
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
@@ -77,6 +77,9 @@
                     </div>
                     <div class="col-sm-9">
                         <div id="headerMemo" dx-html-editor="vm.getEditorConfig()"></div>
+                    </div>
+                    <div class="col-md-1">
+                        <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </div>
                 </div>
             </fieldset>
@@ -107,3 +110,4 @@
         </div>
     </div>
 </div>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

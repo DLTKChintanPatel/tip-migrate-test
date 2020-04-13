@@ -1,4 +1,4 @@
-// LINT_TAG 9F45E92D17D2F402C98BEE637B473ED3BDC32AB1343CCB20DC055F6101CD5217
+// LINT_TAG D5899AE8C9B4761D3A732EEA64980AE4D031A6F1E7AB8FC4B1D049AE1AA874D8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -742,7 +742,9 @@ class ShopFloorExecutionController extends ComponentController {
             "mode":           'standard',
             "preloadEnabled": true
         };
-        gridConfig.height = 850;
+        gridConfig.height = function() {
+            return window.innerHeight / 1.35;
+        };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
@@ -2938,11 +2940,18 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.editing = false;
         gridConfig.onSelectionChanged = false;
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            let selectedRow = e.data;
-            this.domain.opResIndex = this.domain.originalOperationGridData.indexOf(selectedRow);
-            this.setCurrentOperation(selectedRow, this);
-            this.changeSelectedOpRow(selectedRow);
+            if (this.domain.customElementsUpdated) {
+                e.cancel = true;
+                e.component.selectRowsByIndexes(this.domain.opResIndex);
+                let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
+                this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                $log.info('onRowClick', e);
+                let selectedRow = e.data;
+                this.domain.opResIndex = this.domain.originalOperationGridData.indexOf(selectedRow);
+                this.setCurrentOperation(selectedRow, this);
+                this.changeSelectedOpRow(selectedRow);
+            }
         };
 
         gridConfig.onRowPrepared = (e) => {
@@ -4404,6 +4413,7 @@ class ShopFloorExecutionController extends ComponentController {
                             } else {
                                 this.customDataCaptureView[i].isReadOnly = false;
                             }
+                            this.customDataCaptureView[i].isReadOnlyOrig = this.customDataCaptureView[i].isReadOnly;
                             this.customDataCaptureView[i].isVisible = true;
                             this.customDataCaptureView[i].canDelete = false;
                             this.customDataCaptureView[i].startStampClickEventName = 'startStampClickEvent';
@@ -4455,7 +4465,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 }
                                 let sampleSize = this.customDataCaptureView[i].sampleSize > 1 ? this.customDataCaptureView[i].sampleSize : 1;
                                 if (this.customDataCaptureView[i].method === '%') {
-                                    this.customDataCaptureView[i].sampleQty = Math.ciel((this.domain.selectedWorkOrderData.orderQty * 100) / sampleSize);
+                                    this.customDataCaptureView[i].sampleQty = Math.ceil((this.domain.selectedWorkOrderData.orderQty * 100) / sampleSize);
                                 } else {
                                     this.customDataCaptureView[i].sampleQty = sampleSize;
                                 }
@@ -4466,7 +4476,9 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customDataCaptureView[i].spcDataEntryListConfig = this.getSpcDataEntryGridConfig(this.customDataCaptureView[i]);
                                 this.customDataCaptureView[i].spcDataEntryCanEdit = this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
                             }
-                            if (this.customDataCaptureView[i].elementType === 'input' || this.customDataCaptureView[i].elementType === 'number') {
+                            if (this.customDataCaptureView[i].elementType === 'input' ||
+                                this.customDataCaptureView[i].elementType === 'number' ||
+                                this.customDataCaptureView[i].elementType === 'spcDataEntry') {
                                 this.customDataCaptureView[i].isMachineCapable = this.customDataCaptureView[i].machineCapable == 'T';
                                 this.customDataCaptureView[i].disableMachineEvent = this.isMachineDisabled;
                                 this.customDataCaptureView[i].machineEventName = 'machine';
@@ -5130,9 +5142,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess').modal('show');
         } else {
-            angular.element("#shopDataModal").modal("show");
             angular.element("#shopDataModal").modal("hide");
-            $('.modal-backdrop').hide();
         }
     }
 
@@ -8339,15 +8349,23 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setMachineData(element) {
-        if (element.elementType === 'input' || element.elementType === 'number') {
+        this.currentMachineElement = element;
+
+        if (element.elementType === 'input' || element.elementType === 'number' || element.elementType === 'spcDataEntry') {
             this.machineDataRetrievalMethod = element.machineDataRetrievalMethod || "";
             this.deviceId = element.machineDataDeviceId || "";
             this.testName = element.machineDataTestName || "";
+            if (element.elementType === 'spcDataEntry') {
+                let dataGrid = getGridInstance(element.spcDataEntryListContainer);
+                let selectedRow = dataGrid.getSelectedRowsData()[0];
+                let rows = dataGrid.getVisibleRows();
+                element.selectedRowIndex = rows.findIndex(row => row.data.piece == selectedRow.piece);
+            }
         } else {
             let dataGrid = getGridInstance(this.customDataCalcGridContainer + element.id);
             let selectedRow = dataGrid.getSelectedRowsData()[0];
             let rows = dataGrid.getVisibleRows();
-            this.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
+            element.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
             this.machineDataRetrievalMethod = '';
             this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (element.machineDataDeviceId ? element.machineDataDeviceId : "");
             this.testName = selectedRow.testName ? selectedRow.testName : (element.machineDataTestName ? element.machineDataTestName : "");
@@ -8360,15 +8378,13 @@ class ShopFloorExecutionController extends ComponentController {
 
     getMachineDataParams(element) {
         let params = {};
-        if (element.elementType === 'input' || element.elementType === 'number') {
+        if (element.elementType === 'input' || element.elementType === 'number' || element.elementType === 'spcDataEntry') {
             params.machineDataRetrievalMethod = this.machineDataRetrievalMethod || "";
             params.deviceId = this.machineDataDeviceId || "";
             params.testName = this.machineDataTestName || "";
         } else {
             let dataGrid = getGridInstance(this.customDataCalcGridContainer + element.id);
             let selectedRow = dataGrid.getSelectedRowsData()[0];
-            let rows = dataGrid.getVisibleRows();
-            element.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
             params.machineDataRetrievalMethod = '';
             params.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (this.machineDataDeviceId ? this.machineDataDeviceId : "");
             params.testName = selectedRow.testName ? selectedRow.testName : (this.machineDataTestName ? this.machineDataTestName : "");
@@ -9033,34 +9049,35 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    machine(customCalcElement) {
-        this.setMachineData(customCalcElement);
-        angular.element("#sfeMachineModal" + customCalcElement.id).modal('show');
-        angular.element("#sfeMachineModal" + customCalcElement.id).on('hide.bs.modal', () => {
-            angular.element("#sfeMachineModal" + customCalcElement.id).on('hide.bs.modal', () => {});
-            setTimeout(() => {
-                if ($('.modal').hasClass('in')) {
-                    $('body').addClass('modal-open');
-                }
-            }, 100);
-        });
+    machine(element) {
+        this.setMachineData(element);
+        angular.element("#sfeMachineModal").modal('show');
     }
 
-    hideMachineModal(element) {
-        angular.element("#sfeMachineModal" + element.id).modal("hide");
+    hideMachineModal() {
+        angular.element("#sfeMachineModal").modal("hide");
     }
 
     isMachineDisabled(element) {
         if (element.elementType === 'input' || element.elementType === 'number') {
             // return this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'S';
-            return false;
+            return element.isReadOnly;
+        } else if (element.elementType === 'spcDataEntry') {
+            let dataGrid = getGridInstance( element.spcDataEntryListContainer );
+            if (dataGrid) {
+                let selectedRows = dataGrid.getSelectedRowsData();
+                return element.isReadOnly || !(selectedRows && selectedRows.length > 0);
+            } else {
+                return true;
+            }
         } else {
             let dataGrid = getGridInstance( this.customDataCalcGridContainer + element.id);
             if (dataGrid) {
                 let selectedRow = dataGrid.getSelectedRowsData();
                 if (selectedRow && selectedRow.length > 0) {
                     return selectedRow[0].retrievalMethod == 'Formula'
-                        || selectedRow[0].retrievalMethod == 'Entry';
+                        || selectedRow[0].retrievalMethod == 'Entry'
+                        || element.isReadOnly;
                     //|| this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'S';
                 } else {
                     return true;
@@ -9073,8 +9090,12 @@ class ShopFloorExecutionController extends ComponentController {
 
     acceptPolingValueForMachineFunction(element) {
         element.isInPollingMode = false;
-        if (element.elementType === 'input' || element.elementType === 'number') {
-            this.isCustomElementEdited = true;
+        if (element.elementType === 'input' || element.elementType === 'number' || element.elementType === 'spcDataEntry') {
+            this.customeElementDataUpdated();
+            if (element.elementType === 'spcDataEntry') {
+                this.setEditInfoInSpcDataGrid(element, element.selectedRowIndex);
+                getGridInstance(element.spcDataEntryListContainer).saveEditData();
+            }
         } else {
             this.editCustomDataRow[element.id] = true;
         }
@@ -9089,7 +9110,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     machineDataPromptClickOk(element) {
-        angular.element("#sfeMachineModal" + element.id).modal('hide');
+        angular.element("#sfeMachineModal").modal('hide');
 
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
@@ -9114,9 +9135,16 @@ class ShopFloorExecutionController extends ComponentController {
                 if (data.value || (params.testName && data[params.testName])) {
                     if (element.isInPollingMode || params.machineDataRetrievalMethod == 'S') {
                         if (element.elementType === 'input' || element.elementType === 'number') {
-                            this.customElementData[element.id] = data.value ? data.value : data[params.testName];
+                            this.customElementData[element.id] = data.value || data[params.testName];
                             if (!element.isInPollingMode)  {
-                                this.isCustomElementEdited = true;
+                                this.customeElementDataUpdated();
+                            }
+                        } else if (element.elementType === 'spcDataEntry') {
+                            element.spcDataEntryList[index].variable = data.value || data[params.testName];
+                            if (!element.isInPollingMode)  {
+                                this.setEditInfoInSpcDataGrid(element, index);
+                                getGridInstance(element.spcDataEntryListContainer).saveEditData();
+                                this.customeElementDataUpdated();
                             }
                         } else {
                             this.customDataCalcGridData[element.id][index].measure = data.value ? data.value : data[params.testName];
@@ -9701,7 +9729,7 @@ class ShopFloorExecutionController extends ComponentController {
             || this.currentSelectedBatch.status == 'C') {
             batchViewOnly = true;
         }
-        element.isReadOnly = element.isReadOnly || batchViewOnly;
+        element.isReadOnly = element.isReadOnlyOrig || batchViewOnly;
     }
 
     completeAllOpenQtyValidation(completableQty) {
@@ -9771,6 +9799,18 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableSelectSerialOp() {
         return this.enableCustomDataCapture && (this.objectIsEmpty(this.currentSelectedBatch) || this.currentSelectedBatch.status == 'C');
+    }
+
+    setEditInfoInSpcDataGrid(element, index) {
+        element.spcDataEntryList[index].whoModified = this.userData.loginId;
+        element.spcDataEntryList[index].dateModified = null;
+        this.dataService.getCurrentDBTime().then(data => {
+            if (data.data.message) {
+                this.domain.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                element.spcDataEntryList[index].dateModified = data.data.currentDate;
+            }
+        });
     }
 }
 

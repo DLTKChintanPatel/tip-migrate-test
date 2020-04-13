@@ -1,9 +1,11 @@
-// LINT_TAG 4D3DD83BECBFDFFE4A518A6E7815A02752FCDEB9D8F9F8678AAE64BE85B37140
+// LINT_TAG FF79EB541DACC91537B9B219D94D2880C1F29ACD669963339EC7A33CDB268B0A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
+import { openProjectFindForm } from '../projectFindForm/projectFindForm.controller';
+import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
 
 var parentScope = {};
 var woff;
@@ -29,6 +31,11 @@ class WorkOrderFindFormController extends ComponentController {
         woff = this;
         this.clickTimer = null;
         this.lastRowCLickedId = null;
+        this.typeList = [];
+        this.allOpenStatusSelected = true;
+        this.toggleBtn = this.vari[0].CLEAR;
+        this.findForm.workOrderStatus = [ "REL", "WIP" ];
+        this.getWorkOrderTypeList();
     }
     init() {
         this.lang = this.vari[0];
@@ -104,7 +111,7 @@ class WorkOrderFindFormController extends ComponentController {
             "acctClassCode":           this.findForm.acctClassCode,
             "orderQty":                this.findForm.orderQty,
             "routeReleased":           this.findForm.routeReleased == true ? 'T' : (this.findForm.routeReleased == false ? 'F' : this.findForm.routeReleased),
-            "workOrderStatus":         this.findForm.workOrderStatus,
+            "workOrderStatus":         this.findForm.workOrderStatus ? this.findForm.workOrderStatus : [],
             "planner":                 this.findForm.planner,
             "subjobNum":               this.findForm.subjobNum,
             "customerId":              this.findForm.customerId,
@@ -118,7 +125,8 @@ class WorkOrderFindFormController extends ComponentController {
             "planNumber":              this.findForm.planNumber,
             "planRevision":            this.findForm.planRevision,
             "alternate":               this.findForm.alternate,
-            "excludeWorkOrderOpSteps": this.excludeWorkOrderOpSteps
+            "excludeWorkOrderOpSteps": this.excludeWorkOrderOpSteps,
+            "lotCode":                 this.findForm.lotCode
         };
         this.dataService.findWorkOrderList( params ).then( data => {
             if ( data.data.message ) {
@@ -344,6 +352,11 @@ class WorkOrderFindFormController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'alternate',
                 "caption":   lang.ALTERNATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE
             }
 
         ];
@@ -387,6 +400,9 @@ class WorkOrderFindFormController extends ComponentController {
         if ( this.forcedPartNumber != "" ) {
             this.findForm.partNumber = this.forcedPartNumber;
         }
+        this.findForm.workOrderStatus = [ "REL", "WIP" ];
+        this.allOpenStatusSelected = true;
+        this.toggleBtn = this.vari[0].CLEAR;
     }
 
     drilldownWorkSupervisor(index) {
@@ -424,6 +440,76 @@ class WorkOrderFindFormController extends ComponentController {
         woff.setup( forcedPartNumber, traceMethod );
         angular.element( '#WorkOrderFind' ).modal('show');
         angular.element( '#fwoQueryTab' ).trigger( 'click' );
+    }
+
+    handleOkCancel(id) {
+        angular.element(`#${id}`).modal('hide');
+        setTimeout(() => {
+            angular.element('#WorkOrderFind').modal('show');
+            angular.element('#fwoQueryTab').trigger('click');
+        }, 1);
+    }
+
+    openProjectFindForm() {
+        angular.element('#projectQuery').modal('show');
+        openProjectFindForm(this);
+    }
+
+    projectFindFormGridClickOK(rowData) {
+        this.findForm.project = rowData[0].project;
+        this.handleOkCancel('projectQuery');
+    }
+
+    projectFindFormClickCancel() {
+        this.handleOkCancel('projectQuery');
+    }
+
+    openContractFindForm() {
+        angular.element('#contractQuery').modal('show');
+        openContractFindForm(this);
+    }
+
+    contractFindFormGridClickOK(selectedRow) {
+        this.findForm.contract = selectedRow[0].contract;
+        this.handleOkCancel('contractQuery');
+    }
+
+    contractFindFormGridClickCancel() {
+        this.handleOkCancel('contractQuery');
+    }
+
+    selectAllOpenStatus() {
+        if (!this.allOpenStatusSelected) {
+            this.findForm.workOrderStatus = [ "REL", "WIP" ];
+            this.allOpenStatusSelected = true;
+            this.toggleBtn = this.vari[0].CLEAR;
+        } else {
+            this.findForm.workOrderStatus = [];
+            this.toggleBtn = this.vari[0].ALL_OPEN;
+            this.allOpenStatusSelected = false;
+        }
+    }
+
+    getWorkOrderTypeList() {
+        let params = {
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getWorkOrderTypeList(params).then(data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let tempList = [ { "id": null, "name": "" } ];
+                data.data.workRecordList.forEach(function(item) {
+                    let obj = {};
+                    obj.id = item.workOrderType;
+                    obj.name = item.workOrderType + (item.workOrderTypeDesc ? " - " + item.workOrderTypeDesc : "");
+                    tempList.push(obj);
+                });
+                this.typeList = tempList;
+            }
+        });
     }
 }
 

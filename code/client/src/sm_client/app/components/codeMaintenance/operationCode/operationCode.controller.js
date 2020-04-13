@@ -1,4 +1,4 @@
-// LINT_TAG 32A41752F23962D7FD41FA61B43AE32E38C69664F92F05D308D1447978AA63BC
+// LINT_TAG 85706B49383AC46CF1F3DE22CD32D4B9469DBD6C1009FB833D1C2B32BDA652D6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -369,8 +369,6 @@ class OperationCodeController extends ComponentController {
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
-        || this.domain.currentSelectedOperationRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber
-        || this.domain.currentSelectedOperationRecord.planRevision != this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision
         || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I');
     }
 }

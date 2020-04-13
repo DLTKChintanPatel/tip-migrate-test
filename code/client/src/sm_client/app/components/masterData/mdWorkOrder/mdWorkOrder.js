@@ -1,3 +1,4 @@
+// LINT_TAG 1369D2AEF13DE8C26A9BB58B45A550FB93E8EDEBB8CBCBD0275FB349E27E8B27
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,6 +16,7 @@ import woSerialNumbers from './woSerialNumbers/woSerialNumbers';
 import woNotes from './woNotes/woNotes';
 import woQuery from './woQuery/woQuery';
 import woList from './woList/woList';
+import woPriority from './woPriority/woPriority';
 import workOrder from './workOrder/workOrder';
 import mdWorkOrderDomain from './mdWorkOrder.domain';
 import mdWorkOrderApprovals from './mdWorkOrderApproval/mdWorkOrderApprovals';
@@ -33,15 +35,16 @@ let mdWorkOrder = angular.module('mdWorkOrder', [
     woPickList.name,
     woBOM.name,
     woOpStepRel.name,
-    mdWorkOrderApprovals.name
+    mdWorkOrderApprovals.name,
+    woPriority.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.masterdata.mdworkorder', {
-                url: '/mdworkorder',
-                template: '<mdworkorder></mdworkorder>'
+                "url":      '/mdworkorder',
+                "template": '<mdworkorder></mdworkorder>'
             });
     })
     .directive('mdworkorder', mdWorkOrderComponent)

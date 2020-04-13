@@ -1,4 +1,4 @@
-// LINT_TAG 6C64177A6964EC092F132D2A76A7A38A16A7CE6A41F8F6992EF2CCB8A234231A
+// LINT_TAG 5572D4C1EAA0FB2E52AE991DBEE3EFB7D1B65BA96793AFDABB60B427452DBE8
 'use strict';
 import {
     cloneDeep,
@@ -443,7 +443,8 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'TRANSACTION_DUE_DATE', 'displayValue': 'Transaction Due' },
                 { 'displayKey': 'PM_DUE_DATE', 'displayValue': 'Preventive Maintenance Due' },
                 { 'displayKey': 'CHECKED_OUT_BY', 'displayValue': 'Checked Out By' },
-                { 'displayKey': 'CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Checked Out By Details' }
+                { 'displayKey': 'CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Checked Out By Details' },
+                { 'displayKey': 'CUSTOMER_NUMBER', 'displayValue': 'Customer Number' }
             ];
         }
         if (moduleType == 'SN') {

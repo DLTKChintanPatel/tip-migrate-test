@@ -1,7 +1,8 @@
-// LINT_TAG FDF2DC0995A0492894ECBF9DBF6D84A4B1126199F4D96015B574EFAD02D95D20
+// LINT_TAG E19FDB026A499CBD2A1369CA3B13AB206FABCF35100E0973B8CF34133E22D7C3
 'use strict';
 import DmHeaderPageController from '../dmHeaderPage.controller';
 import $log from 'hlog';
+import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class DmHeaderPageBodyController extends DmHeaderPageController {
     constructor(dmHeaderPageBodyService, dataService, $state, dmHeaderPageDomain, $stateParams, $q, $scope, $location, $timeout, dmHeaderPageService, messageDialogBoxService) {
@@ -18,6 +19,11 @@ class DmHeaderPageBodyController extends DmHeaderPageController {
         this.scope.$on('DM_HEADER_PAGE_RECORD_CHANGED', (event, arg) => {
             this.loadDmHeaderPageFooter();
         });
+
+        this.pageFooterTextEdit = () => {
+            this.domain.currentSelectedRecord.pageFooterTextUpdated = true;
+            this.dataModified();
+        };
     }
 
     loadDmHeaderPageFooter() {
@@ -53,7 +59,7 @@ class DmHeaderPageBodyController extends DmHeaderPageController {
         $log.info('cleanup eventType =' + eventType);
         let doLogout = true;
         switch (eventType) {
-            case 'stateChange':
+            case 'stateChange': {
                 super.cleanup();
                 $log.info('goingtostate=', super.getGoingToState());
                 let goingToState = super.getGoingToState();
@@ -64,6 +70,7 @@ class DmHeaderPageBodyController extends DmHeaderPageController {
                 }
                 doLogout = false;
                 break;
+            }
         }
         return doLogout;
     }
@@ -90,6 +97,20 @@ class DmHeaderPageBodyController extends DmHeaderPageController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    openZoomMemo( ) {
+        this.pageFooterTextElement = {
+            "id":            "pageFooterText",
+            "isReadOnly":    this.domain.isScreenReadOnly,
+            "dataSource":    this.domain.currentSelectedRecord,
+            "bindValue":     'pageFooterText',
+            "ngChangeEvent": this.pageFooterTextEdit,
+        };
+
+        this.zoomElement = this.pageFooterTextElement;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
     }
 }
 

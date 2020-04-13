@@ -1,4 +1,4 @@
-// LINT_TAG ABD7F4E05C15728E91A362799F9ACB2917045825217706592FBBE3A570EFD0C2
+// LINT_TAG CFF04AD12CBAF9D369CE6A6502A62A6DA6191B61B5426B5D62F10A488610E804
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1400,6 +1400,7 @@ class NcTaskPlanController extends NonconformanceController {
 
     openZoomMemoForm ( element ) {
         this.zoomElement = element;
+        this.zoomElement.isReadOnly = this.disableTextArea(true);
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
     }

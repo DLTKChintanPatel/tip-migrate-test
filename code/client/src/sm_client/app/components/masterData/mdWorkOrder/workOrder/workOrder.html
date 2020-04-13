@@ -129,7 +129,7 @@
                 <input type="text" maxlength="50" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.projectDesc">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
-                <label for="priority" ng-mouseenter="vm.openHelpInfo('Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY}}</label>
+                <label for="priority" ng-mouseenter="vm.openHelpInfo('SFE_PRIORITY', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SFE_PRIORITY}}</label>
                 <select ng-model="vm.workOrderData.priority" class="form-control input-sm"
                     ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState"
                     ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"></select>
@@ -211,6 +211,12 @@
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="totalIncurredCost" ng-mouseenter="vm.openHelpInfo('Total_Incurred_Cost', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_INCUR_COST}}</label>
                 <input type="number" min="0" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.totalIncurredCost">
+            </div>
+        </div>
+        <div class = "row">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="lotCode" ng-mouseenter="vm.openHelpInfo('LOT_CODE', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODE}}</label>
+                <input type="text" class="form-control input-sm" ng-change="vm.dataChanged()" capitalize="true" ng-disabled="true" ng-model="vm.workOrderData.lotCode">
             </div>
         </div>
 

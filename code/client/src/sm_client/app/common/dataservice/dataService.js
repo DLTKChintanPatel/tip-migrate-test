@@ -1,4 +1,4 @@
-// LINT_TAG EF9465E055B3D90C071E171A07FFC9E30F024371FE96BEB7F5EBEDDA60378100
+// LINT_TAG E9A2D9B81BC571A9FB4F2D3D65E3CC805EB171A9C3D20254C14098F2056C4409
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5834,6 +5834,18 @@ class DataService {
 
     getSfeWorkOrderPriorityListResult(params) {
         return this.doPut('cm/getSfeWorkOrderPriorityList', params);
+    }
+
+    updateSaveSfePriority(params) {
+        return this.doPut("updateSaveSfePriority", params);
+    }
+
+    getSfePriority(params) {
+        return this.doPut("getSfePriority", params);
+    }
+
+    deleteSfePriority(params) {
+        return this.doPut("deleteSfePriority", params);
     }
 
     saveOrUpdateSfeWorkOrderPriority(params) {

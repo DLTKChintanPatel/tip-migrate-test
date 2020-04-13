@@ -1,4 +1,4 @@
-// LINT_TAG C83D78BC61617EF08FAF73C5AFA4DA6ED553B0E73BD0FE773239D94589A6D862
+// LINT_TAG DD11FBF079FED0C597457BB82680DAE7E3901D90FE6B6BCE0D921191C5CD5171
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -931,6 +931,10 @@ class TcDetailController extends TraceableConfigurationController {
                         e.row.data.shelfLifeExpiration = keyValuePair['EXPIR'];
                     }
                 }
+                if ( e.dataField == "llQuantity" ) {
+                    e.row.data.totalQuantity =  args.value * self.domain.tcSelectedRow.ulQuantity;
+                    self.gridValueChanged('totalQuantity',  e.row.data.totalQuantity);
+                }
                 superOnValueChanged(args);
             };
         };
@@ -970,6 +974,34 @@ class TcDetailController extends TraceableConfigurationController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    let params = {
+                                        "partNumber":   e.value,
+                                        "businessUnit": self.userData.businessUnit
+                                    };
+                                    self.tcDetailService.getPartData(params).then(data => {
+                                        if (data.message) {
+                                            self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                                            angular.element('#warningMessageTcDetail').modal('show');
+                                            console.log(data.message);
+                                        } else {
+                                            if (data.itemMaster) {
+                                                let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
+                                                let i = dataGrid.getRowIndexByKey(options.key );
+                                                dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
+                                                dataGrid.cellValue( i, "partCriticality", data.itemMaster.partCriticalityCode );
+                                                dataGrid.cellValue( i, "traceByTraceCode", data.itemMaster.traceByTraceCode );
+                                                dataGrid.cellValue( i, "traceByLotCode", data.itemMaster.traceByLotCode );
+                                                dataGrid.cellValue( i, "traceByHeatCode", data.itemMaster.traceByHeatCode );
+                                                dataGrid.cellValue( i, "traceByDateCode", data.itemMaster.traceByDateCode );
+                                                dataGrid.cellValue( i, "traceBySerialNumber", data.itemMaster.traceBySerialNumber );
+                                                dataGrid.cellValue( i, "traceByWorkOrder", data.itemMaster.traceByWorkOrder );
+                                                dataGrid.cellValue( i, "traceByShelfLife", data.itemMaster.traceByShelfLife );
+                                                dataGrid.cellValue( i, "traceByUid", data.itemMaster.traceByUid );
+                                                dataGrid.cellValue( i, "traceByReceiverNumber", data.itemMaster.traceByReceiverNumber );
+                                                dataGrid.cellValue( i, "traceByInventoryItemNumber", data.itemMaster.traceByInventoryItemNumber );
+                                            }
+                                        }
+                                    });
                                 }
                             });
                         if (self.gridCanEdit) {
@@ -1141,6 +1173,7 @@ class TcDetailController extends TraceableConfigurationController {
             $log.info( 'onRowClick', e );
             this.tcDetailService.onRowClick( e );
             this.customEditField = e.data;
+            this.oldDataForCancel = angular.copy(e.data);
         };
         gridConfig.onRowUpdated = ( e ) => {
             let rowdata = {};
@@ -1182,6 +1215,12 @@ class TcDetailController extends TraceableConfigurationController {
             getToolBarConfig( e, this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.gridConfigList, this.vari[0] );
         };
         return gridConfig;
+    }
+
+    gridValueChanged(field, value) {
+        if (this.currentLowerRecord) {
+            this.currentLowerRecord[field] = value;
+        }
     }
 
     removeRowConfirm ( key ) {
@@ -1925,6 +1964,8 @@ class TcDetailController extends TraceableConfigurationController {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         if (dataGrid.hasEditData()) {
             dataGrid.cancelEditData();
+            this.currentLowerRecord.totalQuantity = this.oldDataForCancel.totalQuantity;
+            dataGrid.refresh();
         }
         if (this.lowerLevelPartNumberEditingStart == true) {
             this.lowerLevelPartNumberEditingStart = false;
