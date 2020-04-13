@@ -13,7 +13,16 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.ncTypeSetupActivationGeneralService = ncTypeSetupActivationGeneralService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.prcOptions = ['P','R','C'];
+        this.prcOptions = [ {
+            "id":   'P',
+            "name": this.vari[0].PRODUCTION 
+        }, {
+            "id":   'R',
+            "name": this.vari[0].RECEIVING 
+        }, {
+            "id":   'C',
+            "name": this.vari[0].COMPLAINT
+        } ];
         this.nmpOptions = [ {
             "id":   'N',
             "name": this.vari[0].NMP_NO_MESSAGE 
