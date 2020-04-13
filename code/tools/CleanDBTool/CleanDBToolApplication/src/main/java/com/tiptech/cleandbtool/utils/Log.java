@@ -1,6 +1,5 @@
 package com.tiptech.cleandbtool.utils;
 
-import java.awt.TextArea;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -14,7 +13,6 @@ import org.apache.commons.lang3.exception.ExceptionUtils;
 
 public class Log {
     private static SimpleDateFormat dateFormatter = new SimpleDateFormat("dd-MM-yyyy");
-    public static TextArea log;
     public static Throwable exc;
 
     public static void appendLineBreak() {
@@ -27,7 +25,6 @@ public class Log {
 
     public static void appendLog(String text, Throwable ex) {
         text = "  "+ text+"\n";
-        log.append(text);
         exc = ex;
 
         (new Thread() {

@@ -4,12 +4,14 @@ import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.services.ProcessThreadService;
+import com.tiptech.cleandbtool.utils.Log;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -67,8 +69,10 @@ public class MainWindowController implements Initializable {
     JFXButton startProcessButton;
 
     ConnectToDatabaseService connectToDatabaseService;
-
     ConnectionSettings currentConnectionSettings;
+
+    FXMLLoader logDetailLoader;
+    Stage logWindow;
 
     @FXML
     public void editConnectionClicked(ActionEvent event) throws Exception {
@@ -120,15 +124,14 @@ public class MainWindowController implements Initializable {
         RingProgressIndicator ringProgressIndicator = new RingProgressIndicator();
         ringProgressIndicator.setMinSize(300, 300);
         ringProgressIndicator.setInnerCircleRadius(300);
-        ringProgressIndicator.setTotal(7000);
+        ringProgressIndicator.setTotal(70);
         progressStackPane.getChildren().add(ringProgressIndicator);
         ProcessThreadService processThread = new ProcessThreadService(ringProgressIndicator, this);
         processThread.start();
     }
     @FXML
     public void detailedLogButtonClicked(ActionEvent event) throws Exception {
-        Stage stage = (Stage) detailedLogButton.getScene().getWindow();
-        (new LogDetailsController()).start(stage);
+        logWindow.show();
     }
 
     @Override
@@ -140,6 +143,15 @@ public class MainWindowController implements Initializable {
         startProcessButton.setDisable(true);
         connectToDatabaseService = new ConnectToDatabaseService();
         this.currentConnectionSettings = connectToDatabaseService.checkConnection();
+        if (!isNull(this.currentConnectionSettings)) {
+            Log.appendLineBreak();
+            Log.appendLog("Connected to Database: " + currentConnectionSettings.getDatabaseName());
+        }
+        try {
+            initializeLogWindow();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public void start(Stage stage) throws Exception {
@@ -156,14 +168,51 @@ public class MainWindowController implements Initializable {
         stage.show();
     }
 
-    public void updateCurrentActionText(String partNumber, String module) {
-        currentAction.setText("Processing Part Number: " + partNumber + " for Module: " + module);
+    public void updateBeforeProcess(String partNumber, String module) {
+        String text = "Processing Part Number: " + partNumber + " for Module: " + module;
+        currentAction.setText(text);
+        Log.appendLog(text);
+        LogDetailsController logDetailsController = logDetailLoader.getController();
+        if (!isNull(logDetailsController)) {
+            logDetailsController.populateLog(text + "\n");
+        }
+    }
+
+    public void updateAfterProcess(boolean isCompleted, String errMsg) {
+        String text = isCompleted ? "Completed." : "Error: \n"+errMsg;
+        Log.appendLog(text);
+        LogDetailsController logDetailsController = logDetailLoader.getController();
+        if (!isNull(logDetailsController)) {
+            logDetailsController.populateLog(text + "\n");
+        }
     }
 
     public void processFinished() {
         startProcessButton.setDisable(false);
         fileChooser.setDisable(false);
         mainMenuBar.setDisable(false);
-        currentAction.setText("Process Finished!");
+        String text = "Process Finished!";
+        currentAction.setText(text);
+        Log.appendLog(text);
+        Log.appendLineBreak();
+        LogDetailsController logDetailsController = logDetailLoader.getController();
+        if (!isNull(logDetailsController)) {
+            logDetailsController.populateLog(text + "\n");
+        }
+    }
+
+    public void initializeLogWindow() throws IOException {
+        logDetailLoader = new FXMLLoader(getClass().getClassLoader().getResource("views/LogDetails.fxml"));
+        Parent root = logDetailLoader.load();
+        Scene scene = new Scene(root);
+
+        logWindow = new Stage();
+        logWindow.setScene(scene);
+        logWindow.initModality(Modality.WINDOW_MODAL);
+//        newWindow.setX(window.getX() + 800);
+
+        logWindow.setTitle("Part Number Log Details");
+        javafx.scene.image.Image icon = new Image("/images/TIPQA.png");
+        logWindow.getIcons().add(icon);
     }
 }
