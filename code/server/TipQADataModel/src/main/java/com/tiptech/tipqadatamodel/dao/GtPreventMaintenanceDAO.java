@@ -1,4 +1,4 @@
-// LINT_TAG 23F69023E752A3637FFDB8451AE6CD7E86B8177BF18732EC408A358D331D8839
+// LINT_TAG 2A7FA7E407F2823F60277223D0762905C8627951F378426AAD99449CD45A42F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -81,6 +82,25 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
         List<GtPreventMaintenance> list = session.createQuery(criteria).getResultList();
         
         return list;
+    }
+
+    public GtPreventMaintenance getGtPreventMaintenanceWithEarliestDueDate(String businessUnit, String toolNum) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtPreventMaintenance> criteria = builder.createQuery(GtPreventMaintenance.class);
+        Root<GtPreventMaintenance> root = criteria.from(GtPreventMaintenance.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("toolNum"), toolNum));
+        predicates.add(builder.isNotNull(root.get("pmDueDate")));
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("pmDueDate")));
+        Query<GtPreventMaintenance> query = session.createQuery(criteria);
+        query.setMaxResults(1);
+        return query.uniqueResult();
     }
     
     public List<GtPreventMaintenance> getGtPreventMaintenance(String businessUnit, String toolNum, List<String> intervalType) {
@@ -176,8 +196,9 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
             if (transaction != null) {
                 transaction.rollback();
             }
-            session.close();
             throw e;
+        } finally {
+            session.close();
         }
     }
     
