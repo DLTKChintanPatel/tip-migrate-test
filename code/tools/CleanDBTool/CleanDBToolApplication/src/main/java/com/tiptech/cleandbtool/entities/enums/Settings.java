@@ -1,3 +1,4 @@
+// LINT_TAG 4C33988FA4A79F83877D28250FE7FD971E3A3460CAC1E08512DEF75C9E2C1917
 package com.tiptech.cleandbtool.entities.enums;
 
 public class Settings {

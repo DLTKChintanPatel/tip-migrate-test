@@ -1,3 +1,4 @@
+// LINT_TAG CFC180EA84304397EFB3315EBE003CA74911B0B5B6788B54F7B996A61C52D64F
 package com.tiptech.cleandbtool.views.uielements;
 
 import javafx.animation.Animation;

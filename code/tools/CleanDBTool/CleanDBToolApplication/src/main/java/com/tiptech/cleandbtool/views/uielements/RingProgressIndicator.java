@@ -1,3 +1,4 @@
+// LINT_TAG 8140F66DBE9AA5371AAFFC04E565E61385D9C79F48A4B4FF2A3278B9D4848437
 package com.tiptech.cleandbtool.views.uielements;
 
 import java.util.ArrayList;

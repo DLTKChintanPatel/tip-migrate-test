@@ -7,6 +7,7 @@
       issue: TQ-2307
        desc: Add column in GT Type Ext for Program notification template. Insert the default template for all business unit. Update the program notification template value to default for existing gtType 
 */
+set define off;
 
 DECLARE 
   filename varchar(10);

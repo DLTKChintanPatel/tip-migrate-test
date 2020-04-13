@@ -1,3 +1,4 @@
+// LINT_TAG AD588477A1738639D171D586B47B280CC1E62A81FEF5BA966DFFC6EE60EA3886
 package com.tiptech.cleandbtool.repositories;
 
 import com.tiptech.cleandbtool.dto.ConnectionSettings;

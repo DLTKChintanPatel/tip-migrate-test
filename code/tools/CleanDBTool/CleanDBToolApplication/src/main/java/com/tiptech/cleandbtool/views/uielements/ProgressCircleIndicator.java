@@ -1,3 +1,4 @@
+// LINT_TAG A8CD908D8E5B75BBBC823E8361D1A54A6F6663261FDBCD12A23626857CF93549
 package com.tiptech.cleandbtool.views.uielements;
 
 import java.util.ArrayList;
@@ -72,12 +73,12 @@ abstract class ProgressCircleIndicator extends Control {
         return indeterminate.getReadOnlyProperty();
     }
 
-    private int defaultToHundred(int value) {
-        if (value > 100) {
-            return 100;
-        }
-        return value;
-    }
+//    private int defaultToHundred(int value) {
+//        if (value > 100) {
+//            return 100;
+//        }
+//        return value;
+//    }
 
     public final void setInnerCircleRadius(int value) {
         innerCircleRadiusProperty().set(value);

@@ -1,3 +1,4 @@
+// LINT_TAG 928E5E249125440ADE3B9BB2C0A97B22D9FBA43AF41DE0FEA6CF1DDCA5A7F6C4
 package com.tiptech.cleandbtool.dto;
 
 import java.io.Serializable;

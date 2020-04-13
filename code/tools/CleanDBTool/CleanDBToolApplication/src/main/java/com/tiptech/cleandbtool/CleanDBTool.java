@@ -1,3 +1,4 @@
+// LINT_TAG E88E11310EF4167C1217A3A5BADED34C1B08B3A0F1FF9EA519C8EF3A72067AA9
 package com.tiptech.cleandbtool;
 
 import com.tiptech.cleandbtool.controllers.MainWindowController;

@@ -1,3 +1,4 @@
+// LINT_TAG C20C151B318F9C0C3554169F8DC7FF408B26FAA40BF53C077C7733D01BDD2A
 package com.tiptech.cleandbtool.controllers;
 
 import com.jfoenix.controls.JFXButton;
@@ -15,13 +16,8 @@ import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.utils.StringUtils;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import static java.util.Objects.isNull;

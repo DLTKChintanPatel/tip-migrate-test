@@ -1,3 +1,4 @@
+// LINT_TAG AAB9D4C16D452D9E67350E12B4D2E39900A17A1E50AC68BFAE80A88BAA4E7FF5
 package com.tiptech.dbupdaterapplication.utils;
 
 public final class Enums {

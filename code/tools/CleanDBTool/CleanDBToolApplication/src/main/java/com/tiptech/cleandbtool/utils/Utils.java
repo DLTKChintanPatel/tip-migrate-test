@@ -1,3 +1,4 @@
+// LINT_TAG B247EC0BDD92FE250C300D70C626240E0BBF8AF1B066A1633A919686956F274E
 package com.tiptech.cleandbtool.utils;
 
 import com.tiptech.cleandbtool.entities.enums.Settings;
@@ -88,8 +89,11 @@ public class Utils {
                 return  1;
             }
         }
-        if(dbVersion.length < tipVersion.length) return -1;
-        else if(dbVersion.length > tipVersion.length ) return 1;
+        if(dbVersion.length < tipVersion.length) {
+            return -1;
+        } else if(dbVersion.length > tipVersion.length ) {
+            return 1;
+        }
         return  0;
     }
 
