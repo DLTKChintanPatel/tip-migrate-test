@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm200413a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.12';
@@ -26,11 +27,22 @@ Begin
 	-- ----------------------------------------------------------------------
 	
 
-    ALTER TABLE GT_TYPE_EXT ADD NOTI_TEMPLT_PROGRAM nvarchar(100) DEFAULT 'Default GT Program Notification Template' NULL;
-    ALTER TABLE GT_TYPE_EXT_HIST ADD NOTI_TEMPLT_PROGRAM nvarchar(100) DEFAULT 'Default GT Program Notification Template' NULL;
+	  set @ex = dbo.columnExists('GT_TYPE_EXT', 'NOTI_TEMPLT_PROGRAM');
+    
+    if @ex < 1
+    begin
+      ALTER TABLE GT_TYPE_EXT ADD NOTI_TEMPLT_PROGRAM nvarchar(100) DEFAULT 'Default GT Program Notification Template' NULL;
+    end;
 
-    UPDATE GT_TYPE_EXT SET NOTI_TEMPLT_PROGRAM = 'Default GT Program Notification Template';
-    UPDATE GT_TYPE_EXT_HIST SET NOTI_TEMPLT_PROGRAM = 'Default GT Program Notification Template';
+    set @ex = dbo.columnExists('GT_TYPE_EXT_HIST', 'NOTI_TEMPLT_PROGRAM');
+    
+    if @ex < 1
+    begin
+      ALTER TABLE GT_TYPE_EXT_HIST ADD NOTI_TEMPLT_PROGRAM nvarchar(100) DEFAULT 'Default GT Program Notification Template' NULL;
+    end;
+
+    UPDATE GT_TYPE_EXT SET NOTI_TEMPLT_PROGRAM = 'Default GT Program Notification Template' WHERE NOTI_TEMPLT_PROGRAM IS NULL;
+    UPDATE GT_TYPE_EXT_HIST SET NOTI_TEMPLT_PROGRAM = 'Default GT Program Notification Template' WHERE NOTI_TEMPLT_PROGRAM IS NULL;
 
     INSERT INTO 
       G_NOTIFICATION_TEMPLATE
@@ -51,7 +63,7 @@ Begin
       AND BUSINESS_UNIT NOT IN (
         SELECT BUSINESS_UNIT
       FROM G_NOTIFICATION_TEMPLATE
-      WHERE DESCRIPTION = 'Default GT Program Notification Template');
+      WHERE DESCRIPTION = 'Default GT Program Notification Template' AND MODULE_TYPE = 'GT');
   
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

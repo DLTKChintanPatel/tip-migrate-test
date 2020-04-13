@@ -11,6 +11,10 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  object_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_exists, -955);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200413a';
   res := update_begin_step(filename, '10.0.0.12');
@@ -27,11 +31,22 @@ BEGIN
 	-- ----------------------------------------------------------------------
 	
 
-    ALTER TABLE GT_TYPE_EXT ADD NOTI_TEMPLT_PROGRAM VARCHAR2(100 CHAR) DEFAULT 'Default GT Program Notification Template' NULL;
-    ALTER TABLE GT_TYPE_EXT_HIST ADD NOTI_TEMPLT_PROGRAM VARCHAR2(100 CHAR) DEFAULT 'Default GT Program Notification Template' NULL;
+	  BEGIN
+    Execute Immediate 'ALTER TABLE GT_TYPE_EXT ADD NOTI_TEMPLT_PROGRAM VARCHAR2(100 CHAR) DEFAULT ''Default GT Program Notification Template'' NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
 
-    UPDATE GT_TYPE_EXT SET NOTI_TEMPLT_PROGRAM = 'Default GT Program Notification Template';
-    UPDATE GT_TYPE_EXT_HIST SET NOTI_TEMPLT_PROGRAM = 'Default GT Program Notification Template';
+	  BEGIN
+    Execute Immediate 'ALTER TABLE GT_TYPE_EXT_HIST ADD NOTI_TEMPLT_PROGRAM VARCHAR2(100 CHAR) DEFAULT ''Default GT Program Notification Template'' NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
+    Execute Immediate 'UPDATE GT_TYPE_EXT SET NOTI_TEMPLT_PROGRAM = ''Default GT Program Notification Template'' WHERE NOTI_TEMPLT_PROGRAM IS NULL';
+    Execute Immediate 'UPDATE GT_TYPE_EXT_HIST SET NOTI_TEMPLT_PROGRAM = ''Default GT Program Notification Template'' WHERE NOTI_TEMPLT_PROGRAM IS NULL';
 
     INSERT INTO 
       G_NOTIFICATION_TEMPLATE
@@ -52,7 +67,7 @@ BEGIN
       AND BUSINESS_UNIT NOT IN (
         SELECT BUSINESS_UNIT
       FROM G_NOTIFICATION_TEMPLATE
-      WHERE DESCRIPTION = 'Default GT Program Notification Template');
+      WHERE DESCRIPTION = 'Default GT Program Notification Template' AND MODULE_TYPE = 'GT');
   
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
@@ -63,3 +78,4 @@ BEGIN
     end;
   End If;	 
 END;
+/
