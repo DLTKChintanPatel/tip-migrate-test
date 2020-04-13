@@ -30,15 +30,15 @@ BEGIN
 		INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) VALUES(892, 'LOT_CODE', 'SFE_WO_GROUP', 'text', 'G_WORK_ORDERS.LOT_CODE', 'T');
 	  EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
-		  NULL:
-	  END:
+		  NULL;
+	  END;
 		
 	  BEGIN
 		INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME) VALUES('SFE_WO', 892, 270, 'SFE_WO_GROUP', 'text');
 	  EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
-		  NULL:
-	  END:
+		  NULL;
+	  END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
