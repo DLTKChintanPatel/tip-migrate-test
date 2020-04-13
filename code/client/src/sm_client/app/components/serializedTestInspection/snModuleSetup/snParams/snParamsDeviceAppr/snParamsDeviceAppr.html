@@ -121,7 +121,7 @@
                                         </div>
                                         <div class="row margin-btn-rows" ng-if="vm.domain.selectedListRow.prvntDevApprIncompWoRoute == 'T'">
                                             <div class="col-md-10 col-sm-6 col-xs-6 ">
-                                                <label style="float:right">{{ vm.vari[0].USE_ROUTING_ALTERNATE_OPERATION_INDICATOR_DURING_DEVICE_APPROVAL}}</label>
+                                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Use_Routing_Alt_Op', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].USE_ROUTING_ALTERNATE_OPERATION_INDICATOR_DURING_DEVICE_APPROVAL}}</label>
                                             </div>
                                             <div class="col-md-2 col-sm-6 col-xs-6 ">
                                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useAltOpDeviceApproval"/>

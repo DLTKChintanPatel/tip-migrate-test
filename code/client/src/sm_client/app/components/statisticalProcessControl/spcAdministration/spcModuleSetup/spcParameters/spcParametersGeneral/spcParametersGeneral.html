@@ -7,7 +7,7 @@
                    <div class="col-sm-5">
                     <div class="row equal-margin">
                         <div class="col-sm-8 text-right">
-                            <label>{{vm.vari[0].SKIP_OBVIOUS_OUT_OF_RANGE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Skip_obvious_out_of_range', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP_OBVIOUS_OUT_OF_RANGE}}</label>
                         </div>
                         <div class="col-sm-4">
                             <div dx-check-box="{bindingOptions: {disabled: '!vm.domain.creatingNewRecord'}}" ng-model="vm.domain.currentSelectedRecord.skipObviousOutValue"></div>
@@ -15,7 +15,7 @@
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-8 text-right">
-                            <label>{{vm.vari[0].OUT_OF_RANGE_MAX_MIN_FACTOR}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('MaxMin_Factor', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OUT_OF_RANGE_MAX_MIN_FACTOR}}</label>
                         </div>
                         <div class="col-sm-4">
                             <input type="number" class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.maxMinFactor" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
@@ -23,7 +23,7 @@
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-8 text-right">
-                            <label>{{vm.vari[0].NUMBER_OF_SUBGROUPS_TO_CHART}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Default_Num_of_Subgroups', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_OF_SUBGROUPS_TO_CHART}}</label>
                         </div>
                         <div class="col-sm-4">
                             <input type="number" class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.defaultSubgroups" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
@@ -35,7 +35,7 @@
                         <legend class="scheduler-border">{{vm.vari[0].FLOW_RESULTS_FROM_MODULES}}</legend>
                         <div class="row equal-margin">
                             <div class="col-sm-8 text-right">
-                                <label>{{vm.vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Flow_Results_from_Modules', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED}}</label>
                             </div>
                             <div class="col-sm-4">
                                 <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromri" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
@@ -43,7 +43,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-8 text-right">
-                                <label>{{vm.vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Flow_Results_from_Modules', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED}}</label>
                             </div>
                             <div class="col-sm-4">
                                 <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromip" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
@@ -60,26 +60,26 @@
                             <div class="col-sm-5">
                                 <div class="row equal-margin">
                                     <div class="col-sm-12">
-                                        <label>{{vm.vari[0].O_TO_TURN_VALIDATIONS}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].O_TO_TURN_VALIDATIONS}}</label>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label>{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label>{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label>{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON}}</label>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label>{{vm.vari[0].THAT_ALLOW_NULL_VALUES}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].THAT_ALLOW_NULL_VALUES}}</label>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-sm-7">
                                 <div class="row equal-margin">
                                     <div class="col-sm-8 text-right">
-                                        <label>{{vm.vari[0].MACHINE_CODE}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Machine_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MACHINE_CODE}}</label>
                                     </div>
                                     <div class="col-sm-4">
                                         <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.machValidate" ng-options="x for x in ['O', 'L', 'V', 'N']" style="width:auto; display:inline"></select>

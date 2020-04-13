@@ -19,13 +19,13 @@
             <div class="col-sm-12">&nbsp;</div>
             <div class="col-md-7 col-sm-12">
                 <div class="col-sm-12">
-                    <label>
+                    <label ng-mouseenter="vm.openHelpInfo('Base_Quality_ratings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         <input type="checkbox" id="bqrDate" disabled ng-checked="vm.domain.settings.qualUsesDateRec == 'T'">
                         {{vm.vari[0].BASE_QUALITY_RATINGS_ON_RECEIVED_DATE2}}
                     </label>
                 </div>
                 <div class="col-sm-12">
-                    <label for="">{{vm.vari[0].RECEIVING_ACTIVITY}}</label>
+                    <label for="" ng-mouseenter="vm.openHelpInfo('Activity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVING_ACTIVITY}}</label>
                     <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.riQuality.activeAbbr" name="activityItem" name="activityItem" autocomplete="off">
                 </div>
             </div>

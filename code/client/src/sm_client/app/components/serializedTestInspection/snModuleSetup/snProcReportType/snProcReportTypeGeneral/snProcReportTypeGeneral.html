@@ -1,7 +1,7 @@
 <div id="general" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">   
         <div class="col-md-2 col-sm-6">
-            <label>{{ vm.vari[0].REPORT_SETUP_TYPE}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Report_Setup_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REPORT_SETUP_TYPE}}</label>
         </div>
         <div class="col-md-4 col-sm-6">
             <input type="text" maxlength="20" ng-model="vm.domain.selectedListRow.snRptType" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly() || vm.domain.selectedListRow.snDevHistRptPk > 0" name="none" autocomplete="off">
@@ -9,7 +9,7 @@
     </div>
     <div class="row margin-btn-rows">   
         <div class="col-md-2 col-sm-6">
-            <label>{{ vm.vari[0].DISPLAY_ORDER}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DISPLAY_ORDER}}</label>
         </div>
         <div class="col-md-4 col-sm-6">
             <input type="number" ng-model="vm.domain.selectedListRow.snRptTypeOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()">
@@ -24,17 +24,17 @@
                         <fieldset class="scheduler-border">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listNc" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label>{{ vm.vari[0].LIST_NC }}</label>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listNc" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label ng-mouseenter="vm.openHelpInfo('List_NC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LIST_NC }}</label>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listLinkedCa" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label>{{ vm.vari[0].LIST_LINKED_CA }}</label>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listLinkedCa" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label ng-mouseenter="vm.openHelpInfo('List_Linked_CA', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LIST_LINKED_CA }}</label>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listRiSummary" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label>{{ vm.vari[0].LIST_RI_SUMMARY }}</label>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listRiSummary" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label ng-mouseenter="vm.openHelpInfo('List_RI_Summary', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LIST_RI_SUMMARY }}</label>
                                 </div>
                             </div>
                         </fieldset>
@@ -43,17 +43,17 @@
                         <fieldset class="scheduler-border">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listIpSummary" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label>{{ vm.vari[0].LIST_IP_SUMMARY }}</label>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listIpSummary" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label ng-mouseenter="vm.openHelpInfo('List_IP_Summary', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LIST_IP_SUMMARY }}</label>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listTiSummary" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label>{{ vm.vari[0].LIST_TEST_INPSECTION_SUMMARY }}</label>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listTiSummary" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label ng-mouseenter="vm.openHelpInfo('List_Test_Insp_Summary', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LIST_TEST_INPSECTION_SUMMARY }}</label>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.showDevHistApproval" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label>{{ vm.vari[0].SHOW_DEVICE_HISTORY_APPROVALS }}</label>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.showDevHistApproval" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label ng-mouseenter="vm.openHelpInfo('Show_Devise_History_Approvals', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SHOW_DEVICE_HISTORY_APPROVALS }}</label>
                                 </div>
                             </div>
                         </fieldset>
