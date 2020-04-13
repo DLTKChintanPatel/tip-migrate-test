@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import SnProcReportTypeController from '../snProcReportType.controller';
+import { openZoomMemoForm } from '../../../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController {
     constructor(snProcReportTypeBodyService, dataService, $state, snprocreporttypedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -44,6 +45,11 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
         $scope.$on('RECORD_EDITABLE', function(event,arg){
         });
         
+        this.footerTextEdit = () => {
+            this.domain.selectedListRow.isTextRevised = "T";
+            this.dataModified();
+        };
+
         this.loadBodyTextData();
 
     }
@@ -80,7 +86,7 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
     }
 
     textChanged(){
-        this.domain.selectedListRow.bodyText = $("#footerText").html();
+        // this.domain.selectedListRow.bodyText = $("#footerText").html();
         this.domain.selectedListRow.isTextRevised = "T";
         this.dataModified();
     }
@@ -135,6 +141,19 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
         return editorConfig;
     }
   
+    openZoomMemo( ) {
+        this.footerTextElement = {
+            "id":            "footerText",
+            // "isReadOnly":    this.domain.isScreenReadOnly,
+            "dataSource":    this.domain.selectedListRow,
+            "bindValue":     'bodyText',
+            "ngChangeEvent": this.footerTextEdit,
+        };
+
+        this.zoomElement = this.footerTextElement;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
+    }
 }
 
 export default SnProcReportTypeBodyCommentsController;

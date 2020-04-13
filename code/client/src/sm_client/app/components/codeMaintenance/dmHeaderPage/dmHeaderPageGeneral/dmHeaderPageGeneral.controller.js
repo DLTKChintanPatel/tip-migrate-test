@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import DmHeaderPageController from '../dmHeaderPage.controller';
+import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class DmHeaderPageGeneralController extends DmHeaderPageController {
     constructor(dmHeaderPageGeneralService, dataService, $state, dmHeaderPageDomain, $stateParams, $q, $scope, $location, $timeout, dmHeaderPageService, messageDialogBoxService) {
@@ -22,6 +23,11 @@ class DmHeaderPageGeneralController extends DmHeaderPageController {
         this.scope.$on('DM_HEADER_PAGE_RECORD_CHANGED', (event, arg) => {
             this.loadDmHeaderPageHeader();
         });
+
+        this.pageHeaderEdit = () => {
+            this.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
+            this.dataModified();
+        };
     }
 
     loadDmHeaderPageHeader() {
@@ -94,6 +100,20 @@ class DmHeaderPageGeneralController extends DmHeaderPageController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    openZoomMemo( ) {
+        this.pageHeaderTextElement = {
+            "id":            "pageHeaderText",
+            "isReadOnly":    this.domain.isScreenReadOnly,
+            "dataSource":    this.domain.currentSelectedRecord,
+            "bindValue":     'pageHeaderText',
+            "ngChangeEvent": this.pageHeaderEdit,
+        };
+
+        this.zoomElement = this.pageHeaderTextElement;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
     }
 }
 
