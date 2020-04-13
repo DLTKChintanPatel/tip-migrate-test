@@ -32,21 +32,21 @@ BEGIN
 	
 
 	  BEGIN
-    Execute Immediate 'ALTER TABLE GT_TYPE_EXT ADD NOTI_TEMPLT_PROGRAM VARCHAR2(100 CHAR) DEFAULT ''Default GT Program Notification Template'' NULL';
+    Execute Immediate 'ALTER TABLE GT_TYPE_EXT ADD DFLT_GT_PRG_NOTIF_TEMPLT VARCHAR2(100 CHAR) DEFAULT ''Default GT Program Notification Template'' NULL';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
 	  END;
 
 	  BEGIN
-    Execute Immediate 'ALTER TABLE GT_TYPE_EXT_HIST ADD NOTI_TEMPLT_PROGRAM VARCHAR2(100 CHAR) DEFAULT ''Default GT Program Notification Template'' NULL';
+    Execute Immediate 'ALTER TABLE GT_TYPE_EXT_HIST ADD DFLT_GT_PRG_NOTIF_TEMPLT VARCHAR2(100 CHAR) DEFAULT ''Default GT Program Notification Template'' NULL';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
 	  END;
 
-    Execute Immediate 'UPDATE GT_TYPE_EXT SET NOTI_TEMPLT_PROGRAM = ''Default GT Program Notification Template'' WHERE NOTI_TEMPLT_PROGRAM IS NULL';
-    Execute Immediate 'UPDATE GT_TYPE_EXT_HIST SET NOTI_TEMPLT_PROGRAM = ''Default GT Program Notification Template'' WHERE NOTI_TEMPLT_PROGRAM IS NULL';
+    Execute Immediate 'UPDATE GT_TYPE_EXT SET DFLT_GT_PRG_NOTIF_TEMPLT = ''Default GT Program Notification Template'' WHERE DFLT_GT_PRG_NOTIF_TEMPLT IS NULL';
+    Execute Immediate 'UPDATE GT_TYPE_EXT_HIST SET DFLT_GT_PRG_NOTIF_TEMPLT = ''Default GT Program Notification Template'' WHERE DFLT_GT_PRG_NOTIF_TEMPLT IS NULL';
 
     INSERT INTO 
       G_NOTIFICATION_TEMPLATE

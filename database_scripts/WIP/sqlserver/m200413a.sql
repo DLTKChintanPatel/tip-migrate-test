@@ -27,22 +27,22 @@ Begin
 	-- ----------------------------------------------------------------------
 	
 
-	  set @ex = dbo.columnExists('GT_TYPE_EXT', 'NOTI_TEMPLT_PROGRAM');
+	  set @ex = dbo.columnExists('GT_TYPE_EXT', 'DFLT_GT_PRG_NOTIF_TEMPLT');
     
     if @ex < 1
     begin
-      ALTER TABLE GT_TYPE_EXT ADD NOTI_TEMPLT_PROGRAM nvarchar(100) DEFAULT 'Default GT Program Notification Template' NULL;
+      ALTER TABLE GT_TYPE_EXT ADD DFLT_GT_PRG_NOTIF_TEMPLT nvarchar(100) DEFAULT 'Default GT Program Notification Template' NULL;
     end;
 
-    set @ex = dbo.columnExists('GT_TYPE_EXT_HIST', 'NOTI_TEMPLT_PROGRAM');
+    set @ex = dbo.columnExists('GT_TYPE_EXT_HIST', 'DFLT_GT_PRG_NOTIF_TEMPLT');
     
     if @ex < 1
     begin
-      ALTER TABLE GT_TYPE_EXT_HIST ADD NOTI_TEMPLT_PROGRAM nvarchar(100) DEFAULT 'Default GT Program Notification Template' NULL;
+      ALTER TABLE GT_TYPE_EXT_HIST ADD DFLT_GT_PRG_NOTIF_TEMPLT nvarchar(100) DEFAULT 'Default GT Program Notification Template' NULL;
     end;
 
-    UPDATE GT_TYPE_EXT SET NOTI_TEMPLT_PROGRAM = 'Default GT Program Notification Template' WHERE NOTI_TEMPLT_PROGRAM IS NULL;
-    UPDATE GT_TYPE_EXT_HIST SET NOTI_TEMPLT_PROGRAM = 'Default GT Program Notification Template' WHERE NOTI_TEMPLT_PROGRAM IS NULL;
+    UPDATE GT_TYPE_EXT SET DFLT_GT_PRG_NOTIF_TEMPLT = 'Default GT Program Notification Template' WHERE DFLT_GT_PRG_NOTIF_TEMPLT IS NULL;
+    UPDATE GT_TYPE_EXT_HIST SET DFLT_GT_PRG_NOTIF_TEMPLT = 'Default GT Program Notification Template' WHERE DFLT_GT_PRG_NOTIF_TEMPLT IS NULL;
 
     INSERT INTO 
       G_NOTIFICATION_TEMPLATE
