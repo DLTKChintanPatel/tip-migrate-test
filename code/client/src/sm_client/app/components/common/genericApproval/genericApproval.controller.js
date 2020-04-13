@@ -1,4 +1,4 @@
-// LINT_TAG 2DFBA64DC332528B071CA62407E039AC2BB8010B6356DAD1D24C85B2ABDCC0F4
+// LINT_TAG 896D61852939B1122BB27992D6499A955EDE2712480220B36C5A4E6B70465D21
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -254,23 +254,63 @@ class GaApprovalsController extends ComponentController {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.loadGAApprovalsGrid();
-                    if (this.parentVm.refreshWorkOrder) {
-                        this.parentVm.refreshWorkOrder(data.gWorkOrderResponse);
-                    }
-                    if (this.parentVm.refreshParentData) {
-                        this.parentVm.refreshParentData();
-                    }
-                    if (data.gWorkOrderResponse) {
-                        if (data.gWorkOrderResponse.dateModifiedRouting) {
-                            this.dateCompleted = new Date(data.gWorkOrderResponse.dateModifiedRouting);
-                        }
-                        if (data.gWorkOrderResponse.whoModifiedRouting) {
-                            this.whoCompleted = data.gWorkOrderResponse.whoModifiedRouting;
-                        }
-                    }
+                    this.reload(data);
                 }
             });
+        }
+    }
+
+    cancelApproval () {
+        let message = this.getVariMessage('DO_YOU_WISH_TO_CANCEL_APPROVAL');
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let params = {
+                    "planItem":              this.planItem,
+                    "itemValue":             this.itemValue,
+                    "specInstSn":            this.specInstSn,
+                    "planNumber":            this.planNumber,
+                    "businessUnit":          this.businessUnit,
+                    "planRevision":          this.planRevision,
+                    "gPlanningApprovalType": this.planningApprovalType
+                };
+                this.gaApprovalsService.cancelApproval(params).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (this.planItem == 'WORK ORDER') {
+                            let params1 = {
+                                "workOrder":    this.itemValue,
+                                "businessUnit": this.businessUnit
+                            };
+                            this.dataService.getWorkOrder(params1).then(response => response.data).then(data1 => {
+                                if (data.message) {
+                                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else {
+                                    this.reload(data1.workOrder);
+                                }
+                            });
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    reload (data) {
+        this.loadGAApprovalsGrid();
+        if (this.parentVm.refreshWorkOrder) {
+            this.parentVm.refreshWorkOrder(data.gWorkOrderResponse);
+        }
+        if (this.parentVm.refreshParentData) {
+            this.parentVm.refreshParentData();
+        }
+        if (data.gWorkOrderResponse) {
+            if (data.gWorkOrderResponse.dateModifiedRouting) {
+                this.dateCompleted = new Date(data.gWorkOrderResponse.dateModifiedRouting);
+            }
+            if (data.gWorkOrderResponse.whoModifiedRouting) {
+                this.whoCompleted = data.gWorkOrderResponse.whoModifiedRouting;
+            }
         }
     }
 

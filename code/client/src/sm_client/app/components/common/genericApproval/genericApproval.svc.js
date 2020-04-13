@@ -1,4 +1,4 @@
-// LINT_TAG 6E40ECC91826D8191D15643A8891F295A8F284440846ABF5E937F04081D00272
+// LINT_TAG 732477EB3F94E1FE8E814FF6669D9C045828B743173B1EA6B9432D339C093693
 'use strict';
 import $log from 'hlog';
 
@@ -33,6 +33,10 @@ class gaApprovalsService {
 
     readyForApproval(request) {
         return this.dataService.readyForPlanApproval(request).then(result => result.data);
+    }
+
+    cancelApproval(request) {
+        return this.dataService.cancelPlanApproval(request).then(result => result.data);
     }
 
     getMfgPlanByNumberAndRevision(request) {

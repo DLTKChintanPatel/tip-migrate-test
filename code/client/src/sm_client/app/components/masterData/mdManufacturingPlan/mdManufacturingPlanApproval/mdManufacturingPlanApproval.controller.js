@@ -1,4 +1,4 @@
-// LINT_TAG D8396EA2DAE2071AAAB8A7DA9EC891ED2B7E6ECB4D6B838BDF198A2225DE7918
+// LINT_TAG 67323AC8F8E7BBCFFD6022F5CD27256BCC0F2F391394E4F482112860A22D2F97
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -331,6 +331,8 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params = {
+                    "planItem":              this.planItem,
+                    "itemValue":             this.itemValue,
                     "specInstSn":            this.specInstSn,
                     "planNumber":            this.planNumber,
                     "businessUnit":          this.businessUnit,
