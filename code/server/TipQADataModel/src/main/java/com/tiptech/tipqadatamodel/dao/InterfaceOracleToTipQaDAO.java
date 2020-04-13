@@ -1,4 +1,4 @@
-// LINT_TAG 6ED8B790486AC4E228AABA4A10097681CA8BD28B25DCE2EBA78FF385FBB33E41
+// LINT_TAG ACEB6B570930F57FEBE76C0476E86F4F92D2EE179FE42029E8130C719E40294
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1573,7 +1573,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setHostOrganization(element[5] == null ? "" : element[5].toString());
             newSn.setComponent((String) element[3]);
             newSn.setRStatus("A");
-            newSn.setOperation(snSetup.getDfltLabelOpCode() != null ? snSetup.getDfltLabelOpCode(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
+            newSn.setOperation(snSetup.getDefaultOpcodeConfig() != null ? snSetup.getDefaultOpcodeConfig(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
             newSn.setFromHost("T");
@@ -1700,7 +1700,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode(workOrder.getWorkOrder());
             newSn.setRStatus("A");
-            newSn.setOperation(snSetup.getDfltLabelOpCode());
+            newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setLabelPrinted("F");
             newSn.setOperator("system");
@@ -1782,7 +1782,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode(workOrder.getWorkOrder());
             newSn.setRStatus("A");
-            newSn.setOperation(snSetup.getDfltLabelOpCode());
+            newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setLabelPrinted("F");
             newSn.setOperator("system");
