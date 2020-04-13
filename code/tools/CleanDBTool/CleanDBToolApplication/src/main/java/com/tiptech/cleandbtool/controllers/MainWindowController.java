@@ -25,7 +25,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import com.tiptech.cleandbtool.uielements.RingProgressIndicator;
+import com.tiptech.cleandbtool.views.uielements.RingProgressIndicator;
 
 import static java.util.Objects.isNull;
 

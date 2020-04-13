@@ -1,4 +1,4 @@
-package com.tiptech.cleandbtool.uielements;
+package com.tiptech.cleandbtool.views.uielements;
 
 import javafx.animation.Animation;
 import javafx.animation.Interpolator;

@@ -1,7 +1,7 @@
 package com.tiptech.cleandbtool.services;
 
 import com.tiptech.cleandbtool.controllers.MainWindowController;
-import com.tiptech.cleandbtool.uielements.RingProgressIndicator;
+import com.tiptech.cleandbtool.views.uielements.RingProgressIndicator;
 import javafx.application.Platform;
 
 
