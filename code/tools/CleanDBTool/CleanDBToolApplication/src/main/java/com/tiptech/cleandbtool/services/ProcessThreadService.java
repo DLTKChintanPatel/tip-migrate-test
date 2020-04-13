@@ -19,18 +19,19 @@ public class ProcessThreadService extends Thread{
     @Override
     public void run(){
         while(true) {
+            String partNumber = "sample_pn_" + moduleProgress/4;
+            String []modules = {"RI", "NC", "CA", "CH"};
+            String module = modules[moduleProgress%4];
+            Platform.runLater(() -> {
+                ringProgressIndicator.setProgress(moduleProgress);
+                mainWindowController.updateBeforeProcess(partNumber, module);
+            });
             try {
-                Thread.sleep(1);
+                Thread.sleep(100);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-            Platform.runLater(() -> {
-                ringProgressIndicator.setProgress(moduleProgress);
-                String partNumber = "sample_pn_" + moduleProgress/4;
-                String []modules = {"RI", "NC", "CA", "CH"};
-                String module = modules[moduleProgress%4];
-                mainWindowController.updateCurrentActionText(partNumber, module);
-            });
+            Platform.runLater(() -> mainWindowController.updateAfterProcess(true, null));
             if(moduleProgress >= ringProgressIndicator.getTotal()) {
                 Platform.runLater(() -> mainWindowController.processFinished());
                 break;
