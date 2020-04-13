@@ -8096,6 +8096,10 @@ class DataService {
         return this.doPut("gd/cancelPlanApproval", params);
     }
 
+    cancelChangeEvent(params) {
+        return this.doPut("gd/cancelChangeEvent", params);
+    }
+
     sortPlanApprovals(params) {
         return this.doPut("gd/sortPlanApprovals", params);
     }

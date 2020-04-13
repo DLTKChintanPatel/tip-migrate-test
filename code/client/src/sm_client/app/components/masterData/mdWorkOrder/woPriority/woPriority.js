@@ -1,3 +1,4 @@
+// LINT_TAG B146698D543B8574B13B796B0C87E2EC0C7F989EF58EEFF756BFA1968DCE417
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -16,8 +17,8 @@ let woPriority = angular.module('woPriority', [
     $urlRouterProvider.otherwise('/');
     $stateProvider
         .state('app.masterdata.mdworkorder.wopriority', {
-            url: '/wopriority',
-            template: '<wopriority></wopriority>'
+            "url":      '/wopriority',
+            "template": '<wopriority></wopriority>'
         });
 })
     .directive('wopriority', woPriorityComponent)

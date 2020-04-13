@@ -1,4 +1,4 @@
-// LINT_TAG 1650C8FFC3B649F69BD1BBAE932E952FFD32ED0BE5D2FAB5D418459CF2E6A840
+// LINT_TAG 3B6E2719A0DA8BC30279AA8D27369733C975E3434192B73E9689E21BE0401923
 'use strict';
 import $log from 'hlog';
 import SnProcReportTypeController from '../snProcReportType.controller';
@@ -15,7 +15,7 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
         this.snProcReportTypeBodyService = snProcReportTypeBodyService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         var self = this;
 
@@ -33,33 +33,31 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.loadBodyTextData();
-         });
-
-        $scope.$on('RECORD_EDITABLE', function(event,arg){
         });
-        
+
+        $scope.$on('RECORD_EDITABLE', function(event, arg) {
+        });
+
         this.footerTextEdit = () => {
             this.domain.selectedListRow.isTextRevised = "T";
             this.dataModified();
         };
 
         this.loadBodyTextData();
-
     }
 
-    loadBodyTextData(){
-        if(this.domain.selectedListRow){
+    loadBodyTextData() {
+        if (this.domain.selectedListRow) {
             let memoTextReqDto = {
-                "moduleType": "SN",
-                "rStatus": "A",
-                "mtsn": this.domain.selectedListRow.pageFooterMtsn,
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         this.domain.selectedListRow.pageFooterMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
@@ -69,23 +67,20 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.footerText = data.memoHtml;
                             this.domain.selectedListRow.bodyText = this.footerText;
-                        }
-                        else{
+                        } else {
                             $("#footerText").html("");
                             this.domain.selectedListRow.bodyText = "";
                         }
                     });
-            }
-            else{
+            } else {
                 this.domain.selectedListRow.bodyText = "" ;
             }
-        }
-        else{
+        } else {
             this.domain.selectedListRow.bodyText = "";
         }
     }
 
-    textChanged(){
+    textChanged() {
         // this.domain.selectedListRow.bodyText = $("#footerText").html();
         this.domain.selectedListRow.isTextRevised = "T";
         this.dataModified();
@@ -116,9 +111,9 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
                 break;
         }
         return doLogout;
-     }
+    }
 
-     getEditorConfig() {
+    getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 550;
@@ -140,7 +135,7 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
         };
         return editorConfig;
     }
-  
+
     openZoomMemo( ) {
         this.footerTextElement = {
             "id":            "footerText",

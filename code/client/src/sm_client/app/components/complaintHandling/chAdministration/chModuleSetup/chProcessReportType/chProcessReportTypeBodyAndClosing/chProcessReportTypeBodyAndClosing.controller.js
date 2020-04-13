@@ -1,4 +1,4 @@
-// LINT_TAG 8F5166A86154AFB73958446B20015A80544A12DAAF1CD1B44E9D89F485B0D3E4
+// LINT_TAG 3F0F6F14DDA43A0B29F8100C0368D10D782736A5937642B2F97757D22B9BA59A
 'use strict';
 import $log from 'hlog';
 import ChProcessReportTypeController from '../chProcessReportType.controller';
@@ -28,7 +28,7 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
             this.domain.currentSelectedRecord.pageFooterTextUpdated = true;
             this.dataModified();
         };
-    
+
         this.closingTextEdit = () => {
             this.domain.currentSelectedRecord.closingTextUpdated = true;
             this.dataModified();

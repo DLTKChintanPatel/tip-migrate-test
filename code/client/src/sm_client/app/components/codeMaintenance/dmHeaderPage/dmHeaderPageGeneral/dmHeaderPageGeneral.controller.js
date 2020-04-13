@@ -1,4 +1,4 @@
-// LINT_TAG 712FABB1E9D268B7A101B38428938A3AF9693C7062CA9544F0BD7A344139838A
+// LINT_TAG B9055CF0D8E78CF3FCB27EE29B8A9716D44D3AB707D91E311F9E4D3F04E9DD13
 'use strict';
 import $log from 'hlog';
 import DmHeaderPageController from '../dmHeaderPage.controller';
@@ -63,7 +63,7 @@ class DmHeaderPageGeneralController extends DmHeaderPageController {
         $log.info('cleanup eventType =' + eventType);
         let doLogout = true;
         switch (eventType) {
-            case 'stateChange':
+            case 'stateChange': {
                 super.cleanup();
                 $log.info('goingtostate=', super.getGoingToState());
                 let goingToState = super.getGoingToState();
@@ -74,6 +74,7 @@ class DmHeaderPageGeneralController extends DmHeaderPageController {
                 }
                 doLogout = false;
                 break;
+            }
         }
         return doLogout;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG C83D78BC61617EF08FAF73C5AFA4DA6ED553B0E73BD0FE773239D94589A6D862
+// LINT_TAG DD11FBF079FED0C597457BB82680DAE7E3901D90FE6B6BCE0D921191C5CD5171
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -935,7 +935,7 @@ class TcDetailController extends TraceableConfigurationController {
                     e.row.data.totalQuantity =  args.value * self.domain.tcSelectedRow.ulQuantity;
                     self.gridValueChanged('totalQuantity',  e.row.data.totalQuantity);
                 }
-              superOnValueChanged(args);
+                superOnValueChanged(args);
             };
         };
         gridConfig.onEditingStart = (e) => {
@@ -975,7 +975,7 @@ class TcDetailController extends TraceableConfigurationController {
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     let params = {
-                                        "partNumber": e.value,
+                                        "partNumber":   e.value,
                                         "businessUnit": self.userData.businessUnit
                                     };
                                     self.tcDetailService.getPartData(params).then(data => {
@@ -1217,7 +1217,6 @@ class TcDetailController extends TraceableConfigurationController {
         return gridConfig;
     }
 
-    
     gridValueChanged(field, value) {
         if (this.currentLowerRecord) {
             this.currentLowerRecord[field] = value;
