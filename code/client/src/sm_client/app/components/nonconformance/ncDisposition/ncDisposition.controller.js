@@ -1,4 +1,4 @@
-// LINT_TAG 761CAFD9ADA933896BBBC2C36735EFC87B13BC009069D6781A6E0A8AE7256249
+// LINT_TAG F9AAAA674F598448337F73301ED5BDC7D09EA8F16BE85F70DEB3FE9B47D29111
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1158,7 +1158,7 @@ class ncDispositionController extends NonconformanceController {
             let params = {
                 "currentLetter":    self.ncLineItem.ncLetter,
                 "fromState":        self.$state.current.name,
-                "recordIsViewOnly": !self.domain.userHasEditAccess,
+                "recordIsViewOnly": !(self.domain.userHasEditAccess && this.screenPerm),
                 "lineNumber":       self.ncLineItem.lineNumber,
                 "currentNumber":    this.scope.currentNumber
             };
@@ -4678,7 +4678,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     cancleDisable() {
-        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V'; 
+        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V';
         return isDisable;
     }
 }
