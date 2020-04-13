@@ -1,4 +1,4 @@
-// LINT_TAG ACEB6B570930F57FEBE76C0476E86F4F92D2EE179FE42029E8130C719E40294
+// LINT_TAG 4DD2BE7AEE1CB852BC266E39E61A9B1CC65E91E53F26B7CA46830741B3847D2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -764,7 +764,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     + " COMPLETION_SUBINVENTORY, \n"
                     + " ROUTING_REVISION, \n"
                     + " ALTERNATE_ROUTING_DESIGNATOR,"
-                    + " LOT_NUMBER from TIPQA_WORK_ORDER_V ");
+                    + " LOT_NUMBER, " +
+                    " WO_PRIORITY from TIPQA_WORK_ORDER_V ");
             sql.append("WHERE 1=1 ");
 
             if (!isNull(subAgentWorkOrder)) {
@@ -890,9 +891,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setCompletionSubinventory(queryResult[19] != null ? String.valueOf(queryResult[19]) : "");
                         stgWorkOrder.setMrpRouteRev((String)queryResult[20]);
                         stgWorkOrder.setAlternate((String)queryResult[21]);
-
                         stgWorkOrder.setLotCode("T".equals(assignWoAsLotCode) ? stgWorkOrder.getWorkOrder(): (String)queryResult[22]);
-
+                        stgWorkOrder.setHostWorkOrderPriority(queryResult[23] == null? null: ((BigDecimal)queryResult[23]).longValue());
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);
 

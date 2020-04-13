@@ -1,4 +1,4 @@
-// LINT_TAG BE1198F17CCC4DDBF421996C2CB630388459FBEFBEC51DC832D2139F83FA196C
+// LINT_TAG 1C7BE7B0352955F879FC75A907DE795E187E6383DFAD5742B9F1EAFDCB5A2AA9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1345,7 +1345,10 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.PLANNING_GROUP, \n ");
         sb.append("G_WORK_ORDERS.WORK_ORDER_REVISION, \n ");
         sb.append("G_WORK_ORDERS.CHANGE_EVENT_NUM, \n ");
-        sb.append("G_WORK_ORDERS.LOT_CODE \n ");
+        sb.append("G_WORK_ORDERS.LOT_CODE, \n ");
+        sb.append("G_PROJECT.PRIORITY_RATING, \n ");
+        sb.append("SFE_PRIORITY.PRIORITY_SN ,\n ");
+        sb.append("G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1359,6 +1362,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("LEFT JOIN G_PROJECT_TASK ON G_WORK_ORDERS.PROJECT_ID = G_PROJECT_TASK.PROJECT_ID \n");
         sb.append(" 	 AND G_WORK_ORDERS.TASK_ID = G_PROJECT_TASK.TASK_ID \n");
         sb.append(" 	 AND G_PROJECT_TASK.BUSINESS_UNIT IN ( :businessUnitList )  \n");
+        sb.append("LEFT JOIN G_PROJECT ON  G_WORK_ORDERS.PROJECT = G_PROJECT.PROJECT \n");
+        sb.append("      AND G_PROJECT.BUSINESS_UNIT IN ( :businessUnitList )  \n");
         if(!isNullorEmpty(req.getSerialNmber())) {
             sb.append("INNER JOIN G_SERIAL_ASSIGN GSN ON (G_WORK_ORDERS.WORK_ORDER = GSN.WORK_ORDER) \n ");
             sb.append("      AND GSN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1571,6 +1576,23 @@ public class WorkOrderDAO extends BaseDAO {
                 sb.append(" AND G_WORK_ORDERS.LOT_CODE = :lotCode \n");
             }
         }
+
+        if(!isNullorEmpty(req.getProjectPriorityRating())) {
+            if(req.getProjectPriorityRating().contains("%")) {
+                sb.append(" AND G_PROJECT.PRIORITY_RATING Like :projectPriorityRating ");
+            } else {
+                sb.append(" AND G_PROJECT.PRIORITY_RATING = :projectPriorityRating ");
+            }
+        }
+
+        if(req.getPrioritySn() != null) {
+            sb.append(" AND SFE_PRIORITY.PRIORITY_SN = :prioritySn ");
+        }
+
+        if(req.getHostWorkOrderPriority() != null) {
+            sb.append(" AND G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY = :hostWorkOrderPriority ");
+        }
+
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
         }
@@ -1726,6 +1748,19 @@ public class WorkOrderDAO extends BaseDAO {
         if(!isNullorEmpty(req.getLotCode())) {
             query.setParameter("lotCode", req.getLotCode());
         }
+
+        if(!isNullorEmpty(req.getProjectPriorityRating())) {
+            query.setParameter("projectPriorityRating", req.getProjectPriorityRating());
+        }
+
+        if(req.getPrioritySn() != null) {
+            query.setParameter("prioritySn", req.getPrioritySn());
+        }
+
+        if(req.getHostWorkOrderPriority() != null) {
+            query.setParameter("hostWorkOrderPriority", req.getHostWorkOrderPriority());
+        }
+
         if(req.isIsFromDashboard()) {
             query.setParameter("businessUnit", req.getBusinessUnit());
             query.setParameterList("approvalGroup", approvalGroup);
@@ -1804,6 +1839,9 @@ public class WorkOrderDAO extends BaseDAO {
 			record.setWorkOrderRevision((element[65] != null) ? ((BigDecimal) element[65]).longValue() : 0L);
 			record.setChangeEventNum((element[66] != null) ? ((BigDecimal) element[66]).longValue() : 0L);
 			record.setLotCode((String) element[67]);
+			record.setProjectPriorityRating((String) element[68]);
+			record.setPrioritySn((element[69] != null) ? ((BigDecimal) element[69]).longValue() : null);
+			record.setHostWorkOrderPriority((element[70] != null) ? ((BigDecimal) element[70]).longValue() : null);
 			response.add(record);
         }
         return response;

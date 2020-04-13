@@ -9844,3 +9844,6 @@ DO_YOU_WISH_TO_CANCEL_APPROVAL = Do you wish to cancel this Approval and revert 
 CANCEL_CHANGE_EVENT = Cancel Change Event
 DO_YOU_WISH_TO_CANCEL_CHANGE_EVENT = Do you wish to cancel this Change Event and revert the Approval Status to "APPROVED"?
 PROGRAM_NOTIFICATION_TEMPLATE = Program Notification Template
+SFE_PRIORITY = SFE Priority
+PROJECT_PRIORITY_RATING = Project Priority Rating
+HOST_WORK_ORDER_PRIORITY = Host Work Order Priority

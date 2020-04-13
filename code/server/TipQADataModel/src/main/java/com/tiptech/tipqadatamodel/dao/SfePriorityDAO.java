@@ -1,4 +1,4 @@
-// LINT_TAG B739DB2863B24556397A22B582A44A3FD2A30FE7A1A092F2804C3801C7E12331
+// LINT_TAG B36C2FBD735E5C3988F3C9507159CF40C7F75B11676623ACF47232818F75FBC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SfePriority;
@@ -9,9 +9,11 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaDelete;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -84,5 +86,17 @@ public class SfePriorityDAO extends BaseDAO {
             result = saveOrUpdate(sfePriority);
         }
         return result;
+    }
+
+    public void deleteSfePriorityRecord(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaDelete<SfePriority> criteria = builder.createCriteriaDelete(SfePriority.class);
+        Root<SfePriority> root = criteria.from(SfePriority.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("workOrder"), workOrder));
+        criteria.where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        session.createQuery(criteria).executeUpdate();
     }
 }
