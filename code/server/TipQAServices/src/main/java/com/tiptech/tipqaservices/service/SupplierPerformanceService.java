@@ -1,4 +1,4 @@
-// LINT_TAG D31F1F2CC3FB59589C9F91118EFE5FC88DEDF75A54970159444ED7E6B041E9E1
+// LINT_TAG 1159C59169B3BC289F81C28E12453B1E92D2BF2D883F2307BEDAD852A3D0B68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,52 +18,58 @@ import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierCommodityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceCaDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceDAO;
-import com.tiptech.tipqadatamodel.dao.SupplierPerformanceQualitativeDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformancePoDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierPerformanceQualitativeDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReceivingDAO;
 import com.tiptech.tipqadatamodel.domain.BaseDelivery;
-import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
-import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.SpRIDelivery;
-import com.tiptech.tipqadatamodel.domain.SpRatingResult;
-import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
-import com.tiptech.tipqadatamodel.domain.SrDelivery;
-import com.tiptech.tipqadatamodel.domain.SrSetup;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateActivity;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.SpBlendMonthSummary;
 import com.tiptech.tipqadatamodel.domain.SpCaRate;
 import com.tiptech.tipqadatamodel.domain.SpNcRate;
-import com.tiptech.tipqadatamodel.domain.SpQualitative;
 import com.tiptech.tipqadatamodel.domain.SpPoDelivery;
+import com.tiptech.tipqadatamodel.domain.SpQualitative;
+import com.tiptech.tipqadatamodel.domain.SpRIDelivery;
 import com.tiptech.tipqadatamodel.domain.SpRIQuality;
+import com.tiptech.tipqadatamodel.domain.SpRatingResult;
 import com.tiptech.tipqadatamodel.domain.SpSettings;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
+import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrBaseScale;
+import com.tiptech.tipqadatamodel.domain.SrDelivery;
+import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateActivity;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.SupplierCaTransaction;
 import com.tiptech.tipqadatamodel.domain.SupplierNCLineRecords;
 import com.tiptech.tipqadatamodel.domain.SupplierPODelivery;
-import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
+import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTransactionsByPenaltyType;
 import com.tiptech.tipqadatamodel.dto.SupplierNameRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierNameResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateCommodityRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.util.AgentLog;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -71,17 +77,13 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import static java.util.Objects.isNull;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -910,10 +912,10 @@ public class SupplierPerformanceService {
         
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
-        if (!request.getSupplier().contentEquals("%")) {
+        if (request.getSupplier() != null && !request.getSupplier().contentEquals("%")) {
             gVendor = gVendorDAO.getGVendor(request.getSupplier(), businessUnits);
         }
-        if (request.getSupplier().contentEquals("%") || !isNull(gVendor)) {
+        if ((request.getSupplier() != null && request.getSupplier().contentEquals("%")) || !isNull(gVendor)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             if (!isNull(gVendor)) {
                 List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSitesList(gVendor.getVNumber(), gVendor.getBusinessUnit());

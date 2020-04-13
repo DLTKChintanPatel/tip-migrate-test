@@ -1,3 +1,4 @@
+// LINT_TAG F4AAF5A85B22CAB54FA067D5A887BDDDB7A53DB43A8B697C87A5DAB16919B1C3
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -14,12 +15,22 @@ public class GtTypeExtHist {
     private String notiTempltWarnUser;
     private String notiTempltEscalation;
     private long typeRev;
+    private String gtPrgNotifTemplt;
     @JsonIgnore
     private GtTypeHist gtTypeHist;
-    
+
+    public String getGtPrgNotifTemplt() {
+        return gtPrgNotifTemplt;
+    }
+
+    public void setGtPrgNotifTemplt(String gtPrgNotifTemplt) {
+        this.gtPrgNotifTemplt = gtPrgNotifTemplt;
+    }
+
     public GtTypeExtHist() {
         this.notiTempltWarnUser = "Default CA Escalation Template";
         this.notiTempltEscalation = "Default CA Escalation Template";
+        this.gtPrgNotifTemplt = "Default GT Program Notification Template";
     }
 
     public long getGtTypeHistPk() {

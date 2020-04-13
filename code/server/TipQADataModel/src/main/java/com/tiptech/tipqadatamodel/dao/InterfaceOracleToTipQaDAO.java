@@ -1,4 +1,4 @@
-// LINT_TAG 838D026BAC35391760B7E1184769A37FE16CB8B028E5E6497BA9EDD286C01337
+// LINT_TAG 5B17CF943FB7FA55826B906353FF26F088B58A2A8A26D89488A2021D05D8FA8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -188,6 +188,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     @Autowired
     private StgLotTransactionsDAO stgLotTransactionsDAO;
 
+    @Autowired
+    private TraceableConfigurationListDAO traceableConfigurationListDAO;
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
@@ -733,6 +735,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 return false;
             }
 
+            String assignWoAsLotCode = traceableConfigurationListDAO.checkWOasLotCode(agentInfo.getBusinessUnit());
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
             lastRan = hostDateObj.getDateModified();
@@ -761,7 +764,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     + " COMPLETION_SUBINVENTORY, \n"
                     + " ROUTING_REVISION, \n"
                     + " ALTERNATE_ROUTING_DESIGNATOR,"
-                    + " LOT_NUMBER from TIPQA_WORK_ORDER_V ");
+                    + " LOT_NUMBER, " +
+                    " WO_PRIORITY from TIPQA_WORK_ORDER_V ");
             sql.append("WHERE 1=1 ");
 
             if (!isNull(subAgentWorkOrder)) {
@@ -887,8 +891,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setCompletionSubinventory(queryResult[19] != null ? String.valueOf(queryResult[19]) : "");
                         stgWorkOrder.setMrpRouteRev((String)queryResult[20]);
                         stgWorkOrder.setAlternate((String)queryResult[21]);
-                        stgWorkOrder.setLotCode((String)queryResult[22]);
-                        
+                        stgWorkOrder.setLotCode("T".equals(assignWoAsLotCode) ? stgWorkOrder.getWorkOrder(): (String)queryResult[22]);
+                        stgWorkOrder.setHostWorkOrderPriority(queryResult[23] == null? null: ((BigDecimal)queryResult[23]).longValue());
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);
 
@@ -1569,7 +1573,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setHostOrganization(element[5] == null ? "" : element[5].toString());
             newSn.setComponent((String) element[3]);
             newSn.setRStatus("A");
-            newSn.setOperation(snSetup.getDfltLabelOpCode() != null ? snSetup.getDfltLabelOpCode(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
+            newSn.setOperation(snSetup.getDefaultOpcodeConfig() != null ? snSetup.getDefaultOpcodeConfig(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
             newSn.setFromHost("T");
@@ -1696,7 +1700,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode(workOrder.getWorkOrder());
             newSn.setRStatus("A");
-            newSn.setOperation(snSetup.getDfltLabelOpCode());
+            newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setLabelPrinted("F");
             newSn.setOperator("system");
@@ -1778,7 +1782,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode(workOrder.getWorkOrder());
             newSn.setRStatus("A");
-            newSn.setOperation(snSetup.getDfltLabelOpCode());
+            newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setLabelPrinted("F");
             newSn.setOperator("system");

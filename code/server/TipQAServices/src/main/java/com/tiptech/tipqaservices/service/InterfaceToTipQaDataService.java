@@ -1,4 +1,4 @@
-// LINT_TAG 850C85694426BCF3A891CFE8785B855687D018C20EE7C3427095061AB55B7767
+// LINT_TAG 84A13D705BE351D34059CD12FF8F190A89E094267936AE0DC7AD67EE36C1E534
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1148,9 +1148,10 @@ public class InterfaceToTipQaDataService {
                 } else {
                     String[] lowerNullPropertyNames = getNullPropertyNames(stgBomlower);
                     String[] defaultLowerProperties = {"itemType", "llComponentRelease", "softwareRequired", "softwareType", "timeControlledItem", "attachmentGrp"};
+                    String[] propertiesToSkip = Stream.concat(Arrays.stream(lowerNullPropertyNames),
+                            Arrays.stream(defaultLowerProperties)).toArray(String[]::new);
                     lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerPropertiesToSkip),
-                            Stream.concat(Arrays.stream(lowerNullPropertyNames), Arrays.stream(defaultLowerProperties)))
-                            .toArray(String[]::new);
+                            Arrays.stream(propertiesToSkip)).toArray(String[]::new);
                 }
 
                 copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
@@ -2472,21 +2473,21 @@ public class InterfaceToTipQaDataService {
                                        HostToQAOptions hostToQaOptions) {
         return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || (agentInfo.getMrpType().equals(
                 EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(
-                agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting == true);
+                agentInfo.getMrpType()) && hostToQaOptions != null &&  hostToQaOptions.activateWORouting != null && hostToQaOptions.activateWORouting == true);
     }
 
     private boolean shouldRunWoBom(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
                                    HostToQAOptions hostToQaOptions) {
         return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || (agentInfo.getMrpType().equals(
                 EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM == true) || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(
-                agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOBOM == true);
+                agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOBOM != null && hostToQaOptions.activateWOBOM == true);
     }
 
     private boolean shouldRunWoOperations(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
                                           HostToQAOptions hostToQaOptions) {
         return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || (agentInfo.getMrpType().equals(
                 EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(
-                agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting == true);
+                agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting != null && hostToQaOptions.activateWORouting == true);
     }
 
 

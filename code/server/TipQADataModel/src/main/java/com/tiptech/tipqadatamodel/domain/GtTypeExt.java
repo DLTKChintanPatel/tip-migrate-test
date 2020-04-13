@@ -1,3 +1,4 @@
+// LINT_TAG A31350FF3FB613D57AD5F7BB7F18632433477B823CBB1D67305A37058C3416D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,12 +20,23 @@ public class GtTypeExt {
     private String gtype;
     private String notiTempltWarnUser;
     private String notiTempltEscalation;
+    private String gtPrgNotifTemplt;
     @JsonIgnore
     private GtType gtType;
-    
+
+    public String getGtPrgNotifTemplt() {
+        return gtPrgNotifTemplt;
+    }
+
+    public void setGtPrgNotifTemplt(String gtPrgNotifTemplt) {
+        this.gtPrgNotifTemplt = gtPrgNotifTemplt;
+    }
+
     public GtTypeExt() {
         this.notiTempltWarnUser = "Default CA Escalation Template";
         this.notiTempltEscalation = "Default CA Escalation Template";
+        this.gtPrgNotifTemplt = "Default GT Program Notification Template";
+
     }
 
     public long getGtTypePk() {

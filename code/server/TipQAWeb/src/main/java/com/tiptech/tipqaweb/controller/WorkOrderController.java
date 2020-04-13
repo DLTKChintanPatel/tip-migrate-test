@@ -1,4 +1,4 @@
-// LINT_TAG E47CBDC3ED7081E29B811237F5D3D75F0A4065B00571913D69F0F5A6344DBECE
+// LINT_TAG C12EAFCAA43E100E747D2E3A68757AC4E0BCCB4D1D7465018EF35351E2C2C35B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,12 +42,15 @@ import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfeWorkOrderPriorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
+import com.tiptech.tipqaservices.dto.SfePriorityResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateOrSaveSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
@@ -548,6 +551,54 @@ public class WorkOrderController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/getSfePriority", method = RequestMethod.PUT)
+    public SfePriorityResponseDTO getSfePriority(@RequestBody GetSfePriorityRequestDTO request) {
+        SfePriorityResponseDTO response = null;
+        try {
+            if (request !=null && request.validate()) {
+                response = workOrderService.getSfePriority(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SfePriorityResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value ="/updateSaveSfePriority", method = RequestMethod.PUT)
+    public SfePriorityResponseDTO updateSaveSfePriority(@RequestBody UpdateOrSaveSfePriorityRequestDTO request) {
+        SfePriorityResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = workOrderService.updateSaveSfePriority(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SfePriorityResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/deleteSfePriority", method = RequestMethod.PUT)
+    public BaseDTO deleteSfePriority(@RequestBody UpdateOrSaveSfePriorityRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = workOrderService.deleteSfePriority(request);
+            }
+        }catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     
     @RequestMapping(value = "/getSfeWorkOrderPriorityList", method = RequestMethod.PUT)
     public GetSfeWorkOrderPriorityListResponseDTO getSfeWorkOrderPriorityList(@RequestBody BaseRequestDTO request) {

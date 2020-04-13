@@ -1,4 +1,4 @@
-// LINT_TAG 215DD14B93FEB05EB989F53E857ECBCE5A8C4DBA5A3351A0C8B7D43E01941A7E
+// LINT_TAG FCC3B19B410044BA54EE64A66186E8B87686DE7DF1CCE311E66E0EFA5A1732BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,6 +90,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String taskName;
     private String planningGroup;
     private Long changeEventNum;
+    private Long hostWorkOrderPriority;
 
     @Getter
     @Setter
@@ -126,9 +127,13 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String countryCode;
     private String partDesc;
     private String partCriticalityCode;
-    
+    private String lotCode;
     //SfePriority
     private String priority;
+    private Long prioritySn;
+
+    //GProject
+    private String projectPriorityRating;
     
 
     public long getGWorkOrdersPk() {
@@ -655,5 +660,37 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setChangeEventNum(Long changeEventNum) {
         this.changeEventNum = changeEventNum;
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+
+    public String getProjectPriorityRating() {
+        return projectPriorityRating;
+    }
+
+    public void setProjectPriorityRating(String projectPriorityRating) {
+        this.projectPriorityRating = projectPriorityRating;
+    }
+
+    public Long getPrioritySn() {
+        return prioritySn;
+    }
+
+    public void setPrioritySn(Long prioritySn) {
+        this.prioritySn = prioritySn;
+    }
+
+    public Long getHostWorkOrderPriority() {
+        return hostWorkOrderPriority;
+    }
+
+    public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
+        this.hostWorkOrderPriority = hostWorkOrderPriority;
     }
 }

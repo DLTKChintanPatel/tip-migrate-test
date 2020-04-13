@@ -1,4 +1,4 @@
-// LINT_TAG 829002EDAD96F00004B966938AAF04652BDF85759897A59F652EDDA2B960C0D3
+// LINT_TAG 4DC8D4346FC3BC17B52BE6B7DB73D37B4269DC4F01A62180A382FE9DD63A1DC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,6 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
-import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO;
@@ -42,7 +41,6 @@ import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
-import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -74,6 +72,7 @@ import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTransUse;
 import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.GtTypeExt;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
@@ -385,12 +384,6 @@ public class GageAndToolService {
     private GtProgramToLoginDAO gtProgramToLoginDAO;
     
     @Autowired
-    private EmailService emailService;
-    
-    @Autowired 
-    private CustomerDAO customerDAO;
-    
-    @Autowired
     CSVFileGenerateService csvFileGenerateService;
     
     @Autowired
@@ -398,6 +391,9 @@ public class GageAndToolService {
 
     @Autowired
     private AttachmentsService attachmentsService;
+
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
 
     public GtStockRoomListResponse getToolTypeToStockRoomLocation(BaseRequestDTO req) {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
@@ -1970,16 +1966,22 @@ public class GageAndToolService {
         toolDAO.saveGtMaster(gtMaster);
     }
     
-    private void sendEmailNotificationForCheckOutToCust(SaveGtTransactionOutRequestDTO request, List<String> businessUnits) throws Exception{
-        if(request.getCustomerScreenInfo().isSendNotifToProgram() && !isNullorEmpty(request.getCustomerScreenInfo().getProgramCode())){
-           GtProgramToLogin gtProgramToLogin = gtProgramToLoginDAO.getProgramToLogin(request.getCustomerScreenInfo().getProgramCode(), request.getEmployee(), businessUnits);
-           if(!isNull(gtProgramToLogin)){
-               String emailText = "";
-               GCustomer customer = customerDAO.getCustomerRecord(request.getCustomerScreenInfo().getCustomer(), businessUnits);
-               if(!isNull(customer)){
-                   emailText = emailText.concat("Customer Name: ").concat(customer.getCustomerNumber()).concat(" ").concat(customer.getCustomerName());
+    private void sendEmailNotificationForCheckOutToCust(GtMaster gtMaster, GtPreventMaintenance preventMaintenance, SaveGtTransactionOutRequestDTO request, List<String> businessUnits, GtTypeExt gtTypeExt) throws Exception{
+        String templateDescription = "";
+        if(gtTypeExt == null) {
+            templateDescription = "Default GT Program Notification Template";
+        } else {
+            templateDescription = gtTypeExt.getGtPrgNotifTemplt();
+        }
+
+        if(request.getCustomerScreenInfo().isSendNotifToProgram() && !isNullorEmpty(request.getCustomerScreenInfo().getProgramCode()) && !isNullorEmpty(templateDescription)){
+           List<GtProgramToLogin> gtProgramToLoginList = gtProgramToLoginDAO.getProgramToLoginList(request.getCustomerScreenInfo().getProgramCode(), businessUnits);
+           if(!isNull(gtProgramToLoginList)){
+               for(GtProgramToLogin programToLogin: gtProgramToLoginList) {
+                   notificationTemplateService.writeEmailRecordForGt(gtMaster, preventMaintenance, templateDescription, request.getCustomerScreenInfo().getCommentsText(),
+                           false, programToLogin.getLoginid(), null, request.getCustomerScreenInfo().getCustomer());
+                   // sending comments but never used
                }
-               emailService.writeEmailRecord(null, gtProgramToLogin.getLoginid(), "U", "GT", emailText, gtProgramToLogin.getLoginid(), null, request.getBusinessUnit(), null, 0, 0, false, null, null, false, null, null);
            }
             
         }
@@ -2073,10 +2075,15 @@ public class GageAndToolService {
                         CheckOutToolDisplayMessageDTO checkedOutToolInfo = new CheckOutToolDisplayMessageDTO(transactionTool, gtMaster.getTransOutDisplayMessage());
                         checkedOutToolMessageList.add(checkedOutToolInfo);
                     }
+
+                    this.sendEmailNotificationForCheckOutToCust(gtMaster,
+                            gtPreventMaintenanceDAO.getGtPreventMaintenanceWithEarliestDueDate(gtMaster.getBusinessUnit(), gtMaster.getToolNum()),
+                            request,
+                            businessUnits,
+                            gtType.getGtTypeExt());
                 }
             }
             if(failedToolInfo.isEmpty()){
-                this.sendEmailNotificationForCheckOutToCust(request, businessUnits);
             }
             response.setFailedToolListForPreventValid(failedToolInfo);
             // Perfomed cause Handheld does this. Need to check req if we need this

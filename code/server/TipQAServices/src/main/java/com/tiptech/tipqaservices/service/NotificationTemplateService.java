@@ -1,4 +1,4 @@
-// LINT_TAG A17EF43D8E9A781654527900C032714CE460783BA0CBBAD71E4DA529522C6ADD
+// LINT_TAG F173D2A86051FF06DBF23BFC7CEE735BFFF737C14EC5D893EF9DC398860C2B61
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -846,7 +846,12 @@ public class NotificationTemplateService {
     }
 
     private String generateKeyForFields(String field) {
-        return "&lt;" + field + "&gt;"; // <field>
+        return generateKeyForFields(false, field);
+    }
+    private String generateKeyForFields(boolean forSubject, String field) {
+        String prefix = forSubject ? "<" : "&lt;";
+        String suffix = forSubject ? ">" : "&gt;";
+        return prefix + field + suffix; // <field>
     }
 
     private String getDateString(Date date) {
@@ -2423,18 +2428,28 @@ public class NotificationTemplateService {
         return emailResponse;
     }
 
+    public boolean writeEmailRecordForGt(GtMaster record, GtPreventMaintenance pmRecord, String templateDescription,
+                          String comments, boolean escalation, String toId,
+                          List<String> ccLoginIdList) throws Exception {
+        return writeEmailRecordForGt(record, pmRecord, templateDescription, comments, escalation, toId,
+                ccLoginIdList, null);
+    }
+
     @Transactional
     public boolean writeEmailRecordForGt(GtMaster record, GtPreventMaintenance pmRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
-                                         List<String> ccLoginIdList) throws Exception {
+                                         List<String> ccLoginIdList, String customerNumber) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            if(ccLoginIdList == null) {
+                ccLoginIdList = new ArrayList<>();
+            }
 
             res = writeEmailRecordForGt(session, record, pmRecord, templateDescription, comments, escalation, toId,
-                    ccLoginIdList);
+                    ccLoginIdList, customerNumber);
 
             tx.commit();
         } catch (Exception e) {
@@ -2445,7 +2460,7 @@ public class NotificationTemplateService {
 
     public boolean writeEmailRecordForGt(org.hibernate.Session session, GtMaster record, GtPreventMaintenance pmRecord,
                                          String templateDescription, String comments, boolean escalation, String toId,
-                                         List<String> ccLoginIdList) throws Exception {
+                                         List<String> ccLoginIdList, String customerNumber) throws Exception {
         boolean result = false;
         if (record != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -2541,7 +2556,7 @@ public class NotificationTemplateService {
             if (!primaryLogins.isEmpty()) {
 
 //                String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
-                populateTemplateFieldsForGT(notificationTemplate, record, pmRecord, emailOptions);
+                populateTemplateFieldsForGT(notificationTemplate, record, pmRecord, emailOptions, customerNumber);
 
                 String sep = System.lineSeparator();
                 String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
@@ -2587,10 +2602,10 @@ public class NotificationTemplateService {
     }
 
     private void populateTemplateFieldsForGT(GNotificationTemplate template, GtMaster record,
-                                             GtPreventMaintenance pmRecord, TEmailOptions emailOptions) {
+                                             GtPreventMaintenance pmRecord, TEmailOptions emailOptions, String customerNumber) {
         if (template != null) {
-            template.setContentText(populateFieldsForGT(template.getContentText(), record, pmRecord));
-            template.setSubject(populateFieldsForGT(template.getSubject(), record, pmRecord));
+            template.setContentText(populateFieldsForGT(template.getContentText(), record, pmRecord, customerNumber, false));
+            template.setSubject(populateFieldsForGT(template.getSubject(), record, pmRecord, customerNumber, true));
             // to handle default notifications
             if ("SMTP_USERNAME".equals(template.getFromEmail())) {
                 template.setFromEmail(emailOptions.smtpUserName);
@@ -2598,31 +2613,36 @@ public class NotificationTemplateService {
         }
     }
 
-    private String populateFieldsForGT(String text, GtMaster record, GtPreventMaintenance pmRecord) {
+    private String populateFieldsForGT(String text, GtMaster record, GtPreventMaintenance pmRecord, String customerNumber, boolean forSubject) {
 
-        text = text.replace(generateKeyForFields("ASSET_NUMBER"), record.getToolNum());
-        text = text.replace(generateKeyForFields("GT_TYPE"), record.getGtype());
-        text = text.replace(generateKeyForFields("STOCK_ROOM"), record.getStockRoom());
-        text = text.replace(generateKeyForFields("CALIBRATION_DUE_DATE"),
+        text = text.replace(generateKeyForFields(forSubject, "ASSET_NUMBER"), record.getToolNum());
+        text = text.replace(generateKeyForFields(forSubject, "GT_TYPE"), record.getGtype());
+        text = text.replace(generateKeyForFields(forSubject, "STOCK_ROOM"), record.getStockRoom());
+        text = text.replace(generateKeyForFields(forSubject, "CALIBRATION_DUE_DATE"),
                 sanitizeString(getDateString(record.getCalDueDate())));
-        text = text.replace(generateKeyForFields("TRANSACTION_DUE_DATE"),
+        text = text.replace(generateKeyForFields(forSubject, "TRANSACTION_DUE_DATE"),
                 sanitizeString(getDateString(record.getDueDate())));
         if (pmRecord != null) {
-            text = text.replace(generateKeyForFields("PM_DUE_DATE"),
+            text = text.replace(generateKeyForFields(forSubject, "PM_DUE_DATE"),
                     sanitizeString(getDateString(pmRecord.getPmDueDate())));
         } else {
-            text = text.replace(generateKeyForFields("PM_DUE_DATE"), sanitizeString("N/A"));
+            text = text.replace(generateKeyForFields(forSubject, "PM_DUE_DATE"), sanitizeString("N/A"));
         }
 
-        text = text.replace(generateKeyForFields("BUSINESS_UNIT"), record.getBusinessUnit());
+        text = text.replace(generateKeyForFields(forSubject, "BUSINESS_UNIT"), record.getBusinessUnit());
 
-        if (text.contains(generateKeyForFields("CHECKED_OUT_BY"))) {
-            text = text.replace(generateKeyForFields("CHECKED_OUT_BY"), record.getStatusCodeLogin());
+        if (text.contains(generateKeyForFields(forSubject, "CHECKED_OUT_BY"))) {
+            text = text.replace(generateKeyForFields(forSubject, "CHECKED_OUT_BY"), record.getStatusCodeLogin());
         }
 
-        if (text.contains(generateKeyForFields("CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL"))) {
-            text = text.replace(generateKeyForFields("CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL"),
+        if (text.contains(generateKeyForFields(forSubject, "CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL"))) {
+            text = text.replace(generateKeyForFields(forSubject, "CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL"),
                     getLoginIdDetailsString(record.getStatusCodeLogin()));
+        }
+
+        if (text.contains(generateKeyForFields(forSubject, "CUSTOMER_NUMBER"))) {
+            text = text.replace(generateKeyForFields(forSubject, "CUSTOMER_NUMBER"),
+                    (customerNumber == null ? "N/A" : customerNumber));
         }
 
         return text;

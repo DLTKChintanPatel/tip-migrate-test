@@ -1,4 +1,4 @@
-// LINT_TAG CA503E40A07C64918DDFB0FCA7A60F68A201CBAE2FDF082E5BA4F7A6FE01FA23
+// LINT_TAG D8CD031AD3E0434AB6F63D8593E02C2438AA4774E0FF592CD35387F70C61C1FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,46 +33,46 @@ import com.tiptech.tipqadatamodel.domain.GtRrDetail;
 import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
-import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssetHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AssetHistoryResponseGroupDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
+import com.tiptech.tipqadatamodel.dto.GtAssetHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubSubReportDTO;
-import com.tiptech.tipqadatamodel.dto.GtAssetHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
-import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsEmployeeTransactionReportPrintDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsSupplierTransactionReportPrintDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryGroupByDateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryNotGroupByDateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessReportToolCriteriaDTO;
-import com.tiptech.tipqadatamodel.dto.GtStdUsedReportResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
-import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
-import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
-import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
-import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsEmployeeTransactionReportPrintDTO;
-import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsSupplierTransactionReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtPmHistoryGroupByDateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtPmHistoryNotGroupByDateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtStdUsedReportResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedObj;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
@@ -80,7 +80,6 @@ import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportToolsStatusDTO;
@@ -91,9 +90,21 @@ import com.tiptech.tipqaservices.dto.GtRRReportTableChartDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportTableDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportXYChartDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.enums.ReportEnums.GT_RR_APPRAISER_CHART_SERIES_TYPE;
 import edu.emory.mathcs.backport.java.util.Collections;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+import javax.imageio.ImageIO;
+import javax.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -109,21 +120,11 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
-import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
-import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
-import net.sf.jasperreports.engine.JREmptyDataSource;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -837,13 +838,15 @@ public class GtReportService {
         GtType gtType = gtTypeDAO.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), buList);
         
         Map parameters = new HashMap();
-        parameters.put("toolType", gtMaster.getGtype());
+        parameters.put("toolType", ((gtMaster.getGtype() != null) ? gtMaster.getGtype() : ""));
+        parameters.put("toolTypeDesc", "");
         if(gtType != null) {
             parameters.put("toolTypeDesc", gtType.getGtypeDesc());
         }
         
         GtStockRoom stockRoom = gtStockRoomDAO.duplicateStockRoom(gtMaster.getStockRoom(), buList);
-        parameters.put("stockRoom", gtMaster.getStockRoom());
+        parameters.put("stockRoom", ((gtMaster.getStockRoom() != null) ? gtMaster.getStockRoom() : ""));
+        parameters.put("StockRoomDesc", "");
         if(stockRoom != null) {
             parameters.put("StockRoomDesc", stockRoom.getStockRoomDesc());
         }
@@ -856,8 +859,9 @@ public class GtReportService {
         
         // Identification Comments
         String commentAttachments = getAttachmentFileNames(businessUnit, gtMaster.getAttachmentGrp());
-        parameters.put("commentsMemo", getMemoHtmlForModule(gtMaster.getGtMasterMtsn(), businessUnit));
-        parameters.put("commentAttachments", commentAttachments);
+        String memoText = getMemoHtmlForModule(gtMaster.getGtMasterMtsn(), businessUnit);
+        parameters.put("commentsMemo", memoText != null ? memoText : "");
+        parameters.put("commentAttachments", commentAttachments != null ? commentAttachments : "");
         parameters.put("showIdentAttachments", !isNullorEmpty(commentAttachments));
         
 
@@ -891,8 +895,9 @@ public class GtReportService {
 
         // Asset Status
         List<GtMasterReportToolsStatusDTO> toolStatusList = gageAndToolService.getGtMasterToolsStatus(gtMaster, request.getBusinessUnit());
+        toolStatusList = toolStatusList != null ? toolStatusList : new ArrayList<>();
         parameters.put("AssetStatusData", new JRBeanCollectionDataSource(toolStatusList));
-        parameters.put("displayCheckOutMemo", gtMaster.getTransOutDisplayMessage());
+        parameters.put("displayCheckOutMemo", gtMaster.getTransOutDisplayMessage() != null ? gtMaster.getTransOutDisplayMessage() : "");
         
         //Asset Usage
         GtMasterUsageRequestDTO gtMasterUsageReqDTO = new GtMasterUsageRequestDTO();
@@ -906,10 +911,13 @@ public class GtReportService {
         
         //Tool Limitaiton Comments
         String toolLimitAttachments = getAttachmentFileNames(businessUnit, gtMaster.getToolLimitationAttachGrp());
-        parameters.put("toolLimitationMemo", getMemoHtmlForModule(gtMaster.getToolLimitationMtsn(), businessUnit));
-        parameters.put("toolLimitAttachments", toolLimitAttachments);
+        String toolLimitMemo = getMemoHtmlForModule(gtMaster.getToolLimitationMtsn(), businessUnit);
+        parameters.put("toolLimitationMemo", toolLimitMemo != null ? toolLimitMemo : "");
+        parameters.put("toolLimitAttachments", toolLimitAttachments != null ? toolLimitAttachments : "");
         parameters.put("showToolLimitAttachments", !isNullorEmpty(toolLimitAttachments));
-        
+
+        parameters.put("showSqlQuery", Boolean.FALSE);
+        parameters.put("sqlQuery", "");
         if(request.isShowSqlQueryOnReport()) {
             parameters.put("showSqlQuery", Boolean.TRUE);
             parameters.put("sqlQuery", GtReportsDAO.getSQLQueryForGtMasterReport());

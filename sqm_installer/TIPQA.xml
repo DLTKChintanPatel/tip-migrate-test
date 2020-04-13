@@ -258,6 +258,9 @@
 						<distributionFile>
                             <origin>sm_installation_root/DB-Updater.jar</origin>
                         </distributionFile>
+						<distributionFile>
+                            <origin>sm_installation_root/CleanDB-Tool.jar</origin>
+                        </distributionFile>
                     </distributionFileList>
                 </folder>
                 <folder>

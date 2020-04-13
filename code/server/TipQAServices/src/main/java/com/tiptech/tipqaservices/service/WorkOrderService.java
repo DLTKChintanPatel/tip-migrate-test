@@ -1,4 +1,4 @@
-// LINT_TAG 3D260E2440C1141ECC25765E8F6FA360743AA9BA88C2999844BBB4DEA3EFB9D2
+// LINT_TAG 49F3CE98FBC440CA038C05FE4B88B330EA99FD7FDF4E8ED9B9FDBB2E8D6CD806
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.SfePriority;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -88,6 +89,7 @@ import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfeWorkOrderPriorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -96,6 +98,8 @@ import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
+import com.tiptech.tipqaservices.dto.SfePriorityResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateOrSaveSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
@@ -516,6 +520,31 @@ public class WorkOrderService {
 
         return response;
     }
+
+    public SfePriorityResponseDTO getSfePriority(GetSfePriorityRequestDTO request) {
+        SfePriorityResponseDTO response = new SfePriorityResponseDTO();
+        SfePriority sfePriority = sfePriorityDAO.getWorkOrderSFEPriority(request.getWorkOrder(),
+                request.getBusinessUnit());
+        response.setSfePriority(sfePriority);
+        return response;
+    }
+
+    public SfePriorityResponseDTO updateSaveSfePriority(UpdateOrSaveSfePriorityRequestDTO request) throws Exception {
+        SfePriorityResponseDTO response = new SfePriorityResponseDTO();
+        sfePriorityDAO.saveOrUpdateWorkOrderPriority(request.getWorkOrder(), request.getPriority(),
+                userInfo.getLoginId(), request.getBusinessUnit());
+        SfePriority sfePriority = sfePriorityDAO.getWorkOrderSFEPriority(request.getWorkOrder(),
+                request.getBusinessUnit());
+        response.setSfePriority(sfePriority);
+        return response;
+    }
+
+    public BaseDTO deleteSfePriority(UpdateOrSaveSfePriorityRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        sfePriorityDAO.deleteSfePriorityRecord(request.getWorkOrder(), request.getBusinessUnit());
+        return response;
+    }
+
     
     public GetSfeWorkOrderPriorityListResponseDTO getSfeWorkOrderPriorityList(BaseRequestDTO req) {
         GetSfeWorkOrderPriorityListResponseDTO response  = new GetSfeWorkOrderPriorityListResponseDTO();
