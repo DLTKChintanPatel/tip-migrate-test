@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import ChProcessReportTypeController from '../chProcessReportType.controller';
+import { openZoomMemoForm } from '../../../../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ChProcessReportTypeIntroductionController extends ChProcessReportTypeController {
     constructor(chProcessReportTypeIntroductionService, dataService, $state, chProcessReportTypeDomain, $stateParams, $q, $scope, $location, $timeout, chProcessReportTypeService, messageDialogBoxService) {
@@ -21,6 +22,16 @@ class ChProcessReportTypeIntroductionController extends ChProcessReportTypeContr
             this.loadChProcessReportTypeHeader();
             this.loadChProcessReportTypeIntroduction();
         });
+
+        this.pageHeaderEdit = () => {
+            this.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
+            this.dataModified();
+        };
+    
+        this.introductionTextEdit = () => {
+            this.domain.currentSelectedRecord.introductionTextUpdated = true;
+            this.dataModified();
+        };
     }
 
     loadChProcessReportTypeIntroduction() {
@@ -128,6 +139,34 @@ class ChProcessReportTypeIntroductionController extends ChProcessReportTypeContr
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    openZoomMemo( ) {
+        this.pageHeaderTextElement = {
+            "id":            "pageHeaderText",
+            "isReadOnly":    this.domain.isScreenReadOnly,
+            "dataSource":    this.domain.currentSelectedRecord,
+            "bindValue":     'pageHeaderText',
+            "ngChangeEvent": this.pageHeaderEdit,
+        };
+
+        this.zoomElement = this.pageHeaderTextElement;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
+    }
+
+    openZoomMemo1( ) {
+        this.introductionTextElement = {
+            "id":            "introductionText",
+            "isReadOnly":    this.domain.isScreenReadOnly,
+            "dataSource":    this.domain.currentSelectedRecord,
+            "bindValue":     'introductionText',
+            "ngChangeEvent": this.introductionTextEdit,
+        };
+
+        this.zoomElement = this.introductionTextElement;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
     }
 }
 
