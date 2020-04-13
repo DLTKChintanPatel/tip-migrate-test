@@ -2,32 +2,33 @@
    Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: enosis
-       date: 04/10/2020
+       date: 04/13/2020
    versions: 10.0.0.12
       issue: TQ-2307
        desc: Add column in GT Type Ext for Program notification template. Insert the default template for all business unit. Update the program notification template value to default for existing gtType 
 */
 
-DECLARE @filename varchar(10)
-DECLARE @res int
-select @filename = 'm200410a'
-
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.12';
-if @res = 1
-Begin
-  PRINT 'skipped ' + @filename 
-  RETURN
-End
-Else
-Begin
-	PRINT 'execute ' + @filename
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o200413a';
+  res := update_begin_step(filename, '10.0.0.12');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
 
-    ALTER TABLE GT_TYPE_EXT ADD NOTI_TEMPLT_PROGRAM nvarchar(100) DEFAULT 'Default GT Program Notification Template' NULL;
-    ALTER TABLE GT_TYPE_EXT_HIST ADD NOTI_TEMPLT_PROGRAM nvarchar(100) DEFAULT 'Default GT Program Notification Template' NULL;
+    ALTER TABLE GT_TYPE_EXT ADD NOTI_TEMPLT_PROGRAM VARCHAR2(100 CHAR) DEFAULT 'Default GT Program Notification Template' NULL;
+    ALTER TABLE GT_TYPE_EXT_HIST ADD NOTI_TEMPLT_PROGRAM VARCHAR2(100 CHAR) DEFAULT 'Default GT Program Notification Template' NULL;
 
     UPDATE GT_TYPE_EXT SET NOTI_TEMPLT_PROGRAM = 'Default GT Program Notification Template';
     UPDATE GT_TYPE_EXT_HIST SET NOTI_TEMPLT_PROGRAM = 'Default GT Program Notification Template';
@@ -56,6 +57,9 @@ Begin
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
-  execute update_end_step @p_update_filename = @filename;
-end
-go
+	  update_end_step(filename);
+      commit;
+	  
+    end;
+  End If;	 
+END;

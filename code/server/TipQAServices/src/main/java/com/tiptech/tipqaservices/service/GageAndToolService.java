@@ -1,4 +1,4 @@
-// LINT_TAG 7914813F6198C8E7B81F63637B256E20766CA25E8ED4B0BA4BD2B3B961543CE6
+// LINT_TAG E3330985F0B4734A391EE214C1AD13044C9B4BA855ED8016ED6A203F347A6779
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2076,9 +2076,11 @@ public class GageAndToolService {
                         checkedOutToolMessageList.add(checkedOutToolInfo);
                     }
 
-                    this.sendEmailNotificationForCheckOutToCust(gtMaster, null, request, businessUnits, gtType.getGtTypeExt());
-                    // sending null as preventive maintenance since there could be multiple preventive maintenance for each gt master
-                    // TODO: need to ask how to populate pm due date in this scenario
+                    this.sendEmailNotificationForCheckOutToCust(gtMaster,
+                            gtPreventMaintenanceDAO.getGtPreventMaintenanceWithEarliestDueDate(gtMaster.getBusinessUnit(), gtMaster.getToolNum()),
+                            request,
+                            businessUnits,
+                            gtType.getGtTypeExt());
                 }
             }
             if(failedToolInfo.isEmpty()){

@@ -1,4 +1,4 @@
-// LINT_TAG 34D11ADE363047C35EFBF748E4053EE883A8BB889B8AF6561745907CF8BBB282
+// LINT_TAG 45A39C1727ECFB2C47E33A20BD771A57DED450D98ECC3ED6F2E945920C798B07
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -846,7 +846,12 @@ public class NotificationTemplateService {
     }
 
     private String generateKeyForFields(String field) {
-        return "&lt;" + field + "&gt;"; // <field>
+        return generateKeyForFields(false, field);
+    }
+    private String generateKeyForFields(boolean forSubject, String field) {
+        String prefix = forSubject ? "<" : "&lt;";
+        String suffix = forSubject ? ">" : "&gt;";
+        return prefix + field + suffix; // <field>
     }
 
     private String getDateString(Date date) {
@@ -2599,8 +2604,8 @@ public class NotificationTemplateService {
     private void populateTemplateFieldsForGT(GNotificationTemplate template, GtMaster record,
                                              GtPreventMaintenance pmRecord, TEmailOptions emailOptions, String customerNumber) {
         if (template != null) {
-            template.setContentText(populateFieldsForGT(template.getContentText(), record, pmRecord, customerNumber));
-            template.setSubject(populateFieldsForGT(template.getSubject(), record, pmRecord, customerNumber));
+            template.setContentText(populateFieldsForGT(template.getContentText(), record, pmRecord, customerNumber, false));
+            template.setSubject(populateFieldsForGT(template.getSubject(), record, pmRecord, customerNumber, true));
             // to handle default notifications
             if ("SMTP_USERNAME".equals(template.getFromEmail())) {
                 template.setFromEmail(emailOptions.smtpUserName);
@@ -2608,35 +2613,35 @@ public class NotificationTemplateService {
         }
     }
 
-    private String populateFieldsForGT(String text, GtMaster record, GtPreventMaintenance pmRecord, String customerNumber) {
+    private String populateFieldsForGT(String text, GtMaster record, GtPreventMaintenance pmRecord, String customerNumber, boolean forSubject) {
 
-        text = text.replace(generateKeyForFields("ASSET_NUMBER"), record.getToolNum());
-        text = text.replace(generateKeyForFields("GT_TYPE"), record.getGtype());
-        text = text.replace(generateKeyForFields("STOCK_ROOM"), record.getStockRoom());
-        text = text.replace(generateKeyForFields("CALIBRATION_DUE_DATE"),
+        text = text.replace(generateKeyForFields(forSubject, "ASSET_NUMBER"), record.getToolNum());
+        text = text.replace(generateKeyForFields(forSubject, "GT_TYPE"), record.getGtype());
+        text = text.replace(generateKeyForFields(forSubject, "STOCK_ROOM"), record.getStockRoom());
+        text = text.replace(generateKeyForFields(forSubject, "CALIBRATION_DUE_DATE"),
                 sanitizeString(getDateString(record.getCalDueDate())));
-        text = text.replace(generateKeyForFields("TRANSACTION_DUE_DATE"),
+        text = text.replace(generateKeyForFields(forSubject, "TRANSACTION_DUE_DATE"),
                 sanitizeString(getDateString(record.getDueDate())));
         if (pmRecord != null) {
-            text = text.replace(generateKeyForFields("PM_DUE_DATE"),
+            text = text.replace(generateKeyForFields(forSubject, "PM_DUE_DATE"),
                     sanitizeString(getDateString(pmRecord.getPmDueDate())));
         } else {
-            text = text.replace(generateKeyForFields("PM_DUE_DATE"), sanitizeString("N/A"));
+            text = text.replace(generateKeyForFields(forSubject, "PM_DUE_DATE"), sanitizeString("N/A"));
         }
 
-        text = text.replace(generateKeyForFields("BUSINESS_UNIT"), record.getBusinessUnit());
+        text = text.replace(generateKeyForFields(forSubject, "BUSINESS_UNIT"), record.getBusinessUnit());
 
-        if (text.contains(generateKeyForFields("CHECKED_OUT_BY"))) {
-            text = text.replace(generateKeyForFields("CHECKED_OUT_BY"), record.getStatusCodeLogin());
+        if (text.contains(generateKeyForFields(forSubject, "CHECKED_OUT_BY"))) {
+            text = text.replace(generateKeyForFields(forSubject, "CHECKED_OUT_BY"), record.getStatusCodeLogin());
         }
 
-        if (text.contains(generateKeyForFields("CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL"))) {
-            text = text.replace(generateKeyForFields("CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL"),
+        if (text.contains(generateKeyForFields(forSubject, "CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL"))) {
+            text = text.replace(generateKeyForFields(forSubject, "CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL"),
                     getLoginIdDetailsString(record.getStatusCodeLogin()));
         }
 
-        if (text.contains(generateKeyForFields("CUSTOMER_NUMBER"))) {
-            text = text.replace(generateKeyForFields("CUSTOMER_NUMBER"),
+        if (text.contains(generateKeyForFields(forSubject, "CUSTOMER_NUMBER"))) {
+            text = text.replace(generateKeyForFields(forSubject, "CUSTOMER_NUMBER"),
                     (customerNumber == null ? "N/A" : customerNumber));
         }
 
