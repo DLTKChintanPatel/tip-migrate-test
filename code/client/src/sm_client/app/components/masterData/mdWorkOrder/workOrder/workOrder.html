@@ -270,7 +270,7 @@
             </div>
 
             <div class="row">
-                <div class="col-sm-12 col-md-4 col-lg-4">
+                <div class="col-sm-12 col-md-4 col-lg-4" ng-hide="vm.domain.isBUORACLEIntegrated">
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-model="vm.workOrderData.routeReleased"/>
                     <!-- <div dx-check-box="{value: undefined, disabled: vm.viewOnlyState || vm.domain.newRecord, onValueChanged: vm.checkBoxValueChanged }"  ng-model="vm.workOrderData.routeReleased"></div> -->
                     <label style="margin-left:5px;" ng-mouseenter="vm.openHelpInfo('Routing_Released_CB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_RELEASED}}</label>

@@ -1,4 +1,4 @@
-// LINT_TAG 519452781D3723C7191E3A1A81CB575F9B8619FECBD4738E0D22BA972967BDC8
+// LINT_TAG 2BC1AD939179731D8AEAFB176809805CD8FE9E5A9F5E09C5FFF4A9DCF3BB9220
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -20,6 +20,8 @@ class MDWorkOrderController extends MasterDataController {
         if (this.objectIsEmpty(this.domain.mdSetup)) {
             this.getMdSetup();
         }
+
+        this.domain.isBUORACLEIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
 
         var self = this;
 
@@ -356,6 +358,10 @@ class MDWorkOrderController extends MasterDataController {
             .then(data => {
                 this.domain.sfeSetup = data.sfePwAdmin;
             });
+    }
+
+    getBUIntegratedInterfaceInfo(mrpType) {
+        return this.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
     }
 }
 
