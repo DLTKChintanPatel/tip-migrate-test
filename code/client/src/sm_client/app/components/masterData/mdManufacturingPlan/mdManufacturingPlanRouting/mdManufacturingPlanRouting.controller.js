@@ -1,4 +1,4 @@
-// LINT_TAG 1C6B0285352865A62BAB5B3A98E7611617E670F24E0001E1FE75DBA7DAFE97AA
+// LINT_TAG 6D65EB46525ECA6B0011C97E74513C37B8FD2EAD9304A62D4C55404D03254886
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -38,6 +38,9 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         } else {
             this.domain.routeScreenReadOnly = true;
         }
+
+        this.isBUORACLEIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+
         $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', ( event, arg ) => {
             this.getManufacturingPlanRouteCodeData();
             this.domain.findRoutingStart = false;
@@ -217,6 +220,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
             }
+            e.component.columnOption('routeReleased', 'visible', !self.isBUORACLEIntegrated);
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -752,6 +756,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     toggleHeader() {
         this.displayDetail = !this.displayDetail;
+    }
+
+    getBUIntegratedInterfaceInfo(mrpType) {
+        return this.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
     }
 }
 
