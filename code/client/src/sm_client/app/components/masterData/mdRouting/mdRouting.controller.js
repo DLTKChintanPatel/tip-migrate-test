@@ -1,4 +1,4 @@
-// LINT_TAG EB8EE0D58A475DC1EEED24A57808F6B466D820F1D0E9EFD2A1C080C98BBB6431
+// LINT_TAG 4414A9D12D5E7A67704C7D61A993A4CDCEEE844C58436478F0207AB17FC6F82C
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -20,6 +20,8 @@ class mdRoutingController extends masterDataController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        this.isBUORACLEIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
 
         var self = this;
         $scope.$on( 'tip:logout', () => {
@@ -729,6 +731,10 @@ class mdRoutingController extends masterDataController {
             },
         ];
         return columns;
+    }
+
+    getBUIntegratedInterfaceInfo(mrpType) {
+        return this.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
     }
 }
 
