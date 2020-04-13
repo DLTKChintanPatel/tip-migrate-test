@@ -1,4 +1,4 @@
-// LINT_TAG 2B4347240E34D6F0003DD2B37D5507C32CB2C67DB99D38B5F43974CD925055C
+// LINT_TAG CECD3361142FEEBA5A57AB3571D5F9747893DC567261776D1116BE486A7C8BCB
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -317,6 +317,10 @@ class WOQueryController extends MasterDataController {
             'priority':                this.dataObject.priority,
             'taskName':                this.dataObject.taskName || null,
             'planningGroup':           this.dataObject.planningGroup || null,
+            'lotCode':                 this.dataObject.lotCode ? this.dataObject.lotCode : null,
+            'projectPriorityRating':   this.dataObject.projectPriorityRating || null,
+            'prioritySn':              this.dataObject.prioritySn || null,
+            'hostWorkOrderPriority':   this.dataObject.hostWorkOrderPriority || null
         };
     }
 
@@ -371,6 +375,7 @@ class WOQueryController extends MasterDataController {
         this.dataObject.alternate = "";
         this.dataObject.taskName = "";
         this.dataObject.planningGroup = "";
+        this.dataObject.lotCode = "";
     }
 
     selectAllOpenStatus() {

@@ -57,11 +57,17 @@
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].PROJECT}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.project"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control ng-pristine ng-valid ng-empty ng-touched" ng-model="vm.findForm.project"
+                                    name="none" autocomplete="off"> <span ng-click="vm.openProjectFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: calc(100% - 32px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].CONTRACT}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.contract"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control ng-pristine ng-valid ng-empty ng-touched" ng-model="vm.findForm.contract"
+                                    name="none" autocomplete="off"> <span ng-click="vm.openContractFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: calc(100% - 32px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -71,7 +77,7 @@
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].WORK_ORDER_TYPE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.workOrderType"  name="none" autocomplete="off"/>
+                                <select class="form-control" ng-model="vm.findForm.workOrderType" ng-options="x.id as x.name for x in vm.typeList"></select>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].ACCT_CLASS_CODE}}</label>
@@ -89,7 +95,12 @@
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].WORK_ORDER_STATUS}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.workOrderStatus"  name="none" autocomplete="off"/>
+                                <button type="button" class="btn-sm btn-default" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button>
+                                <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.findForm.workOrderStatus">
+                                    <option value="REL">{{vm.vari[0].NC_STATUS_REL}}</option>
+                                    <option value="WIP">{{vm.vari[0].WIP}}</option>
+                                    <option value="CLS">{{vm.vari[0].NC_STATUS_CLS}}</option>
+                                </select>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -191,6 +202,13 @@
                                 <input type="date" class="form-control" ng-model="vm.findForm.schCompleteDate2" />
                             </div>
                         </div>
+
+                        <div class = "row margin-btn-rows">
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <label for="lotCode">{{vm.vari[0].LOT_CODE}}</label>
+                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.lotCode">
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div id="findWorkOrderQueryResult" class="tabcontent white-bk">
@@ -216,3 +234,5 @@
 </div>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>

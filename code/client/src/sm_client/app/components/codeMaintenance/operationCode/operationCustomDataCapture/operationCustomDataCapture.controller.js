@@ -1,4 +1,4 @@
-// LINT_TAG 3EB264944DCA223CEACD1194AF584233647365DC88A90AAA6C17514BF48D7042
+// LINT_TAG 44865D04D323CC39A65A6690891A88B83E9663B34F042426306A2B8042785616
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -389,6 +389,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             for (var key in lData) {
                 elementToView[key] = lData[key];
             }
+        }
+        if (elementToView.elementType === 'input' || elementToView.elementType === 'number' || elementToView.elementType === 'spcDataEntry') {
+            elementToView.isMachineCapable = elementToView.machineCapable == 'T';
         }
     }
 

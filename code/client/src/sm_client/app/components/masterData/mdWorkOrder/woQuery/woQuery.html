@@ -173,7 +173,7 @@
                 <input type="text" maxlength="30" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.dataObject.planningGroup">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
-                <label for="priority" ng-mouseenter="vm.openHelpInfo('Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY}}</label>
+                <label for="priority" ng-mouseenter="vm.openHelpInfo('Sfe Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SFE_PRIORITY}}</label>
                 <select ng-model="vm.dataObject.priority" class="form-control input-sm"
                     ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"></select>
             </div>
@@ -245,6 +245,28 @@
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdTotalIncurCost" ng-mouseenter="vm.openHelpInfo('Total_Incurred_Cost', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_INCUR_COST}}</label>
                 <input type="number" class="form-control input-sm" ng-model="vm.dataObject.mdTotalIncurCost">
+            </div>
+        </div>
+        
+
+        <div class="row">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="projectPriorityRating" >{{vm.vari[0].PROJECT_PRIORITY_RATING}}</label>
+                <input type="text"  class="form-control input-sm"  ng-model="vm.dataObject.projectPriorityRating">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="prioritySeq" >{{vm.vari[0].PRIORITY_SEQ}}</label>
+                <input type="number"  class="form-control input-sm"  ng-model="vm.dataObject.prioritySn">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="hostWorkOrderPriority" >{{vm.vari[0].HOST_WORK_ORDER_PRIORITY}}</label>
+                <input type="number"  class="form-control input-sm" ng-model="vm.dataObject.hostWorkOrderPriority">
+            </div>
+        </div>
+        <div class = "row">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="lotCode" ng-mouseenter="vm.openHelpInfo('LOT_CODE', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODE}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.dataObject.lotCode">
             </div>
         </div>
         
