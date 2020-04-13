@@ -1,4 +1,4 @@
-// LINT_TAG 966E6DCCBEF51E8AAA6AFFAFB21CD3F6BDBD8596FD41A376AAF3B408BFF78306
+// LINT_TAG 448A51CC7174DDCB0D3C5106CC3C68326AB9740466E956F2DE026C433ABD44DD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1355,9 +1355,9 @@ public class ManufacturingPlanService {
                     objectsToDelete.addAll(operationRecordsToDelete);
                     List<GOperationExt> operationExtRecordsToDelete = new ArrayList();
                     for(GOperation gOp : operationRecordsToDelete) {
-                        GOperationExt gOpExt = operationDAO.getOperationCodeExtensionForPlanNumber(gOp);
-                        if(gOpExt != null) {
-                            operationExtRecordsToDelete.add(gOpExt);
+                        List<GOperationExt> gOpExtRecs = operationDAO.getAllOperationCodeExtensionRecordsForPlan(gOp);
+                        if(gOpExtRecs != null && !gOpExtRecs.isEmpty()) {
+                            operationExtRecordsToDelete.addAll(gOpExtRecs);
                         }
                     }
                     objectsToDelete.addAll(operationExtRecordsToDelete);

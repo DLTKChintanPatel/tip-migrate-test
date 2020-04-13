@@ -1,4 +1,4 @@
-// LINT_TAG 169455E48EBF804FE62BE2607500971D5B274A2D6B7C952553461EB5FF1649F8
+// LINT_TAG 4CF3CA82F99C715DC25E9265825D44771D6E8D435D10976A2368F165E7F1A5FC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -15,21 +15,13 @@ import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
-import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
-import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
+import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -44,6 +36,15 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -492,6 +493,19 @@ public class OperationDAO extends BaseDAO {
     
     private GOperationExt getOperationCodeExtension(GOperation operation){
         return getOperationCodeExtensionForPlanNumber(operation);
+    }
+
+    public List<GOperationExt> getAllOperationCodeExtensionRecordsForPlan(GOperation operation){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GOperationExt.class);
+        cr.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
+        cr.add(Restrictions.eq("operationCode", operation.getOperationCode()));
+        cr.add(Restrictions.eq("planNumber", operation.getPlanNumber()));
+        cr.add(Restrictions.eq("planRevision", operation.getPlanRevision()));
+
+        List<GOperationExt> result = cr.list();
+        return result;
+
     }
     
     public GOperationExt getOperationCodeExtensionForPlanNumber(GOperation operation){

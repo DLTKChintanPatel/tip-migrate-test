@@ -1,4 +1,4 @@
-// LINT_TAG FFEFFA2DA1A3A8371EE8082E2511428C02142C9B1070F3689105CE1BDE62287C
+// LINT_TAG 79B32D817B2FFC216E5C9E12FB68DF770028648080BED9DC7BB4AA8828A22CA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,21 +18,6 @@ import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.io.InputStream;
-import java.io.StringWriter;
-import java.math.BigDecimal;
-import java.sql.Clob;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import javax.persistence.NoResultException;
-import javax.persistence.TypedQuery;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -45,6 +30,23 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.NoResultException;
+import javax.persistence.TypedQuery;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
+import java.io.InputStream;
+import java.io.StringWriter;
+import java.math.BigDecimal;
+import java.sql.Clob;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -208,7 +210,7 @@ public class QueryDAO extends BaseDAO {
             sb.append( "WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype \n" );
             sb.append( "ORDER BY Q_TYPE_FIELDS.Q_ORDER" );
             
-            logger.debug( sb.toString() );
+            //logger.debug( sb.toString() );
             NativeQuery query = session.createNativeQuery( sb.toString() );
             query.setParameter( "qtype", queryType );
             

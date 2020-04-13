@@ -1,4 +1,4 @@
-// LINT_TAG 4C31598F2253F7E34685819ED4686C590D5A0405CA29549A23B014CC1DDFB4EE
+// LINT_TAG CB12EB9CB6A42C844B686205EF4CE7CA36EE0068DD93CA7E9032F5FF18D96F13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1055,8 +1055,6 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append( " \n" );
         }
         sb.append( "ORDER BY G_WORK_ORDERS.WORK_ORDER \n" );
-
-        logger.debug( sb.toString() );
 
         Session session = sessionFactory.getCurrentSession();
 
