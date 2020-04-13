@@ -1,4 +1,4 @@
-// LINT_TAG A2ED98E7EC8C53AB6E3B3683CC8E0791ACF808F3B8CE59EA506B642AB5DF68E7
+// LINT_TAG E48B72D75F3BCA3EB049DE30F9DCA122D81BC4473553A0CC5589AD9C7FB6343C
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -15,22 +15,22 @@ public class GtTypeExtHist {
     private String notiTempltWarnUser;
     private String notiTempltEscalation;
     private long typeRev;
-    private String notiTempltProgram;
+    private String gtPrgNotifTemplt;
     @JsonIgnore
     private GtTypeHist gtTypeHist;
 
-    public String getNotiTempltProgram() {
-        return notiTempltProgram;
+    public String getGtPrgNotifTemplt() {
+        return gtPrgNotifTemplt;
     }
 
-    public void setNotiTempltProgram(String notiTempltProgram) {
-        this.notiTempltProgram = notiTempltProgram;
+    public void setGtPrgNotifTemplt(String gtPrgNotifTemplt) {
+        this.gtPrgNotifTemplt = gtPrgNotifTemplt;
     }
 
     public GtTypeExtHist() {
         this.notiTempltWarnUser = "Default CA Escalation Template";
         this.notiTempltEscalation = "Default CA Escalation Template";
-        this.notiTempltProgram = "Default GT Program Notification Template";
+        this.gtPrgNotifTemplt = "Default GT Program Notification Template";
     }
 
     public long getGtTypeHistPk() {
