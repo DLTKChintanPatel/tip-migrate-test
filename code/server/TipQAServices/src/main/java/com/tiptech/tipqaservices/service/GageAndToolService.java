@@ -1,4 +1,4 @@
-// LINT_TAG E3330985F0B4734A391EE214C1AD13044C9B4BA855ED8016ED6A203F347A6779
+// LINT_TAG C2B4A0941AE6C4EF2B43376ACAB1FA9913720F69139158258AFD6951B24E9DFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1971,7 +1971,7 @@ public class GageAndToolService {
         if(gtTypeExt == null) {
             templateDescription = "Default GT Program Notification Template";
         } else {
-            templateDescription = gtTypeExt.getNotiTempltProgram();
+            templateDescription = gtTypeExt.getGtPrgNotifTemplt();
         }
 
         if(request.getCustomerScreenInfo().isSendNotifToProgram() && !isNullorEmpty(request.getCustomerScreenInfo().getProgramCode()) && !isNullorEmpty(templateDescription)){
