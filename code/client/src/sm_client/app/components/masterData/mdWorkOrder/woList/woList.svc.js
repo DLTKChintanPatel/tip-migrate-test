@@ -1,4 +1,4 @@
-// LINT_TAG 2E9BCED0D2BEDD973B49EAFC53CEC1C45188578D03E7346743597BDB25A17782
+// LINT_TAG 810A3E37F9D5AD7B60D831786769A0D9FF61F6B5AB9CBE81362521B9EFFC95B
 'use strict';
 
 class woListService {
@@ -36,7 +36,7 @@ class woListService {
             {
                 "alignment": 'center',
                 "dataField": 'priority',
-                "caption":   lang.PRIORITY
+                "caption":   lang.SFE_PRIORITY
             },
             {
                 "alignment": 'center',
@@ -235,6 +235,21 @@ class woListService {
                 "alignment": 'center',
                 "dataField": 'lotCode',
                 "caption":   lang.LOT_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'projectPriorityRating',
+                "caption":   lang.PROJECT_PRIORITY_RATING
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'prioritySn',
+                "caption":   lang.PRIORITY_SEQ
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostWorkOrderPriority',
+                "caption":   lang.HOST_WORK_ORDER_PRIORITY
             }
         ];
         return columns;

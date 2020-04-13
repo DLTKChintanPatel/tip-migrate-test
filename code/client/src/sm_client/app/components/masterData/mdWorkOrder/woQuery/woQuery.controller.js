@@ -1,4 +1,4 @@
-// LINT_TAG B7458DF9F99FE81D1EFF7B4D5DF77858D7B311F93F4E3A261249DE0DE7C55C96
+// LINT_TAG CECD3361142FEEBA5A57AB3571D5F9747893DC567261776D1116BE486A7C8BCB
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -318,6 +318,9 @@ class WOQueryController extends MasterDataController {
             'taskName':                this.dataObject.taskName || null,
             'planningGroup':           this.dataObject.planningGroup || null,
             'lotCode':                 this.dataObject.lotCode ? this.dataObject.lotCode : null,
+            'projectPriorityRating':   this.dataObject.projectPriorityRating || null,
+            'prioritySn':              this.dataObject.prioritySn || null,
+            'hostWorkOrderPriority':   this.dataObject.hostWorkOrderPriority || null
         };
     }
 

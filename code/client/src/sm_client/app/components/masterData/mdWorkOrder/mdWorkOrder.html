@@ -76,6 +76,12 @@
                 {{vm.vari[0].WORK_ORDER}}
             </a>
         </li>
+        <li id="woPriority" role="presentation" ui-sref-active="active" style="max-width:7em">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].PRIORITY}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.wopriority"
+               aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].PRIORITY}}
+            </a>
+        </li>
         <li id="woNotes" role="presentation" ui-sref-active="active" style="max-width:13em">
             <a id="tab_3" ng-attr-title="{{vm.vari[0].WO_NOTES}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.wonotes"
                 aria-controls="tab_disposition" role="tab">
