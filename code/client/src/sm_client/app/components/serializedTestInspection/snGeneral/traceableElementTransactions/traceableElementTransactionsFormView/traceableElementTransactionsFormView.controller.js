@@ -1,4 +1,4 @@
-// LINT_TAG CCC4EA851DE4EA690DE57B3A2F1B191D8A78D7ADB5C58E294EEE994656E76EB6
+// LINT_TAG D1EDDD225D88C3873EF512EC49BFA893085F0962060868629032C9943591A979
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -20,6 +20,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
 
         this.dataService = dataService;
         this.scope = $scope;
+        this.$scope = $scope;
         this.$compile = $compile;
         this.domain = traceableelementtransactionsdomain;
         this.traceableElementTransactionsFormViewService = traceableElementTransactionsFormViewService;
@@ -278,6 +279,8 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             this.snSpecInstAttachSettings.attachmentGrpList = specInsData.attachmentGrpList;
             this.visibleAttachmentSettings.attachmentGrpList = specInsData.attachmentGrpViewableList;
             this.snSpecInstText = specInsData.snSpecTextHtml;
+            this.customDataCaptureInstView = specInsData.elements;
+            this.getSavedElementsInstData(this.record.snsn);
         }
     }
 
@@ -604,6 +607,318 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    setSpecInst() {
+        if (document.getElementById('opInstDiv')) {
+            document.getElementById('opInstDiv').innerHTML = "";
+        }
+
+        const div = document.createElement('div');
+        div.className = 'col-md-12';
+        div.innerHTML = angular.copy(this.snSpecInstText);
+        if (document.getElementById('opInstDiv')) {
+            document.getElementById('opInstDiv').innerHTML = "";
+            //$("#opInstDiv").html("");
+            document.getElementById('opInstDiv').appendChild(div);
+        }
+    }
+
+    buildCustomDataElements() {
+        this.setSpecInst();
+        let addedData = [];
+        if (this.customDataCaptureInstView != null) {
+            this.customDataCaptureInstView.forEach(element => {
+                if (addedData.includes(element.elementId)) {
+                    return;
+                }
+                addedData.push(element.elementId);
+                element.embeddedHtml = true;
+                element.id = element.elementId;
+                element.isRequired = element.isRequired === "T" ? true : false;
+                element.mruCapable = element.mruCapable === "T" ? true : false;
+                if (this.domain.sfeViewOnly || this.recordIsViewOnly) {
+                    element.isReadOnly = true;
+                } else {
+                    element.isReadOnly = false;
+                }
+                element.isVisible = true;
+                element.canDelete = false;
+                element.startStampClickEventName = 'stampClickEvent';
+                element.stopStampClickEventName = 'stopStampEvent';
+                element.ngChangeEventName = 'customeElementDataInstUpdated';
+                element.dataSourceName = 'customElementInstData';
+                if (element.elementType === 'datetime') {
+                    element.showStampUnStampButton = true;
+                }
+                element.bindValue = element.elementId;
+                element.bindValue2 = element.elementId + 'ev2';
+                element.bindValue3 = element.elementId + 'ev3';
+
+                if (element.elementType === 'datetime') {
+                    element.showStampUnStampButton = true;
+                }
+                //Convert String to JSON object
+                if (element.attributes &&
+                                element.elementType != 'timeLapseEvent') {
+                    let lData = JSON.parse(element.attributes);
+                    lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                    lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                    lData.numMaxValue = null;
+                    lData.numMinValue = null;
+                    for (let key in lData) {
+                        element[key] = lData[key];
+                    }
+                }
+                if (element.defaultSelectedOption) {
+                    this.customElementData[element.bindValue] = element.defaultSelectedOption;
+                }
+                if (element.maxLimitTc) {
+                    element.minLimitTc = element.minLimitTc ? element.minLimitTc : 0;
+                //this.customElementData[element.bindValue4] = element.maxLimitTc;
+                }
+                if (element.elementType === 'attachmentbarWithTextarea') {
+                    element.attachmentSettings = this.getAttachmentSettings();
+                }
+                if (element.elementType === 'spcDataEntry') {
+                    element.startSessionEventName = 'startSessionEvent';
+                    element.viewPastResultsEventName = 'viewPastResultsEvent';
+                    if (element.method == '%') {
+                        element.methodDesc = this.vari[0].PERCENTAGE;
+                    } else {
+                        element.methodDesc = this.vari[0].FIXED_SIZE;
+                    }
+                    let sampleSize = element.sampleSize > 1 ? element.sampleSize : 1;
+                    if (element.method === '%') {
+                        element.sampleQty = Math.ciel((this.domain.selectedWorkOrderData.orderQty * 100) / sampleSize);
+                    } else {
+                        element.sampleQty = sampleSize;
+                    }
+                    element.showSpcDataEntryGrid = element.showSpcDataEntryGrid || false;
+                    element.spcDataEntryListContainer = this.enums.SPC_DATA_ENTRY_LIST_CONTAINER + element.label;
+                    element.spcDataEntryGenericName = this.enums.SPC_DATA_ENTRY_GENERIC_NAME + element.label;
+                    element.spcDataEntryList = element.spcDataEntryList || [];
+                    element.spcDataEntryListConfig = this.getSpcDataEntryGridConfig(element);
+                    element.spcDataEntryCanEdit = this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
+                }
+                if (element.elementType === 'timeLapseEvent') {
+                    var dataFetchParams = {
+                        "businessUnit":   this.userData.businessUnit,
+                        "gOperationPk":   this.domain.currentOperationInfo.operation.goperationPk,
+                        "gUiElementPk":   element.guiElementsPk,
+                        "opCodeRevision": this.sfeDomain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
+                        "workOrder":      this.domain.selectedWorkOrderData.workOrder
+                    };
+                    this.traceableElementTransactionsFormViewService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
+                        if (data.message) {
+                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            angular.element('#sfeWarningMess').modal('show');
+                        } else {
+                            var endTime = this.customElementData[element.bindValue];
+                            element.dateTimeRow = data.dateTimeRow;
+                            if (data.completionDate) {
+                                element.dateTimeRow.completionDate = this.frmtDateToDate(data.completionDate);
+                            }
+                            this.setTimeLapseAttributeValuesToGridRows(data.gridRows, data.attribute);
+                            if (endTime) {
+                                this.setTimeLapseGridDuration(data.gridRows, endTime, this.frmtDateToDate(data.completionDate));
+                            }
+                            //element.infoGridData = data.gridRows || [];
+                            this.timeLapseInfoGridDataCollection[element.elementId] = data.gridRows || [];
+                        }
+                    });
+                }
+                if (element.elementType === 'customDataCalculation') {
+                    element.dataFetched = false;
+                    element.gridGenerated = false;
+                    let customDataCalcGridMaintData = element.customGrid ? element.customGrid : [];
+                    this.customDataCalcGridData[element.id] = customDataCalcGridMaintData;
+                    var gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[element.id]);
+                    let customJson = {
+                        "customGrid": gridData
+                    };
+                    let gridString = JSON.stringify(customJson);
+                    let snCustomDataCalc = {
+                        "customDataCalc": gridString,
+                        "businessUnit":   this.userData.businessUnit,
+                        "opCodePk":       this.domain.currentOperationInfo.operation.goperationPk,
+                        "gUiElementsFk":  element.guiElementsPk,
+                        "elementId":      element.elementId,
+                        "moduleName":     "SN"
+                    };
+                    this.currentSnCustomData[element.id] = snCustomDataCalc;
+                    this.customDataCalcGridData[element.id] = angular.copy(gridData);
+                    this.currentCustomGrid[element.id] = angular.copy(this.customDataCalcGridData[element.id]);
+                    this.editCustomDataRow[element.id] = false;
+                    this.numOfCustomRows[element.id] = this.currentCustomGrid[element.id].length;
+                    this.customDataCalculationElements.push(element);
+                    this.elementIdtoCustomElement[element.id] = this.customDataCalculationElements.length - 1;
+                }
+            });
+            //this.assignUILayoutDataSources(this.customDataCaptureInstView);
+            let self = this;
+            var fillElements = document.getElementsByClassName("customElement");
+            for (var n = 0; n < fillElements.length; n++) {
+                if (fillElements[n].id != 0) {
+                    let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                    //let element = document.getElementById(fillElements[n].id);
+                    let element = fillElements[n];
+                    element = angular.element(element);
+                    element.append(html);
+                    html = self.$compile(html)(self.$scope);
+                }
+            }
+            this.domain.customElementsUpdated = false;
+            this.assignUILayoutDataSources(this.customDataCaptureInstView);
+        }
+    }
+
+    getSavedElementsInstData(snTransHistSn) {
+        let elementIdList = [];
+        if (this.customDataCaptureInstView) {
+            for (let key in this.customDataCaptureInstView) {
+                if (this.customDataCaptureInstView[key] && this.customDataCaptureInstView[key].elementId) {
+                    elementIdList.push(this.customDataCaptureInstView[key].elementId);
+                }
+            }
+        }
+
+        if (this.sfeDomain.currentOperationInfo.woOperationStepRecord &&
+            this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "stepSn":       this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn
+            };
+            return this.traceableElementTransactionsFormViewService.getMinStepSn(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#sfeWarningMess').modal('show');
+                } else {
+                    this.elementIdSn = data.stepSn;
+                    return this.getSavedElementsInstDataByMinStepSn(data.stepSn, elementIdList, snTransHistSn); // ModuleSn
+                }
+            });
+        }
+    }
+
+    getSavedElementsInstDataByMinStepSn(minStepSn, elementIdList, snTransHistSn) {
+        if (minStepSn) {
+            let params = {
+                "elementId":     elementIdList,
+                "moduleSn":      minStepSn,
+                "snTransHistSn": snTransHistSn,
+                "businessUnit":  this.userData.businessUnit,
+                "screenName":    "specificInstructions"
+            };
+            return this.traceableElementTransactionsFormViewService.getSavedCustomElementDataForSn(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#sfeInstWarningMess').modal('show');
+                } else {
+                    $log.info('customElementsData', data.customElementsData);
+                    if (data.customElementsData) {
+                        // this.customDataCaptureInstView = data.customElementsData;
+                        this.buildCustomDataElements();
+                        this.updateInstView(data.customElementsData);
+                        //this.updateInstView(this.instructionData.instructionData[this.currentIndex].customElementsData);
+                    }
+                }
+            });
+        }
+    }
+
+    updateInstView(dataFromDb) {
+        this.customElementInstData = {};
+        if (dataFromDb && dataFromDb.length > 0) {
+            for (let i = 0; i < dataFromDb.length; i++) {
+                for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
+                    if (dataFromDb[i].elementId == this.customDataCaptureInstView[j].elementId) { //Do this only for operation level elements
+                        switch (this.customDataCaptureInstView[j].elementType) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup': {
+                                this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                break;
+                            }
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea': {
+                                if (dataFromDb[i].textMtsn) {
+                                    this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                        this.customElementInstData[dataFromDb[i].elementId] = data.text;
+                                        this.customDataCaptureInstView[j].memoTextOriginal = angular.copy(this.customElementInstData[dataFromDb[i].elementId]);
+                                    });
+                                } else {
+                                    this.customElementInstData[dataFromDb[i].elementId] = "";
+                                }
+                                if (dataFromDb[i].attachmentGrp) {
+                                    this.customDataCaptureInstView[j].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                }
+                                break;
+                            }
+                            case 'spcDataEntry': {
+                                if (dataFromDb[i].textMtsn) {
+                                    this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                        this.customElementInstData[dataFromDb[i].elementId] = data.text;
+                                        this.customDataCaptureInstView[j].memoTextOriginal = angular.copy(this.customElementInstData[dataFromDb[i].elementId]);
+                                        let fields = JSON.parse(data.text);
+                                        this.customDataCaptureInstView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
+                                        this.customDataCaptureInstView[j].spcDataEntryList = fields.spcDataEntryList || [];
+                                    });
+                                }
+                                break;
+                            }
+                            case 'number': {
+                                this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
+                                break;
+                            }
+                            case 'date':
+                            case 'datetime':
+                            case 'datetimewithstamp': {
+                                this.customElementInstData[dataFromDb[i].elementId] = this.frmtDateToDate(dataFromDb[i].dateValue);
+                                break;
+                            }
+                            case 'timeControlled': {
+                                this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.customElementInstData[dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate(dataFromDb[i].startTime, true);
+                                this.customElementInstData[dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate(dataFromDb[i].endTime, true);
+                                this.customElementInstData[dataFromDb[i].elementId + 'oven'] = dataFromDb[i].textValue;
+                                if (dataFromDb[i].startTime) {
+                                    this.loadAssociatedMaterialAllocationRecords(dataFromDb[i].elementId);
+                                }
+                                break;
+                            }
+                            case 'timeLapseEvent': {
+                                var endDate = this.frmtDateToDate(dataFromDb[i].dateValue);
+                                this.customElementInstData[dataFromDb[i].elementId] = endDate;
+                                if (this.customDataCaptureInstView[i].dateTimeRow && this.customDataCaptureInstView[i].dateTimeRow.completionDate) {
+                                    this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[dataFromDb[i].elementId], endDate, this.customDataCaptureInstView[i].dateTimeRow.completionDate);
+                                }
+                                break;
+                            }
+                            case 'customDataCalculation': {
+                                this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
+                                this.customDataCalculationElements[this.elementIdtoCustomElement[dataFromDb[i].elementId]].gridGenerated = true;
+                                break;
+                            }
+                            default: {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        this.assignUILayoutDataSources(this.customDataCaptureInstView);
+
+        super.setScreenViewOnly([ this.customDataCaptureInstView ]);
+
+        // this.customDataCalcIndex = 0;
+        // this.customDataCalc();
     }
 
     getEditorConfigCommHist() {

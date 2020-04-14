@@ -10,29 +10,29 @@
                 <div class="col-sm-5">
                 </div>
                 <div class="col-sm-1">
-                    <label for="">{{vm.vari[0].RESULT}}</label>
+                    <label for="" ng-mouseenter="vm.openHelpInfo('Results', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESULT}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label for="">{{vm.vari[0].QUALITY_SETTINGS}}</label>
+                    <label for="" ng-mouseenter="vm.openHelpInfo('Quality_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALITY_SETTINGS}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label for="">{{vm.vari[0].QUALITY_RATING}}</label>
+                    <label for="" ng-mouseenter="vm.openHelpInfo('Quality_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALITY_RATING}}</label>
                 </div>
                 <div class="col-sm-1">
                     <label for="">{{vm.vari[0].DELIVERY_SETTINGS}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label for="">{{vm.vari[0].DELIVERY_RATING}}</label>
+                    <label for="" ng-mouseenter="vm.openHelpInfo('Delivery_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DELIVERY_RATING}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label for="">{{vm.vari[0].OVERALL_SETTINGS}}</label>
+                    <label for="" ng-mouseenter="vm.openHelpInfo('Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OVERALL_SETTINGS}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label for="">{{vm.vari[0].OVERALL_RATING}}</label>
+                    <label for="" ng-mouseenter="vm.openHelpInfo('Overall_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OVERALL_RATING}}</label>
                 </div>
             </div>
             <div class="col-sm-12">
-                <div class="col-sm-5"><label for="" style="float:right">{{vm.vari[0].RI_QUALITY_RATING}}</label></div>
+                <div class="col-sm-5"><label for="" style="float:right" ng-mouseenter="vm.openHelpInfo('RI_Quality_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RI_QUALITY_RATING}}</label></div>
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="riqResult" readonly ng-model="vm.domain.month12Matrix.riQualityResult" name="riqResult" name="riqResult" autocomplete="off">
                 </div>
@@ -56,7 +56,7 @@
                 </div>
             </div>
             <div class="col-sm-12">
-                <div class="col-sm-5"><label for="" style="float:right">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
+                <div class="col-sm-5"><label for="" style="float:right" ng-mouseenter="vm.openHelpInfo('RI_Delivery_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="ridResult" readonly ng-model="vm.domain.month12Matrix.riDeliveryResult" name="ridResult" name="ridResult" autocomplete="off">
                 </div>
@@ -131,7 +131,7 @@ rjw: Hide this for now, DPMO needs to be redesigned per Jim
             </div>
 -->
             <div class="col-sm-12">
-                <div class="col-sm-5"><label for="" style="float:right">{{vm.vari[0].FINAL_NC_RATING}}</label></div>
+                <div class="col-sm-5"><label for="" style="float:right" ng-mouseenter="vm.openHelpInfo('Final_NC_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FINAL_NC_RATING}}</label></div>
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="fncResult" readonly ng-model="vm.domain.month12Matrix.ncResult" name="fncResult" name="fncResult" autocomplete="off">
                 </div>
@@ -155,7 +155,7 @@ rjw: Hide this for now, DPMO needs to be redesigned per Jim
                 </div>
             </div>
             <div class="col-sm-12">
-                <div class="col-sm-5"><label for="" style="float:right">{{vm.vari[0].FINAL_CA_RATING}}</label></div>
+                <div class="col-sm-5"><label for="" style="float:right" ng-mouseenter="vm.openHelpInfo('Final_CA_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FINAL_CA_RATING}}</label></div>
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="fcaResult" readonly ng-model="vm.domain.month12Matrix.caResult" name="fcaResult" name="fcaResult" autocomplete="off">
                 </div>

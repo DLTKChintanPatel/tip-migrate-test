@@ -7,9 +7,9 @@
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
                         <label ng-mouseenter="vm.openHelpInfo('Default_Inspection_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_INSPECTION_TYPE}}</label>
                     </div>
-                    <div class="col-md-3 col-sm-6 col-xs-6  ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.dfltNewInspType" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                            <option ng-repeat="select in vm.defaultInspTypeArray" value="{{select}}">{{select}}</option>
+                    <div class="col-md-5 col-sm-6 col-xs-6  ">
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.dfltNewInspType" ng-options="x.id as x.name for x in vm.defaultInspTypeArray" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                            <!-- <option ng-repeat="select in vm.defaultInspTypeArray" value="{{select}}">{{select}}</option> -->
                         </select>
                     </div>
                 </div>

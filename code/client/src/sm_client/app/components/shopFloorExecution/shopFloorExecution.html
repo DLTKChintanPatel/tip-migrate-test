@@ -479,7 +479,7 @@
                             {{vm.vari[0].SFE_OPERATION_NOTES}}
                         </a>
                     </li>
-                    <li id="recordTraceabilityTab" ng-if="vm.domain.currentOperationInfo.operation.launchExternalType == 'N' || (vm.tcLowerLevelList && vm.tcLowerLevelList.length > 0)" role="presentation" class="tablinks" onclick="openTab(event, 'recordTraceability')">
+                    <li id="recordTraceabilityTab" ng-if="vm.domain.currentOperationInfo.operation.launchExternalType == 'N' || (vm.tcLowerLevelList && vm.tcLowerLevelList.length > 0)" role="presentation" class="tablinks" onclick="openTab(event, 'recordTraceability'); vm.clickRecordTraceability();">
                         <a id="mtffrtraceability" ng-attr-title="{{vm.vari[0].RECORD_TRACEABILITY}}" ng-click="vm.refreshTcGrid()" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].RECORD_TRACEABILITY}}
                         </a>

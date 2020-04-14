@@ -2551,29 +2551,31 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     clickApplyChanges () {
-        if (this.validateStepOrderSub()) {
-            for (let row of this.tcLowerLevelList) {
-                row.validateSerialNumber = row.traceBySerialNumber == 'T';
-            }
-            this.validateRowChanges();
+        // 40219 - remove sub step order validation and allow null. 
+        // if (this.validateStepOrderSub()) {
+        for (let row of this.tcLowerLevelList) {
+            row.validateSerialNumber = row.traceBySerialNumber == 'T';
         }
+        this.validateRowChanges();
+        // }
     }
 
     saveGridChanges() {
         getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
             this.isApplyClicked = true;
             this.skipDupRowValidation = true;
-            if (this.validateStepOrderSub()) {
-                this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
-                this.lowerEditingStart = false;
-                this.lowerLevelPartNumberEditingStart = false;
-                this.defaultAllSelectedEdit = false;
-                this.haveChangesBeenMade = true;
-                if (!this.massDataEntry) {
-                    this.lockIfUnlocked();
-                }
-                this.originalCurrentLowerRecord = {};
+            // 40219 - remove sub step order validation and allow null. 
+            // if (this.validateStepOrderSub()) {
+            this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
+            this.lowerEditingStart = false;
+            this.lowerLevelPartNumberEditingStart = false;
+            this.defaultAllSelectedEdit = false;
+            this.haveChangesBeenMade = true;
+            if (!this.massDataEntry) {
+                this.lockIfUnlocked();
             }
+            this.originalCurrentLowerRecord = {};
+            // }
         });
     }
 

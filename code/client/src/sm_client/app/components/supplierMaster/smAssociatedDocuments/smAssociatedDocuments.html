@@ -56,15 +56,15 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdRoutingNum">{{vm.vari[0].DOCUMENT_TYPE}}</label>
+                        <label for="mdRoutingNum" ng-mouseenter="vm.openHelpInfo('Document_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DOCUMENT_TYPE}}</label>
                         <select ng-model="vm.smDocumentsSubmittal.selectedDmType" ng-click="vm.getDmType()" class="form-control input-sm" ng-options="dmType.dmTypeCode for dmType in vm.smDocumentsSubmittal.dmTypeList"></select>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdRoutingNum">{{vm.vari[0].DESCRIPTION}}</label>
+                        <label for="mdRoutingNum" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                         <input class="form-control  input-sm" ng-model="vm.smDocumentsSubmittal.dmTypeDesc" readonly capitalize="true">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
-                        <label for="mdRoutingNum">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                        <label for="mdRoutingNum" ng-mouseenter="vm.openHelpInfo('Receiver_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.receiverNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotR" capitalize="true">
                         <span ng-click="vm.openReceiverFindForm()" ng-hide="!vm.enableReceiverNumFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -73,7 +73,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
-                        <label for="mdRoutingNum">{{vm.vari[0].PO_NUMBER}}</label>
+                        <label for="mdRoutingNum" ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}}</label>
                         <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poNumber" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true">
                         <span ng-click="vm.insertPoNumber()" ng-hide="!vm.enablePoNumberFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>

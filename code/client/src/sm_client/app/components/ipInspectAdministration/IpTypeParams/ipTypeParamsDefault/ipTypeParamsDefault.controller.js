@@ -37,7 +37,23 @@ class IpTypeParamsDefaultController extends IpTypeParamsController {
             self.vari = self.dataService.returnLanguage();
         } );
         
-        this.defaultInspTypeArray = ["","L","F","R","E"];
+        // this.defaultInspTypeArray = ["","L","F","R","E"];
+        this.defaultInspTypeArray = [ {
+            "id":   '',
+            "name": ''
+        }, {
+            "id":   'L',
+            "name": this.vari[0].INSP_LOT_BY_LOT
+        }, {
+            "id":   'F',
+            "name": this.vari[0].INSP_FIRST_ARTICLE
+        }, {
+            "id":   'R',
+            "name": this.vari[0].INSP_REWORK
+        }, {
+            "id":   'E',
+            "name": this.vari[0].INSP_ENGINEERING
+        } ];
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
         //  });
