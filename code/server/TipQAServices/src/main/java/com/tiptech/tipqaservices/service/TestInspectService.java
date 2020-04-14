@@ -1,4 +1,4 @@
-// LINT_TAG 59DF68C7AB46E604ACDB83897ED923EE95896F4A0CA9E68973134799C1C3F4C3
+// LINT_TAG 95257A8AF4C12CE37721C4000B61210FE0D3AD37FA004AECD171BC4C5E5F1C06
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -59,6 +59,8 @@ import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistResponseDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelQueryRequestDTO;
@@ -200,6 +202,9 @@ public class TestInspectService {
 
     @Autowired
     SessionFactory sessionFactory;
+
+    @Autowired
+    CustomDataCaptureService customdataCaptureService;
 
     final static Logger logger = LogManager.getLogger(TestInspectService.class);
 
@@ -994,6 +999,8 @@ public class TestInspectService {
             if(!isNullorEmpty(memResp.getMemoHtml())) {
                 snSpecTextHtml = snSpecTextHtml.concat(memResp.getMemoHtml());
             }
+            CustomElementGetResponseDTO customElementData =  customdataCaptureService.getElementsByCustomRecord(new CustomElementGetRequestDTO(record.getSnSpecInstructionsPk(), record.getSpecInstRev(), record.getBusinessUnit(), "SN", "specificInstructions"));
+            response.addElements(customElementData.getElements());
         }
         response.setSnSpecInstructionsList(snSpecInstructionsList);
         response.setAttachmentGrpList(attachmentGrpList);

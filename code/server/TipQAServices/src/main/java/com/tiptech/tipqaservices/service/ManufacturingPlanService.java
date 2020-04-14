@@ -1,4 +1,4 @@
-// LINT_TAG 448A51CC7174DDCB0D3C5106CC3C68326AB9740466E956F2DE026C433ABD44DD
+// LINT_TAG CDE2349015D3AA21B3AF2FCDCC2F7DDF6181A95D0ADCEA141816DCD6836BBB1E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2247,7 +2247,8 @@ public class ManufacturingPlanService {
                         case "WORK ORDER": {
                             GWorkOrders gWorkOrders =
                                     workOrderDAO.getGWorkOrder(session, request.getItemValue(), businessUnitList);
-                            gWorkOrders.setChangeEventNum(gWorkOrders.getChangeEventNum() - 1);
+                            long changeEventNum = gWorkOrders.getChangeEventNum();
+                            gWorkOrders.setChangeEventNum(changeEventNum - 1);
                             long routeRev = gWorkOrders.getRouteRev();
                             gWorkOrders.setRouteRev(routeRev + 1);
                             gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision() + 1);
@@ -2267,14 +2268,15 @@ public class ManufacturingPlanService {
                             }
 
                             List<GWorkOrderOperationSteps> oldOperationRecords =
-                                    workOrderDAO.getGWorkOrderOperationSteps(session, request.getItemValue(), request.getBusinessUnit(), routeRev, "I");
+                                    workOrderDAO.getOldGWorkOrderOperationSteps(session, request.getItemValue(), request.getBusinessUnit(), changeEventNum - 1);
 
                             List<GWorkOrderOperationSteps> operationRecordsToRevert =
-                                    workOrderDAO.getGWorkOrderOperationSteps(session, request.getItemValue(), request.getBusinessUnit(), routeRev);
+                                    workOrderDAO.getGWorkOrderOperationStepsAtChange(session, request.getItemValue(), request.getBusinessUnit(), changeEventNum);
 
                             for (GWorkOrderOperationSteps record : operationRecordsToRevert) {
-                                record.setRStatus("I");
-                                session.update(record);
+//                                record.setRStatus("I");
+//                                session.update(record);
+                                session.delete(record);
                             }
 
                             for (GWorkOrderOperationSteps record : oldOperationRecords) {

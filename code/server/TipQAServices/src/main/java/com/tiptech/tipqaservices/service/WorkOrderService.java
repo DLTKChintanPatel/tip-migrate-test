@@ -1,4 +1,4 @@
-// LINT_TAG 49F3CE98FBC440CA038C05FE4B88B330EA99FD7FDF4E8ED9B9FDBB2E8D6CD806
+// LINT_TAG 6993F3EBF589B3FA2BAA2765809AE90283A83838ACD07269B03AE56E7C14C410
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
+import com.tiptech.tipqadatamodel.dto.GWorkOrderOperationStepsDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
@@ -83,6 +84,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
@@ -126,6 +128,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -1457,7 +1460,13 @@ public class WorkOrderService {
     public WorkInstChangeEventResponseDTO workInstAtChangeEvent(WorkInstChangeEventRequestDTO req)  {
         WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
         List<GWorkOrderOperationSteps> opSteps = workOrderDAO.getGWorkOrderOperationStepsPerChange(req.getWorkOrder(), req.getBusinessUnit(),req.getChangeEventNum());
-        response.setOpSteps(opSteps);
+        List<GWorkOrderOperationStepsDTO> result = new ArrayList<>();
+        for (GWorkOrderOperationSteps item : opSteps) {
+            GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+            PropertyHelper.copyProperties(item, dto);
+            result.add(dto);
+        }
+        response.setOpSteps(result);
         return response;
     }
 
@@ -1469,6 +1478,111 @@ public class WorkOrderService {
         workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
         workOrder.setWhoModifiedRouting(userInfo.getLoginId());
         workOrderDAO.saveGWorkOrders(workOrder);
+        return response;
+    }
+
+    private List<GWorkOrderOperationSteps> getChangeList(List<GWorkOrderOperationSteps> opSteps, long changeEvent) {
+        List<GWorkOrderOperationSteps> res = new ArrayList<>();
+        for (GWorkOrderOperationSteps item : opSteps) {
+            if (item.getChangeEventNum() == changeEvent) {
+                res.add(item);
+            }
+        }
+        return res;
+    }
+
+    public WorkInstChangeEventResponseDTO workInstChangeEvents(ActiveWorkOrderRequestDTO req) {
+        WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
+
+        String busUnit = req.getBusinessUnit();
+        if (StringUtils.isEmpty(busUnit)) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+
+        List<GWorkOrderOperationSteps> opSteps = workOrderDAO.getAllWorkOrderOperationSteps(req.getWorkOrder(), busUnit);
+        List<GWorkOrderOperationStepsDTO> resList = new ArrayList<>();
+        if (!opSteps.isEmpty()) {
+            long maxChange = opSteps.get(opSteps.size() - 1).getChangeEventNum();
+            List<GWorkOrderOperationStepsDTO> baseSteps = new LinkedList<>();
+            // get changeEventNum 0, that is our base
+            List<GWorkOrderOperationSteps> subSteps = getChangeList(opSteps, 0);
+            for (GWorkOrderOperationSteps item : subSteps) {
+                GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+                PropertyHelper.copyProperties(item, dto);
+                baseSteps.add(dto);
+                resList.add(dto);
+            }
+            // iterate across any change events, one at a time
+            for (int i = 1; i <= maxChange; i++) {
+                subSteps = getChangeList(opSteps, i);
+                int limit = subSteps.size();
+                int ssIdx = 0;
+                GWorkOrderOperationSteps current = subSteps.get(ssIdx);
+                for (int j = 0; j < baseSteps.size(); j++) {
+                    GWorkOrderOperationStepsDTO bStep = baseSteps.get(j);
+                    if (current != null && current.getGroupId() == bStep.getGroupId()) {
+                        if ( "A".equals(current.getRStatus()) ) {
+                            // replace item
+                            GWorkOrderOperationStepsDTO replaced = new GWorkOrderOperationStepsDTO();
+                            PropertyHelper.copyProperties(bStep, replaced);
+                            replaced.setRStatus("I");
+                            replaced.setChangeEventNum(i);
+                            resList.add(replaced);
+                            GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+                            PropertyHelper.copyProperties(current, dto);
+                            dto.setAdded(true);
+                            resList.add(dto);
+                            baseSteps.set(j, dto);
+                        } else {
+                            // removed item
+                            GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+                            PropertyHelper.copyProperties(current, dto);
+                            resList.add(dto);
+                            baseSteps.remove(j);
+                            j--;
+                        }
+                        ssIdx++;
+                        if (ssIdx < limit) {
+                            current = subSteps.get(ssIdx);
+                        } else {
+                            current = null;
+                        }
+                    } else {
+                        if ( current != null && (current.getStepOrder() < bStep.getStepOrder() ||
+                                (current.getStepOrder() == bStep.getStepOrder() && current.getStepOrderSub() < bStep.getStepOrderSub()))) {
+                            GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+                            PropertyHelper.copyProperties(current, dto);
+                            dto.setAdded(true);
+                            resList.add(dto);
+                            baseSteps.add(j, dto);
+                            ssIdx++;
+                            if (ssIdx < limit) {
+                                current = subSteps.get(ssIdx);
+                            } else {
+                                current = null;
+                            }
+                        } else {
+                            GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+                            PropertyHelper.copyProperties(bStep, dto);
+                            dto.setChangeEventNum(i);
+                            resList.add(dto);
+                        }
+                    }
+                } // end of for across baseSteps
+                while (ssIdx < limit) {
+                    GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+                    PropertyHelper.copyProperties(current, dto);
+                    dto.setAdded(true);
+                    resList.add(dto);
+                    baseSteps.add(dto);
+                    ssIdx++;
+                    if (ssIdx < limit) {
+                        current = subSteps.get(ssIdx);
+                    }
+                }
+            } // end of for across changeEvents
+        }
+        response.setOpSteps(resList);
         return response;
     }
 }
