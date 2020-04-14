@@ -1,4 +1,4 @@
-// LINT_TAG F1FE087E340F2B478E616D86DA946C49F63317B333B0734021259D94A20E7D
+// LINT_TAG 176EFD5858AED7F61FA48CE6D20FF6A5FF89E9875E5E0E318757566C6678BE1C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -279,6 +279,16 @@ class CaIdentificationController extends CorrectiveActionController {
                 self.updateCaType(self);
             }
         };
+        this.sortableOptionsPopupView = {
+            "connectWith": '#CAIdentificationParentId .tipitem',
+            'ui-floating': true,
+            "stop":        () => {
+                this.popupView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                self.updateCaType(self);
+            }
+        };
 
         //Disable drag and drop when accessType is 'N' or 'V'
         if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig || this.isViewOnlyUIConfig()) {
@@ -297,15 +307,19 @@ class CaIdentificationController extends CorrectiveActionController {
             this.sortableOptionsPartView = {
                 "disabled": true
             };
+            this.sortableOptionsPopupView = {
+                "disabled": true
+            };
         }
     }
 
-    assignViewDataSources(criticalView, quantityView, standardView, partView, adminDrawerView) {
+    assignViewDataSources(criticalView, quantityView, standardView, partView, adminDrawerView, popupView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(standardView);
         this.assignUILayoutDataSources(quantityView);
         this.assignUILayoutDataSources(partView);
         this.assignUILayoutDataSources(adminDrawerView);
+        this.assignUILayoutDataSources(popupView);
     }
 
     dataModified() {
@@ -322,6 +336,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.adminDrawerView = [
 
         ];
+        this.popupView = [];
         this.criticalView = [
             {
                 "id":                      "caSummary",
@@ -1315,6 +1330,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.disableValidationIcons(this.quantityView);
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
+            this.disableValidationIcons(this.popupView);
         }
     }
 
@@ -1631,7 +1647,7 @@ class CaIdentificationController extends CorrectiveActionController {
         }
         this.loadCustomElementsData();
         setTimeout(() => {
-            this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView);
+            this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView);
         }, 500);
     }
 
@@ -1772,7 +1788,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 });
             }
         });
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.caData.message) {
             this.warningMessage = this.caData.message;
@@ -1859,6 +1875,10 @@ class CaIdentificationController extends CorrectiveActionController {
         });
 
         self.standardView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+
+        self.popupView.forEach(function (element) {
             self.isElementValid(element);
         });
 
@@ -2028,8 +2048,8 @@ class CaIdentificationController extends CorrectiveActionController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView ]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
@@ -2045,6 +2065,9 @@ class CaIdentificationController extends CorrectiveActionController {
                         if (uiLayoutObj.adminDrawerView) {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
+                        if (uiLayoutObj.popupView) {
+                            this.popupView = this.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
+                        }
                     }
                     setTimeout(() => {
                         this.cascope.$apply();
@@ -2058,8 +2081,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
 
                 this.applyMenuItemAccess();
-                this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
+                this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView);
+                let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (this.isFromCaUIConfig) {
                     // this.setScreenViewOnly();
@@ -2154,6 +2177,9 @@ class CaIdentificationController extends CorrectiveActionController {
                     return el.id != element;
                 });
                 this.partView = this.partView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.popupView = this.popupView.filter(function (el) {
                     return el.id != element;
                 });
                 this.adminDrawerView.push(elmentToMove);
@@ -2296,13 +2322,13 @@ class CaIdentificationController extends CorrectiveActionController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
     }
 
@@ -2320,8 +2346,9 @@ class CaIdentificationController extends CorrectiveActionController {
         let standardView = this.getViewWithoutDataSources(this.standardView);
         let partView = this.getViewWithoutDataSources(this.partView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let popupView = this.getViewWithoutDataSources(this.popupView);
 
-        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": adminDrawerView };
+        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": adminDrawerView, "popupView": popupView };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params = {
