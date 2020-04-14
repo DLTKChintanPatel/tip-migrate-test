@@ -1,4 +1,4 @@
-// LINT_TAG C12EAFCAA43E100E747D2E3A68757AC4E0BCCB4D1D7465018EF35351E2C2C35B
+// LINT_TAG 320E0968FE9A5862A789B28A1356C325363770D8115010CEE38B4F9841AEE78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,6 +60,7 @@ import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.WorkOrderService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -655,6 +656,29 @@ public class WorkOrderController {
             if (req != null && req.validate()) {
                 response = workOrderService.workInstAtChangeEvent(req);
             }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkInstChangeEventResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "wo/workInstChangeEvents", method = RequestMethod.PUT)
+    public WorkInstChangeEventResponseDTO workInstChangeEvents(@RequestBody ActiveWorkOrderRequestDTO req) {
+        WorkInstChangeEventResponseDTO response = null;
+        try {
+            if (req != null && StringUtils.isNotEmpty(req.getWorkOrder())) {
+                response = workOrderService.workInstChangeEvents(req);
+            } else {
+                throw new IllegalArgumentException("Work Order is required");
+            }
+        } catch (NullPointerException n) {
+            logger.error("Null Pointer Exception", n);
+            response = new WorkInstChangeEventResponseDTO();
+            response.setMessage("Null Pointer Exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new WorkInstChangeEventResponseDTO();
