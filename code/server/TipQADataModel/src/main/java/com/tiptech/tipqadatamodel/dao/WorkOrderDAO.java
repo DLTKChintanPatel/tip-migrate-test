@@ -1,4 +1,4 @@
-// LINT_TAG 1C7BE7B0352955F879FC75A907DE795E187E6383DFAD5742B9F1EAFDCB5A2AA9
+// LINT_TAG D22741535A1E7B1C4DAB3E1872B7FD5C60D434617AADB70B5F4F2A7FA773AFF4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -356,6 +356,34 @@ public class WorkOrderDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+
+    public List<GWorkOrderOperationSteps> getAllWorkOrderOperationSteps(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAllWorkOrderOperationSteps(session, workOrder, businessUnit);
+    }
+
+    public List<GWorkOrderOperationSteps> getAllWorkOrderOperationSteps(Session session, String workOrder, String businessUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GWorkOrderOperationSteps> criteria = builder.createQuery(GWorkOrderOperationSteps.class);
+        Root<GWorkOrderOperationSteps> root = criteria.from(GWorkOrderOperationSteps.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("workOrder"), workOrder));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+                builder.asc(root.get("changeEventNum")),
+                builder.asc(root.get("stepOrder")),
+                builder.asc(root.get("stepOrderSub"))
+        );
+
+        List<GWorkOrderOperationSteps> rlist = session.createQuery(criteria).getResultList();
+
+        return rlist;
     }
 
     //This method fetches the list of Work Order Operations, Step order, and Sub Step
