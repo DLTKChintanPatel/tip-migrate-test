@@ -1,4 +1,4 @@
-// LINT_TAG 96F5CBFC76252AC12D911F5898CF51A2526277A7D804E815091E8C3EC5F9EF9B
+// LINT_TAG EFC17F3D935F266D6E3C7EC892A487150EF33A76837F393A0550C1A580974F11
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1137,20 +1137,20 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         }
                 );
                 workOrderDAO.saveOrUpdateObjects(gWorkOrderOperationStepses);
-                List<GManufacturingChangeRecord> changeRecordList = getSummaryChangeEventRecord(
-                        planNumber,
-                        planRevision,
-                        businessUnitList,
-                        "O");
-                GManufacturingChangeRecord changeRecord = null;
-                if(changeRecordList != null && changeRecordList.size() > 0) {
-                    changeRecord = changeRecordList.get(0);
-                    changeRecord.setApprovalStatus("NEW");
-                    changeRecord.setDateModified(dateUtils.getCurrentDBDate());
-                    changeRecord.setWhoModified(loginId);
-                    changeRecord.setChanged("T");
-                    session.update(changeRecord);
-                }
+//                List<GManufacturingChangeRecord> changeRecordList = getSummaryChangeEventRecord(
+//                        planNumber,
+//                        planRevision,
+//                        businessUnitList,
+//                        "O");
+//                GManufacturingChangeRecord changeRecord = null;
+//                if(changeRecordList != null && changeRecordList.size() > 0) {
+//                    changeRecord = changeRecordList.get(0);
+//                    changeRecord.setApprovalStatus("NEW");
+//                    changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+//                    changeRecord.setWhoModified(loginId);
+//                    changeRecord.setChanged("T");
+//                    session.update(changeRecord);
+//                }
             }
 
 
@@ -1168,20 +1168,20 @@ public class ManufacturingPlanDAO extends BaseDAO{
                             }
                     );
                     shopFloorDAO.saveOrUpdateSpecificInstructionList(instructionList);
-                    List<GManufacturingChangeRecord> changeRecordList = getSummaryChangeEventRecord(
-                            planNumber,
-                            planRevision,
-                            businessUnitList,
-                            "S");
-                    GManufacturingChangeRecord changeRecord = null;
-                    if(changeRecordList != null && changeRecordList.size() > 0) {
-                        changeRecord = changeRecordList.get(0);
-                        changeRecord.setApprovalStatus("NEW");
-                        changeRecord.setDateModified(dateUtils.getCurrentDBDate());
-                        changeRecord.setWhoModified(loginId);
-                        changeRecord.setChanged("T");
-                        session.update(changeRecord);
-                    }
+//                    List<GManufacturingChangeRecord> changeRecordList = getSummaryChangeEventRecord(
+//                            planNumber,
+//                            planRevision,
+//                            businessUnitList,
+//                            "S");
+//                    GManufacturingChangeRecord changeRecord = null;
+//                    if(changeRecordList != null && changeRecordList.size() > 0) {
+//                        changeRecord = changeRecordList.get(0);
+//                        changeRecord.setApprovalStatus("NEW");
+//                        changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+//                        changeRecord.setWhoModified(loginId);
+//                        changeRecord.setChanged("T");
+//                        session.update(changeRecord);
+//                    }
                 }
             }
         }
@@ -1420,8 +1420,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
         SnSpecInstructions snSpecInstructionRecord = querySingle(session, SnSpecInstructions.class, conditions);
 
         if(!isNull(snSpecInstructionRecord)) {
-            snSpecInstructionRecord.setRStatus("I");
-            session.update(snSpecInstructionRecord);
+            session.delete(snSpecInstructionRecord);
+
+//            snSpecInstructionRecord.setRStatus("I");
+//            session.update(snSpecInstructionRecord);
 
             CriteriaBuilder builder = session.getCriteriaBuilder();
             CriteriaQuery<SnSpecInstructions> criteria = builder.createQuery(SnSpecInstructions.class);
