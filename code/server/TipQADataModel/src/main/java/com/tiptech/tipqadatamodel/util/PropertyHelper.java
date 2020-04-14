@@ -1,4 +1,4 @@
-// LINT_TAG 21A3E06183E4BFD6A652A57913106D2A7CAFDDD3D4CECE472DD8FCA633803617
+// LINT_TAG F316F3D60E5FE1B2235B85441DD006D52E44C4A1F8A98C37A93A980225DDCAC4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -144,7 +144,7 @@ public final class PropertyHelper {
                     String consolidatedString = consolidatedType.getSimpleName().equals("long") ? String.valueOf(consolidatedValue) : (String) consolidatedValue;
                     
                     if (org.apache.commons.lang.StringUtils.isNumeric(srcString)) {
-                        int srcInt = Integer.parseInt(srcString);
+                        int srcInt = org.apache.commons.lang.StringUtils.isNotBlank(srcString) ? Integer.parseInt(srcString) : 0;
                         int consolidatedInt;
                         
                         if (org.apache.commons.lang.StringUtils.isNumeric(consolidatedString)) {

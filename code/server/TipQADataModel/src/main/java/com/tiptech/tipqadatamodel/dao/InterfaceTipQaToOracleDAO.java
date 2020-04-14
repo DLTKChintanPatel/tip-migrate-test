@@ -1,4 +1,4 @@
-// LINT_TAG E5F785E934BC5E1D16BA979851B5D8DB3CB4607827EAB2FE8C79C0C609D1118C
+// LINT_TAG A87648C03DFC796DA4A757368F073FBDB246BA015BE594474F129802A875A305
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2125,8 +2125,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
             List<Object> queryResult = sqlQuery.list();
 
-            if (queryResult.size() > 0) {
-                BigDecimal result = (BigDecimal) queryResult.get(0);
+            if (queryResult != null && !queryResult.isEmpty()) {
+                Number result = (Number) queryResult.get(0);
                 response = result.longValue();
             }
         } catch (Exception e) {
