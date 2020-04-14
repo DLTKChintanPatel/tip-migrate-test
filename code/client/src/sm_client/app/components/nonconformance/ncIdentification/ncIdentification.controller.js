@@ -1,4 +1,4 @@
-// LINT_TAG E37CB687A7CAD323D7AFF1B950EF68611DE7864A627B08120733F3142A99FABE
+// LINT_TAG E738D7060BE5C903D9958932254F826AD52C01A86647832B7129D8C88416DB9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -536,6 +536,26 @@ class NcIdentificationController extends NonconformanceController {
                 }
             }
         };
+        this.sortableOptionsPopupView = {
+            "connectWith": '#NCIdentificationParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if ( this.receiving ) {
+                    this.popupView.map( function ( i ) {
+                        if ( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } );
+                    this.receiving = false;
+                }
+            }
+        };
 
         if (!this.userData.isWebAdmin || !this.isFromNcUIConfig) {
             this.sortableOptionsNCDrawer = {
@@ -552,6 +572,9 @@ class NcIdentificationController extends NonconformanceController {
             };
             this.sortableOptionsPartView = {
                 "disabled": true,
+            };
+            this.sortableOptionsPopupView = {
+                "disabled": true
             };
         }
     }
@@ -607,7 +630,7 @@ class NcIdentificationController extends NonconformanceController {
         this.formatDate();
         this.populateCodes(this.lookUpUIElementById);
         this.ncRecordOrig = angular.copy(this.ncRecord);
-        this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView);
+        this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView);
     }
 
     clickWarningYes() {
@@ -950,7 +973,7 @@ class NcIdentificationController extends NonconformanceController {
                 });
             }
         });
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.ncData.message) {
             this.warningMessage = this.ncData.message;
@@ -1036,6 +1059,10 @@ class NcIdentificationController extends NonconformanceController {
         });
 
         self.standardView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+
+        self.popupView.forEach(function (element) {
             self.isElementValid(element);
         });
 
@@ -2072,8 +2099,8 @@ class NcIdentificationController extends NonconformanceController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
@@ -2089,6 +2116,9 @@ class NcIdentificationController extends NonconformanceController {
                         if (uiLayoutObj.adminDrawerView) {
                             this.NCDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
                         }
+                        if (uiLayoutObj.popupView) {
+                            this.popupView = this.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
+                        }
                     }
                 } else {
                     $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.ncType.typeCode);
@@ -2096,8 +2126,8 @@ class NcIdentificationController extends NonconformanceController {
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView);
-                let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
+                this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView);
+                let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
                 this.enableDisableFields();
@@ -2200,6 +2230,9 @@ class NcIdentificationController extends NonconformanceController {
                     return el.id != element;
                 });
                 this.partView = this.partView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.popupView = this.popupView.filter(function(el) {
                     return el.id != element;
                 });
                 this.NCDrawerView.push(elmentToMove);
@@ -2433,22 +2466,23 @@ class NcIdentificationController extends NonconformanceController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType);
     }
 
-    assignViewDataSources(criticalView, quantityView, standardView, partView, NCDrawerView) {
+    assignViewDataSources(criticalView, quantityView, standardView, partView, NCDrawerView, popupView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(standardView);
         this.assignUILayoutDataSources(quantityView);
         this.assignUILayoutDataSources(partView);
         this.assignUILayoutDataSources(NCDrawerView);
+        this.assignUILayoutDataSources(popupView);
     }
 
     dataModified() {
@@ -2624,7 +2658,9 @@ class NcIdentificationController extends NonconformanceController {
         this.NCDrawerView = [
 
         ];
+        this.popupView = [
 
+        ];
         this.criticalView = [ {
             "id":                      "ncSummary",
             "elementType":             "textareaForTextSummary",
@@ -4026,8 +4062,9 @@ class NcIdentificationController extends NonconformanceController {
         let standardView = this.getViewWithoutDataSources(this.standardView);
         let partView = this.getViewWithoutDataSources(this.partView);
         let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);
+        let popupView = this.getViewWithoutDataSources(this.popupView);
 
-        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView };
+        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView, "popupView": popupView };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params = {

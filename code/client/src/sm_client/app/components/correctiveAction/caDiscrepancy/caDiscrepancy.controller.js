@@ -1,4 +1,4 @@
-// LINT_TAG E7A134B3F8BB7C2AC99E935B71AD783EF38BA27B03A42A3B95C477CCA93052A0
+// LINT_TAG 1FA693C263DFD19BFFFF74116485AE9B283BA491B94615D0DB91D64B86485D03
 
 'use strict';
 import $log from 'hlog';
@@ -170,6 +170,16 @@ class caDiscrepancyController extends CorrectiveActionController {
                 self.updateCaType(self);
             }
         };
+        this.sortableOptionsPopupView = {
+            "connectWith": '#NCDispositionId .tipitem',
+            'ui-floating': true,
+            "stop":        () => {
+                this.popupView.map( function ( i ) {
+                    return i.id;
+                } ).join( ', ' );
+                self.updateCaType(self);
+            }
+        };
 
         this.sortableOptionsResponseActionView = {
             "disabled": true
@@ -180,13 +190,15 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.sortableOptionsRiskAssessmentView = {
             "disabled": true
         };
-
         //Disable drag and drop when accessType is 'N' or 'V'
         if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig || this.isViewOnlyUIConfig()) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
             this.sortableOptionsGeneralView = {
+                "disabled": true
+            };
+            this.sortableOptionsPopupView = {
                 "disabled": true
             };
         }
@@ -269,12 +281,13 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.setupAttachBars( this.closureAttachmentSettings );
     }
 
-    assingViewDataSources ( generalView, responseActionView, containmentActionView, riskAssessmentView, adminDrawerView ) {
+    assingViewDataSources ( generalView, responseActionView, containmentActionView, riskAssessmentView, adminDrawerView, popupView ) {
         this.assignUILayoutDataSources( generalView );
         this.assignUILayoutDataSources( responseActionView );
         this.assignUILayoutDataSources( containmentActionView );
         this.assignUILayoutDataSources( riskAssessmentView );
         this.assignUILayoutDataSources( adminDrawerView );
+        this.assignUILayoutDataSources( popupView );
     }
 
     dataModified () {
@@ -287,6 +300,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     defaultUiFields () {
         this.adminDrawerView = [];
+        this.popupView = [];
         this.generalView = [
             {
                 "id":                      "caLetter",
@@ -680,6 +694,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.disableValidationIcons(this.responseActionView);
             this.disableValidationIcons(this.containmentActionView);
             this.disableValidationIcons(this.riskAssessmentView);
+            this.disableValidationIcons(this.popupView);
         }
     }
 
@@ -789,6 +804,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                     return el.id != element;
                 });
                 this.riskAssessmentView = this.riskAssessmentView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.popupView = this.popupView.filter(function (el) {
                     return el.id != element;
                 });
                 this.adminDrawerView.push(elmentToMove);
@@ -1186,7 +1204,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
         this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
         this.loadMemoTextForLetter( this.caLineItem );
-        this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView );
+        this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
     }
 
     updateViewsSave () {
@@ -1204,7 +1222,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
         this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
-        this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView );
+        this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
     }
 
     updateMemosTextForLetter () {
@@ -1459,7 +1477,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 });
             }
         });
-        let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -1638,6 +1656,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             self.riskAssessmentView.forEach(function (element) {
                 self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].caLetter);
             });
+            self.popupView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].caLetter);
+            });
             if (!self.validData) {
                 //TODO - Navigate to letter where error is occurred
                 // self.loadCustomElementsData(self.caLineItem.caLetter);
@@ -1737,8 +1758,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.responseActionView, uiLayoutObj.containmentActionView, uiLayoutObj.riskAssessmentView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.responseActionView, uiLayoutObj.containmentActionView, uiLayoutObj.riskAssessmentView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView ]);
                         if (uiLayoutObj.generalView) {
                             this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                         }
@@ -1754,6 +1775,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                         if (uiLayoutObj.adminDrawerView) {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
+                        if (uiLayoutObj.popupView) {
+                            this.popupView = this.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
+                        }
                     }
                 } else {
                     this.defaultUiFields();
@@ -1764,8 +1788,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 }
 
                 this.applyMenuItemAccess();
-                this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ];
+                this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
+                let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (this.isFromCaUIConfig) {
                     // this.setScreenViewOnly();
@@ -1835,13 +1859,13 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
     }
 
@@ -1859,8 +1883,9 @@ class caDiscrepancyController extends CorrectiveActionController {
         let containmentActionView = this.getViewWithoutDataSources(this.containmentActionView);
         let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let popupView = this.getViewWithoutDataSources(this.popupView);
 
-        let uiLayout = { "generalView": generalView, "responseActionView": responseActionView, "containmentActionView": containmentActionView, "riskAssessmentView": riskAssessmentView, "adminDrawerView": adminDrawerView };
+        let uiLayout = { "generalView": generalView, "responseActionView": responseActionView, "containmentActionView": containmentActionView, "riskAssessmentView": riskAssessmentView, "adminDrawerView": adminDrawerView, "popupView": popupView };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params = {

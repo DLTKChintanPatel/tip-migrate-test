@@ -1,4 +1,4 @@
-// LINT_TAG 5D8EC7756832D4B15131DBC5DD1EA2B915738DF27A7DCD07789D8B21F80C80A0
+// LINT_TAG FFE3081F4E82BBD493FF4D71A5BE253701082961BB05F9FAE7D8EEFE50FFBE6D
 import * as dx from 'DevExpress';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -111,7 +111,12 @@ class CorrectiveActionController extends ComponentController {
                             for (let i = 0; i < data.elements.length; i++) {
                                 data.elements[i].isCustomElement = true;
                                 this.prepareElementToDisplay(data.elements[i]);
-                                this.adminDrawerView.push(data.elements[i]);
+                                if (data.elements[i].carryForwardData) {
+                                    this.popupView = this.popupView ? this.popupView : [];
+                                    this.popupView.push(data.elements[i]);
+                                } else {
+                                    this.adminDrawerView.push(data.elements[i]);
+                                }
                                 this.customDataDivArray.push(data.elements[i].id);
                             }
                         }
@@ -1172,6 +1177,7 @@ class CorrectiveActionController extends ComponentController {
     /**Call this function for each custom element */
     prepareElementToDisplay( elementToView ) {
         elementToView.id = elementToView.elementId;
+        elementToView.carryForwardData = elementToView.carryForwardData == "T" ? true : false;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         if (this.isFromCaUIConfig) {
             elementToView.isRequiredIconVisible = true;
@@ -2186,6 +2192,7 @@ class CorrectiveActionController extends ComponentController {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
+                    data.carryForwardData = this.lookUpUIElementById[key].carryForwardData ? "T" : "F";
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
                     switch ( this.lookUpUIElementById[key].elementType ) {
                         case 'input':
