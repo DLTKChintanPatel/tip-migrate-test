@@ -1,4 +1,4 @@
-// LINT_TAG E9A2D9B81BC571A9FB4F2D3D65E3CC805EB171A9C3D20254C14098F2056C4409
+// LINT_TAG 3A70495CDAACF94CCAF5BC5C157EFC22B286F11F048650B12D5D74DCF6A35E99
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4874,6 +4874,10 @@ class DataService {
 
     getWorkInstructionList(params) {
         return this.doPut('getWorkInstructionList', params);
+    }
+
+    getWorkInstructionChangeEvents(params) {
+        return this.doPut('wo/workInstChangeEvents', params);
     }
 
     deletespecificinstructiondata(params) {
