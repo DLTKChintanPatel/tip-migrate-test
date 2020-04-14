@@ -8274,6 +8274,7 @@ INSP_FIRST_ARTICLE = F - First Article
 INSP_LOT_BY_LOT = L - Lot by Lot
 INSP_PERIODIC = P - Periodic
 INSP_ENGINEERING = E - Engineering
+INSP_REWORK = R - Rework
 AMN_ALWAYS = A - Always
 AMN_MESSAGE = M - Message
 AMN_NO = N - No
