@@ -2125,8 +2125,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
             List<Object> queryResult = sqlQuery.list();
 
-            if (queryResult.size() > 0) {
-                BigDecimal result = (BigDecimal) queryResult.get(0);
+            if (queryResult != null && !queryResult.isEmpty()) {
+                Number result = (Number) queryResult.get(0);
                 response = result.longValue();
             }
         } catch (Exception e) {
