@@ -1,4 +1,4 @@
-// LINT_TAG 1FF3302E266D4EAFBDFA5D3B78FA6FF33CE3508E4FDA2C825029107C501B82A0
+// LINT_TAG 4DE9F5DD5185D788D649E4FDEE4669276FD7A26F6BF71420B26416B2DA3003FF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1711,12 +1711,12 @@ class ncDispositionController extends NonconformanceController {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
-                    for (let i = 0; i < this.ncTypeListGridData.length; i++) {
-                        if (this.ncTypeListGridData[i].typeCode == this.ncRecord.ncType) {
-                            this.ncTypeListGridData.splice(i, 1);
-                            break;
-                        }
-                    }
+                    // for (let i = 0; i < this.ncTypeListGridData.length; i++) {
+                    //     if (this.ncTypeListGridData[i].typeCode == this.ncRecord.ncType) {
+                    //         this.ncTypeListGridData.splice(i, 1);
+                    //         break;
+                    //     }
+                    // }
                     angular.element( '#NcTypeList' ).modal( 'show' );
                 }
             } );
