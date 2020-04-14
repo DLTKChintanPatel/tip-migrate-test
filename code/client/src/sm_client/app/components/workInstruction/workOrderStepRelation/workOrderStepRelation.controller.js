@@ -1,4 +1,4 @@
-// LINT_TAG 42D79BEAE00392A2A9CFE0426B5B701DBD79BAC1FBE98CD2E2252C822FB61A4F
+// LINT_TAG DFA5E0CCC7B7D19F869FF74002204847E64EE039FB54239748CF4D0B4A55FB49
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -422,8 +422,10 @@ class WOOpStepRelController extends WorkInstructionController {
             if (data.operationCode) {
                 var duplicate = 0;
                 for (var i = 0; i < this.opStepListGridData.length; i++) {
-                    if ((this.opStepListGridData[i].stepOrder == data.stepOrder) &&
-                    (this.opStepListGridData[i].stepOrderSub == data.stepOrderSub)) {
+                    if (
+                        (this.opStepListGridData[i].stepOrder == data.stepOrder) &&
+                        (this.opStepListGridData[i].stepOrderSub == data.stepOrderSub) &&
+                        (this.opStepListGridData[i].changeEventNum == data.stepOrderSub.changeEventNum)) {
                         duplicate++;
                     }
                 }
@@ -443,12 +445,10 @@ class WOOpStepRelController extends WorkInstructionController {
             angular.element('#generalRoutingOpWarningModal').modal('show');
         }
 
-        if (data.opControlInspection == "T" && data.launchExternalType != "I") {
-            if (data.opControlInspection == "T" && data.launchExternalType != "S") {
-                response = false;
-                this.warningMessage = this.vari[0].OPERATION_CODE_INSPECTION;
-                angular.element('#generalRoutingOpWarningModal').modal('show');
-            }
+        if (data.opControlInspection == "T" && data.launchExternalType != "I" && data.launchExternalType != "S") {
+            response = false;
+            this.warningMessage = this.vari[0].OPERATION_CODE_INSPECTION;
+            angular.element('#generalRoutingOpWarningModal').modal('show');
         }
 
         if (data.opControlInspection != "T" && data.launchExternalType != "N") {

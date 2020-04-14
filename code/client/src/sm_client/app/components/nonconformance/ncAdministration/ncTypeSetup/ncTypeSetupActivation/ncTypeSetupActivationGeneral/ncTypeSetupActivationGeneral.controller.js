@@ -1,10 +1,10 @@
-// LINT_TAG FF4E98B6BCDEE90B53419EED9C35B20271789904892FB3ABB4A32694B243AA74
+// LINT_TAG 604006745805EA1FCA0ECA8B7FA7B99AE84EEC6B81252F8AE3050FDA2A6E0DF5
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
 
 class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
-    constructor(ncTypeSetupActivationGeneralService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+    constructor(ncTypeSetupActivationGeneralService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
         super('ncTypeSetupActivationGeneral', dataService, nctypesetupdomain, ncTypeSetupActivationGeneralService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -15,20 +15,20 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.vari = this.dataService.returnLanguage();
         this.prcOptions = [ {
             "id":   'P',
-            "name": this.vari[0].PRODUCTION 
+            "name": this.vari[0].PRODUCTION
         }, {
             "id":   'R',
-            "name": this.vari[0].RECEIVING 
+            "name": this.vari[0].RECEIVING
         }, {
             "id":   'C',
             "name": this.vari[0].COMPLAINT
         } ];
         this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE 
+            "name": this.vari[0].NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE 
+            "name": this.vari[0].NMP_MESSAGE
         }, {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
@@ -36,10 +36,12 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.findFormField = "";
         this.manageScreenAccess();
         this.$stateParams = $stateParams;
-        this.warningOkAction = () => { angular.element('#generalActivationWarningMess').modal('hide'); };
+        this.warningOkAction = () => {
+            angular.element('#generalActivationWarningMess').modal('hide');
+        };
 
         let self = this;
-        
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -57,41 +59,41 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         } );
         //this.setDefaults();
         this.loadData();
-        if(this.$stateParams.focus) {
+        if (this.$stateParams.focus) {
             $('#' + this.$stateParams.focus).focus();
         }
     }
 
-    loadData(){
-        if(this.domain.ncType){
+    loadData() {
+        if (this.domain.ncType) {
             this.revDate = this.dateToFrmtDate(this.domain.ncType.revDate);
         }
     }
 
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isNcTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isNcTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
     }
 
-    typeSrClassEdit(val){
+    typeSrClassEdit(val) {
         this.domain.setEditedNcType('typeSrClass', val);
-        if(val != 'P'){
+        if (val != 'P') {
             this.domain.setNcTypeAndEditedType('appliesToIp', 'F');
         }
-        if(val != 'R'){
+        if (val != 'R') {
             this.domain.setNcTypeAndEditedType('appliesToRi', 'F');
         }
     }
-    activateSprEdit(val){
+    activateSprEdit(val) {
         this.domain.setEditedNcType('activateSpr', val);
-        if(val == 'F'){
-            this.domain.setNcTypeAndEditedType('dfltSupvr','');
-            this.domain.setNcTypeAndEditedType('dfltSupvrCc','');
-            this.domain.setNcTypeAndEditedType('autoAssignAuthorSpr','F');
-            this.domain.setNcTypeAndEditedType('autoAssignBuyerSpr','F');
-            this.domain.setNcTypeAndEditedType('autoAssignPlannerSpr','F');
+        if (val == 'F') {
+            this.domain.setNcTypeAndEditedType('dfltSupvr', '');
+            this.domain.setNcTypeAndEditedType('dfltSupvrCc', '');
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorSpr', 'F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerSpr', 'F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerSpr', 'F');
             //Update code usage tab
             this.domain.ncType.fillDefSpr = 'F';
             this.domain.ncType.fillDefLocSpr = 'F';
@@ -100,29 +102,29 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.ncType.fillPcSpr = 'F';
         }
     }
-    activateNcaEdit(val){
-        this.domain.setEditedNcType('activateNca',val);
-        if(val == 'F'){
+    activateNcaEdit(val) {
+        this.domain.setEditedNcType('activateNca', val);
+        if (val == 'F') {
             this.domain.setNcTypeAndEditedType('moveCcaToCls', 'F');
             //variables outside controller
-            this.domain.setNcTypeAndEditedType('dfltGrpWca','');
-            this.domain.setNcTypeAndEditedType('dfltGrpWcaCc','');
-            this.domain.setNcTypeAndEditedType('autoAssignAuthorWca','F');
-            this.domain.setNcTypeAndEditedType('autoAssignBuyerWca','F');
-            this.domain.setNcTypeAndEditedType('autoAssignPlannerWca','F');
+            this.domain.setNcTypeAndEditedType('dfltGrpWca', '');
+            this.domain.setNcTypeAndEditedType('dfltGrpWcaCc', '');
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorWca', 'F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerWca', 'F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerWca', 'F');
             //Update code usage tab
             this.domain.ncType.fillCcWca = 'F';
             this.domain.ncType.fillCaWca = 'F';
         }
     }
-    activatePreEdit(val){
+    activatePreEdit(val) {
         this.domain.setEditedNcType('activatePre', val);
-        if(val == 'F'){
-            this.domain.setNcTypeAndEditedType('dfltApprGrpWpd','');
-            this.domain.setNcTypeAndEditedType('dfltApprGrpWpdCc','');
-            this.domain.setNcTypeAndEditedType('autoAssignAuthorWpd','F');
-            this.domain.setNcTypeAndEditedType('autoAssignBuyerWpd','F');
-            this.domain.setNcTypeAndEditedType('autoAssignPlannerWpd','F');
+        if (val == 'F') {
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWpd', '');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWpdCc', '');
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorWpd', 'F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerWpd', 'F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerWpd', 'F');
             //Update code usage tab
             this.domain.ncType.fillDefWpd = 'F';
             this.domain.ncType.fillDefLocWpd = 'F';
@@ -131,43 +133,41 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.ncType.fillPcWpd = 'F';
         }
     }
-    activateDisEdit(val){
+    activateDisEdit(val) {
         this.domain.setEditedNcType('activateDis', val);
-        if(val == 'T'){
+        if (val == 'T') {
             this.domain.setNcTypeAndEditedType('allowConfigUpdateNew', 'F');
         }
-        if(val == 'F'){
-            this.domain.setNcTypeAndEditedType('dfltApprGrpWd','');
-            this.domain.setNcTypeAndEditedType('dfltApprGrpWdCc','');
-            this.domain.setNcTypeAndEditedType('autoAssignAuthorWd','F');
-            this.domain.setNcTypeAndEditedType('autoAssignBuyerWd','F');
-            this.domain.setNcTypeAndEditedType('autoAssignPlannerWd','F');
-            this.domain.setNcTypeAndEditedType('allowConfigUpdateWd','F');
+        if (val == 'F') {
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWd', '');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWdCc', '');
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorWd', 'F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerWd', 'F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerWd', 'F');
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWd', 'F');
             //Update code usage tab
             this.domain.ncType.fillCcWd = 'F';
             this.domain.ncType.fillDisWd = 'F';
         }
-        
     }
-    activateAppEdit(val){
+    activateAppEdit(val) {
         this.domain.setEditedNcType('activateApp', val);
-        if(val == 'F'){
-            this.domain.setNcTypeAndEditedType('autoAssignAuthorWa','F');
-            this.domain.setNcTypeAndEditedType('autoAssignBuyerWa','F');
-            this.domain.setNcTypeAndEditedType('autoAssignPlannerWa','F');
+        if (val == 'F') {
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorWa', 'F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerWa', 'F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerWa', 'F');
         }
     }
-    
-    
-    activateClsEdit(val){
+
+    activateClsEdit(val) {
         this.domain.setEditedNcType('activateCls', this.domain.ncType.activateCls);
-        if(val == 'F'){
-            this.domain.setNcTypeAndEditedType('dfltApprGrpWcl','');
-            this.domain.setNcTypeAndEditedType('dfltApprGrpWclCc','');
-            this.domain.setNcTypeAndEditedType('autoAssignAuthorWcl','F');
-            this.domain.setNcTypeAndEditedType('autoAssignBuyerWcl','F');
-            this.domain.setNcTypeAndEditedType('autoAssignPlannerWcl','F');
-            this.domain.setNcTypeAndEditedType('autoAssignTaskplanWcl','F');
+        if (val == 'F') {
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWcl', '');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWclCc', '');
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorWcl', 'F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerWcl', 'F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerWcl', 'F');
+            this.domain.setNcTypeAndEditedType('autoAssignTaskplanWcl', 'F');
 
             this.domain.setNcTypeAndEditedType('allowConfigUpdateWcl', 'F');
 
@@ -175,53 +175,54 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.autoAssignTaskplanWclEdit();
         }
     }
-    
 
-    allowMultipleWorkOrdersEdit(val){
+    allowMultipleWorkOrdersEdit(val) {
         this.domain.setEditedNcType('allowMultipleWorkOrders', val);//needed to set message
-        if(val == 'T'){ //set receiver checkboxes to false
+        if (val == 'T') { //set receiver checkboxes to false
             this.domain.setNcTypeAndEditedType('allowMultipleReceivers', 'F');
             this.domain.setNcTypeAndEditedType('adjustNcQtyToRiQty', 'F');
             this.domain.setNcTypeAndEditedType('autoAllocateRiSnTrace', 'F');
-        }else{ //set work order checkboxes to 'F'
+        } else { //set work order checkboxes to 'F'
             this.domain.setNcTypeAndEditedType('adjustNcQtyToWoQty', 'F');
             this.domain.setNcTypeAndEditedType('autoAllocateWoSn', 'F');
         }
     }
 
-    allowMultipleReceiversEdit(val){
+    allowMultipleReceiversEdit(val) {
         this.domain.setEditedNcType('allowMultipleReceivers', val);
-        if(val == 'T'){ //set work order checkboxes to 'F'
+        if (val == 'T') { //set work order checkboxes to 'F'
             this.domain.setNcTypeAndEditedType('allowMultipleWorkOrders', 'F');
             this.domain.setNcTypeAndEditedType('adjustNcQtyToWoQty', 'F');
             this.domain.setNcTypeAndEditedType('autoAllocateWoSn', 'F');
-        }else{ //set receiver checkboxes to 'F'
+        } else { //set receiver checkboxes to 'F'
             this.domain.setNcTypeAndEditedType('adjustNcQtyToRiQty', 'F');
             this.domain.setNcTypeAndEditedType('autoAllocateRiSnTrace', 'F');
         }
     }
 
-    applyTaskPlanToEntireNcEdit(val){
+    applyTaskPlanToEntireNcEdit(val) {
         this.domain.setEditedNcType('applyTaskPlanToEntireNc', val);
-        if(val == 'T'){
+        if (val == 'T') {
             this.domain.setNcTypeAndEditedType('consolidateTaskPlan', 'F');
         }
     }
 
-    consolidateTaskPlanEdit(val){
+    consolidateTaskPlanEdit(val) {
         this.domain.setEditedNcType('consolidateTaskPlan', val);
-        if(val == 'T'){
+        if (val == 'T') {
             this.domain.setNcTypeAndEditedType('applyTaskPlanToEntireNc', 'F');
         }
     }
 
     ncTypeBlur () {
-        for(let row of this.domain.ncTypeListGridData) {
-            if(row.typeCode === this.domain.ncType.typeCode) {
+        for (let row of this.domain.ncTypeListGridData) {
+            if (row.typeCode === this.domain.ncType.typeCode) {
                 this.warningMessage = this.vari[0].NC_TYPE_EXIST;
                 this.warningOkAction = () => {
                     angular.element('#generalActivationWarningMess').modal('hide');
-                    setTimeout(() => { $('#ncTypeFld').focus(); }, 500);
+                    setTimeout(() => {
+                        $('#ncTypeFld').focus();
+                    }, 500);
                     this.domain.ncType.typeCode = "";
                 };
                 angular.element('#generalActivationWarningMess').modal('show');
@@ -231,7 +232,9 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
 
     preventWarningMessageClickOk () {
         let action = this.warningOkAction;
-        this.warningOkAction = () => { angular.element('#generalActivationWarningMess').modal('hide'); };
+        this.warningOkAction = () => {
+            angular.element('#generalActivationWarningMess').modal('hide');
+        };
         action();
     }
 
@@ -261,7 +264,6 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         }
         return doLogout;
     }
-    
 }
 
 export default ncTypeSetupActivationGeneralController;
