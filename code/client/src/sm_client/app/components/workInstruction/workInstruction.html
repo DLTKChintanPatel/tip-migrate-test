@@ -87,11 +87,12 @@
                         vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.changeEvent()">
                         {{vm.vari[0].CHANGE_EVENT}}
                     </button>
-                    <!-- <button class="btn btn-primary" ng-disabled="vm.cancelEventEnabled()"
+                    <button class="btn btn-md btn-primary ng-binding" ng-disabled="vm.cancelChangeEventEnabled()"
                         ng-if="vm.domain.workInstructions.queryType != 'routing' && (vm.domain.workInstructions.selectedWo &&
-                        vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.cancelEvent()">
-                        {{vm.vari[0].CANCEL}}
-                    </button> -->
+                        vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.cancelChangeEvent()"
+                        ng-attr-title="{{vm.vari[0].CANCEL_CHANGE_EVENT}}">
+                        {{vm.vari[0].CANCEL_CHANGE_EVENT}}
+                    </button>
                     <button class="btn btn-primary" ng-disabled="vm.changeReportEnabled()" ng-click="vm.changeReport()"
                         ng-if="vm.domain.workInstructions.queryType != 'routing' && (vm.domain.workInstructions.selectedWo &&
                         vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.changeEvent()">

@@ -1,4 +1,4 @@
-// LINT_TAG 45123C2D3E7611A06C1A0CE48A8CD19A8BAD0ADB0A529910B0F8D531D97690F8
+// LINT_TAG 672C626033E49B4E319435018D0512516089D35710315727E40E2C5148EDB2DB
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -483,6 +483,50 @@ class WorkInstructionController extends ComponentController {
                     this.initChangeEvent();
                 }
             });
+    }
+
+    cancelChangeEventEnabled() {
+        let disabled = true;
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
+            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW")) {
+            disabled = false;
+        }
+        return disabled;
+    }
+
+    cancelChangeEvent () {
+        let message = this.getVariMessage('DO_YOU_WISH_TO_CANCEL_CHANGE_EVENT');
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let params = {
+                    "planItem":     "WORK ORDER",
+                    "itemValue":    this.domain.workInstructions.selectedWo.workOrder,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.dataService.cancelChangeEvent(params).then(result => result.data).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let fields = [];
+                        for (let field in data.workOrder) {
+                            fields.push(field);
+                        }
+                        for (let field of fields) {
+                            if (data.workOrder[field] === null) {
+                                delete data.workOrder[field];
+                            }
+                        }
+                        angular.merge(this.domain.workInstructions.selectedWo, data.workOrder);
+                        this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
+                        this.getWoStepRelation(this.domain.workInstructions.selectedWo);
+                        this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
+                        this.setHeader();
+                        this.domain.screenIsViewOnly = false;
+                        this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+                    }
+                });
+            }
+        });
     }
 
     initChangeEvent() {

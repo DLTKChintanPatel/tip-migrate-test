@@ -1,4 +1,4 @@
-// LINT_TAG 3A70495CDAACF94CCAF5BC5C157EFC22B286F11F048650B12D5D74DCF6A35E99
+// LINT_TAG 4EFEF3AAB8BDC72ABFF5467FA578AABA532033402373B0C8C57A56DCF4DA527D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8098,6 +8098,10 @@ class DataService {
 
     cancelPlanApproval(params) {
         return this.doPut("gd/cancelPlanApproval", params);
+    }
+
+    cancelChangeEvent(params) {
+        return this.doPut("gd/cancelChangeEvent", params);
     }
 
     sortPlanApprovals(params) {

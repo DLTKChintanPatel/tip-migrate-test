@@ -1,4 +1,4 @@
-// LINT_TAG 18B1E2DCC9C2EC5D87275DCB9DC895692A772A3758CFBC774BDDD36C1E848EC2
+// LINT_TAG 49EDA9B9A60B4A35EC57A1C4EED5F1035178B9806329A081A8B2092F7151241
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -464,7 +464,7 @@ class QueryBuilderController extends ComponentController {
                     }
                     // default?
                     if ( item2.qOpGroupName.startsWith("text") ) {
-                        if (item2.displayKey == "WHICH_IS_NOT_BLANK") {
+                        if (item2.displayKey == "TEXT_WHICH_CONTAINS") {
                             this.ogDefaults[item2.qOpGroupName] = item2.id;
                         }
                     } else if ( item2.qOpGroupName.startsWith("date")) {

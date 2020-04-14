@@ -1,3 +1,4 @@
+// LINT_TAG BF7B4870B449E2D7FF56E472D20A967FB0BC8384983534DCF58F8BEECA9369FD
 class woPriorityService {
     constructor (dataService) {
         this.dataService = dataService;
@@ -12,5 +13,5 @@ class woPriorityService {
     }
 }
 
-woPriorityService.factory.$inject = ['dataService'];
+woPriorityService.factory.$inject = [ 'dataService' ];
 export default woPriorityService;
