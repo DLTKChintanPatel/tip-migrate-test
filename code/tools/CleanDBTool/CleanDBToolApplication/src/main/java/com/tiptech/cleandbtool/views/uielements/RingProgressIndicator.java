@@ -1,3 +1,4 @@
+// LINT_TAG DE262F6DBC5786283770356B2F53A280D2522D9F5BA9BFC9ED9ED1D4846097B2
 package com.tiptech.cleandbtool.views.uielements;
 
 import java.util.ArrayList;

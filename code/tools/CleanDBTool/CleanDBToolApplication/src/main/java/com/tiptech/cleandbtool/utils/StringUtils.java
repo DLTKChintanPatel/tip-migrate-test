@@ -1,3 +1,4 @@
+// LINT_TAG AF7CA46FF3118733BBDC96D669EEECA1142BB10E448575F1F35F5CFE98E1EAE6
 package com.tiptech.cleandbtool.utils;
 
 public class StringUtils {

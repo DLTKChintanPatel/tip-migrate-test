@@ -1,9 +1,9 @@
+// LINT_TAG 374C192C018392686A62BAA00FB54CA1EBC3222433C204794E999C2F879837A
 package com.tiptech.cleandbtool.controllers;
 
 import com.jfoenix.controls.JFXTextArea;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.stage.Stage;
 
 import java.net.URL;
 import java.util.ResourceBundle;

@@ -1,4 +1,4 @@
-// LINT_TAG EAC1C7A23E82E1FB905185E70F40B76C85CFF20547596DF4DF4B5701F63A7957
+// LINT_TAG B93672DB90A9F3FD0F2C4368CE171952660C5B3BC6A14E86FCE37A1AC447AC3A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,12 +9,17 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.PopupMigrationDAO;
+import com.tiptech.tipqadatamodel.domain.CaCustomData;
+import com.tiptech.tipqadatamodel.domain.CaGenericPop1;
+import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.GDllForms;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.PopupMigrationStatus;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -56,19 +61,17 @@ public class PopupMigrationService {
     
     @Autowired
     private DateUtils dateUtils;
-    
-    public BaseDTO migrateNcPopup21(PopupMigrationRequestDTO request) throws Exception {
+
+    private SuccessDTO migrateNcPopup(PopupMigrationRequestDTO request, long popupId, String module) throws Exception {
         SuccessDTO response = new SuccessDTO();
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-        long popupId = 21;
-        String module = "NC";
         try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
             StringBuilder sb = new StringBuilder("Popup in One or more Nc Type can not be migrated because Custom Element records are already exist in database.");
-            Map<String, String> unmigratableNcType = new HashMap<>();
-            Map<String, String> migratableNcType = new HashMap<>();
+            Map<String, String> unmigratableType = new HashMap<>();
+            Map<String, String> migratableType = new HashMap<>();
             List<String> alreadyMigratedBusinessUnits = null;
             //Get all POPUP with PID 21 for all business units
             List<GDllForms> popupsByBusinessUnits = popupMigrationDao.getPopUpById(popupId, session);
@@ -84,102 +87,92 @@ public class PopupMigrationService {
             List<NcTypeHist> ncTypeByRevision =  popupMigrationDao.getNcTypeByPopupId(popupId, session);
             //Group by Nc Type by business units
             Map<String, List<NcTypeHist>> ncTypeByBusinessUnit = ncTypeByRevision.stream().collect(Collectors.groupingBy(NcTypeHist::getBusinessUnit));
-                            
+
             List<PopupMigrationStatus> migrationStatus = popupMigrationDao.getStatusByPopupId(popupId, module, businessUnits, session);
             if(migrationStatus != null) {
-                 alreadyMigratedBusinessUnits = migrationStatus.stream().map(PopupMigrationStatus::getBusinessUnit).collect(Collectors.toList());
+                alreadyMigratedBusinessUnits = migrationStatus.stream().map(PopupMigrationStatus::getBusinessUnit).collect(Collectors.toList());
             }
             if(alreadyMigratedBusinessUnits == null || alreadyMigratedBusinessUnits.isEmpty()) {
                 //Process the migration for each business unit
                 for(String businessUnit: businessUnits) {
                     Map<String, Long> elementIdByPopupField = new HashMap<>();
                     //For each business unit create G_UI_ELEMENTS record
-                    List<GUiElements> uiElements = generateUiElementRecordsForNcPopUp21(businessUnit, dateNow, session, elementIdByPopupField);    
-                    List<NcTypeHist> ncTypeListByRevision = ncTypeByBusinessUnit.get(businessUnit); 
-                    if(ncTypeListByRevision != null && !ncTypeListByRevision.isEmpty()) {   
+                    List<GUiElements> uiElements = new ArrayList<>();
+                    if(popupId == 21) {
+                        uiElements = generateUiElementRecordsForNcPopUp21(businessUnit, dateNow, session, elementIdByPopupField);
+                    } else if(popupId == 32) {
+                        uiElements = generateUiElementRecordsForNcPopUp32(businessUnit, dateNow, session, elementIdByPopupField);
+                    }
+                    List<NcTypeHist> ncTypeListByRevision = ncTypeByBusinessUnit.get(businessUnit);
+                    if(ncTypeListByRevision != null && !ncTypeListByRevision.isEmpty()) {
                         for(NcTypeHist ncType : ncTypeListByRevision) {
-                            if(migratableNcType.get(ncType.getTypeCode()+ncType.getBusinessUnit()) == null && unmigratableNcType.get(ncType.getTypeCode()+ncType.getBusinessUnit()) == null) {
+                            if(migratableType.get(ncType.getTypeCode()+ncType.getBusinessUnit()) == null && unmigratableType.get(ncType.getTypeCode()+ncType.getBusinessUnit()) == null) {
                                 //Get all G_UI_CUSTOM_RECORDS for all revision of Nc Type.
                                 List<GUiCustomRecords> customRecords = popupMigrationDao.getGUiCustomRecordsByModulePk(ncType.getNcTypePk(), session);
                                 if(customRecords.isEmpty()) {
-                                    migratableNcType.put(ncType.getTypeCode()+ncType.getBusinessUnit(), ncType.getTypeCode());
+                                    migratableType.put(ncType.getTypeCode()+ncType.getBusinessUnit(), ncType.getTypeCode());
                                 } else {
-                                    unmigratableNcType.put(ncType.getTypeCode()+ncType.getBusinessUnit(), ncType.getTypeCode());
+                                    unmigratableType.put(ncType.getTypeCode()+ncType.getBusinessUnit(), ncType.getTypeCode());
                                 }
                             }
                         }
-                        if(unmigratableNcType.isEmpty() && !migratableNcType.isEmpty()) {
+                        if(unmigratableType.isEmpty() && !migratableType.isEmpty()) {
                             //Popup in this Nc Type can be migrated
                             String prevNcType = null;
-                            long prevRevision = 1; 
+                            long prevRevision = 1;
                             for(NcTypeHist ncTypeHist : ncTypeListByRevision) {
                                 if(!ncTypeHist.getTypeCode().equals(prevNcType)) {
                                     prevNcType = ncTypeHist.getTypeCode();
-                                    prevRevision = 1; 
+                                    prevRevision = 1;
                                 }
                                 //Create G_UI_CUSTOM_RECORDS record
                                 GUiCustomRecords record = new GUiCustomRecords(prevRevision++, "system", dateNow, "A", module, ncTypeHist.getNcTypePk(), ncTypeHist.getTypeRev(), "T");
                                 customElementDao.createOrUpdateCustomRecord(session, record);
                                 //Insert G_UI_RECORDS_TO_ELEMENTS
                                 for(GUiElements uiElement : uiElements) {
-                                    if(ncTypeHist.getTypeDisPopup() != null && ncTypeHist.getTypeDisPopup() == 21) {
+                                    if(ncTypeHist.getTypeIdnPopup() != null && ncTypeHist.getTypeIdnPopup() == popupId) {
+                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncIdentification");
+                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                    }
+                                    if(ncTypeHist.getTypePrePopup() != null && ncTypeHist.getTypePrePopup() == popupId) {
+                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncDiscrepancy");
+                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                    }
+                                    if(ncTypeHist.getTypeCaPopup() != null && ncTypeHist.getTypeCaPopup() == popupId) {
+                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncCauseCorrectiveAction");
+                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                    }
+                                    if(ncTypeHist.getTypeDisPopup() != null && ncTypeHist.getTypeDisPopup() == popupId) {
                                         GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncDisposition");
                                         customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                     }
-                                    if(ncTypeHist.getTypeClsPopup() != null && ncTypeHist.getTypeClsPopup() == 21){
+                                    if(ncTypeHist.getTypeClsPopup() != null && ncTypeHist.getTypeClsPopup() == popupId){
                                         GUiRecordsToElements operationToCustomRecordRelation2 = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltClsPop(), "ncClosure");
                                         customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation2);
                                     }
                                 }
                             }
-                            //Get existing data for the Popup
-                            List<NcDisPopup> ncPopUpData = popupMigrationDao.getNcDisPopup(businessUnit, session);
-                            //For each row create NC_CUSTOM_DATA
-                            for(NcDisPopup dataRow : ncPopUpData) {
-                                if(!StringHelper.isNullorEmpty(dataRow.getSpecNumber()) && elementIdByPopupField.get("specNumber") != null) {
-                                    NcCustomData ncCustomData = new NcCustomData(dataRow.getSpecNumber(), null, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("specNumber"), elementIdByPopupField.get("specNumber"), businessUnit);
-                                    session.save(ncCustomData);
-                                }
-                                if(!StringHelper.isNullorEmpty(dataRow.getSpecNumber()) && elementIdByPopupField.get("paraNumber") != null) {
-                                    NcCustomData ncCustomData = new NcCustomData(dataRow.getParaNumber(), null, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("paraNumber"), elementIdByPopupField.get("paraNumber"), businessUnit);
-                                    session.save(ncCustomData);
-                                }
-                                if(!StringHelper.isNullorEmpty(dataRow.getSpecNumber()) && elementIdByPopupField.get("WOReq") != null) {
-                                    NcCustomData ncCustomData = new NcCustomData(dataRow.getWOReq(), null, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("WOReq"), elementIdByPopupField.get("WOReq"), businessUnit);
-                                    session.save(ncCustomData);
-                                }
-                                if(!StringHelper.isNullorEmpty(dataRow.getSpecNumber()) && elementIdByPopupField.get("WONumber") != null) {
-                                    NcCustomData ncCustomData = new NcCustomData(dataRow.getWONumber(), null, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("WONumber"), elementIdByPopupField.get("WONumber"), businessUnit);
-                                    session.save(ncCustomData);
-                                }
-                                if(!StringHelper.isNullorEmpty(dataRow.getSpecNumber()) && elementIdByPopupField.get("code") != null) {
-                                    NcCustomData ncCustomData = new NcCustomData(dataRow.getCode(), null, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("code"), elementIdByPopupField.get("code"), businessUnit);
-                                    session.save(ncCustomData);
-                                }
-                                if(!StringHelper.isNullorEmpty(dataRow.getSpecNumber()) && elementIdByPopupField.get("hours") != null) {
-                                    NcCustomData ncCustomData = new NcCustomData(null, dataRow.getHours(), "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("hours"), elementIdByPopupField.get("hours"), businessUnit);
-                                    session.save(ncCustomData);
-                                }
-                                if(!StringHelper.isNullorEmpty(dataRow.getSpecNumber()) && elementIdByPopupField.get("cost") != null) {
-                                    NcCustomData ncCustomData = new NcCustomData(null, dataRow.getCost(), "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("cost"), elementIdByPopupField.get("cost"), businessUnit);
-                                    session.save(ncCustomData);
-                                }
+                            //Migrate the data from popup table to NC_CUSTOM_DATA
+                            if(popupId == 21) {
+                                this.migrateDataForPopup21(session, businessUnit, elementIdByPopupField, dateNow);
+                            } else if(popupId == 32) {
+                                this.migrateDataForPopup32(session, businessUnit, elementIdByPopupField, dateNow);
                             }
                         } else {
                             //Popup in this Nc Type can not be migrated
                             //In order to migrate we will need to delete all G_UI_CUSTOM_RECORDS which will result in loosing all Custom Elements which are added using NC Type Ui Configuration
                             sb.append(" NC Type: ");
-                            for(Map.Entry<String, String> entry : unmigratableNcType.entrySet()) {
+                            for(Map.Entry<String, String> entry : unmigratableType.entrySet()) {
                                 sb.append(entry.getValue()).append("(").append(businessUnit).append(") ");
                             }
                         }
                     }
                 }
-                if(unmigratableNcType.isEmpty()) {
-                    if(migratableNcType.isEmpty()) {
-                        response.setMessage("No NC Type avilable which has Popup 21.");
+                if(unmigratableType.isEmpty()) {
+                    if(migratableType.isEmpty()) {
+                        response.setMessage("No NC Type available which has Popup "+popupId);
                     } else {
-                        response.setMessage("Migration completed successfully."); 
+                        response.setMessage("Migration completed successfully.");
                         for(String businessUnit: businessUnits) {
                             PopupMigrationStatus statusRecord = new PopupMigrationStatus(popupId, module, businessUnit, dateNow);
                             session.save(statusRecord);
@@ -192,7 +185,7 @@ public class PopupMigrationService {
                     response.setMessage(sb.toString());
                 }
             } else {
-                String message = "Popup(21) in one or more Business Units " +  String.join(",", alreadyMigratedBusinessUnits) +" has already been migrated.";
+                String message = "Popup("+popupId+") in one or more Business Units " +  String.join(",", alreadyMigratedBusinessUnits) +" has already been migrated.";
                 response.setMessage(message);
             }
         } catch ( Exception e ) {
@@ -205,6 +198,49 @@ public class PopupMigrationService {
             session.close();
         }
         return response;
+    }
+
+    public BaseDTO migrateNcPopup21(PopupMigrationRequestDTO request) throws Exception {
+        long popupId = 21;
+        String module = "NC";
+        SuccessDTO response = migrateNcPopup(request, popupId, module);
+        return response;
+    }
+
+    private void migrateDataForPopup21(Session session, String businessUnit, Map<String, Long> elementIdByPopupField, Date dateNow) {
+        //Get existing data for the Popup
+        List<NcDisPopup> ncPopUpData = popupMigrationDao.getNcDisPopup(businessUnit, session);
+        //For each row create NC_CUSTOM_DATA
+        for(NcDisPopup dataRow : ncPopUpData) {
+            if(!StringHelper.isNullorEmpty(dataRow.getSpecNumber()) && elementIdByPopupField.get("specNumber") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getSpecNumber(), null, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("specNumber"), elementIdByPopupField.get("specNumber"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getParaNumber()) && elementIdByPopupField.get("paraNumber") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getParaNumber(), null, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("paraNumber"), elementIdByPopupField.get("paraNumber"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getWOReq()) && elementIdByPopupField.get("WOReq") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getWOReq(), null, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("WOReq"), elementIdByPopupField.get("WOReq"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getWONumber()) && elementIdByPopupField.get("WONumber") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getWONumber(), null, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("WONumber"), elementIdByPopupField.get("WONumber"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getCode()) && elementIdByPopupField.get("code") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getCode(), null, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("code"), elementIdByPopupField.get("code"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(dataRow.getHours() != null && elementIdByPopupField.get("hours") != null) {
+                NcCustomData ncCustomData = new NcCustomData(null, dataRow.getHours(), "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("hours"), elementIdByPopupField.get("hours"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(dataRow.getCost() != null && elementIdByPopupField.get("cost") != null) {
+                NcCustomData ncCustomData = new NcCustomData(null, dataRow.getCost(), "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("cost"), elementIdByPopupField.get("cost"), businessUnit);
+                session.save(ncCustomData);
+            }
+        }
     }
 
     private List<GUiElements> generateUiElementRecordsForNcPopUp21(String businessUnit, Date dateNow, Session session, Map<String, Long> elementByPopupField) {
@@ -247,5 +283,733 @@ public class PopupMigrationService {
 
         return uiElements;
     }
-    
+
+    public BaseDTO migrateNcPopup32(PopupMigrationRequestDTO request) throws Exception {
+        long popupId = 32;
+        String module = "NC";
+        SuccessDTO response = migrateNcPopup(request, popupId, module);
+        return response;
+    }
+
+    private void migrateDataForPopup32(Session session, String businessUnit, Map<String, Long> elementIdByPopupField, Date dateNow) {
+        //Get existing data for the Popup
+        List<NcGenericPop6> ncPopUpData = popupMigrationDao.getNcGeneriacPopup6(businessUnit, session);
+        //For each row create NC_CUSTOM_DATA
+        for(NcGenericPop6 dataRow : ncPopUpData) {
+            if(dataRow.getDateDiscovered() != null && elementIdByPopupField.get("dateDiscovered") != null) {
+                NcCustomData ncCustomData = new NcCustomData(null, null, dataRow.getDateDiscovered(), 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("dateDiscovered"), elementIdByPopupField.get("dateDiscovered"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDiscoveryOp()) && elementIdByPopupField.get("discoveryOp") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getDiscoveryOp(), null, null, 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("discoveryOp"), elementIdByPopupField.get("discoveryOp"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getPartNumber()) && elementIdByPopupField.get("partNumber") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getPartNumber(), null, null, 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("partNumber"), elementIdByPopupField.get("partNumber"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawingNumber()) && elementIdByPopupField.get("drawingNumber") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getDrawingNumber(), null, null, 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("drawingNumber"), elementIdByPopupField.get("drawingNumber"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawingRev()) && elementIdByPopupField.get("drawingRev") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getDrawingRev(), null, null, 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("drawingRev"), elementIdByPopupField.get("drawingRev"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawingSheet()) && elementIdByPopupField.get("drawingSheet") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getDrawingSheet(), null, null, 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("drawingSheet"), elementIdByPopupField.get("drawingSheet"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawingZone()) && elementIdByPopupField.get("drawingZone") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getDrawingZone(), null, null, 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("drawingZone"), elementIdByPopupField.get("drawingZone"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawAttach1()) && elementIdByPopupField.get("drawAttach1") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getDrawAttach1(), null, null, 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("drawAttach1"), elementIdByPopupField.get("drawAttach1"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawAttach2()) && elementIdByPopupField.get("drawAttach2") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getDrawAttach2(), null, null, 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("drawAttach2"), elementIdByPopupField.get("drawAttach2"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawAttach3()) && elementIdByPopupField.get("drawAttach3") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getDrawAttach3(), null, null, 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("drawAttach3"), elementIdByPopupField.get("drawAttach3"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawAttach4()) && elementIdByPopupField.get("drawAttach4") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getDrawAttach4(), null, null, 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("drawAttach4"), elementIdByPopupField.get("drawAttach4"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getLocationResp()) && elementIdByPopupField.get("locationResp") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getLocationResp(), null, null, 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("locationResp"), elementIdByPopupField.get("locationResp"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDepartmentResp()) && elementIdByPopupField.get("departmentResp") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getDepartmentResp(), null, null, 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("departmentResp"), elementIdByPopupField.get("departmentResp"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getWorkCenterResp()) && elementIdByPopupField.get("workCenterResp") != null) {
+                NcCustomData ncCustomData = new NcCustomData(dataRow.getWorkCenterResp(), null, null, 0, "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("workCenterResp"), elementIdByPopupField.get("workCenterResp"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(dataRow.getCharasticMtsn() != null && elementIdByPopupField.get("charasticMtsn") != null) {
+                NcCustomData ncCustomData = new NcCustomData(null, null, null, dataRow.getCharasticMtsn(), "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("charasticMtsn"), elementIdByPopupField.get("charasticMtsn"), businessUnit);
+                session.save(ncCustomData);
+            }
+            if(dataRow.getExtentMtsn() != null && elementIdByPopupField.get("extentMtsn") != null) {
+                NcCustomData ncCustomData = new NcCustomData(null, null, null, dataRow.getExtentMtsn(), "system", dateNow, 1, dataRow.getNcsn(), dataRow.getNcLetter(), dataRow.getLineNumber(), "popup", elementIdByPopupField.get("extentMtsn"), elementIdByPopupField.get("extentMtsn"), businessUnit);
+                session.save(ncCustomData);
+            }
+        }
+    }
+
+    private List<GUiElements> generateUiElementRecordsForNcPopUp32(String businessUnit, Date dateNow, Session session, Map<String, Long> elementByPopupField) {
+        List<GUiElements> uiElements = new ArrayList<>();
+
+        GUiElements element1 = new GUiElements("Date Defect Discovered", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element2 = new GUiElements("Discovery Oper", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element3 = new GUiElements("Part Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element4 = new GUiElements("Drawing Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element5 = new GUiElements("Drawing Revision", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element6 = new GUiElements("Dwg Sht Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element7 = new GUiElements("Dwg Zone Location", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element8 = new GUiElements("Drawing Attachments 1", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element9 = new GUiElements("Drawing Attachments 2", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element10 = new GUiElements("Drawing Attachments 3", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element11 = new GUiElements("Drawing Attachments 4", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element12 = new GUiElements("Location", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element13 = new GUiElements("Factory", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element14 = new GUiElements("Work Center", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element15 = new GUiElements("Discrepant Characteristic", "textarea", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element16 = new GUiElements("Extent of Discrepancy", "textarea", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+
+        customElementDao.createCustomElement(session, element1, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element2, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element3, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element4, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element5, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element6, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element7, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element8, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element9, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element10, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element11, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element12, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element13, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element14, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element15, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element16, "{}");
+        session.flush();
+
+        uiElements.add(element1);
+        uiElements.add(element2);
+        uiElements.add(element3);
+        uiElements.add(element4);
+        uiElements.add(element5);
+        uiElements.add(element6);
+        uiElements.add(element7);
+        uiElements.add(element8);
+        uiElements.add(element9);
+        uiElements.add(element10);
+        uiElements.add(element11);
+        uiElements.add(element12);
+        uiElements.add(element13);
+        uiElements.add(element14);
+        uiElements.add(element15);
+        uiElements.add(element16);
+
+        elementByPopupField.put("dateDiscovered", element1.getElementId());
+        elementByPopupField.put("discoveryOp", element2.getElementId());
+        elementByPopupField.put("partNumber", element3.getElementId());
+        elementByPopupField.put("drawingNumber", element4.getElementId());
+        elementByPopupField.put("drawingRev", element5.getElementId());
+        elementByPopupField.put("drawingSheet", element6.getElementId());
+        elementByPopupField.put("drawingZone", element7.getElementId());
+        elementByPopupField.put("drawAttach1", element8.getElementId());
+        elementByPopupField.put("drawAttach2", element9.getElementId());
+        elementByPopupField.put("drawAttach3", element10.getElementId());
+        elementByPopupField.put("drawAttach4", element11.getElementId());
+        elementByPopupField.put("locationResp", element12.getElementId());
+        elementByPopupField.put("departmentResp", element13.getElementId());
+        elementByPopupField.put("workCenterResp", element14.getElementId());
+        elementByPopupField.put("charasticMtsn", element15.getElementId());
+        elementByPopupField.put("extentMtsn", element16.getElementId());
+
+        return uiElements;
+    }
+
+    private SuccessDTO migrateCaPopup(PopupMigrationRequestDTO request, long popupId, String module) throws Exception {
+        SuccessDTO response = new SuccessDTO();
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            StringBuilder sb = new StringBuilder("Popup in One or more Ca Type can not be migrated because Custom Element records are already exist in database.");
+            Map<String, String> unmigratableType = new HashMap<>();
+            Map<String, String> migratableType = new HashMap<>();
+            List<String> alreadyMigratedBusinessUnits = null;
+            //Get all POPUP with PID 34 for all business units
+            List<GDllForms> popupsByBusinessUnits = popupMigrationDao.getPopUpById(popupId, session);
+            Set<String> businessUnits = new HashSet<String>();
+            //Check if request params has business unit list in request
+            if(request.getBusinessUnits() != null && !request.getBusinessUnits().isEmpty()) {
+                businessUnits.addAll(request.getBusinessUnits());
+            } else {
+                businessUnits = popupsByBusinessUnits.stream().map(GDllForms::getBusinessUnit).collect(Collectors.toSet());
+            }
+            Date dateNow = dateUtils.getCurrentDBDate();
+            //Get all Ca Type with different revisions where Popup 34 is being used. List is ordered by Ca Type and Type Revision (It is important)
+            List<CaTypeHist> caTypeByRevision =  popupMigrationDao.getCaTypeByPopupId(popupId, session);
+            //Group by Ca Type by business units
+            Map<String, List<CaTypeHist>> caTypeByBusinessUnit = caTypeByRevision.stream().collect(Collectors.groupingBy(CaTypeHist::getBusinessUnit));
+
+            List<PopupMigrationStatus> migrationStatus = popupMigrationDao.getStatusByPopupId(popupId, module, businessUnits, session);
+            if(migrationStatus != null) {
+                alreadyMigratedBusinessUnits = migrationStatus.stream().map(PopupMigrationStatus::getBusinessUnit).collect(Collectors.toList());
+            }
+            if(alreadyMigratedBusinessUnits == null || alreadyMigratedBusinessUnits.isEmpty()) {
+                //Process the migration for each business unit
+                for(String businessUnit: businessUnits) {
+                    Map<String, Long> elementIdByPopupField = new HashMap<>();
+                    //For each business unit create G_UI_ELEMENTS record
+                    List<GUiElements> uiElements = new ArrayList<>();
+                    if(popupId == 34) {
+                        uiElements = generateUiElementRecordsForCaPopUp34(businessUnit, dateNow, session, elementIdByPopupField);
+                    } else if(popupId == 35) {
+                        uiElements = generateUiElementRecordsForCaPopUp35(businessUnit, dateNow, session, elementIdByPopupField);
+                    }
+                    List<CaTypeHist> caTypeListByRevision = caTypeByBusinessUnit.get(businessUnit);
+                    if(caTypeListByRevision != null && !caTypeListByRevision.isEmpty()) {
+                        for(CaTypeHist caType : caTypeListByRevision) {
+                            if(migratableType.get(caType.getType()+caType.getBusinessUnit()) == null && unmigratableType.get(caType.getType()+caType.getBusinessUnit()) == null) {
+                                //Get all G_UI_CUSTOM_RECORDS for all revision of Ca Type.
+                                List<GUiCustomRecords> customRecords = popupMigrationDao.getGUiCustomRecordsByModulePk(caType.getCaTypePk(), session);
+                                if(customRecords.isEmpty()) {
+                                    migratableType.put(caType.getType()+caType.getBusinessUnit(), caType.getType());
+                                } else {
+                                    unmigratableType.put(caType.getType()+caType.getBusinessUnit(), caType.getType());
+                                }
+                            }
+                        }
+                        if(unmigratableType.isEmpty() && !migratableType.isEmpty()) {
+                            //Popup in this Ca Type can be migrated
+                            String prevCaType = null;
+                            long prevRevision = 1;
+                            for(CaTypeHist caTypeHist : caTypeListByRevision) {
+                                if(!caTypeHist.getType().equals(prevCaType)) {
+                                    prevCaType = caTypeHist.getType();
+                                    prevRevision = 1;
+                                }
+                                //Create G_UI_CUSTOM_RECORDS record
+                                GUiCustomRecords record = new GUiCustomRecords(prevRevision++, "system", dateNow, "A", module, caTypeHist.getCaTypePk(), caTypeHist.getTypeRev(), "T");
+                                customElementDao.createOrUpdateCustomRecord(session, record);
+                                //Insert G_UI_RECORDS_TO_ELEMENTS
+                                for(GUiElements uiElement : uiElements) {
+                                    if(caTypeHist.getTypeIdnPopup() == popupId) {
+                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caIdentification");
+                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                    }
+                                    if(caTypeHist.getTypeDisPopup() != null && caTypeHist.getTypeDisPopup() == popupId) {
+                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caDiscrepancy");
+                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                    }
+                                    if(caTypeHist.getTypeCaPopup() != null && caTypeHist.getTypeCaPopup() == popupId) {
+                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caCauseCorrectiveAction");
+                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                    }
+                                    if(caTypeHist.getTypeFlwPopup() != null && caTypeHist.getTypeFlwPopup() == popupId) {
+                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caFollowUp");
+                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                    }
+                                }
+                            }
+                            //Migrate the data from popup table to CA_CUSTOM_DATA
+                            if(popupId == 34) {
+                                this.migrateDataForPopup34(session, businessUnit, elementIdByPopupField, dateNow);
+                            } else if(popupId == 35) {
+                                this.migrateDataForPopup35(session, businessUnit, elementIdByPopupField, dateNow);
+                            }
+                        } else {
+                            //Popup in this Ca Type can not be migrated
+                            //In order to migrate we will need to delete all G_UI_CUSTOM_RECORDS which will result in loosing all Custom Elements which are added using CA Type Ui Configuration
+                            sb.append(" CA Type: ");
+                            for(Map.Entry<String, String> entry : unmigratableType.entrySet()) {
+                                sb.append(entry.getValue()).append("(").append(businessUnit).append(") ");
+                            }
+                        }
+                    }
+                }
+                if(unmigratableType.isEmpty()) {
+                    if(migratableType.isEmpty()) {
+                        response.setMessage("No CA Type available which has Popup "+popupId);
+                    } else {
+                        response.setMessage("Migration completed successfully.");
+                        for(String businessUnit: businessUnits) {
+                            PopupMigrationStatus statusRecord = new PopupMigrationStatus(popupId, module, businessUnit, dateNow);
+                            session.save(statusRecord);
+                        }
+                        response.setSuccess(true);
+                    }
+                    tx.commit();
+                } else {
+                    tx.rollback();
+                    response.setMessage(sb.toString());
+                }
+            } else {
+                String message = "Popup("+popupId+") in one or more Business Units " +  String.join(",", alreadyMigratedBusinessUnits) +" has already been migrated.";
+                response.setMessage(message);
+            }
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+        return response;
+    }
+
+    public BaseDTO migrateCaPopup34(PopupMigrationRequestDTO request) throws Exception {
+        long popupId = 34;
+        String module = "CA";
+        SuccessDTO response = migrateCaPopup(request, popupId, module);
+        return response;
+    }
+
+    private List<GUiElements> generateUiElementRecordsForCaPopUp34(String businessUnit, Date dateNow, Session session, Map<String, Long> elementByPopupField) {
+        List<GUiElements> uiElements = new ArrayList<>();
+        GUiElements element1 = new GUiElements("Date Defect Discovered", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element2 = new GUiElements("Discovery Oper", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element3 = new GUiElements("Part Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element4 = new GUiElements("Drawing Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element5 = new GUiElements("Drawing Revision", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element6 = new GUiElements("Dwg Sht Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element7 = new GUiElements("Dwg Zone Location", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element8 = new GUiElements("Drawing Attachments 1", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element9 = new GUiElements("Drawing Attachments 2", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element10 = new GUiElements("Drawing Attachments 3", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element11 = new GUiElements("Drawing Attachments 4", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element12 = new GUiElements("Location", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element13 = new GUiElements("Factory", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element14 = new GUiElements("Work Center", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element15 = new GUiElements("Discrepant Characteristic", "textarea", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+        GUiElements element16 = new GUiElements("Extent of Discrepancy", "textarea", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "O", "T");
+
+        customElementDao.createCustomElement(session, element1, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element2, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element3, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element4, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element5, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element6, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element7, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element8, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element9, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element10, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element11, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element12, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element13, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element14, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element15, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element16, "{}");
+        session.flush();
+
+        uiElements.add(element1);
+        uiElements.add(element2);
+        uiElements.add(element3);
+        uiElements.add(element4);
+        uiElements.add(element5);
+        uiElements.add(element6);
+        uiElements.add(element7);
+        uiElements.add(element8);
+        uiElements.add(element9);
+        uiElements.add(element10);
+        uiElements.add(element11);
+        uiElements.add(element12);
+        uiElements.add(element13);
+        uiElements.add(element14);
+        uiElements.add(element15);
+        uiElements.add(element16);
+
+        elementByPopupField.put("dateDiscovered", element1.getElementId());
+        elementByPopupField.put("discoveryOp", element2.getElementId());
+        elementByPopupField.put("partNumber", element3.getElementId());
+        elementByPopupField.put("drawingNumber", element4.getElementId());
+        elementByPopupField.put("drawingRev", element5.getElementId());
+        elementByPopupField.put("drawingSheet", element6.getElementId());
+        elementByPopupField.put("drawingZone", element7.getElementId());
+        elementByPopupField.put("drawAttach1", element8.getElementId());
+        elementByPopupField.put("drawAttach2", element9.getElementId());
+        elementByPopupField.put("drawAttach3", element10.getElementId());
+        elementByPopupField.put("drawAttach4", element11.getElementId());
+        elementByPopupField.put("locationResp", element12.getElementId());
+        elementByPopupField.put("departmentResp", element13.getElementId());
+        elementByPopupField.put("workCenterResp", element14.getElementId());
+        elementByPopupField.put("charasticMtsn", element15.getElementId());
+        elementByPopupField.put("extentMtsn", element16.getElementId());
+
+        return uiElements;
+    }
+
+    private void migrateDataForPopup34(Session session, String businessUnit, Map<String, Long> elementIdByPopupField, Date dateNow) {
+        //Get existing data for the Popup
+        List<CaGenericPop1> caPopUpData = popupMigrationDao.getCaGeneriacPopup1(businessUnit, session);
+        //For each row create NC_CUSTOM_DATA
+        for(CaGenericPop1 dataRow : caPopUpData) {
+            if(dataRow.getDateDiscovered() != null && elementIdByPopupField.get("dateDiscovered") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getDateDiscovered(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("dateDiscovered"), elementIdByPopupField.get("dateDiscovered"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDiscoveryOp()) && elementIdByPopupField.get("discoveryOp") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getDiscoveryOp(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("discoveryOp"), elementIdByPopupField.get("discoveryOp"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getPartNumber()) && elementIdByPopupField.get("partNumber") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getPartNumber(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("partNumber"), elementIdByPopupField.get("partNumber"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawingNumber()) && elementIdByPopupField.get("drawingNumber") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getDrawingNumber(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("drawingNumber"), elementIdByPopupField.get("drawingNumber"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawingRev()) && elementIdByPopupField.get("drawingRev") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getDrawingRev(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("drawingRev"), elementIdByPopupField.get("drawingRev"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawingSheet()) && elementIdByPopupField.get("drawingSheet") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getDrawingSheet(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("drawingSheet"), elementIdByPopupField.get("drawingSheet"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawingZone()) && elementIdByPopupField.get("drawingZone") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getDrawingZone(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("drawingZone"), elementIdByPopupField.get("drawingZone"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawAttach1()) && elementIdByPopupField.get("drawAttach1") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getDrawAttach1(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("drawAttach1"), elementIdByPopupField.get("drawAttach1"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawAttach2()) && elementIdByPopupField.get("drawAttach2") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getDrawAttach2(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("drawAttach2"), elementIdByPopupField.get("drawAttach2"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawAttach3()) && elementIdByPopupField.get("drawAttach3") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getDrawAttach3(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("drawAttach3"), elementIdByPopupField.get("drawAttach3"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDrawAttach4()) && elementIdByPopupField.get("drawAttach4") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getDrawAttach4(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("drawAttach4"), elementIdByPopupField.get("drawAttach4"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getLocationResp()) && elementIdByPopupField.get("locationResp") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getLocationResp(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("locationResp"), elementIdByPopupField.get("locationResp"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getDepartmentResp()) && elementIdByPopupField.get("departmentResp") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getDepartmentResp(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("departmentResp"), elementIdByPopupField.get("departmentResp"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getWorkCenterResp()) && elementIdByPopupField.get("workCenterResp") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getWorkCenterResp(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("workCenterResp"), elementIdByPopupField.get("workCenterResp"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getCharasticMtsn() != null && elementIdByPopupField.get("charasticMtsn") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, null, dataRow.getCharasticMtsn(), "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("charasticMtsn"), elementIdByPopupField.get("charasticMtsn"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getExtentMtsn() != null && elementIdByPopupField.get("extentMtsn") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, null, dataRow.getExtentMtsn(), "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("extentMtsn"), elementIdByPopupField.get("extentMtsn"), businessUnit);
+                session.save(caCustomData);
+            }
+        }
+    }
+
+    public BaseDTO migrateCaPopup35(PopupMigrationRequestDTO request) throws Exception {
+        long popupId = 35;
+        String module = "CA";
+        SuccessDTO response = migrateCaPopup(request, popupId, module);
+        return response;
+    }
+
+    private List<GUiElements> generateUiElementRecordsForCaPopUp35(String businessUnit, Date dateNow, Session session, Map<String, Long> elementByPopupField) {
+        List<GUiElements> uiElements = new ArrayList<>();
+        GUiElements element1 = new GUiElements("Reference Document Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element2 = new GUiElements("Found Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element3 = new GUiElements("Response Complete Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element4 = new GUiElements("Followup Complete Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element5 = new GUiElements("Point of Contact", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element6 = new GUiElements("Follow Up Auditor", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element7 = new GUiElements("Customer Point of Contact", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element8 = new GUiElements("Change Document Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element9 = new GUiElements("Charge Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element10 = new GUiElements("Change Document Start Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element11 = new GUiElements("Planned Project Engineer Approval Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element12 = new GUiElements("Required Release Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element13 = new GUiElements("Planned Mfg Release Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element14 = new GUiElements("Starting Effectivity", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element15 = new GUiElements("Project Engineer Approval Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element16 = new GUiElements("Customer Submittal", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element17 = new GUiElements("Customer Disposition Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element18 = new GUiElements("Drafting Submittal", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element19 = new GUiElements("Advance Release Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element20 = new GUiElements("Attachment Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element21 = new GUiElements("Reference Document #1", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element22 = new GUiElements("Change Document Status", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element23 = new GUiElements("New Revision", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element24 = new GUiElements("Affects Ils", "checkbox", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element25 = new GUiElements("Change Documentation Complete Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element26 = new GUiElements("Reference Document #2", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+
+        customElementDao.createCustomElement(session, element1, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element2, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element3, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element4, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element5, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element6, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element7, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element8, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element9, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element10, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element11, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element12, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element13, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element14, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element15, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element16, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element17, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element18, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element19, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element20, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element21, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element22, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element23, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element24, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element25, "{}");
+        session.flush();
+        customElementDao.createCustomElement(session, element26, "{}");
+        session.flush();
+
+        uiElements.add(element1);
+        uiElements.add(element2);
+        uiElements.add(element3);
+        uiElements.add(element4);
+        uiElements.add(element5);
+        uiElements.add(element6);
+        uiElements.add(element7);
+        uiElements.add(element8);
+        uiElements.add(element9);
+        uiElements.add(element10);
+        uiElements.add(element11);
+        uiElements.add(element12);
+        uiElements.add(element13);
+        uiElements.add(element14);
+        uiElements.add(element15);
+        uiElements.add(element16);
+        uiElements.add(element17);
+        uiElements.add(element18);
+        uiElements.add(element19);
+        uiElements.add(element20);
+        uiElements.add(element21);
+        uiElements.add(element22);
+        uiElements.add(element23);
+        uiElements.add(element24);
+        uiElements.add(element25);
+        uiElements.add(element26);
+
+        elementByPopupField.put("refDocNbr", element1.getElementId());
+        elementByPopupField.put("dateFound", element2.getElementId());
+        elementByPopupField.put("dateRespCmplt", element3.getElementId());
+        elementByPopupField.put("dateFlwupCmplt", element4.getElementId());
+        elementByPopupField.put("pointOfContact", element5.getElementId());
+        elementByPopupField.put("flwupAuditor", element6.getElementId());
+        elementByPopupField.put("custContact", element7.getElementId());
+        elementByPopupField.put("chngDocNbr", element8.getElementId());
+        elementByPopupField.put("chrgNbr", element9.getElementId());
+        elementByPopupField.put("changeDocStartDate", element10.getElementId());
+        elementByPopupField.put("plannedDateEngApproval", element11.getElementId());
+        elementByPopupField.put("dateReqRelease", element12.getElementId());
+        elementByPopupField.put("dateMfgRelease", element13.getElementId());
+        elementByPopupField.put("startEffectivity", element14.getElementId());
+        elementByPopupField.put("dateEngApproval", element15.getElementId());
+        elementByPopupField.put("dateCustSubmit", element16.getElementId());
+        elementByPopupField.put("dateCustDisp", element17.getElementId());
+        elementByPopupField.put("dateDraftSubmit", element18.getElementId());
+        elementByPopupField.put("dateAdvRelease", element19.getElementId());
+        elementByPopupField.put("dateAttachment", element20.getElementId());
+        elementByPopupField.put("refDoc1", element21.getElementId());
+        elementByPopupField.put("chngDocStatus", element22.getElementId());
+        elementByPopupField.put("newRevision", element23.getElementId());
+        elementByPopupField.put("affectsIls", element24.getElementId());
+        elementByPopupField.put("dateChngDocCmplt", element25.getElementId());
+        elementByPopupField.put("refDoc2", element26.getElementId());
+
+        return uiElements;
+    }
+
+    private void migrateDataForPopup35(Session session, String businessUnit, Map<String, Long> elementIdByPopupField, Date dateNow) {
+        //Get existing data for the Popup
+        List<CaGenericPop2> caPopUpData = popupMigrationDao.getCaGeneriacPopup2(businessUnit, session);
+        //For each row create NC_CUSTOM_DATA
+        for(CaGenericPop2 dataRow : caPopUpData) {
+            if(!StringHelper.isNullorEmpty(dataRow.getRefDocNbr()) && elementIdByPopupField.get("refDocNbr") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getRefDocNbr(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("refDocNbr"), elementIdByPopupField.get("refDocNbr"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getDateFound() != null && elementIdByPopupField.get("dateFound") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getDateFound(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("dateFound"), elementIdByPopupField.get("dateFound"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getDateRespCmplt() != null && elementIdByPopupField.get("dateRespCmplt") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getDateRespCmplt(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("dateRespCmplt"), elementIdByPopupField.get("dateRespCmplt"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getDateFlwupCmplt() != null && elementIdByPopupField.get("dateFlwupCmplt") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getDateFlwupCmplt(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("dateFlwupCmplt"), elementIdByPopupField.get("dateFlwupCmplt"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getPointOfContact()) && elementIdByPopupField.get("pointOfContact") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getPointOfContact(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("pointOfContact"), elementIdByPopupField.get("pointOfContact"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getFlwupAuditor()) && elementIdByPopupField.get("flwupAuditor") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getFlwupAuditor(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("flwupAuditor"), elementIdByPopupField.get("flwupAuditor"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getCustContact()) && elementIdByPopupField.get("custContact") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getCustContact(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("custContact"), elementIdByPopupField.get("custContact"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getChngDocNbr()) && elementIdByPopupField.get("chngDocNbr") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getChngDocNbr(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("chngDocNbr"), elementIdByPopupField.get("chngDocNbr"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getChrgNbr()) && elementIdByPopupField.get("chrgNbr") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getChrgNbr(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("chrgNbr"), elementIdByPopupField.get("chrgNbr"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getChangeDocStartDate() != null && elementIdByPopupField.get("changeDocStartDate") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getDateFlwupCmplt(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("changeDocStartDate"), elementIdByPopupField.get("changeDocStartDate"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getPlannedDateEngApproval() != null && elementIdByPopupField.get("plannedDateEngApproval") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getPlannedDateEngApproval(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("plannedDateEngApproval"), elementIdByPopupField.get("plannedDateEngApproval"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getDateReqRelease() != null && elementIdByPopupField.get("dateReqRelease") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getPlannedDateEngApproval(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("dateReqRelease"), elementIdByPopupField.get("dateReqRelease"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getDateMfgRelease() != null && elementIdByPopupField.get("dateMfgRelease") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getDateMfgRelease(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("dateMfgRelease"), elementIdByPopupField.get("dateMfgRelease"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getStartEffectivity()) && elementIdByPopupField.get("startEffectivity") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getStartEffectivity(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("startEffectivity"), elementIdByPopupField.get("startEffectivity"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getDateEngApproval() != null && elementIdByPopupField.get("dateEngApproval") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getDateEngApproval(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("dateEngApproval"), elementIdByPopupField.get("dateEngApproval"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getDateCustSubmit() != null && elementIdByPopupField.get("dateCustSubmit") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getDateCustSubmit(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("dateCustSubmit"), elementIdByPopupField.get("dateCustSubmit"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getDateCustDisp() != null && elementIdByPopupField.get("dateCustDisp") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getDateCustDisp(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("dateCustDisp"), elementIdByPopupField.get("dateCustDisp"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getDateDraftSubmit() != null && elementIdByPopupField.get("dateDraftSubmit") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getDateDraftSubmit(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("dateDraftSubmit"), elementIdByPopupField.get("dateDraftSubmit"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getDateAdvRelease() != null && elementIdByPopupField.get("dateAdvRelease") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getDateDraftSubmit(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("dateAdvRelease"), elementIdByPopupField.get("dateAdvRelease"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getDateAttachment() != null && elementIdByPopupField.get("dateAttachment") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getDateAttachment(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("dateAttachment"), elementIdByPopupField.get("dateAttachment"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getRefDoc1()) && elementIdByPopupField.get("refDoc1") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getRefDoc1(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("refDoc1"), elementIdByPopupField.get("refDoc1"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getChngDocStatus()) && elementIdByPopupField.get("chngDocStatus") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getChngDocStatus(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("chngDocStatus"), elementIdByPopupField.get("chngDocStatus"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getNewRevision()) && elementIdByPopupField.get("newRevision") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getNewRevision(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("newRevision"), elementIdByPopupField.get("newRevision"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getAffectsIls()) && elementIdByPopupField.get("affectsIls") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getAffectsIls(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("affectsIls"), elementIdByPopupField.get("affectsIls"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(dataRow.getDateChngDocCmplt() != null && elementIdByPopupField.get("dateChngDocCmplt") != null) {
+                CaCustomData caCustomData = new CaCustomData(null, null, dataRow.getDateChngDocCmplt(), 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("dateChngDocCmplt"), elementIdByPopupField.get("dateChngDocCmplt"), businessUnit);
+                session.save(caCustomData);
+            }
+            if(!StringHelper.isNullorEmpty(dataRow.getRefDoc2()) && elementIdByPopupField.get("refDoc2") != null) {
+                CaCustomData caCustomData = new CaCustomData(dataRow.getRefDoc2(), null, null, 0, "system", dateNow, 1, dataRow.getCasn(), dataRow.getCaLetter(), "popup", elementIdByPopupField.get("refDoc2"), elementIdByPopupField.get("refDoc2"), businessUnit);
+                session.save(caCustomData);
+            }
+        }
+    }
 }

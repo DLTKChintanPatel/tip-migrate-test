@@ -1,4 +1,4 @@
-// LINT_TAG 4DD80AE43012882F1D3F1C6CF818EB815A6DD390C81CEC39916DF02E25BEDD09
+// LINT_TAG D8E9AC2B5AA5C0C14EBF8389F4644802A85232027B642D638369218F7187C5F4
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -12,6 +12,7 @@ import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.CancelChangeEventRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
@@ -396,6 +397,21 @@ public class ManufacturingPlanController {
             }
         } catch(Exception e) {
             response = new CancelManufacturingaPlanResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gd/cancelChangeEvent", method = RequestMethod.PUT)
+    public BaseDTO cancelChangeEvent(@RequestBody CancelChangeEventRequestDTO request) throws Throwable {
+        BaseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.cancelChangeEvent(request);
+            }
+        } catch(Exception e) {
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

@@ -1,3 +1,4 @@
+// LINT_TAG 3E6BA2C8459408F14941CDBEDE200017F1091DD12D10F9EEBEC26F2474AE4AE7
 package com.tiptech.cleandbtool.controllers;
 
 import com.jfoenix.controls.JFXButton;
@@ -212,7 +213,7 @@ public class MainWindowController implements Initializable {
 //        newWindow.setX(window.getX() + 800);
 
         logWindow.setTitle("Part Number Log Details");
-        javafx.scene.image.Image icon = new Image("/images/TIPQA.png");
+        Image icon = new Image("/images/TIPQA.png");
         logWindow.getIcons().add(icon);
     }
 }
