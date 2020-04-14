@@ -1,3 +1,4 @@
+// LINT_TAG 6D83F88A1DDE74B4B23EC232F634FAEECC7E391C2EA3412A79893E57BC9BB242
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,8 +6,12 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -18,6 +23,8 @@ public class SnSpecInstructionsResponseDTO extends BaseDTO{
     private String snSpecTextHtml;
     private List<Long> attachmentGrpViewableList;
     private List<Long> attachmentGrpList;
+    private List<CustomElementDTO> elements = new ArrayList<>();
+    private GUiCustomRecords customRecordDetail;
 
     public List<SnSpecInstructions> getSnSpecInstructionsList() {
         return snSpecInstructionsList;
@@ -51,7 +58,23 @@ public class SnSpecInstructionsResponseDTO extends BaseDTO{
         this.attachmentGrpList = attachmentGrpList;
     }
 
-    
-    
-    
+    public List<CustomElementDTO> getElements() {
+        return elements;
+    }
+
+    public void setElements(List<CustomElementDTO> elements) {
+        this.elements = elements;
+    }
+
+    public void addElements(List<CustomElementDTO> elements) {
+        this.elements.addAll(elements);
+    }
+
+    public GUiCustomRecords getCustomRecordDetail() {
+        return customRecordDetail;
+    }
+
+    public void setCustomRecordDetail(GUiCustomRecords customRecordDetail) {
+        this.customRecordDetail = customRecordDetail;
+    }
 }
