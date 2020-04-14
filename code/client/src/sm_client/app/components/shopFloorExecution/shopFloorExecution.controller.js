@@ -1,4 +1,4 @@
-// LINT_TAG 292A203F9B553FBA981F77E48078B5ED5F9A514857F46B12AD261E455892BE74
+// LINT_TAG 5221965C6504B1F71ACCA95E6B64C36DFE84D8FBBD3E0E0C3AF878DE169E64DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6549,6 +6549,12 @@ class ShopFloorExecutionController extends ComponentController {
         }, 0);
     }
 
+    clickRecordTraceability () {
+        this.traceabilityEdited = false;
+        this.recordTraceabilityIsApplyClicked = false;
+        this.scope.$digest();
+    }
+
     clickApplyChanges() {
         for (let row of this.tcLowerLevelList) {
             row.validateSerialNumber = row.traceBySerialNumber == 'T';
@@ -6566,6 +6572,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
                 this.updateRows();
                 this.traceabilityEdited = false;
+                this.recordTraceabilityIsApplyClicked = false;
                 this.startOperationIfNotStarted();
             }
         });
