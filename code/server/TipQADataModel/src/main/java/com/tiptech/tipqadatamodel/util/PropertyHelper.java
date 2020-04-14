@@ -144,7 +144,7 @@ public final class PropertyHelper {
                     String consolidatedString = consolidatedType.getSimpleName().equals("long") ? String.valueOf(consolidatedValue) : (String) consolidatedValue;
                     
                     if (org.apache.commons.lang.StringUtils.isNumeric(srcString)) {
-                        int srcInt = Integer.parseInt(srcString);
+                        int srcInt = org.apache.commons.lang.StringUtils.isNotBlank(srcString) ? Integer.parseInt(srcString) : 0;
                         int consolidatedInt;
                         
                         if (org.apache.commons.lang.StringUtils.isNumeric(consolidatedString)) {
