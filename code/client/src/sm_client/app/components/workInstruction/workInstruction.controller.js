@@ -1,4 +1,4 @@
-// LINT_TAG E771B4FC748C62EAC594DA01597207BA7BAA33327CB998DC065394098A9D0386
+// LINT_TAG 672C626033E49B4E319435018D0512516089D35710315727E40E2C5148EDB2DB
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -485,6 +485,50 @@ class WorkInstructionController extends ComponentController {
             });
     }
 
+    cancelChangeEventEnabled() {
+        let disabled = true;
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
+            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW")) {
+            disabled = false;
+        }
+        return disabled;
+    }
+
+    cancelChangeEvent () {
+        let message = this.getVariMessage('DO_YOU_WISH_TO_CANCEL_CHANGE_EVENT');
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let params = {
+                    "planItem":     "WORK ORDER",
+                    "itemValue":    this.domain.workInstructions.selectedWo.workOrder,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.dataService.cancelChangeEvent(params).then(result => result.data).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let fields = [];
+                        for (let field in data.workOrder) {
+                            fields.push(field);
+                        }
+                        for (let field of fields) {
+                            if (data.workOrder[field] === null) {
+                                delete data.workOrder[field];
+                            }
+                        }
+                        angular.merge(this.domain.workInstructions.selectedWo, data.workOrder);
+                        this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
+                        this.getWoStepRelation(this.domain.workInstructions.selectedWo);
+                        this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
+                        this.setHeader();
+                        this.domain.screenIsViewOnly = false;
+                        this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+                    }
+                });
+            }
+        });
+    }
+
     initChangeEvent() {
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -563,28 +607,33 @@ class WorkInstructionController extends ComponentController {
     }
 
     changeReport() {
-        this.changeEventReportNumList = [];
-        for (var i = 0;i <= this.domain.workInstructions.selectedWo.changeEventNum; i++) {
-            this.changeEventReportNumList.push(i);
-        }
-        this.changeEventReportNum = angular.copy(this.domain.workInstructions.selectedWo.changeEventNum);
+        // this.changeEventReportNumList = [];
+        // for (var i = 0;i <= this.domain.workInstructions.selectedWo.changeEventNum; i++) {
+        //     this.changeEventReportNumList.push(i);
+        // }
+        // this.changeEventReportNum = angular.copy(this.domain.workInstructions.selectedWo.changeEventNum);
 
         this.opGridContainer = 'sfeOperationsGridContainer';
         this.sfeOperationsGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
         this.opGridData = [];
-        this.travelerReportGridConfig = this.getTravelerReportGridConfig();
-        this.changeEventNumChanged();
+        this.travelerReportGridConfig = this.getTravelerReportGridConfig(this);
+        this.getChangeInstReportData();
         angular.element( '#travelerReportModal' ).modal( 'show' );
     }
 
     getTravelerReportGridConfig(self) {
         let travelerReportGridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        travelerReportGridConfig['columns'] =  [
+        travelerReportGridConfig.filterRow  = {
+            "applyFilter": 'auto',
+            "visible":     true
+        };
+        travelerReportGridConfig.columns =  [
             {
-                "alignment":    'center',
-                "dataField":    'operationStatus',
-                "caption":      this.vari[0].OPERATION_STATUS,
-                "cellTemplate": function (container, options) {
+                "alignment":      'center',
+                "dataField":      'operationStatus',
+                "caption":        this.vari[0].OPERATION_STATUS,
+                "allowFiltering": false,
+                "cellTemplate":   function (container, options) {
                     if ((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)) {
                         container.addClass('tip-purple-background');
                     } else if ((options.data.openNcCount + options.data.closedNcCount) > 0 ) {
@@ -598,71 +647,116 @@ class WorkInstructionController extends ComponentController {
                     } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )) {
                         container.addClass('tip-orange-background');
                     }
+
+                    if (options.data.rstatus == "I") {
+                        container.addClass('strike');
+                    }
                     container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
                 },
             },
             {
-                "alignment": 'center',
-                "dataField": 'stepOrder',
-                "caption":   this.vari[0].STEP_ORDER
+                "alignment":      'center',
+                "dataField":      'stepOrder',
+                "dataType":       "number",
+                "caption":        self.vari[0].STEP_ORDER,
+                "allowFiltering": false,
+                "cellTemplate":   function (container, options) {
+                    if (options.data.rstatus == "I") {
+                        container.addClass('strike');
+                    }
+                    container[0].innerText = options.data.stepOrder ? options.data.stepOrder : null;
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'stepOrderSub',
-                "caption":   this.vari[0].SUB_STEP_ORDER
+                "alignment":      'center',
+                "dataField":      'stepOrderSub',
+                "dataType":       "number",
+                "caption":        self.vari[0].SUB_STEP_ORDER,
+                "allowFiltering": false,
+                "cellTemplate":   function (container, options) {
+                    if (options.data.rstatus == "I") {
+                        container.addClass('strike');
+                    }
+                    container[0].innerText = options.data.stepOrderSub ? options.data.stepOrderSub : null;
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'stepOrderDesc',
-                "caption":   this.vari[0].STEP_ORDER_DESC
+                "alignment":      'center',
+                "dataField":      'stepOrderDesc',
+                "caption":        self.vari[0].STEP_ORDER_DESC,
+                "allowFiltering": false,
+                "cellTemplate":   function (container, options) {
+                    if (options.data.rstatus == "I") {
+                        container.addClass('strike');
+                    }
+                    container[0].innerText = options.data.stepOrderDesc ? options.data.stepOrderDesc : "";
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'operationCode',
-                "caption":   this.vari[0].OPERATION_CODE
+                "alignment":      'center',
+                "dataField":      'operationCode',
+                "caption":        self.vari[0].OPERATION_CODE,
+                "allowFiltering": false,
+                "cellTemplate":   function (container, options) {
+                    if (options.data.rstatus == "I") {
+                        container.addClass('strike');
+                    }
+                    container[0].innerText = options.data.operationCode ? options.data.operationCode : "";
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'altOperation',
-                "caption":   this.vari[0].OPERATION_METHOD
+                "alignment":      'center',
+                "dataField":      'altOperation',
+                "caption":        self.vari[0].OPERATION_METHOD,
+                "allowFiltering": false,
+                "cellTemplate":   function (container, options) {
+                    if (options.data.rstatus == "I") {
+                        container.addClass('strike');
+                    }
+                    container[0].innerText = options.data.altOperation ? options.data.altOperation : "";
+                }
+            },
+            {
+                "alignment":      'center',
+                "dataField":      'changeEventNum',
+                "dataType":       "number",
+                "caption":        this.vari[0].CHANGE_EVENT,
+                "allowFiltering": true
             }
         ];
-        travelerReportGridConfig['height'] = 400;
+        travelerReportGridConfig.height = 400;
         //travelerReportGridConfig['width'] = 600;
-        travelerReportGridConfig['bindingOptions'] = {
+        travelerReportGridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
-        travelerReportGridConfig['onSelectionChanged'] = (e) => {
+        travelerReportGridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.travelerReportSelectedSteps = e.selectedRowsData;
         };
         travelerReportGridConfig.selection = {
             "mode": 'multiple'
         };
-        travelerReportGridConfig['stateStoring'] = initGridStateStoring(this, this.domain.opGridContainer, this.domain.sfeOperationsGenericName);
+        travelerReportGridConfig.stateStoring = initGridStateStoring(self, self.domain.opGridContainer, self.domain.sfeOperationsGenericName);
 
         return travelerReportGridConfig;
     }
 
-    changeEventNumChanged() {
+    getChangeInstReportData() {
         let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "workOrder":      this.domain.workInstructions.selectedWo.workOrder,
-            "changeEventNum": this.changeEventReportNum,
+            "businessUnit": this.userData.businessUnit,
+            "workOrder":    this.domain.workInstructions.selectedWo.workOrder
         };
-        this.dataService.workInstAtChangeEvent( params )
-            .then( data => {
-                data = data.data;
-                $log.info( 'workInstruction: ', data );
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
-                } else {
-                    this.opGridData = angular.copy(data.opSteps);
-                    let dataGrid = getGridInstance(this.opGridContainer);
-                    dataGrid.selectAll();
-                }
-            } );
+        this.dataService.getWorkInstructionChangeEvents( params ).then( data => {
+            data = data.data;
+            $log.info( 'workInstruction: ', data );
+            if ( data.message ) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.opGridData = data.opSteps;
+                let dataGrid = getGridInstance(this.opGridContainer);
+                dataGrid.selectAll();
+            }
+        } );
     }
 
     processTravelerReport() {

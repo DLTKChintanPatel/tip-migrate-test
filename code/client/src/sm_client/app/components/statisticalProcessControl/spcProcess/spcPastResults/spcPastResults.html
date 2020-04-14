@@ -3,19 +3,19 @@
         <div class="col-md-9 col-sm-9">
             <div class="row" style="margin-top: 10px;">
                 <div class="col-sm-2 text-right">
-                    <label>{{vm.vari[0].WORK_ORDER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.workOrder" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label>{{vm.vari[0].MACHINE_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Machine_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MACHINE_CODE}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.machine" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label>{{vm.vari[0].CRITERIA_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.critCode" readonly name="none" autocomplete="off">
@@ -23,13 +23,13 @@
             </div>
             <div class="row" style="margin-top: 10px;">
                 <div class="col-sm-2 text-right">
-                    <label>{{vm.vari[0].PART_NUMBER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label>{{vm.vari[0].PART_REVISION}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partRevision" readonly name="none" autocomplete="off">
@@ -43,19 +43,19 @@
             </div>
             <div class="row" style="margin-top: 10px;">
                 <div class="col-sm-2 text-right">
-                    <label>{{vm.vari[0].OPERATION_CODE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.operationCode" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label>{{vm.vari[0].STEP_ORDER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.stepOrder" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label>{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUB_STEP_ORDER}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.stepOrderSub" readonly name="none" autocomplete="off">
@@ -63,7 +63,7 @@
             </div>
             <div class="row" style="margin-top: 10px;">
                 <div class="col-sm-2 text-right">
-                    <label>{{vm.vari[0].SPC_SESSION}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('SPC_Session', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPC_SESSION}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.sessionSn" readonly name="none" autocomplete="off">

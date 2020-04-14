@@ -1,8 +1,8 @@
-
-// LINT_TAG 8F5166A86154AFB73958446B20015A80544A12DAAF1CD1B44E9D89F485B0D3E4
+// LINT_TAG 87BBD8ED0B5D6CB08670DE443E65F25C57BDED372F0FD6805870CBF7225A695D
 'use strict';
 import $log from 'hlog';
 import ChProcessReportTypeController from '../chProcessReportType.controller';
+import { openZoomMemoForm } from '../../../../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeController {
     constructor(chProcessReportTypeBodyAndClosingService, dataService, $state, chProcessReportTypeDomain, $stateParams, $q, $scope, $location, $timeout, chProcessReportTypeService, messageDialogBoxService) {
@@ -23,6 +23,16 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
             this.loadChProcessReportTypePageFooter();
             this.loadChProcessReportTypeClose();
         });
+
+        this.pageFooterTextEdit = () => {
+            this.domain.currentSelectedRecord.pageFooterTextUpdated = true;
+            this.dataModified();
+        };
+
+        this.closingTextEdit = () => {
+            this.domain.currentSelectedRecord.closingTextUpdated = true;
+            this.dataModified();
+        };
     }
 
     loadChProcessReportTypeClose() {
@@ -127,6 +137,34 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    openZoomMemo( ) {
+        this.closingTextElement = {
+            "id":            "closingText",
+            "isReadOnly":    this.domain.isScreenReadOnly,
+            "dataSource":    this.domain.currentSelectedRecord,
+            "bindValue":     'closingText',
+            "ngChangeEvent": this.closingTextEdit,
+        };
+
+        this.zoomElement = this.closingTextElement;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
+    }
+
+    openZoomMemo1( ) {
+        this.pageFooterTextElement = {
+            "id":            "pageFooterText",
+            "isReadOnly":    this.domain.isScreenReadOnly,
+            "dataSource":    this.domain.currentSelectedRecord,
+            "bindValue":     'pageFooterText',
+            "ngChangeEvent": this.pageFooterTextEdit,
+        };
+
+        this.zoomElement = this.pageFooterTextElement;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
     }
 }
 

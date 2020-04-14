@@ -1,4 +1,4 @@
-// LINT_TAG E9A2D9B81BC571A9FB4F2D3D65E3CC805EB171A9C3D20254C14098F2056C4409
+// LINT_TAG 4EFEF3AAB8BDC72ABFF5467FA578AABA532033402373B0C8C57A56DCF4DA527D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4876,6 +4876,10 @@ class DataService {
         return this.doPut('getWorkInstructionList', params);
     }
 
+    getWorkInstructionChangeEvents(params) {
+        return this.doPut('wo/workInstChangeEvents', params);
+    }
+
     deletespecificinstructiondata(params) {
         return this.doPut('deletespecificinstructiondata', params);
     }
@@ -8094,6 +8098,10 @@ class DataService {
 
     cancelPlanApproval(params) {
         return this.doPut("gd/cancelPlanApproval", params);
+    }
+
+    cancelChangeEvent(params) {
+        return this.doPut("gd/cancelChangeEvent", params);
     }
 
     sortPlanApprovals(params) {

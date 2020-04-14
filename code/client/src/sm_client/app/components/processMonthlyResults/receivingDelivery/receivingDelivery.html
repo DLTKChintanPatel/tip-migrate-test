@@ -17,11 +17,11 @@
         </div>
         <div class="col-sm-12 form-inline">
             <div class="col-md-4 col-sm-12">
-                <label for="">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
+                <label for="" ng-mouseenter="vm.openHelpInfo('Allowable_Days_Early', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
                 <input type="text" size="4" class="form-control input-sm" id="allowableDaysEarly" readonly ng-model="vm.domain.settings.earlyShipDays" name="allowableDaysEarly" name="allowableDaysEarly" autocomplete="off">
             </div>
             <div class="col-md-4 col-sm-12">
-                <label for="">{{vm.vari[0].ALLOWABLE_LATE}}</label>
+                <label for="" ng-mouseenter="vm.openHelpInfo('Allowable_Days_Late', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOWABLE_LATE}}</label>
                 <input type="text" size="4" class="form-control input-sm" id="allowableDaysLate" readonly ng-model="vm.domain.settings.lateShipDays" name="allowableDaysLate" name="allowableDaysLate" autocomplete="off">
             </div>
             <div class="col-md-4 col-sm-12">
@@ -98,7 +98,7 @@
                     <hr class="sqm-hr">
                     <div class="col-sm-12">
                         <div class="col-sm-2"></div>
-                        <div class="col-sm-4"><label style="float:right">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
+                        <div class="col-sm-4"><label style="float:right" ng-mouseenter="vm.openHelpInfo('RI_Delivery_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
                         <div class="col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="riDeliveryRating" readonly ng-model="vm.domain.riDelivery.result" name="riDeliveryRating" name="riDeliveryRating" autocomplete="off">
                         </div>
@@ -111,25 +111,25 @@
                 <div class="col-md-5 col-sm-12">
                     <div class="col-sm-12">
                         <div class="radio">
-                            <label><input type="radio" name="dateTypeRadio" id="useRecDateScheduled" disabled ng-checked="vm.domain.settings.useRecDateScheduled == 'T'" >{{vm.vari[0].DATE_SCHEDULED}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Date_Scheduled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" name="dateTypeRadio" id="useRecDateScheduled" disabled ng-checked="vm.domain.settings.useRecDateScheduled == 'T'" >{{vm.vari[0].DATE_SCHEDULED}}</label>
                         </div>
                         <br/>
                         <div class="radio">
-                            <label><input type="radio" name="dateTypeRadio" id="useRecDatePromised" disabled ng-checked="vm.domain.settings.useRecDatePromised == 'T'">{{vm.vari[0].DATE_PROMISED}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Date_Originally_Promised', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" name="dateTypeRadio" id="useRecDatePromised" disabled ng-checked="vm.domain.settings.useRecDatePromised == 'T'">{{vm.vari[0].DATE_PROMISED}}</label>
                         </div>
                         <br/>
                         <div class="radio">
-                            <label><input type="radio" name="dateTypeRadio" id="useRecDateMRP" disabled ng-checked="vm.domain.settings.useRecDateMRP == 'T'">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Date_MRP_Needs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" name="dateTypeRadio" id="useRecDateMRP" disabled ng-checked="vm.domain.settings.useRecDateMRP == 'T'">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                         </div>
                     </div>
                     <div class="col-sm-12">&nbsp;</div>
                     <div class="col-sm-12">{{vm.vari[0].DATE_RANGE}}</div>
                     <div class="col-sm-12">
                         <div class="radio">
-                            <label><input type="radio" ng-checked="vm.domain.settings.winOrScaleDel != 'Scale'" disabled name="dateRangeRadio">{{vm.vari[0].WINDOW}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Date_Range_Window_or_Scale', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-checked="vm.domain.settings.winOrScaleDel != 'Scale'" disabled name="dateRangeRadio">{{vm.vari[0].WINDOW}}</label>
                         </div>
                         <div class="radio">
-                            <label><input type="radio" ng-checked="vm.domain.settings.winOrScaleDel == 'Scale'" disabled name="dateRangeRadio">{{vm.vari[0].SCALE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Date_Range_Window_or_Scale', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-checked="vm.domain.settings.winOrScaleDel == 'Scale'" disabled name="dateRangeRadio">{{vm.vari[0].SCALE}}</label>
                         </div>
                     </div>
                 </div>
