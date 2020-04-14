@@ -1,3 +1,4 @@
+// LINT_TAG F05F7570A72E28ABB1AE573866BF27FFA05BE81160BA1BBDF7699A118C2CBB58
 package com.tiptech.cleandbtool.entities.enums;
 
 public final class Enums {

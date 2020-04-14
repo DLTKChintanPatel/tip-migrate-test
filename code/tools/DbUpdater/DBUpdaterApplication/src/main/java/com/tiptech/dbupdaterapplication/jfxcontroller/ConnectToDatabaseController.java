@@ -1,3 +1,4 @@
+// LINT_TAG C14F1F163827944FD2D1D2DC32BAFFEFBFB52B63DA125011E32043D2A9BFC410
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +18,6 @@ import com.jfoenix.controls.JFXTextField;
 import com.tiptech.dbupdaterapplication.utils.Enums;
 import com.tiptech.dbupdaterapplication.utils.StringUtils;
 import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -25,7 +25,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
-import javafx.scene.layout.Background;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -115,16 +114,16 @@ public class ConnectToDatabaseController implements Initializable {
     private String getDatabaseType() {
         return StringUtils.toStringValue(this.databaseTypeComboBox.getValue());
     }
-    private String getConnectionUrl() {
-        return StringUtils.toStringValue(this.connectionUrlField.getText());
-    }
-    private String getDatabaseName() {
-        return StringUtils.toStringValue(this.databaseNameField.getText());
-    }
-    private String getUsername() {
-        return StringUtils.toStringValue(this.userNameField.getText());
-    }
-    private String getPassword() {
-        return StringUtils.toStringValue(this.passwordField.getText());
-    }
+//    private String getConnectionUrl() {
+//        return StringUtils.toStringValue(this.connectionUrlField.getText());
+//    }
+//    private String getDatabaseName() {
+//        return StringUtils.toStringValue(this.databaseNameField.getText());
+//    }
+//    private String getUsername() {
+//        return StringUtils.toStringValue(this.userNameField.getText());
+//    }
+//    private String getPassword() {
+//        return StringUtils.toStringValue(this.passwordField.getText());
+//    }
 }

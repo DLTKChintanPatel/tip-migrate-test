@@ -1,3 +1,4 @@
+// LINT_TAG 330BA69CB28CECCFF4B6AC61876B168CADA551AF05F973591F2B2BFEF1215572
 package com.tiptech.cleandbtool.dto;
 
 public class DatabaseColumnProperties {

@@ -1,3 +1,4 @@
+// LINT_TAG D250CD0B5017A0AB8DD64E568F91E66D1605E926C37DAB32787520EBB479AA78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,15 +6,8 @@
  */
 package com.tiptech.dbupdaterapplication.jfxcontroller;
 
-import java.io.FileInputStream;
-import java.net.URL;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.image.Image;
 import javafx.stage.Stage;
-import javax.swing.ImageIcon;
 
 /**
  *

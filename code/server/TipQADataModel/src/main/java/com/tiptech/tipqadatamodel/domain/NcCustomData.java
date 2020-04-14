@@ -1,4 +1,4 @@
-// LINT_TAG 379C0AA56CDAC215F583FADB82FF931EF0B5CEDBB325217BCB4D234441B1B841
+// LINT_TAG 98D14961D153593277CD5BDDDCC7B6AA12C7E8DF0E42677E487F0763FF24C8BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,23 @@ public class NcCustomData extends DomainBase {
     public NcCustomData(String textValue, BigDecimal numberValue, String whoModified, Date dateModified, long revision, long ncsn, String ncLetter, Long ncLine, String screenName, long GUiElementsFk, long elementId, String businessUnit) {
         this.textValue = textValue;
         this.numberValue = numberValue;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.revision = revision;
+        this.ncsn = ncsn;
+        this.ncLetter = ncLetter;
+        this.ncLine = ncLine;
+        this.screenName = screenName;
+        this.GUiElementsFk = GUiElementsFk;
+        this.elementId = elementId;
+        this.businessUnit = businessUnit;
+    }
+
+    public NcCustomData(String textValue, BigDecimal numberValue, Date dateValue, long textMtsn, String whoModified, Date dateModified, long revision, long ncsn, String ncLetter, Long ncLine, String screenName, long GUiElementsFk, long elementId, String businessUnit) {
+        this.textValue = textValue;
+        this.numberValue = numberValue;
+        this.dateValue = dateValue;
+        this.textMtsn = textMtsn;
         this.whoModified = whoModified;
         this.dateModified = dateModified;
         this.revision = revision;

@@ -1,3 +1,4 @@
+// LINT_TAG E571A469CC095B4F2E41A7F18A5485A074E6D8AD7F2E0BE369D909A90CDA5EC5
 package com.tiptech.cleandbtool.utils;
 
 import com.tiptech.cleandbtool.entities.enums.Settings;
@@ -88,8 +89,11 @@ public class Utils {
                 return  1;
             }
         }
-        if(dbVersion.length < tipVersion.length) return -1;
-        else if(dbVersion.length > tipVersion.length ) return 1;
+        if(dbVersion.length < tipVersion.length) {
+            return -1;
+        } else if(dbVersion.length > tipVersion.length ) {
+            return 1;
+        }
         return  0;
     }
 
