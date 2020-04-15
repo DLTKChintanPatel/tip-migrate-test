@@ -1,4 +1,4 @@
-// LINT_TAG E9CB58681309320FA8701E9A04B71E020DDE1D2A1BF99F21364ED661B2CFD9B6
+// LINT_TAG 54757C416B2B1B2A28CE757579D651389996DDA5308FF3DF5131920CB7E86A40
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -75,7 +75,7 @@ class mdRoutingListController extends mdRoutingController {
                 self.domain.selectedRouting = (self.domain.routingList && self.domain.routingList.length > 0) ? self.domain.routingList[0] : {};
                 self.getRouteCodeData(self.domain.selectedRouting, false);
             }
-            e.component.columnOption('routeReleased', 'visible', !self.isBUORACLEIntegrated);
+            self.setVisibility(self.gridListContainer, 'routeReleased', !self.isBUORACLEIntegrated);
         };
 
         let superOnRowScroll = gridConfig.onRowScroll;

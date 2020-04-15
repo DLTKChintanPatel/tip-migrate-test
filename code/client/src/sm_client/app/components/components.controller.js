@@ -1,4 +1,4 @@
-// LINT_TAG EE28C673D16F11A7D2A706FF6E35ABD89E9904C42CE854790E472CD07BEBA57B
+// LINT_TAG F7CE97F987F23A23D35A98CAABD3BF10228C9AC0F45E9DC4F5FE744EC72ABA0F
 /**
  * Base controller class
  */
@@ -1977,6 +1977,11 @@ class ComponentController {
         } else {
             return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
         }
+    }
+
+    setVisibility(gridContainer, dataField, shouldDisplay) {
+        let dataGrid = getGridInstance( gridContainer );
+        dataGrid.columnOption(dataField, 'visible', shouldDisplay);
     }
 }
 

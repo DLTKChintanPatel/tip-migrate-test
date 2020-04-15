@@ -1,4 +1,4 @@
-// LINT_TAG E242202E9855CFF9E36B4624084090B6C748C11EB050F8870A2485710938277B
+// LINT_TAG ACF4F56BD31AFFC2338D7780CB76775B97F83C1588C1E5ECBCDB2FCAD3B87D58
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -139,7 +139,7 @@ class WOListController extends MasterDataController {
                         } );
                 }
             }
-            e.component.columnOption('routeReleased', 'visible', !self.domain.isBUORACLEIntegrated);
+            self.setVisibility(self.woListGridContainer, 'routeReleased', !self.domain.isBUORACLEIntegrated);
         };
         gridConfig.onSelectionChanged = ( e ) => {
 

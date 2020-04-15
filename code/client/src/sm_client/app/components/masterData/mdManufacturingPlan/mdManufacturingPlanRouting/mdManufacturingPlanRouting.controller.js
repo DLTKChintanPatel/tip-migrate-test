@@ -1,4 +1,4 @@
-// LINT_TAG 6A4740048AB7F409B0C37A0A77EBAB78C63762EFCFB3872EDFE924B164833269
+// LINT_TAG 915B3AD5762827596DBACACD6AA0C4E9B20034E64D9F99B713ABFF0A232C567D
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -220,7 +220,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
             }
-            e.component.columnOption('routeReleased', 'visible', !self.isBUORACLEIntegrated);
+            self.setVisibility(self.historyRouteCodeGridContainer, 'routeReleased', !self.isBUORACLEIntegrated);
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
