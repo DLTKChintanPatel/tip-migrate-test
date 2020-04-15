@@ -1,4 +1,4 @@
-// LINT_TAG D3B5DE31F14116AC0857E7C5F357A3B45DADA5815A569A6DEFFEA5914F146C64
+// LINT_TAG 492CB39944E633F8323FCE9726CD66755AE6E37C18D9DBC6D447943978DF7723
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -132,6 +132,7 @@ class NcIdentificationController extends NonconformanceController {
         this.workOrderSerials = [];
         this.ncIsOnHold = false;
         this.isPoValid = true;
+        this.workOrderLotInteg = false;
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom
@@ -313,6 +314,7 @@ class NcIdentificationController extends NonconformanceController {
                 // Creating new NC from ShopFloor
                 this.ncRecord.ncnumber = '';
                 this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
+                this.ncRecord.lotCode = this.domain.sfeWorkOrder.lotCode;
                 this.ncRecord.ncPn = this.domain.sfeWorkOrder.partNumber;
                 this.ncRecord.ncPnRev = this.domain.sfeWorkOrder.partRevision;
                 this.ncRecord.ncPnDesc = this.domain.sfeWorkOrder.partDesc;
@@ -1476,8 +1478,34 @@ class NcIdentificationController extends NonconformanceController {
 
     clickOkOnTraceModal() {
         angular.element('#tracebility').modal('hide');
+        this.workOrderLotInteg = false;
         if (this.domain.isNcCreateInit) {
-            this.assignTracebility();
+            if ((this.domain.isShopFloorNc || !this.stateParams.isCreateFromOtherMod)
+            && this.partInfo.traceByLotCode === 'T'
+            && this.domain.ncType.invokeTraceControl != 'N'
+            && !this.isNullOrEmpty(this.ncRecord.workOrder)
+            && !this.isNullOrEmpty(this.ncRecord.lotCode)) {
+                this.messageDialogBoxService.show(this.getVariMessage("LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_NC"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        let element = {
+                            "serialNumber": null,
+                            "lotCode":      this.ncRecord.lotCode,
+                            "dateCode":     null,
+                            "heatCode":     null,
+                            "quantity":     this.ncRecord.ncQtyNc,
+                            "transactSn":   0
+                        };
+                        this.traceByLotGridData = [];
+                        this.traceByLotGridData.push(element);
+                        this.workOrderLotInteg = true;
+                        this.assignTracebility();
+                    } else {
+                        this.assignTracebility();
+                    }
+                });
+            } else {
+                this.assignTracebility();
+            }
         } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T") {
             if (this.isTraceByLotDateHeat == true && this.isTraceBySerial == true) {
                 this.isTracebilityUpdating = true;
@@ -1545,6 +1573,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     traceByLotCancel() {
+        this.workOrderLotInteg = false;
         if (this.partInfo && this.partInfo.isValid) {
             if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
                 if (this.partInfo.traceByLotCode == 'T' || this.partInfo.traceByDateCode == 'T' || this.partInfo.traceByHeatCode == 'T') {
@@ -1605,6 +1634,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     traceByLotOk(disableValidateLot = false) {
+        this.workOrderLotInteg = false;
         if (!this.traceByLotGridCanEdit) {
             angular.element('#traceByLot').modal('hide');
             this.traceByLotGridCanEdit = true;
@@ -2560,6 +2590,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncFactoryCode = woData.factoryCode;
         this.ncRecord.ncContract = woData.contract;
         this.ncRecord.ncPnCost = woData.partStdCost;
+        this.ncRecord.lotCode = woData.lotCode;
         this.ncRecord.dueDate = (woData.schCompleteDate ? this.frmtDateToDate(woData.schCompleteDate) : null);
     }
 
@@ -4087,7 +4118,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     loadTraceByLotGrid() {
-        this.traceByLotGridData = [];
+        this.traceByLotGridData = this.workOrderLotInteg ? this.traceByLotGridData : [];
         if (this.isTraceBySerial || this.isTraceByLotDateHeat) {
             for (let i = 0; i < this.traceBySerialGridData.length; i++) {
                 let element = {
@@ -4371,8 +4402,12 @@ class NcIdentificationController extends NonconformanceController {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
                 if (e.dataField === 'lotCode') {
-                    e.editorElement.addClass('uppercase');
-                    this.columnValueChanged(e, 'lotCode');
+                    if (e.row.data.lotCode == self.ncRecord.lotCode) {
+                        e.editorOptions.readOnly = true;
+                    } else {
+                        e.editorElement.addClass('uppercase');
+                        this.columnValueChanged(e, 'lotCode');
+                    }
                 } else if (e.dataField === 'heatCode') {
                     e.editorElement.addClass('uppercase');
                     this.columnValueChanged(e, 'heatCode');

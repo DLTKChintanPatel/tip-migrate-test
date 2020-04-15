@@ -228,7 +228,7 @@
                     <div class="col-sm-5">
                         <div class="pull-right">
                             <button class="btn btn-md btn-sm btn-primary" ng-click="vm.saveTraceable()">{{vm.vari[0].OK}}</button>
-                            <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                            <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click = "vm.cancelTraceable()">{{vm.vari[0].CANCEL}}</button>
                             <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addTraceRow()" ng-if="!vm.isSerialized()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
