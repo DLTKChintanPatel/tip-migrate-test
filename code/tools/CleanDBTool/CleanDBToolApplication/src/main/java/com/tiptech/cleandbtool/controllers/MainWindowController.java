@@ -14,7 +14,7 @@ import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.entities.enums.Settings;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.services.PartNumberService;
-import com.tiptech.cleandbtool.services.ProcessThreadService;
+import com.tiptech.cleandbtool.services.ProcessService;
 import com.tiptech.cleandbtool.utils.Log;
 import com.tiptech.cleandbtool.utils.Utils;
 import javafx.event.ActionEvent;
@@ -136,8 +136,8 @@ public class MainWindowController implements Initializable {
         ringProgressIndicator.setInnerCircleRadius(300);
         ringProgressIndicator.setTotal(totalPartNumber);
         progressStackPane.getChildren().add(ringProgressIndicator);
-        ProcessThreadService processThread = new ProcessThreadService(ringProgressIndicator, this);
-        processThread.start();
+        ProcessService processService = new ProcessService(ringProgressIndicator, this);
+        processService.startProcess();
     }
     @FXML
     public void detailedLogButtonClicked(ActionEvent event) {
