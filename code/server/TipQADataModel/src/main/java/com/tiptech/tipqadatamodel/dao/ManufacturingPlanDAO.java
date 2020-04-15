@@ -1,4 +1,4 @@
-// LINT_TAG BDCD870F01088A714C2EB4C85F1BF9693564611D3233DD8B08819F241FEF02C8
+// LINT_TAG B62E69ADB1450540CC96C985863A47926506AB5B81861EB3F7D9C79E33D8092D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -74,7 +74,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     @Autowired
     private ShopFloorDAO shopFloorDAO;
     
-    public List<ManufacturingPlanDTO> getManufacturingPlanQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList) {
+    public List<ManufacturingPlanDTO> getManufacturingPlanQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, String radio) {
         StringBuilder sql = new StringBuilder(4096);
         addManufacturingPlanQuerySelectString(sql);
         
@@ -96,7 +96,14 @@ public class ManufacturingPlanDAO extends BaseDAO{
         
         sql.append("        WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit \n");
         sql.append("        AND G_MANUFACTURING_PLAN.R_STATUS = :rStatus  \n");
-        
+        if("latestWip".equals(radio)){
+            sql.append("  AND G_MANUFACTURING_PLAN.PLAN_REVISION = (SELECT MAX(PLAN_REVISION) FROM G_MANUFACTURING_PLAN P2 WHERE P2.BUSINESS_UNIT = G_MANUFACTURING_PLAN.BUSINESS_UNIT AND P2.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER)  \n");
+        } else if("latestAppr".equals(radio)){
+            sql.append("  AND G_MANUFACTURING_PLAN.PLAN_REVISION = (SELECT MAX(PLAN_REVISION) FROM G_MANUFACTURING_PLAN P2 WHERE P2.BUSINESS_UNIT = G_MANUFACTURING_PLAN.BUSINESS_UNIT AND P2.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER AND P2.PLAN_APPROVAL_STATUS = 'APPROVED') \n");
+        }
+//        else if("all".equals(radio)){
+//            Do nothing this is already what is happening without radio select
+//        }
         for(String crit : qOptions.getCriteria()) {
             sql.append(crit);
             sql.append("\n");

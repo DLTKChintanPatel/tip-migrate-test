@@ -1,4 +1,4 @@
-// LINT_TAG CDE2349015D3AA21B3AF2FCDCC2F7DDF6181A95D0ADCEA141816DCD6836BBB1E
+// LINT_TAG 38C3D5BBC841E47E2C8443D062EBDF89E4A27C74D6F48E07B7C3CD6E120405AE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1306,7 +1306,7 @@ public class ManufacturingPlanService {
         ManufacturingPlanQueryListResponseDTO response = new ManufacturingPlanQueryListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        List<ManufacturingPlanDTO> manufacturinPlanList = manufacturingPlanDAO.getManufacturingPlanQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList);
+        List<ManufacturingPlanDTO> manufacturinPlanList = manufacturingPlanDAO.getManufacturingPlanQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList, request.getRadioChoice());
         response.setManufacturingPlanList(manufacturinPlanList);
         return response;
     }
