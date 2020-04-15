@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG 36EB64181945503FB3E735AB63717DF505720146EB46F33B8E8A12E8A6FD7AB8
+// LINT_TAG D5C5AFC315DF33F8ED459F067D11325D49C1CFA379EC071EEFD5AE533F53D2A0
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -27,6 +27,17 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
             this.qeueryFromDashboard();
         }
 
+        if (!this.domain.addCol) {
+            this.domain.addCol = {};
+        }
+
+        this.domain.addCol.radio = {
+            "model":  "latestWip",
+            "radio1": { "val": "latestWip", "display": "LATEST_WIP_APPROVAL_REVISIONS", "check": true },
+            "radio2": { "val": "latestAppr", "display": "LATEST_APPROVAL_REVISIONS", "check": false },
+            "radio3": { "val": "all", "display": "ALL_PLANS_AND_REVISIONS", "check": false }
+        };
+
         this.queryArg = {
             "queryType":           'MANUFAC_PLAN',
             "accessName":          '',
@@ -37,8 +48,7 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
             "addCol":              this.domain.addCol,
             "hideQueryBuilder":    true,
             "hideSavedQueries":    true,
-            "barCodeHandleMethod": this.barCodeHandleMethod
-            //TO DO update domain.addCol
+            "barCodeHandleMethod": this.barCodeHandleMethod,
         };
 
         $scope.$on('SEND_QB_PREP', function () {
