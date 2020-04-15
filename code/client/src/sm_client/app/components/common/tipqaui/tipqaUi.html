@@ -760,6 +760,14 @@
 		</div>
 	</div>
 </div>
+<div ng-if="vm.element.elementType == 'recordAsset'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-sm-12">
+			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" capitalize="true"/>
+		</div>
+	</div>
+</div>
 <!-- DDD: Commenting below code after talking to NJP since same name element exist and it is most updated -->
 <!-- <div class="slimAttachmentBar" ng-if="vm.element.elementType == 'attachmentbarWithTextarea'" ng-show="vm.element.isVisible">
 	<div class="row">

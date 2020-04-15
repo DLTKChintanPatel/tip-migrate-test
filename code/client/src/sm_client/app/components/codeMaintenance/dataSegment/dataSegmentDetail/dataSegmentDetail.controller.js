@@ -1,10 +1,12 @@
-// LINT_TAG 1F49C7A16F8FC0884B2E2FC93A1B48002D370779418D03B4F2D35766F35A0153
+// LINT_TAG B4D9245EF55D042AF01E066546B5CF438A815808B6C180A33E7C9FF8B67EDF3F
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
 import { openInventoryItemNumberFindForm } from '../../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 
 class DataSegmentDetailController extends DataSegmentController {
     constructor(dataSegmentDetailService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice, messageDialogBoxService) {
@@ -214,6 +216,8 @@ class DataSegmentDetailController extends DataSegmentController {
                 this.domain.customDataCalcGridData = this.segmentRecord.customGrid ? this.segmentRecord.customGrid : [];
                 this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
                 this.currentCustomGrid = angular.copy(this.domain.customDataCalcGridData);
+            } else if (this.segmentRecord.elementType == 'recordAsset') {
+                this.setAssetInputLabel();
             }
             this.updatePreviewElement();
             this.methodChanged();
@@ -249,6 +253,18 @@ class DataSegmentDetailController extends DataSegmentController {
             }
             if (this.previewElement.elementType == 'attachmentbarWithTextarea') {
                 this.previewElement.attachmentSettings = this.getAttachmentSettings();
+            }
+            if (this.previewElement.elementType == 'recordAsset') {
+                this.previewElement.isRequired = this.segmentRecord.isRequired == 'T';
+                if (this.segmentRecord.assetInputType == 'assetNumber') {
+                    let label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                    this.previewElement.label = label.replace('%1%', this.segmentRecord.assetNumber || '');
+                } else if (this.segmentRecord.assetInputType == 'assetFamily') {
+                    let label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                    this.previewElement.label = label.replace('%1%', this.segmentRecord.assetFamily || '');
+                } else {
+                    this.previewElement.label = '';
+                }
             }
             /*
                 Badri 04/14 : Temporary solution to prevent the bad preview of radio group
@@ -723,6 +739,20 @@ class DataSegmentDetailController extends DataSegmentController {
             customAttributes.customGrid = this.domain.customDataCalcGridData;
         }
 
+        //Attributes for recordAsset
+        if (this.selectedElementType.id == "recordAsset") {
+            customAttributes.assetInputType = this.segmentRecord.assetInputType;
+            customAttributes.isRequired = this.segmentRecord.isRequired;
+            if (this.segmentRecord.assetNumber) {
+                customAttributes.assetNumber = this.segmentRecord.assetNumber;
+                params.assetNumber = this.segmentRecord.assetNumber;
+            }
+            if (this.segmentRecord.assetFamily) {
+                customAttributes.assetFamily = this.segmentRecord.assetFamily;
+                params.assetFamily = this.segmentRecord.assetFamily;
+            }
+        }
+
         params.attributes = JSON.stringify(customAttributes);
         //create clob---End
         params.businessUnit = this.userData.businessUnit;
@@ -902,6 +932,7 @@ class DataSegmentDetailController extends DataSegmentController {
                      this.selectedElementType.id == 'radiogroup' ||
                      this.selectedElementType.id == 'spcDataEntry' ||
                      this.selectedElementType.id == 'customDataCalculation' ||
+                     this.selectedElementType.id == 'recordAsset' ||
                      this.selectedElementType.id == 'timeLapseEvent'));
     }
 
@@ -1562,6 +1593,74 @@ class DataSegmentDetailController extends DataSegmentController {
 
     disableAddTimeLapseRow () {
         return this.timeLapseEventListData.length > 1;
+    }
+
+    assetInputTypeChanged() {
+        this.clearAssetInputs();
+        this.setAssetInputLabel();
+        this.dataModified();
+        this.updatePreviewElement();
+    }
+
+    setAssetInputLabel() {
+        if (this.segmentRecord.assetInputType == 'assetNumber') {
+            this.assetTypeLabel = this.vari[0].ASSET_NUMBER_TO_CAPTURE;
+        } else if (this.segmentRecord.assetInputType == 'assetFamily') {
+            this.assetTypeLabel = this.vari[0].ASSET_FAMILY_TO_CAPTURE;
+        } else {
+            this.assetTypeLabel = '';
+        }
+    }
+
+    clearAssetInputs(clearAll) {
+        if (this.segmentRecord.assetInputType != 'assetNumber' || clearAll) {
+            this.segmentRecord.assetNumber = '';
+        }
+        if (this.segmentRecord.assetInputType != 'assetFamily' || clearAll) {
+            this.segmentRecord.assetFamily = '';
+        }
+    }
+
+    openAssetFamilyFindForm () {
+        angular.element( '#assetFamilyQuery' ).modal( 'show' );
+        openAssetFamilyFindForm(this);
+    }
+
+    assetFamilyFindFormGridClickOK(selectedRows) {
+        angular.element( '#assetFamilyQuery' ).modal( 'hide' );
+        if (selectedRows && selectedRows.length > 0) {
+            this.segmentRecord.assetFamily = selectedRows[0].toolFamily;
+            this.dataModified();
+            this.updatePreviewElement();
+        }
+    }
+
+    openAssetNumberFindForm() {
+        angular.element( '#assetNumberQuery' ).modal( 'show' );
+        openAssetNumberFindForm(this);
+    }
+
+    assetNumberFindFormGridClickOK(rows) {
+        angular.element( '#assetNumberQuery' ).modal( 'hide' );
+        if (rows && rows.length > 0) {
+            this.segmentRecord.assetNumber = rows[0].toolNum;
+            this.dataModified();
+            this.updatePreviewElement();
+        }
+    }
+
+    segmentTypeChanged() {
+        if (this.newRecord && this.selectedElementType.id == 'recordAsset') {
+            this.setDefaultForRecordAsset();
+        }
+        this.dataModified();
+        this.updatePreviewElement();
+    }
+
+    setDefaultForRecordAsset() {
+        this.segmentRecord.assetInputType = 'assetNumber';
+        this.clearAssetInputs(true);
+        this.setAssetInputLabel();
     }
 }
 
