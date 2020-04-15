@@ -17,6 +17,7 @@ import com.tiptech.cleandbtool.services.PartNumberService;
 import com.tiptech.cleandbtool.services.ProcessService;
 import com.tiptech.cleandbtool.utils.Log;
 import com.tiptech.cleandbtool.utils.Utils;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -192,12 +193,12 @@ public class MainWindowController implements Initializable {
 
     public void updateBeforeProcess(String partNumber, String module) {
         String text = "Processing Part Number: " + partNumber + " for Module: " + module;
-        currentAction.setText(text);
+        Platform.runLater(() -> currentAction.setText(text));
         updateLog(text);
     }
 
     public void updateAfterProcess(boolean isCompleted) {
-        String text = isCompleted ? "Completed." : "Failed";
+        String text = isCompleted ? "Completed.\n\n" : "Failed\n\n";
         updateLog(text);
     }
 
@@ -205,7 +206,7 @@ public class MainWindowController implements Initializable {
         Log.appendLog(logText);
         LogDetailsController logDetailsController = logDetailLoader.getController();
         if (!isNull(logDetailsController)) {
-            logDetailsController.populateLog(logText + "\n");
+            Platform.runLater(() -> logDetailsController.populateLog(logText + "\n"));
         }
     }
 
@@ -214,13 +215,9 @@ public class MainWindowController implements Initializable {
         fileChooser.setDisable(false);
         mainMenuBar.setDisable(false);
         String text = "Process Finished!";
-        currentAction.setText(text);
-        Log.appendLog(text);
+        Platform.runLater(() -> currentAction.setText(text));
+        updateLog(text);
         Log.appendLineBreak();
-        LogDetailsController logDetailsController = logDetailLoader.getController();
-        if (!isNull(logDetailsController)) {
-            logDetailsController.populateLog(text + "\n");
-        }
     }
 
     public void initializeLogWindow() throws IOException {

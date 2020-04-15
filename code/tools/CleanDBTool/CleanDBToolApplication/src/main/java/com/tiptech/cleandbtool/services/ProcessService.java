@@ -43,7 +43,7 @@ public class ProcessService{
 
             @Override
             protected void done() {
-                Platform.runLater(() -> mainWindowController.processFinished());
+                mainWindowController.processFinished();
             }
 
         }).execute();
@@ -63,17 +63,17 @@ public class ProcessService{
     }
 
     private boolean processPartNumberByModule(String partNumber, String businessUnit, String moduleName) {
-        Platform.runLater(() -> mainWindowController.updateBeforeProcess(partNumber, moduleName));
+        mainWindowController.updateBeforeProcess(partNumber, moduleName);
         boolean success = false;
         switch (moduleName) {
             case "RI":
-//                success = riModuleService.deleteFromRiTables(partNumber, businessUnit);
+                success = riModuleService.deleteFromRiTables(partNumber, businessUnit);
                 success = true;
-                try {
-                    Thread.sleep(10);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
+//                try {
+//                    Thread.sleep(10);
+//                } catch (InterruptedException e) {
+//                    e.printStackTrace();
+//                }
                 break;
             case "IP":
                 //success = riModuleService.deleteFromRiTables(partNumber, businessUnit);
@@ -83,7 +83,7 @@ public class ProcessService{
 
         }
         boolean finalSuccess = success;
-        Platform.runLater(() -> mainWindowController.updateAfterProcess(finalSuccess) );
+        mainWindowController.updateAfterProcess(finalSuccess);
         return success;
     }
 }

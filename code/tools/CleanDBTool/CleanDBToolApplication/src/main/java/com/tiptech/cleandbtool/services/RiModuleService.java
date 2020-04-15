@@ -143,14 +143,6 @@ public class RiModuleService {
         }
     }
 
-//    private boolean deleteFromRiNumCustDataCalcHist(String partNumber, String businessUnit) throws Exception {
-//        if cleanDbRepository.tableExists("RI_NUM_CUST_DATA_CALC_HIST") {
-//            Delete From RI_NUM_CUST_DATA_CALC_HIST where ri_num_result_fk not in (select ri_num_result_pk from ri_num_result);
-//        }else {
-//            return false;
-//        }
-//    }
-
     private boolean deleteFromRiPriority(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ri_priority")) {
             return cleanDbRepository.deleteTableDataByPart("ri_priority", "PART_NUMBER", partNumber, businessUnit);
@@ -174,14 +166,6 @@ public class RiModuleService {
             return false;
         }
     }
-
-//    private boolean deleteFromRiNumResult(String partNumber, String businessUnit) throws Exception {
-//        if cleanDbRepository.tableExists("ri_sn_meas") {
-//            Delete From ri_sn_meas where num_result_sn not in (select num_result_sn from ri_num_result where business_unit = :businessUnit) and business_unit = :businessUnit;
-//        }else {
-//            return false;
-//        }
-//    }
 
     private boolean deleteFromRiTime(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ri_time")) {
@@ -233,22 +217,6 @@ public class RiModuleService {
         }
     }
 
-//    private boolean deleteFromRiSampLevel(String partNumber, String businessUnit) throws Exception {
-//        if (cleanDbRepository.tableExists("ri_samp_level")) {
-//            Delete From ri_samp_level where ri_master_pk not in (select ri_master_pk from ri_master);
-//        } else {
-//            return false;
-//        }
-//    }
-
-//    private boolean deleteFromRiSampLevelHist(String partNumber, String businessUnit) throws Exception {
-//        if (cleanDbRepository.tableExists("ri_samp_level_hist")) {
-//            Delete From ri_samp_level_hist where ri_master_pk not in (select ri_master_pk from ri_master);
-//        } else {
-//            return false;
-//        }
-//    }
-
     private boolean deleteFromRiRecordAudit(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ri_record_audit")) {
             if (cleanDbRepository.deleteMemoText("ri_memo_text", "ri_record_audit", "audit_comments_mtsn", "RISN", "RI_RECORD", "PART_NUMBER", partNumber, businessUnit)) {
@@ -288,6 +256,39 @@ public class RiModuleService {
             return false;
         }
     }
+
+//    private boolean deleteFromRiNumCustDataCalcHist(String partNumber, String businessUnit) throws Exception {
+//        if cleanDbRepository.tableExists("RI_NUM_CUST_DATA_CALC_HIST") {
+//            Delete From RI_NUM_CUST_DATA_CALC_HIST where ri_num_result_fk not in (select ri_num_result_pk from ri_num_result);
+//        }else {
+//            return false;
+//        }
+//    }
+
+//    private boolean deleteFromRiNumResult(String partNumber, String businessUnit) throws Exception {
+//        if cleanDbRepository.tableExists("ri_sn_meas") {
+//            Delete From ri_sn_meas where num_result_sn not in (select num_result_sn from ri_num_result where business_unit = :businessUnit) and business_unit = :businessUnit;
+//        }else {
+//            return false;
+//        }
+//    }
+
+
+//    private boolean deleteFromRiSampLevel(String partNumber, String businessUnit) throws Exception {
+//        if (cleanDbRepository.tableExists("ri_samp_level")) {
+//            Delete From ri_samp_level where ri_master_pk not in (select ri_master_pk from ri_master);
+//        } else {
+//            return false;
+//        }
+//    }
+
+//    private boolean deleteFromRiSampLevelHist(String partNumber, String businessUnit) throws Exception {
+//        if (cleanDbRepository.tableExists("ri_samp_level_hist")) {
+//            Delete From ri_samp_level_hist where ri_master_pk not in (select ri_master_pk from ri_master);
+//        } else {
+//            return false;
+//        }
+//    }
 
 //    private boolean deleteFromRiSampLevelHist(String partNumber, String businessUnit) throws Exception {
 //        if (cleanDbRepository.tableExists("RI_SUB_TIER_ASSOCIATION")) {
