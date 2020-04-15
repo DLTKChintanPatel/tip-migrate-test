@@ -11,12 +11,14 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
+import com.tiptech.cleandbtool.dto.ItemMaster;
 import com.tiptech.cleandbtool.entities.enums.Settings;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
-import com.tiptech.cleandbtool.services.PartNumberService;
-import com.tiptech.cleandbtool.services.ProcessThreadService;
+import com.tiptech.cleandbtool.services.ItemMasterService;
+import com.tiptech.cleandbtool.services.ProcessService;
 import com.tiptech.cleandbtool.utils.Log;
 import com.tiptech.cleandbtool.utils.Utils;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -112,9 +114,9 @@ public class MainWindowController implements Initializable {
             startProcessButton.setDisable(false);
             direcotryTxtBox.setText(selectedFile.getAbsolutePath());
             Utils.saveDirectory(selectedFile.getAbsolutePath());
-            PartNumberService partNumberService = new PartNumberService();
-            List<String> partNumbers = partNumberService.loadPartNumbers(selectedFile.getAbsolutePath());
-            totalPartNumber = partNumbers.size();
+            ItemMasterService itemMasterService = new ItemMasterService();
+            List<ItemMaster> itemMasters = itemMasterService.loadPartNumbers(selectedFile.getAbsolutePath());
+            totalPartNumber = itemMasters.size();
             totalPartNumberLabel.setText("Total Part Number: " + totalPartNumber);
             totalPartNumberLabel.setVisible(true);
         }
@@ -136,8 +138,8 @@ public class MainWindowController implements Initializable {
         ringProgressIndicator.setInnerCircleRadius(300);
         ringProgressIndicator.setTotal(totalPartNumber);
         progressStackPane.getChildren().add(ringProgressIndicator);
-        ProcessThreadService processThread = new ProcessThreadService(ringProgressIndicator, this);
-        processThread.start();
+        ProcessService processService = new ProcessService(ringProgressIndicator, this);
+        processService.startProcess();
     }
     @FXML
     public void detailedLogButtonClicked(ActionEvent event) {
@@ -157,9 +159,9 @@ public class MainWindowController implements Initializable {
         if(!directory.isEmpty()) {
             Settings.directory = directory;
             direcotryTxtBox.setText(directory);
-            PartNumberService partNumberService = new PartNumberService();
-            List<String> partNumbers = partNumberService.loadPartNumbers(directory);
-            totalPartNumber = partNumbers.size();
+            ItemMasterService itemMasterService = new ItemMasterService();
+            List<ItemMaster> itemMasters  = itemMasterService.loadPartNumbers(directory);
+            totalPartNumber = itemMasters.size();
             totalPartNumberLabel.setText("Total Part Number: " + totalPartNumber);
             totalPartNumberLabel.setVisible(true);
             startProcessButton.setDisable(false);
@@ -192,12 +194,12 @@ public class MainWindowController implements Initializable {
 
     public void updateBeforeProcess(String partNumber, String module) {
         String text = "Processing Part Number: " + partNumber + " for Module: " + module;
-        currentAction.setText(text);
+        Platform.runLater(() -> currentAction.setText(text));
         updateLog(text);
     }
 
     public void updateAfterProcess(boolean isCompleted) {
-        String text = isCompleted ? "Completed." : "Failed";
+        String text = isCompleted ? "Completed!\n\n" : "Failed!\n\n";
         updateLog(text);
     }
 
@@ -205,7 +207,7 @@ public class MainWindowController implements Initializable {
         Log.appendLog(logText);
         LogDetailsController logDetailsController = logDetailLoader.getController();
         if (!isNull(logDetailsController)) {
-            logDetailsController.populateLog(logText + "\n");
+            Platform.runLater(() -> logDetailsController.populateLog(logText + "\n"));
         }
     }
 
@@ -214,13 +216,9 @@ public class MainWindowController implements Initializable {
         fileChooser.setDisable(false);
         mainMenuBar.setDisable(false);
         String text = "Process Finished!";
-        currentAction.setText(text);
-        Log.appendLog(text);
+        Platform.runLater(() -> currentAction.setText(text));
+        updateLog(text);
         Log.appendLineBreak();
-        LogDetailsController logDetailsController = logDetailLoader.getController();
-        if (!isNull(logDetailsController)) {
-            logDetailsController.populateLog(text + "\n");
-        }
     }
 
     public void initializeLogWindow() throws IOException {

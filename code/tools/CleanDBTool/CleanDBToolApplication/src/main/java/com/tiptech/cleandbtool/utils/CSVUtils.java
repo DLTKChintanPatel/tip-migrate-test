@@ -1,5 +1,7 @@
 package com.tiptech.cleandbtool.utils;
 
+import javafx.util.Pair;
+
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,8 +12,9 @@ public class CSVUtils {
     private static final char DEFAULT_SEPARATOR = ',';
     private static final char DEFAULT_QUOTE = '"';
 
-    public static List<String> CSVRead(String csvFile, Boolean hasHeader) {
-        List<String> result = new ArrayList<>();
+    public static List<List<String>> CSVRead(String csvFile, Boolean hasHeader) {
+        List<List<String>> result = new ArrayList<List<String>>();
+
         try {
             Scanner scanner = new Scanner(new File(csvFile));
             Integer index = 0;
@@ -21,7 +24,7 @@ public class CSVUtils {
                 List<String> row = parseLine(scanner.nextLine());
                 if (hasHeader && index == 1)
                     continue;
-                result.add(row.get(0));
+                result.add(row);
             }
 
             scanner.close();
