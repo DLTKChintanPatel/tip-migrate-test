@@ -11,9 +11,10 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
+import com.tiptech.cleandbtool.dto.ItemMaster;
 import com.tiptech.cleandbtool.entities.enums.Settings;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
-import com.tiptech.cleandbtool.services.PartNumberService;
+import com.tiptech.cleandbtool.services.ItemMasterService;
 import com.tiptech.cleandbtool.services.ProcessService;
 import com.tiptech.cleandbtool.utils.Log;
 import com.tiptech.cleandbtool.utils.Utils;
@@ -113,9 +114,9 @@ public class MainWindowController implements Initializable {
             startProcessButton.setDisable(false);
             direcotryTxtBox.setText(selectedFile.getAbsolutePath());
             Utils.saveDirectory(selectedFile.getAbsolutePath());
-            PartNumberService partNumberService = new PartNumberService();
-            List<String> partNumbers = partNumberService.loadPartNumbers(selectedFile.getAbsolutePath());
-            totalPartNumber = partNumbers.size();
+            ItemMasterService itemMasterService = new ItemMasterService();
+            List<ItemMaster> itemMasters = itemMasterService.loadPartNumbers(selectedFile.getAbsolutePath());
+            totalPartNumber = itemMasters.size();
             totalPartNumberLabel.setText("Total Part Number: " + totalPartNumber);
             totalPartNumberLabel.setVisible(true);
         }
@@ -158,9 +159,9 @@ public class MainWindowController implements Initializable {
         if(!directory.isEmpty()) {
             Settings.directory = directory;
             direcotryTxtBox.setText(directory);
-            PartNumberService partNumberService = new PartNumberService();
-            List<String> partNumbers = partNumberService.loadPartNumbers(directory);
-            totalPartNumber = partNumbers.size();
+            ItemMasterService itemMasterService = new ItemMasterService();
+            List<ItemMaster> itemMasters  = itemMasterService.loadPartNumbers(directory);
+            totalPartNumber = itemMasters.size();
             totalPartNumberLabel.setText("Total Part Number: " + totalPartNumber);
             totalPartNumberLabel.setVisible(true);
             startProcessButton.setDisable(false);
