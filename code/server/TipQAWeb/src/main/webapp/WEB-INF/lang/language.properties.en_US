@@ -9848,3 +9848,5 @@ PROGRAM_NOTIFICATION_TEMPLATE = Program Notification Template
 SFE_PRIORITY = SFE Priority
 PROJECT_PRIORITY_RATING = Project Priority Rating
 HOST_WORK_ORDER_PRIORITY = Host Work Order Priority
+LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_NC = A Lot Code exists for this Work Order. Do you wish to Allocate it to the NC?
+LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_INSPECTION = A Lot Code exists for this Work Order. Do you wish to Allocate it to the Inspection?
