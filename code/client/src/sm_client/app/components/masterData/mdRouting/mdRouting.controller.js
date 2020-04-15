@@ -1,4 +1,4 @@
-// LINT_TAG 4414A9D12D5E7A67704C7D61A993A4CDCEEE844C58436478F0207AB17FC6F82C
+// LINT_TAG 18C6E437FE7584B9E3DFA8543AD33ABECCC9AD940DDA57B07AEC623755BEE17F
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -731,10 +731,6 @@ class mdRoutingController extends masterDataController {
             },
         ];
         return columns;
-    }
-
-    getBUIntegratedInterfaceInfo(mrpType) {
-        return this.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG B51DB971A64BDA427A7B7A69E21B48FD8AD547E22C4CFF9E8A6EC58D0B9387BB
+// LINT_TAG EE28C673D16F11A7D2A706FF6E35ABD89E9904C42CE854790E472CD07BEBA57B
 /**
  * Base controller class
  */
@@ -1952,6 +1952,30 @@ class ComponentController {
                     this.currentResultRemarkMemoText = res.data.text;
                 }
             });
+        }
+    }
+
+    getBUIntegratedInterfaceInfoFromDB() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+
+        return this.dataService.getInterFaceProfile(params).then(result => {
+            if (result.data) {
+                this.userData.interfaceProfileListForCurrentBU = angular.copy(result.data.interfaceProfileToBuDTO);
+            }
+        });
+    }
+
+    getBUIntegratedInterfaceInfo(mrpType) {
+        let self = this;
+        if (!self.userData.interfaceProfileListForCurrentBU) {
+            let response = self.getBUIntegratedInterfaceInfoFromDB();
+            return response.then(() => {
+                return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
+            });
+        } else {
+            return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
         }
     }
 }

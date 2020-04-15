@@ -1,4 +1,4 @@
-// LINT_TAG 2BC1AD939179731D8AEAFB176809805CD8FE9E5A9F5E09C5FFF4A9DCF3BB9220
+// LINT_TAG E597F136A40DC722E42D41303822738C99BC44BF657748F89F7986A54B1129E1
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -358,10 +358,6 @@ class MDWorkOrderController extends MasterDataController {
             .then(data => {
                 this.domain.sfeSetup = data.sfePwAdmin;
             });
-    }
-
-    getBUIntegratedInterfaceInfo(mrpType) {
-        return this.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
     }
 }
 

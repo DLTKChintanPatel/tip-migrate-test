@@ -1,4 +1,4 @@
-// LINT_TAG 6D65EB46525ECA6B0011C97E74513C37B8FD2EAD9304A62D4C55404D03254886
+// LINT_TAG 6A4740048AB7F409B0C37A0A77EBAB78C63762EFCFB3872EDFE924B164833269
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -756,10 +756,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     toggleHeader() {
         this.displayDetail = !this.displayDetail;
-    }
-
-    getBUIntegratedInterfaceInfo(mrpType) {
-        return this.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
     }
 }
 
