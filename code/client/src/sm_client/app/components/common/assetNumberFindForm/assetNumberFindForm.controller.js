@@ -1,5 +1,5 @@
 
-// LINT_TAG 31E2885AFE0F9E307498013C7E7B41584B28E67B8FB0D5E973A4C7021E4E0A10
+// LINT_TAG 63FCDA628D64DAE30746319A9E5BF3EEDFC75004CDF7CB02D40950CCB0C2529
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -123,9 +123,10 @@ class AssetNumberFindFormController {
                         });
                     }
                 }
-                getGridInstance(this.statusCodeGridContainer).refresh();
-                getGridInstance(this.statusCodeGridContainer).repaint();
-                getGridInstance(this.statusCodeGridContainer).selectAll();
+                let dataGrid = getGridInstance(this.statusCodeGridContainer);
+                dataGrid.refresh();
+                dataGrid.repaint();
+                dataGrid.selectAll();
             }
         });
     }
@@ -176,8 +177,10 @@ class AssetNumberFindFormController {
         treeListConfig.keyExpr = 'toolNum';
         treeListConfig.columns = this.getAssetNumberListGridColumns(this.vari[0]);
         treeListConfig.parentIdExpr = 'parentIdExpr';
-        treeListConfig.onContentReady = () => {
-            let treeList = getTreeListInstance(this.assetNumberListGridContainer);
+        let onContentReadySuper = treeListConfig.onContentReady;
+        treeListConfig.onContentReady = (e) => {
+            onContentReadySuper(e);
+            let treeList = e.component;
             if (multiSelect) {
                 treeList.option('selection.mode', 'multiple');
                 treeList.option('selection.recursive', true);
@@ -519,12 +522,14 @@ class AssetNumberFindFormController {
 
     selectAllOpenStatus() {
         let dataGrid = getGridInstance(this.statusCodeGridContainer);
-        if (this.toggleBtn) {
-            this.toggleBtn = 0;
-            dataGrid.selectAll();
-        } else {
-            this.toggleBtn = 1;
-            dataGrid.deselectAll();
+        if (dataGrid) {
+            if (this.toggleBtn) {
+                this.toggleBtn = 0;
+                dataGrid.selectAll();
+            } else {
+                this.toggleBtn = 1;
+                dataGrid.deselectAll();
+            }
         }
     }
 
