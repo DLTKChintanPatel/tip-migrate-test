@@ -13,11 +13,11 @@ import java.nio.file.Paths;
 public class Utils {
     public static void saveDirectory(String directory) {
         try {
-            String dbUpdaterFolderPath = getAppdataDirectory();
-            File dbUpdaterFolder = new File(dbUpdaterFolderPath);
-          //  System.out.println(dbUpdaterFolderPath);
-            if(!dbUpdaterFolder.exists()) {
-                boolean created = dbUpdaterFolder.mkdir();
+            String cleanDbFolderPath = getAppdataDirectory();
+            File cleanDbFolder = new File(cleanDbFolderPath);
+          //  System.out.println(cleanDbFolderPath);
+            if(!cleanDbFolder.exists()) {
+                boolean created = cleanDbFolder.mkdir();
                 if(!created) {
                     System.out.println("Couldn't Create appdata");
                 }
@@ -25,9 +25,9 @@ public class Utils {
             String os = Settings.os;
             String directoryFilePath;
             if(os.toLowerCase().contains("linux")) {
-                directoryFilePath = dbUpdaterFolderPath+"/directory.inf";
+                directoryFilePath = cleanDbFolderPath+"/directory.inf";
             } else {
-                 directoryFilePath = dbUpdaterFolderPath+"\\directory.inf";
+                 directoryFilePath = cleanDbFolderPath+"\\directory.inf";
             }
 
 
@@ -44,18 +44,18 @@ public class Utils {
     public static String getDirectory() {
         try {
 
-            String dbUpdaterFolderPath = getAppdataDirectory();
-            File dbUpdaterFolder = new File(dbUpdaterFolderPath);
-          //  System.out.println(dbUpdaterFolderPath);
-            if(!dbUpdaterFolder.exists()) {
+            String cleanDbFolderPath = getAppdataDirectory();
+            File cleanDbFolder = new File(cleanDbFolderPath);
+          //  System.out.println(cleanDbFolderPath);
+            if(!cleanDbFolder.exists()) {
                 return "";
             }
             String os = Settings.os;
             String directoryFilePath;
             if(os.toLowerCase().contains("linux")) {
-                directoryFilePath = dbUpdaterFolderPath+"/directory.inf";
+                directoryFilePath = cleanDbFolderPath+"/directory.inf";
             } else {
-                directoryFilePath = dbUpdaterFolderPath+"\\directory.inf";
+                directoryFilePath = cleanDbFolderPath+"\\directory.inf";
             }
             return new String(Files.readAllBytes(Paths.get(directoryFilePath)));
         } catch (Exception e) {
@@ -100,12 +100,12 @@ public class Utils {
     public static String getAppdataDirectory () {
       //  System.out.println(System.getProperty("user.home"));
         String os = Settings.os;
-        String dbUpdaterFolderPath;
+        String cleanDbFolderPath;
         if(os.toLowerCase().contains("windows")) {
-            dbUpdaterFolderPath = System.getProperty("user.dir") + "\\cleandbtool";
+            cleanDbFolderPath = System.getProperty("user.dir") + "\\cleandbtool";
         } else {
-            dbUpdaterFolderPath = System.getProperty("user.dir") + "/cleandbtool";
+            cleanDbFolderPath = System.getProperty("user.dir") + "/cleandbtool";
         }
-        return dbUpdaterFolderPath;
+        return cleanDbFolderPath;
     }
 }

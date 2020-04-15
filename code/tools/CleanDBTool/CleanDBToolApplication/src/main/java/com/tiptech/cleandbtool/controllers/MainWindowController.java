@@ -7,12 +7,16 @@ import com.jfoenix.controls.JFXTextField;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
+import com.tiptech.cleandbtool.entities.enums.Settings;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
+import com.tiptech.cleandbtool.services.PartNumberService;
 import com.tiptech.cleandbtool.services.ProcessThreadService;
 import com.tiptech.cleandbtool.utils.Log;
+import com.tiptech.cleandbtool.utils.Utils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -106,7 +110,11 @@ public class MainWindowController implements Initializable {
         if (!isNull(selectedFile)) {
             startProcessButton.setDisable(false);
             direcotryTxtBox.setText(selectedFile.getAbsolutePath());
-            totalPartNumberLabel.setText("Total Part Number: 70000");
+            Utils.saveDirectory(selectedFile.getAbsolutePath());
+            PartNumberService partNumberService = new PartNumberService();
+            List<String> partNumbers = partNumberService.loadPartNumbers(selectedFile.getAbsolutePath());
+
+            totalPartNumberLabel.setText("Total Part Number: " + partNumbers.size());
             totalPartNumberLabel.setVisible(true);
         }
     }
@@ -144,6 +152,18 @@ public class MainWindowController implements Initializable {
         startProcessButton.setDisable(true);
         connectToDatabaseService = new ConnectToDatabaseService();
         this.currentConnectionSettings = connectToDatabaseService.checkConnection();
+        String directory = Utils.getDirectory();
+        if(!directory.isEmpty()) {
+            Settings.directory = directory;
+            direcotryTxtBox.setText(directory);
+
+            PartNumberService partNumberService = new PartNumberService();
+            List<String> partNumbers = partNumberService.loadPartNumbers(directory);
+
+            totalPartNumberLabel.setText("Total Part Number: " + partNumbers.size());
+            totalPartNumberLabel.setVisible(true);
+        }
+
         if (!isNull(this.currentConnectionSettings)) {
             Log.appendLineBreak();
             Log.appendLog("Connected to Database: " + currentConnectionSettings.getDatabaseName());
