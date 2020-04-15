@@ -1,4 +1,4 @@
-// LINT_TAG A776B4CCAF71E52B8EC0A1A49BFFF79C993EA3A8D821C9EAF54D9E3E3022B3E4
+// LINT_TAG 85265C4A03D54A46308B01EB1C2FF8734461E7DF91FB0505C702DC88E2C542AA
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -85,6 +85,8 @@ public class GWorkOrdersAudit extends DomainBase{
     private String planningApprovalType;
     private long workOrderRevision;
     private long changeEventNum;
+    private String lotCode;
+    private Long hostWorkOrderPriority;
     
     public GWorkOrdersAudit() {
         super();
@@ -586,12 +588,28 @@ public class GWorkOrdersAudit extends DomainBase{
         this.workOrderRevision = workOrderRevision;
     }
 
-  public long getChangeEventNum() {
+    public long getChangeEventNum() {
         return changeEventNum;
     }
 
     public void setChangeEventNum(long changeEventNum) {
         this.changeEventNum = changeEventNum;
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+
+    public Long getHostWorkOrderPriority() {
+        return hostWorkOrderPriority;
+    }
+
+    public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
+        this.hostWorkOrderPriority = hostWorkOrderPriority;
     }
 
     @Override
@@ -658,7 +676,9 @@ public class GWorkOrdersAudit extends DomainBase{
                 ", alternate='" + alternate + '\'' +
                 ", planApprovalStatus='" + planApprovalStatus + '\'' +
                 ", planningApprovalType='" + planningApprovalType + '\'' +
-                ", workOrderRevision=" + workOrderRevision +
+                ", workOrderRevision=" + workOrderRevision + '\'' +
+                ", lotCode=" + lotCode + '\'' +
+                ", hostWorkOrderPriority=" + hostWorkOrderPriority +
                 '}';
     }
 }
