@@ -1,4 +1,4 @@
-// LINT_TAG 37253DF04DFA7891790C68912A3FD3655C403AA5D31DC28F34E47ACC12715E5B
+// LINT_TAG A40EA5B8D3E9C4BCA6226E0A16FD2B53233A7617E1D512AEEA307DA76BA60F3C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3293,8 +3293,8 @@ public class NonconformanceService {
         NcSerialMaster ncSerialMasterToInsert = new NcSerialMaster();
         ncSerialMasterToInsert.setBusinessUnit(request.getBusinessUnit());
         ncSerialMasterToInsert.setNcsn(request.getNcsn());
-        ncSerialMasterToInsert.setModLinkFrom(recordTobeInserted.getModLinkFrom());
-        ncSerialMasterToInsert.setModLinkTransactSn(recordTobeInserted.getModLinkTransactSn());
+        ncSerialMasterToInsert.setModLinkFrom(ncSerialMasterToUpdate.getModLinkFrom());
+        ncSerialMasterToInsert.setModLinkTransactSn(ncSerialMasterToUpdate.getModLinkTransactSn());
         ncSerialMasterToInsert.setSn(recordTobeInserted.getSerialNumber());
         ncSerialMasterToInsert.setDateCode(recordTobeInserted.getDateCode());
         ncSerialMasterToInsert.setLotCode(recordTobeInserted.getLotCode());

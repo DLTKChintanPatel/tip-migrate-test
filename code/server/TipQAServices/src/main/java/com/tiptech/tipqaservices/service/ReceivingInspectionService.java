@@ -1,4 +1,4 @@
-// LINT_TAG 5B7ECD2392339C9B3F53A157B981BBA7414F5E5A8EAFA00D2AC8DDD53BA4DC2D
+// LINT_TAG 75B470FA0459DCE9B3647DFADB548358ECE2B15760F571736C8767E309145020
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5988,7 +5988,7 @@ public class ReceivingInspectionService {
                     }
                      //Actual disposition after the CORRECTION
                      //Insert into G_HOST_TRANS_DISP only if disposition changed O to A/R/N/S/D.
-                     if((!isNullorEmpty(newDisposition) && !isNullorEmpty(oldDisposition) && !newDisposition.equals(oldDisposition))) {
+                     if(!isNullorEmpty(newDisposition) && !newDisposition.equals(oldDisposition)) {
                         switch (riTransact.getAction()) {
                             case "A":
                                 saveGHostTables(qtySn, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
