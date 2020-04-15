@@ -1,4 +1,4 @@
-// LINT_TAG 6993F3EBF589B3FA2BAA2765809AE90283A83838ACD07269B03AE56E7C14C410
+// LINT_TAG C722E0334509856E1EEF58613A509EA76926C4866DA4E2ECC5D7C2DDC65AAB6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1067,7 +1067,7 @@ public class WorkOrderService {
         return response;
     }
 
-    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req) {
+    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req, Boolean isBeforeCompletingStepOrder) {
         if(isNull(req)) {
             throw new IllegalArgumentException(objToString(req, WorkOrderCompleteRequest.class));
         }
@@ -1185,6 +1185,7 @@ public class WorkOrderService {
             }
         }
 
+
         // Check for incomplete configurations associated to the work order
         if(prvntWoCloseIncompConfig) {
             //First check and see if any non-serialized configuration have been created for this work order that are not marked complete
@@ -1226,7 +1227,7 @@ public class WorkOrderService {
 
         // Check for Routed Operations do not have full Order Quantity completed           
 
-        if(prvntWoCloseRoutedQty && (routeRev > 0)) {
+        if(prvntWoCloseRoutedQty && (routeRev > 0) && !isBeforeCompletingStepOrder) {
             logger.debug("WO NUM : " + req.getOrderNum() + ", BUSINESS UNIT : " + req.getBusinessUnit() + ", ROUTE_REV : " + routeRev);
             List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList
                     = workOrderDAO.getGWorkOrderOperationSteps(

@@ -1,4 +1,4 @@
-// LINT_TAG 93286B1FE690A8C8E3E6752B146E71EE9D147284BDF55FC670B5EF3FB4A51D84
+// LINT_TAG 68795EF802AA21F54016CE9E6C4EEA637470EBF3753F3213969FF8D266A5FB74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -134,6 +134,8 @@ import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
@@ -390,6 +392,9 @@ public class ShopFloorService {
 
     @Autowired
     private StgWoPickListDAO stgWoPickListDAO;
+
+    @Autowired
+    private WorkOrderService workOrderService;
 
     @Autowired
     private InterfaceDAO interfaceDAO;
@@ -2323,13 +2328,51 @@ public class ShopFloorService {
 
     public WoOperationStepCompletionQtyUpdateResponseDTO updateWoOperationStepBasedOnCompletionQty(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
-        if(request.isSerializedWorkOrder()){
+        boolean isValid = checkValidationForStepOrder(request);
+
+        if(!isValid) {
+            response.setMessage("NOT SAVED");
+        }
+        else if(request.isSerializedWorkOrder()){
             response= serializedWoCompletionUpdate(request);
         }
-        else{//non-serialized WO
+        else {//non-serialized WO
             response = nonSNWoCompletionUpdate(request);
         }
         return response;
+    }
+
+    private boolean checkValidationForStepOrder(WoOperationStepCompletionQtyUpdateRequestDTO request) {
+        Boolean isLastStepToComplete = isLastStep(request);
+        boolean isValid = true;
+        if(isLastStepToComplete) {
+            WorkOrderCompleteRequest req = new WorkOrderCompleteRequest();
+            req.setBusinessUnit(request.getCurrentWoOperationStep().getBusinessUnit());
+            req.setOrderNum(request.getWorkOrderOperationStep().getWorkOrder());
+            WorkOrderCompleteResponse resp = new WorkOrderCompleteResponse();
+            try {
+                resp = workOrderService.calculateWorkOrderComplete(req, true);
+            } catch (Exception e) {
+                logger.error("Exception occurred during WO Complete verification", e);
+                resp.setCanClose("N");
+            }
+            if("N".equals(resp.getCanClose())){
+                isValid = false;
+            }
+        }
+        return isValid;
+    }
+
+    private boolean isLastStep(WoOperationStepCompletionQtyUpdateRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getWorkOrderOperationStep().getRouteRev(), false);
+        int totalIncompleteSteps = 0;
+        for(WorkOrderOperationsResponseDTO operation : operationList.getWorkOrderOperationsList()){
+            if(!operation.getOperationStatus().equals("C")){
+                totalIncompleteSteps++;
+            }
+        }
+        return totalIncompleteSteps > 1 ? false : true ;
     }
 
     private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
