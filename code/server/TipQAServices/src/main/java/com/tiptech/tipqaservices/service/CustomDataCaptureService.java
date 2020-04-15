@@ -1,4 +1,4 @@
-// LINT_TAG 6686DD21608EFDD1B5F6F4EBAACE1A4E5F412E5E7E5B9C5E2AEDBC46F78C4BEC
+// LINT_TAG A9758AE3878D23F9D3FB08067C77C2C2F615696E738F0DD44CD8EF30EBDC2DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.google.gson.Gson;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
@@ -27,6 +29,8 @@ import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
 import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
@@ -135,6 +139,7 @@ import org.antlr.stringtemplate.StringTemplate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.commons.lang.StringUtils;
+import org.apache.logging.log4j.util.Strings;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -197,6 +202,12 @@ public class CustomDataCaptureService {
     
     @Autowired
     private ShopFloorDAO shopFloorDAO;
+
+    @Autowired
+    private GtToolFamilyDAO gtToolFamilyDAO;
+
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
     
     public class AttributeClass {
         
@@ -2050,8 +2061,34 @@ public class CustomDataCaptureService {
     @Transactional
     public CustomElementCreateResponseDTO createOrUpdateCustomElement(CustomElementCreateRequestDTO request) throws SQLException, IOException{
         CustomElementCreateResponseDTO response = new CustomElementCreateResponseDTO();
-        this.saveElement(request, response);
+        String errorMsg = validateInputsForCustomElements(request);
+        if (Strings.isBlank(errorMsg)) {
+            this.saveElement(request, response);
+        } else {
+            response.setMessage(errorMsg);
+        }
         return response;
+    }
+
+    private String validateInputsForCustomElements(CustomElementCreateRequestDTO request) {
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
+        if ("recordAsset".equals(request.getElementType())) {
+            if (!Strings.isBlank(request.getAssetFamily())) {
+                GtToolFamily toolFamily = gtToolFamilyDAO.getGtToolFamily(request.getAssetFamily(),"A", businessUnitList);
+                if(toolFamily == null) {
+                    return "PLEASE_ENTER_A_VALID_ASSET_FAMILY";
+                }
+            }
+            if (!Strings.isBlank(request.getAssetNumber())) {
+                GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getAssetNumber(), "A");
+                if(gtMaster == null) {
+                    return "PLEASE_ENTER_A_VALID_ASSET_NUMBER";
+                }
+            }
+        }
+
+        return null;
     }
     
     public CustomElementDeleteResponseDTO deleteCustomElement(CustomElementDeleteRequestDTO request) throws SQLException{
