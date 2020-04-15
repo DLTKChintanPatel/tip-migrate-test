@@ -140,7 +140,7 @@ public class MainWindowController implements Initializable {
         processThread.start();
     }
     @FXML
-    public void detailedLogButtonClicked(ActionEvent event) throws Exception {
+    public void detailedLogButtonClicked(ActionEvent event) {
         logWindow.show();
     }
 

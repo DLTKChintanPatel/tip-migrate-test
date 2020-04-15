@@ -42,7 +42,7 @@ public class CleanDbRepository {
                             "           where business_unit = :businessUnit and :moduleSnFieldName in \n" +
                             "               (select :moduleSnFieldName from :processTableName \n" +
                             "                   where business_unit = :businessUnit and :partNumberFieldName = :partNumber)) \n" +
-                            "       and business_unit = :businessUnit";
+                            "       and business_unit = :businessUnit \n";
             sqlQuery = sqlQuery.replaceAll(":memoTableName", memoTableName);
             sqlQuery = sqlQuery.replaceAll(":mtsnFieldName", mtsnFieldName);
             sqlQuery = sqlQuery.replaceAll(":currentTableName", currentTableName);
@@ -51,6 +51,7 @@ public class CleanDbRepository {
             sqlQuery = sqlQuery.replaceAll(":partNumberFieldName", partNumberFieldName);
             sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
             sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
+        mainWindowController.updateLog(sqlQuery);
 
         try {
             Statement statement = connection.createStatement();
@@ -83,23 +84,24 @@ public class CleanDbRepository {
                 "   where :moduleSnFieldName in \n" +
                 "       (select :moduleSnFieldName from :processTableName \n" +
                 "            where business_unit = :businessUnit and :partNumberFieldName = :partNumber) \n" +
-                "       and business_unit = :businessUnit";
+                "       and business_unit = :businessUnit \n";
         sqlQuery = sqlQuery.replaceAll(":currentTableName", currentTableName);
         sqlQuery = sqlQuery.replaceAll(":moduleSnFieldName", moduleSnFieldName);
         sqlQuery = sqlQuery.replaceAll(":processTableName", processTableName);
         sqlQuery = sqlQuery.replaceAll(":partNumberFieldName", partNumberFieldName);
         sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
+        mainWindowController.updateLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
+            connection.close();
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
             mainWindowController.updateLog(e.getMessage());
-            return false;
-        } finally {
             connection.close();
+            return false;
         }
     }
 
@@ -116,21 +118,22 @@ public class CleanDbRepository {
     public boolean deleteTableDataByPart(String processTableName, String partNumberFieldName, String partNumber, String businessUnit) throws Exception {
         Connection connection = databaseConnection.makeConnection(connectionSettings);
         String sqlQuery = "delete from :processTableName \n" +
-                "  where business_unit = :businessUnit and :partNumberFieldName = :partNumber\n";
+                "  where business_unit = :businessUnit and :partNumberFieldName = :partNumber \n";
         sqlQuery = sqlQuery.replaceAll(":processTableName", processTableName);
         sqlQuery = sqlQuery.replaceAll(":partNumberFieldName", partNumberFieldName);
         sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
+        mainWindowController.updateLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
+            connection.close();
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
             mainWindowController.updateLog(e.getMessage());
-            return false;
-        } finally {
             connection.close();
+            return false;
         }
     }
 
@@ -160,7 +163,7 @@ public class CleanDbRepository {
                 "                       (select :moduleSnFieldName from :processTableName \n" +
                 "                           where business_unit = :businessUnit and :partNumberFieldName = :partNumber)) \n" +
                 "               and business_unit = :businessUnit) \n" +
-                "       and business_unit = :businessUnit";
+                "       and business_unit = :businessUnit \n";
         sqlQuery = sqlQuery.replaceAll(":attachmentTableName", attachmentTableName);
         sqlQuery = sqlQuery.replaceAll(":attachmentGroupTableName", attachmentGroupTableName);
         sqlQuery = sqlQuery.replaceAll(":attachmentGroupFieldName", attachmentGroupFieldName);
@@ -170,6 +173,7 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":partNumberFieldName", partNumberFieldName);
         sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
+        mainWindowController.updateLog(sqlQuery);
 
         String sqlQuery2 = "delete from :attachmentGroupTableName \n" +
                 "    where attachment_grp in \n" +
@@ -177,7 +181,7 @@ public class CleanDbRepository {
                 "           where business_unit = :businessUnit and :moduleSnFieldName in \n" +
                 "               (select :moduleSnFieldName from :processTableName \n" +
                 "                    where business_unit = :businessUnit and :partNumberFieldName = :partNumber)) \n" +
-                "       and business_unit = :businessUnit";
+                "       and business_unit = :businessUnit \n";
         sqlQuery2 = sqlQuery2.replaceAll(":attachmentGroupTableName", attachmentGroupTableName);
         sqlQuery2 = sqlQuery2.replaceAll(":attachmentGroupFieldName", attachmentGroupFieldName);
         sqlQuery2 = sqlQuery2.replaceAll(":currentTableName", currentTableName);
@@ -186,18 +190,18 @@ public class CleanDbRepository {
         sqlQuery2 = sqlQuery2.replaceAll(":partNumberFieldName", partNumberFieldName);
         sqlQuery2 = sqlQuery2.replaceAll(":partNumber", "\'" + partNumber + "\'");
         sqlQuery2 = sqlQuery2.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-
+        mainWindowController.updateLog(sqlQuery2);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
             statement.execute(sqlQuery2);
+            connection.close();
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
             mainWindowController.updateLog(e.getMessage());
-            return false;
-        } finally {
             connection.close();
+            return false;
         }
     }
 
@@ -212,16 +216,17 @@ public class CleanDbRepository {
         Connection connection = databaseConnection.makeConnection(connectionSettings);
         String sqlQuery = "select 1 from :currentTableName where 1 = 2\n";
         sqlQuery = sqlQuery.replaceAll(":currentTableName", currentTableName);
+        mainWindowController.updateLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
+            connection.close();
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
             mainWindowController.updateLog(e.getMessage());
-            return false;
-        } finally {
             connection.close();
+            return false;
         }
     }
 }

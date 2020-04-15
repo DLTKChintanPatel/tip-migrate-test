@@ -6,10 +6,6 @@ import com.tiptech.cleandbtool.entities.enums.Settings;
 import com.tiptech.cleandbtool.utils.SwingWorker;
 import com.tiptech.cleandbtool.views.uielements.RingProgressIndicator;
 import javafx.application.Platform;
-import jdk.nashorn.internal.runtime.Context;
-
-import java.util.ArrayList;
-import java.util.List;
 
 import java.util.ArrayList;
 import java.util.List;
