@@ -229,4 +229,145 @@ public class CleanDbRepository {
             return false;
         }
     }
+
+    /*
+     * Parameters:
+     *   processTableName - This is the main process table for each module.
+     *   processTablePkFieldName - This is the field name used for the main process table pk.
+     *   currentTableName - The name of the table that is currently being processed.
+     *
+     *Return Value: The method returns true on successful completion. Any errors cause false to be returned.
+     *
+     */
+    public boolean deleteTableDataByPk(String processTableName, String processTablePkFieldName, String currentTableName) throws Exception {
+        Connection connection = databaseConnection.makeConnection(connectionSettings);
+        String sqlQuery = "delete from :currentTableName \n" +
+                "   where :processTablePkFieldName not in (select :processTablePkFieldName from :processTableName) \n";
+        sqlQuery = sqlQuery.replaceAll(":currentTableName", currentTableName);
+        sqlQuery = sqlQuery.replaceAll(":processTableName", processTableName);
+        sqlQuery = sqlQuery.replaceAll(":processTablePkFieldName", processTablePkFieldName);
+        mainWindowController.updateLog(sqlQuery);
+        try {
+            Statement statement = connection.createStatement();
+            statement.execute(sqlQuery);
+            connection.close();
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            mainWindowController.updateLog(e.getMessage());
+            connection.close();
+            return false;
+        }
+    }
+
+    /*
+     * Parameters:
+     *   processTableName - This is the main process table for each module.
+     *   processTablePkFieldName - This is the field name used for the main process table pk.
+     *   currentTableName - The name of the table that is currently being processed.
+     *   businessUnit - This is the business unit that is currently being processed.
+     *
+     *Return Value: The method returns true on successful completion. Any errors cause false to be returned.
+     *
+     */
+    public boolean deleteTableDataByPkAndBU(String processTableName, String processTablePkFieldName, String currentTableName, String businessUnit) throws Exception {
+        Connection connection = databaseConnection.makeConnection(connectionSettings);
+        String sqlQuery = "delete from :currentTableName \n" +
+                "   where :processTablePkFieldName not in \n" +
+                "       (select :processTablePkFieldName from :processTableName \n" +
+                "           where business_unit = :businessUnit) \n" +
+                "       and business_unit = :businessUnit \n" +
+                "";
+        sqlQuery = sqlQuery.replaceAll(":currentTableName", currentTableName);
+        sqlQuery = sqlQuery.replaceAll(":processTableName", processTableName);
+        sqlQuery = sqlQuery.replaceAll(":processTablePkFieldName", processTablePkFieldName);
+        sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
+        mainWindowController.updateLog(sqlQuery);
+        try {
+            Statement statement = connection.createStatement();
+            statement.execute(sqlQuery);
+            connection.close();
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            mainWindowController.updateLog(e.getMessage());
+            connection.close();
+            return false;
+        }
+    }
+
+    /*
+     * Parameters:
+     *   processTableName - This is the main process table for each module.
+     *   processTablePkFieldName - This is the field name used for the main process table pk.
+     *   modLinkFromFieldValue - The modLinkFrom value for the module being processed.
+     *   businessUnit - This is the business unit that is currently being processed.
+     *
+     *Return Value: The method returns true on successful completion. Any errors cause false to be returned.
+     *
+     */
+    public boolean deleteFromGSkillOverride(String processTableName, String processTablePkFieldName, String modLinkFromFieldValue, String businessUnit) throws Exception {
+        Connection connection = databaseConnection.makeConnection(connectionSettings);
+        String sqlQuery = "Delete From G_MEMO_TEXT \n" +
+                "   Where mtsn in \n" +
+                "       (select override_mtsn from g_skill_level_override \n" +
+                "           where mod_link_from = :modLinkFromFieldValue and business_unit = :businessUnit and MOD_LINK_PK NOT IN \n" +
+                "               (Select :processTablePkFieldName From :processTableName Where BUSINESS_UNIT = :businessUnit))\n" +
+                "       and business_unit = :businessUnit \n";
+        sqlQuery = sqlQuery.replaceAll(":processTableName", processTableName);
+        sqlQuery = sqlQuery.replaceAll(":processTablePkFieldName", processTablePkFieldName);
+        sqlQuery = sqlQuery.replaceAll(":modLinkFromFieldValue", "\'" + modLinkFromFieldValue + "\'");
+        sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
+        mainWindowController.updateLog(sqlQuery);
+
+        String sqlQuery1 = "delete from g_crit_attach \n" +
+                "   where at_sn in \n" +
+                "       (select at_sn from g_grp_to_attach \n" +
+                "           where attachment_grp in \n" +
+                "               (select override_attachment_grp from g_skill_level_override \n" +
+                "                   where mod_link_from = :modLinkFromFieldValue and business_unit = :businessUnit and MOD_LINK_PK NOT IN\n" +
+                "                       (Select :processTablePkFieldName From :processTableName Where BUSINESS_UNIT = :businessUnit)) \n" +
+                "            and business_unit = :businessUnit) \n" +
+                "       and business_unit = :businessUnit \n";
+        sqlQuery1 = sqlQuery1.replaceAll(":processTableName", processTableName);
+        sqlQuery1 = sqlQuery1.replaceAll(":processTablePkFieldName", processTablePkFieldName);
+        sqlQuery1 = sqlQuery1.replaceAll(":modLinkFromFieldValue", "\'" + modLinkFromFieldValue + "\'");
+        sqlQuery1 = sqlQuery1.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
+        mainWindowController.updateLog(sqlQuery1);
+
+        String sqlQuery2 = "delete from g_grp_to_attach \n" +
+                "   where attachment_grp in \n" +
+                "       (select override_attachment_grp from g_skill_level_override \n" +
+                "           where mod_link_from = :modLinkFromFieldValue and business_unit = :businessUnit and MOD_LINK_PK NOT IN \n" +
+                "               (Select :processTablePkFieldName From :processTableName Where BUSINESS_UNIT = :businessUnit)) \n" +
+                "       and business_unit = :businessUnit \n";
+        sqlQuery2 = sqlQuery2.replaceAll(":processTableName", processTableName);
+        sqlQuery2 = sqlQuery2.replaceAll(":processTablePkFieldName", processTablePkFieldName);
+        sqlQuery2 = sqlQuery2.replaceAll(":modLinkFromFieldValue", "\'" + modLinkFromFieldValue + "\'");
+        sqlQuery2 = sqlQuery2.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
+        mainWindowController.updateLog(sqlQuery2);
+
+        String sqlQuery3 = "delete from g_skill_level_override \n" +
+                "    where mod_link_from = :modLinkFromFieldValue and business_unit = :businessUnit and MOD_LINK_PK NOT IN \n" +
+                "       (Select :processTablePkFieldName From :processTableName Where BUSINESS_UNIT = :businessUnit) \n";
+        sqlQuery3 = sqlQuery3.replaceAll(":processTableName", processTableName);
+        sqlQuery3 = sqlQuery3.replaceAll(":processTablePkFieldName", processTablePkFieldName);
+        sqlQuery3 = sqlQuery3.replaceAll(":modLinkFromFieldValue", "\'" + modLinkFromFieldValue + "\'");
+        sqlQuery3 = sqlQuery3.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
+        mainWindowController.updateLog(sqlQuery3);
+        try {
+            Statement statement = connection.createStatement();
+            statement.execute(sqlQuery);
+            statement.execute(sqlQuery1);
+            statement.execute(sqlQuery2);
+            statement.execute(sqlQuery3);
+            connection.close();
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            mainWindowController.updateLog(e.getMessage());
+            connection.close();
+            return false;
+        }
+    }
 }

@@ -43,7 +43,7 @@
         <JFXButton fx:id="saveButton" layoutX="171.0" layoutY="477.0" onAction="#clickOnSaveButton" prefHeight="40.0" prefWidth="84.0" styleClass="button-raised" text="Save" />
         <JFXButton fx:id="cancelButton" layoutX="273.0" layoutY="477.0" onAction="#clickOnCancelButton" prefHeight="40.0" prefWidth="84.0" styleClass="button-raised" text="Cancel" />
         <JFXButton fx:id="testConnectionButton" layoutX="32.0" layoutY="248.0" onAction="#clickOnTestConnection" prefHeight="40.0" prefWidth="119.0" styleClass="button-raised" text="Test Connection" />
-        <JFXTextArea fx:id="testConnectionStatusField" editable="false" layoutX="172.0" layoutY="248.0" prefHeight="206.0" prefWidth="308.0" wrapText="true" />
+        <JFXTextArea fx:id="testConnectionStatusField" editable="false" focusColor="WHITE" layoutX="172.0" layoutY="248.0" prefHeight="206.0" prefWidth="308.0" unFocusColor="WHITE" wrapText="true" />
       <JFXPasswordField fx:id="passwordField" layoutX="171.0" layoutY="171.0" prefHeight="25.0" prefWidth="308.0" unFocusColor="#a8a8a8" />
     </children>
 </Pane>

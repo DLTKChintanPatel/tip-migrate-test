@@ -15,7 +15,38 @@ public class RiModuleService {
 
     public boolean deleteFromRiTables(String partNumber, String businessUnit) {
         try {
-            return deleteFromRiResult(partNumber, businessUnit);
+            boolean success = true;
+            success =  deleteFromRiResult(partNumber, businessUnit) && success;
+            success =  deleteFromRiResultAudit(partNumber, businessUnit) && success;
+            success =  deleteFromRiSrcResult(partNumber, businessUnit) && success;
+            success =  deleteFromRiSrcResultAudit(partNumber, businessUnit) && success;
+            success =  deleteFromRiCustomData(partNumber, businessUnit) && success;
+            success =  deleteFromRiSampHist(partNumber, businessUnit) && success;
+            success =  deleteFromRiFirstRcptHist(partNumber, businessUnit) && success;
+            success =  deleteFromRiDateCode(partNumber, businessUnit) && success;
+            success =  deleteFromRiMaster(partNumber, businessUnit) && success;
+            success =  deleteFromRiFirstArticle(partNumber, businessUnit) && success;
+            success =  deleteFromRiFirstArticleAudit(partNumber, businessUnit) && success;
+            success =  deleteFromRiNumResult(partNumber, businessUnit) && success;
+            success =  deleteFromRiSerial(partNumber, businessUnit) && success;
+            success =  deleteFromRiSerialByReceiverNumber(partNumber, businessUnit) && success;
+            success =  deleteFromRiTime(partNumber, businessUnit) && success;
+            success =  deleteFromRiTransact(partNumber, businessUnit) && success;
+            success =  deleteFromRiTransactHist(partNumber, businessUnit) && success;
+            success =  deleteFromRiReceiver(partNumber, businessUnit) && success;
+            success =  deleteFromRiReceiverClause(partNumber, businessUnit) && success;
+            success =  deleteFromRiPoDistribution(partNumber, businessUnit) && success;
+            success =  deleteFromRiRecord(partNumber, businessUnit) && success;
+            success =  deleteFromRiRecordAudit(partNumber, businessUnit) && success;
+            success =  deleteFromRiPriority(partNumber, businessUnit) && success;
+            success =  deleteFromRiNumCustDataCalcHist() && success;
+            success =  deleteFromRiSampLevel() && success;
+            success =  deleteFromRiSampLevelHist() && success;
+            success =  deleteFromRiSubTierAssociation() && success;
+            success =  deleteFromRiSubTierAssoAudit() && success;
+            success =  deleteFromRiSnMeas(businessUnit) && success;
+            success =  deleteFromGSkillLevelOverride(businessUnit) && success;
+            return success;
         } catch (Exception e) {
             e.printStackTrace();
             mainWindowController.updateLog(e.getMessage());
@@ -257,68 +288,60 @@ public class RiModuleService {
         }
     }
 
-//    private boolean deleteFromRiNumCustDataCalcHist(String partNumber, String businessUnit) throws Exception {
-//        if cleanDbRepository.tableExists("RI_NUM_CUST_DATA_CALC_HIST") {
-//            Delete From RI_NUM_CUST_DATA_CALC_HIST where ri_num_result_fk not in (select ri_num_result_pk from ri_num_result);
-//        }else {
-//            return false;
-//        }
-//    }
+    private boolean deleteFromRiNumCustDataCalcHist() throws Exception {
+        if (cleanDbRepository.tableExists("RI_NUM_CUST_DATA_CALC_HIST")) {
+            return cleanDbRepository.deleteTableDataByPk("ri_num_result", "ri_num_result_fk", "RI_NUM_CUST_DATA_CALC_HIST");
+        } else {
+            return false;
+        }
+    }
 
-//    private boolean deleteFromRiNumResult(String partNumber, String businessUnit) throws Exception {
-//        if cleanDbRepository.tableExists("ri_sn_meas") {
-//            Delete From ri_sn_meas where num_result_sn not in (select num_result_sn from ri_num_result where business_unit = :businessUnit) and business_unit = :businessUnit;
-//        }else {
-//            return false;
-//        }
-//    }
+    private boolean deleteFromRiSampLevel() throws Exception {
+        if (cleanDbRepository.tableExists("ri_samp_level")) {
+            return cleanDbRepository.deleteTableDataByPk("ri_master", "ri_master_pk", "ri_samp_level");
+        } else {
+            return false;
+        }
+    }
 
+    private boolean deleteFromRiSampLevelHist() throws Exception {
+        if (cleanDbRepository.tableExists("ri_samp_level_hist")) {
+            return cleanDbRepository.deleteTableDataByPk("ri_master", "ri_master_pk", "ri_samp_level_hist");
+        } else {
+            return false;
+        }
+    }
 
-//    private boolean deleteFromRiSampLevel(String partNumber, String businessUnit) throws Exception {
-//        if (cleanDbRepository.tableExists("ri_samp_level")) {
-//            Delete From ri_samp_level where ri_master_pk not in (select ri_master_pk from ri_master);
-//        } else {
-//            return false;
-//        }
-//    }
+    private boolean deleteFromRiSubTierAssociation() throws Exception {
+        if (cleanDbRepository.tableExists("RI_SUB_TIER_ASSOCIATION")) {
+            return cleanDbRepository.deleteTableDataByPk("ri_record", "ri_record_pk", "RI_SUB_TIER_ASSOCIATION");
+        } else {
+            return false;
+        }
+    }
 
-//    private boolean deleteFromRiSampLevelHist(String partNumber, String businessUnit) throws Exception {
-//        if (cleanDbRepository.tableExists("ri_samp_level_hist")) {
-//            Delete From ri_samp_level_hist where ri_master_pk not in (select ri_master_pk from ri_master);
-//        } else {
-//            return false;
-//        }
-//    }
+    private boolean deleteFromRiSubTierAssoAudit() throws Exception {
+        if (cleanDbRepository.tableExists("RI_SUB_TIER_ASSO_AUDIT")) {
+            return cleanDbRepository.deleteTableDataByPk("ri_record", "ri_record_pk", "RI_SUB_TIER_ASSO_AUDIT");
+        } else {
+            return false;
+        }
+    }
 
-//    private boolean deleteFromRiSampLevelHist(String partNumber, String businessUnit) throws Exception {
-//        if (cleanDbRepository.tableExists("RI_SUB_TIER_ASSOCIATION")) {
-//            Delete From RI_SUB_TIER_ASSOCIATION where ri_record_pk not in (select ri_record_pk from ri_record);
-//        } else {
-//            return false;
-//        }
-//    }
-
-//    private boolean deleteFromRiSampLevelHist(String partNumber, String businessUnit) throws Exception {
-//        if (cleanDbRepository.tableExists("RI_SUB_TIER_ASSO_AUDIT")) {
-//            Delete From RI_SUB_TIER_ASSO_AUDIT where ri_master_pk not in (select ri_record_pk from ri_record);
-//        } else {
-//            return false;
-//        }
-//    }
-
-//    private boolean deleteFromRiSampLevelHist(String partNumber, String businessUnit) throws Exception {
-//        if cleanDbRepository.tableExists('g_skill_level_override') {
-//              Delete From G_MEMO_TEXT Where mtsn in (select override_mtsn from g_skill_level_override where mod_link_from = 'RI_RESULT' and business_unit = :businessUnit and MOD_LINK_PK NOT IN (Select RI_RESULT_PK From RI_RESULT Where BUSINESS_UNIT = :businessUnit)) and business_unit = :businessUnit;
-//
-//              delete from g_crit_attach where at_sn in (select at_sn from g_grp_to_attach where attachment_grp in (select override_attachment_grp from g_skill_level_override where mod_link_from = 'RI_RESULT' and business_unit = :BusinessUnit and MOD_LINK_PK NOT IN (Select RI_RESULT_PK From RI_RESULT Where BUSINESS_UNIT = :businessUnit)) and business_unit = :BusinessUnit) and business_unit = :BusinessUnit;
-//
-//              delete from g_grp_to_attach where attachment_grp in (select override_attachment_grp from g_skill_level_override where mod_link_from = 'RI_RESULT' and business_unit = :BusinessUnit and MOD_LINK_PK NOT IN (Select RI_RESULT_PK From RI_RESULT Where BUSINESS_UNIT = :businessUnit)) and business_unit = :BusinessUnit;
-//
-//              delete from g_skill_level_override where mod_link_from = 'RI_RESULT' and business_unit = :BusinessUnit and MOD_LINK_PK NOT IN (Select RI_RESULT_PK From RI_RESULT Where BUSINESS_UNIT = :businessUnit);
-//
-//          } else {
-//                return false;
-//    }
+    private boolean deleteFromRiSnMeas(String businessUnit) throws Exception {
+        if (cleanDbRepository.tableExists("ri_sn_meas")) {
+            return cleanDbRepository.deleteTableDataByPkAndBU("ri_num_result", "num_result_sn", "ri_sn_meas", businessUnit);
+        } else {
+            return false;
+        }
+    }
 
 
+    private boolean deleteFromGSkillLevelOverride(String businessUnit) throws Exception {
+        if (cleanDbRepository.tableExists("g_skill_level_override")) {
+            return cleanDbRepository.deleteFromGSkillOverride("RI_RESULT", "RI_RESULT_PK", "RI_RESULT", businessUnit);
+        } else {
+            return false;
+        }
+    }
 }

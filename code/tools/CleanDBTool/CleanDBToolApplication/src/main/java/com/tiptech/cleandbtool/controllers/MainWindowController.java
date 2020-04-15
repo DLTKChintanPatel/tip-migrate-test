@@ -199,7 +199,7 @@ public class MainWindowController implements Initializable {
     }
 
     public void updateAfterProcess(boolean isCompleted) {
-        String text = isCompleted ? "Completed.\n\n" : "Failed\n\n";
+        String text = isCompleted ? "Completed!\n\n" : "Failed!\n\n";
         updateLog(text);
     }
 
