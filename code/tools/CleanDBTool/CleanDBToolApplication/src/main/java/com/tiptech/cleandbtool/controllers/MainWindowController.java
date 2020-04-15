@@ -78,6 +78,7 @@ public class MainWindowController implements Initializable {
 
     FXMLLoader logDetailLoader;
     Stage logWindow;
+    int totalPartNumber;
 
     @FXML
     public void editConnectionClicked(ActionEvent event) throws Exception {
@@ -113,8 +114,8 @@ public class MainWindowController implements Initializable {
             Utils.saveDirectory(selectedFile.getAbsolutePath());
             PartNumberService partNumberService = new PartNumberService();
             List<String> partNumbers = partNumberService.loadPartNumbers(selectedFile.getAbsolutePath());
-
-            totalPartNumberLabel.setText("Total Part Number: " + partNumbers.size());
+            totalPartNumber = partNumbers.size();
+            totalPartNumberLabel.setText("Total Part Number: " + totalPartNumber);
             totalPartNumberLabel.setVisible(true);
         }
     }
@@ -133,7 +134,7 @@ public class MainWindowController implements Initializable {
         RingProgressIndicator ringProgressIndicator = new RingProgressIndicator();
         ringProgressIndicator.setMinSize(300, 300);
         ringProgressIndicator.setInnerCircleRadius(300);
-        ringProgressIndicator.setTotal(70);
+        ringProgressIndicator.setTotal(totalPartNumber);
         progressStackPane.getChildren().add(ringProgressIndicator);
         ProcessThreadService processThread = new ProcessThreadService(ringProgressIndicator, this);
         processThread.start();
@@ -156,12 +157,12 @@ public class MainWindowController implements Initializable {
         if(!directory.isEmpty()) {
             Settings.directory = directory;
             direcotryTxtBox.setText(directory);
-
             PartNumberService partNumberService = new PartNumberService();
             List<String> partNumbers = partNumberService.loadPartNumbers(directory);
-
-            totalPartNumberLabel.setText("Total Part Number: " + partNumbers.size());
+            totalPartNumber = partNumbers.size();
+            totalPartNumberLabel.setText("Total Part Number: " + totalPartNumber);
             totalPartNumberLabel.setVisible(true);
+            startProcessButton.setDisable(false);
         }
 
         if (!isNull(this.currentConnectionSettings)) {
@@ -192,19 +193,19 @@ public class MainWindowController implements Initializable {
     public void updateBeforeProcess(String partNumber, String module) {
         String text = "Processing Part Number: " + partNumber + " for Module: " + module;
         currentAction.setText(text);
-        Log.appendLog(text);
-        LogDetailsController logDetailsController = logDetailLoader.getController();
-        if (!isNull(logDetailsController)) {
-            logDetailsController.populateLog(text + "\n");
-        }
+        updateLog(text);
     }
 
-    public void updateAfterProcess(boolean isCompleted, String errMsg) {
-        String text = isCompleted ? "Completed." : "Error: \n"+errMsg;
-        Log.appendLog(text);
+    public void updateAfterProcess(boolean isCompleted) {
+        String text = isCompleted ? "Completed." : "Failed";
+        updateLog(text);
+    }
+
+    public void updateLog(String logText) {
+        Log.appendLog(logText);
         LogDetailsController logDetailsController = logDetailLoader.getController();
         if (!isNull(logDetailsController)) {
-            logDetailsController.populateLog(text + "\n");
+            logDetailsController.populateLog(logText + "\n");
         }
     }
 
