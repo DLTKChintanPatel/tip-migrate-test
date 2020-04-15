@@ -84,7 +84,7 @@
                         <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poReleaseNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdRoutingNum">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                        <label for="mdRoutingNum" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                         <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poLineNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true">
                     </div>
                 </div>
