@@ -1,4 +1,4 @@
-// LINT_TAG 5221965C6504B1F71ACCA95E6B64C36DFE84D8FBBD3E0E0C3AF878DE169E64DC
+// LINT_TAG E8C0596623134B819CE7AE9477514FAC4811F9BD528B0E50F193A9BB7404DB83
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6687,7 +6687,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     startOperationIfNotStarted() {
-        if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'W') {
+        if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'W' || this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'A') {
             if (typeof this.shopFloorExecutionService.startWorkOrderOperation == "function") {
                 this.shopFloorExecutionService.startWorkOrderOperation(this.getWorkOrderStep()).then(data => {
                     this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
