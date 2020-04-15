@@ -1,4 +1,4 @@
-// LINT_TAG D9F96A8816BD8221EC609F52EDF8BB4CBA5664F5172ACD0DE8EA68C241DC2FBC
+// LINT_TAG B0B486D6553A59C15056F13FDEEB3FDA7078CC9CC52157A155A703FB02A94ECB
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -692,7 +692,8 @@ class RiSpecificCriteriaController extends ComponentController {
         if (!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.operationCode)
             && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision) &&
             this.isEmptyOrNull(this.domain.headerData.processCode) && this.isEmptyOrNull(this.domain.headerData.stepOrder) &&
-            this.isEmptyOrNull(this.domain.headerData.stepOrderSub))) {
+            this.isEmptyOrNull(this.domain.headerData.stepOrderSub) && this.isEmptyOrNull(this.domain.headerData.supplier) &&
+            this.isEmptyOrNull(this.domain.headerData.siteCode))) {
             return true;
         }
         return false;
