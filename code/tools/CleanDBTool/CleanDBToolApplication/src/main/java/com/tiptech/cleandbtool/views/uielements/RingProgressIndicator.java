@@ -6,14 +6,10 @@ import java.util.Collections;
 import java.util.List;
 
 import javafx.beans.property.DoubleProperty;
-import javafx.css.CssMetaData;
-import javafx.css.Styleable;
-import javafx.css.StyleableDoubleProperty;
-import javafx.css.StyleableProperty;
+import javafx.css.*;
 import javafx.scene.control.Control;
 import javafx.scene.control.Skin;
 
-import com.sun.javafx.css.converters.SizeConverter;
 
 public class RingProgressIndicator extends ProgressCircleIndicator {
     public RingProgressIndicator() {
@@ -60,7 +56,7 @@ public class RingProgressIndicator extends ProgressCircleIndicator {
 
     private static class StyleableProperties {
         private static final CssMetaData<RingProgressIndicator, Number> RING_WIDTH = new CssMetaData<RingProgressIndicator, Number>(
-                "-fx-ring-width", SizeConverter.getInstance(), 22) {
+                "-fx-ring-width", StyleConverter.getSizeConverter(), 22) {
 
             @Override
             public boolean isSettable(RingProgressIndicator n) {
