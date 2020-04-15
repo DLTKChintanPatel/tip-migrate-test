@@ -1,5 +1,5 @@
 
-// LINT_TAG 63FCDA628D64DAE30746319A9E5BF3EEDFC75004CDF7CB02D40950CCB0C2529
+// LINT_TAG 7EB7E1BBCD627EFEAEE3E3A40B237F344CAF51FDB6ACCED646E4093A46DAC50E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -63,7 +63,7 @@ class AssetNumberFindFormController {
                 }
             }
         };
-        // this.initialize();
+        this.initialize();
     }
 
     getMRUItems() {
