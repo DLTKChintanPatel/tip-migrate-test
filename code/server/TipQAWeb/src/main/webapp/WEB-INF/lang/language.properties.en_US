@@ -9850,3 +9850,6 @@ HOST_WORK_ORDER_PRIORITY = Host Work Order Priority
 LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_NC = A Lot Code exists for this Work Order. Do you wish to Allocate it to the NC?
 LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_INSPECTION = A Lot Code exists for this Work Order. Do you wish to Allocate it to the Inspection?
 SITE_CODE_ALREADY_EXISTS=This Site Code already exists as an inactive Site Code in the database. Do you wish to Reactivate this Site?
+LATEST_WIP_APPROVAL_REVISIONS = Latest WIP / Approval Revisions
+LATEST_APPROVAL_REVISIONS = Latest Approval Revisions
+ALL_PLANS_AND_REVISIONS = All Plans and Revisions
