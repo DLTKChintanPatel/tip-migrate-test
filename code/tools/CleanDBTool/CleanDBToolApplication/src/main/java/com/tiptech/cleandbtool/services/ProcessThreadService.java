@@ -63,14 +63,14 @@ public class ProcessThreadService extends Thread{
             int finalI = i;
             List<String> finalPartNumbers = partNumbers;
             Platform.runLater(() -> mainWindowController.updateBeforeProcess(finalPartNumbers.get(finalI), "Ri"));
-            boolean success = true;
-            //success = riModuleService.deleteFromRiTables(partNumbers.get(i), "PRD");
+            boolean success = riModuleService.deleteFromRiTables(partNumbers.get(i), "PRD");
             try {
                 Thread.sleep(10);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-            Platform.runLater(() -> mainWindowController.updateAfterProcess(success) );
+            boolean finalSuccess = success;
+            Platform.runLater(() -> mainWindowController.updateAfterProcess(finalSuccess) );
             swingWorker.publish(i);
         }
     }
