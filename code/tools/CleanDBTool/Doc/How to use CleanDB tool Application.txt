@@ -1,0 +1,10 @@
+All the steps are following to use CleanDB tool
+
+1. On top right corner, select database menu
+2. Put information of the database
+3. save database connection
+4. Select  a csv file via select file button
+5. Press start button to start the process
+6. Press See Detail Log button to show all the log
+
+Please see the screenshot of CleanDB Tool CleanDBToolApplication.png file.
