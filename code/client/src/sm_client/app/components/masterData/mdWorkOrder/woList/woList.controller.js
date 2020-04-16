@@ -1,4 +1,4 @@
-// LINT_TAG ACF4F56BD31AFFC2338D7780CB76775B97F83C1588C1E5ECBCDB2FCAD3B87D58
+// LINT_TAG 2B71B6EFE06554B9411EB5012981B390228E87F65ED190A5FDE8C0CD0E0F81A3
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -139,7 +139,7 @@ class WOListController extends MasterDataController {
                         } );
                 }
             }
-            self.setVisibility(self.woListGridContainer, 'routeReleased', !self.domain.isBUORACLEIntegrated);
+            self.setVisibility(self.woListGridContainer, 'routeReleased', !self.domain.isBUOracleERPIntegrated);
         };
         gridConfig.onSelectionChanged = ( e ) => {
 

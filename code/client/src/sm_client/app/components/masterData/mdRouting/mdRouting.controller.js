@@ -1,4 +1,4 @@
-// LINT_TAG 18C6E437FE7584B9E3DFA8543AD33ABECCC9AD940DDA57B07AEC623755BEE17F
+// LINT_TAG 6EDC821027875C99C9D8B4597D62BB08E8201B2767E64F998947993F2DF6BCE2
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -21,7 +21,7 @@ class mdRoutingController extends masterDataController {
             this.initLanguage( $timeout );
         }
 
-        this.isBUORACLEIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+        this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
 
         var self = this;
         $scope.$on( 'tip:logout', () => {

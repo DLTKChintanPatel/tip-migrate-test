@@ -1,4 +1,4 @@
-// LINT_TAG E597F136A40DC722E42D41303822738C99BC44BF657748F89F7986A54B1129E1
+// LINT_TAG 25085D8412D19D6BF2EAACF6C7D54998B22CD025733CDCA4F3EAFC41564AB23A
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -21,7 +21,7 @@ class MDWorkOrderController extends MasterDataController {
             this.getMdSetup();
         }
 
-        this.domain.isBUORACLEIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+        this.domain.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
 
         var self = this;
 

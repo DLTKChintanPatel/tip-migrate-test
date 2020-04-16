@@ -1,4 +1,4 @@
-// LINT_TAG 915B3AD5762827596DBACACD6AA0C4E9B20034E64D9F99B713ABFF0A232C567D
+// LINT_TAG 762F447BD83FF1C0B83676B4F6A46D3274767C51B8E562DDFA6F8282F11F5007
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -39,7 +39,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             this.domain.routeScreenReadOnly = true;
         }
 
-        this.isBUORACLEIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+        this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
 
         $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', ( event, arg ) => {
             this.getManufacturingPlanRouteCodeData();
@@ -220,7 +220,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
             }
-            self.setVisibility(self.historyRouteCodeGridContainer, 'routeReleased', !self.isBUORACLEIntegrated);
+            self.setVisibility(self.historyRouteCodeGridContainer, 'routeReleased', !self.isBUOracleERPIntegrated);
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
