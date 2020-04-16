@@ -18,19 +18,19 @@ public class ProcessService{
     RingProgressIndicator ringProgressIndicator;
     MainWindowController mainWindowController;
     ItemMasterService itemMasterService;
-    RiModuleService riModuleService;
-    IpModuleService ipModuleService;
-    NcModuleService ncModuleService;
-    CaModuleService caModuleService;
+    RIModuleService riModuleService;
+    IPModuleService ipModuleService;
+    NCModuleService ncModuleService;
+    CAModuleService caModuleService;
 
     public ProcessService(RingProgressIndicator ringProgressIndicator, MainWindowController mainWindowController) {
         this.ringProgressIndicator = ringProgressIndicator;
         this.mainWindowController = mainWindowController;
-        this.riModuleService = new RiModuleService();
-        this.ipModuleService = new IpModuleService();
+        this.riModuleService = new RIModuleService();
+        this.ipModuleService = new IPModuleService();
         this.itemMasterService = new ItemMasterService();
-        this.ncModuleService = new NcModuleService();
-        this.caModuleService = new CaModuleService();
+        this.ncModuleService = new NCModuleService();
+        this.caModuleService = new CAModuleService();
     }
 
     public void startProcess(){
@@ -80,16 +80,16 @@ public class ProcessService{
 
         switch (moduleName) {
             case RI:
-                success = riModuleService.deleteFromRiTables(partNumber, businessUnit);
+                success = riModuleService.deleteFromRITables(partNumber, businessUnit);
                 break;
             case IP:
-                success = ipModuleService.deleteFromIpTables(partNumber, businessUnit);
+                success = ipModuleService.deleteFromIPTables(partNumber, businessUnit);
                 break;
             case NC:
-                success = ncModuleService.deleteFromNcTables(partNumber, businessUnit);
+                success = ncModuleService.deleteFromNCTables(partNumber, businessUnit);
                 break;
             case CA:
-                success = caModuleService.deleteFromCaTables(partNumber, businessUnit);
+                success = caModuleService.deleteFromCATables(partNumber, businessUnit);
                 break;
             default:
                 break;

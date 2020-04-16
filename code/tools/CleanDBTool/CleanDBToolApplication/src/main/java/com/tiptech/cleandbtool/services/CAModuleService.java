@@ -3,47 +3,47 @@ package com.tiptech.cleandbtool.services;
 import com.tiptech.cleandbtool.repositories.CleanDbRepository;
 import com.tiptech.cleandbtool.utils.Log;
 
-public class CaModuleService {
+public class CAModuleService {
 
     CleanDbRepository cleanDbRepository;
 
-    public CaModuleService() {
+    public CAModuleService() {
         this.cleanDbRepository = new CleanDbRepository();
     }
 
-    public boolean deleteFromCaTables(String partNumber, String businessUnit) {
+    public boolean deleteFromCATables(String partNumber, String businessUnit) {
         try {
             boolean success = true;
-            success =  deleteFromCalineCaCo(partNumber, businessUnit) && success;
-            success =  deleteFromCalineCaCoHist(partNumber, businessUnit) && success;
-            success =  deleteFromCalineCls(partNumber, businessUnit) && success;
-            success =  deleteFromCalineClsHist(partNumber, businessUnit) && success;
-            success =  deleteFromCalineD(partNumber, businessUnit) && success;
-            success =  deleteFromCalineDHist(partNumber, businessUnit) && success;
-            success =  deleteFromCaAging(partNumber, businessUnit) && success;
-            success =  deleteFromCaAppr(partNumber, businessUnit) && success;
-            success =  deleteFromCaClsPopup(partNumber, businessUnit) && success;
-            success =  deleteFromCaLinkedDocuments(partNumber, businessUnit) && success;
-            success =  deleteFromCaPopupCa(partNumber, businessUnit) && success;
-            success =  deleteFromCaPopupCaCodes(partNumber, businessUnit) && success;
-            success =  deleteFromCaGenericProp1(partNumber, businessUnit) && success;
-            success =  deleteFromCaGenericProp2(partNumber, businessUnit) && success;
-            success =  deleteFromCaBuyerGroup(partNumber, businessUnit) && success;
-            success =  deleteFromCaConcessionPopup(partNumber, businessUnit) && success;
-            success =  deleteFromCaConclustionPopup(partNumber, businessUnit) && success;
-            success =  deleteFromCaConclusionPopupHist(partNumber, businessUnit) && success;
-            success =  deleteFromCaEnvironmentPopup(partNumber, businessUnit) && success;
-            success =  deleteFromCaEnvironmentWitness(partNumber, businessUnit) && success;
-            success =  deleteFromCa5WhyPopup(partNumber, businessUnit) && success;
-            success =  deleteFromCa5WhyPopupAudit(partNumber, businessUnit) && success;
+            success =  deleteFromCAlineCACo(partNumber, businessUnit) && success;
+            success =  deleteFromCAlineCACoHist(partNumber, businessUnit) && success;
+            success =  deleteFromCAlineCls(partNumber, businessUnit) && success;
+            success =  deleteFromCAlineClsHist(partNumber, businessUnit) && success;
+            success =  deleteFromCAlineD(partNumber, businessUnit) && success;
+            success =  deleteFromCAlineDHist(partNumber, businessUnit) && success;
+            success =  deleteFromCAAging(partNumber, businessUnit) && success;
+            success =  deleteFromCAAppr(partNumber, businessUnit) && success;
+            success =  deleteFromCAClsPopup(partNumber, businessUnit) && success;
+            success =  deleteFromCALinkedDocuments(partNumber, businessUnit) && success;
+            success =  deleteFromCAPopupCA(partNumber, businessUnit) && success;
+            success =  deleteFromCAPopupCACodes(partNumber, businessUnit) && success;
+            success =  deleteFromCAGenericProp1(partNumber, businessUnit) && success;
+            success =  deleteFromCAGenericProp2(partNumber, businessUnit) && success;
+            success =  deleteFromCABuyerGroup(partNumber, businessUnit) && success;
+            success =  deleteFromCAConcessionPopup(partNumber, businessUnit) && success;
+            success =  deleteFromCAConclustionPopup(partNumber, businessUnit) && success;
+            success =  deleteFromCAConclusionPopupHist(partNumber, businessUnit) && success;
+            success =  deleteFromCAEnvironmentPopup(partNumber, businessUnit) && success;
+            success =  deleteFromCAEnvironmentWitness(partNumber, businessUnit) && success;
+            success =  deleteFromCA5WhyPopup(partNumber, businessUnit) && success;
+            success =  deleteFromCA5WhyPopupAudit(partNumber, businessUnit) && success;
             success =  deleteFromCA6MPopup(partNumber, businessUnit) && success;
             success =  deleteFromCA6MPopupCodesRel(partNumber, businessUnit) && success;
             success =  deleteFromGUiElementsRevisions(partNumber, businessUnit) && success;
-            success =  deleteFromCaFollowupHist(partNumber, businessUnit) && success;
-            success =  deleteFromCaTaskPlan(partNumber, businessUnit) && success;
-            success =  deleteFromCaTaskPlanHist(partNumber, businessUnit) && success;
-            success =  deleteFromCaSubscriptionRelation(partNumber, businessUnit) && success;
-            success =  deleteFromCaCustomData(partNumber, businessUnit) && success;
+            success =  deleteFromCAFollowupHist(partNumber, businessUnit) && success;
+            success =  deleteFromCATaskPlan(partNumber, businessUnit) && success;
+            success =  deleteFromCATaskPlanHist(partNumber, businessUnit) && success;
+            success =  deleteFromCASubscriptionRelation(partNumber, businessUnit) && success;
+            success =  deleteFromCACustomData(partNumber, businessUnit) && success;
             success =  deleteFromCorrectHist(partNumber, businessUnit) && success;
             success =  deleteFromCorrect(partNumber, businessUnit) && success;
             return success;
@@ -54,7 +54,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCalineCaCo(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAlineCACo(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("caline_ca_co")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "caline_ca_co", "cause_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteMemoText("ca_memo_text", "caline_ca_co", "correct_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
@@ -86,7 +86,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCalineCaCoHist(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAlineCACoHist(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("caline_ca_co_hist")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_hist", "caline_ca_co_hist", "cause_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteMemoText("ca_memo_hist", "caline_ca_co_hist", "correct_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
@@ -118,7 +118,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCalineCls(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAlineCls(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("caline_cls")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "caline_cls", "closure_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "caline_cls", "attachment_grp", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
@@ -134,7 +134,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCalineClsHist(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAlineClsHist(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("caline_cls_hist")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_hist", "caline_cls_hist", "closure_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "caline_cls_hist", "attachment_grp", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
@@ -150,7 +150,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCalineD(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAlineD(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("caline_d")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "caline_d", "discrep_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteMemoText("ca_memo_text", "caline_d", "ERA_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
@@ -182,7 +182,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCalineDHist(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAlineDHist(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("caline_d_hist")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_hist", "caline_d_hist", "discrep_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteMemoText("ca_memo_hist", "caline_d_hist", "ERA_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
@@ -214,7 +214,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaAging(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAAging(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_aging")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "ca_aging", "aging_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 return cleanDbRepository.deleteTableData("ca_aging", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
@@ -226,7 +226,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaAppr (String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAAppr (String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_appr")) {
             return cleanDbRepository.deleteTableData("ca_appr", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
         } else {
@@ -234,7 +234,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaClsPopup (String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAClsPopup (String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_cls_popup")) {
             return cleanDbRepository.deleteTableData("ca_cls_popup", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
         } else {
@@ -242,7 +242,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaLinkedDocuments (String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCALinkedDocuments (String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_linked_documents")) {
             return cleanDbRepository.deleteTableData("ca_linked_documents", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
         } else {
@@ -250,7 +250,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaPopupCa (String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAPopupCA (String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_popup_ca")) {
             return cleanDbRepository.deleteTableData("ca_popup_ca", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
         } else {
@@ -258,7 +258,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaPopupCaCodes (String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAPopupCACodes (String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_popup_ca_codes")) {
             return cleanDbRepository.deleteTableData("ca_popup_ca_codes", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
         } else {
@@ -266,7 +266,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaGenericProp1 (String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAGenericProp1 (String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_generic_pop1")) {
             return cleanDbRepository.deleteTableData("ca_generic_pop1", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
         } else {
@@ -274,7 +274,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaGenericProp2(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAGenericProp2(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_generic_pop2")) {
             return cleanDbRepository.deleteTableData("ca_generic_pop2", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
         } else {
@@ -282,7 +282,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaBuyerGroup(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCABuyerGroup(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_buyer_popup")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "ca_buyer_popup", "BUYER_NOTES_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "ca_buyer_popup", "ATTACHMENT_GRP", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
@@ -298,7 +298,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaConcessionPopup(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAConcessionPopup(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_concession_popup")) {
             return cleanDbRepository.deleteTableData("ca_concession_popup", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
         } else {
@@ -306,7 +306,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaConclustionPopup(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAConclustionPopup(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("CA_CONCLUSION_POPUP")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "CA_CONCLUSION_POPUP", "COMMENTS_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "CA_CONCLUSION_POPUP", "ATTACHMENT_GRP", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
@@ -322,7 +322,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaConclusionPopupHist(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAConclusionPopupHist(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("CA_CONCLUSION_POPUP_HIST")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "CA_CONCLUSION_POPUP_HIST", "COMMENTS_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "CA_CONCLUSION_POPUP_HIST", "ATTACHMENT_GRP", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
@@ -338,7 +338,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaEnvironmentPopup(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAEnvironmentPopup(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("CA_ENVIRONMENT_POPUP")) {
             return cleanDbRepository.deleteTableData("CA_ENVIRONMENT_POPUP", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
         } else {
@@ -347,7 +347,7 @@ public class CaModuleService {
     }
 
 
-    private boolean deleteFromCaEnvironmentWitness(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAEnvironmentWitness(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("CA_ENVIRONMENT_WITNESS")) {
             return cleanDbRepository.deleteTableData("CA_ENVIRONMENT_WITNESS", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
         } else {
@@ -355,7 +355,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCa5WhyPopup(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCA5WhyPopup(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("CA_5WHY_POPUP")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "CA_5WHY_POPUP", "WHY_1_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteMemoText("ca_memo_text", "CA_5WHY_POPUP", "WHY_2_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
@@ -387,7 +387,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCa5WhyPopupAudit(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCA5WhyPopupAudit(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("CA_5WHY_POPUP_AUDIT")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "CA_5WHY_POPUP_AUDIT", "WHY_1_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteMemoText("ca_memo_text", "CA_5WHY_POPUP_AUDIT", "WHY_2_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
@@ -443,7 +443,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaFollowupHist(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCAFollowupHist(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_followup_hist")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_hist", "ca_followup_hist", "followup_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 return cleanDbRepository.deleteTableData("ca_followup_hist", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
@@ -455,7 +455,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaTaskPlan(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCATaskPlan(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_task_plan")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "ca_task_plan", "task_plan_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "ca_task_plan", "attach_grp_task_plan", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
@@ -472,7 +472,7 @@ public class CaModuleService {
     }
 
 
-    private boolean deleteFromCaTaskPlanHist(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCATaskPlanHist(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_task_plan_hist")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "ca_task_plan_hist", "task_plan_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "ca_task_plan_hist", "attach_grp_task_plan", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
@@ -488,7 +488,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaSubscriptionRelation(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCASubscriptionRelation(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_subscription_relation")) {
             return cleanDbRepository.deleteTableData("ca_subscription_relation", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
         } else {
@@ -496,7 +496,7 @@ public class CaModuleService {
         }
     }
 
-    private boolean deleteFromCaCustomData(String partNumber, String businessUnit) throws Exception {
+    private boolean deleteFromCACustomData(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_custom_data")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "ca_custom_data", "text_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "ca_custom_data", "attachment_grp", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
