@@ -1,4 +1,4 @@
-// LINT_TAG E8C0596623134B819CE7AE9477514FAC4811F9BD528B0E50F193A9BB7404DB83
+// LINT_TAG 7E4924689F0B87CA019F5364D369DA754F7A5814EEC8A039C51FF952E0822741
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8869,7 +8869,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.skipDupRowValidation = true;
             this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
             this.clickApplyChanges();
-            this.createTransactOutBoundRecord();
+            this.createTransactOutBoundRecord(lowerRecord);
         } else {
             if ((!this.isNullOrEmpty(lowerRecord.lotCode))
                  && (!this.isNullOrEmpty(this.currentSelectedTransactionModalRecord.lotNumber))
@@ -9005,7 +9005,7 @@ class ShopFloorExecutionController extends ComponentController {
         let rows = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData();
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             for (let row of rows) {
-                if (this.transactMaterialPartQuantity > this.row.totalRequiredQuantity) {
+                if (this.transactMaterialPartQuantity > row.totalRequiredQuantity) {
                     let message = this.vari[0].CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED;
                     this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
