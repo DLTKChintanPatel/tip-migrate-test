@@ -1,4 +1,4 @@
-// LINT_TAG 4EFEF3AAB8BDC72ABFF5467FA578AABA532033402373B0C8C57A56DCF4DA527D
+// LINT_TAG 90B7766E63D6E9984FC2DA1F1A162D7AAFDC5009372BE53C8A07643A6D641EB4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8647,6 +8647,10 @@ class DataService {
             additionalAttributes.attachmentGrp = 0;
         }
         return this.uploadFileMultipart('/updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
+    }
+
+    copyRouteStepsToWorkOrder(params) {
+        return this.doPut('gd/copyRouteStepsToWorkOrder', params);
     }
 
     static factory($q, $http, restService) {
