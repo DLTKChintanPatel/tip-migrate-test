@@ -760,11 +760,11 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'recordAsset'" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'recordAsset' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" capitalize="true"/>
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" capitalize="true"/>
 		</div>
 	</div>
 </div>
@@ -993,5 +993,9 @@
 			<input type="radio" ng-click="vm.element.ngClickEvent(vm.element)" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-change="vm.element.ngChangeEvent()" ng-value="option.displayKey || option" ng-disabled="vm.element.isReadOnly"/>{{option.displayValue || option}}
 		</span>
 	</span>
+</span>
+<span ng-if="vm.element.elementType == 'recordAsset' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
+	<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" capitalize="true"/>
 </span>
 <!-- embedded HTML5 editor end -->
