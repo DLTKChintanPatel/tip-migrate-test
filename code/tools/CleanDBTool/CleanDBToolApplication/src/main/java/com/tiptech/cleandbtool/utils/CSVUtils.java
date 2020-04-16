@@ -1,7 +1,5 @@
 package com.tiptech.cleandbtool.utils;
 
-import javafx.util.Pair;
-
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;

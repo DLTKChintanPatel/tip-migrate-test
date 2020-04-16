@@ -1,4 +1,4 @@
-// LINT_TAG 934D14819E06142240CC56835586AAB9E4C9972BE3CB1FC2B42B37B20AEFE521
+// LINT_TAG C0CB6A4D3052824F2DAAB40EFDD95561FC2BEF4C885BF9815582746046BEDB7B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -2718,18 +2718,16 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" WHERE     WORK_ORDER = :workOrder \n ");
         sb.append(" AND BUSINESS_UNIT = :businessUnit \n ");
         sb.append(" AND ROUTE_REV <= :routeRev \n ");
+        sb.append(" GROUP BY GROUP_ID) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
         // Two types of operation can be added to step.
         // First type: Operation having same plan number/revision
         // Second type: Operation having no plan details and is common operation
         sb.append(" AND ( \n ");
         sb.append(" (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION_HIST.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
         sb.append(" OR (G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0 ) \n ");
-//        sb.append(" OR ( (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0 ) \n ");
-
         sb.append(" ) \n ");
-        sb.append(" GROUP BY GROUP_ID) \n ");
-        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
-        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
         sb.append(" ORDER BY STEP_ORDER, STEP_ORDER_SUB ");
 
         String sql = sb.toString();
@@ -2892,5 +2890,29 @@ public class WorkOrderDAO extends BaseDAO {
         query.executeUpdate();
     }
 
+
+
+    public List<GWorkOrderOperationSteps> getGWorkOrderOperationStepsWithoutAlternateCheck(String workOrder, String businessUnit, Long routeRev) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
+        sql.append("where STEP_SN in (select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos");
+        sql.append(" where (WORK_ORDER = :WORK_ORDER)");
+        sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
+        sql.append(" and (ROUTE_REV <= :ROUTE_REV)");
+        sql.append(" group by GROUP_ID) ");
+        sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) and (R_STATUS = 'A')");
+        sql.append("order by STEP_ORDER, STEP_ORDER_SUB");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GWorkOrderOperationSteps.class);
+        query.setParameter("WORK_ORDER", workOrder);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("ROUTE_REV", routeRev);
+        List<GWorkOrderOperationSteps> responseList = query.list();
+
+        return responseList;
+    }
 
 }

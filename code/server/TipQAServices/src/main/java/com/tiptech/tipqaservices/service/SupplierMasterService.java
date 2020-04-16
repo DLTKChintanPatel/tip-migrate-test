@@ -1,4 +1,4 @@
-// LINT_TAG 64EA1F590D3FFD5E4FB47FEFC5CCC626A4765C090AD5F7534BD7AC1A6E2FFA02
+// LINT_TAG F04ED02188427DC83179FBE871F849864D4ABFB2C4F77EA76B2CFEB89FFD5106
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,38 +15,25 @@ import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
-import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
-import com.tiptech.tipqadatamodel.dao.SupplierRecoveryDAO;
-import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDetails;
-import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
-import com.tiptech.tipqaservices.dto.SupplierBySiteCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.SupplierBySiteCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
-import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
-import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
-import com.tiptech.tipqadatamodel.dto.GVendorRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GVendorResultDTO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSubtiersDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.PoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPartCertificationsDAO;
-import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
-import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierRecoveryDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ZNextIdDAO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
@@ -59,24 +46,26 @@ import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
-import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
-import com.tiptech.tipqadatamodel.domain.SrStatChange;
+import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrQicRanksAudit;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMRepositoryRequestDTO;
@@ -87,6 +76,8 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GVendorRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GVendorResultDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusMassUpdateResponseDTO;
@@ -94,26 +85,19 @@ import com.tiptech.tipqadatamodel.dto.PartStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusSaveResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
+import com.tiptech.tipqadatamodel.dto.SRVendorRateQmDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SiteDetailsReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
-import com.tiptech.tipqadatamodel.dto.VendorReportSetupResponseDTO;
-import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveResponseDTO;
-import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateResponseDTO;
@@ -121,41 +105,50 @@ import com.tiptech.tipqadatamodel.dto.SrCommodityStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
-import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
-import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierContactDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierDefaultResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
-import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
-import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import static java.util.Objects.isNull;
-
-import com.tiptech.tipqaservices.dto.CodeRequestDTO;
-import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
-import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
-import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
-import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
-import com.tiptech.tipqadatamodel.dto.SRVendorRateQmDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierContactDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierDefaultResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDetails;
+import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
+import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SiteDetailsListResultDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksAuditRequestDTO;
@@ -164,8 +157,13 @@ import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierBySiteCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierBySiteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDefaultContactRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierDefaultContactResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
@@ -173,20 +171,6 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
-import java.io.File;
-import java.io.IOException;
-import java.math.BigDecimal;
-import java.sql.Clob;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
-import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -203,6 +187,24 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import javax.servlet.ServletContext;
+import java.io.File;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.sql.Clob;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -893,6 +895,20 @@ public class SupplierMasterService {
         return response;
     }
 
+    public SiteDetailsCreateOrUpdateResponseDTO reactivateSiteDetails ( SiteDetailsReactivateRequestDTO request ) throws Exception {
+
+        SiteDetailsCreateOrUpdateResponseDTO response = new SiteDetailsCreateOrUpdateResponseDTO();
+        GVendorSites smRecord = gVendorSitesDAO.getVendorDetails( request.getBusinessUnit(), request.getSiteCode(), request.getVNumber() );
+        smRecord.setRStatus("A");
+        boolean isSuccess = gVendorSitesDAO.updateSmRecord( smRecord );
+        if ( isSuccess ) {
+            response.setSmRecord(smRecord);
+        }
+        response.setIsSuccess(isSuccess);
+
+        return response;
+    }
+
     public SiteDetailsCreateOrUpdateResponseDTO createOrUpdateSiteDetails ( SiteDetailsCreateOrUpdateRequestDTO request ) throws Exception {
 
         SiteDetailsCreateOrUpdateResponseDTO response = new SiteDetailsCreateOrUpdateResponseDTO();
@@ -923,8 +939,12 @@ public class SupplierMasterService {
                 smRecord = new GVendorSites();
                 canSave = true;
             } else {
-                response.setMessage( "SITE_CODE_ALREADY_EXISTS" );
-                response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
+                if ("I".equals(smRecord.getRStatus())) {
+                    response.setMessage("REACTIVATE_SITE_CODE");
+                } else {
+                    response.setMessage("SITE_CODE_ALREADY_EXISTS");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                }
             }
         }
 

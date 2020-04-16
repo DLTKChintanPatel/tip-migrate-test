@@ -1,82 +1,192 @@
-// LINT_TAG 99BE48779054A1B5C739F019BF1EEBD0117FD995F7C5CCDF4C1F5D26ECF0191A
 package com.tiptech.cleandbtool.controllers;
 
-import com.jfoenix.controls.JFXButton;
-import com.jfoenix.controls.JFXComboBox;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import com.jfoenix.controls.JFXPasswordField;
-import com.jfoenix.controls.JFXTextArea;
-import com.jfoenix.controls.JFXTextField;
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.entities.enums.Enums;
+import com.tiptech.cleandbtool.entities.enums.Settings;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.utils.StringUtils;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
-import javafx.scene.control.Label;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.layout.Pane;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+import java.net.URL;
+import java.util.ResourceBundle;
 
 import static java.util.Objects.isNull;
 
-public class ConnectToDatabaseController implements Initializable {
+public class ConnectToDatabaseController{
 
-    @FXML
-    private JFXComboBox databaseTypeComboBox;
-
-    @FXML
-    private JFXTextField connectionUrlField;
-
-    @FXML
+    private ComboBox databaseTypeComboBox;
+    private TextField connectionUrlField;
     private Label databaseSchemaNameLabel;
+    private TextField databaseNameField;
+    private TextField userNameField;
+    private PasswordField passwordField;
+    private TextArea testConnectionStatusField;
+    private Button cancelButton;
+    private Button testConnectionButton;
+    private Button saveButton;
+    private Pane mainPane;
+    private Label databaseTypeLabel;
+    private Label connectionUrlLabel;
+    private Label userNameLabel;
+    private Label passwordLabel;
+    private Stage newWindow;
 
-    @FXML
-    private JFXTextField databaseNameField;
 
-    @FXML
-    private JFXTextField userNameField;
-
-    @FXML
-    private JFXPasswordField passwordField;
-
-    @FXML
-    private JFXTextArea testConnectionStatusField;
-
-    @FXML
-    private JFXButton cancelButton;
-
-    @FXML
     private ConnectToDatabaseService connectToDatabaseService;
-
     ConnectionSettings currentConnectionSettings;
+    Double scaleValue;
 
-    /**
-     * Initializes the controller class.
-     *
-     * @param url
-     * @param rb
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
+    public ConnectToDatabaseController(ConnectionSettings connectionSettings, Stage primaryStage) {
+        this.currentConnectionSettings = connectionSettings;
+        initialize(primaryStage);
+    }
+
+    public void initUiElements() {
+        this.scaleValue = Settings.scaleValue;
+
+        mainPane = new Pane();
+        mainPane.setPrefSize(529.0*scaleValue, 562.0*scaleValue);
+        mainPane.setStyle("-fx-background-color: WHITE");
+
+        databaseTypeLabel = new Label();
+        databaseTypeLabel.setStyle("-fx-font-size: 13px;-fx-font-weight: bold;");
+        databaseTypeLabel.setLayoutX(32.0*scaleValue);
+        databaseTypeLabel.setLayoutY(42.0*scaleValue);
+        databaseTypeLabel.setPrefSize(119.0*scaleValue,20.0*scaleValue);
+        databaseTypeLabel.setText("Database Type");
+
+        connectionUrlLabel = new Label();
+        connectionUrlLabel.setStyle("-fx-font-size: 13px;-fx-font-weight: bold;");
+        connectionUrlLabel.setLayoutX(32.0*scaleValue);
+        connectionUrlLabel.setLayoutY(76.0*scaleValue);
+        connectionUrlLabel.setPrefSize(119.0*scaleValue,20.0*scaleValue);
+        connectionUrlLabel.setText("Connection Url");
+
+        databaseSchemaNameLabel = new Label();
+        databaseSchemaNameLabel.setStyle("-fx-font-size: 13px;-fx-font-weight: bold;");
+        databaseSchemaNameLabel.setLayoutX(32.0*scaleValue);
+        databaseSchemaNameLabel.setLayoutY(108.0*scaleValue);
+        databaseSchemaNameLabel.setPrefSize(119.0*scaleValue,20.0*scaleValue);
+        databaseSchemaNameLabel.setText("Database Name");
+
+        userNameLabel = new Label();
+        userNameLabel.setStyle("-fx-font-size: 13px;-fx-font-weight: bold;");
+        userNameLabel.setLayoutX(32.0*scaleValue);
+        userNameLabel.setLayoutY(140.0*scaleValue);
+        userNameLabel.setPrefSize(119.0*scaleValue,20.0*scaleValue);
+        userNameLabel.setText("User Name");
+
+        passwordLabel = new Label();
+        passwordLabel.setStyle("-fx-font-size: 13px;-fx-font-weight: bold;");
+        passwordLabel.setLayoutX(32.0*scaleValue);
+        passwordLabel.setLayoutY(173.0*scaleValue);
+        passwordLabel.setPrefSize(119.0*scaleValue,20.0*scaleValue);
+        passwordLabel.setText("Password");
+
+        connectionUrlField = new TextField();
+        connectionUrlField.setLayoutX(172.0*scaleValue);
+        connectionUrlField.setLayoutY(73.0*scaleValue);
+        connectionUrlField.setPrefSize(308.0*scaleValue,25.0*scaleValue);
+
+        databaseNameField = new TextField();
+        databaseNameField.setLayoutX(172.0*scaleValue);
+        databaseNameField.setLayoutY(105.0*scaleValue);
+        databaseNameField.setPrefSize(308.0*scaleValue,25.0*scaleValue);
+
+        userNameField = new TextField();
+        userNameField.setLayoutX(172.0*scaleValue);
+        userNameField.setLayoutY(137.0*scaleValue);
+        userNameField.setPrefSize(308.0*scaleValue,25.0*scaleValue);
+
+        passwordField = new PasswordField();
+        passwordField.setLayoutX(172.0*scaleValue);
+        passwordField.setLayoutY(172.0*scaleValue);
+        passwordField.setPrefSize(308.0*scaleValue,25.0*scaleValue);
+
+        databaseTypeComboBox = new ComboBox();
+        databaseTypeComboBox.setLayoutX(172.0*scaleValue);
+        databaseTypeComboBox.setLayoutY(39.0*scaleValue);
+        databaseTypeComboBox.setPrefSize(308.0*scaleValue,25.0*scaleValue);
+        databaseTypeComboBox.setOnAction(event -> databaseTypeChanged());
+
+        testConnectionButton = new Button();
+        testConnectionButton.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-size: 12px;");
+        testConnectionButton.setLayoutX(32.0*scaleValue);
+        testConnectionButton.setLayoutY(248.0*scaleValue);
+        testConnectionButton.setText("Test Connection");
+        testConnectionButton.setPrefSize(119.0*scaleValue,40.0*scaleValue);
+        testConnectionButton.setOnAction(event -> clickOnTestConnection());
+
+        cancelButton = new Button();
+        cancelButton.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;");
+        cancelButton.setLayoutX(273.0*scaleValue);
+        cancelButton.setLayoutY(477.0*scaleValue);
+        cancelButton.setText("Cancel");
+        cancelButton.setPrefSize(84.0*scaleValue,40.0*scaleValue);
+        cancelButton.setOnAction(event -> clickOnCancelButton());
+
+        saveButton = new Button();
+        saveButton.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;");
+        saveButton.setLayoutX(171.0*scaleValue);
+        saveButton.setLayoutY(477.0*scaleValue);
+        saveButton.setText("Save");
+        saveButton.setPrefSize(84.0*scaleValue,40.0*scaleValue);
+        saveButton.setOnAction(event -> clickOnSaveButton());
+
+        testConnectionStatusField = new TextArea();
+        testConnectionStatusField.setLayoutX(172.0*scaleValue);
+        testConnectionStatusField.setLayoutY(248.0*scaleValue);
+        testConnectionStatusField.setPrefSize(308.0*scaleValue,206.0*scaleValue);
+        testConnectionStatusField.setEditable(false);
+        testConnectionStatusField.setWrapText(true);
+        testConnectionStatusField.setStyle("-fx-focus-color: transparent;");
+
+        mainPane.getChildren().addAll(databaseTypeLabel, connectionUrlLabel, databaseSchemaNameLabel, userNameLabel,
+                passwordLabel, databaseTypeComboBox, connectionUrlField, databaseNameField, userNameField, passwordField,
+                testConnectionButton, saveButton, cancelButton, testConnectionStatusField);
+    }
+
+    public void initialize(Stage primaryStage) {
+        initUiElements();
         String databaseTypes[] = {Enums.DATABASE_TYPE.ORACLE.getValue(), Enums.DATABASE_TYPE.MSSQL.getValue()};
         databaseTypeComboBox.setItems(FXCollections
                 .observableArrayList(databaseTypes));
         databaseTypeComboBox.setValue(Enums.DATABASE_TYPE.ORACLE.getValue());
-        this.databaseTypeChanged();
+        databaseTypeChanged();
         connectToDatabaseService = new ConnectToDatabaseService();
+        populateFields();
+        Scene scene = new Scene(mainPane);
+        newWindow = new Stage();
+        newWindow.setScene(scene);
+        newWindow.initOwner(primaryStage);
+        newWindow.initModality(Modality.WINDOW_MODAL);
+        newWindow.setTitle("Connect to a database");
+        Image icon = new Image("/images/TIPQA.png");
+        if (icon != null) {
+            newWindow.getIcons().add(icon);
+        }
     }
 
-    // Events
-    @FXML
+    public void start() {
+        newWindow.show();
+    }
+
     public void clickOnCancelButton() {
         Stage stage = (Stage) cancelButton.getScene().getWindow();
         stage.close();
     }
 
-    @FXML
     public void databaseTypeChanged() {
         String databaseType = getDatabaseType();
         if(Enums.DATABASE_TYPE.ORACLE.equals(databaseType)) {
@@ -104,6 +214,8 @@ public class ConnectToDatabaseController implements Initializable {
         String saveConnectionMessage = connectToDatabaseService.saveConnection(connectionSettings);
         if ("Connection saved successfully.".equals(saveConnectionMessage)) {
             this.currentConnectionSettings = connectionSettings;
+            Stage stage = (Stage) saveButton.getScene().getWindow();
+            stage.close();
         }
         testConnectionStatusField.setText(saveConnectionMessage);
     }
@@ -128,13 +240,13 @@ public class ConnectToDatabaseController implements Initializable {
         return currentConnectionSettings;
     }
 
-    public void populateFields(ConnectionSettings connectionSettings) {
-        if (!isNull(connectionSettings)) {
-            databaseTypeComboBox.setValue(connectionSettings.getDatabaseType());
-            databaseNameField.setText(connectionSettings.getDatabaseName());
-            userNameField.setText(connectionSettings.getUserName());
-            passwordField.setText(connectionSettings.getPassword());
-            connectionUrlField.setText(connectionSettings.getConnectionUrl());
+    public void populateFields() {
+        if (!isNull(currentConnectionSettings)) {
+            databaseTypeComboBox.setValue(currentConnectionSettings.getDatabaseType());
+            databaseNameField.setText(currentConnectionSettings.getDatabaseName());
+            userNameField.setText(currentConnectionSettings.getUserName());
+            passwordField.setText(currentConnectionSettings.getPassword());
+            connectionUrlField.setText(currentConnectionSettings.getConnectionUrl());
         }
     }
 }

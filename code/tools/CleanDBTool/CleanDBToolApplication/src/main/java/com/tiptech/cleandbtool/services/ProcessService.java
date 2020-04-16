@@ -1,8 +1,8 @@
-// LINT_TAG BAC464127EB4EA38CF793B8EB7E6429E837A056731F5A54DAAE8000BDF66499E
 package com.tiptech.cleandbtool.services;
 
 import com.tiptech.cleandbtool.controllers.MainWindowController;
 import com.tiptech.cleandbtool.dto.ItemMaster;
+import com.tiptech.cleandbtool.entities.enums.Enums.MODULE;
 import com.tiptech.cleandbtool.entities.enums.Settings;
 import com.tiptech.cleandbtool.utils.SwingWorker;
 import com.tiptech.cleandbtool.views.uielements.RingProgressIndicator;
@@ -18,27 +18,33 @@ public class ProcessService{
     RingProgressIndicator ringProgressIndicator;
     MainWindowController mainWindowController;
     ItemMasterService itemMasterService;
-    RiModuleService riModuleService;
+    RIModuleService riModuleService;
+    IPModuleService ipModuleService;
+    NCModuleService ncModuleService;
+    CAModuleService caModuleService;
 
     public ProcessService(RingProgressIndicator ringProgressIndicator, MainWindowController mainWindowController) {
         this.ringProgressIndicator = ringProgressIndicator;
         this.mainWindowController = mainWindowController;
-        this.riModuleService = new RiModuleService(mainWindowController);
+        this.riModuleService = new RIModuleService();
+        this.ipModuleService = new IPModuleService();
         this.itemMasterService = new ItemMasterService();
+        this.ncModuleService = new NCModuleService();
+        this.caModuleService = new CAModuleService();
     }
 
     public void startProcess(){
         (new SwingWorker() {
-
             @Override
             protected Object doInBackground() throws Exception {
                 processPartNumbers(this);
                 String res = "Process Finished";
                 return res;
             }
+
             @Override
             protected void process(List chunks) {
-                int i = (int) chunks.get(chunks.size()-1);
+                int i = (int) chunks.get(chunks.size() - 1);
                 Platform.runLater(() -> ringProgressIndicator.setProgress(i + 1));
             }
 
@@ -46,40 +52,51 @@ public class ProcessService{
             protected void done() {
                 mainWindowController.processFinished();
             }
-
         }).execute();
     }
 
     private void processPartNumbers(SwingWorker swingWorker) {
         List<ItemMaster> itemMasters = new ArrayList<>();
+
         if(!isEmpty(Settings.directory)){
             itemMasters =  itemMasterService.loadPartNumbers(Settings.directory);
         }
+
         for (int i = 0; i < itemMasters.size(); i++) {
             String partNumber = itemMasters.get(i).getPartNumber();
             String businessUnit = itemMasters.get(i).getBusinessUnit();
-            processPartNumberByModule(partNumber, businessUnit, "RI");
-            //TODO: will add the other modules in here.
+            processPartNumberByModule(partNumber, businessUnit, MODULE.RI);
+            processPartNumberByModule(partNumber, businessUnit, MODULE.IP);
+            processPartNumberByModule(partNumber, businessUnit, MODULE.NC);
+            processPartNumberByModule(partNumber, businessUnit, MODULE.CA);
             swingWorker.publish(i);
         }
     }
 
-    private boolean processPartNumberByModule(String partNumber, String businessUnit, String moduleName) {
-        mainWindowController.updateBeforeProcess(partNumber, moduleName);
+    private boolean processPartNumberByModule(String partNumber, String businessUnit, MODULE moduleName) {
+        mainWindowController.updateBeforeProcess(partNumber, businessUnit, moduleName.getValue());
+        Settings.currentProcessedModule = moduleName.getValue();
         boolean success = false;
+
         switch (moduleName) {
-            case "RI":
-                success = riModuleService.deleteFromRiTables(partNumber, businessUnit);
+            case RI:
+                success = riModuleService.deleteFromRITables(partNumber, businessUnit);
                 break;
-            case "IP":
-                //success = riModuleService.deleteFromRiTables(partNumber, businessUnit);
+            case IP:
+                success = ipModuleService.deleteFromIPTables(partNumber, businessUnit);
+                break;
+            case NC:
+                success = ncModuleService.deleteFromNCTables(partNumber, businessUnit);
+                break;
+            case CA:
+                success = caModuleService.deleteFromCATables(partNumber, businessUnit);
                 break;
             default:
                 break;
-
         }
+
         boolean finalSuccess = success;
-        mainWindowController.updateAfterProcess(finalSuccess);
+        mainWindowController.updateAfterProcess(finalSuccess, moduleName.getValue());
         return success;
     }
 }

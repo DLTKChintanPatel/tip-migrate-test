@@ -1,4 +1,3 @@
-// LINT_TAG CCFF8CDDF486A43B88CAEE6FCFD9E70C09105EFD6154ACEE96BC9E3956D542E2
 package com.tiptech.cleandbtool.utils;
 
 import com.tiptech.cleandbtool.entities.enums.Settings;
@@ -15,7 +14,6 @@ public class Utils {
         try {
             String cleanDbFolderPath = getAppdataDirectory();
             File cleanDbFolder = new File(cleanDbFolderPath);
-          //  System.out.println(cleanDbFolderPath);
             if(!cleanDbFolder.exists()) {
                 boolean created = cleanDbFolder.mkdir();
                 if(!created) {
@@ -43,10 +41,8 @@ public class Utils {
 
     public static String getDirectory() {
         try {
-
             String cleanDbFolderPath = getAppdataDirectory();
             File cleanDbFolder = new File(cleanDbFolderPath);
-          //  System.out.println(cleanDbFolderPath);
             if(!cleanDbFolder.exists()) {
                 return "";
             }
@@ -98,14 +94,9 @@ public class Utils {
     }
 
     public static String getAppdataDirectory () {
-      //  System.out.println(System.getProperty("user.home"));
         String os = Settings.os;
         String cleanDbFolderPath;
-        if(os.toLowerCase().contains("windows")) {
-            cleanDbFolderPath = System.getProperty("user.dir") + "\\cleandbtool";
-        } else {
-            cleanDbFolderPath = System.getProperty("user.dir") + "/cleandbtool";
-        }
+        cleanDbFolderPath = System.getProperty("user.dir") + File.separator + "cleandbtool";
         return cleanDbFolderPath;
     }
 }

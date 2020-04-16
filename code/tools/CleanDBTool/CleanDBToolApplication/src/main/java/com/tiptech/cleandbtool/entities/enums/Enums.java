@@ -1,4 +1,3 @@
-// LINT_TAG 4E3EE0B1B2F04299D1525A76498160C1FF6AB0F333193DF8C7297D5ADB38E61A
 package com.tiptech.cleandbtool.entities.enums;
 
 public final class Enums {
@@ -35,6 +34,29 @@ public final class Enums {
 
         public String getValue() {
             return value;
+        }
+    }
+
+    public enum MODULE {
+        RI("RI"),
+        IP("IP"),
+        NC("NC"),
+        CA("CA");
+
+        private final String value;
+        MODULE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        public boolean equals(String module) {
+            if(module == null) {
+                return false;
+            }
+            return module.equals(this.value);
         }
     }
 }

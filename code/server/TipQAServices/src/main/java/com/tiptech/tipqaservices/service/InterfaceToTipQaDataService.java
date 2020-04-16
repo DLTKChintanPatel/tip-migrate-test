@@ -1,4 +1,4 @@
-// LINT_TAG 79584B816CA80520C1A40F7D61E3D6D4A49F5276124D115D2D3C7FD729D0EE2F
+// LINT_TAG CCBF41AC9202E9C4D88997CF4258185C50D7B8250D8A815124F0D09A9D7316C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4238,7 +4238,7 @@ public class InterfaceToTipQaDataService {
                         Boolean newRecord = !(gVendor.getGVendorPk() > 0L);
 
                             gVendor.setRStatus("A");
-                            if ("D".equals(stgVendor.getTransType()) && !newRecord) {
+                            if ("D".equals(stgVendor.getTransType())) {
                                 gVendor.setRStatus("I");
                             }
                             if (newRecord || "T".equals(gBusinessUnit.getModSupStatChng())) {
@@ -4362,7 +4362,7 @@ public class InterfaceToTipQaDataService {
 
 
                             vendorSites.setRStatus("A");
-                            if ("D".equals(stgSites.getTransType()) && !newRecord) {
+                            if ("D".equals(stgSites.getTransType())) {
                                 vendorSites.setRStatus("I");
                             }
                             if (newRecord) {
