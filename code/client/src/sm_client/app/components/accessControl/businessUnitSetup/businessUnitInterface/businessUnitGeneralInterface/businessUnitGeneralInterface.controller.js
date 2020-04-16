@@ -1,4 +1,4 @@
-// LINT_TAG E10B5C7A767653172B02317B0A93C00A7097D1B4B53FE091BA1B299F34B4CA1E
+// LINT_TAG 76F05354F638F3D9E2F612B6D8E953E03AF41E034FB448184C08B33EFB91C7A
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -94,7 +94,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 angular.element("#interfaceProfileWarningModal").modal("show");
             } else {
                 this.interfaceProfiles = data.data.interfaceProfileToBuDTO;
-                this.userData.interfaceProfileListForCurrentBU = angular.copy(this.interfaceProfiles);
+                if (this.domain.currentBuRecord.businessUnit == this.userData.businessUnit) {
+                    this.userData.interfaceProfileListForCurrentBU = angular.copy(this.interfaceProfiles);
+                }
                 if (this.interfaceProfiles) {
                     this.domain.hasOracleInterfaceProfile = this.interfaceProfiles.filter(row => row.mrpType == "ORACLE").length;
                     this.domain.hasDeltekInterfaceProfile = this.interfaceProfiles.filter(row => row.mrpType == "DELTEK").length;
