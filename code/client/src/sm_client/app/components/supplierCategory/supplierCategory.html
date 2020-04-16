@@ -604,11 +604,11 @@
                             <select ng-model="vm.capabilityValidate" ng-options="code for code in vm.capabilityValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         </div>
                         <div class="equal-margin">
-                            <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SUPPLIER_TYPE}}">{{vm.vari[0].SUPPLIER_TYPE}}</label>
+                            <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SUPPLIER_TYPE}}" ng-mouseenter="vm.openHelpInfo('Supplier_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER_TYPE}}</label>
                             <select ng-model="vm.vendorTypeValidate" ng-options="code for code in vm.supplierTypeValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         </div>
                         <div class="equal-margin">
-                            <label class="wrap-lablel" style="width:120px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
+                            <label class="wrap-lablel" style="width:120px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}" ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE}}</label>
                             <select ng-model="vm.commodityValidate" ng-options="code for code in vm.commodityCodeValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         </div>
                         <div class="equal-margin">
@@ -684,12 +684,12 @@
                     <div class="col-sm-12 col-md-12">
                         <div class="col-sm-5 col-md-5">
                             <div class="equal-margin">
-                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}">{{vm.vari[0].SCALE_FACTOR}}</label> 
+                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-mouseenter="vm.openHelpInfo('Scale_Factors', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SCALE_FACTOR}}</label> 
                                 <hr class="sqm-hr">
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
-                                    <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].RATE_METHOD }}">{{vm.vari[0].RATE_METHOD}}</label>
+                                    <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].RATE_METHOD }}" ng-mouseenter="vm.openHelpInfo('Rate_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATE_METHOD}}</label>
                                     <select ng-model="vm.poRateMethod" ng-options="poRate for poRate in vm.RateMethod" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
@@ -700,20 +700,20 @@
                             <div class="row">
                                 <div class="col-sm-6 col-md-6">
                                     <div class="equal-margin">
-                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:85px;" ng-attr-title="{{vm.vari[0].DATE_TYPE}}">{{vm.vari[0].DATE_TYPE}}</label> 
+                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:85px;" ng-attr-title="{{vm.vari[0].DATE_TYPE}}" ng-mouseenter="vm.openHelpInfo('Date_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_TYPE}}</label> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div>
                                         <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('dateScheduled')">
-                                        <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}">{{vm.vari[0].DATE_SCHEDULED}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}" ng-mouseenter="vm.openHelpInfo('Date_Scheduled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('datePromised')">
-                                        <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}" ng-mouseenter="vm.openHelpInfo('Date_Originally_Promised', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('dateMRP')">
-                                        <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}" ng-mouseenter="vm.openHelpInfo('Date_MRP_Needs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
                                     <!-- <div class="equal-margin">
                                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DELIVERY_WEIGHTING}}">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> 
@@ -752,13 +752,13 @@
                             <div class="row">
                                 <div class="col-sm-6 col-md-6">
                                     <div>
-                                        <label class="wrap-lablel" style="width:140px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
+                                        <label class="wrap-lablel" style="width:140px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}" ng-mouseenter="vm.openHelpInfo('Allowable_Days_Early', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
                                         <input type="number" class="form-control" ng-model="vm.poEarlyShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                                     </div>
                                 </div> 
                                 <div class="col-sm-6 col-md-6">
                                     <div>
-                                        <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}">{{vm.vari[0].ALLOWABLE_LATE}}</label>
+                                        <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}" ng-mouseenter="vm.openHelpInfo('Allowable_Days_Late', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOWABLE_LATE}}</label>
                                         <input type="number" class="form-control" ng-model="vm.poLateShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                                     </div>
                             </div> 
@@ -843,7 +843,7 @@
         </div>
         <div class="row equal-margin">
             <div class="col-md-12 col-sm-12">
-                <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}"> {{vm.vari[0].COMMENTS}}</label>
+                <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].COMMENTS}}</label>
                 <textarea id="" class="form-control" rows="6" ng-model="vm.historyCommentsData" readonly></textarea>
                 <attachmentbar class="dropdown" settings="vm.historyAttachSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)"></attachmentbar>
             </div>
