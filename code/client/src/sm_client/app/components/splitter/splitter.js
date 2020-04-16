@@ -1,4 +1,4 @@
-// LINT_TAG 94689E2440289BE87A440CBE26D72D865BEF7A971D5D3CB93FEA2970A18369FC
+// LINT_TAG 3A324601A73E0D28C6FDD380E8D7DB3FC4EDBF8E5CEA8581706E2264EE2AEDA9
 'use strict';
 
 import splitterComponent from './splitter.component';
@@ -220,6 +220,66 @@ export function showSecondPane(splitterGenericName) {
                 // }
             }
         });
+}
+
+export function saveSplitterPosition(splitterGenericName) {
+    //saving local storage of splitter position
+    let firstPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
+    let secondPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
+
+    var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+    window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
+    window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+
+    if (!window.indexedDB) {
+        window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB);
+    }
+    var open = indexedDB.open('SPLITTER', 1);
+
+    open.onupgradeneeded = function () {
+        var db = event.target.result;
+        db.createObjectStore('SPLITTER', { "keypath": "dataType" });
+    };
+
+    open.onsuccess = function (e) {
+        var db = e.target.result;
+        var tx = db.transaction('SPLITTER', "readwrite");
+        var store = tx.objectStore('SPLITTER');
+
+        var getGenericName = store.get(splitterGenericName);
+
+        getGenericName.onsuccess = function (C) {
+            store.put({ "secondPaneDisplay": secondPane.css("display"), "firstPaneDisplay": firstPane.css("display") }, splitterGenericName);
+        };
+        getGenericName.onupgradeneeded = function () {
+            store.createIndex(splitterGenericName, {});
+        };
+    };
+}
+
+export function importingSplitterPosition(splitterGenericName) {
+    //Checking local storage for save splitter position
+    var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+    window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
+    window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+
+    var open = indexedDB.open('SPLITTER', 1);
+
+    open.onsuccess = function(e) {
+        var db = e.target.result;
+        var tx = db.transaction('SPLITTER', "readwrite");
+        var store = tx.objectStore('SPLITTER');
+
+        var splitterInfo = store.get(splitterGenericName);
+        splitterInfo.onsuccess = function() {
+            if (splitterInfo.result.secondPaneDisplay == "none") {
+                hideSecondPane(splitterGenericName);
+            }
+            if (splitterInfo.result.firstPaneDisplay == "none") {
+                hideFirstPane(splitterGenericName);
+            }
+        };
+    };
 }
 
 export default tipSplitter;
