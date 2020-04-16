@@ -1,4 +1,4 @@
-// LINT_TAG F7CE97F987F23A23D35A98CAABD3BF10228C9AC0F45E9DC4F5FE744EC72ABA0F
+// LINT_TAG E482CA83E1C34039D41B126D3C3064302FFBEBE5732A819749612DDC4017D9FC
 /**
  * Base controller class
  */
@@ -1955,24 +1955,22 @@ class ComponentController {
         }
     }
 
-    getBUIntegratedInterfaceInfoFromDB() {
+    getBUIntegratedInterfaceInfoFromDBPromise() {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-
-        return this.dataService.getInterFaceProfile(params).then(result => {
-            if (result.data) {
-                this.userData.interfaceProfileListForCurrentBU = angular.copy(result.data.interfaceProfileToBuDTO);
-            }
-        });
+        return this.dataService.getInterFaceProfile(params);
     }
 
     getBUIntegratedInterfaceInfo(mrpType) {
         let self = this;
         if (!self.userData.interfaceProfileListForCurrentBU) {
-            let response = self.getBUIntegratedInterfaceInfoFromDB();
-            return response.then(() => {
+            let response = self.getBUIntegratedInterfaceInfoFromDBPromise();
+            return response.then(result => {
+                if (result.data) {
+                    this.userData.interfaceProfileListForCurrentBU = angular.copy(result.data.interfaceProfileToBuDTO);
                 return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
+                }
             });
         } else {
             return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
