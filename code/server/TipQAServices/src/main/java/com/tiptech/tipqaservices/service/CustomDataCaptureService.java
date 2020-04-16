@@ -1,4 +1,4 @@
-// LINT_TAG A9758AE3878D23F9D3FB08067C77C2C2F615696E738F0DD44CD8EF30EBDC2DB
+// LINT_TAG E28DFA99A94F10A9A556EA188DEDE2BCE8D6CDF34EE0471216590E530C6E363D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.DmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
@@ -2071,8 +2072,7 @@ public class CustomDataCaptureService {
     }
 
     private String validateInputsForCustomElements(CustomElementCreateRequestDTO request) {
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         if ("recordAsset".equals(request.getElementType())) {
             if (!Strings.isBlank(request.getAssetFamily())) {
                 GtToolFamily toolFamily = gtToolFamilyDAO.getGtToolFamily(request.getAssetFamily(),"A", businessUnitList);
@@ -2081,8 +2081,11 @@ public class CustomDataCaptureService {
                 }
             }
             if (!Strings.isBlank(request.getAssetNumber())) {
-                GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getAssetNumber(), "A");
-                if(gtMaster == null) {
+                GtMasterRequestDTO masterRequestDTO = new GtMasterRequestDTO();
+                masterRequestDTO.setToolNum(request.getAssetNumber());
+                masterRequestDTO.setRStatus("A");
+                List<GtMaster> gtMasterList = gtMasterDAO.getGtMaster(businessUnitList, masterRequestDTO);
+                if(gtMasterList == null || gtMasterList.isEmpty()) {
                     return "PLEASE_ENTER_A_VALID_ASSET_NUMBER";
                 }
             }
