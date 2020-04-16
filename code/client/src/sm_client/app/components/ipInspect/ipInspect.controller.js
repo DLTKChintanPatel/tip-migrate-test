@@ -1,4 +1,4 @@
-// LINT_TAG 94E86BEC2E2870331A19824A043A1A4FA18A37088000E15FA6BB2D999FDBD2CC
+// LINT_TAG 11AE435532267F5C404D411D94F912B395F19CAA80D0E93B0EF5CC8800C038C9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -50,6 +50,7 @@ class IpInspectController extends ComponentController {
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = false;
+        this.workOrderLotInteg = false;
         $log.info( "IPAccess: ", this.domain.IPAccess );
 
         if (!this.vari) {
@@ -1002,8 +1003,27 @@ class IpInspectController extends ComponentController {
                 this.saveNewIpRecord();
             }
         } else {
-            this.loadIpAndNcHistoryList();
-            this.saveNewIpRecord();
+            if (!this.isNullOrEmpty(this.newRec.workOrder)  && !this.isNullOrEmpty(this.newRec.lotCode) && this.domain.part.traceByLotCode == 'T') {
+                this.messageDialogBoxService.show(this.getVariMessage("LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_INSPECTION"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        let element = {
+                            "lotCode":  this.newRec.lotCode,
+                            "quantity": this.newRec.lotQty
+                        };
+                        this.ipTraceGridData = [];
+                        this.ipTraceGridData.push(element);
+                        this.saveTraceable();
+                        this.workOrderLotInteg = true;
+                        this.traceability();
+                    } else {
+                        this.loadIpAndNcHistoryList();
+                        this.saveNewIpRecord();
+                    }
+                });
+            } else {
+                this.loadIpAndNcHistoryList();
+                this.saveNewIpRecord();
+            }
         }
     }
 
@@ -1809,6 +1829,7 @@ class IpInspectController extends ComponentController {
         this.newRec.partRevision = woRec.partRevision;
         this.newRec.lotQty = woRec.orderQty;
         this.newRec.project = woRec.project;
+        this.newRec.lotCode = woRec.lotCode;
         // if ( this.isSerialized() ) {
         this.getSerialNumbersData();
         // } else {
@@ -2311,6 +2332,16 @@ class IpInspectController extends ComponentController {
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+            if (e.parentType === 'dataRow') {
+                if (e.dataField === 'lotCode') {
+                    if (self.isNullOrEmpty(self.newRec) && (e.row.data.lotCode == self.newRec.lotCode)) {
+                        e.editorOptions.readOnly = true;
+                    }
+                }
+            }
+        };
         // gridConfig.onContentReady = ( e ) => {
         //     $log.info( 'onSelectionChanged', e );
         // };
@@ -2373,6 +2404,19 @@ class IpInspectController extends ComponentController {
         }
         $log.info( "serialList: ", this.domain.ipDto.serialList );
         angular.element( '#ipTraceabilityModal' ).modal( 'hide' );
+        if (this.workOrderLotInteg) {
+            this.workOrderLotInteg = false;
+            this.loadIpAndNcHistoryList();
+            this.saveNewIpRecord();
+        }
+    }
+
+    cancelTraceable() {
+        if (this.workOrderLotInteg) {
+            this.workOrderLotInteg = false;
+            this.loadIpAndNcHistoryList();
+            this.saveNewIpRecord();
+        }
     }
 
     openInpspectionProcessCodeModal () {

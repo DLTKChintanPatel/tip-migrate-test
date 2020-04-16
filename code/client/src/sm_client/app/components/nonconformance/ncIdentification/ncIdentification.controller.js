@@ -1,4 +1,4 @@
-// LINT_TAG E37CB687A7CAD323D7AFF1B950EF68611DE7864A627B08120733F3142A99FABE
+// LINT_TAG 492CB39944E633F8323FCE9726CD66755AE6E37C18D9DBC6D447943978DF7723
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -132,6 +132,7 @@ class NcIdentificationController extends NonconformanceController {
         this.workOrderSerials = [];
         this.ncIsOnHold = false;
         this.isPoValid = true;
+        this.workOrderLotInteg = false;
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom
@@ -313,6 +314,7 @@ class NcIdentificationController extends NonconformanceController {
                 // Creating new NC from ShopFloor
                 this.ncRecord.ncnumber = '';
                 this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
+                this.ncRecord.lotCode = this.domain.sfeWorkOrder.lotCode;
                 this.ncRecord.ncPn = this.domain.sfeWorkOrder.partNumber;
                 this.ncRecord.ncPnRev = this.domain.sfeWorkOrder.partRevision;
                 this.ncRecord.ncPnDesc = this.domain.sfeWorkOrder.partDesc;
@@ -536,6 +538,26 @@ class NcIdentificationController extends NonconformanceController {
                 }
             }
         };
+        this.sortableOptionsPopupView = {
+            "connectWith": '#NCIdentificationParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if ( this.receiving ) {
+                    this.popupView.map( function ( i ) {
+                        if ( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } );
+                    this.receiving = false;
+                }
+            }
+        };
 
         if (!this.userData.isWebAdmin || !this.isFromNcUIConfig) {
             this.sortableOptionsNCDrawer = {
@@ -552,6 +574,9 @@ class NcIdentificationController extends NonconformanceController {
             };
             this.sortableOptionsPartView = {
                 "disabled": true,
+            };
+            this.sortableOptionsPopupView = {
+                "disabled": true
             };
         }
     }
@@ -607,7 +632,7 @@ class NcIdentificationController extends NonconformanceController {
         this.formatDate();
         this.populateCodes(this.lookUpUIElementById);
         this.ncRecordOrig = angular.copy(this.ncRecord);
-        this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView);
+        this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView);
     }
 
     clickWarningYes() {
@@ -950,7 +975,7 @@ class NcIdentificationController extends NonconformanceController {
                 });
             }
         });
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.ncData.message) {
             this.warningMessage = this.ncData.message;
@@ -1036,6 +1061,10 @@ class NcIdentificationController extends NonconformanceController {
         });
 
         self.standardView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+
+        self.popupView.forEach(function (element) {
             self.isElementValid(element);
         });
 
@@ -1449,8 +1478,34 @@ class NcIdentificationController extends NonconformanceController {
 
     clickOkOnTraceModal() {
         angular.element('#tracebility').modal('hide');
+        this.workOrderLotInteg = false;
         if (this.domain.isNcCreateInit) {
-            this.assignTracebility();
+            if ((this.domain.isShopFloorNc || !this.stateParams.isCreateFromOtherMod)
+            && this.partInfo.traceByLotCode === 'T'
+            && this.domain.ncType.invokeTraceControl != 'N'
+            && !this.isNullOrEmpty(this.ncRecord.workOrder)
+            && !this.isNullOrEmpty(this.ncRecord.lotCode)) {
+                this.messageDialogBoxService.show(this.getVariMessage("LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_NC"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        let element = {
+                            "serialNumber": null,
+                            "lotCode":      this.ncRecord.lotCode,
+                            "dateCode":     null,
+                            "heatCode":     null,
+                            "quantity":     this.ncRecord.ncQtyNc,
+                            "transactSn":   0
+                        };
+                        this.traceByLotGridData = [];
+                        this.traceByLotGridData.push(element);
+                        this.workOrderLotInteg = true;
+                        this.assignTracebility();
+                    } else {
+                        this.assignTracebility();
+                    }
+                });
+            } else {
+                this.assignTracebility();
+            }
         } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T") {
             if (this.isTraceByLotDateHeat == true && this.isTraceBySerial == true) {
                 this.isTracebilityUpdating = true;
@@ -1518,6 +1573,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     traceByLotCancel() {
+        this.workOrderLotInteg = false;
         if (this.partInfo && this.partInfo.isValid) {
             if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
                 if (this.partInfo.traceByLotCode == 'T' || this.partInfo.traceByDateCode == 'T' || this.partInfo.traceByHeatCode == 'T') {
@@ -1578,6 +1634,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     traceByLotOk(disableValidateLot = false) {
+        this.workOrderLotInteg = false;
         if (!this.traceByLotGridCanEdit) {
             angular.element('#traceByLot').modal('hide');
             this.traceByLotGridCanEdit = true;
@@ -2072,8 +2129,8 @@ class NcIdentificationController extends NonconformanceController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
@@ -2089,6 +2146,9 @@ class NcIdentificationController extends NonconformanceController {
                         if (uiLayoutObj.adminDrawerView) {
                             this.NCDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
                         }
+                        if (uiLayoutObj.popupView) {
+                            this.popupView = this.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
+                        }
                     }
                 } else {
                     $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.ncType.typeCode);
@@ -2096,8 +2156,8 @@ class NcIdentificationController extends NonconformanceController {
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView);
-                let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
+                this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView);
+                let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
                 this.enableDisableFields();
@@ -2200,6 +2260,9 @@ class NcIdentificationController extends NonconformanceController {
                     return el.id != element;
                 });
                 this.partView = this.partView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.popupView = this.popupView.filter(function(el) {
                     return el.id != element;
                 });
                 this.NCDrawerView.push(elmentToMove);
@@ -2433,22 +2496,23 @@ class NcIdentificationController extends NonconformanceController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType);
     }
 
-    assignViewDataSources(criticalView, quantityView, standardView, partView, NCDrawerView) {
+    assignViewDataSources(criticalView, quantityView, standardView, partView, NCDrawerView, popupView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(standardView);
         this.assignUILayoutDataSources(quantityView);
         this.assignUILayoutDataSources(partView);
         this.assignUILayoutDataSources(NCDrawerView);
+        this.assignUILayoutDataSources(popupView);
     }
 
     dataModified() {
@@ -2526,6 +2590,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncFactoryCode = woData.factoryCode;
         this.ncRecord.ncContract = woData.contract;
         this.ncRecord.ncPnCost = woData.partStdCost;
+        this.ncRecord.lotCode = woData.lotCode;
         this.ncRecord.dueDate = (woData.schCompleteDate ? this.frmtDateToDate(woData.schCompleteDate) : null);
     }
 
@@ -2624,7 +2689,9 @@ class NcIdentificationController extends NonconformanceController {
         this.NCDrawerView = [
 
         ];
+        this.popupView = [
 
+        ];
         this.criticalView = [ {
             "id":                      "ncSummary",
             "elementType":             "textareaForTextSummary",
@@ -4026,8 +4093,9 @@ class NcIdentificationController extends NonconformanceController {
         let standardView = this.getViewWithoutDataSources(this.standardView);
         let partView = this.getViewWithoutDataSources(this.partView);
         let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);
+        let popupView = this.getViewWithoutDataSources(this.popupView);
 
-        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView };
+        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView, "popupView": popupView };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params = {
@@ -4050,7 +4118,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     loadTraceByLotGrid() {
-        this.traceByLotGridData = [];
+        this.traceByLotGridData = this.workOrderLotInteg ? this.traceByLotGridData : [];
         if (this.isTraceBySerial || this.isTraceByLotDateHeat) {
             for (let i = 0; i < this.traceBySerialGridData.length; i++) {
                 let element = {
@@ -4334,8 +4402,12 @@ class NcIdentificationController extends NonconformanceController {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
                 if (e.dataField === 'lotCode') {
-                    e.editorElement.addClass('uppercase');
-                    this.columnValueChanged(e, 'lotCode');
+                    if (e.row.data.lotCode == self.ncRecord.lotCode) {
+                        e.editorOptions.readOnly = true;
+                    } else {
+                        e.editorElement.addClass('uppercase');
+                        this.columnValueChanged(e, 'lotCode');
+                    }
                 } else if (e.dataField === 'heatCode') {
                     e.editorElement.addClass('uppercase');
                     this.columnValueChanged(e, 'heatCode');

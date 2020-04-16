@@ -1,4 +1,4 @@
-// LINT_TAG 64FC18D5D60F6752CEC0E9D6D1B591770B0BC08946FC206848DFAA2F094017DD
+// LINT_TAG 514728BBE4CFF978591DA09B3B386DA935B65EDECFED21705827B54C96B0493
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -174,7 +174,16 @@ class CaFollowUpController extends CorrectiveActionController {
                 self.updateCaType(self);
             }
         };
-
+        this.sortableOptionsPopupView = {
+            "connectWith": '#CAFollowUpParentId .tipitem',
+            'ui-floating': true,
+            "stop":        () => {
+                this.popupView.map( function ( i ) {
+                    return i.id;
+                } ).join( ', ' );
+                self.updateCaType(self);
+            }
+        };
         this.sortableOptionsD6PermanentCorrectiveView = {
             "disabled": true
         };
@@ -195,6 +204,9 @@ class CaFollowUpController extends CorrectiveActionController {
                 "disabled": true
             };
             this.sortableOptionsEffectivityView = {
+                "disabled": true
+            };
+            this.sortableOptionsPopupView = {
                 "disabled": true
             };
         }
@@ -242,19 +254,21 @@ class CaFollowUpController extends CorrectiveActionController {
         this.setupAttachBars( this.standardTextAttachSettings );
     }
 
-    assingViewDataSources ( followUpView, reinspectionResultView, effectivityView, d6PermanentCorrectiveView, d7EffectivenessView, adminDrawerView ) {
+    assingViewDataSources ( followUpView, reinspectionResultView, effectivityView, d6PermanentCorrectiveView, d7EffectivenessView, adminDrawerView, popupView ) {
         this.assignUILayoutDataSources( followUpView );
         this.assignUILayoutDataSources( reinspectionResultView );
         this.assignUILayoutDataSources( effectivityView );
         this.assignUILayoutDataSources( d6PermanentCorrectiveView );
         this.assignUILayoutDataSources( d7EffectivenessView );
         this.assignUILayoutDataSources( adminDrawerView );
+        this.assignUILayoutDataSources( popupView );
     }
 
     defaultUiFields () {
         this.adminDrawerView = [
 
         ];
+        this.popupView = [];
         this.followUpView = [
             {
                 "id":                      "caFlwOk",
@@ -597,6 +611,7 @@ class CaFollowUpController extends CorrectiveActionController {
             this.disableValidationIcons(this.effectivityView);
             this.disableValidationIcons(this.d6PermanentCorrectiveView);
             this.disableValidationIcons(this.d7EffectivenessView);
+            this.disableValidationIcons(this.popupView);
         }
     }
 
@@ -731,7 +746,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.formatDatesUX( this.caRecord );
         this.loadMemoText();
         this.resetMemoTextFlags();
-        this.assingViewDataSources( this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView );
+        this.assingViewDataSources( this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView, this.popupView );
     }
 
     validateRequiredFields () {
@@ -867,7 +882,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 });
             }
         });
-        let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView, this.popupView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -948,6 +963,9 @@ class CaFollowUpController extends CorrectiveActionController {
                         if (uiLayoutObj.adminDrawerView) {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
+                        if (uiLayoutObj.popupView) {
+                            this.popupView = this.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
+                        }
                     }
                 } else {
                     this.defaultUiFields();
@@ -958,8 +976,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 }
 
                 this.applyMenuItemAccess();
-                this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ];
+                this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView, this.popupView);
+                let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView, this.popupView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (this.isFromCaUIConfig) {
                     // this.setScreenViewOnly();
@@ -1027,13 +1045,13 @@ class CaFollowUpController extends CorrectiveActionController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView, this.popupView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView, this.popupView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
     }
 
@@ -1052,8 +1070,9 @@ class CaFollowUpController extends CorrectiveActionController {
         let d6PermanentCorrectiveView = this.getViewWithoutDataSources(this.d6PermanentCorrectiveView);
         let d7EffectivenessView = this.getViewWithoutDataSources(this.d7EffectivenessView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let popupView = this.getViewWithoutDataSources(this.popupView);
 
-        let uiLayout = { "followUpView": followUpView, "reinspectionResultView": reinspectionResultView, "effectivityView": effectivityView, "d6PermanentCorrectiveView": d6PermanentCorrectiveView, "d7EffectivenessView": d7EffectivenessView, "adminDrawerView": adminDrawerView };
+        let uiLayout = { "followUpView": followUpView, "reinspectionResultView": reinspectionResultView, "effectivityView": effectivityView, "d6PermanentCorrectiveView": d6PermanentCorrectiveView, "d7EffectivenessView": d7EffectivenessView, "adminDrawerView": adminDrawerView, "popupView": popupView };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params = {
@@ -1290,6 +1309,9 @@ class CaFollowUpController extends CorrectiveActionController {
             self.isElementValid(element);
         });
         this.d7EffectivenessView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+        this.popupView.forEach(function (element) {
             self.isElementValid(element);
         });
 

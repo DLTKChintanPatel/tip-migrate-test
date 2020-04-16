@@ -1,4 +1,4 @@
-// LINT_TAG 62E3C16A5472079C9E2C6A07C80CFE09850E8DA0DA1E995F37B58DB2C2B9DD40
+// LINT_TAG FEDB4132741678F3FD8BFBF76D771BB16494F67D929AAECE96F6D41B13A979E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -911,7 +911,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
     fillRowOpCodeDesc (row) {
         for (let j = 0; j < this.operationCodes.length; j++) {
-            if (row.operationCode == this.operationCodes[j].operationCode) {
+            if ((row.operationCode == this.operationCodes[j].operationCode) &&
+                (row.planNumber == this.operationCodes[j].planNumber) &&
+                (row.planRevision == this.operationCodes[j].planRevision)) {
                 row.operationDesc = this.operationCodes[j].operationDesc;
                 row.launchExternalType = this.operationCodes[j].launchExternalType;
                 row.reworkStep = this.operationCodes[j].reworkStep;
@@ -925,8 +927,6 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 // row.hostOrganization = this.operationCodes[j].hostOrganization;
                 // row.hostMrpType = this.operationCodes[j].hostMrpType;
                 row.commonOperation = this.operationCodes[j].commonOperation;
-                row.planNumber = this.operationCodes[j].planNumber;
-                row.planRevision = this.operationCodes[j].planRevision;
             }
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG E3394F2F3062C49F3299694830032B124812CC5FDE2B310119C15CF4BF1D75BF
+// LINT_TAG 5C99944FDD9D3884E1A819ADD7D0C75FAB29029D0351C33E76597688986CD16E
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -52,9 +52,11 @@ class SupplierQueryController extends SupplierMasterController {
 
         this.gridCanEdit = true;
         this.activate();
-
         this.addCol = {};
-        this.addCol.showLine = { "val": false, "display": "SHOW_LINE_DET" };
+        this.addCol.active = {
+            "display": 'ACTIVE',
+            "val":     true
+        };
         // query builder component initialization
         this.queryArg = {
             "queryType":    'SM',

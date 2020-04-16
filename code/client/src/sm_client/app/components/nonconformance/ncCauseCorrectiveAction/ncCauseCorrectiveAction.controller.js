@@ -1,4 +1,4 @@
-// LINT_TAG 62FC6B9F41B994BDC44E4069D26BE2239D143961002625E95999E943D36A7373
+// LINT_TAG 7B20E5435E6E4D05E31C6E19ADD7DB65F1565C7E41074914B271D6A8215039F3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -150,12 +150,23 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 self.updateNcType(self);
             },
         };
+        this.sortableOptionsPopupView = {
+            "connectWith": '#NCCauseParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "stop":        () => {
+                this.receiving = true;
+            }
+        };
 
         if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
             this.sortableOptionsAdminDrawerView = {
                 "disabled": true
             };
             this.sortableOptionsGeneralView = {
+                "disabled": true
+            };
+            this.sortableOptionsPopupView = {
                 "disabled": true
             };
         }
@@ -189,9 +200,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.setupAttachBars( this.correctiveActionAttachSettings );
     }
 
-    assignViewDataSources ( generalView, adminDrawerView ) {
+    assignViewDataSources ( generalView, adminDrawerView, popupView ) {
         this.assignUILayoutDataSources( generalView );
         this.assignUILayoutDataSources( adminDrawerView );
+        this.assignUILayoutDataSources( popupView );
     }
 
     dataModified () {
@@ -227,6 +239,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     defaultUiFields () {
         this.NCDrawerView = [];
+
+        this.popupView = [];
 
         this.generalView = [
             {
@@ -548,7 +562,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.resetMemoTextFlags();
         let promise1 = this.loadMemosForLine();
         promise1.then( () => {
-            this.assignViewDataSources( this.generalView, this.NCDrawerView );
+            this.assignViewDataSources( this.generalView, this.NCDrawerView, this.popupView );
         } );
     }
 
@@ -712,7 +726,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 });
             }
         });
-        let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView, this.popupView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -812,6 +826,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.validData = true;
             this.focusId = "";
             this.generalView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            this.popupView.forEach(function (element) {
                 self.isCustomElementValid(element);
             });
             if (!this.validData) {
@@ -1039,13 +1056,16 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     let uiLayoutObj = angular.fromJson( result.layoutObject );
                     if ( uiLayoutObj ) {
                         $log.info( "Loading custom layout from server" );
-                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.adminDrawerView ] );
-                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.NCDrawerView ] );
+                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView ] );
+                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.NCDrawerView, this.popupView ] );
                         if ( uiLayoutObj.adminDrawerView ) {
                             this.NCDrawerView = this.mergeUiLayout( uiLayoutObj.adminDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements );
                         }
                         if ( uiLayoutObj.generalView ) {
                             this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.popupView ) {
+                            this.popupView = this.mergeUiLayout( uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements );
                         }
                     }
                 } else {
@@ -1054,8 +1074,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                this.assignViewDataSources( this.generalView, this.NCDrawerView );
-                let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView ];
+                this.assignViewDataSources( this.generalView, this.NCDrawerView, this.popupView );
+                let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView, this.popupView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
                 if ( this.isFromNcUIConfig ) {
@@ -1168,13 +1188,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView, this.popupView ];
         super.activateTypeCodeSetup( combinedArrayOfAllSection );
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView, this.popupView ];
         super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateNcType );
     }
 
@@ -1190,8 +1210,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.updateRecordsToElementsRelation();
         let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
         let generalView = this.getViewWithoutDataSources( this.generalView );
-
-        let uiLayout = { "adminDrawerView": NCDrawerView, "generalView": generalView };
+        let popupView = this.getViewWithoutDataSources( this.popupView );
+        let uiLayout = { "adminDrawerView": NCDrawerView, "generalView": generalView, "popupView": popupView };
         let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
         let params = {

@@ -1,4 +1,4 @@
-// LINT_TAG D34D458A306A2CCA12A8754C864D285B4C75BC9BA3B3F6E9F0ABD6281AA03275
+// LINT_TAG E8C0596623134B819CE7AE9477514FAC4811F9BD528B0E50F193A9BB7404DB83
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6549,6 +6549,12 @@ class ShopFloorExecutionController extends ComponentController {
         }, 0);
     }
 
+    clickRecordTraceability () {
+        this.traceabilityEdited = false;
+        this.recordTraceabilityIsApplyClicked = false;
+        this.scope.$digest();
+    }
+
     clickApplyChanges() {
         for (let row of this.tcLowerLevelList) {
             row.validateSerialNumber = row.traceBySerialNumber == 'T';
@@ -6566,6 +6572,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
                 this.updateRows();
                 this.traceabilityEdited = false;
+                this.recordTraceabilityIsApplyClicked = false;
                 this.startOperationIfNotStarted();
             }
         });
@@ -6680,7 +6687,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     startOperationIfNotStarted() {
-        if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'W') {
+        if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'W' || this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'A') {
             if (typeof this.shopFloorExecutionService.startWorkOrderOperation == "function") {
                 this.shopFloorExecutionService.startWorkOrderOperation(this.getWorkOrderStep()).then(data => {
                     this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);

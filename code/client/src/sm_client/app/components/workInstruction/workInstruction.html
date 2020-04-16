@@ -87,11 +87,12 @@
                         vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.changeEvent()">
                         {{vm.vari[0].CHANGE_EVENT}}
                     </button>
-                    <!-- <button class="btn btn-primary" ng-disabled="vm.cancelEventEnabled()"
+                    <button class="btn btn-md btn-primary ng-binding" ng-disabled="vm.cancelChangeEventEnabled()"
                         ng-if="vm.domain.workInstructions.queryType != 'routing' && (vm.domain.workInstructions.selectedWo &&
-                        vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.cancelEvent()">
-                        {{vm.vari[0].CANCEL}}
-                    </button> -->
+                        vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.cancelChangeEvent()"
+                        ng-attr-title="{{vm.vari[0].CANCEL_CHANGE_EVENT}}">
+                        {{vm.vari[0].CANCEL_CHANGE_EVENT}}
+                    </button>
                     <button class="btn btn-primary" ng-disabled="vm.changeReportEnabled()" ng-click="vm.changeReport()"
                         ng-if="vm.domain.workInstructions.queryType != 'routing' && (vm.domain.workInstructions.selectedWo &&
                         vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.changeEvent()">
@@ -230,11 +231,7 @@
             <div class="modal-header">
                 <h5>{{vm.vari[0].TRAVELER_REPORT}}</h5>
                 <div class="row">
-                    <div class="col-md-4">
-                        {{vm.vari[0].CHANGE_EVENT_NUMBER}}
-                        <select style="width: 60px;" ng-change="vm.changeEventNumChanged()" ng-model="vm.changeEventReportNum"  class="form-control input" id="changeEventSelect" ng-options="num for num in vm.changeEventReportNumList"></select>
-                    </div>
-                    <div class="pull-right">
+                   <div class="pull-right">
                         <!-- <label>
                             <div dx-check-box='{value: false, text: vm.vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}' ng-model="vm.printOneReportForEachSerial" class="dx-check-box-font-fix"></div>
                         </label> -->

@@ -2,7 +2,7 @@
     <div class="white-bk">
         <div class="row form-inline">
             <div class="col-sm-6">
-                <label class="pull-right">
+                <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Delivery_Perf_Chart', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                     {{vm.vari[0].SHOW_DELIVERY_PERFORMANCE_CHART}}
                     <input type="checkbox" id="showDelPerformChart" ng-disabled="vm.chartService.isLetterReadOnly" ng-model="vm.chartService.commAdminData.showDelvryChart" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                 </label>
@@ -13,7 +13,7 @@
             </div>
             <div class="col-sm-3"></div>
             <div class="col-sm-6">
-                <label class="pull-right">
+                <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Performance_Chart_Label', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         {{vm.vari[0].PERFORMANCE_CHART_LABEL}}
                     </label>
             </div>
@@ -21,7 +21,7 @@
                 <input type="text" class="form-control input-sm" ng-disabled="vm.chartService.isLetterReadOnly || vm.chartService.commAdminData.showDelvryChart == 'F'" id="performChartLabel" ng-model="vm.chartService.commAdminData.prfmChartAvgLbl" ng-change="vm.updateField()" name="performChartLabel" autocomplete="off">
                 </div>
             <div class="col-sm-6">
-                <label class="pull-right">
+                <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Quality_Perf_Chart', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                     {{vm.vari[0].SHOW_QUALITY_PERFORMANCE_CHART}}
                     <input type="checkbox" id="showQualPerformChart" ng-disabled="vm.chartService.isLetterReadOnly" ng-model="vm.chartService.commAdminData.showQualityChart" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                 </label>
@@ -38,7 +38,7 @@
         </div>
             <div class="col-sm-12">
                     <label class="pull-right">
-                        <input type="checkbox" id="useAsDefaltLetter" ng-disabled="vm.chartService.isLetterReadOnly" ng-model="vm.chartService.commAdminData.useAsPortalDefault" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                        <input type="checkbox" id="useAsDefaltLetter" ng-disabled="vm.chartService.isLetterReadOnly" ng-model="vm.chartService.commAdminData.useAsPortalDefault" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-mouseenter="vm.openHelpInfo('Use_as_Default_Monthly', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         {{vm.vari[0].USE_AS_DEFAULT_MONTHLY_LETTER_TYPE}}
                     </label>
                 </div> 

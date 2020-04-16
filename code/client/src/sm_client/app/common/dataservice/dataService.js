@@ -1,4 +1,4 @@
-// LINT_TAG ACE973714650A9E8DE1E9E788653F662D77682C5D7E7BC1F81C0753912B25733
+// LINT_TAG 90B7766E63D6E9984FC2DA1F1A162D7AAFDC5009372BE53C8A07643A6D641EB4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4876,6 +4876,10 @@ class DataService {
         return this.doPut('getWorkInstructionList', params);
     }
 
+    getWorkInstructionChangeEvents(params) {
+        return this.doPut('wo/workInstChangeEvents', params);
+    }
+
     deletespecificinstructiondata(params) {
         return this.doPut('deletespecificinstructiondata', params);
     }
@@ -5834,6 +5838,18 @@ class DataService {
 
     getSfeWorkOrderPriorityListResult(params) {
         return this.doPut('cm/getSfeWorkOrderPriorityList', params);
+    }
+
+    updateSaveSfePriority(params) {
+        return this.doPut("updateSaveSfePriority", params);
+    }
+
+    getSfePriority(params) {
+        return this.doPut("getSfePriority", params);
+    }
+
+    deleteSfePriority(params) {
+        return this.doPut("deleteSfePriority", params);
     }
 
     saveOrUpdateSfeWorkOrderPriority(params) {
@@ -8084,6 +8100,10 @@ class DataService {
         return this.doPut("gd/cancelPlanApproval", params);
     }
 
+    cancelChangeEvent(params) {
+        return this.doPut("gd/cancelChangeEvent", params);
+    }
+
     sortPlanApprovals(params) {
         return this.doPut("gd/sortPlanApprovals", params);
     }
@@ -8627,6 +8647,10 @@ class DataService {
             additionalAttributes.attachmentGrp = 0;
         }
         return this.uploadFileMultipart('/updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
+    }
+
+    copyRouteStepsToWorkOrder(params) {
+        return this.doPut('gd/copyRouteStepsToWorkOrder', params);
     }
 
     static factory($q, $http, restService) {

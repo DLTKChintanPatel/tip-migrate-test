@@ -24,14 +24,14 @@
     <div class="col-sm-12" id='Rating_Month_Year_Selection'>
         <div class="col-sm-6">
             <div class="col-sm-4">
-                <label>{{vm.vari[0].RATING_MONTH}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Rating_Month_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATING_MONTH}}</label>
             </div>
             <div class="col-sm-4">
-                <label for='year'>{{vm.vari[0].YEAR}}</label>
+                <label for='year' ng-mouseenter="vm.openHelpInfo('Year', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].YEAR}}</label>
                 <input type="number" class="form-control input-sm" id="year" placeholder="" ng-model="vm.year"  ng-disabled="vm.isLetterDisViewOnly">
             </div>
             <div class="col-sm-4">
-                <label for='month'>{{vm.vari[0].MONTH}}</label>
+                <label for='month' ng-mouseenter="vm.openHelpInfo('Month', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MONTH}}</label>
                 <select type="text" class="form-control input-sm" id="month" ng-model="vm.month"  ng-disabled="vm.isLetterDisViewOnly">
                     <option value='1' >01-Jan</option>
                     <option value='2' >02-Feb</option>
@@ -69,7 +69,7 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-4">
-                    <label for="setupType">{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
+                    <label for="setupType" ng-mouseenter="vm.openHelpInfo('Letter_Setup_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
                 </div>
                 <div class="col-sm-6">
                     <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.setupType" ng-options="temp.configName for temp in vm.letterSetupTypeList"  ng-disabled="vm.isLetterDisViewOnly"></select>
@@ -84,7 +84,7 @@
             </div> -->
             <div class="col-sm-12">
                 <div class="col-sm-4">
-                    <label>{{vm.vari[0].REPORT_OPTION}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPORT_OPTION}}</label>
                 </div>
                 <div class="col-sm-4">
                     <label>
@@ -105,13 +105,13 @@
     <div class="col-sm-12" id='Midlde_Secion_with_MRP_STATUS'>
         <div class="col-sm-12">
             <div class="col-sm-2">
-                <label for="supplier" style="float:right">{{vm.vari[0].SUPPLIER}}</label>
+                <label for="supplier" style="float:right" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
             </div>
             <div class="col-sm-4">
                 <input type="text" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier"  ng-disabled="vm.isLetterDisViewOnly" ng-blur="vm.updateSiteCode()" name="supplier" autocomplete="off"><span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
             </div>
             <div class="col-sm-2" ng-if="vm.reportOption == 'siteCode'">
-                <label for="siteCode" style="float:right">{{vm.vari[0].SITE_CODE}}</label>
+                <label for="siteCode" style="float:right" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
             </div>
             <div class="col-sm-4" ng-if="vm.reportOption == 'siteCode'">
                 <select type="text" class="form-control input-sm" id="siteCode" ng-model="vm.siteCode" ng-options="item for item in vm.siteCodeList"  ng-disabled="vm.isLetterDisViewOnly"></select>
@@ -119,7 +119,7 @@
         </div>
         <div class="col-sm-12">
             <div class="col-sm-2">
-                <label for="supplierType" style="float:right">{{vm.vari[0].SUPPLIER_TYPE}}</label>
+                <label for="supplierType" style="float:right" ng-mouseenter="vm.openHelpInfo('Supplier_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER_TYPE}}</label>
             </div>
             <div class="col-sm-4">
                 <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.supplierType" ng-options="item as item.vendorTypeDesc for item in vm.supplierTypeList"  ng-disabled="vm.isLetterDisViewOnly"></select>
@@ -135,7 +135,7 @@
         </div>
         <div class="col-sm-12">
             <div class="col-sm-2">
-                <label for="mrpStatus" style="float:right">{{vm.vari[0].SM_MRP_STATUS}}</label>
+                <label for="mrpStatus" style="float:right" ng-mouseenter="vm.openHelpInfo('MRP_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SM_MRP_STATUS}}</label>
             </div>
             <div class="col-sm-1">
                 <select type="text" class="form-control input-sm" id='mrpStatus' ng-model="vm.mrpStatus" ng-options="temp for temp in vm.mrpStatusList"  ng-disabled="vm.isLetterDisViewOnly"></select>
@@ -143,7 +143,7 @@
         </div>
         <div class="col-sm-12">
             <div class="col-sm-2">
-                <label for="srCategory" style="float:right">{{vm.vari[0].SM_SR_CATEGORY}}</label>
+                <label for="srCategory" style="float:right" ng-mouseenter="vm.openHelpInfo('SR_Category', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SM_SR_CATEGORY}}</label>
             </div>
             <div class="col-sm-4">
                 <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.srCategory" ng-options="item as item.srCategory for item in vm.srCategoryList"  ng-disabled="vm.isLetterDisViewOnly"></select>
@@ -170,7 +170,7 @@
         </div>
         <div class="col-sm-12" style="white-space:nowrap">
             <div class="col-sm-1">
-                <label for="qualOneMonth">{{vm.vari[0].ONE_MONTH}}</label>
+                <label for="qualOneMonth" ng-mouseenter="vm.openHelpInfo('Month_Quality', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ONE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
                 <input type="text" class="form-control input-sm" id="qualOneMonth" placeholder="" ng-model="vm.qualOneMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualOneMonth)" name="qualOneMonth" autocomplete="off">
@@ -182,7 +182,7 @@
                 <input type="text" class="form-control input-sm" id="delOneMonth" placeholder="" ng-model="vm.delOneMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delOneMonth)" name="delOneMonth" autocomplete="off">
             </div>
             <div class="col-sm-1">
-                <label for="overallOneMonth">{{vm.vari[0].ONE_MONTH}}</label>
+                <label for="overallOneMonth" ng-mouseenter="vm.openHelpInfo('Month_Overall', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ONE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
                 <input type="text" class="form-control input-sm" id="overallOneMonth" placeholder="" ng-model="vm.overallOneMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallOneMonth)" name="overallOneMonth" autocomplete="off">
@@ -190,7 +190,7 @@
         </div>
         <div class="col-sm-12" style="white-space:nowrap">
             <div class="col-sm-1">
-                <label for="qualThreeMonth">{{vm.vari[0].THREE_MONTH}}</label>
+                <label for="qualThreeMonth" ng-mouseenter="vm.openHelpInfo('Month_Quality', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].THREE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
                 <input type="text" class="form-control input-sm" id="qualThreeMonth" placeholder="" ng-model="vm.qualThreeMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualThreeMonth)" name="qualThreeMonth" autocomplete="off">
@@ -202,7 +202,7 @@
                 <input type="text" class="form-control input-sm" id="delThreeMonth" placeholder="" ng-model="vm.delThreeMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delThreeMonth)" name="delThreeMonth" autocomplete="off">
             </div>
             <div class="col-sm-1">
-                <label for="overallThreeMonth">{{vm.vari[0].THREE_MONTH}}</label>
+                <label for="overallThreeMonth" ng-mouseenter="vm.openHelpInfo('Month_Overall', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].THREE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
                 <input type="text" class="form-control input-sm" id="overallThreeMonth" placeholder="" ng-model="vm.overallThreeMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallThreeMonth)" name="overallThreeMonth" autocomplete="off">
@@ -210,7 +210,7 @@
         </div>
         <div class="col-sm-12" style="white-space:nowrap">
             <div class="col-sm-1">
-                <label for="qualSixMonth">{{vm.vari[0].SIX_MONTH}}</label>
+                <label for="qualSixMonth" ng-mouseenter="vm.openHelpInfo('Month_Quality', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SIX_MONTH}}</label>
             </div>
             <div class="col-sm-3">
                 <input type="text" class="form-control input-sm" id="qualSixMonth" placeholder="" ng-model="vm.qualSixMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualSixMonth)" name="qualSixMonth" autocomplete="off">
@@ -222,7 +222,7 @@
                 <input type="text" class="form-control input-sm" id="delSixMonth" placeholder="" ng-model="vm.delSixMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delSixMonth)" name="delSixMonth" autocomplete="off">
             </div>
             <div class="col-sm-1">
-                <label for="overallSixMonth">{{vm.vari[0].SIX_MONTH}}</label>
+                <label for="overallSixMonth" ng-mouseenter="vm.openHelpInfo('Month_Overall', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SIX_MONTH}}</label>
             </div>
             <div class="col-sm-3">
                 <input type="text" class="form-control input-sm" id="overallSixMonth" placeholder="" ng-model="vm.overallSixMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallSixMonth)" name="overallSixMonth" autocomplete="off">
@@ -230,7 +230,7 @@
         </div>
         <div class="col-sm-12" style="white-space:nowrap">
             <div class="col-sm-1">
-                <label for="qualTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}</label>
+                <label for="qualTwelveMonth" ng-mouseenter="vm.openHelpInfo('Month_Quality', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TWELVE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
                 <input type="text" class="form-control input-sm" id="qualTwelveMonth" placeholder="" ng-model="vm.qualTwelveMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualTwelveMonth)" name="qualTwelveMonth" autocomplete="off">
@@ -242,7 +242,7 @@
                 <input type="text" class="form-control input-sm" id="delTwelveMonth" placeholder="" ng-model="vm.delTwelveMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delTwelveMonth)" name="delTwelveMonth" autocomplete="off">
             </div>
             <div class="col-sm-1">
-                <label for="overallTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}</label>
+                <label for="overallTwelveMonth" ng-mouseenter="vm.openHelpInfo('Month_Overall', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TWELVE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
                 <input type="text" class="form-control input-sm" id="overallTwelveMonth" placeholder="" ng-model="vm.overallTwelveMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallTwelveMonth)" name="overallTwelveMonth" autocomplete="off">

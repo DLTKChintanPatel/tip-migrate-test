@@ -1,4 +1,4 @@
-// LINT_TAG CDFADE126F16C548F622E10FBA4FB28DA8D567E46B5843C55DFDBF1747CB27CE
+// LINT_TAG EB51FDDFCD6FF4D765D147D53001D9FA5EEC93A575CFBCB776D67CAB6E8A3769
 'use strict';
 
 class genericNotificationTemplateService {
@@ -144,6 +144,7 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'PM_DUE_DATE', 'displayValue': 'Preventive Maintenance Due' },
                 { 'displayKey': 'CHECKED_OUT_BY', 'displayValue': 'Checked Out By' },
                 { 'displayKey': 'CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Checked Out By Details' },
+                { 'displayKey': 'CUSTOMER_NUMBER', 'displayValue': 'Customer Number' }
             ];
         }
         return [];
