@@ -1,4 +1,4 @@
-// LINT_TAG B4D9245EF55D042AF01E066546B5CF438A815808B6C180A33E7C9FF8B67EDF3F
+// LINT_TAG 7A8C00DBAF1C72E9AB2E953D9F6A085E765DF054F440D808875A80E031056AFE
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -255,7 +255,7 @@ class DataSegmentDetailController extends DataSegmentController {
                 this.previewElement.attachmentSettings = this.getAttachmentSettings();
             }
             if (this.previewElement.elementType == 'recordAsset') {
-                this.previewElement.isRequired = this.segmentRecord.isRequired == 'T';
+                this.previewElement.required = this.segmentRecord.required == 'T';
                 if (this.segmentRecord.assetInputType == 'assetNumber') {
                     let label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
                     this.previewElement.label = label.replace('%1%', this.segmentRecord.assetNumber || '');
@@ -742,7 +742,7 @@ class DataSegmentDetailController extends DataSegmentController {
         //Attributes for recordAsset
         if (this.selectedElementType.id == "recordAsset") {
             customAttributes.assetInputType = this.segmentRecord.assetInputType;
-            customAttributes.isRequired = this.segmentRecord.isRequired;
+            customAttributes.required = this.segmentRecord.required;
             if (this.segmentRecord.assetNumber) {
                 customAttributes.assetNumber = this.segmentRecord.assetNumber;
                 params.assetNumber = this.segmentRecord.assetNumber;
