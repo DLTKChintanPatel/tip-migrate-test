@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2020-03-20T07:43:26 -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="workInstructionChangeEvent" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.report.description" value=""/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
+	<style name="newRec" forecolor="#000000" hTextAlign="Center" vTextAlign="Middle" fontSize="8">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{changeEventNum} == $F{changeEventNum}]]></conditionExpression>
+			<style forecolor="#FF0000"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA["I".equals( $F{RStatus} )]]></conditionExpression>
+			<style isStrikeThrough="true"/>
+		</conditionalStyle>
+	</style>
 	<subDataset name="Dataset1" uuid="848036c8-3cea-49da-a01f-3a869ad1f14c">
 		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 		<queryString>
@@ -38,12 +48,15 @@
 	</queryString>
 	<field name="stepOrderDesc" class="java.lang.String"/>
 	<field name="operationCode" class="java.lang.String"/>
-	<field name="operationStaus" class="java.lang.String"/>
+	<field name="operationStatus" class="java.lang.String"/>
 	<field name="operationDesc" class="java.lang.String"/>
-	<field name="stepOrder" class="java.math.BigDecimal"/>
-	<field name="procesInspectionList" class="java.util.ArrayList"/>
-	<field name="transactionSequencesList" class="java.util.ArrayList"/>
+	<field name="stepOrder" class="java.lang.Long"/>
+	<field name="stepOrderSub" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.tree.path" value=""/>
+	</field>
 	<field name="changeEventNum" class="java.lang.Long"/>
+	<field name="instList" class="java.util.List"/>
+	<field name="RStatus" class="java.lang.String"/>
 	<title>
 		<band height="206" splitType="Stretch">
 			<staticText>
@@ -300,13 +313,13 @@
 	<columnHeader>
 		<band height="24" splitType="Stretch">
 			<textField>
-				<reportElement style="BoldFont" positionType="Float" x="0" y="2" width="65" height="15" uuid="a9d44b3d-07fd-4794-a590-7b2c718661e1">
+				<reportElement style="BoldFont" positionType="Float" x="0" y="2" width="90" height="15" uuid="a9d44b3d-07fd-4794-a590-7b2c718661e1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Step Order"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Step Order . Sub"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement style="BoldFont" positionType="Float" x="130" y="2" width="70" height="15" uuid="13c1f95a-f884-4090-b642-48c13c3936ab">
@@ -355,106 +368,46 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="70">
+		<band height="27">
 			<textField isBlankWhenNull="true">
-				<reportElement x="5" y="3" width="60" height="19" uuid="e89cbc59-7fba-4e9b-beb2-8e5653d56a74">
-					<printWhenExpression><![CDATA[$F{changeEventNum} !=$P{changeEventNum}]]></printWhenExpression>
-				</reportElement>
+				<reportElement style="newRec" x="3" y="3" width="60" height="19" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" uuid="e89cbc59-7fba-4e9b-beb2-8e5653d56a74"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{stepOrder}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{stepOrder} + " . " + $F{stepOrderSub}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="416" y="2" width="60" height="19" uuid="70bb4d32-e42d-4660-b61f-7f30a3927036">
-					<printWhenExpression><![CDATA[$F{changeEventNum} !=$P{changeEventNum}]]></printWhenExpression>
-				</reportElement>
+				<reportElement style="newRec" x="416" y="3" width="60" height="19" uuid="70bb4d32-e42d-4660-b61f-7f30a3927036"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{operationStaus}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{operationStatus}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="66" y="3" width="178" height="19" uuid="9c274fb1-d942-4dbb-a0b3-bb7cd6b86934">
-					<printWhenExpression><![CDATA[$F{changeEventNum} !=$P{changeEventNum}]]></printWhenExpression>
-				</reportElement>
+				<reportElement style="newRec" x="66" y="3" width="178" height="19" uuid="9c274fb1-d942-4dbb-a0b3-bb7cd6b86934"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{stepOrderDesc}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="248" y="1" width="164" height="19" uuid="cf999519-9899-4ba6-a4bc-257cf9a6ef97">
-					<printWhenExpression><![CDATA[$F{changeEventNum} !=$P{changeEventNum}]]></printWhenExpression>
-				</reportElement>
+				<reportElement style="newRec" x="248" y="3" width="164" height="19" uuid="cf999519-9899-4ba6-a4bc-257cf9a6ef97"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{operationCode}+ " - " + $F{operationDesc}]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="19" width="555" height="25" isRemoveLineWhenBlank="true" uuid="2b20ec35-90d2-41fc-857f-a352b06434c9"/>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{transactionSequencesList})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["changeEventTSSubreport.jasper"]]></subreportExpression>
-			</subreport>
-			<subreport>
-				<reportElement positionType="Float" x="0" y="45" width="555" height="25" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{procesInspectionList})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["changeEventIPSubreport.jasper"]]></subreportExpression>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="22" width="555" height="4" isRemoveLineWhenBlank="true" uuid="2b20ec35-90d2-41fc-857f-a352b06434c9"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{instList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["changeEventSubreport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField isBlankWhenNull="true">
-				<reportElement x="483" y="1" width="60" height="19" uuid="0ecd8020-14f8-437f-9cc4-f8b253250eb6">
-					<printWhenExpression><![CDATA[$F{changeEventNum} !=$P{changeEventNum}]]></printWhenExpression>
-				</reportElement>
+				<reportElement style="newRec" x="483" y="3" width="60" height="19" uuid="0ecd8020-14f8-437f-9cc4-f8b253250eb6"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{changeEventNum}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="483" y="1" width="60" height="19" forecolor="#FF0400" uuid="deeaed10-2763-4708-a404-d658b1f3d809">
-					<printWhenExpression><![CDATA[$F{changeEventNum} == $P{changeEventNum}]]></printWhenExpression>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{changeEventNum}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="5" y="3" width="60" height="19" forecolor="#FF0400" uuid="e3a928cc-782a-4683-a50b-6132445328dd">
-					<printWhenExpression><![CDATA[$F{changeEventNum} == $P{changeEventNum}]]></printWhenExpression>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{stepOrder}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="416" y="2" width="60" height="19" forecolor="#FF0400" uuid="bb2a8d5c-e3bb-47cf-9081-8fb0ad47267f">
-					<printWhenExpression><![CDATA[$F{changeEventNum} == $P{changeEventNum}]]></printWhenExpression>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{operationStaus}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="248" y="1" width="164" height="19" forecolor="#FF0400" uuid="f13dc090-cdcf-4568-ab0c-944d43c95d60">
-					<printWhenExpression><![CDATA[$F{changeEventNum} == $P{changeEventNum}]]></printWhenExpression>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{operationCode}+ " - " + $F{operationDesc}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="66" y="3" width="178" height="19" forecolor="#FF0400" uuid="bab97358-0400-4bde-9973-c78a1d5545f7">
-					<printWhenExpression><![CDATA[$F{changeEventNum} == $P{changeEventNum}]]></printWhenExpression>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{stepOrderDesc}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

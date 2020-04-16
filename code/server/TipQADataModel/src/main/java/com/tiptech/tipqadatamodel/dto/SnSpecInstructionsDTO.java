@@ -1,0 +1,81 @@
+// LINT_TAG 61ABFAF9BE44F9C51E2D9573DFCE5A5108106BA429F2CAE415A4739E2C40137D
+package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import java.util.Date;
+
+public class SnSpecInstructionsDTO {
+
+    private long specInstSn;
+    private long specInstRev;
+    private Long specInstOrder;
+    private Long specInstMtsn;
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    private Date dateModified;
+    private String whoModified;
+    private String instText;
+
+    public SnSpecInstructionsDTO() {
+    }
+
+    public long getSpecInstSn() {
+        return specInstSn;
+    }
+
+    public void setSpecInstSn(long specInstSn) {
+        this.specInstSn = specInstSn;
+    }
+
+    public long getSpecInstRev() {
+        return specInstRev;
+    }
+
+    public void setSpecInstRev(long specInstRev) {
+        this.specInstRev = specInstRev;
+    }
+
+    public Long getSpecInstOrder() {
+        return specInstOrder;
+    }
+
+    public void setSpecInstOrder(Long specInstOrder) {
+        this.specInstOrder = specInstOrder;
+    }
+
+    public Long getSpecInstMtsn() {
+        return specInstMtsn;
+    }
+
+    public void setSpecInstMtsn(Long specInstMtsn) {
+        this.specInstMtsn = specInstMtsn;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public String getInstText() {
+        return instText;
+    }
+
+    public void setInstText(String instText) {
+        this.instText = instText;
+    }
+}

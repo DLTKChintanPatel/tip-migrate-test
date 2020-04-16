@@ -1,4 +1,4 @@
-// LINT_TAG 4C7F9CD0D5D6769050886695C14C5A48E83CE2C3C55C5E03B7C9B14A2029A24E
+// LINT_TAG 6AD69D59F0CDA1CB8DCA36D78B4140C71FECAEFD0E75A1566806C410369DE235
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,6 +110,10 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String projectPriorityRating;
     private Long prioritySn;
     private Long hostWorkOrderPriority;
+    private int allStepCount;
+
+    public WorkOrderQueryRequestDTO() {
+    }
     
     public String getBusinessUnit() {
         return businessUnit;
@@ -596,5 +600,13 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
         this.hostWorkOrderPriority = hostWorkOrderPriority;
+    }
+
+    public int getAllStepCount() {
+        return allStepCount;
+    }
+
+    public void setAllStepCount(int allStepCount) {
+        this.allStepCount = allStepCount;
     }
 }
