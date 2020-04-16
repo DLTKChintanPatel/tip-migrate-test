@@ -161,7 +161,6 @@ public class CleanDbRepository {
      *
      */
     public Boolean deleteAttachCrit(String attachmentTableName, String attachmentGroupTableName, String currentTableName, String attachmentGroupFieldName, String moduleSnFieldName, String processTableName, String partNumberFieldName, String partNumber, String businessUnit) throws Exception {
-        Log.appendLog("Processing Table: " + attachmentTableName + " for Part Number: " + partNumber + " and Business Unit: " + businessUnit + " of Module: " + Settings.currentProcessedModule);
         Connection connection = databaseConnection.makeConnection(connectionSettings);
         String sqlQuery = "delete from :attachmentTableName \n" +
                 "    where at_sn in \n" +
@@ -250,18 +249,20 @@ public class CleanDbRepository {
      *   processTableName - This is the main process table for each module.
      *   processTablePkFieldName - This is the field name used for the main process table pk.
      *   currentTableName - The name of the table that is currently being processed.
+     *   currentTablePkFieldName - This is the field name used for the current table field for main process table pk.
      *
      *Return Value: The method returns true on successful completion. Any errors cause false to be returned.
      *
      */
-    public boolean deleteTableDataByPk(String processTableName, String processTablePkFieldName, String currentTableName) throws Exception {
+    public boolean deleteTableDataByPk(String processTableName, String processTablePkFieldName, String currentTableName, String currentTablePkFieldName) throws Exception {
         Log.appendLog("Processing Table: " + currentTableName + " of Module: " + Settings.currentProcessedModule);
         Connection connection = databaseConnection.makeConnection(connectionSettings);
         String sqlQuery = "delete from :currentTableName \n" +
-                "   where :processTablePkFieldName not in (select :processTablePkFieldName from :processTableName) \n";
+                "   where :currentTablePkFieldName not in (select :processTablePkFieldName from :processTableName) \n";
         sqlQuery = sqlQuery.replaceAll(":currentTableName", currentTableName);
         sqlQuery = sqlQuery.replaceAll(":processTableName", processTableName);
         sqlQuery = sqlQuery.replaceAll(":processTablePkFieldName", processTablePkFieldName);
+        sqlQuery = sqlQuery.replaceAll(":currentTablePkFieldName", currentTablePkFieldName);
         Log.appendSqlLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
@@ -284,22 +285,23 @@ public class CleanDbRepository {
      *   processTablePkFieldName - This is the field name used for the main process table pk.
      *   currentTableName - The name of the table that is currently being processed.
      *   businessUnit - This is the business unit that is currently being processed.
+     *   currentTablePkFieldName - This is the field name used for the current table field for main process table pk.
      *
      *Return Value: The method returns true on successful completion. Any errors cause false to be returned.
      *
      */
-    public boolean deleteTableDataByPkAndBU(String processTableName, String processTablePkFieldName, String currentTableName, String businessUnit) throws Exception {
+    public boolean deleteTableDataByPkAndBU(String processTableName, String processTablePkFieldName, String currentTableName, String currentTablePkFieldName, String businessUnit) throws Exception {
         Log.appendLog("Processing Table: " + currentTableName + " of Module: " + Settings.currentProcessedModule);
         Connection connection = databaseConnection.makeConnection(connectionSettings);
         String sqlQuery = "delete from :currentTableName \n" +
-                "   where :processTablePkFieldName not in \n" +
+                "   where :currentTablePkFieldName not in \n" +
                 "       (select :processTablePkFieldName from :processTableName \n" +
                 "           where business_unit = :businessUnit) \n" +
-                "       and business_unit = :businessUnit \n" +
-                "";
+                "       and business_unit = :businessUnit \n";
         sqlQuery = sqlQuery.replaceAll(":currentTableName", currentTableName);
         sqlQuery = sqlQuery.replaceAll(":processTableName", processTableName);
         sqlQuery = sqlQuery.replaceAll(":processTablePkFieldName", processTablePkFieldName);
+        sqlQuery = sqlQuery.replaceAll(":currentTablePkFieldName", currentTablePkFieldName);
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
         Log.appendSqlLog(sqlQuery);
         try {
@@ -328,7 +330,6 @@ public class CleanDbRepository {
      *
      */
     public boolean deleteFromGSkillOverride(String processTableName, String processTablePkFieldName, String modLinkFromFieldValue, String businessUnit) throws Exception {
-        Log.appendLog("Processing Table: G_MEMO_TEXT for Module: " + Settings.currentProcessedModule);
         Connection connection = databaseConnection.makeConnection(connectionSettings);
         String sqlQuery = "Delete From G_MEMO_TEXT \n" +
                 "   Where mtsn in \n" +
@@ -342,7 +343,6 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
         Log.appendSqlLog(sqlQuery);
 
-        Log.appendLog("Processing Table: g_crit_attach for Module: " + Settings.currentProcessedModule);
         String sqlQuery1 = "delete from g_crit_attach \n" +
                 "   where at_sn in \n" +
                 "       (select at_sn from g_grp_to_attach \n" +
@@ -358,7 +358,6 @@ public class CleanDbRepository {
         sqlQuery1 = sqlQuery1.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
         Log.appendSqlLog(sqlQuery1);
 
-        Log.appendLog("Processing Table: g_grp_to_attach for Module: " + Settings.currentProcessedModule);
         String sqlQuery2 = "delete from g_grp_to_attach \n" +
                 "   where attachment_grp in \n" +
                 "       (select override_attachment_grp from g_skill_level_override \n" +

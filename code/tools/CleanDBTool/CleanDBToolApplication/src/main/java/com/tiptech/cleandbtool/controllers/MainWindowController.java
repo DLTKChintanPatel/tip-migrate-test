@@ -200,8 +200,9 @@ public class MainWindowController implements Initializable {
         Log.appendLog(text);
     }
 
-    public void updateAfterProcess(boolean isCompleted) {
-        String text = isCompleted ? "Completed." : "Failed";
+    public void updateAfterProcess(boolean isCompleted, String moduleName) {
+        String text = "Process for Module: " + moduleName;
+        text += isCompleted ? "... Completed." : "... Failed";
         Log.appendLog(text);
     }
 

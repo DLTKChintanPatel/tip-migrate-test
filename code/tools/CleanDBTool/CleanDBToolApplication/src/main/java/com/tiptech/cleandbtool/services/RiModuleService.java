@@ -133,6 +133,14 @@ public class RiModuleService {
         }
     }
 
+    private boolean deleteFromRiSkipLotHist(String partNumber, String businessUnit) throws Exception {
+        if (cleanDbRepository.tableExists("RI_SKIP_LOT_HIST")) {
+            return cleanDbRepository.deleteTableDataByPart("RI_SKIP_LOT_HIST", "PART_NUMBER", partNumber, businessUnit);
+        } else {
+            return false;
+        }
+    }
+
     private boolean deleteFromRiDateCode(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ri_date_code")) {
             return cleanDbRepository.deleteTableData("ri_date_code", "RISN", "RI_RECORD", "PART_NUMBER", partNumber, businessUnit);
@@ -289,7 +297,7 @@ public class RiModuleService {
 
     private boolean deleteFromRiNumCustDataCalcHist() throws Exception {
         if (cleanDbRepository.tableExists("RI_NUM_CUST_DATA_CALC_HIST")) {
-            return cleanDbRepository.deleteTableDataByPk("ri_num_result", "ri_num_result_fk", "RI_NUM_CUST_DATA_CALC_HIST");
+            return cleanDbRepository.deleteTableDataByPk("ri_num_result", "ri_num_result_fk", "RI_NUM_CUST_DATA_CALC_HIST", "ri_num_result_fk");
         } else {
             return false;
         }
@@ -297,7 +305,7 @@ public class RiModuleService {
 
     private boolean deleteFromRiSampLevel() throws Exception {
         if (cleanDbRepository.tableExists("ri_samp_level")) {
-            return cleanDbRepository.deleteTableDataByPk("ri_master", "ri_master_pk", "ri_samp_level");
+            return cleanDbRepository.deleteTableDataByPk("ri_master", "ri_master_pk", "ri_samp_level", "ri_master_pk");
         } else {
             return false;
         }
@@ -305,7 +313,7 @@ public class RiModuleService {
 
     private boolean deleteFromRiSampLevelHist() throws Exception {
         if (cleanDbRepository.tableExists("ri_samp_level_hist")) {
-            return cleanDbRepository.deleteTableDataByPk("ri_master", "ri_master_pk", "ri_samp_level_hist");
+            return cleanDbRepository.deleteTableDataByPk("ri_master", "ri_master_pk", "ri_samp_level_hist", "ri_master_pk");
         } else {
             return false;
         }
@@ -313,7 +321,7 @@ public class RiModuleService {
 
     private boolean deleteFromRiSubTierAssociation() throws Exception {
         if (cleanDbRepository.tableExists("RI_SUB_TIER_ASSOCIATION")) {
-            return cleanDbRepository.deleteTableDataByPk("ri_record", "ri_record_pk", "RI_SUB_TIER_ASSOCIATION");
+            return cleanDbRepository.deleteTableDataByPk("ri_record", "ri_record_pk", "RI_SUB_TIER_ASSOCIATION", "ri_record_pk");
         } else {
             return false;
         }
@@ -321,7 +329,7 @@ public class RiModuleService {
 
     private boolean deleteFromRiSubTierAssoAudit() throws Exception {
         if (cleanDbRepository.tableExists("RI_SUB_TIER_ASSO_AUDIT")) {
-            return cleanDbRepository.deleteTableDataByPk("ri_record", "ri_record_pk", "RI_SUB_TIER_ASSO_AUDIT");
+            return cleanDbRepository.deleteTableDataByPk("ri_record", "ri_record_pk", "RI_SUB_TIER_ASSO_AUDIT", "ri_record_pk");
         } else {
             return false;
         }
@@ -329,7 +337,7 @@ public class RiModuleService {
 
     private boolean deleteFromRiSnMeas(String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ri_sn_meas")) {
-            return cleanDbRepository.deleteTableDataByPkAndBU("ri_num_result", "num_result_sn", "ri_sn_meas", businessUnit);
+            return cleanDbRepository.deleteTableDataByPkAndBU("ri_num_result", "num_result_sn", "ri_sn_meas", "num_result_sn", businessUnit);
         } else {
             return false;
         }

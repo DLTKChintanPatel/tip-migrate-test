@@ -20,11 +20,13 @@ public class ProcessService{
     MainWindowController mainWindowController;
     ItemMasterService itemMasterService;
     RiModuleService riModuleService;
+    IpModuleService ipModuleService;
 
     public ProcessService(RingProgressIndicator ringProgressIndicator, MainWindowController mainWindowController) {
         this.ringProgressIndicator = ringProgressIndicator;
         this.mainWindowController = mainWindowController;
         this.riModuleService = new RiModuleService();
+        this.ipModuleService = new IpModuleService();
         this.itemMasterService = new ItemMasterService();
     }
 
@@ -60,6 +62,7 @@ public class ProcessService{
             String partNumber = itemMasters.get(i).getPartNumber();
             String businessUnit = itemMasters.get(i).getBusinessUnit();
             processPartNumberByModule(partNumber, businessUnit, "RI");
+            processPartNumberByModule(partNumber, businessUnit, "IP");
             //TODO: will add the other modules in here.
             swingWorker.publish(i);
         }
@@ -74,14 +77,15 @@ public class ProcessService{
                 success = riModuleService.deleteFromRiTables(partNumber, businessUnit);
                 break;
             case "IP":
-                //success = ipModuleService.deleteFromRiTables(partNumber, businessUnit);
+                Settings.currentProcessedModule = "Ip";
+                success = ipModuleService.deleteFromIpTables(partNumber, businessUnit);
                 break;
             default:
                 break;
 
         }
         boolean finalSuccess = success;
-        mainWindowController.updateAfterProcess(finalSuccess);
+        mainWindowController.updateAfterProcess(finalSuccess, moduleName);
         return success;
     }
 }
