@@ -74,7 +74,7 @@ public class PopupMigrationService {
             Map<String, String> migratableType = new HashMap<>();
             List<String> alreadyMigratedBusinessUnits = null;
             //Get all POPUP with PID 21 for all business units
-            List<GDllForms> popupsByBusinessUnits = popupMigrationDao.getPopUpById(popupId, session);
+            List<GDllForms> popupsByBusinessUnits = popupMigrationDao.getPopUpById(popupId, session, "NC");
             Set<String> businessUnits = new HashSet<String>();
             //Check if request params has business unit list in request
             if(request.getBusinessUnits() != null && !request.getBusinessUnits().isEmpty()) {
@@ -108,7 +108,7 @@ public class PopupMigrationService {
                         for(NcTypeHist ncType : ncTypeListByRevision) {
                             if(migratableType.get(ncType.getTypeCode()+ncType.getBusinessUnit()) == null && unmigratableType.get(ncType.getTypeCode()+ncType.getBusinessUnit()) == null) {
                                 //Get all G_UI_CUSTOM_RECORDS for all revision of Nc Type.
-                                List<GUiCustomRecords> customRecords = popupMigrationDao.getGUiCustomRecordsByModulePk(ncType.getNcTypePk(), session);
+                                List<GUiCustomRecords> customRecords = popupMigrationDao.getGUiCustomRecordsByModulePk(ncType.getNcTypePk(), session, "NC");
                                 if(customRecords.isEmpty()) {
                                     migratableType.put(ncType.getTypeCode()+ncType.getBusinessUnit(), ncType.getTypeCode());
                                 } else {
@@ -465,7 +465,7 @@ public class PopupMigrationService {
             Map<String, String> migratableType = new HashMap<>();
             List<String> alreadyMigratedBusinessUnits = null;
             //Get all POPUP with PID 34 for all business units
-            List<GDllForms> popupsByBusinessUnits = popupMigrationDao.getPopUpById(popupId, session);
+            List<GDllForms> popupsByBusinessUnits = popupMigrationDao.getPopUpById(popupId, session, "CA");
             Set<String> businessUnits = new HashSet<String>();
             //Check if request params has business unit list in request
             if(request.getBusinessUnits() != null && !request.getBusinessUnits().isEmpty()) {
@@ -499,7 +499,7 @@ public class PopupMigrationService {
                         for(CaTypeHist caType : caTypeListByRevision) {
                             if(migratableType.get(caType.getType()+caType.getBusinessUnit()) == null && unmigratableType.get(caType.getType()+caType.getBusinessUnit()) == null) {
                                 //Get all G_UI_CUSTOM_RECORDS for all revision of Ca Type.
-                                List<GUiCustomRecords> customRecords = popupMigrationDao.getGUiCustomRecordsByModulePk(caType.getCaTypePk(), session);
+                                List<GUiCustomRecords> customRecords = popupMigrationDao.getGUiCustomRecordsByModulePk(caType.getCaTypePk(), session, "CA");
                                 if(customRecords.isEmpty()) {
                                     migratableType.put(caType.getType()+caType.getBusinessUnit(), caType.getType());
                                 } else {

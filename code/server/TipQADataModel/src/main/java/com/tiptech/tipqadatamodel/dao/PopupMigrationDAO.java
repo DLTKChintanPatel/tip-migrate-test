@@ -37,12 +37,13 @@ public class PopupMigrationDAO {
     
     final static Logger logger = LogManager.getLogger(PopupMigrationDAO.class);
     
-    public List<GDllForms> getPopUpById(long pid, Session session) {
+    public List<GDllForms> getPopUpById(long pid, Session session, String module) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GDllForms> criteria = builder.createQuery(GDllForms.class);
         Root<GDllForms> root = criteria.from(GDllForms.class);
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("dllFormSn"), pid));
+        predicates.add(builder.equal(root.get("module"), module));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<GDllForms> popuosByBusinessUnit = session.createQuery(criteria).getResultList();
         return popuosByBusinessUnit;
@@ -83,12 +84,13 @@ public class PopupMigrationDAO {
         return popuosByBusinessUnit;
     }
     
-    public List<GUiCustomRecords> getGUiCustomRecordsByModulePk(long modulePk, Session session) {
+    public List<GUiCustomRecords> getGUiCustomRecordsByModulePk(long modulePk, Session session, String moduleName) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GUiCustomRecords> criteria = builder.createQuery(GUiCustomRecords.class);
         Root<GUiCustomRecords> root = criteria.from(GUiCustomRecords.class);
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("moduleFk"), modulePk));
+        predicates.add(builder.equal(root.get("moduleName"), moduleName));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<GUiCustomRecords> popupsByBusinessUnit = session.createQuery(criteria).getResultList();
         return popupsByBusinessUnit;
