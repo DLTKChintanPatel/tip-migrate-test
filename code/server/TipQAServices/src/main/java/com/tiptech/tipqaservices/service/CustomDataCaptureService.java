@@ -1,4 +1,4 @@
-// LINT_TAG 45411AC98EB6A7E276646751EC6236C57EEF5EEBB3AFE3B7F4C9BCA6139AE600
+// LINT_TAG F3FC22275584F3A30F777EDF7EA8D5AE7DE21655E98321F168ED6D212BB5BC09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2143,7 +2143,6 @@ public class CustomDataCaptureService {
                 } else {
                     customData.setScreenName(screenName);
                 }
-                customData.setScreenName(screenName);
                 customData.setBusinessUnit(businessUnit);
                 customData.setCasn(caSn);
                 customData.setCaLetter(caLetter);
