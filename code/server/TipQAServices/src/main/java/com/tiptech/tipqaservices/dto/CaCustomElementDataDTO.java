@@ -1,4 +1,4 @@
-// LINT_TAG 75E0338E7FAB886BFEC5D6F2EE0F61296FE085D00011AD26227EA0C805F80426
+// LINT_TAG 2E8D3B992B78816E53F3C2532421CEC208D2906BDDCFEB3F1F32B4DA9BBE4D8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ public class CaCustomElementDataDTO {
     private Long elapsedTime;
     private long elementId;
     private long GUiElementsFk;
+    private boolean carryForwardData;
 
     public String getTextValue() {
         return textValue;
@@ -132,4 +133,11 @@ public class CaCustomElementDataDTO {
         this.isMemoTextChanged = isMemoTextChanged;
     }
 
+    public boolean isCarryForwardData() {
+        return carryForwardData;
+    }
+
+    public void setCarryForwardData(boolean carryForwardData) {
+        this.carryForwardData = carryForwardData;
+    }
 }

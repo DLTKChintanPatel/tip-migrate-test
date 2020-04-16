@@ -1,4 +1,4 @@
-// LINT_TAG 44E44F5AE724EF6DF88857562F7C743A2AE346C2BEC004E47665080A0662E55A
+// LINT_TAG 1F2252F84F9BE87A381EA63EF105780AA89B32AB2433CCE47F5BF19FA7A22E5C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -344,10 +344,14 @@ public class NotificationTemplateDAO extends BaseDAO {
         insertDefaultNotificationTemplate(session, businessUnit, "CA", "Escalation", "'Corrective &lt;CA Number&gt; Part Number &lt;Part Number&gt; in Business Unit &lt;CORRECT.BUSINESS_UNIT&gt; is assigned to &lt;CORRECT.CA_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) with action overdue and has been escelated.'");
         insertDefaultNotificationTemplate(session, businessUnit, "AM", "Notification", "'Audit &lt;Sequence Number&gt; was assigned to &lt;Assigned To&gt; for completion on &lt;Audit Due Date&gt;. Status of audit is &lt;Audit Status&gt;.'");
         insertDefaultNotificationTemplate(session, businessUnit, "SN", "Notification", "'<p>The Following Configuration has been changed:</p><p>&lt;Upper Level&gt;</p><p><br></p><p>Lower level Part Numbers Added:</p><p>&lt;Added Data&gt;</p><p><br></p><p>Lower level Part Numbers Removed:</p><p>&lt;Removed Data&gt;</p><p><br></p><p>On: &lt;Sysdate&gt;</p><p>By: &lt;Current User&gt;</p>.'");
+        insertDefaultNotificationTemplate(session, businessUnit, "GT", "Program Notification", getDefaultGtProgramNotificationTemplate());
         insertCHDefaultNotificationTemplate(session, businessUnit);
         insertCHDefaultEscalationTemplate(session, businessUnit);
     }
-    
+
+    private String getDefaultGtProgramNotificationTemplate() {
+        return "'<p>GT Asset &lt;ASSET_NUMBER&gt; in  Asset Type(&lt;GT_TYPE&gt;) and Stock Room Location (&lt;STOCK_ROOM&gt;) has Been Checked out to Customer (&lt;CUSTOMER_NUMBER&gt;).</p><p><br></p><p>Calibration Due (&lt;CALIBRATION_DUE_DATE&gt;), Transaction Due (&lt;TRANSACTION_DUE_DATE&gt;) or Preventive Maintenance Due (&lt;PM_DUE_DATE&gt;) in Business Unit &lt;BUSINESS_UNIT&gt;</p><p>&lt;CHECKED_OUT_BY&gt; &lt;CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL&gt;</p>'";
+    }
     private boolean insertNCDefaultNotificationTemplate(Session session, String businessUnit) {
         GNotificationTemplate newTemplate = new GNotificationTemplate();
         newTemplate.setBusinessUnit(businessUnit);
@@ -402,6 +406,9 @@ public class NotificationTemplateDAO extends BaseDAO {
         newTemplate.setDescription("Default " + moduleType + " " + notificationType + " Template");
         newTemplate.setModuleType(moduleType);
         newTemplate.setSubject("TIPQA Alert");
+        if("Default GT Program Notification Template".equals(newTemplate.getDescription())) {
+            newTemplate.setSubject("Asset Number <ASSET_NUMBER> has Been Checked out to Customer <CUSTOMER_NUMBER>");
+        }
         newTemplate.setFromEmail("SMTP_USERNAME");
         newTemplate.setContent(content);
         session.save(newTemplate);

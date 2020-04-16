@@ -1,4 +1,5 @@
-package com.tiptech.cleandbtool.uielements;
+// LINT_TAG A8108CFA5E206D31D2D4CFBE2806CFDED4050BAA9904A81FB6881AE40E393321
+package com.tiptech.cleandbtool.views.uielements;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -9,13 +10,9 @@ import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyIntegerProperty;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
-import javafx.css.CssMetaData;
-import javafx.css.Styleable;
-import javafx.css.StyleableDoubleProperty;
-import javafx.css.StyleableProperty;
+import javafx.css.*;
 import javafx.scene.control.Control;
 
-import com.sun.javafx.css.converters.SizeConverter;
 
 abstract class ProgressCircleIndicator extends Control {
     private static final int INDETERMINATE_PROGRESS = -1;
@@ -30,6 +27,10 @@ abstract class ProgressCircleIndicator extends Control {
 
     public int getProgress() {
         return progress.get();
+    }
+
+    public int getTotal() {
+        return total.get();
     }
 
     /**
@@ -68,12 +69,12 @@ abstract class ProgressCircleIndicator extends Control {
         return indeterminate.getReadOnlyProperty();
     }
 
-    private int defaultToHundred(int value) {
-        if (value > 100) {
-            return 100;
-        }
-        return value;
-    }
+//    private int defaultToHundred(int value) {
+//        if (value > 100) {
+//            return 100;
+//        }
+//        return value;
+//    }
 
     public final void setInnerCircleRadius(int value) {
         innerCircleRadiusProperty().set(value);
@@ -109,7 +110,7 @@ abstract class ProgressCircleIndicator extends Control {
 
     private static class StyleableProperties {
         private static final CssMetaData<ProgressCircleIndicator, Number> INNER_CIRCLE_RADIUS = new CssMetaData<ProgressCircleIndicator, Number>(
-                "-fx-inner-radius", SizeConverter.getInstance(), 60) {
+                "-fx-inner-radius", StyleConverter.getSizeConverter(), 60) {
 
             @Override
             public boolean isSettable(ProgressCircleIndicator n) {

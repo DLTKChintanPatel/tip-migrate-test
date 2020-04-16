@@ -1,4 +1,4 @@
-// LINT_TAG C8C3A9F83A2DDF790FA1A72D56BA9EA739942969DC00A99A5527C8ACFFBA3E51
+// LINT_TAG 4E41E31EA7B3FDA5D6D76FC537C60A8F567E48B67122E63E4180BD8C98F6F41C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3293,8 +3293,8 @@ public class NonconformanceService {
         NcSerialMaster ncSerialMasterToInsert = new NcSerialMaster();
         ncSerialMasterToInsert.setBusinessUnit(request.getBusinessUnit());
         ncSerialMasterToInsert.setNcsn(request.getNcsn());
-        ncSerialMasterToInsert.setModLinkFrom(recordTobeInserted.getModLinkFrom());
-        ncSerialMasterToInsert.setModLinkTransactSn(recordTobeInserted.getModLinkTransactSn());
+        ncSerialMasterToInsert.setModLinkFrom(ncSerialMasterToUpdate.getModLinkFrom());
+        ncSerialMasterToInsert.setModLinkTransactSn(ncSerialMasterToUpdate.getModLinkTransactSn());
         ncSerialMasterToInsert.setSn(recordTobeInserted.getSerialNumber());
         ncSerialMasterToInsert.setDateCode(recordTobeInserted.getDateCode());
         ncSerialMasterToInsert.setLotCode(recordTobeInserted.getLotCode());
@@ -4740,7 +4740,7 @@ public class NonconformanceService {
         String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
         int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;
         int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
-        if (modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString()) && !scrapQty.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
+        if (("".equals(modLinkFrom) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) && !scrapQty.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
             Date currentDBDate = dateUtils.getCurrentDBDate();
             inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                 ncRecord.getWorkOrder(),

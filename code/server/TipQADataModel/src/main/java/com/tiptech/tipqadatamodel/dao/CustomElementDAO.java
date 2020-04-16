@@ -1,4 +1,4 @@
-// LINT_TAG 5FB2FAFC25C8D4B75D3308839758D3E57B9344C3240507FBE1EA25A60D233CAF
+// LINT_TAG A15F1DC9CE08FFEF1B6CBC16CBDCDAD281FA715D863E6790855E06150FA1547F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -599,7 +599,7 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.CASN = :caSn \n" +
                         "AND A.BUSINESS_UNIT = :businessUnit \n" +
-                        "AND A.SCREEN_NAME = :screenName \n");
+                        "AND (A.SCREEN_NAME = :screenName or A.SCREEN_NAME = 'popup')\n");
         if(!StringHelper.isNullorEmpty(caLetter)) {
             sql.append(" AND A.CA_LETTER = :caLetter \n ");
         }

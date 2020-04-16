@@ -1,4 +1,4 @@
-// LINT_TAG 6686DD21608EFDD1B5F6F4EBAACE1A4E5F412E5E7E5B9C5E2AEDBC46F78C4BEC
+// LINT_TAG 45411AC98EB6A7E276646751EC6236C57EEF5EEBB3AFE3B7F4C9BCA6139AE600
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2138,6 +2138,11 @@ public class CustomDataCaptureService {
                 customData.setRevision(1);     
                 customData.setElementId(elementData.getElementId());
                 customData.setGUiElementsFk(elementData.getGUiElementsFk());
+                if(elementData.isCarryForwardData()) {
+                    customData.setScreenName("popup");
+                } else {
+                    customData.setScreenName(screenName);
+                }
                 customData.setScreenName(screenName);
                 customData.setBusinessUnit(businessUnit);
                 customData.setCasn(caSn);

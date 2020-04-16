@@ -1,4 +1,4 @@
-// LINT_TAG F694A9B9440221A16CBA98B10733DBB1E70BABBC403CEF9ED6A5E977F828E66C
+// LINT_TAG 4190DCD238823252EDD09ED56916434AE3DD58144D97670A3EFA4232E5EA0A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,24 @@ public class CaCustomData extends DomainBase {
     private long elementId;
     private String businessUnit;
 
+    public CaCustomData() {
+    }
+
+    public CaCustomData(String textValue, BigDecimal numberValue, Date dateValue, long textMtsn, String whoModified, Date dateModified, long revision, long casn, String caLetter, String screenName, long GUiElementsFk, long elementId, String businessUnit) {
+        this.textValue = textValue;
+        this.numberValue = numberValue;
+        this.dateValue = dateValue;
+        this.textMtsn = textMtsn;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.revision = revision;
+        this.casn = casn;
+        this.caLetter = caLetter;
+        this.screenName = screenName;
+        this.GUiElementsFk = GUiElementsFk;
+        this.elementId = elementId;
+        this.businessUnit = businessUnit;
+    }
 
     public String getTextValue() {
         return textValue;

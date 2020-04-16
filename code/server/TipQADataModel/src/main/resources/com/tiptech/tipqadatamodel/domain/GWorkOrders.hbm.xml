@@ -250,6 +250,9 @@
         <property name="lotCode" type="string">
             <column name="LOT_CODE" length="80"/>
         </property>
+        <property name="hostWorkOrderPriority" type="java.lang.Long">
+            <column name="HOST_WORK_ORDER_PRIORITY" precision="10" scale="0"/>
+        </property>
         
     </class>
 

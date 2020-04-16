@@ -1,18 +1,15 @@
-package com.tiptech.cleandbtool.uielements;
+// LINT_TAG 830C4A1143E99F9151EEC9A6A95E15DEAF0B7D85D2CFC8D43BB1AA67F857428E
+package com.tiptech.cleandbtool.views.uielements;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 import javafx.beans.property.DoubleProperty;
-import javafx.css.CssMetaData;
-import javafx.css.Styleable;
-import javafx.css.StyleableDoubleProperty;
-import javafx.css.StyleableProperty;
+import javafx.css.*;
 import javafx.scene.control.Control;
 import javafx.scene.control.Skin;
 
-import com.sun.javafx.css.converters.SizeConverter;
 
 public class RingProgressIndicator extends ProgressCircleIndicator {
     public RingProgressIndicator() {
@@ -25,7 +22,7 @@ public class RingProgressIndicator extends ProgressCircleIndicator {
         return new RingProgressIndicatorSkin(this);
     }
 
-    public final void setpRingWidth(int value) {
+    public final void setRingWidth(int value) {
         ringWidthProperty().set(value);
     }
 
@@ -59,7 +56,7 @@ public class RingProgressIndicator extends ProgressCircleIndicator {
 
     private static class StyleableProperties {
         private static final CssMetaData<RingProgressIndicator, Number> RING_WIDTH = new CssMetaData<RingProgressIndicator, Number>(
-                "-fx-ring-width", SizeConverter.getInstance(), 22) {
+                "-fx-ring-width", StyleConverter.getSizeConverter(), 22) {
 
             @Override
             public boolean isSettable(RingProgressIndicator n) {

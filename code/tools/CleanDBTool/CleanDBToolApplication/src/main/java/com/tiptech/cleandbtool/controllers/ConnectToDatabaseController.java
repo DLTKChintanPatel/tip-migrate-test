@@ -1,3 +1,4 @@
+// LINT_TAG 99BE48779054A1B5C739F019BF1EEBD0117FD995F7C5CCDF4C1F5D26ECF0191A
 package com.tiptech.cleandbtool.controllers;
 
 import com.jfoenix.controls.JFXButton;
@@ -9,18 +10,14 @@ import java.util.ResourceBundle;
 import com.jfoenix.controls.JFXPasswordField;
 import com.jfoenix.controls.JFXTextArea;
 import com.jfoenix.controls.JFXTextField;
+import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.entities.enums.Enums;
+import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.utils.StringUtils;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import static java.util.Objects.isNull;
@@ -51,24 +48,10 @@ public class ConnectToDatabaseController implements Initializable {
     @FXML
     private JFXButton cancelButton;
 
-    public void start(Stage window) throws Exception {
+    @FXML
+    private ConnectToDatabaseService connectToDatabaseService;
 
-        Parent root = FXMLLoader.load(
-                getClass().getClassLoader().getResource("views/ConnectToDatabase.fxml"));
-        Scene scene = new Scene(root);
-
-        Stage newWindow = new Stage();
-        newWindow.setScene(scene);
-        newWindow.initModality(Modality.WINDOW_MODAL);
-        newWindow.initOwner(window);
-
-        newWindow.setTitle("Connect to a database");
-        Image icon = new Image("/images/TIPQA.png");
-        if (icon != null) {
-            newWindow.getIcons().add(icon);
-        }
-        newWindow.show();
-    }
+    ConnectionSettings currentConnectionSettings;
 
     /**
      * Initializes the controller class.
@@ -83,6 +66,7 @@ public class ConnectToDatabaseController implements Initializable {
                 .observableArrayList(databaseTypes));
         databaseTypeComboBox.setValue(Enums.DATABASE_TYPE.ORACLE.getValue());
         this.databaseTypeChanged();
+        connectToDatabaseService = new ConnectToDatabaseService();
     }
 
     // Events
@@ -104,40 +88,24 @@ public class ConnectToDatabaseController implements Initializable {
 
     @FXML
     public void clickOnTestConnection() {
-        if (validateConnectionClicked()) {
-            this.testConnectionStatusField.setText("Test Connection Clicked");
-        }
+        testConnectionStatusField.setText("");
+        ConnectionSettings connectionSettings = new ConnectionSettings(getConnectionUrl(), getUsername(),
+                        getPassword(), getDatabaseName(), getDatabaseType());
+        String testConnectionMessage = connectToDatabaseService.testConnection(connectionSettings);
+        testConnectionStatusField.setText(testConnectionMessage);
     }
 
 
     @FXML
     public void clickOnSaveButton() {
-        if (validateConnectionClicked()) {
-            this.testConnectionStatusField.setText("Save Connection Clicked");
+        testConnectionStatusField.setText("");
+        ConnectionSettings connectionSettings = new ConnectionSettings(getConnectionUrl(), getUsername(),
+                getPassword(), getDatabaseName(), getDatabaseType());
+        String saveConnectionMessage = connectToDatabaseService.saveConnection(connectionSettings);
+        if ("Connection saved successfully.".equals(saveConnectionMessage)) {
+            this.currentConnectionSettings = connectionSettings;
         }
-    }
-
-    public boolean validateConnectionClicked() {
-        String nullField = "";
-        if (StringUtils.isNullorEmpty((getConnectionUrl()))) {
-            nullField = "Connection Url";
-        } else if (StringUtils.isNullorEmpty(getDatabaseName())) {
-            nullField = Enums.DATABASE_TYPE.ORACLE.equals(getDatabaseType()) ? "Schema Name" : "Database Name";
-        } else if (StringUtils.isNullorEmpty(getUsername())) {
-            nullField = "User Name";
-        } else if (StringUtils.isNullorEmpty(getUsername())) {
-            nullField = "Password";
-        }
-
-        if (StringUtils.isNullorEmpty(nullField)) {
-            return true;
-        } else  {
-            Alert a = new Alert(Alert.AlertType.ERROR);
-            a.setHeaderText(null);
-            a.setContentText(nullField + " cannot be empty.");
-            a.show();
-            return false;
-        }
+        testConnectionStatusField.setText(saveConnectionMessage);
     }
 
     // Getters
@@ -155,5 +123,18 @@ public class ConnectToDatabaseController implements Initializable {
     }
     private String getPassword() {
         return StringUtils.toStringValue(this.passwordField.getText());
+    }
+    public ConnectionSettings getCurrentConnectionSettings() {
+        return currentConnectionSettings;
+    }
+
+    public void populateFields(ConnectionSettings connectionSettings) {
+        if (!isNull(connectionSettings)) {
+            databaseTypeComboBox.setValue(connectionSettings.getDatabaseType());
+            databaseNameField.setText(connectionSettings.getDatabaseName());
+            userNameField.setText(connectionSettings.getUserName());
+            passwordField.setText(connectionSettings.getPassword());
+            connectionUrlField.setText(connectionSettings.getConnectionUrl());
+        }
     }
 }

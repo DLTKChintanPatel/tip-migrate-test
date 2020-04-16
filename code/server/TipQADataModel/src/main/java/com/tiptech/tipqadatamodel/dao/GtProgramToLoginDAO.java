@@ -1,4 +1,4 @@
-// LINT_TAG 4171A26CF968EC8E96E6C828A441310BC5CBD1043B930E09EE0AAB3A4A590C68
+// LINT_TAG 46434EC2F638AE1423C868B5D4869807C8FC2CA8CF833FC07AB7786B3B3E0458
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,6 +90,15 @@ public class GtProgramToLoginDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", rstatus));
         GtProgramToLogin response = (GtProgramToLogin) cr.uniqueResult();
+        return response;
+    }
+
+    public List<GtProgramToLogin> getProgramToLoginList(String programCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtProgramToLogin.class);
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<GtProgramToLogin> response = cr.list();
         return response;
     }
 
