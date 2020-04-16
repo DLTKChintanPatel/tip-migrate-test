@@ -96,11 +96,7 @@ public class Utils {
     public static String getAppdataDirectory () {
         String os = Settings.os;
         String cleanDbFolderPath;
-        if(os.toLowerCase().contains("windows")) {
-            cleanDbFolderPath = System.getProperty("user.dir") + "\\cleandbtool";
-        } else {
-            cleanDbFolderPath = System.getProperty("user.dir") + "/cleandbtool";
-        }
+        cleanDbFolderPath = System.getProperty("user.dir") + File.separator + "cleandbtool";
         return cleanDbFolderPath;
     }
 }
