@@ -1,4 +1,4 @@
-// LINT_TAG E941CFC6470394D60E07EA4DDB0BACEED359BFC691491D948DBB9D61841C1BAF
+// LINT_TAG BDF0E4F6F2A2A984D36DB9AAD4E0F9789BD791C1AA454330F479DD0639241B5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,12 +37,13 @@ public class PopupMigrationDAO {
     
     final static Logger logger = LogManager.getLogger(PopupMigrationDAO.class);
     
-    public List<GDllForms> getPopUpById(long pid, Session session) {
+    public List<GDllForms> getPopUpById(long pid, Session session, String module) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GDllForms> criteria = builder.createQuery(GDllForms.class);
         Root<GDllForms> root = criteria.from(GDllForms.class);
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("dllFormSn"), pid));
+        predicates.add(builder.equal(root.get("module"), module));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<GDllForms> popuosByBusinessUnit = session.createQuery(criteria).getResultList();
         return popuosByBusinessUnit;
@@ -78,17 +79,18 @@ public class PopupMigrationDAO {
         Predicate or = builder.or(pred1, pred2, pred3, pred4);
         predicates.add(or);
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        criteria.orderBy(builder.asc(root.get("ncTypePk")), builder.asc(root.get("typeRev")));
+        criteria.orderBy(builder.asc(root.get("caTypePk")), builder.asc(root.get("typeRev")));
         List<CaTypeHist> popuosByBusinessUnit = session.createQuery(criteria).getResultList();
         return popuosByBusinessUnit;
     }
     
-    public List<GUiCustomRecords> getGUiCustomRecordsByModulePk(long modulePk, Session session) {
+    public List<GUiCustomRecords> getGUiCustomRecordsByModulePk(long modulePk, Session session, String moduleName) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GUiCustomRecords> criteria = builder.createQuery(GUiCustomRecords.class);
         Root<GUiCustomRecords> root = criteria.from(GUiCustomRecords.class);
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("moduleFk"), modulePk));
+        predicates.add(builder.equal(root.get("moduleName"), moduleName));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<GUiCustomRecords> popupsByBusinessUnit = session.createQuery(criteria).getResultList();
         return popupsByBusinessUnit;
