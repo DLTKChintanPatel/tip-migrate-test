@@ -66,10 +66,11 @@ public class ProcessService{
     }
 
     private boolean processPartNumberByModule(String partNumber, String businessUnit, String moduleName) {
-        mainWindowController.updateBeforeProcess(partNumber, moduleName);
+        mainWindowController.updateBeforeProcess(partNumber, businessUnit, moduleName);
         boolean success = false;
         switch (moduleName) {
             case "RI":
+                Settings.currentProcessedModule = "RI";
                 success = riModuleService.deleteFromRiTables(partNumber, businessUnit);
                 break;
             case "IP":

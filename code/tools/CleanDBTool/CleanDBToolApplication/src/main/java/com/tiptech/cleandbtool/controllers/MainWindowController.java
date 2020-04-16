@@ -110,6 +110,7 @@ public class MainWindowController implements Initializable {
         File selectedFile = fc.showOpenDialog(stage);
         if (!isNull(selectedFile)) {
             startProcessButton.setDisable(false);
+            detailedLogButton.setDisable(false);
             direcotryTxtBox.setText(selectedFile.getAbsolutePath());
             Utils.saveDirectory(selectedFile.getAbsolutePath());
             ItemMasterService itemMasterService = new ItemMasterService();
@@ -161,6 +162,7 @@ public class MainWindowController implements Initializable {
             totalPartNumber = itemMasters.size();
             totalPartNumberLabel.setText("Total Part Number: " + totalPartNumber);
             totalPartNumberLabel.setVisible(true);
+            detailedLogButton.setDisable(false);
             startProcessButton.setDisable(false);
         }
 
@@ -192,8 +194,8 @@ public class MainWindowController implements Initializable {
         stage.show();
     }
 
-    public void updateBeforeProcess(String partNumber, String module) {
-        String text = "Processing Part Number: " + partNumber + " for Module: " + module;
+    public void updateBeforeProcess(String partNumber, String businessUnit, String module) {
+        String text = "Processing Part Number: " + partNumber + " and Business Unit: "+ businessUnit + " for Module: " + module;
         Platform.runLater(() -> currentAction.setText(text));
         Log.appendLog(text);
     }
@@ -203,7 +205,7 @@ public class MainWindowController implements Initializable {
         Log.appendLog(text);
     }
 
-    public void updateLogScreen(String logText) {
+    public void updateDetailsLogScreen(String logText) {
         LogDetailsController logDetailsController = logDetailLoader.getController();
         if (!isNull(logDetailsController)) {
             Platform.runLater(() -> logDetailsController.populateLog(logText + "\n"));
@@ -228,7 +230,6 @@ public class MainWindowController implements Initializable {
         logWindow = new Stage();
         logWindow.setScene(scene);
         logWindow.initModality(Modality.WINDOW_MODAL);
-//        newWindow.setX(window.getX() + 800);
 
         logWindow.setTitle("Part Number Log Details");
         Image icon = new Image("/images/TIPQA.png");

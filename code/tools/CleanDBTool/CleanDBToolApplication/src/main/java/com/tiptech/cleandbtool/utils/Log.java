@@ -29,7 +29,7 @@ public class Log {
     public static void appendLog(String text, Throwable ex) {
         text = "  "+ text+"\n";
         exc = ex;
-        mainWindowController.updateLogScreen(text);
+        mainWindowController.updateDetailsLogScreen(text);
         (new Thread() {
             public void run(String text) {
                 String currentDate = dateFormatter.format(new Date());
@@ -63,6 +63,13 @@ public class Log {
                 }
             }
         }).run(text);
+    }
+
+    public static void appendSqlLog(String text) {
+        boolean sqlFlag = Boolean.parseBoolean(Settings.showSqlLog);
+        if (sqlFlag) {
+            Log.appendLog(text, null);
+        }
     }
 }
 
