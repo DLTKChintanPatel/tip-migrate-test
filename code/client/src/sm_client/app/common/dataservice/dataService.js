@@ -1,4 +1,4 @@
-// LINT_TAG 90B7766E63D6E9984FC2DA1F1A162D7AAFDC5009372BE53C8A07643A6D641EB4
+// LINT_TAG B45FA215464CE333BAEE4421E9326651B255C6CD2D5A95D4FB95120B612A87B2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3403,6 +3403,10 @@ class DataService {
 
     reactivateSupplier(params) {
         return this.doPut('sm/reactivateSupplier', params);
+    }
+
+    reactivateSmAddress(params) {
+        return this.doPut('/sm/reactivateSiteDetails', params);
     }
 
     saveSmAddress(params) {
