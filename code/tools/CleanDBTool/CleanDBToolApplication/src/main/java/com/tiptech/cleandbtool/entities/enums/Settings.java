@@ -8,6 +8,7 @@ public class Settings {
     public static String showSqlLog = "true";
     public static String currentProcessedModule = "";
     public static boolean isCSVWithHeader = true;
+    public static double scaleValue = 0.8;
 
     public static enum InputFieldPlaceHolders {
         DATABASE_NAME("Database Name"),

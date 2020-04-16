@@ -1,13 +1,8 @@
 package com.tiptech.cleandbtool.controllers;
 
-import com.jfoenix.controls.JFXButton;
-import com.jfoenix.controls.JFXTextField;
 
 import java.io.File;
-import java.io.IOException;
-import java.net.URL;
 import java.util.List;
-import java.util.ResourceBundle;
 
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.dto.ItemMaster;
@@ -18,92 +13,152 @@ import com.tiptech.cleandbtool.services.ProcessService;
 import com.tiptech.cleandbtool.utils.Log;
 import com.tiptech.cleandbtool.utils.Utils;
 import javafx.application.Platform;
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
-import javafx.scene.Parent;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.control.MenuBar;
-import javafx.scene.control.MenuItem;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.text.TextAlignment;
 import javafx.stage.FileChooser;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import com.tiptech.cleandbtool.views.uielements.RingProgressIndicator;
 
 import static java.util.Objects.isNull;
 
-public class MainWindowController implements Initializable {
+public class MainWindowController{
 
-    @FXML
     MenuBar mainMenuBar;
-
-    @FXML
+    Menu dbMenu;
     MenuItem editConnectionMenuItem;
-
-    @FXML
-    JFXButton fileChooser;
-
-    @FXML
-    JFXTextField direcotryTxtBox;
-
-    @FXML
+    Button fileChooser;
+    TextField direcotryTxtBox;
     StackPane progressStackPane;
-
-    @FXML
-    JFXTextField currentAction;
-
-    @FXML
-    JFXButton detailedLogButton;
-
-    @FXML
+    TextField currentAction;
+    Button detailedLogButton;
     Label currentActionLabel;
-
-    @FXML
     AnchorPane mainAnchorPane;
-
-    @FXML
     Label totalPartNumberLabel;
-
-    @FXML
-    JFXButton startProcessButton;
+    Button startProcessButton;
+    AnchorPane processPane;
 
     ConnectToDatabaseService connectToDatabaseService;
     ConnectionSettings currentConnectionSettings;
 
-    FXMLLoader logDetailLoader;
-    Stage logWindow;
+    double scaleValue = 0.8;
+    LogDetailsController logDetailsController;
+    ConnectToDatabaseController connectToDatabaseController;
     int totalPartNumber;
 
-    @FXML
-    public void editConnectionClicked(ActionEvent event) throws Exception {
-        Stage stage = (Stage) mainMenuBar.getScene().getWindow();
-        FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("views/ConnectToDatabase.fxml"));
-        Parent root = loader.load();
-        Scene scene = new Scene(root);
-        Stage newWindow = new Stage();
-        newWindow.setScene(scene);
-        newWindow.initModality(Modality.WINDOW_MODAL);
-        newWindow.initOwner(stage);
-        newWindow.setTitle("Connect to a database");
-        Image icon = new Image("/images/TIPQA.png");
-        if (icon != null) {
-            newWindow.getIcons().add(icon);
-        }
-        ConnectToDatabaseController connectToDatabaseController = loader.getController();
-        connectToDatabaseController.populateFields(currentConnectionSettings);
-        newWindow.showAndWait();
-        if (!isNull(connectToDatabaseController.getCurrentConnectionSettings())) {
-            this.currentConnectionSettings = connectToDatabaseController.getCurrentConnectionSettings();
-        }
+    public void initUiElements() {
+        this.scaleValue = Settings.scaleValue;
+        mainAnchorPane = new AnchorPane();
+        mainAnchorPane.setMaxSize(800*scaleValue, 800*scaleValue);
+        mainAnchorPane.setMinSize(800*scaleValue, 800*scaleValue);
+        mainAnchorPane.setStyle("-fx-background-color: FFFFFF");
+
+        fileChooser = new Button();
+        fileChooser.setAlignment(Pos.CENTER);
+        fileChooser.setMaxSize(140*scaleValue, 40*scaleValue);
+        fileChooser.setMinSize(140*scaleValue, 40*scaleValue);
+        fileChooser.setText("Select a File");
+        fileChooser.setTextAlignment(TextAlignment.CENTER);
+        fileChooser.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-weight: bold;");
+        AnchorPane.setTopAnchor(fileChooser, 70.0*scaleValue);
+        AnchorPane.setRightAnchor(fileChooser, 610.0*scaleValue);
+        AnchorPane.setLeftAnchor(fileChooser, 50.0*scaleValue);
+        fileChooser.setOnAction(event -> chooseTipDirectory());
+
+        mainMenuBar = new MenuBar();
+        mainMenuBar.setPrefSize(800*scaleValue, 30*scaleValue);
+
+        dbMenu = new Menu();
+        dbMenu.setMnemonicParsing(false);
+        dbMenu.setText("Database");
+
+        editConnectionMenuItem = new MenuItem();
+        editConnectionMenuItem.setMnemonicParsing(false);
+        editConnectionMenuItem.setText("Edit Connection");
+        editConnectionMenuItem.setOnAction(event -> editConnectionClicked());
+
+        dbMenu.getItems().add(editConnectionMenuItem);
+        mainMenuBar.getMenus().add(dbMenu);
+
+        direcotryTxtBox = new TextField();
+        direcotryTxtBox.setAlignment(Pos.CENTER);
+        direcotryTxtBox.setEditable(false);
+        direcotryTxtBox.setPrefSize(567.0*scaleValue, 40.0*scaleValue);
+        AnchorPane.setTopAnchor(direcotryTxtBox, 70.0*scaleValue);
+        AnchorPane.setRightAnchor(direcotryTxtBox, 50.0*scaleValue);
+        AnchorPane.setLeftAnchor(direcotryTxtBox, 195.0*scaleValue);
+
+        processPane = new AnchorPane();
+        processPane.setStyle("-fx-border-color: #D3D3D3;");
+        AnchorPane.setTopAnchor(processPane, 160.0*scaleValue);
+        AnchorPane.setRightAnchor(processPane, 50.0*scaleValue);
+        AnchorPane.setLeftAnchor(processPane, 50.0*scaleValue);
+        AnchorPane.setBottomAnchor(processPane, 50.0*scaleValue);
+
+        startProcessButton = new Button();
+        startProcessButton.setPrefSize(230.0*scaleValue, 40.0*scaleValue);
+        startProcessButton.setText("Start Process");
+        startProcessButton.setOnAction(event -> startProcessClicked());
+        startProcessButton.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-weight: bold;");
+        AnchorPane.setTopAnchor(startProcessButton, 30.0*scaleValue);
+        AnchorPane.setRightAnchor(startProcessButton, 235.0*scaleValue);
+        AnchorPane.setLeftAnchor(startProcessButton, 235.0*scaleValue);
+
+        totalPartNumberLabel = new Label();
+        totalPartNumberLabel.setAlignment(Pos.CENTER);
+        totalPartNumberLabel.setPrefSize(340.0*scaleValue, 28.0*scaleValue);
+        totalPartNumberLabel.setText("Total Part Number: 0");
+        totalPartNumberLabel.setStyle("-fx-font-weight: bold;-fx-font-size: 14px;");
+        AnchorPane.setTopAnchor(totalPartNumberLabel, 90.0*scaleValue);
+        AnchorPane.setRightAnchor(totalPartNumberLabel, 180.0*scaleValue);
+        AnchorPane.setLeftAnchor(totalPartNumberLabel, 180.0*scaleValue);
+
+        progressStackPane = new StackPane();
+        progressStackPane.setPrefSize(340.0*scaleValue, 240.0*scaleValue);
+        AnchorPane.setTopAnchor(progressStackPane, 90.0*scaleValue);
+        AnchorPane.setRightAnchor(progressStackPane, 183.0*scaleValue);
+        AnchorPane.setLeftAnchor(progressStackPane, 183.0*scaleValue);
+
+        currentAction = new TextField();
+        currentAction.setEditable(false);
+        currentAction.setAlignment(Pos.CENTER);
+        currentAction.setPrefSize(600.0*scaleValue, 31.0*scaleValue);
+        AnchorPane.setBottomAnchor(currentAction, 120.0*scaleValue);
+        AnchorPane.setRightAnchor(currentAction, 40.0*scaleValue);
+        AnchorPane.setLeftAnchor(currentAction, 40.0*scaleValue);
+
+        currentActionLabel = new Label();
+        currentActionLabel.setAlignment(Pos.CENTER);
+        currentActionLabel.setText("Current Action");
+        currentActionLabel.setStyle("-fx-font-weight: bold;-fx-font-size: 14px;");
+        currentActionLabel.setPrefSize(130.0*scaleValue, 28.0*scaleValue);
+        AnchorPane.setBottomAnchor(currentActionLabel, 90.0*scaleValue);
+        AnchorPane.setRightAnchor(currentActionLabel, 285.0*scaleValue);
+        AnchorPane.setLeftAnchor(currentActionLabel, 285.0*scaleValue);
+
+        detailedLogButton = new Button();
+        detailedLogButton.setText("See Detailed Log");
+        detailedLogButton.setOnAction(event -> detailedLogButtonClicked());
+        detailedLogButton.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-weight: bold;");
+        detailedLogButton.setPrefSize(230.0*scaleValue, 40.0*scaleValue);
+        AnchorPane.setBottomAnchor(detailedLogButton, 30.0*scaleValue);
+        AnchorPane.setRightAnchor(detailedLogButton, 235.0*scaleValue);
+        AnchorPane.setLeftAnchor(detailedLogButton, 235.0*scaleValue);
+
+        processPane.getChildren().addAll(startProcessButton, totalPartNumberLabel, progressStackPane, currentAction, currentActionLabel, detailedLogButton);
+
+        mainAnchorPane.getChildren().addAll(fileChooser, mainMenuBar, direcotryTxtBox, processPane);
     }
 
-    @FXML
-    public void chooseTipDirectory(ActionEvent event) {
+    public void editConnectionClicked() {
+        connectToDatabaseController.start();
+    }
+
+    public void chooseTipDirectory() {
         Stage stage = (Stage) fileChooser.getScene().getWindow();
         FileChooser fc = new FileChooser();
         File selectedFile = fc.showOpenDialog(stage);
@@ -120,8 +175,7 @@ public class MainWindowController implements Initializable {
         }
     }
 
-    @FXML
-    public void startProcessClicked(ActionEvent event) {
+    public void startProcessClicked() {
         currentActionLabel.setDisable(false);
         currentAction.setDisable(false);
         detailedLogButton.setDisable(false);
@@ -133,19 +187,18 @@ public class MainWindowController implements Initializable {
         }
         RingProgressIndicator ringProgressIndicator = new RingProgressIndicator();
         ringProgressIndicator.setMinSize(300, 300);
-        ringProgressIndicator.setInnerCircleRadius(300);
         ringProgressIndicator.setTotal(totalPartNumber);
         progressStackPane.getChildren().add(ringProgressIndicator);
         ProcessService processService = new ProcessService(ringProgressIndicator, this);
         processService.startProcess();
     }
-    @FXML
-    public void detailedLogButtonClicked(ActionEvent event) {
-        logWindow.show();
+
+    public void detailedLogButtonClicked() {
+        logDetailsController.start();
     }
 
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
+    public void initialize() {
+        initUiElements();
         totalPartNumberLabel.setVisible(false);
         currentActionLabel.setDisable(true);
         currentAction.setDisable(true);
@@ -166,11 +219,7 @@ public class MainWindowController implements Initializable {
         }
 
         Log.mainWindowController = this;
-        try {
-            initializeLogWindow();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        initializeLogWindow();
 
         this.currentConnectionSettings = connectToDatabaseService.checkConnection();
         if (!isNull(this.currentConnectionSettings)) {
@@ -179,18 +228,17 @@ public class MainWindowController implements Initializable {
         }
     }
 
-    public void start(Stage stage) throws Exception {
+    public void start(Stage primaryStage) throws Exception {
 
-        Parent root = FXMLLoader.load(
-                getClass().getClassLoader().getResource("views/MainWindow.fxml"));
-        Scene scene = new Scene(root);
-        stage.setScene(scene);
-
+        initialize();
+        Scene scene = new Scene(mainAnchorPane);
+        primaryStage.setScene(scene);
         Image icon = new Image("/images/TIPQA.png");
-        stage.getIcons().add(icon);
-        stage.setTitle("TipQA Part Number Cleanup");
+        primaryStage.getIcons().add(icon);
+        primaryStage.setTitle("TipQA Part Number Cleanup");
+        primaryStage.show();
 
-        stage.show();
+        initializeConnectToDatabaseWindow(primaryStage);
     }
 
     public void updateBeforeProcess(String partNumber, String businessUnit, String module) {
@@ -206,7 +254,6 @@ public class MainWindowController implements Initializable {
     }
 
     public void updateDetailsLogScreen(String logText) {
-        LogDetailsController logDetailsController = logDetailLoader.getController();
         if (!isNull(logDetailsController)) {
             Platform.runLater(() -> logDetailsController.populateLog(logText + "\n"));
         }
@@ -222,17 +269,11 @@ public class MainWindowController implements Initializable {
         Log.appendLineBreak();
     }
 
-    public void initializeLogWindow() throws IOException {
-        logDetailLoader = new FXMLLoader(getClass().getClassLoader().getResource("views/LogDetails.fxml"));
-        Parent root = logDetailLoader.load();
-        Scene scene = new Scene(root);
+    public void initializeLogWindow() {
+        logDetailsController = new LogDetailsController();
+    }
 
-        logWindow = new Stage();
-        logWindow.setScene(scene);
-        logWindow.initModality(Modality.WINDOW_MODAL);
-
-        logWindow.setTitle("Part Number Log Details");
-        Image icon = new Image("/images/TIPQA.png");
-        logWindow.getIcons().add(icon);
+    public void initializeConnectToDatabaseWindow(Stage stage) {
+        connectToDatabaseController = new ConnectToDatabaseController(currentConnectionSettings, stage);
     }
 }
