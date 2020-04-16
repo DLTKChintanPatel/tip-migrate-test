@@ -1,4 +1,4 @@
-// LINT_TAG B51DB971A64BDA427A7B7A69E21B48FD8AD547E22C4CFF9E8A6EC58D0B9387BB
+// LINT_TAG E482CA83E1C34039D41B126D3C3064302FFBEBE5732A819749612DDC4017D9FC
 /**
  * Base controller class
  */
@@ -1953,6 +1953,33 @@ class ComponentController {
                 }
             });
         }
+    }
+
+    getBUIntegratedInterfaceInfoFromDBPromise() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getInterFaceProfile(params);
+    }
+
+    getBUIntegratedInterfaceInfo(mrpType) {
+        let self = this;
+        if (!self.userData.interfaceProfileListForCurrentBU) {
+            let response = self.getBUIntegratedInterfaceInfoFromDBPromise();
+            return response.then(result => {
+                if (result.data) {
+                    this.userData.interfaceProfileListForCurrentBU = angular.copy(result.data.interfaceProfileToBuDTO);
+                return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
+                }
+            });
+        } else {
+            return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
+        }
+    }
+
+    setVisibility(gridContainer, dataField, shouldDisplay) {
+        let dataGrid = getGridInstance( gridContainer );
+        dataGrid.columnOption(dataField, 'visible', shouldDisplay);
     }
 }
 
