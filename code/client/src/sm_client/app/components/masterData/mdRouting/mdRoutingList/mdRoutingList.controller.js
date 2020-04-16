@@ -1,4 +1,4 @@
-// LINT_TAG 9FC653647AFBC46596E34B5719C5A059BD8119AAE21A659DD5D22A6E3C5BFC40
+// LINT_TAG E50B3964EF26BDF98E797D65A723B2F876C3AD6452796670BA34ECA85D91FFAA
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -75,6 +75,7 @@ class mdRoutingListController extends mdRoutingController {
                 self.domain.selectedRouting = (self.domain.routingList && self.domain.routingList.length > 0) ? self.domain.routingList[0] : {};
                 self.getRouteCodeData(self.domain.selectedRouting, false);
             }
+            self.setVisibility(self.gridListContainer, 'routeReleased', !self.isBUOracleERPIntegrated);
         };
 
         let superOnRowScroll = gridConfig.onRowScroll;

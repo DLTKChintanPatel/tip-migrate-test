@@ -20,8 +20,10 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>
                             <input type="number" class="form-control" ng-model="vm.queryData.routingNumber">
                         </div>
-                        <div class="col-md-6" style="padding-top: 20px">
-                            <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryData.routingReleased" ></div> <label ng-mouseenter="vm.openHelpInfo('Routing_Released_CB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ROUTING_RELEASED}}</label>
+                        <div class="col-md-6" style="padding-top: 20px"  ng-hide="vm.isBUOracleERPIntegrated">
+                            <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                            ng-model="vm.queryData.routingReleased"></div> <label ng-mouseenter="vm.openHelpInfo('Routing_Released_CB', vm)"
+                            ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ROUTING_RELEASED}}</label>
                         </div>
                     </div>
                     <div class="row">

@@ -1,4 +1,4 @@
-// LINT_TAG D53CBA9B5BF22DB5A4A2C4A27EB2955E2F67DCE4B0C80D0791A74DA58BBA0222
+// LINT_TAG 76F05354F638F3D9E2F612B6D8E953E03AF41E034FB448184C08B33EFB91C7A
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -94,6 +94,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 angular.element("#interfaceProfileWarningModal").modal("show");
             } else {
                 this.interfaceProfiles = data.data.interfaceProfileToBuDTO;
+                if (this.domain.currentBuRecord.businessUnit == this.userData.businessUnit) {
+                    this.userData.interfaceProfileListForCurrentBU = angular.copy(this.interfaceProfiles);
+                }
                 if (this.interfaceProfiles) {
                     this.domain.hasOracleInterfaceProfile = this.interfaceProfiles.filter(row => row.mrpType == "ORACLE").length;
                     this.domain.hasDeltekInterfaceProfile = this.interfaceProfiles.filter(row => row.mrpType == "DELTEK").length;
@@ -454,8 +457,8 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 if (data.data) {
                     this.deltekWebServiceMethodObject.soapMethodRequest = data.data.soapMethodRequest;
                     this.deltekWebServiceMethodObject.soapMethodResponse = data.data.soapMethodResponse;
-                } 
-                
+                }
+
                 if (data.data.message === "CONNECTION_SUCCESS_TO_SOAP" ) {
                     this.warningMessage = this.vari[0].CONNECTION_SUCCESS_TO_SOAP;
                     angular.element("#interfaceProfileWarningModal").modal("show");
@@ -476,7 +479,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             "WSTokenUsername":    "",
             "WSTokenPassword":    "",
             "DeltekSystem":       "",
-            "CompanyID":          "", 
+            "CompanyID":          "",
             "method":             "test vendor",
             "soapMethodXml":      "",
             "soapMethodRequest":  "",
