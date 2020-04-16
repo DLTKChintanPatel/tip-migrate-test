@@ -424,11 +424,11 @@ public class CleanDbRepository {
                 "   and business_unit = :businessUnit \n" +
                 "   and :currentTablePkFieldName in \n" +
                 "   (select :processTablePkFieldName from :processTableName \n" +
-                "        where business_unit = :businessUnit) \n" +
-                "   and :processTablePartNumberField = :partNumber \n";
+                "        where business_unit = :businessUnit \n" +
+                "   and :processTablePartNumberField = :partNumber)\n";
         sqlQuery = sqlQuery.replaceAll(":currentTableName", currentTableName);
         sqlQuery = sqlQuery.replaceAll(":currentModuleFieldName", currentModuleFieldName);
-        sqlQuery = sqlQuery.replaceAll(":moduleName", moduleName);
+        sqlQuery = sqlQuery.replaceAll(":moduleName", "\'"+ moduleName + "\'");
         sqlQuery = sqlQuery.replaceAll(":currentTablePkFieldName", currentTablePkFieldName);
         sqlQuery = sqlQuery.replaceAll(":processTablePkFieldName", processTablePkFieldName);
         sqlQuery = sqlQuery.replaceAll(":processTableName", processTableName);
