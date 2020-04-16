@@ -70,6 +70,12 @@
                     {{vm.vari[0].INTERFACE}}
                 </a>
         </li>
+        <li id="buCronScheduler" role="presentation" ui-sref-active="active"
+            ng-show="vm.interfaceTabEnabled">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].CRON_SCHEDULER}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" ui-sref="app.accesscontrol.businessunitsetup.businessunitcronscheduler">
+                    {{vm.vari[0].CRON_SCHEDULER}}
+                </a>
+        </li>
         <li id="buSetup" role="presentation" ui-sref-active="active">
             <a id="tab_3" ng-attr-title="{{vm.vari[0].BU_SETUP}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.accesscontrol.businessunitsetup.businessunitsetupdetails">
                     {{vm.vari[0].BU_SETUP}}
