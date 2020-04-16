@@ -1,7 +1,7 @@
 package com.tiptech.cleandbtool.repositories;
 
-import com.tiptech.cleandbtool.controllers.MainWindowController;
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
+import com.tiptech.cleandbtool.utils.Log;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -10,11 +10,9 @@ import java.sql.Statement;
 public class CleanDbRepository {
 
     private DatabaseConnectionRepository databaseConnection;
-    private MainWindowController mainWindowController;
     private ConnectionSettings connectionSettings;
 
-    public CleanDbRepository(MainWindowController mainWindowController) {
-        this.mainWindowController = mainWindowController;
+    public CleanDbRepository() {
         databaseConnection = new DatabaseConnectionRepository();
         this.connectionSettings = databaseConnection.generateConnection();
     }
@@ -51,7 +49,7 @@ public class CleanDbRepository {
             sqlQuery = sqlQuery.replaceAll(":partNumberFieldName", partNumberFieldName);
             sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
             sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        mainWindowController.updateLog(sqlQuery);
+            Log.appendLog(sqlQuery);
 
         try {
             Statement statement = connection.createStatement();
@@ -60,7 +58,7 @@ public class CleanDbRepository {
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            mainWindowController.updateLog(e.getMessage());
+            Log.appendLog(e.getMessage(), e);
             connection.close();
             return false;
         }
@@ -91,7 +89,7 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":partNumberFieldName", partNumberFieldName);
         sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        mainWindowController.updateLog(sqlQuery);
+        Log.appendLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
@@ -99,7 +97,7 @@ public class CleanDbRepository {
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            mainWindowController.updateLog(e.getMessage());
+            Log.appendLog(e.getMessage(), e);
             connection.close();
             return false;
         }
@@ -123,7 +121,7 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":partNumberFieldName", partNumberFieldName);
         sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        mainWindowController.updateLog(sqlQuery);
+        Log.appendLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
@@ -131,7 +129,7 @@ public class CleanDbRepository {
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            mainWindowController.updateLog(e.getMessage());
+            Log.appendLog(e.getMessage(), e);
             connection.close();
             return false;
         }
@@ -173,7 +171,7 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":partNumberFieldName", partNumberFieldName);
         sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        mainWindowController.updateLog(sqlQuery);
+        Log.appendLog(sqlQuery);
 
         String sqlQuery2 = "delete from :attachmentGroupTableName \n" +
                 "    where attachment_grp in \n" +
@@ -190,7 +188,7 @@ public class CleanDbRepository {
         sqlQuery2 = sqlQuery2.replaceAll(":partNumberFieldName", partNumberFieldName);
         sqlQuery2 = sqlQuery2.replaceAll(":partNumber", "\'" + partNumber + "\'");
         sqlQuery2 = sqlQuery2.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        mainWindowController.updateLog(sqlQuery2);
+        Log.appendLog(sqlQuery2);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
@@ -199,7 +197,7 @@ public class CleanDbRepository {
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            mainWindowController.updateLog(e.getMessage());
+            Log.appendLog(e.getMessage(), e);
             connection.close();
             return false;
         }
@@ -216,7 +214,7 @@ public class CleanDbRepository {
         Connection connection = databaseConnection.makeConnection(connectionSettings);
         String sqlQuery = "select 1 from :currentTableName where 1 = 2\n";
         sqlQuery = sqlQuery.replaceAll(":currentTableName", currentTableName);
-        mainWindowController.updateLog(sqlQuery);
+        Log.appendLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
@@ -224,7 +222,7 @@ public class CleanDbRepository {
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            mainWindowController.updateLog(e.getMessage());
+            Log.appendLog(e.getMessage(), e);
             connection.close();
             return false;
         }
@@ -246,7 +244,7 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":currentTableName", currentTableName);
         sqlQuery = sqlQuery.replaceAll(":processTableName", processTableName);
         sqlQuery = sqlQuery.replaceAll(":processTablePkFieldName", processTablePkFieldName);
-        mainWindowController.updateLog(sqlQuery);
+        Log.appendLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
@@ -254,7 +252,7 @@ public class CleanDbRepository {
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            mainWindowController.updateLog(e.getMessage());
+            Log.appendLog(e.getMessage(), e);
             connection.close();
             return false;
         }
@@ -282,7 +280,7 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":processTableName", processTableName);
         sqlQuery = sqlQuery.replaceAll(":processTablePkFieldName", processTablePkFieldName);
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        mainWindowController.updateLog(sqlQuery);
+        Log.appendLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
@@ -290,7 +288,7 @@ public class CleanDbRepository {
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            mainWindowController.updateLog(e.getMessage());
+            Log.appendLog(e.getMessage(), e);
             connection.close();
             return false;
         }
@@ -318,7 +316,7 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":processTablePkFieldName", processTablePkFieldName);
         sqlQuery = sqlQuery.replaceAll(":modLinkFromFieldValue", "\'" + modLinkFromFieldValue + "\'");
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        mainWindowController.updateLog(sqlQuery);
+        Log.appendLog(sqlQuery);
 
         String sqlQuery1 = "delete from g_crit_attach \n" +
                 "   where at_sn in \n" +
@@ -333,7 +331,7 @@ public class CleanDbRepository {
         sqlQuery1 = sqlQuery1.replaceAll(":processTablePkFieldName", processTablePkFieldName);
         sqlQuery1 = sqlQuery1.replaceAll(":modLinkFromFieldValue", "\'" + modLinkFromFieldValue + "\'");
         sqlQuery1 = sqlQuery1.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        mainWindowController.updateLog(sqlQuery1);
+        Log.appendLog(sqlQuery1);
 
         String sqlQuery2 = "delete from g_grp_to_attach \n" +
                 "   where attachment_grp in \n" +
@@ -345,7 +343,7 @@ public class CleanDbRepository {
         sqlQuery2 = sqlQuery2.replaceAll(":processTablePkFieldName", processTablePkFieldName);
         sqlQuery2 = sqlQuery2.replaceAll(":modLinkFromFieldValue", "\'" + modLinkFromFieldValue + "\'");
         sqlQuery2 = sqlQuery2.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        mainWindowController.updateLog(sqlQuery2);
+        Log.appendLog(sqlQuery2);
 
         String sqlQuery3 = "delete from g_skill_level_override \n" +
                 "    where mod_link_from = :modLinkFromFieldValue and business_unit = :businessUnit and MOD_LINK_PK NOT IN \n" +
@@ -354,7 +352,7 @@ public class CleanDbRepository {
         sqlQuery3 = sqlQuery3.replaceAll(":processTablePkFieldName", processTablePkFieldName);
         sqlQuery3 = sqlQuery3.replaceAll(":modLinkFromFieldValue", "\'" + modLinkFromFieldValue + "\'");
         sqlQuery3 = sqlQuery3.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        mainWindowController.updateLog(sqlQuery3);
+        Log.appendLog(sqlQuery3);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
@@ -365,7 +363,7 @@ public class CleanDbRepository {
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            mainWindowController.updateLog(e.getMessage());
+            Log.appendLog(e.getMessage(), e);
             connection.close();
             return false;
         }

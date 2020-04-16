@@ -9,12 +9,14 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+import com.tiptech.cleandbtool.controllers.MainWindowController;
 import com.tiptech.cleandbtool.entities.enums.Settings;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 
 public class Log {
     private static SimpleDateFormat dateFormatter = new SimpleDateFormat("dd-MM-yyyy");
     public static Throwable exc;
+    public static MainWindowController mainWindowController;
 
     public static void appendLineBreak() {
         Log.appendLog("=========================================================\n");
@@ -27,7 +29,7 @@ public class Log {
     public static void appendLog(String text, Throwable ex) {
         text = "  "+ text+"\n";
         exc = ex;
-
+        mainWindowController.updateLogScreen(text);
         (new Thread() {
             public void run(String text) {
                 String currentDate = dateFormatter.format(new Date());

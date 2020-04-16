@@ -2,15 +2,14 @@ package com.tiptech.cleandbtool.services;
 
 import com.tiptech.cleandbtool.controllers.MainWindowController;
 import com.tiptech.cleandbtool.repositories.CleanDbRepository;
+import com.tiptech.cleandbtool.utils.Log;
 
 public class RiModuleService {
 
-    MainWindowController mainWindowController;
     CleanDbRepository cleanDbRepository;
 
-    public RiModuleService(MainWindowController mainWindowController) {
-        this.mainWindowController = mainWindowController;
-        this.cleanDbRepository = new CleanDbRepository(mainWindowController);
+    public RiModuleService() {
+        this.cleanDbRepository = new CleanDbRepository();
     }
 
     public boolean deleteFromRiTables(String partNumber, String businessUnit) {
@@ -49,7 +48,7 @@ public class RiModuleService {
             return success;
         } catch (Exception e) {
             e.printStackTrace();
-            mainWindowController.updateLog(e.getMessage());
+            Log.appendLog(e.getMessage());
             return false;
         }
     }

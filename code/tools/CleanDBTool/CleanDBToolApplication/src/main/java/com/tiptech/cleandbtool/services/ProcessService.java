@@ -4,6 +4,7 @@ package com.tiptech.cleandbtool.services;
 import com.tiptech.cleandbtool.controllers.MainWindowController;
 import com.tiptech.cleandbtool.dto.ItemMaster;
 import com.tiptech.cleandbtool.entities.enums.Settings;
+import com.tiptech.cleandbtool.utils.Log;
 import com.tiptech.cleandbtool.utils.SwingWorker;
 import com.tiptech.cleandbtool.views.uielements.RingProgressIndicator;
 import javafx.application.Platform;
@@ -23,7 +24,7 @@ public class ProcessService{
     public ProcessService(RingProgressIndicator ringProgressIndicator, MainWindowController mainWindowController) {
         this.ringProgressIndicator = ringProgressIndicator;
         this.mainWindowController = mainWindowController;
-        this.riModuleService = new RiModuleService(mainWindowController);
+        this.riModuleService = new RiModuleService();
         this.itemMasterService = new ItemMasterService();
     }
 
@@ -38,7 +39,7 @@ public class ProcessService{
             }
             @Override
             protected void process(List chunks) {
-                int i = (int) chunks.get(chunks.size()-1);
+                int i = (int) chunks.get(chunks.size() - 1);
                 Platform.runLater(() -> ringProgressIndicator.setProgress(i + 1));
             }
 
@@ -72,7 +73,7 @@ public class ProcessService{
                 success = riModuleService.deleteFromRiTables(partNumber, businessUnit);
                 break;
             case "IP":
-                //success = riModuleService.deleteFromRiTables(partNumber, businessUnit);
+                //success = ipModuleService.deleteFromRiTables(partNumber, businessUnit);
                 break;
             default:
                 break;

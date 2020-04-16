@@ -40,8 +40,6 @@ import static java.util.Objects.isNull;
 
 public class MainWindowController implements Initializable {
 
-    //private ConnectToDatabaseController connectToDb;
-
     @FXML
     MenuBar mainMenuBar;
 
@@ -154,7 +152,6 @@ public class MainWindowController implements Initializable {
         detailedLogButton.setDisable(true);
         startProcessButton.setDisable(true);
         connectToDatabaseService = new ConnectToDatabaseService();
-        this.currentConnectionSettings = connectToDatabaseService.checkConnection();
         String directory = Utils.getDirectory();
         if(!directory.isEmpty()) {
             Settings.directory = directory;
@@ -167,14 +164,17 @@ public class MainWindowController implements Initializable {
             startProcessButton.setDisable(false);
         }
 
-        if (!isNull(this.currentConnectionSettings)) {
-            Log.appendLineBreak();
-            Log.appendLog("Connected to Database: " + currentConnectionSettings.getDatabaseName());
-        }
+        Log.mainWindowController = this;
         try {
             initializeLogWindow();
         } catch (IOException e) {
             e.printStackTrace();
+        }
+
+        this.currentConnectionSettings = connectToDatabaseService.checkConnection();
+        if (!isNull(this.currentConnectionSettings)) {
+            Log.appendLineBreak();
+            Log.appendLog("Connected to Database: " + currentConnectionSettings.getDatabaseName());
         }
     }
 
@@ -195,16 +195,15 @@ public class MainWindowController implements Initializable {
     public void updateBeforeProcess(String partNumber, String module) {
         String text = "Processing Part Number: " + partNumber + " for Module: " + module;
         Platform.runLater(() -> currentAction.setText(text));
-        updateLog(text);
+        Log.appendLog(text);
     }
 
     public void updateAfterProcess(boolean isCompleted) {
-        String text = isCompleted ? "Completed!\n\n" : "Failed!\n\n";
-        updateLog(text);
+        String text = isCompleted ? "Completed." : "Failed";
+        Log.appendLog(text);
     }
 
-    public void updateLog(String logText) {
-        Log.appendLog(logText);
+    public void updateLogScreen(String logText) {
         LogDetailsController logDetailsController = logDetailLoader.getController();
         if (!isNull(logDetailsController)) {
             Platform.runLater(() -> logDetailsController.populateLog(logText + "\n"));
@@ -217,7 +216,7 @@ public class MainWindowController implements Initializable {
         mainMenuBar.setDisable(false);
         String text = "Process Finished!";
         Platform.runLater(() -> currentAction.setText(text));
-        updateLog(text);
+        Log.appendLog(text);
         Log.appendLineBreak();
     }
 
