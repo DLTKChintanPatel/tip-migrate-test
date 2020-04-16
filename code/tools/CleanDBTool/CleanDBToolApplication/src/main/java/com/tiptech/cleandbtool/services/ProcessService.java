@@ -1,10 +1,8 @@
-// LINT_TAG BAC464127EB4EA38CF793B8EB7E6429E837A056731F5A54DAAE8000BDF66499E
 package com.tiptech.cleandbtool.services;
 
 import com.tiptech.cleandbtool.controllers.MainWindowController;
 import com.tiptech.cleandbtool.dto.ItemMaster;
 import com.tiptech.cleandbtool.entities.enums.Settings;
-import com.tiptech.cleandbtool.utils.Log;
 import com.tiptech.cleandbtool.utils.SwingWorker;
 import com.tiptech.cleandbtool.views.uielements.RingProgressIndicator;
 import javafx.application.Platform;
@@ -22,6 +20,7 @@ public class ProcessService{
     RiModuleService riModuleService;
     IpModuleService ipModuleService;
     NcModuleService ncModuleService;
+    CaModuleService caModuleService;
 
     public ProcessService(RingProgressIndicator ringProgressIndicator, MainWindowController mainWindowController) {
         this.ringProgressIndicator = ringProgressIndicator;
@@ -30,17 +29,18 @@ public class ProcessService{
         this.ipModuleService = new IpModuleService();
         this.itemMasterService = new ItemMasterService();
         this.ncModuleService = new NcModuleService();
+        this.caModuleService = new CaModuleService();
     }
 
     public void startProcess(){
         (new SwingWorker() {
-
             @Override
             protected Object doInBackground() throws Exception {
                 processPartNumbers(this);
                 String res = "Process Finished";
                 return res;
             }
+
             @Override
             protected void process(List chunks) {
                 int i = (int) chunks.get(chunks.size() - 1);
@@ -51,7 +51,6 @@ public class ProcessService{
             protected void done() {
                 mainWindowController.processFinished();
             }
-
         }).execute();
     }
 
@@ -60,13 +59,14 @@ public class ProcessService{
         if(!isEmpty(Settings.directory)){
             itemMasters =  itemMasterService.loadPartNumbers(Settings.directory);
         }
+
         for (int i = 0; i < itemMasters.size(); i++) {
             String partNumber = itemMasters.get(i).getPartNumber();
             String businessUnit = itemMasters.get(i).getBusinessUnit();
             processPartNumberByModule(partNumber, businessUnit, "RI");
             processPartNumberByModule(partNumber, businessUnit, "IP");
             processPartNumberByModule(partNumber, businessUnit, "NC");
-            //TODO: will add the other modules in here.
+            processPartNumberByModule(partNumber, businessUnit, "CA");
             swingWorker.publish(i);
         }
     }
@@ -86,6 +86,10 @@ public class ProcessService{
             case "NC":
                 Settings.currentProcessedModule = "NC";
                 success = ncModuleService.deleteFromNcTables(partNumber, businessUnit);
+                break;
+            case "CA":
+                Settings.currentProcessedModule = "CA";
+                success = caModuleService.deleteFromCaTables(partNumber, businessUnit);
                 break;
             default:
                 break;

@@ -396,4 +396,58 @@ public class CleanDbRepository {
             return false;
         }
     }
+
+    /*
+     * Parameters:
+     *   processTableName - This is the main process table for each module.
+     *   processTablePkFieldName - This is the field name used for the main process table pk.
+     *   processTablePartNumberField - This is the field name used for part number process.
+     *   currentTableName - The name of the table that is currently being processed.
+     *   currentTablePkFieldName - This is the field name used for the current table pk.
+     *   moduleName - This is the module name used for process.
+     *   currentTablePkFieldName - This is the field name used for the current table field for main process table pk.
+     *   partNumber - This is the part number read in from the part number file.
+     *   businessUnit - This is the business unit that is currently being processed.
+     *
+     *Return Value: The method returns true on successful completion. Any errors cause false to be returned.
+     *
+     */
+    public boolean deleteTableDataByPkModuleAndBU(String processTableName, String processTablePkFieldName,
+        String processTablePartNumberField, String currentTableName, String currentTablePkFieldName,
+        String currentModuleFieldName, String moduleName,  String partNumber, String businessUnit) throws Exception {
+
+        Log.appendLog("Processing Table: " + currentTableName + " of Module: " + Settings.currentProcessedModule);
+        Connection connection = databaseConnection.makeConnection(connectionSettings);
+
+        String sqlQuery = "delete from :currentTableName \n" +
+                "   where :currentModuleFieldName= :moduleName \n" +
+                "   and business_unit = :businessUnit \n" +
+                "   and :currentTablePkFieldName in \n" +
+                "   (select :processTablePkFieldName from :processTableName \n" +
+                "        where business_unit = :businessUnit) \n" +
+                "   and :processTablePartNumberField = :partNumber \n";
+        sqlQuery = sqlQuery.replaceAll(":currentTableName", currentTableName);
+        sqlQuery = sqlQuery.replaceAll(":currentModuleFieldName", currentModuleFieldName);
+        sqlQuery = sqlQuery.replaceAll(":moduleName", moduleName);
+        sqlQuery = sqlQuery.replaceAll(":currentTablePkFieldName", currentTablePkFieldName);
+        sqlQuery = sqlQuery.replaceAll(":processTablePkFieldName", processTablePkFieldName);
+        sqlQuery = sqlQuery.replaceAll(":processTableName", processTableName);
+        sqlQuery = sqlQuery.replaceAll(":processTablePartNumberField", processTablePartNumberField);
+        sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
+        sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
+        Log.appendSqlLog(sqlQuery);
+        try {
+            Statement statement = connection.createStatement();
+            statement.execute(sqlQuery);
+            Log.appendLog("Processing Table: " + currentTableName + " Completed.");
+            connection.close();
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            Log.appendLog(e.getMessage(), e);
+            Log.appendLog("Processing Table: " + currentTableName + " Failed.");
+            connection.close();
+            return false;
+        }
+    }
 }
