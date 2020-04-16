@@ -1,6 +1,9 @@
-// LINT_TAG 67266355127AA886B144517335E78C1BE452A86DBF25036A1F78DD6FE035F02
 package com.tiptech.cleandbtool.utils;
 
+
+import com.tiptech.cleandbtool.controllers.MainWindowController;
+import com.tiptech.cleandbtool.entities.enums.Settings;
+import org.apache.commons.lang3.exception.ExceptionUtils;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -8,10 +11,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-
-import com.tiptech.cleandbtool.controllers.MainWindowController;
-import com.tiptech.cleandbtool.entities.enums.Settings;
-import org.apache.commons.lang3.exception.ExceptionUtils;
 
 public class Log {
     private static SimpleDateFormat dateFormatter = new SimpleDateFormat("dd-MM-yyyy");

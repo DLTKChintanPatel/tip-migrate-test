@@ -2,6 +2,7 @@ package com.tiptech.cleandbtool.services;
 
 import com.tiptech.cleandbtool.controllers.MainWindowController;
 import com.tiptech.cleandbtool.dto.ItemMaster;
+import com.tiptech.cleandbtool.entities.enums.Enums.MODULE;
 import com.tiptech.cleandbtool.entities.enums.Settings;
 import com.tiptech.cleandbtool.utils.SwingWorker;
 import com.tiptech.cleandbtool.views.uielements.RingProgressIndicator;
@@ -56,6 +57,7 @@ public class ProcessService{
 
     private void processPartNumbers(SwingWorker swingWorker) {
         List<ItemMaster> itemMasters = new ArrayList<>();
+
         if(!isEmpty(Settings.directory)){
             itemMasters =  itemMasterService.loadPartNumbers(Settings.directory);
         }
@@ -63,40 +65,38 @@ public class ProcessService{
         for (int i = 0; i < itemMasters.size(); i++) {
             String partNumber = itemMasters.get(i).getPartNumber();
             String businessUnit = itemMasters.get(i).getBusinessUnit();
-            processPartNumberByModule(partNumber, businessUnit, "RI");
-            processPartNumberByModule(partNumber, businessUnit, "IP");
-            processPartNumberByModule(partNumber, businessUnit, "NC");
-            processPartNumberByModule(partNumber, businessUnit, "CA");
+            processPartNumberByModule(partNumber, businessUnit, MODULE.RI);
+            processPartNumberByModule(partNumber, businessUnit, MODULE.IP);
+            processPartNumberByModule(partNumber, businessUnit, MODULE.NC);
+            processPartNumberByModule(partNumber, businessUnit, MODULE.CA);
             swingWorker.publish(i);
         }
     }
 
-    private boolean processPartNumberByModule(String partNumber, String businessUnit, String moduleName) {
-        mainWindowController.updateBeforeProcess(partNumber, businessUnit, moduleName);
+    private boolean processPartNumberByModule(String partNumber, String businessUnit, MODULE moduleName) {
+        mainWindowController.updateBeforeProcess(partNumber, businessUnit, moduleName.getValue());
+        Settings.currentProcessedModule = moduleName.getValue();
         boolean success = false;
+
         switch (moduleName) {
-            case "RI":
-                Settings.currentProcessedModule = "RI";
+            case RI:
                 success = riModuleService.deleteFromRiTables(partNumber, businessUnit);
                 break;
-            case "IP":
-                Settings.currentProcessedModule = "IP";
+            case IP:
                 success = ipModuleService.deleteFromIpTables(partNumber, businessUnit);
                 break;
-            case "NC":
-                Settings.currentProcessedModule = "NC";
+            case NC:
                 success = ncModuleService.deleteFromNcTables(partNumber, businessUnit);
                 break;
-            case "CA":
-                Settings.currentProcessedModule = "CA";
+            case CA:
                 success = caModuleService.deleteFromCaTables(partNumber, businessUnit);
                 break;
             default:
                 break;
-
         }
+
         boolean finalSuccess = success;
-        mainWindowController.updateAfterProcess(finalSuccess, moduleName);
+        mainWindowController.updateAfterProcess(finalSuccess, moduleName.getValue());
         return success;
     }
 }

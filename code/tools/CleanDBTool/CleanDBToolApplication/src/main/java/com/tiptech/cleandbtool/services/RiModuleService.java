@@ -1,6 +1,5 @@
 package com.tiptech.cleandbtool.services;
 
-import com.tiptech.cleandbtool.controllers.MainWindowController;
 import com.tiptech.cleandbtool.repositories.CleanDbRepository;
 import com.tiptech.cleandbtool.utils.Log;
 

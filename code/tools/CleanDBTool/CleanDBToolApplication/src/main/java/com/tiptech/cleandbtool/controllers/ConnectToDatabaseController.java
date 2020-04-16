@@ -1,12 +1,7 @@
-// LINT_TAG 99BE48779054A1B5C739F019BF1EEBD0117FD995F7C5CCDF4C1F5D26ECF0191A
 package com.tiptech.cleandbtool.controllers;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXComboBox;
-
-import java.net.URL;
-import java.util.ResourceBundle;
-
 import com.jfoenix.controls.JFXPasswordField;
 import com.jfoenix.controls.JFXTextArea;
 import com.jfoenix.controls.JFXTextField;
@@ -19,6 +14,9 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
+
+import java.net.URL;
+import java.util.ResourceBundle;
 
 import static java.util.Objects.isNull;
 

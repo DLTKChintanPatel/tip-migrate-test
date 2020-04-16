@@ -1,4 +1,3 @@
-// LINT_TAG F06DF144D4C4DAF59339CF4E649A197F88B1AF65E57442755E5EC0CEB56D1365
 package com.tiptech.cleandbtool.controllers;
 
 import com.jfoenix.controls.JFXButton;

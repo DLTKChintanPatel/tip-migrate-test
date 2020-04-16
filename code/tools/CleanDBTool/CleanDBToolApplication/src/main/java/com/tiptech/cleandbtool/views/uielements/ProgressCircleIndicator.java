@@ -1,17 +1,20 @@
-// LINT_TAG A8108CFA5E206D31D2D4CFBE2806CFDED4050BAA9904A81FB6881AE40E393321
 package com.tiptech.cleandbtool.views.uielements;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyIntegerProperty;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
-import javafx.css.*;
+import javafx.css.CssMetaData;
+import javafx.css.StyleConverter;
+import javafx.css.Styleable;
+import javafx.css.StyleableDoubleProperty;
+import javafx.css.StyleableProperty;
 import javafx.scene.control.Control;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 
 abstract class ProgressCircleIndicator extends Control {
@@ -68,13 +71,6 @@ abstract class ProgressCircleIndicator extends Control {
     public ReadOnlyBooleanProperty indeterminateProperty() {
         return indeterminate.getReadOnlyProperty();
     }
-
-//    private int defaultToHundred(int value) {
-//        if (value > 100) {
-//            return 100;
-//        }
-//        return value;
-//    }
 
     public final void setInnerCircleRadius(int value) {
         innerCircleRadiusProperty().set(value);

@@ -1,14 +1,17 @@
-// LINT_TAG 830C4A1143E99F9151EEC9A6A95E15DEAF0B7D85D2CFC8D43BB1AA67F857428E
 package com.tiptech.cleandbtool.views.uielements;
+
+import javafx.beans.property.DoubleProperty;
+import javafx.css.CssMetaData;
+import javafx.css.StyleConverter;
+import javafx.css.Styleable;
+import javafx.css.StyleableDoubleProperty;
+import javafx.css.StyleableProperty;
+import javafx.scene.control.Control;
+import javafx.scene.control.Skin;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
-import javafx.beans.property.DoubleProperty;
-import javafx.css.*;
-import javafx.scene.control.Control;
-import javafx.scene.control.Skin;
 
 
 public class RingProgressIndicator extends ProgressCircleIndicator {
