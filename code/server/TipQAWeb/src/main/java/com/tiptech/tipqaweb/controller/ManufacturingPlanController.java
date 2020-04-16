@@ -1,4 +1,4 @@
-// LINT_TAG 30258DE699D176A7780F44866F805788041AF4AFEF34A9205D00660DAEA81189
+// LINT_TAG D9872ED0FA2D16C176A29FC6D1411182D1948CE5332A81EB0A844792F21654DA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -16,6 +16,7 @@ import com.tiptech.tipqaservices.dto.CancelChangeEventRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.CopyRouteStepsToWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateUpdatePlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
@@ -49,6 +50,7 @@ import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
@@ -697,6 +699,20 @@ public class ManufacturingPlanController {
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
 
+        }
+        return response;
+    }
+
+    @RequestMapping(value ="gd/copyRouteStepsToWorkOrder", method = RequestMethod.PUT)
+    public SaveWorkOrderResponseDTO copyRouteStepsToWorkOrder(@RequestBody CopyRouteStepsToWorkOrderRequestDTO request){
+        SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = manufacturingPlanService.copyRouteStepsToWorkOrder(request);
+            }
+        } catch (Throwable e) {
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
         }
         return response;
     }
