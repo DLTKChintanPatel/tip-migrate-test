@@ -1,4 +1,4 @@
-// LINT_TAG E941CFC6470394D60E07EA4DDB0BACEED359BFC691491D948DBB9D61841C1BAF
+// LINT_TAG BDF0E4F6F2A2A984D36DB9AAD4E0F9789BD791C1AA454330F479DD0639241B5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,7 +78,7 @@ public class PopupMigrationDAO {
         Predicate or = builder.or(pred1, pred2, pred3, pred4);
         predicates.add(or);
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        criteria.orderBy(builder.asc(root.get("ncTypePk")), builder.asc(root.get("typeRev")));
+        criteria.orderBy(builder.asc(root.get("caTypePk")), builder.asc(root.get("typeRev")));
         List<CaTypeHist> popuosByBusinessUnit = session.createQuery(criteria).getResultList();
         return popuosByBusinessUnit;
     }
