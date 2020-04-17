@@ -1,4 +1,4 @@
-// LINT_TAG E7BFF7BEA7B668B4E3858ED8AC3CBD5E92527E44CBD7480C73B5A26DE1D695C0
+// LINT_TAG 94EA320B7C77AF80647FB456AEEBBC1A20695DC781B7550E01AB1962B8C7BC56
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1804,6 +1804,14 @@ class AppController extends ComponentController {
                                         "parentName": "app.workinstruction",
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822 ? this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType : "N"
                                     },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SFEfrmWorkOrderPriority822'),
+                                        "name":       lang.WORK_ORDER_PRIORITY,
+                                        "url":        "app.masterdata.mdworkorder.woquery",
+                                        "parentName": "app.masterdata.mdworkorder",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmWorkOrderPriority822 ? this.userData.menuAccessMap.SFEfrmWorkOrderPriority822.accessType : "N",
+                                        "module":     "sfeWoPriority"
+                                    }
                                 ]
                             }
                         ]

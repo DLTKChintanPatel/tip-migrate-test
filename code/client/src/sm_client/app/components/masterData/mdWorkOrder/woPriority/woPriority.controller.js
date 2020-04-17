@@ -1,4 +1,4 @@
-// LINT_TAG 98C3047815B82572D62DB4EE86188B45F43DDB55434FCF478AF467A2A0E3E53A
+// LINT_TAG F4E2A2171B8F76A48D28FC8ABA4D9F1496EAACBD9AA3FD6D533329AAEC246BB1
 'use strict';
 import MasterDataController from '../../masterData.controller';
 
@@ -146,6 +146,13 @@ class WoPriorityController extends  MasterDataController {
                     this.domain.currentGridResults[this.domain.currentWoRecordIndex].priority = null;
                 }
             });
+    }
+
+    isEditable() {
+        if (this.domain.fromSfeWoPriorty) {
+            return this.domain.isReadOnlyFromSfeWoPriority;
+        }
+        return this.domain.screenIsViewOnly;
     }
 }
 

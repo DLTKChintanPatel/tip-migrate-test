@@ -1,4 +1,4 @@
-// LINT_TAG 9B770A56C919F833F2E333EA2FE38601AC3B856FEC52A2F18AD46FF1F4E96AE2
+// LINT_TAG 332A329AC7ADA992F5668892653FEFE4F396CFA8D6BE728598D1EC786575B2F2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8659,6 +8659,10 @@ class DataService {
 
     getModelNumberInfo(params) {
         return this.doPut('find/getModelNumberInfo', params);
+    }
+
+    massUpdateWorkOrderSfePriority(params) {
+        return this.doPut('wo/massUpdateSaveSfePriority', params);
     }
 
     static factory($q, $http, restService) {
