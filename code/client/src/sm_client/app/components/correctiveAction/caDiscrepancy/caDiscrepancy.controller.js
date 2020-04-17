@@ -1,4 +1,4 @@
-// LINT_TAG BC4197335767CEC7EDF804E26DE1B19E28B812931240ECFACA5B64CB51A493FA
+// LINT_TAG D196D3968D84E5A3B9A32355A26C4BB0F6B27BA8F99A5DCB09388BEBF6E074E2
 
 'use strict';
 import $log from 'hlog';
@@ -1780,7 +1780,6 @@ class caDiscrepancyController extends CorrectiveActionController {
                         }
                     }
                 } else {
-                    this.defaultUiFields();
                     $log.info("using default UI Layout for screen:" + params.screenName + " type:" + caType);
                     if (result && result.message) {
                         $log.warn("Error from server on uiLoad: ", result.message);

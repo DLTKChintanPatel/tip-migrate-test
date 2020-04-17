@@ -1,4 +1,4 @@
-// LINT_TAG 176EFD5858AED7F61FA48CE6D20FF6A5FF89E9875E5E0E318757566C6678BE1C
+// LINT_TAG C9535B562DC3163471E37DB7A83A4658754E7F7BE37AB310D646CECE826FFF88
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2073,7 +2073,6 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.cascope.$apply();
                     });
                 } else {
-                    this.defaultUiFields();
                     $log.info("using default UI Layout for screen:" + params.screenName + " type:" + caType);
                     if (result && result.message) {
                         $log.warn("Error from server on uiLoad: ", result.message);

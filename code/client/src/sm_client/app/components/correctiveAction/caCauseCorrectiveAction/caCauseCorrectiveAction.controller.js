@@ -1,4 +1,4 @@
-// LINT_TAG E58E4CB9117FAF029F002EB067B642994B661D88ED8313965AC4D5C14144BCA2
+// LINT_TAG B713641B71604AB3AC57E81C0CFA9B4744D033897C9DC489CE4C31BB9F47ECCE
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1736,7 +1736,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                         }
                     }
                 } else {
-                    this.defaultUiFields();
                     $log.info("using default UI Layout for screen:" + params.screenName + " type:" + caType);
                     if (result && result.message) {
                         $log.warn("Error from server on uiLoad: ", result.message);

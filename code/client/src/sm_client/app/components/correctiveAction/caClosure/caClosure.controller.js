@@ -1,4 +1,4 @@
-// LINT_TAG 718C525CBA5DFFEE5649435F3D3D3945C28B0260F02B552616B39E14175989C8
+// LINT_TAG FCD0F3F25A653091AC70C03D59C168D63A4DE0B5DCFC574AAFFFFE994576635B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -704,7 +704,6 @@ class CaClosureController extends CorrectiveActionController {
                         }
                     }
                 } else {
-                    this.defaultUiFields();
                     let caTypeLocal = this.caType && this.caType.type ? this.caType.type : "";
                     $log.info("using default UI Layout for screen:" + params.screenName + " type:" + caTypeLocal);
                     if (result && result.message) {
