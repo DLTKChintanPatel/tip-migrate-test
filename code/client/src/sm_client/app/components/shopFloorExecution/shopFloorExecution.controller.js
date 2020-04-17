@@ -13,7 +13,7 @@ import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFind
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 import ComponentController from '../components.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, gridRefresh, initGridStateStoring } from '../grid/grid.controller';
-import { hideFirstPane, showFirstPane } from '../splitter/splitter';
+import { hideFirstPane, showFirstPane, importingSplitterPosition, saveSplitterPosition } from '../splitter/splitter';
 import { openStandaloneSpcPastResultsDetails } from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
 
 class ShopFloorExecutionController extends ComponentController {
@@ -186,6 +186,10 @@ class ShopFloorExecutionController extends ComponentController {
             self.startOperationIfNotStarted();
         });
 
+        $scope.$on('$viewContentLoaded', function() {
+            importingSplitterPosition("ShopFloorSplitter");
+        });
+
         this.allowQEFind = true;
 
         this.getSessionVars();
@@ -213,6 +217,7 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element('#pageContent').removeClass("no-margin");
                 if (!self.$state.current.name.includes("app.shopfloorexecution.sfelist") && !self.$state.current.name.includes("app.shopfloorexecution.sfeoperations")) {
                     showFirstPane("ShopFloorSplitter");
+                    saveSplitterPosition('ShopFloorSplitter');
                 }
             }
         });
@@ -2899,12 +2904,14 @@ class ShopFloorExecutionController extends ComponentController {
             dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
             dataGrid.refresh();
         }
+        saveSplitterPosition('ShopFloorSplitter');
     }
 
     hideSideBar() {
         hideFirstPane('ShopFloorSplitter');
         document.getElementById("operationQuickView").style.width = "0px";
         document.getElementById("shopFloorUi").style.marginLeft = "0px";
+        saveSplitterPosition('ShopFloorSplitter');
     }
 
     OperationQuickGetGridConfig() {

@@ -1,4 +1,4 @@
-// LINT_TAG 672C626033E49B4E319435018D0512516089D35710315727E40E2C5148EDB2DB
+// LINT_TAG 3A2F7318E15ED35404227044432ACBDAC37275217BB4D38357DDA9FEC57E9843
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -753,8 +753,8 @@ class WorkInstructionController extends ComponentController {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.opGridData = data.opSteps;
-                let dataGrid = getGridInstance(this.opGridContainer);
-                dataGrid.selectAll();
+                // let dataGrid = getGridInstance(this.opGridContainer);
+                // dataGrid.selectAll();
             }
         } );
     }
@@ -767,9 +767,15 @@ class WorkInstructionController extends ComponentController {
         //     });
         //     return;
         // }
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
+        let dataGrid = getGridInstance(this.opGridContainer);
+        let rows = dataGrid.getSelectedRowsData();
+        if (rows && rows.length > 0) {
+            let form = this.constructDownloadForm();
+            form.submit();
+            document.body.removeChild( form );
+        } else {
+            this.messageDialogBoxService.show("MUST_SELECT_A_ROW", this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
         return;
     }
 
@@ -816,20 +822,19 @@ class WorkInstructionController extends ComponentController {
         params.project = this.domain.workInstructions.selectedWo.project ? this.domain.workInstructions.selectedWo.project : "";
         params.jobdate = this.domain.workInstructions.selectedWo.jobdate ? this.domain.workInstructions.selectedWo.jobdate : "";
         params.workCenter = this.domain.workInstructions.selectedWo.workCenter ? this.domain.workInstructions.selectedWo.workCenter : "";
-        params.serialNmber = "";
+        params.serialNums = [];
         params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
         params.woRoutingTemplate = this.domain.workInstructions.selectedWo.woRoutingTemplate ? this.domain.workInstructions.selectedWo.woRoutingTemplate : "";
         params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
         params.changeEventNum = this.domain.workInstructions.selectedWo.changeEventNum;
+        params.allStepCount = this.opGridData.length;
         return params;
     }
 
     getSelectedWorkOrderSteps() {
-        let workOrderStepsString = "";
-        var i;
-        for (i = 0; i < this.travelerReportSelectedSteps.length; i++) {
-            workOrderStepsString += this.travelerReportSelectedSteps[i].stepOrder + " ";
-        }
+        let dataGrid = getGridInstance(this.opGridContainer);
+        let rows = dataGrid.getSelectedRowsData();
+        let workOrderStepsString = JSON.stringify(rows);
         return workOrderStepsString;
     }
 
