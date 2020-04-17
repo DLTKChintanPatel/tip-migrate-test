@@ -1,4 +1,4 @@
-// LINT_TAG 7A2BB36758DE1AC9C38ECC8E5949FF85D0D78C44F0700C598B80F6BCDB673D84
+// LINT_TAG 2F3DE328FF66CB4A31E2E9608E4BC2CBCF67DA80848548D37A958182663559CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1011,8 +1011,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 curHeader[1] = routeCode;
                                 curHeader[2] = workOrder;
 
-                                /*GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), workOrder);
-                                boolean workOrderExists = gWorkOrder.getGWorkOrdersPk() > 0L;
+                                GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), workOrder);
+                                /*boolean workOrderExists = gWorkOrder.getGWorkOrdersPk() > 0L;
                                 if (!workOrderExists) {
                                     *//*StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(agentInfo.getBusinessUnit(), workOrder, "A");
                                     if (isNull(stgWorkOrder)) {
@@ -1021,14 +1021,17 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                     //Confuses me. There is always an extra loop.... What will happen to gWorkOrder when this continues.
                                     currentDate = null;
                                     continue;
-                                }
+                                }*/
                                 //only process WO Routing with a matching WO alternate routing designator if not null
                                 if (!isNull(gWorkOrder) 
                                         && !StringHelper.isNullorEmpty(gWorkOrder.getAlternate()) 
                                         && !gWorkOrder.getAlternate().equals(alternateRoutingDesignator)) {
-                                    currentDate = null;
+                                    //currentDate = null;
+                                    if (hostRecordDate.after(currentDate)) {
+                                        currentDate = hostRecordDate;
+                                    }
                                     continue;
-                                }*/
+                                }
                                 
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Routing record: " + queryResult[3].toString(), logs);
 
