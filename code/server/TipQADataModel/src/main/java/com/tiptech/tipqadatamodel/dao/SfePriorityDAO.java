@@ -1,4 +1,4 @@
-// LINT_TAG CD4BBE590A3C51E13974DE419AD8880956FB6F561171543F0671BF732757AD07
+// LINT_TAG 653669846113571F723EFF34510E48BD5DD05509C36B6DAB002CFEE3E18E6B18
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SfePriority;
@@ -98,5 +98,12 @@ public class SfePriorityDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("workOrder"), workOrder));
         criteria.where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         session.createQuery(criteria).executeUpdate();
+    }
+
+    public List<SfePriority> getWorkOrderSFEPriorityList(List<String> workOrderList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "workOrder", workOrderList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(SfePriority.class, conditions);
     }
 }

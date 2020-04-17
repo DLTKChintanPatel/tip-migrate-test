@@ -1,4 +1,4 @@
-// LINT_TAG F3FB7A5915F4B2DE6C53964234A0A0D39F32ADADAEAEFDA04FF7754724A8DAB6
+// LINT_TAG D5B5C223B9AAF96AC9172F491779FC7A82CDDCC7966B2767D70032CCD36256ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.SfePriority;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
@@ -99,6 +100,8 @@ import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfeWorkOrderPriorityListResponseDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateOrSaveSfePriorityRequsetDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateOrSaveSfePriorityResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -561,6 +564,57 @@ public class WorkOrderService {
         return response;
     }
 
+    public MassUpdateOrSaveSfePriorityResponseDTO massUpdateSaveSfePriority(MassUpdateOrSaveSfePriorityRequsetDTO request) throws Exception {
+        MassUpdateOrSaveSfePriorityResponseDTO response = new MassUpdateOrSaveSfePriorityResponseDTO();
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        if(!request.isIsDelete()) {
+            massUpdateOrSaveWorkOrderPriority(request.getWorkOrderList(), request.getPriority(), businessUnitList);
+            response.setSfePriorityList(sfePriorityDAO.getWorkOrderSFEPriorityList(request.getWorkOrderList(), businessUnitList));
+        } else {
+            List<SfePriority> sfePriorityList = sfePriorityDAO.getWorkOrderSFEPriorityList(request.getWorkOrderList(), businessUnitList);
+            if(sfePriorityList.size() > 0) {
+                sfePriorityDAO.deleteObjects(sfePriorityList);
+            }
+        }
+        return response;
+    }
+
+    public boolean massUpdateOrSaveWorkOrderPriority(List<String> workOrderList,
+                                                     String priority,
+                                                     List<String> businessUnitList) throws SQLException {
+
+        List<SfePriority> sfePriorityListToSave = new ArrayList<>();
+        Date now = dateUtils.getCurrentDBDate();
+        boolean result = true;
+        List<SfePriority> sfePriorityList = sfePriorityDAO.getWorkOrderSFEPriorityList(workOrderList, businessUnitList);
+        List<GWorkOrders> gWorkOrdersList = workOrderDAO.getWorkOrders(workOrderList, "A", businessUnitList);
+
+        for(GWorkOrders workOrder : gWorkOrdersList) {
+            SfePriority sfePriority = sfePriorityList.stream().filter(item -> item.getWorkOrder().equals(workOrder.getWorkOrder())
+                    && item.getBusinessUnit().equals(workOrder.getBusinessUnit()))
+                    .findFirst().orElse(null);
+            if (sfePriority == null) {
+                sfePriority = new SfePriority();
+                sfePriority.setBusinessUnit(workOrder.getBusinessUnit());
+                sfePriority.setAddedBy(userInfo.getLoginId());
+                sfePriority.setDateAdded(now);
+                sfePriority.setWorkOrder(workOrder.getWorkOrder());
+                ZNextId prioritySn = sfePriorityDAO.getNext("SFE_PRIORITY", workOrder.getBusinessUnit(), "PRIORITY_SN");
+                sfePriority.setPrioritySn(prioritySn.getNextId());
+            }
+            if ((sfePriority.getPriority() == null
+                    || !priority.equals(sfePriority.getPriority()))) {
+                sfePriority.setPriority(priority);
+                sfePriority.setWhoModified(userInfo.getLoginId());
+                sfePriority.setDateModified(now);
+                sfePriorityListToSave.add(sfePriority);
+            }
+        }
+        if(sfePriorityListToSave.size() > 0) {
+            result = sfePriorityDAO.saveOrUpdateObjects(sfePriorityListToSave);
+        }
+        return result;
+    }
     
     public GetSfeWorkOrderPriorityListResponseDTO getSfeWorkOrderPriorityList(BaseRequestDTO req) {
         GetSfeWorkOrderPriorityListResponseDTO response  = new GetSfeWorkOrderPriorityListResponseDTO();

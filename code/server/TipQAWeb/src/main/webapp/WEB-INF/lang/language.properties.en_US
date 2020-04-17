@@ -9857,3 +9857,6 @@ ALL_PLANS_AND_REVISIONS = All Plans and Revisions
 SELECT_COPY_OP_STEP_REL_TO_WO = Would you like to select and copy Operation Step Relation Records onto the current work order?
 STEP_EXIST_WORK_ORDER_COPY_OVER = One or more selected Step Orders already exists in the Work order. If you continue any matching Step Order will be copied over.  Do you wish to continue?
 MUST_SELECT_A_ROW = You must select at least one row.
+UPDATE_SFE_WORK_ORDER_PRIORITY = Update SFE Work Order Priority
+PRIORITY_SEQUENCE = Priority Sequence
+PLEASE_MAKE_A_SELECTION_BEFORE_CONTINUING = Please make a selection before continuing
