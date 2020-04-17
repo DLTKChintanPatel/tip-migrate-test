@@ -1,4 +1,4 @@
-// LINT_TAG FE0A81B37001777431520977225EE8648EF43D56B2A5A9C19FC8640C53C0B055
+// LINT_TAG 5FC971DD51C268240396A2264E2880773ED8154F622CFDC17AC377AFA5F4F1E0
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -38,11 +38,15 @@ let woQuery = angular.module('woQuery', [
 
         $stateProvider
             .state('app.masterdata.mdworkorder.woquery', {
-                url: '/woquery',
-                template: '<woquery></woquery>'
+                "url":      '/woquery',
+                "template": '<woquery></woquery>',
+                "params":   {
+                    "accessType": null,
+                    "module":     null
+                }
             });
     })
-.directive('woquery', woQueryComponent)
-.factory('woQueryService', woQueryService.factory);
+    .directive('woquery', woQueryComponent)
+    .factory('woQueryService', woQueryService.factory);
 
 export default woQuery;
