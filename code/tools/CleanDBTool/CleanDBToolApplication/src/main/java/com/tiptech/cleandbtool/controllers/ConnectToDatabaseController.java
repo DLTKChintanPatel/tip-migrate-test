@@ -213,6 +213,7 @@ public class ConnectToDatabaseController{
         databaseNameField.setText("");
         userNameField.setText("");
         passwordField.setText("");
+        testConnectionStatusField.setText("");
     }
 
     @FXML
@@ -272,6 +273,7 @@ public class ConnectToDatabaseController{
             userNameField.setText(currentConnectionSettings.getUserName());
             passwordField.setText(currentConnectionSettings.getPassword());
             connectionUrlField.setText(currentConnectionSettings.getConnectionUrl());
+            testConnectionStatusField.setText("");
         }
     }
 
