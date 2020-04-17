@@ -9860,3 +9860,4 @@ MUST_SELECT_A_ROW = You must select at least one row.
 UPDATE_SFE_WORK_ORDER_PRIORITY = Update SFE Work Order Priority
 PRIORITY_SEQUENCE = Priority Sequence
 PLEASE_MAKE_A_SELECTION_BEFORE_CONTINUING = Please make a selection before continuing
+CRON_SCHEDULER = CRON Scheduler
