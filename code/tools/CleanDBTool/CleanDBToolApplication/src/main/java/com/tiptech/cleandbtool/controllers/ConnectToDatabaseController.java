@@ -56,7 +56,7 @@ public class ConnectToDatabaseController{
         this.scaleValue = Settings.scaleValue;
 
         mainPane = new Pane();
-        mainPane.setPrefSize(529.0*scaleValue, 562.0*scaleValue);
+        mainPane.setPrefSize(600.0*scaleValue, 562.0*scaleValue);
         mainPane.setStyle("-fx-background-color: WHITE");
 
         databaseTypeLabel = new Label();
@@ -95,27 +95,27 @@ public class ConnectToDatabaseController{
         passwordLabel.setText("Password");
 
         connectionUrlField = new TextField();
-        connectionUrlField.setLayoutX(172.0*scaleValue);
+        connectionUrlField.setLayoutX(212.0*scaleValue);
         connectionUrlField.setLayoutY(73.0*scaleValue);
         connectionUrlField.setPrefSize(308.0*scaleValue,25.0*scaleValue);
 
         databaseNameField = new TextField();
-        databaseNameField.setLayoutX(172.0*scaleValue);
+        databaseNameField.setLayoutX(212.0*scaleValue);
         databaseNameField.setLayoutY(105.0*scaleValue);
         databaseNameField.setPrefSize(308.0*scaleValue,25.0*scaleValue);
 
         userNameField = new TextField();
-        userNameField.setLayoutX(172.0*scaleValue);
+        userNameField.setLayoutX(212.0*scaleValue);
         userNameField.setLayoutY(137.0*scaleValue);
         userNameField.setPrefSize(308.0*scaleValue,25.0*scaleValue);
 
         passwordField = new PasswordField();
-        passwordField.setLayoutX(172.0*scaleValue);
+        passwordField.setLayoutX(212.0*scaleValue);
         passwordField.setLayoutY(172.0*scaleValue);
         passwordField.setPrefSize(308.0*scaleValue,25.0*scaleValue);
 
         databaseTypeComboBox = new ComboBox();
-        databaseTypeComboBox.setLayoutX(172.0*scaleValue);
+        databaseTypeComboBox.setLayoutX(212.0*scaleValue);
         databaseTypeComboBox.setLayoutY(39.0*scaleValue);
         databaseTypeComboBox.setPrefSize(308.0*scaleValue,25.0*scaleValue);
         databaseTypeComboBox.setOnAction(event -> databaseTypeChanged());
@@ -125,12 +125,12 @@ public class ConnectToDatabaseController{
         testConnectionButton.setLayoutX(32.0*scaleValue);
         testConnectionButton.setLayoutY(248.0*scaleValue);
         testConnectionButton.setText("Test Connection");
-        testConnectionButton.setPrefSize(119.0*scaleValue,40.0*scaleValue);
+        testConnectionButton.setPrefSize(140.0*scaleValue,40.0*scaleValue);
         testConnectionButton.setOnAction(event -> clickOnTestConnection());
 
         cancelButton = new Button();
         cancelButton.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;");
-        cancelButton.setLayoutX(273.0*scaleValue);
+        cancelButton.setLayoutX(309.0*scaleValue);
         cancelButton.setLayoutY(477.0*scaleValue);
         cancelButton.setText("Cancel");
         cancelButton.setPrefSize(84.0*scaleValue,40.0*scaleValue);
@@ -138,14 +138,14 @@ public class ConnectToDatabaseController{
 
         saveButton = new Button();
         saveButton.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;");
-        saveButton.setLayoutX(171.0*scaleValue);
+        saveButton.setLayoutX(206.0*scaleValue);
         saveButton.setLayoutY(477.0*scaleValue);
         saveButton.setText("Save");
         saveButton.setPrefSize(84.0*scaleValue,40.0*scaleValue);
         saveButton.setOnAction(event -> clickOnSaveButton());
 
         testConnectionStatusField = new TextArea();
-        testConnectionStatusField.setLayoutX(172.0*scaleValue);
+        testConnectionStatusField.setLayoutX(212.0*scaleValue);
         testConnectionStatusField.setLayoutY(248.0*scaleValue);
         testConnectionStatusField.setPrefSize(308.0*scaleValue,206.0*scaleValue);
         testConnectionStatusField.setEditable(false);
