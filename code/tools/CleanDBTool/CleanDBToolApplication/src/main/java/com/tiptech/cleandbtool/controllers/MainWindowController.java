@@ -175,6 +175,17 @@ public class MainWindowController{
     }
 
     public void startProcessClicked() {
+        if (isNull(connectToDatabaseService.checkConnection())) {
+            Stage stage = (Stage) fileChooser.getScene().getWindow();
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Connection Error");
+            alert.setHeaderText(null);
+            alert.setGraphic(null);
+            alert.initOwner(stage);
+            alert.setContentText("No Valid Database Connection Found.");
+            alert.show();
+            return;
+        }
         currentActionLabel.setDisable(false);
         currentAction.setDisable(false);
         detailedLogButton.setDisable(false);
