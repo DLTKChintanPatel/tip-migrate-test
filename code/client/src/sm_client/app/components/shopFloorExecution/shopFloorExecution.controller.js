@@ -1,4 +1,4 @@
-// LINT_TAG 7E4924689F0B87CA019F5364D369DA754F7A5814EEC8A039C51FF952E0822741
+// LINT_TAG 535406FAC2D238D7044C913B74672A11888C3CB6FC14DBCFCBE725E072D923C9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2686,6 +2686,9 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element('#pageContent').removeClass("no-margin");
             if (!this.$state.current.name.includes("app.shopfloorexecution.sfelist") && !this.$state.current.name.includes("app.shopfloorexecution.sfeoperations")) {
                 showFirstPane("ShopFloorSplitter");
+                setTimeout(function () {
+                    importingSplitterPosition("ShopFloorSplitter");
+                }, 300);
             }
         } else {
             angular.element("#stickySidebar").hide();
