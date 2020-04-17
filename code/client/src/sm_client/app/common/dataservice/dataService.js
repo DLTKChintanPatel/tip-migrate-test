@@ -1,4 +1,4 @@
-// LINT_TAG B45FA215464CE333BAEE4421E9326651B255C6CD2D5A95D4FB95120B612A87B2
+// LINT_TAG 9B770A56C919F833F2E333EA2FE38601AC3B856FEC52A2F18AD46FF1F4E96AE2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8655,6 +8655,10 @@ class DataService {
 
     copyRouteStepsToWorkOrder(params) {
         return this.doPut('gd/copyRouteStepsToWorkOrder', params);
+    }
+
+    getModelNumberInfo(params) {
+        return this.doPut('find/getModelNumberInfo', params);
     }
 
     static factory($q, $http, restService) {
