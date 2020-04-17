@@ -1,4 +1,4 @@
-// LINT_TAG DDDB5E8E27235A1053524D8B6B84B0C0FB1D72745DC06A7A62940AA5B6EF0118
+// LINT_TAG B862C2630CCC27E72DFADBC90689996C8EA74A746795EF6F61094371A4DC5805
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -6,6 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import lodash from 'lodash';
+import { openAssetFamilyFindForm } from "../../../common/assetFamilyFindForm/assetFamilyFindForm.controller";
+import { openAssetNumberFindForm } from "../../../common/assetNumberFindForm/assetNumberFindForm.controller";
 
 class SpecificInstructionDetailsController extends SpecificInstructionController {
     constructor ( specificInstructionDetailsService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService, $compile ) {
@@ -862,9 +864,70 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         openDataSegmentFindForm(this, true, findFormParams, this.$timeout, true);
     }
 
+    openAssetFamilyFindForm () {
+        angular.element( '#assetFamilyQuery' ).modal( 'show' );
+        openAssetFamilyFindForm(this);
+    }
+
+    openAssetNumberFindForm() {
+        angular.element( '#assetNumberQuery' ).modal( 'show' );
+        openAssetNumberFindForm(this);
+    }
+
+    assetNumberFindFormGridClickOK(rows) {
+        angular.element( '#assetNumberQuery' ).modal( 'hide' );
+        if (rows && rows.length > 0) {
+            this.segmentRecord.assetNumber = rows[0].toolNum;
+        }
+    }
+
+    setAssetInputLabel() {
+        if (this.segmentRecord.assetInputType == 'assetNumber') {
+            this.assetTypeLabel = this.vari[0].ASSET_NUMBER_TO_CAPTURE;
+        } else if (this.segmentRecord.assetInputType == 'assetFamily') {
+            this.assetTypeLabel = this.vari[0].ASSET_FAMILY_TO_CAPTURE;
+        } else {
+            this.assetTypeLabel = '';
+        }
+    }
+
+    assetPromptClickOk() {
+        let newElementToAdd = this.elementToAdd;
+        newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
+
+        if ( this.segmentRecord.assetNumber) {
+            let params = {
+                ...newElementToAdd,
+                "loginId":     this.userData.loginId,
+                "assetNumber": this.segmentRecord.assetNumber
+            };
+            this.dataService.createOrUpdateCustomElement(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#warningModal').modal('show');
+                } else {
+                    this.prepareElementToDisplay(newElementToAdd);
+                    this.createHtml(newElementToAdd);
+                }
+            });
+        }
+    }
+
     dataSegmentFindFormGridClickOK(row) {
         let self = this;
         let newElementToAdd = angular.copy( row[0] );
+        if (newElementToAdd.elementType === 'recordAsset') {
+            this.elementToAdd = row[0];
+            this.segmentRecord = JSON.parse(newElementToAdd.attributes);
+            if ((this.segmentRecord.assetInputType === "assetNumber" && !this.segmentRecord.assetNumber) ||
+                (this.segmentRecord.assetInputType === "assetFamily" && !this.segmentRecord.assetFamily)
+            ) {
+                this.setAssetInputLabel();
+                angular.element('#assetTypeDataSegmentModal').modal('show');
+                return;
+            }
+        }
         this.prepareElementToDisplay(newElementToAdd);
         self.createHtml(newElementToAdd);
     }
@@ -894,6 +957,16 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             for (var key in lData) {
                 elementToView[key] = lData[key];
             }
+        }
+
+        if (elementToView.elementType === 'recordAsset') {
+            let label = "";
+            if (elementToView.assetInputType === "assetNumber" ) {
+                label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('"%1%"', elementToView.assetNumber);
+            } else if (elementToView.assetInputType === 'assetFamily') {
+                label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('"%1%"', elementToView.assetFamily);
+            }
+            elementToView.label = label;
         }
     }
 
