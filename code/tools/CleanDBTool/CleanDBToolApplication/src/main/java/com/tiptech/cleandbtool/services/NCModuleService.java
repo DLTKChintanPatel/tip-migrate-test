@@ -4,7 +4,6 @@ import com.tiptech.cleandbtool.repositories.CleanDbRepository;
 import com.tiptech.cleandbtool.utils.Log;
 
 public class NCModuleService {
-
     CleanDbRepository cleanDbRepository;
 
     public NCModuleService() {
@@ -92,15 +91,11 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "ncline", "ncline_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "ncline", "attachment_grp", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("ncline", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNClienHist(String partNumber, String businessUnit) throws Exception {
@@ -108,15 +103,11 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_hist", "ncline_hist", "ncline_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "ncline_hist", "attachment_grp", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("ncline_hist", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNClineC(String partNumber, String businessUnit) throws Exception {
@@ -126,21 +117,13 @@ public class NCModuleService {
                     if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "ncline_c", "attach_grp_cause", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                         if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "ncline_c", "attach_grp_ca", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                             return cleanDbRepository.deleteTableData("ncline_c", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNClineCHist(String partNumber, String businessUnit) throws Exception {
@@ -150,21 +133,13 @@ public class NCModuleService {
                     if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "ncline_c_hist", "attach_grp_cause", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                         if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "ncline_c_hist", "attach_grp_ca", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                             return cleanDbRepository.deleteTableData("ncline_c_hist", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNClineCls(String partNumber, String businessUnit) throws Exception {
@@ -172,15 +147,11 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "ncline_cls", "close_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "ncline_cls", "attachment_grp", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("ncline_cls", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNClineClsHist(String partNumber, String businessUnit) throws Exception {
@@ -188,15 +159,11 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_hist", "ncline_cls_hist", "close_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "ncline_cls_hist", "attachment_grp", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("ncline_cls_hist", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNClineD(String partNumber, String businessUnit) throws Exception {
@@ -204,15 +171,11 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "ncline_d", "disp_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "ncline_d", "attachment_grp", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("ncline_d", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNClineDHist(String partNumber, String businessUnit) throws Exception {
@@ -220,51 +183,41 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_hist", "ncline_d_hist", "disp_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "ncline_d_hist", "attachment_grp", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("ncline_d_hist", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCAging(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_aging")) {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "nc_aging", "aging_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 return cleanDbRepository.deleteTableData("nc_aging", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCDisPopup(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_dis_popup")) {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "nc_dis_popup", "mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 return cleanDbRepository.deleteTableData("nc_dis_popup", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCDisPopupHist(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_dis_popup_hist")) {
             if (cleanDbRepository.deleteMemoText("nc_memo_hist", "nc_dis_popup_hist", "mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 return cleanDbRepository.deleteTableData("nc_dis_popup_hist", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCGenericPop6(String partNumber, String businessUnit) throws Exception {
@@ -272,15 +225,11 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "nc_generic_pop6", "charastic_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteMemoText("nc_memo_text", "nc_generic_pop6", "extent_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("nc_generic_pop6", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCConclusionPopup(String partNumber, String businessUnit) throws Exception {
@@ -288,15 +237,11 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "nc_conclusion_popup", "comments_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "nc_conclusion_popup", "attachment_grp", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("nc_conclusion_popup", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCConclusionPopupHist(String partNumber, String businessUnit) throws Exception {
@@ -304,23 +249,19 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "nc_conclusion_popup_hist", "comments_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "nc_conclusion_popup_hist", "attachment_grp", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("nc_conclusion_popup_hist", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCConcessionPopup(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_concession_popup")) {
             return cleanDbRepository.deleteTableData("nc_concession_popup", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCDeviceHistoryPopup(String partNumber, String businessUnit) throws Exception {
@@ -328,15 +269,11 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "nc_device_history_popup", "comments_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "nc_device_history_popup", "attachment_grp", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("nc_device_history_popup", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCDeviceHistoryPopupHist(String partNumber, String businessUnit) throws Exception {
@@ -344,255 +281,251 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "nc_device_history_popup_hist", "comments_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "nc_device_history_popup_hist", "attachment_grp", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("nc_device_history_popup_hist", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCAppr(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_appr")) {
             return cleanDbRepository.deleteTableData("nc_appr", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCCaPopup(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_ca_popup")) {
             return cleanDbRepository.deleteTableData("nc_ca_popup", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCClsPopup(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_cls_popup")) {
             return cleanDbRepository.deleteTableData("nc_cls_popup", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCClsPopAppr(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_cls_pop_appr")) {
             return cleanDbRepository.deleteTableData("nc_cls_pop_appr", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCClsPopSerial(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_cls_pop_serial")) {
             return cleanDbRepository.deleteTableData("nc_cls_pop_serial", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCGenericPop1(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_generic_pop1")) {
             return cleanDbRepository.deleteTableData("nc_generic_pop1", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCGenericPop2(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_generic_pop2")) {
             return cleanDbRepository.deleteTableData("nc_generic_pop2", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCGenericPop3(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_generic_pop3")) {
             return cleanDbRepository.deleteTableData("nc_generic_pop3", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCGenericPop4(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_generic_pop4")) {
             return cleanDbRepository.deleteTableData("nc_generic_pop4", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCGenericPop5(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_generic_pop5")) {
             return cleanDbRepository.deleteTableData("nc_generic_pop5", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCGenericPop7(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_generic_pop7")) {
             return cleanDbRepository.deleteTableData("nc_generic_pop7", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCGenericPop8(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_generic_pop8")) {
             return cleanDbRepository.deleteTableData("nc_generic_pop8", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCGenericPop9(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_generic_pop9")) {
             return cleanDbRepository.deleteTableData("nc_generic_pop9", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCGenericPop10(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_generic_pop10")) {
             return cleanDbRepository.deleteTableData("nc_generic_pop10", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCGenericPop11(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_generic_pop11")) {
             return cleanDbRepository.deleteTableData("nc_generic_pop11", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCGenericPop12(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_generic_pop12")) {
             return cleanDbRepository.deleteTableData("nc_generic_pop12", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCGenericPop13(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_generic_pop13")) {
             return cleanDbRepository.deleteTableData("nc_generic_pop13", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCDetailPop9(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_detail_pop9")) {
             return cleanDbRepository.deleteTableData("nc_detail_pop9", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCDetailPop11(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_detail_pop11")) {
             return cleanDbRepository.deleteTableData("nc_detail_pop11", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCDetailPop12(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_detail_pop12")) {
             return cleanDbRepository.deleteTableData("nc_detail_pop12", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCDisPop8(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_dis_popup8")) {
             return cleanDbRepository.deleteTableData("nc_dis_popup8", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCIdentPopup(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_ident_popup")) {
             return cleanDbRepository.deleteTableData("nc_ident_popup", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCPdPopup(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_pd_popup")) {
             return cleanDbRepository.deleteTableData("nc_pd_popup", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCPopup(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_popup")) {
             return cleanDbRepository.deleteTableData("nc_popup", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCSerialCls(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_serial_cls")) {
             return cleanDbRepository.deleteTableData("nc_serial_cls", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCSerialCreate(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_serial_create")) {
             return cleanDbRepository.deleteTableData("nc_serial_create", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCSerialDisp(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_serial_disp")) {
             return cleanDbRepository.deleteTableData("nc_serial_disp", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCSerialMaster(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_serial_master")) {
             return cleanDbRepository.deleteTableData("nc_serial_master", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCUnitNumbers(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_unit_numbers")) {
             return cleanDbRepository.deleteTableData("nc_unit_numbers", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCSubscriptionRelation(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_subscription_relation")) {
             return cleanDbRepository.deleteTableData("nc_subscription_relation", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCCustomData(String partNumber, String businessUnit) throws Exception {
@@ -600,31 +533,27 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "nc_custom_data", "text_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "nc_custom_data", "attachment_grp", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("nc_custom_data", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCHoldRel(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_hold_rel")) {
             return cleanDbRepository.deleteTableData("nc_hold_rel", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCHoldRelHist(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nc_hold_rel_hist")) {
             return cleanDbRepository.deleteTableData("nc_hold_rel_hist", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCMrbPopUp(String partNumber, String businessUnit) throws Exception {
@@ -632,15 +561,11 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "NC_MRB_POPUP", "comments_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "NC_MRB_POPUP", "attachment_grp", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("NC_MRB_POPUP", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCCompFailAnalysisPopUp(String partNumber, String businessUnit) throws Exception {
@@ -652,27 +577,15 @@ public class NCModuleService {
                             if (cleanDbRepository.deleteMemoText("nc_memo_text", "NC_COMP_FAIL_ANALYSIS_POPUP", "COMMENT1_MTSN", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                                 if (cleanDbRepository.deleteMemoText("nc_memo_text", "NC_COMP_FAIL_ANALYSIS_POPUP", "COMMENT2_MTSN", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                                     return cleanDbRepository.deleteTableData("NC_COMP_FAIL_ANALYSIS_POPUP", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                                } else {
-                                    return false;
                                 }
-                            } else {
-                                return false;
                             }
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCFailureDataPopUp(String partNumber, String businessUnit) throws Exception {
@@ -682,21 +595,13 @@ public class NCModuleService {
                     if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "NC_FAILURE_DATA_POPUP", "FINDING_DESC_ATTACH_GRP", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                         if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "NC_FAILURE_DATA_POPUP", "FINAL_RESOLUTION_ATTACH_GRP", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                             return cleanDbRepository.deleteTableData("NC_FAILURE_DATA_POPUP", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCFailureLevelPopUp(String partNumber, String businessUnit) throws Exception {
@@ -708,27 +613,15 @@ public class NCModuleService {
                             if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "NC_FAILURE_LEVEL_POPUP", "COMP_LVL_ATTACHMENT_GRP", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "NC_FAILURE_LEVEL_POPUP", "ADD_ATTACHMENT_GRP", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                                     return cleanDbRepository.deleteTableData("NC_FAILURE_LEVEL_POPUP", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                                } else {
-                                    return false;
                                 }
-                            } else {
-                                return false;
                             }
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCFailureLevelPopUpHist(String partNumber, String businessUnit) throws Exception {
@@ -740,27 +633,15 @@ public class NCModuleService {
                             if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "NC_FAILURE_LEVEL_POPUP_HIST", "COMP_LVL_ATTACHMENT_GRP", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "NC_FAILURE_LEVEL_POPUP_HIST", "ADD_ATTACHMENT_GRP", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                                     return cleanDbRepository.deleteTableData("NC_FAILURE_LEVEL_POPUP_HIST", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                                } else {
-                                    return false;
                                 }
-                            } else {
-                                return false;
                             }
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNC5WhyPopUp(String partNumber, String businessUnit) throws Exception {
@@ -772,27 +653,15 @@ public class NCModuleService {
                             if (cleanDbRepository.deleteMemoText("nc_memo_text", "NC_5WHY_POPUP", "WHY_5_MTSN", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                                 if (cleanDbRepository.deleteMemoText("nc_memo_text", "NC_5WHY_POPUP", "ROOT_CAUSE_MTSN", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                                     return cleanDbRepository.deleteTableData("NC_5WHY_POPUP", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                                } else {
-                                    return false;
                                 }
-                            } else {
-                                return false;
                             }
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNC5WhyPopUpAudit(String partNumber, String businessUnit) throws Exception {
@@ -804,27 +673,15 @@ public class NCModuleService {
                             if (cleanDbRepository.deleteMemoText("nc_memo_text", "NC_5WHY_POPUP_AUDIT", "WHY_5_MTSN", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                                 if (cleanDbRepository.deleteMemoText("nc_memo_text", "NC_5WHY_POPUP_AUDIT", "ROOT_CAUSE_MTSN", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                                     return cleanDbRepository.deleteTableData("NC_5WHY_POPUP_AUDIT", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                                } else {
-                                    return false;
                                 }
-                            } else {
-                                return false;
                             }
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCTaskPlan(String partNumber, String businessUnit) throws Exception {
@@ -832,15 +689,11 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "nc_task_plan", "task_plan_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "nc_task_plan", "attach_grp_task_plan", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("nc_task_plan", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCTaskPlanHist(String partNumber, String businessUnit) throws Exception {
@@ -848,23 +701,19 @@ public class NCModuleService {
             if (cleanDbRepository.deleteMemoText("nc_memo_text", "nc_task_plan_hist", "task_plan_mtsn", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "nc_task_plan_hist", "attach_grp_task_plan", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("nc_task_plan_hist", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCCustInterfacePopup(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("NC_CUST_INTERFACE_POPUP")) {
             return cleanDbRepository.deleteTableData("NC_CUST_INTERFACE_POPUP", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCDispManager(String partNumber, String businessUnit) throws Exception {
@@ -874,21 +723,13 @@ public class NCModuleService {
                     if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "NC_DISP_MANAGER", "attachment_grp_action_needed", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                         if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "NC_DISP_MANAGER", "attachment_grp_action_taken", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                             return cleanDbRepository.deleteTableData("NC_DISP_MANAGER", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNCDispManagerHist(String partNumber, String businessUnit) throws Exception {
@@ -898,44 +739,36 @@ public class NCModuleService {
                     if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "NC_DISP_MANAGER_HIST", "attachment_grp_action_needed", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                         if (cleanDbRepository.deleteAttachCrit("nc_crit_attach", "nc_grp_to_attach", "NC_DISP_MANAGER_HIST", "attachment_grp_action_taken", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit)) {
                             return cleanDbRepository.deleteTableData("NC_DISP_MANAGER_HIST", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromGUiElementsRevision(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("G_UI_ELEMENTS_REVISIONS")) {
             return cleanDbRepository.deleteTableDataByPkModuleAndBU("NONCONFORM", "NCSN", "NC_PN", "G_UI_ELEMENTS_REVISIONS", "MODULE_SN", "MODULE_NAME", "NC", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNonconfromHist(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nonconform_hist")) {
             return cleanDbRepository.deleteTableData("nonconform_hist", "NCSN", "NONCONFORM", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromNonconfrom(String partNumber, String businessUnit) throws Exception {
         if(cleanDbRepository.tableExists("nonconform")) {
             return cleanDbRepository.deleteTableDataByPart("nonconform", "NC_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 }

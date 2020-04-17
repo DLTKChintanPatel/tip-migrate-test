@@ -4,7 +4,6 @@ import com.tiptech.cleandbtool.repositories.CleanDbRepository;
 import com.tiptech.cleandbtool.utils.Log;
 
 public class CAModuleService {
-
     CleanDbRepository cleanDbRepository;
 
     public CAModuleService() {
@@ -47,7 +46,8 @@ public class CAModuleService {
             success =  deleteFromCorrectHist(partNumber, businessUnit) && success;
             success =  deleteFromCorrect(partNumber, businessUnit) && success;
             return success;
-        } catch (Exception e) {
+            
+        }catch (Exception e) {
             e.printStackTrace();
             Log.appendLog(e.getMessage());
             return false;
@@ -63,27 +63,15 @@ public class CAModuleService {
                             if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "caline_ca_co", "attach_grp_ca", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "caline_ca_co", "attach_grp_pa", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                     return cleanDbRepository.deleteTableData("caline_ca_co", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                                } else {
-                                    return false;
                                 }
-                            } else {
-                                return false;
                             }
-                        }else {
-                            return false;
                         }
-                    }else {
-                        return false;
                     }
-                }else {
-                    return false;
                 }
-            }else {
-                return false;
             }
-        }else {
-            return false;
         }
+        
+        return false;
     }
 
     private boolean deleteFromCAlineCACoHist(String partNumber, String businessUnit) throws Exception {
@@ -95,27 +83,15 @@ public class CAModuleService {
                             if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "caline_ca_co_hist", "attach_grp_ca", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "caline_ca_co_hist", "attach_grp_pa", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                     return cleanDbRepository.deleteTableData("caline_ca_co_hist", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                                } else{
-                                    return false;
                                 }
-                            } else{
-                                return false;
                             }
-                        } else{
-                            return false;
                         }
-                    } else{
-                        return false;
                     }
-                } else{
-                    return false;
                 }
-            } else{
-                return false;
             }
-        } else{
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAlineCls(String partNumber, String businessUnit) throws Exception {
@@ -123,15 +99,11 @@ public class CAModuleService {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "caline_cls", "closure_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "caline_cls", "attachment_grp", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("caline_cls", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                } else{
-                    return false;
                 }
-            } else{
-                return false;
             }
-        } else{
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAlineClsHist(String partNumber, String businessUnit) throws Exception {
@@ -139,15 +111,11 @@ public class CAModuleService {
             if (cleanDbRepository.deleteMemoText("ca_memo_hist", "caline_cls_hist", "closure_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "caline_cls_hist", "attachment_grp", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("caline_cls_hist", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                } else{
-                    return false;
                 }
-            } else{
-                return false;
             }
-        } else{
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAlineD(String partNumber, String businessUnit) throws Exception {
@@ -159,27 +127,15 @@ public class CAModuleService {
                             if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "caline_d", "era_attachment_grp", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "caline_d", "contain_attachment_grp", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                     return cleanDbRepository.deleteTableData("caline_d", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                                } else{
-                                    return false;
                                 }
-                            } else{
-                                return false;
                             }
-                        } else{
-                            return false;
                         }
-                    } else{
-                        return false;
                     }
-                } else{
-                    return false;
                 }
-            } else{
-                return false;
             }
-        } else{
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAlineDHist(String partNumber, String businessUnit) throws Exception {
@@ -191,95 +147,81 @@ public class CAModuleService {
                             if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "caline_d_hist", "era_attachment_grp", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "caline_d_hist", "contain_attachment_grp", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                     return cleanDbRepository.deleteTableData("caline_d_hist", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                                } else{
-                                    return false;
                                 }
-                            } else{
-                                return false;
                             }
-                        } else{
-                            return false;
                         }
-                    } else{
-                        return false;
                     }
-                } else{
-                    return false;
                 }
-            } else{
-                return false;
             }
-        } else{
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAAging(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_aging")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "ca_aging", "aging_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 return cleanDbRepository.deleteTableData("ca_aging", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAAppr (String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_appr")) {
             return cleanDbRepository.deleteTableData("ca_appr", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAClsPopup (String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_cls_popup")) {
             return cleanDbRepository.deleteTableData("ca_cls_popup", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCALinkedDocuments (String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_linked_documents")) {
             return cleanDbRepository.deleteTableData("ca_linked_documents", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAPopupCA (String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_popup_ca")) {
             return cleanDbRepository.deleteTableData("ca_popup_ca", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAPopupCACodes (String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_popup_ca_codes")) {
             return cleanDbRepository.deleteTableData("ca_popup_ca_codes", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAGenericProp1 (String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_generic_pop1")) {
             return cleanDbRepository.deleteTableData("ca_generic_pop1", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAGenericProp2(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_generic_pop2")) {
             return cleanDbRepository.deleteTableData("ca_generic_pop2", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCABuyerGroup(String partNumber, String businessUnit) throws Exception {
@@ -287,23 +229,19 @@ public class CAModuleService {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "ca_buyer_popup", "BUYER_NOTES_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "ca_buyer_popup", "ATTACHMENT_GRP", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("ca_buyer_popup", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAConcessionPopup(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_concession_popup")) {
             return cleanDbRepository.deleteTableData("ca_concession_popup", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAConclustionPopup(String partNumber, String businessUnit) throws Exception {
@@ -311,15 +249,11 @@ public class CAModuleService {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "CA_CONCLUSION_POPUP", "COMMENTS_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "CA_CONCLUSION_POPUP", "ATTACHMENT_GRP", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("CA_CONCLUSION_POPUP", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAConclusionPopupHist(String partNumber, String businessUnit) throws Exception {
@@ -327,32 +261,28 @@ public class CAModuleService {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "CA_CONCLUSION_POPUP_HIST", "COMMENTS_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "CA_CONCLUSION_POPUP_HIST", "ATTACHMENT_GRP", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("CA_CONCLUSION_POPUP_HIST", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAEnvironmentPopup(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("CA_ENVIRONMENT_POPUP")) {
             return cleanDbRepository.deleteTableData("CA_ENVIRONMENT_POPUP", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
 
     private boolean deleteFromCAEnvironmentWitness(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("CA_ENVIRONMENT_WITNESS")) {
             return cleanDbRepository.deleteTableData("CA_ENVIRONMENT_WITNESS", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCA5WhyPopup(String partNumber, String businessUnit) throws Exception {
@@ -364,27 +294,15 @@ public class CAModuleService {
                             if (cleanDbRepository.deleteMemoText("ca_memo_text", "CA_5WHY_POPUP", "WHY_5_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                 if (cleanDbRepository.deleteMemoText("ca_memo_text", "CA_5WHY_POPUP", "ROOT_CAUSE_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                     return cleanDbRepository.deleteTableData("CA_5WHY_POPUP", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                                } else {
-                                    return false;
                                 }
-                            } else {
-                                return false;
                             }
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCA5WhyPopupAudit(String partNumber, String businessUnit) throws Exception {
@@ -396,63 +314,49 @@ public class CAModuleService {
                             if (cleanDbRepository.deleteMemoText("ca_memo_text", "CA_5WHY_POPUP_AUDIT", "WHY_5_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                 if (cleanDbRepository.deleteMemoText("ca_memo_text", "CA_5WHY_POPUP_AUDIT", "ROOT_CAUSE_MTSN", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                     return cleanDbRepository.deleteTableData("CA_5WHY_POPUP_AUDIT", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                                } else {
-                                    return false;
                                 }
-                            } else {
-                                return false;
                             }
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCA6MPopup(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("CA_6M_POPUP")) {
             return cleanDbRepository.deleteTableData("CA_6M_POPUP", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCA6MPopupCodesRel(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("CA_6M_POPUP_CODES_REL")) {
             return cleanDbRepository.deleteTableDataByPk("CA_6M_POPUP", "CA_6M_POPUP_PK", "CA_6M_POPUP_CODES_REL", "CA_6M_POPUP_PK");
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromGUiElementsRevisions(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("G_UI_ELEMENTS_REVISIONS")) {
             return  cleanDbRepository.deleteTableDataByPkModuleAndBU("CORRECT", "CASN", "CA_PN", "G_UI_ELEMENTS_REVISIONS", "MODULE_SN", "MODULE_NAME", "CA", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCAFollowupHist(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_followup_hist")) {
             if (cleanDbRepository.deleteMemoText("ca_memo_hist", "ca_followup_hist", "followup_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 return cleanDbRepository.deleteTableData("ca_followup_hist", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCATaskPlan(String partNumber, String businessUnit) throws Exception {
@@ -460,15 +364,11 @@ public class CAModuleService {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "ca_task_plan", "task_plan_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "ca_task_plan", "attach_grp_task_plan", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("ca_task_plan", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
 
@@ -477,23 +377,19 @@ public class CAModuleService {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "ca_task_plan_hist", "task_plan_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "ca_task_plan_hist", "attach_grp_task_plan", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("ca_task_plan_hist", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCASubscriptionRelation(String partNumber, String businessUnit) throws Exception {
         if (cleanDbRepository.tableExists("ca_subscription_relation")) {
             return cleanDbRepository.deleteTableData("ca_subscription_relation", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCACustomData(String partNumber, String businessUnit) throws Exception {
@@ -501,15 +397,11 @@ public class CAModuleService {
             if (cleanDbRepository.deleteMemoText("ca_memo_text", "ca_custom_data", "text_mtsn", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "ca_custom_data", "attachment_grp", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                     return cleanDbRepository.deleteTableData("ca_custom_data", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCorrectHist(String partNumber, String businessUnit) throws Exception {
@@ -521,27 +413,15 @@ public class CAModuleService {
                             if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "correct_hist", "attach_grp_appr", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "correct_hist", "effect_attachment_grp", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                     return cleanDbRepository.deleteTableData("correct_hist", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit);
-                                } else {
-                                    return false;
                                 }
-                            } else {
-                                return false;
                             }
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     private boolean deleteFromCorrect(String partNumber, String businessUnit) throws Exception {
@@ -553,26 +433,14 @@ public class CAModuleService {
                             if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "correct", "attach_grp_appr", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                 if (cleanDbRepository.deleteAttachCrit("ca_crit_attach", "ca_grp_to_attach", "correct", "effect_attachment_grp", "CASN", "CORRECT", "CA_PN", partNumber, businessUnit)) {
                                     return cleanDbRepository.deleteTableDataByPart("correct", "CA_PN", partNumber, businessUnit);
-                                } else {
-                                    return false;
                                 }
-                            } else {
-                                return false;
                             }
-                        } else {
-                            return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            } else {
-                return false;
             }
-        } else {
-            return false;
         }
+
+        return false;
     }
 }
