@@ -221,7 +221,7 @@ class GTMasterGridViewController extends GTMasterController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'RStatus',
+                "dataField": 'gtStatusCode',
                 "caption":   lang.TOOL_STATUS
             },
             {
