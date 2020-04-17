@@ -7,6 +7,7 @@ import java.util.ResourceBundle;
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.entities.enums.Enums;
 import com.tiptech.cleandbtool.entities.enums.Settings;
+import com.tiptech.cleandbtool.entities.enums.Settings.InputFieldPlaceHolders;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.utils.StringUtils;
 import javafx.collections.FXCollections;
@@ -40,6 +41,11 @@ public class ConnectToDatabaseController{
     private Label connectionUrlLabel;
     private Label userNameLabel;
     private Label passwordLabel;
+    private Tooltip connectionUrlToolTip;
+    private Tooltip userNameToolTip;
+    private Tooltip databaseNameToolTip;
+    private Tooltip passwordFieldToolTip;
+    private Tooltip testConnectionStatusFieldTooltip;
     private Stage newWindow;
 
 
@@ -98,21 +104,25 @@ public class ConnectToDatabaseController{
         connectionUrlField.setLayoutX(212.0*scaleValue);
         connectionUrlField.setLayoutY(73.0*scaleValue);
         connectionUrlField.setPrefSize(308.0*scaleValue,25.0*scaleValue);
+        connectionUrlField.setTooltip(getToolTipForSpecificField(InputFieldPlaceHolders.CONNECTION_URL_ORACLE.getValue(), connectionUrlToolTip));
 
         databaseNameField = new TextField();
         databaseNameField.setLayoutX(212.0*scaleValue);
         databaseNameField.setLayoutY(105.0*scaleValue);
         databaseNameField.setPrefSize(308.0*scaleValue,25.0*scaleValue);
+        databaseNameField.setTooltip(getToolTipForSpecificField(InputFieldPlaceHolders.DATABASE_NAME.getValue(), databaseNameToolTip));
 
         userNameField = new TextField();
         userNameField.setLayoutX(212.0*scaleValue);
         userNameField.setLayoutY(137.0*scaleValue);
         userNameField.setPrefSize(308.0*scaleValue,25.0*scaleValue);
+        userNameField.setTooltip(getToolTipForSpecificField(InputFieldPlaceHolders.USERNAME.getValue(), userNameToolTip));
 
         passwordField = new PasswordField();
         passwordField.setLayoutX(212.0*scaleValue);
         passwordField.setLayoutY(172.0*scaleValue);
         passwordField.setPrefSize(308.0*scaleValue,25.0*scaleValue);
+        passwordField.setTooltip(getToolTipForSpecificField(InputFieldPlaceHolders.DATABASE_PASSWORD.getValue(), passwordFieldToolTip));
 
         databaseTypeComboBox = new ComboBox();
         databaseTypeComboBox.setLayoutX(212.0*scaleValue);
@@ -191,8 +201,12 @@ public class ConnectToDatabaseController{
         String databaseType = getDatabaseType();
         if(Enums.DATABASE_TYPE.ORACLE.equals(databaseType)) {
             databaseSchemaNameLabel.setText(Enums.DATABASE_SCHEMA_LABEL.LABEL_FOR_ORACLE.getValue());
+            connectionUrlField.setTooltip(getToolTipForSpecificField(InputFieldPlaceHolders.CONNECTION_URL_ORACLE.getValue()
+                    , connectionUrlToolTip));
         } else if(Enums.DATABASE_TYPE.MSSQL.equals(databaseType)) {
             databaseSchemaNameLabel.setText(Enums.DATABASE_SCHEMA_LABEL.LABEL_FOR_MSSQL.getValue());
+            connectionUrlField.setTooltip(getToolTipForSpecificField(InputFieldPlaceHolders.CONNECTION_URL_MSSQL.getValue()
+                    , connectionUrlToolTip));
         }
     }
 
@@ -248,5 +262,11 @@ public class ConnectToDatabaseController{
             passwordField.setText(currentConnectionSettings.getPassword());
             connectionUrlField.setText(currentConnectionSettings.getConnectionUrl());
         }
+    }
+
+    private Tooltip getToolTipForSpecificField(String value, Tooltip tooltip) {
+        tooltip = new Tooltip();
+        tooltip.setText(value);
+        return tooltip;
     }
 }
