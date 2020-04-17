@@ -99,4 +99,26 @@ public class Utils {
         cleanDbFolderPath = System.getProperty("user.dir") + File.separator + "cleandbtool";
         return cleanDbFolderPath;
     }
+
+    public static String convertElapsedTimeToString(long startTime, long endTime){
+        long duration = (endTime - startTime);
+        long hours = duration / 3600000;
+        duration = duration % 3600000;
+        long minutes = duration / 60000;
+        duration = duration % 60000;
+        long seconds = duration / 1000;
+        long milliSeconds = duration % 1000;
+        String logMsg = "Elapsed Time:";
+
+        if (hours > 0) {
+            logMsg = logMsg.concat(" " + String.valueOf(seconds) + "h");
+        }
+        if (minutes > 0) {
+            logMsg = logMsg.concat(" " + String.valueOf(minutes) + "m");
+        }
+
+        logMsg = logMsg.concat(" " + String.valueOf(seconds) + "." + String.valueOf(milliSeconds) + "s");
+
+        return logMsg;
+    }
 }
