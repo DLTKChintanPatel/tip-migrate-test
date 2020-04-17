@@ -2,7 +2,7 @@ package com.tiptech.cleandbtool.utils;
 
 
 import com.tiptech.cleandbtool.controllers.MainWindowController;
-import com.tiptech.cleandbtool.entities.enums.Settings;
+import com.tiptech.cleandbtool.entities.Settings;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 
 import java.io.BufferedWriter;
@@ -65,8 +65,7 @@ public class Log {
     }
 
     public static void appendSqlLog(String text) {
-        boolean sqlFlag = Boolean.parseBoolean(Settings.showSqlLog);
-        if (sqlFlag) {
+        if (Settings.SHOW_SQL_LOG) {
             Log.appendLog(text, null);
         }
     }

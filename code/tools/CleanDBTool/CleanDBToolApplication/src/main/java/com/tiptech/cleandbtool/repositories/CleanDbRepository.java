@@ -1,7 +1,7 @@
 package com.tiptech.cleandbtool.repositories;
 
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
-import com.tiptech.cleandbtool.entities.enums.Settings;
+import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.utils.Log;
 
 import java.sql.Connection;

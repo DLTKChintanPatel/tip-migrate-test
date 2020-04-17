@@ -1,6 +1,6 @@
 package com.tiptech.cleandbtool.views.uielements;
 
-import com.tiptech.cleandbtool.entities.enums.Settings;
+import com.tiptech.cleandbtool.entities.Settings;
 import javafx.animation.Animation;
 import javafx.animation.Interpolator;
 import javafx.animation.RotateTransition;

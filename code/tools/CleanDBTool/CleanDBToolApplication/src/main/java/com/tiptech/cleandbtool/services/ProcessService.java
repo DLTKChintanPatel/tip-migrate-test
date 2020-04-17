@@ -3,7 +3,7 @@ package com.tiptech.cleandbtool.services;
 import com.tiptech.cleandbtool.controllers.MainWindowController;
 import com.tiptech.cleandbtool.dto.ItemMaster;
 import com.tiptech.cleandbtool.entities.enums.Enums.MODULE;
-import com.tiptech.cleandbtool.entities.enums.Settings;
+import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.utils.SwingWorker;
 import com.tiptech.cleandbtool.utils.Utils;
 import com.tiptech.cleandbtool.views.uielements.RingProgressIndicator;

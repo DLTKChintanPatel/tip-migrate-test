@@ -1,26 +1,26 @@
 package com.tiptech.cleandbtool.controllers;
 
 
-import java.net.URL;
-import java.util.ResourceBundle;
-
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
+import com.tiptech.cleandbtool.entities.Settings;
+import com.tiptech.cleandbtool.entities.Settings.InputFieldPlaceHolders;
 import com.tiptech.cleandbtool.entities.enums.Enums;
-import com.tiptech.cleandbtool.entities.enums.Settings;
-import com.tiptech.cleandbtool.entities.enums.Settings.InputFieldPlaceHolders;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.utils.StringUtils;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-
-import java.net.URL;
-import java.util.ResourceBundle;
 
 import static java.util.Objects.isNull;
 

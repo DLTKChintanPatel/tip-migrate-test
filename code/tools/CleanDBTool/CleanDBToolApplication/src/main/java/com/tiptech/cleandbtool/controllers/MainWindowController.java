@@ -6,7 +6,7 @@ import java.util.List;
 
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.dto.ItemMaster;
-import com.tiptech.cleandbtool.entities.enums.Settings;
+import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.services.ItemMasterService;
 import com.tiptech.cleandbtool.services.ProcessService;
