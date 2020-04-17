@@ -1,4 +1,4 @@
-// LINT_TAG 90B7766E63D6E9984FC2DA1F1A162D7AAFDC5009372BE53C8A07643A6D641EB4
+// LINT_TAG 332A329AC7ADA992F5668892653FEFE4F396CFA8D6BE728598D1EC786575B2F2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3403,6 +3403,10 @@ class DataService {
 
     reactivateSupplier(params) {
         return this.doPut('sm/reactivateSupplier', params);
+    }
+
+    reactivateSmAddress(params) {
+        return this.doPut('/sm/reactivateSiteDetails', params);
     }
 
     saveSmAddress(params) {
@@ -8651,6 +8655,14 @@ class DataService {
 
     copyRouteStepsToWorkOrder(params) {
         return this.doPut('gd/copyRouteStepsToWorkOrder', params);
+    }
+
+    getModelNumberInfo(params) {
+        return this.doPut('find/getModelNumberInfo', params);
+    }
+
+    massUpdateWorkOrderSfePriority(params) {
+        return this.doPut('wo/massUpdateSaveSfePriority', params);
     }
 
     static factory($q, $http, restService) {

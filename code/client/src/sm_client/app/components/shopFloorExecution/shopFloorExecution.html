@@ -1,4 +1,4 @@
-<div class="page-bar">
+<!-- <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
             <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
@@ -8,7 +8,7 @@
             <a ui-sref="app.shopfloorexecution.sfelist">{{vm.vari[0].SHOP_FLOOR_EXECUTION}}</a>
         </li>
     </ul>
-</div>
+</div> -->
 
 <div id="shopFloorUi" style="margin: 0px; transition: 0.5s;">
 <div id="shopFloorUiTop" ng-hide="!vm.domain.showSfeHeader">
@@ -16,19 +16,19 @@
     <div class="col-sm-12">
         <div class="row">
             <div ng-if="!vm.woIsActive">
-                <div class="col-sm-3" style="background-color:red">
+                <div class="col-sm-2" style="background-color:red">
                     <label>{{vm.vari[0].WORK_ORDER}} :</label>
                     <span>{{vm.woNumber}}</span>
                 </div>
             </div>
             <div ng-if="vm.woIsActive">
-                <div class="col-sm-3">
+                <div class="col-sm-2">
                     <label>{{vm.vari[0].WORK_ORDER}} :</label>
                     <span>{{vm.woNumber}}</span>
                 </div>
             </div>
 
-            <div class="col-sm-4">
+            <div class="col-sm-2">
                 <label>{{vm.vari[0].ORDER_QUANTITY }} :</label>
                 <span>{{vm.orderQty}}</span>
                 <div class="hidden-xs" style="display: inline-block;">
@@ -37,9 +37,36 @@
                     </a>
                 </div>
             </div>
-            <div class="col-sm-4 pull-right">
+            <div class="col-sm-2" ng-class="{'tip-red-background': vm.partIsOnHold}">
+                <label>{{vm.vari[0].PART_NUMBER}} :</label>
+                <span ng-if="vm.partIsOnHold">{{vm.partNumber}} : {{vm.vari[0].PART_ON_HOLD}}</span>
+                <span ng-if="!vm.partIsOnHold">{{vm.partNumber}}</span>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -18px">
+                        <select ng-model="vm.domain.QEChoice" class="form-control" ng-change="vm.changeQEChoice()" ng-options="temp.id as temp.name for temp in vm.domain.QEChoices" style="margin:0 -10pm"></select>
+                    </div>
+                    <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
+                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" style="text-transform:uppercase" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()" autofocus name="qeInput" name="qeInput" autocomplete="off"/>
+                        <datalist id="mruList">
+                                <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}"></option>
+                        </datalist>
+                    </div>
+                    <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -20px">
+                        <button ng-if="vm.allowQEFind" class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].QUERY}}" ng-click="vm.openQEFind()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                    </div>
+                    <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1">
+                        <button class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].CLEAR_SCREEN}}" ng-click="vm.clearQEValue()"> <span class="fa fa-eraser"></span></button>
+                    </div>
+                    <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1">
+                        <button class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].REFRESH_SCREEN}}" ng-click="vm.qeQueryBegin()"> <span class="fa fa-refresh"></span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2 pull-right">
                 <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected() || vm.isPrintDisabled">
-                    {{vm.vari[0].PRINT}}
+                    <i class="glyphicon glyphicon-download-alt noMargin"></i>
                 </button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
@@ -55,26 +82,26 @@
                 </button>
             </div>
         </div>
-        <div class="row">
-            <div class="col-sm-3" ng-class="{'tip-red-background': vm.partIsOnHold}">
+        <!-- <div class="row"> -->
+            <!-- <div class="col-sm-3" ng-class="{'tip-red-background': vm.partIsOnHold}">
                 <label>{{vm.vari[0].PART_NUMBER}} :</label>
                 <span ng-if="vm.partIsOnHold">{{vm.partNumber}} : {{vm.vari[0].PART_ON_HOLD}}</span>
                 <span ng-if="!vm.partIsOnHold">{{vm.partNumber}}</span>
-            </div>
-            <div class="col-sm-2">
+            </div> -->
+            <!-- <div class="col-sm-2">
                 <label>{{vm.vari[0].WO_STATUS }} :</label>
                 <span>{{vm.woStatus}}</span>
-            </div>
-            <div class="col-sm-1">
+            </div> -->
+            <!-- <div class="col-sm-1">
                 <button class="btn" title="Hold" ng-hide="!vm.partIsOnHold" ng-click="vm.viewItemMasterControl()">
                     <i class="fa fa-ellipsis-v noMargin"></i>
-                </button>
+                </button> -->
 <!--            <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.checkItemMasterControl()">
                     <i class="fa fa-ellipsis-v noMargin"></i>
                 </button> -->
-            </div>
+            <!-- </div> -->
 
-            <div class="col-sm-6">
+            <!-- <div class="col-sm-6">
                 <div class="row">
                     <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -18px">
                         <select ng-model="vm.domain.QEChoice" class="form-control" ng-change="vm.changeQEChoice()" ng-options="temp.id as temp.name for temp in vm.domain.QEChoices" style="margin:0 -10pm"></select>
@@ -95,8 +122,8 @@
                         <button class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].REFRESH_SCREEN}}" ng-click="vm.qeQueryBegin()"> <span class="fa fa-refresh"></span></button>
                     </div>
                 </div>
-            </div>
-        </div>
+            </div> -->
+        <!-- </div> -->
     </div>
 </div>
 <div class="header-menu detail-wrapper collapse">

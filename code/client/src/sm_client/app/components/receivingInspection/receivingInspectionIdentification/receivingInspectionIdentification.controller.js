@@ -1,4 +1,4 @@
-// LINT_TAG 87DD5FAD673E9145AA08CB61FB610D5E2DC0E7A56D14D2DE12742B42D83B2ED0
+// LINT_TAG B7946D141CE623C98663B4F8DAA4C73A35FA9BCEC0ABF3796B242328765DA288
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -39,6 +39,10 @@ import {
 import {
     openLoginIdFindForm
 } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+
+import {
+    showModelNumberInfoForm
+} from '../../common/modelNumberInfoForm/modelNumberInfoForm.controller';
 
 import { openRISerialNumberModal } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../receivingInspectionModals/RITraceability/RITraceability.controller';
@@ -1723,6 +1727,26 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isValidationIconVisible": true,
                 "ngClickEventName":        "openLoginIdForm"
             },
+            {
+                "id":                      "modelNumber",
+                "elementType":             "input",
+                "displayLabelID":          "END_USE_PART_MODEL_NUM",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.modifiedRiIdentRec",
+                "maxlength":               255,
+                "bindValue":               "modelNumber",
+                "ngChangeEventName":       "valueChanged",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "isDrilldown":             true,
+                "drilldownClickEventName": "modelNumberDrillDownOpen"
+            },
         ];
     }
 
@@ -1877,6 +1901,24 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     customerNumberDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.customerNumber, this.vari[0].CUSTOMER, this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER);
+    }
+
+    modelNumberDrillDownOpen() {
+        if (this.domain.modifiedRiIdentRec.modelNumber == null) {
+            return;
+        }
+        let params = {
+            "modelNumber":  this.domain.modifiedRiIdentRec.modelNumber,
+            "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
+        };
+        this.dataService.getModelNumberInfo(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#warningMessRiIdent').modal('show');
+            } else {
+                showModelNumberInfoForm(data.data);
+            }
+        });
     }
 
     showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {

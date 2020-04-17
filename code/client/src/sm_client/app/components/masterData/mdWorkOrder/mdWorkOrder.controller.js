@@ -1,4 +1,4 @@
-// LINT_TAG 25085D8412D19D6BF2EAACF6C7D54998B22CD025733CDCA4F3EAFC41564AB23A
+// LINT_TAG 5D67D6C7A07DD1D1F15FBFDDD0949585784BB0C3E22353BF32C02960B983ACFA
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -11,6 +11,7 @@ class MDWorkOrderController extends MasterDataController {
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        this.$stateParams = $stateParams;
         this.domain.clear();
         this.mdWorkOrderService = mdWorkOrderService;
         this.userData = this.dataService.getUser().getUserData();
@@ -39,14 +40,15 @@ class MDWorkOrderController extends MasterDataController {
             }
         });
 
-        this.domain.screenIsViewOnly = false;
-        if ( this.userData.menuAccessMap.MDfrmWorkOrder953.accessType == "V" || !this.userData.menuAccessMap.MDfrmWorkOrder953.accessType ) {
-            this.domain.screenIsViewOnly = true;
-            if ( !this.userData.menuAccessMap.MDfrmWorkOrder953 ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-                this.$state.go( 'error', { "data": this.warningMessage } );
-            }
-        }
+        //Moved this code to woQuery.controller
+        // this.domain.screenIsViewOnly = false;
+        // if ( this.userData.menuAccessMap.MDfrmWorkOrder953.accessType == "V" || !this.userData.menuAccessMap.MDfrmWorkOrder953.accessType ) {
+        //     this.domain.screenIsViewOnly = true;
+        //     if ( !this.userData.menuAccessMap.MDfrmWorkOrder953 ) {
+        //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
+        //         this.$state.go( 'error', { "data": this.warningMessage } );
+        //     }
+        // }
         if (this.domain.loadPriorityList) {
             this.getSfeWorkOrderPriorityList();
         }
@@ -262,6 +264,7 @@ class MDWorkOrderController extends MasterDataController {
                 angular.element('#workOrderDetailsWarningModal').modal('show');
             } else {
                 this.domain.sfeWorkOrderPriorityList = data.data.sfeWorkOrderPriorityList;
+                this.domain.sfeWoPriorities = data.data.sfeWorkOrderPriorityList;
                 if (this.domain.sfeWorkOrderPriorityList == null) {
                     this.domain.sfeWorkOrderPriorityList = [];
                 }
