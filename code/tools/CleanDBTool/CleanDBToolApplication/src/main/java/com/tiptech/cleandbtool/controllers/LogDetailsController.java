@@ -9,9 +9,6 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
-import java.net.URL;
-import java.util.ResourceBundle;
-
 public class LogDetailsController{
 
     TextArea logTextArea;
@@ -27,7 +24,7 @@ public class LogDetailsController{
 
     public void initUiElements() {
 
-        this.scaleValue = Settings.scaleValue;
+        this.scaleValue = Settings.SCALE_VALUE;
         mainAnchorPane = new AnchorPane();
         mainAnchorPane.setMaxSize(550.0*scaleValue, 550.0*scaleValue);
         mainAnchorPane.setMinSize(550.0*scaleValue, 550.0*scaleValue);
@@ -35,9 +32,10 @@ public class LogDetailsController{
         logTopLabel = new Label();
         logTopLabel.setText("Part Number Log Details");
         logTopLabel.setAlignment(Pos.CENTER);
+        logTopLabel.setStyle("-fx-font-weight: bold;-fx-font-size: 14px;");
         AnchorPane.setTopAnchor(logTopLabel, 40.0*scaleValue);
-        AnchorPane.setRightAnchor(logTopLabel, 180.0*scaleValue);
-        AnchorPane.setLeftAnchor(logTopLabel, 180.0*scaleValue);
+        AnchorPane.setRightAnchor(logTopLabel, 160.0*scaleValue);
+        AnchorPane.setLeftAnchor(logTopLabel, 160.0*scaleValue);
 
         logAnchorPane = new AnchorPane();
         logAnchorPane.setStyle("-fx-background-color: FFFFFF;-fx-border-color: #D3D3D3;");

@@ -96,9 +96,9 @@ public class RingProgressIndicatorSkin implements Skin<RingProgressIndicator> {
     }
 
     private void updateRadii() {
-        double ringWidth = 25*Settings.scaleValue;
+        double ringWidth = Settings.RING_WIDTH * Settings.SCALE_VALUE;
         double innerCircleHalfStrokeWidth = innerCircle.getStrokeWidth() / 2;
-        double innerCircleRadius = 80*Settings.scaleValue;
+        double innerCircleRadius = Settings.INNER_CIRCLE_RADIUS * Settings.SCALE_VALUE;
         outerCircle.setRadius(innerCircleRadius + innerCircleHalfStrokeWidth + ringWidth);
         fillerArc.setRadiusY(innerCircleRadius + innerCircleHalfStrokeWidth - 1 + (ringWidth / 2));
         fillerArc.setRadiusX(innerCircleRadius + innerCircleHalfStrokeWidth - 1 + (ringWidth / 2));

@@ -28,9 +28,9 @@ public class Log {
     public static void appendLog(String text, Throwable ex) {
         text = "  "+ text+"\n";
         exc = ex;
-        mainWindowController.updateDetailsLogScreen(text);
         (new Thread() {
             public void run(String text) {
+                mainWindowController.updateDetailsLogScreen(text);
                 String currentDate = dateFormatter.format(new Date());
                 String logFolderPath = Utils.getAppdataDirectory() +"\\Logs";
                 if(Settings.os.toLowerCase().contains("linux")) {

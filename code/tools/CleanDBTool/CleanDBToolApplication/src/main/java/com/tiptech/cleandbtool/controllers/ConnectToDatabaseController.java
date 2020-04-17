@@ -59,7 +59,7 @@ public class ConnectToDatabaseController{
     }
 
     public void initUiElements() {
-        this.scaleValue = Settings.scaleValue;
+        this.scaleValue = Settings.SCALE_VALUE;
 
         mainPane = new Pane();
         mainPane.setPrefSize(600.0*scaleValue, 562.0*scaleValue);

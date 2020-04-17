@@ -21,6 +21,9 @@ public class ItemMasterService {
                     continue;
                 ItemMaster itemMaster = new ItemMaster(result.get(0), result.get(1));
                 itemMasters.add(itemMaster);
+                if (itemMasters.size() >= 10) {
+                    break;
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
