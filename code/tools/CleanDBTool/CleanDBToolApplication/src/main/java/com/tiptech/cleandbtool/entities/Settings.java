@@ -5,10 +5,12 @@ public class Settings {
     public static int WINDOW_HEIGHT = 800;
     public static final boolean SHOW_SQL_LOG = true;
     public static final boolean IS_CSV_WITH_HEADER = true;
+    public static final double SCALE_VALUE = 0.8;
+    public static final double RING_WIDTH = 25;
+    public static final double INNER_CIRCLE_RADIUS = 90;
     public static String directory = "";
     public static String os = System.getProperty("os.name").toLowerCase();
     public static String currentProcessedModule = "";
-    public static double scaleValue = 0.8;
 
     public static enum InputFieldPlaceHolders {
         DATABASE_NAME("Database Name"),

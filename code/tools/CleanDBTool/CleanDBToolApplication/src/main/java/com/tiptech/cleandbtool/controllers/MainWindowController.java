@@ -13,6 +13,7 @@ import com.tiptech.cleandbtool.services.ProcessService;
 import com.tiptech.cleandbtool.utils.Log;
 import com.tiptech.cleandbtool.utils.Utils;
 import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -29,7 +30,9 @@ import static java.util.Objects.isNull;
 public class MainWindowController{
 
     MenuBar mainMenuBar;
+    MenuBar aboutMenuBar;
     Menu dbMenu;
+    Menu aboutMenu;
     MenuItem editConnectionMenuItem;
     Button fileChooser;
     TextField direcotryTxtBox;
@@ -41,21 +44,26 @@ public class MainWindowController{
     Label totalPartNumberLabel;
     Button startProcessButton;
     AnchorPane processPane;
+    Label aboutMenuLabel;
 
     ConnectToDatabaseService connectToDatabaseService;
     ConnectionSettings currentConnectionSettings;
 
     double scaleValue = 0.8;
     LogDetailsController logDetailsController;
+    AboutWindowController aboutWindowController;
     ConnectToDatabaseController connectToDatabaseController;
     int totalPartNumber;
+    StringBuilder detailedLogScreenText;
+
+    Task<Void> logTask;
 
     public void initUiElements() {
-        this.scaleValue = Settings.scaleValue;
+        this.scaleValue = Settings.SCALE_VALUE;
         mainAnchorPane = new AnchorPane();
-        mainAnchorPane.setMaxSize(Settings.WINDOW_HEIGHT*scaleValue, Settings.WINDOW_HEIGHT*scaleValue);
-        mainAnchorPane.setMinSize(Settings.WINDOW_HEIGHT*scaleValue, Settings.WINDOW_HEIGHT*scaleValue);
-        mainAnchorPane.setStyle("-fx-background-color: FFFFFF");
+        mainAnchorPane.setMaxSize(Settings.WINDOW_HEIGHT*scaleValue, Settings.WINDOW_WIDTH*scaleValue);
+        mainAnchorPane.setMinSize(Settings.WINDOW_HEIGHT*scaleValue, Settings.WINDOW_WIDTH*scaleValue);
+        mainAnchorPane.setStyle("-fx-background-color: WHITE");
 
         fileChooser = new Button();
         fileChooser.setAlignment(Pos.CENTER);
@@ -69,7 +77,8 @@ public class MainWindowController{
         fileChooser.setOnAction(event -> chooseTipDirectory());
 
         mainMenuBar = new MenuBar();
-        mainMenuBar.setPrefSize(800*scaleValue, 30*scaleValue);
+        mainMenuBar.setPrefSize(720.0*scaleValue, 30.0*scaleValue);
+        AnchorPane.setRightAnchor(mainMenuBar, 80.0*scaleValue);
 
         dbMenu = new Menu();
         dbMenu.setMnemonicParsing(false);
@@ -83,6 +92,17 @@ public class MainWindowController{
         dbMenu.getItems().add(editConnectionMenuItem);
         mainMenuBar.getMenus().add(dbMenu);
 
+        aboutMenuBar = new MenuBar();
+        aboutMenuBar.setPrefSize(80.0*scaleValue, 30.0*scaleValue);
+        AnchorPane.setLeftAnchor(aboutMenuBar, 720.0*scaleValue);
+
+        aboutMenu = new Menu();
+        aboutMenu.setMnemonicParsing(false);
+        aboutMenuLabel = new Label("About");
+        aboutMenu.setGraphic(aboutMenuLabel);
+        aboutMenuLabel.setOnMouseClicked(mouseEvent -> aboutMenuClicked());
+
+        aboutMenuBar.getMenus().add(aboutMenu);
         direcotryTxtBox = new TextField();
         direcotryTxtBox.setAlignment(Pos.CENTER);
         direcotryTxtBox.setEditable(false);
@@ -150,7 +170,7 @@ public class MainWindowController{
 
         processPane.getChildren().addAll(startProcessButton, totalPartNumberLabel, progressStackPane, currentAction, currentActionLabel, detailedLogButton);
 
-        mainAnchorPane.getChildren().addAll(fileChooser, mainMenuBar, direcotryTxtBox, processPane);
+        mainAnchorPane.getChildren().addAll(fileChooser, mainMenuBar, aboutMenuBar, direcotryTxtBox, processPane);
     }
 
     public void editConnectionClicked() {
@@ -201,6 +221,7 @@ public class MainWindowController{
         progressStackPane.getChildren().add(ringProgressIndicator);
         ProcessService processService = new ProcessService(ringProgressIndicator, this);
         processService.startProcess();
+        startLogThread();
     }
 
     public void detailedLogButtonClicked() {
@@ -230,6 +251,8 @@ public class MainWindowController{
 
         Log.mainWindowController = this;
         initializeLogWindow();
+        initializeAboutWindow();
+        detailedLogScreenText = new StringBuilder();
 
         this.currentConnectionSettings = connectToDatabaseService.checkConnection();
         if (!isNull(this.currentConnectionSettings)) {
@@ -265,12 +288,10 @@ public class MainWindowController{
     }
 
     public void updateDetailsLogScreen(String logText) {
-        if (!isNull(logDetailsController)) {
-            Platform.runLater(() -> logDetailsController.populateLog(logText + "\n"));
-        }
+        detailedLogScreenText.append(logText);
     }
 
-    public void processFinished() {
+    public void processFinished(){
         startProcessButton.setDisable(false);
         fileChooser.setDisable(false);
         mainMenuBar.setDisable(false);
@@ -278,13 +299,46 @@ public class MainWindowController{
         Platform.runLater(() -> currentAction.setText(text));
         Log.appendLog(text);
         Log.appendLineBreak();
+        //For making sure all the log is written in the detailed log screen.
+        try {
+            Thread.sleep(100);
+            logTask = null;
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 
-    public void initializeLogWindow() {
+    private void initializeLogWindow() {
         logDetailsController = new LogDetailsController();
     }
 
-    public void initializeConnectToDatabaseWindow(Stage stage) {
+    private void initializeConnectToDatabaseWindow(Stage stage) {
         connectToDatabaseController = new ConnectToDatabaseController(currentConnectionSettings, stage);
+    }
+
+    private void initializeAboutWindow() {
+        aboutWindowController = new AboutWindowController();
+    }
+
+    private void aboutMenuClicked() {
+        aboutWindowController.start();
+    }
+
+    private void startLogThread() {
+        logTask = new Task<Void>() {
+            @Override
+            protected Void call() throws Exception {
+                while (true) {
+                    Thread.sleep(100);
+                    if (detailedLogScreenText.length() > 0) {
+                        Platform.runLater(() -> {
+                            logDetailsController.populateLog(detailedLogScreenText.toString() + "\n");
+                            detailedLogScreenText.setLength(0);
+                        });
+                    }
+                }
+            }
+        };
+        new Thread(logTask).start();
     }
 }

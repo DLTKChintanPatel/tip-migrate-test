@@ -1,4 +1,4 @@
-// LINT_TAG CCBF41AC9202E9C4D88997CF4258185C50D7B8250D8A815124F0D09A9D7316C3
+// LINT_TAG D35351B3CAC35C7A85E32257FBE4A28117F9EFD72A8A4971693B6BDCC20990BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2694,11 +2694,20 @@ public class InterfaceToTipQaDataService {
                         "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), logs);
 
                 String[] propertiesToSkip = null;
+                String errorMessage = "";
                 Boolean saveResult = false;
                 GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(businessUnit,
                         stgWorkOrderRouteHeader.getWorkOrder());
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Work Order Routing gWorkOrder record(2071): " + gWorkOrder.toString(), logs);
+                Boolean workOrderExists = (gWorkOrder.getGWorkOrdersPk() > 0L);
+                if(!workOrderExists){
+                    errorMessage = "Work Order : " + stgWorkOrderRouteHeader.getWorkOrder() + " Not found in TIPQA system";
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            errorMessage, logs);
+                    saveSetAgentProcessedRecordStatus(stgWorkOrderRouteHeader, false, errorMessage);
+                    continue;
+                }
                 GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit);
 
                 if (gItemMaster == null) {
@@ -2728,8 +2737,6 @@ public class InterfaceToTipQaDataService {
                         "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + "associating ERP " +
                          "routing and steps",
                         logs);
-                Boolean newWorkOrderRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);
-                if (!newWorkOrderRecord) {
                     populateWorkOrderRoutingInfoFromStage(gWorkOrder, stgWorkOrderRouteHeader);
                     //String mrpRouteRev = gRouteCodeDAO.getMaxMrpRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder
                     // .getBusinessUnit());
@@ -2746,10 +2753,6 @@ public class InterfaceToTipQaDataService {
                         ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWorkOrderRouteHeader);
                         logger.error(e);
                     }
-                } else {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            "Work Order : " + stgWorkOrderRouteHeader.getWorkOrder() + " Not found int TIPQA", logs);
-                }
 
                 stgWorkOrderRouteHeader.setrStatus(saveResult ? "C" : "E");
                 stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo,
@@ -5504,8 +5507,10 @@ public class InterfaceToTipQaDataService {
                     ErrorHandler.handleError(ErrorHandler.getStat(isSuccess), errorMessage, stgWoCustomer);
                     stgWoCustomerDAO.saveWoCustomer(stgWoCustomer, false, logId, agentInfo, logs);
                 } else {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                            "Skipping Work Order Customer Record for new Work Order:  ", logs);
+                    errorMessage = "Work Order " + stgWoCustomer.getWorkOrder() + " not in TIPQA system";
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            errorMessage, logs);
+                    saveSetAgentProcessedRecordStatus(stgWoCustomer, false, errorMessage);
                 }
             }
             return true;
