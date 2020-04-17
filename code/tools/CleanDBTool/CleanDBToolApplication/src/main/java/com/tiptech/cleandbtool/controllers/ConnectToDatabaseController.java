@@ -25,7 +25,6 @@ import javafx.stage.Stage;
 import static java.util.Objects.isNull;
 
 public class ConnectToDatabaseController{
-
     private ComboBox databaseTypeComboBox;
     private TextField connectionUrlField;
     private Label databaseSchemaNameLabel;
@@ -83,7 +82,7 @@ public class ConnectToDatabaseController{
         databaseSchemaNameLabel.setStyle("-fx-font-size: 13px;-fx-font-weight: bold;");
         databaseSchemaNameLabel.setLayoutX(32.0*scaleValue);
         databaseSchemaNameLabel.setLayoutY(108.0*scaleValue);
-        databaseSchemaNameLabel.setPrefSize(119.0*scaleValue,20.0*scaleValue);
+        databaseSchemaNameLabel.setPrefSize(140.0*scaleValue,20.0*scaleValue);
         databaseSchemaNameLabel.setText("Database Name");
 
         userNameLabel = new Label();
@@ -190,6 +189,7 @@ public class ConnectToDatabaseController{
 
     public void start() {
         newWindow.show();
+        populateFields();
     }
 
     public void clickOnCancelButton() {
@@ -208,6 +208,11 @@ public class ConnectToDatabaseController{
             connectionUrlField.setTooltip(getToolTipForSpecificField(InputFieldPlaceHolders.CONNECTION_URL_MSSQL.getValue()
                     , connectionUrlToolTip));
         }
+
+        connectionUrlField.setText("");
+        databaseNameField.setText("");
+        userNameField.setText("");
+        passwordField.setText("");
     }
 
     @FXML
@@ -256,6 +261,12 @@ public class ConnectToDatabaseController{
 
     public void populateFields() {
         if (!isNull(currentConnectionSettings)) {
+            if(Enums.DATABASE_TYPE.ORACLE.equals(currentConnectionSettings.getDatabaseType())) {
+                databaseSchemaNameLabel.setText(Enums.DATABASE_SCHEMA_LABEL.LABEL_FOR_ORACLE.getValue());
+            } else if(Enums.DATABASE_TYPE.MSSQL.equals(currentConnectionSettings.getDatabaseType())) {
+                databaseSchemaNameLabel.setText(Enums.DATABASE_SCHEMA_LABEL.LABEL_FOR_MSSQL.getValue());
+            }
+
             databaseTypeComboBox.setValue(currentConnectionSettings.getDatabaseType());
             databaseNameField.setText(currentConnectionSettings.getDatabaseName());
             userNameField.setText(currentConnectionSettings.getUserName());

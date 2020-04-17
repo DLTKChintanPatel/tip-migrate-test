@@ -29,8 +29,8 @@ public class AboutWindowController {
         this.scaleValue = Settings.SCALE_VALUE;
 
         mainAnchorPane = new AnchorPane();
-        mainAnchorPane.setMaxSize(550.0*scaleValue, 550.0*scaleValue);
-        mainAnchorPane.setMinSize(550.0*scaleValue, 550.0*scaleValue);
+        mainAnchorPane.setMaxSize(530.0*scaleValue, 550.0*scaleValue);
+        mainAnchorPane.setMinSize(530.0*scaleValue, 550.0*scaleValue);
         mainAnchorPane.setStyle("-fx-background-color: WHITE");
 
 
@@ -38,7 +38,7 @@ public class AboutWindowController {
         tipDefaultImage = new ImageView(image);
         tipDefaultImage.setPreserveRatio(true);
         tipDefaultImage.setFitWidth(550.0*scaleValue);
-        AnchorPane.setTopAnchor(tipDefaultImage, 0.0*scaleValue);
+        AnchorPane.setTopAnchor(tipDefaultImage, 20.0*scaleValue);
         AnchorPane.setRightAnchor(tipDefaultImage, 0.0*scaleValue);
         AnchorPane.setLeftAnchor(tipDefaultImage, 0.0*scaleValue);
 
