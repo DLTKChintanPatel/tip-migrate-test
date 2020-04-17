@@ -9856,3 +9856,4 @@ LATEST_APPROVAL_REVISIONS = Latest Approval Revisions
 ALL_PLANS_AND_REVISIONS = All Plans and Revisions
 SELECT_COPY_OP_STEP_REL_TO_WO = Would you like to select and copy Operation Step Relation Records onto the current work order?
 STEP_EXIST_WORK_ORDER_COPY_OVER = One or more selected Step Orders already exists in the Work order. If you continue any matching Step Order will be copied over.  Do you wish to continue?
+LIFE_LIMIT_DAYS_NOTE_NO_LIMIT = Life Limit Days *Note: 0 represents no limit.
