@@ -1,4 +1,4 @@
-// LINT_TAG 25529609F518C9D52193A5986B2CECEF88B0E8B77BFE2AF010EF22897F3575C4
+// LINT_TAG A1F9DACD44CF0EC3D3403DE97E1D8D3EA194EF3C9066831363333215E049A46C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -714,7 +714,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    RI_PO_LINE_ITEM.CONTRACT_HEADER, \n");
         sql.append("    RI_PO_LINE_ITEM.CONTRACT_LINE_ITEM, \n");
         sql.append("    RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
-        sql.append("    G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER \n");
+        sql.append("    G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n");
+        sql.append("    G_ITEM_MASTER.MODEL_NUMBER \n");
         sql.append("FROM RI_RECORD \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = RI_RECORD.PART_CRITICALITY_CODE AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :buList ) \n");
@@ -750,6 +751,7 @@ public class ReceivingDAO extends BaseDAO {
             }
             response.setPriorityRating((String)item[8]);
             response.setTraceBySerialNumber((String)item[9]);
+            response.setModelNumber((String)item[10]);
         }
 
         return response;
@@ -1428,7 +1430,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  G_ITEM_MASTER.PROPRIETARY, \n");
         sql.append("  G_ITEM_MASTER.COUNTRY_CODE, \n");
         sql.append("  RI_RECORD.WHO_RESP, \n");
-        sql.append("  RI_RECORD.DATE_SOURCE_INSP_DUE \n");
+        sql.append("  RI_RECORD.DATE_SOURCE_INSP_DUE, \n");
+        sql.append("  G_ITEM_MASTER.MODEL_NUMBER \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1727,6 +1730,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setCountryCode((String) item[92]);
             dto.setWhoResp((String) item[93]);
             dto.setDateSourceInspDue((Date) item[94]);
+            dto.setModelNumber((String)item[95]);
             results.add(dto);
         }
 
