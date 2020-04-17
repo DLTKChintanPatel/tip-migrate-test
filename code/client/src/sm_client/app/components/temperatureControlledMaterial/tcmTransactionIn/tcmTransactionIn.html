@@ -31,7 +31,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label><input type="radio" ng-model="vm.currentRecord.transactionType" value="WorkOrder"
+                                <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.currentRecord.transactionType" value="WorkOrder"
                                     ng-disabled="vm.transactionGridData.length"
                                     ng-change="vm.valueChanged($event,'transactionType')" />
                                 {{vm.vari[0].WORK_ORDER}}</label>
@@ -101,7 +101,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <label class="ng-binding">{{vm.vari[0].PART_NUMBER}}</label><span>
+            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label><span>
             </span>
             <select class="form-control" id="partNumberFld"
                 ng-options="type for type in vm.pnList"
@@ -111,7 +111,7 @@
         </div>
         <div class="col-md-4">
             <div class="row no-gutters has-feedback">
-                <label class="ng-binding">{{vm.vari[0].WORK_ORDER}}</label>
+                <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                 <div class="input-group">
                     <input type="text" id="tcm-workorder" ng-model="vm.currentRecord.workOrder"
                         class="form-control"
@@ -376,14 +376,14 @@
                 <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.getVariMessage(vm.authenticateWarningMessage) }}</span></div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label>{{ vm.vari[0].LOGIN_ID }}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
                         <input type="text" ng-model="vm.supervisorLoginId" class="form-control">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
-                        <label>{{ vm.vari[0].PASSWORD }}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PASSWORD }}</label>
                     </div>
                     <div class="col-sm-3">
                         <input type="password" ng-model="vm.supervisorPassword" class="form-control">
