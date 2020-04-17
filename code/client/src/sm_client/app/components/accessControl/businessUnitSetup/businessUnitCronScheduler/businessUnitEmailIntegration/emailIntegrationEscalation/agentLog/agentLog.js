@@ -14,7 +14,7 @@ let agentLog = angular.module('emailIntegrationEscalationAgentLog', [
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.accesscontrol.businessunitsetup.businessunitintegration.businessunitemailintegration.emailintegrationescalation.agentlog', {
+            .state('app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationescalation.agentlog', {
                 //"abstract": true,
                 "url":      '/agentlog',
                 "template": '<emailintegrationescalationagentlog></emailintegrationescalationagentlog>'

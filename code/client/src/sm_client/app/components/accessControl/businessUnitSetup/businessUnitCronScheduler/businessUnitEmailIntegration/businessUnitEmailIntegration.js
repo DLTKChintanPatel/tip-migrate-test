@@ -22,11 +22,11 @@ let businessUnitEmailIntegration = angular.module('businessUnitEmailIntegration'
     emailIntegrationSmtpConfig.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
-        $urlRouterProvider.when('/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitemailintegration', '/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitemailintegration/emailintegrationeventviewer');
+        $urlRouterProvider.when('/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitemailintegration', '/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitemailintegration/emailintegrationeventviewer');
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.accesscontrol.businessunitsetup.businessunitintegration.businessunitemailintegration', {
+            .state('app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration', {
                 "url":      '/businessunitemailintegration',
                 "abstract": false,
                 "template": '<businessunitemailintegration></businessunitemailintegration>'

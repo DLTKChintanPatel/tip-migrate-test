@@ -16,7 +16,7 @@ let schedule = angular.module( 'emailIntegrationEscalationSchedule', [
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.accesscontrol.businessunitsetup.businessunitintegration.businessunitemailintegration.emailintegrationescalation.schedule', {
+            .state('app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationescalation.schedule', {
                 //"abstract": true,
                 "url":      '/schedule',
                 "template": '<emailintegrationescalationschedule></emailintegrationescalationschedule>'

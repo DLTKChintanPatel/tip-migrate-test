@@ -16,7 +16,7 @@ let emailIntegrationSmtpConfig = angular.module('emailIntegrationSmtpConfig', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.accesscontrol.businessunitsetup.businessunitintegration.businessunitemailintegration.emailintegrationsmtpconfig', {
+            .state('app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationsmtpconfig', {
                 "url":      '/emailintegrationsmtpconfig',
                 "abstract": false,
                 "template": '<emailintegrationsmtpconfig></emailintegrationsmtpconfig>'

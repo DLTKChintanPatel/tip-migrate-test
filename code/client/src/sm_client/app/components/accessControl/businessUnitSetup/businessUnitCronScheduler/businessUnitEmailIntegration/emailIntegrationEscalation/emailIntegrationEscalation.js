@@ -17,11 +17,11 @@ let emailIntegrationEscalation = angular.module('emailIntegrationEscalation', [
     schedule.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
-        $urlRouterProvider.when('/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitemailintegration/emailintegrationescalation', '/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitemailintegration/emailintegrationescalation/agentlog');
+        $urlRouterProvider.when('/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitemailintegration/emailintegrationescalation', '/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitemailintegration/emailintegrationescalation/agentlog');
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.accesscontrol.businessunitsetup.businessunitintegration.businessunitemailintegration.emailintegrationescalation', {
+            .state('app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationescalation', {
                 "url":      '/emailintegrationescalation',
                 // "abstract": false,
                 "template": '<emailintegrationescalation></emailintegrationescalation>'

@@ -16,7 +16,7 @@ let emailIntegrationEventViewer = angular.module('emailIntegrationEventViewer', 
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.accesscontrol.businessunitsetup.businessunitintegration.businessunitemailintegration.emailintegrationeventviewer', {
+            .state('app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationeventviewer', {
                 "url":      '/emailintegrationeventviewer',
                 "abstract": false,
                 "template": '<emailintegrationeventviewer></emailintegrationeventviewer>'

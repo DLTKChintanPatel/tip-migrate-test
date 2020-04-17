@@ -2,9 +2,9 @@
 'use strict';
 import $log from 'hlog';
 
-import BusinessUnitIntegrationController from '../businessUnitIntegration.controller';
+import BusinessUnitCronSchedulerController from '../businessUnitCronScheduler.controller';
 
-class BusinessUnitEmailIntegrationController extends BusinessUnitIntegrationController {
+class BusinessUnitEmailIntegrationController extends BusinessUnitCronSchedulerController {
     constructor(name, dataService, businessUnitEmailIntegrationDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, businessUnitEmailIntegrationDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         super.activate();

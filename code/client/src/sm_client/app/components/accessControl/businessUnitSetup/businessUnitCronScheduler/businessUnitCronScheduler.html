@@ -11,6 +11,14 @@
                         {{vm.vari[0].SR_MONTHLY_RESULT}}
                     </a>
                 </li>
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:10em">
+                    <a id="nav_sub_tab_approval_group" ng-attr-title="{{vm.vari[0].EMAIL}}"
+                        class="inner_tab wrap-lablel"
+                        ui-sref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].EMAIL}}
+                    </a>
+                </li>
                 <li id="query" role="presentation" ui-sref-active="active" style="max-width:20em">
                     <a id="nav_sub_tab_outbound_interface" ng-attr-title="{{vm.vari[0].DPM_RESULTS}}"
                         class="inner_tab wrap-lablel"
