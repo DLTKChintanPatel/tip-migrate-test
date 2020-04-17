@@ -1,11 +1,11 @@
 package com.tiptech.cleandbtool.entities.enums;
 
 public class Settings {
-    public static int WINDOW_WIDTH = 500;
-    public static int WINDOW_HEIGHT = 500;
+    public static int WINDOW_WIDTH = 800;
+    public static int WINDOW_HEIGHT = 800;
     public static String directory = System.getProperty("user.dir");
     public static String os = System.getProperty("os.name").toLowerCase();
-    public static String showSqlLog = "true";
+    public static String showSqlLog = "false";
     public static String currentProcessedModule = "";
     public static boolean isCSVWithHeader = true;
     public static double scaleValue = 0.8;

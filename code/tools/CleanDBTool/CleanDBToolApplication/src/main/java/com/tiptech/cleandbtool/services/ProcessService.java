@@ -5,6 +5,7 @@ import com.tiptech.cleandbtool.dto.ItemMaster;
 import com.tiptech.cleandbtool.entities.enums.Enums.MODULE;
 import com.tiptech.cleandbtool.entities.enums.Settings;
 import com.tiptech.cleandbtool.utils.SwingWorker;
+import com.tiptech.cleandbtool.utils.Utils;
 import com.tiptech.cleandbtool.views.uielements.RingProgressIndicator;
 import javafx.application.Platform;
 
@@ -74,6 +75,7 @@ public class ProcessService{
     }
 
     private boolean processPartNumberByModule(String partNumber, String businessUnit, MODULE moduleName) {
+        long startTime = System.currentTimeMillis();
         mainWindowController.updateBeforeProcess(partNumber, businessUnit, moduleName.getValue());
         Settings.currentProcessedModule = moduleName.getValue();
         boolean success = false;
@@ -96,7 +98,9 @@ public class ProcessService{
         }
 
         boolean finalSuccess = success;
-        mainWindowController.updateAfterProcess(finalSuccess, moduleName.getValue());
+        long endTime = System.currentTimeMillis();
+        String elapsedTime = Utils.convertElapsedTimeToString(startTime, endTime);
+        mainWindowController.updateAfterProcess(finalSuccess, moduleName.getValue(), elapsedTime);
         return success;
     }
 }

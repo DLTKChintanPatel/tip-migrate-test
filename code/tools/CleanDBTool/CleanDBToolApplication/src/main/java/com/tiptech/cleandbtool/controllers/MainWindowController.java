@@ -53,14 +53,13 @@ public class MainWindowController{
     public void initUiElements() {
         this.scaleValue = Settings.scaleValue;
         mainAnchorPane = new AnchorPane();
-        mainAnchorPane.setMaxSize(800*scaleValue, 800*scaleValue);
-        mainAnchorPane.setMinSize(800*scaleValue, 800*scaleValue);
+        mainAnchorPane.setMaxSize(Settings.WINDOW_HEIGHT*scaleValue, Settings.WINDOW_HEIGHT*scaleValue);
+        mainAnchorPane.setMinSize(Settings.WINDOW_HEIGHT*scaleValue, Settings.WINDOW_HEIGHT*scaleValue);
         mainAnchorPane.setStyle("-fx-background-color: FFFFFF");
 
         fileChooser = new Button();
         fileChooser.setAlignment(Pos.CENTER);
-        fileChooser.setMaxSize(140*scaleValue, 40*scaleValue);
-        fileChooser.setMinSize(140*scaleValue, 40*scaleValue);
+        fileChooser.setPrefSize(140*scaleValue, 40*scaleValue);
         fileChooser.setText("Select a File");
         fileChooser.setTextAlignment(TextAlignment.CENTER);
         fileChooser.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-weight: bold;");
@@ -247,9 +246,10 @@ public class MainWindowController{
         Log.appendLog(text);
     }
 
-    public void updateAfterProcess(boolean isCompleted, String moduleName) {
+    public void updateAfterProcess(boolean isCompleted, String moduleName, String elapsedTime) {
         String text = "Process for Module: " + moduleName;
         text += isCompleted ? "... Completed." : "... Failed";
+        text += "\n  " + elapsedTime;
         Log.appendLog(text);
     }
 
