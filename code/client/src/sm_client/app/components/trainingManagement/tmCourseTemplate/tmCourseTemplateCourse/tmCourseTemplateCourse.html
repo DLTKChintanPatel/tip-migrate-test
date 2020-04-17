@@ -182,25 +182,25 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TESTING_REQ}}">{{vm.vari[0].TESTING_REQ}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <label>{{vm.vari[0].TESTING_REQUIRED}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Testing_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TESTING_REQUIRED}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRecord.testingReq" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()"/>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label>{{vm.vari[0].CERTIFICATE_REQUIRED}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Certificate_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CERTIFICATE_REQUIRED}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRecord.certificateReq" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()"/>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label>{{vm.vari[0].GRADE_REQUIRED}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Grade_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GRADE_REQUIRED}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRecord.gradeReq" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()"/>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label>{{vm.vari[0].GRADE_PARAMETERS}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Grade_Parameters', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GRADE_PARAMETERS}}</label>
                                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.gradeParams" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -212,7 +212,7 @@
                     <fieldset class="scheduler-border">
                         <div class="row">
                             <div class="col-md-12">
-                                <label>{{vm.vari[0].REFRESHER_COURSE_ONLY}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Refresher_Course_Only', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REFRESHER_COURSE_ONLY}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-model="vm.domain.currentSelectedRecord.refresherCourseOnly" ng-change="vm.dataChanged()"/>
                             </div>
                         </div>
@@ -224,7 +224,7 @@
     <div class="margin-btn-rows">
         <div class="row">
             <div class="col-sm-12">
-                <label>{{ vm.vari[0].COURSE_PURPOSE }}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].COURSE_PURPOSE }}</label>
                 <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 </div>
             </div>
