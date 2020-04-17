@@ -1,4 +1,4 @@
-// LINT_TAG E482CA83E1C34039D41B126D3C3064302FFBEBE5732A819749612DDC4017D9FC
+// LINT_TAG 29DB6BEB0E91CF9346A1F4D12CE5F366240BC389328A64A81CDFC23CA50FA6CA
 /**
  * Base controller class
  */
@@ -700,6 +700,17 @@ class ComponentController {
                     element.acceptPolingValueEvent = (id) => {
                         this[element.acceptPolingValueEventName](id);
                     };
+                }
+                if (element.helpName) {
+                    element.labelMouseEnterEvent = (id) => {
+                        this.openHelpInfo(element.helpName, this);
+                    };
+                    element.labelMouseLeaveEvent = (id) => {
+                        this.cleanHelpTImer(this.timer);
+                    };
+                } else {
+                    element.labelMouseEnterEvent = (id) => {};
+                    element.labelMouseLeaveEvent = (id) => {};
                 }
             });
         }
@@ -1969,7 +1980,7 @@ class ComponentController {
             return response.then(result => {
                 if (result.data) {
                     this.userData.interfaceProfileListForCurrentBU = angular.copy(result.data.interfaceProfileToBuDTO);
-                return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
+                    return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
                 }
             });
         } else {
