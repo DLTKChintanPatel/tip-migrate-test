@@ -1,4 +1,4 @@
-// LINT_TAG 2B71B6EFE06554B9411EB5012981B390228E87F65ED190A5FDE8C0CD0E0F81A3
+// LINT_TAG 762C374BADEF1A119DD054F70BAA06D7A3FF31BE9E052057BA5DA4CF378A3E5A
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -7,7 +7,7 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class WOListController extends MasterDataController {
-    constructor(woListService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(woListService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('woList', dataService, mdworkorderdomain, woListService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
@@ -19,6 +19,8 @@ class WOListController extends MasterDataController {
         this.woListGridContainer = this.enums.WO_LIST_GRID_CONTAINER;
         this.woListGridGenericName = this.enums.WO_LIST_GRID_GENERIC_NAME;
         this.woListgridCanEdit = this.gridCanEdit;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.$timeout = $timeout;
 
         var self = this;
         if ( this.vari ) {
@@ -89,6 +91,13 @@ class WOListController extends MasterDataController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
+
+        if (this.domain.fromSfeWoPriorty) {
+            gridConfig.selection = {
+                "mode": "multiple"
+            };
+        }
+
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
@@ -172,6 +181,117 @@ class WOListController extends MasterDataController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.woListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false );
+    }
+
+    isMassUpdateDisabled() {
+        let dataGrid = getGridInstance( this.woListGridContainer );
+        let selectedWorkOrderList;
+        if (dataGrid) {
+            selectedWorkOrderList = dataGrid.getSelectedRowsData();
+        }
+        return (this.domain.isReadOnlyFromSfeWoPriority || this.objectIsEmpty(selectedWorkOrderList));
+    }
+
+    openMassUpdateModal() {
+        this.sfeWoPriority = null;
+        this.prioritySequence = null;
+        this.clearExisting = false;
+        this.getPriorityAndPrioritySeqMap();
+        angular.element("#woPriorityMassUpdateModal").modal('show');
+    }
+
+    massUpdateClickOk() {
+        let dataGrid = getGridInstance( this.woListGridContainer );
+        let selectedWorkOrderList = dataGrid.getSelectedRowsData();
+        if (this.clearExisting == false && this.isNullOrEmpty(this.sfeWoPriority)) {
+            let warnMessage = this.vari[0].PLEASE_MAKE_A_SELECTION_BEFORE_CONTINUING;
+            this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.focusId('sfeWoPriorityId');
+            });
+            return;
+        }
+
+        let workOrderList = selectedWorkOrderList.map(item => {
+            return item.workOrder;
+        });
+        let params = {
+            "workOrderList": workOrderList,
+            "priority":      this.sfeWoPriority,
+            "isDelete":      this.clearExisting == null ? false : this.clearExisting,
+            "businessUnit":  this.userData.businessUnit
+        };
+        this.woListService.massUpdateWorkOrderSfePriority(params).then(data=> {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (this.clearExisting) {
+                    this.updateViewForClearExisting(workOrderList);
+                } else {
+                    this.updateViewForNonClearExisting(data.sfePriorityList);
+                }
+            }
+            angular.element("#woPriorityMassUpdateModal").modal('hide');
+        });
+    }
+
+    updateViewForClearExisting(workOrderList) {
+        this.domain.currentGridResults.forEach(item => {
+            let found = workOrderList.find(item2 => item.workOrder == item2);
+            if (found) {
+                item.priority = null;
+                item.prioritySn = null;
+            }
+        });
+
+        this.woListGridData.forEach(item => {
+            let found = workOrderList.find(item2 => item.workOrder == item2);
+            if (found) {
+                item.priority = null;
+                item.prioritySn = null;
+            }
+        });
+    }
+
+    updateViewForNonClearExisting(sfePriorityList) {
+        this.domain.currentGridResults.forEach(item => {
+            let found = sfePriorityList.find(item2 => item.workOrder == item2.workOrder);
+            if (found) {
+                item.priority = found.priority;
+                item.prioritySn = found.prioritySn;
+            }
+        });
+
+        this.woListGridData.forEach(item => {
+            let found = sfePriorityList.find(item2 => item.workOrder == item2.workOrder);
+            if (found) {
+                item.priority = found.priority;
+                item.prioritySn = found.prioritySn;
+            }
+        });
+    }
+
+    clearExistingValues() {
+        if (this.clearExisting) {
+            this.sfeWoPriority = null;
+            this.prioritySequence = null;
+        }
+    }
+
+    getPriorityAndPrioritySeqMap() {
+        this.priorityAndPrioritySeqMap = [];
+        this.domain.sfeWoPriorities.forEach(item => {
+            this.priorityAndPrioritySeqMap[item.priority] = item.prioritySequence;
+        });
+    }
+
+    updatePrioritySeq() {
+        this.prioritySequence = this.priorityAndPrioritySeqMap[this.sfeWoPriority];
+    }
+
+    focusId(id) {
+        this.$timeout(() => {
+            angular.element('#' + id).focus();
+        }, 0);
     }
 }
 

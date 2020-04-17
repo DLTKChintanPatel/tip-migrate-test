@@ -1,4 +1,4 @@
-// LINT_TAG E5B1602F849E87913EADA7FEA14662E3F86B1A2F9D36E3910B2D90EFF3B24CBD
+// LINT_TAG FBD6A44FE2DDC7B19004CAF864C7637624C6B96C5502725A5257D59E32CA163A
 'use strict';
 
 class woListService {
@@ -253,6 +253,10 @@ class woListService {
             }
         ];
         return columns;
+    }
+
+    massUpdateWorkOrderSfePriority(params) {
+        return this.dataService.massUpdateWorkOrderSfePriority(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

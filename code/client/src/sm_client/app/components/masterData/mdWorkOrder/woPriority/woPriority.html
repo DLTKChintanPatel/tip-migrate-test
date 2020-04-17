@@ -2,10 +2,10 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="New" ng-disabled="vm.domain.screenIsViewOnly || vm.recordEdited || !vm.getCurrentSelectedWorkOrder() || vm.isSfePriorityExist()" ng-click="vm.addNewSfeWoPriority()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.screenIsViewOnly || vm.recordEdited || !vm.getCurrentSelectedWorkOrder() || !vm.isSfePriorityExist()" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="vm.domain.screenIsViewOnly || !vm.getCurrentSelectedWorkOrder() || !vm.recordEdited" ng-click="vm.saveSfePriorityRecord()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.screenIsViewOnly || !vm.getCurrentSelectedWorkOrder() || !vm.recordEdited" ng-click="vm.cancelChange()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="New" ng-disabled="vm.isEditable() || vm.recordEdited || !vm.getCurrentSelectedWorkOrder() || vm.isSfePriorityExist()" ng-click="vm.addNewSfeWoPriority()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="vm.isEditable() || vm.recordEdited || !vm.getCurrentSelectedWorkOrder() || !vm.isSfePriorityExist()" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || !vm.recordEdited" ng-click="vm.saveSfePriorityRecord()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || !vm.recordEdited" ng-click="vm.cancelChange()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -14,7 +14,7 @@
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}"> {{vm.vari[0].SFE_WORK_ORDER_PRIORITY}} </label>
-                <select class="form-control input-sm" ng-disabled="vm.domain.screenIsViewOnly || !vm.getCurrentSelectedWorkOrder() || (!vm.isSfePriorityExist() && !vm.recordEdited )"  ng-model="vm.sfePriority.priority" ng-change="vm.dataChanged()" ng-disabled="" ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"></select>
+                <select class="form-control input-sm" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || (!vm.isSfePriorityExist() && !vm.recordEdited )"  ng-model="vm.sfePriority.priority" ng-change="vm.dataChanged()" ng-disabled="" ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"></select>
             </div>
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
