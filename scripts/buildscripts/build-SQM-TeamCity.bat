@@ -42,7 +42,7 @@ copy /B CleanDBToolApplication\target\CleanDB-Tool.jar ..\sqm_installer\sm_insta
 
 cd ..
 cd sqm_installer
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.12Dev"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.12DevA"
 cd ..
 REM md .\product\DBscripts
 xcopy /s .\database_scripts\Done .\product\DBscripts
