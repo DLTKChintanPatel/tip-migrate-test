@@ -1,4 +1,4 @@
-// LINT_TAG BDF0E4F6F2A2A984D36DB9AAD4E0F9789BD791C1AA454330F479DD0639241B5D
+// LINT_TAG 965FA6B7E654303A9F37D224FCF33C50B194693470ECC2C81F770183FDF5B35E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,6 +93,16 @@ public class PopupMigrationDAO {
         predicates.add(builder.equal(root.get("moduleName"), moduleName));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<GUiCustomRecords> popupsByBusinessUnit = session.createQuery(criteria).getResultList();
+        return popupsByBusinessUnit;
+    }
+
+    public GUiCustomRecords getGUiCustomRecord(long revision, long modulePk, long moduleRev,  Session session, String moduleName) {
+        Criteria cr = session.createCriteria(GUiCustomRecords.class);
+        cr.add(Restrictions.eq("revision", revision));
+        cr.add(Restrictions.eq("moduleFk", modulePk));
+        cr.add(Restrictions.eq("moduleRev", moduleRev));
+        cr.add(Restrictions.eq("moduleName", moduleName));
+        GUiCustomRecords popupsByBusinessUnit = (GUiCustomRecords) cr.uniqueResult();
         return popupsByBusinessUnit;
     }
     
