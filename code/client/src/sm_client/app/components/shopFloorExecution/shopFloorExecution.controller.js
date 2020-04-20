@@ -1,4 +1,4 @@
-// LINT_TAG D887D6BC6AF88CCD9D0E492896CBF092CB9924D0650F36706EE674DD0BB1015D
+// LINT_TAG A8A64E83992474BBEA5B4C667976100C0A9FEF51B04E0899CE84AFDECBF573E1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3657,7 +3657,7 @@ class ShopFloorExecutionController extends ComponentController {
                 noCompletableBatch = true;
             }
             if (noCompletableBatch) {
-                let preventionMsg = this.getVariMessage("A_COMPLETE_TRANSACTION_CANNOT_BE_PERFORMED_WITH_NO_OPEN_DATA_COLLECTION_BATCH_RECORD");
+                let preventionMsg = this.getVariMessage("NO_OPEN_BATCH_RECORDS_ARE_AVAILABLE_TO_ASSOCIATE_TO_THIS_COMPLETION_ACTION");
                 this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         } else {
@@ -9778,7 +9778,7 @@ class ShopFloorExecutionController extends ComponentController {
                 });
             }
             if (openQty < completableQty) {
-                let preventionMsg = this.getVariMessage("A_COMPLETE_TRANSACTION_CANNOT_BE_PERFORMED_WITH_NO_OPEN_DATA_COLLECTION_BATCH_RECORD");
+                let preventionMsg = this.getVariMessage("NO_OPEN_BATCH_RECORDS_ARE_AVAILABLE_TO_ASSOCIATE_TO_THIS_COMPLETION_ACTION");
                 this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
