@@ -876,7 +876,8 @@ public class WorkOrderDAO extends BaseDAO {
              request.getRouteRev(), 
              request.getAllowQueryLbu().equals("T"),
              request.getPlanNumber(),
-             request.getPlanRevision());
+             request.getPlanRevision(),
+             0);
  }
     public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(
             String workOrder, 
@@ -885,7 +886,8 @@ public class WorkOrderDAO extends BaseDAO {
             long routeRev, 
             boolean allowQueryLbu,
             long planNumber,
-            long planRevision) {
+            long planRevision,
+            long stepOrder) {
     
         StringBuffer sb = new StringBuffer(11000);
         sb.append("SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, \n");  //0
@@ -1053,6 +1055,9 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n");
         }
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n");
+        if(stepOrder != 0) {
+            sb.append("AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder \n");
+        }
         // Two types of operation can be added to step.
         // First type: Operation having same plan number/revision
         // Second type: Operation having no plan details and is common operation
@@ -1073,6 +1078,9 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("routeRev", routeRev);
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);
+        if(stepOrder != 0) {
+            query.setParameter("stepOrder", stepOrder);
+        }
         
         List<Object[]> queryResult = query.list();
 
@@ -1086,7 +1094,7 @@ public class WorkOrderDAO extends BaseDAO {
 
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev, boolean allowQueryLbu) {
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
-        List<WorkOrderOperationsResponseDTO> resultList = getWorkOrderOperationsItems(workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, 0, 0);
+        List<WorkOrderOperationsResponseDTO> resultList = getWorkOrderOperationsItems(workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, 0, 0, 0);
         response.setWorkOrderOperationsList(resultList);
         return response;
     }
@@ -2913,6 +2921,6 @@ public class WorkOrderDAO extends BaseDAO {
         List<GWorkOrderOperationSteps> responseList = query.list();
 
         return responseList;
-    }
+}
 
 }
