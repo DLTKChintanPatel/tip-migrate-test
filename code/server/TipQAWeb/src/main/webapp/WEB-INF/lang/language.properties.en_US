@@ -9861,3 +9861,4 @@ UPDATE_SFE_WORK_ORDER_PRIORITY = Update SFE Work Order Priority
 PRIORITY_SEQUENCE = Priority Sequence
 PLEASE_MAKE_A_SELECTION_BEFORE_CONTINUING = Please make a selection before continuing
 CRON_SCHEDULER = CRON Scheduler
+DUPLICATE_PROFILE_NAME = An Interface profile with the same name already exists in the system. Please choose a different name.

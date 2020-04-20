@@ -1,4 +1,4 @@
-// LINT_TAG 1ABF7380761EE962A475E26C936679598D2C8BB2D6A48B0D4B1B4B8A41D7CD2D
+// LINT_TAG 39ADA93F152D976A55081E1138FAAE429F48F07EC7464FD41F3053B7C48870F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -177,9 +177,12 @@ public class InterfaceService {
         return response;
     }
     
-    public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request) throws SQLException {
+    public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request) throws Exception {
 
         String revisedBy = userInfo.getLoginId();
+        if(request.isIsCreating() && interfaceDAO.getInterfaceProfile(request.getProfileName()) != null){
+            throw new Exception("DUPLICATE_PROFILE_NAME");
+        }
         Boolean response = interfaceDAO.saveInterfaceProfile(request, revisedBy);
         
         return response;
