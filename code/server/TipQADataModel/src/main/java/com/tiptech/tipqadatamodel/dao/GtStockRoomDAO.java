@@ -1,4 +1,4 @@
-// LINT_TAG 5E9EBEA4C5C44FC25609FC3CD7C6CA0B867F2E986342528018431EC23B4EE54C
+// LINT_TAG DC006BC485E837CC60A57C90D2422A7CCEB5960BFCF83C0BA9CA3360456587FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,14 +97,18 @@ public class GtStockRoomDAO extends BaseDAO {
             cr.add(Restrictions.in("securityGroup", securityGroups));
             cr.add(Restrictions.eq("businessUnit", busUnit));
             cr.add(Restrictions.in("gtype", gtypeList));
-            response = cr.list();
-            if(!isNull(response)){
+            List<AcGtAccess> queryResponse = cr.list();
+            if(!isNull(queryResponse)){
                 buList.add(busUnit);
-                for(AcGtAccess acGtAccess : response){
+                for(AcGtAccess acGtAccess : queryResponse){
                     GtStockRoom stockRoom = getStockRoom(acGtAccess.getStockRoom(), "A", acGtAccess.getBusinessUnit(), buList);
                     GtType gtType = gtTypeDAO.getGtType(acGtAccess.getGtype(), acGtAccess.getBusinessUnit(), buList);
+                    if(stockRoom == null) {
+                        continue;
+                    }
                     acGtAccess.setStockRoomDesc(stockRoom != null ? stockRoom.getStockRoomDesc() : "");
                     acGtAccess.setGtTypeDesc(gtType != null ? gtType.getGtypeDesc() : "");
+                    response.add(acGtAccess);
                 }
             }
         } 
