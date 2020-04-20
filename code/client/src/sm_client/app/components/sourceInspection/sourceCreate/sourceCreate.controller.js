@@ -1,4 +1,4 @@
-// LINT_TAG FEFC625B3DAC0C2A3CC736532F1093CA1D310B5A647737E916EF3DA8D94C1BB
+// LINT_TAG CFD967B1D9709E5D82A95726D551F08610D8A1B147392B5940805832A4A92969
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -443,6 +443,10 @@ class SourceCreateController extends ComponentController {
             }
             if (this.inspQty == null || this.inspQty === '') {
                 this.requiredInspQty = true;
+                this.warningMessage = this.vari[0].INSP_QTY_REQ;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    $('#inspQty').focus();
+                });
                 isValid = false;
             } else {
                 this.requiredInspQty = false;
