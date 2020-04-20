@@ -1,4 +1,4 @@
-// LINT_TAG B0B486D6553A59C15056F13FDEEB3FDA7078CC9CC52157A155A703FB02A94ECB
+// LINT_TAG 2703E956AD001F7B8265DD7B0CF28A3911A6F35F3D5EDAEEDD3F16510D773BAC
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -946,7 +946,9 @@ class RiSpecificCriteriaController extends ComponentController {
                 getGridInstance(this.newSpecCritGridContainer).option('columns', this.getListGridColumns(this.vari[0], this.showError));
                 // this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
                 // angular.element("#copyCriteriaResultTab").tab('show');
-                angular.element("#fndContCopyCriteria").trigger('click');
+                setTimeout(() => {
+                    angular.element("#fndContCopyCriteria").trigger('click');
+                }, 100);
                 this.refreshCopyCritResultGrids();
             }
         });
