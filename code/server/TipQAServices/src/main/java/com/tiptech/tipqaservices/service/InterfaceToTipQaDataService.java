@@ -1,4 +1,4 @@
-// LINT_TAG D35351B3CAC35C7A85E32257FBE4A28117F9EFD72A8A4971693B6BDCC20990BD
+// LINT_TAG F2655037B050F1004A44E80A6402919CA031528C8A38399A4FB6C37061A5AAD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5888,7 +5888,7 @@ public class InterfaceToTipQaDataService {
         boolean prefixReceiver = false;
         if ("ORACLE".equals(agentInfo.getMrpType())) {
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-            isCombined = isNull(agentOptions.CombineReceivers) && agentOptions.CombineReceivers;
+            isCombined = !isNull(agentOptions.CombineReceivers) && agentOptions.CombineReceivers;
             if (agentOptions.prefixReceiver != null && agentOptions.prefixReceiver) {
                 prefixReceiver = true;
             }
