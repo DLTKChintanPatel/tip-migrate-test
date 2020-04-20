@@ -1,4 +1,4 @@
-// LINT_TAG F0C33B4A0E8AE6E3F93672C2DF4AF160C2587837646EC024F349DAD82175D601
+// LINT_TAG 1ABF7380761EE962A475E26C936679598D2C8BB2D6A48B0D4B1B4B8A41D7CD2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -320,7 +320,7 @@ public class InterfaceService {
             Date nextStartTime = null;
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus())) {
                 try{
-                      nextStartTime = AgentUtil.calculateNextRunTime(null, request.getScheduleType(), request.getScheduleInterval(), dateUtils.getCurrentDBDate());
+                       nextStartTime = dateUtils.addOrSubtractSeconds(dateUtils.getCurrentDBDate(), 60);
                       
                 }catch(Exception ex){
                     isChangeStatus = false;
