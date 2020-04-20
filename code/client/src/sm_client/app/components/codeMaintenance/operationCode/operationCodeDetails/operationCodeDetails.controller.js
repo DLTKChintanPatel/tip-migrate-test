@@ -1,4 +1,4 @@
-// LINT_TAG 254B78380ED834E50397534CC718FD2C522F29F94D0C3FEA8C167B0C3BD876F2
+// LINT_TAG 59AD7FA8D5EDB9CC81228CB0DC7CB64BAE72E3802318480E0621527DA87584AD
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -82,6 +82,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             "I": this.vari[0].IN_PROCESS_INSPECTION,
             "S": this.vari[0].SIMPLE_TEST_INSPECTION,
             "N": this.vari[0].NORMAL_MANUFACTURING,
+            "P": this.vari[0].PARENT_OPERATION
         };
         this.reqSfeWitnessList = [ 'N', 'M', 'P' ];
         this.requiredToolsList = [];
@@ -238,6 +239,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             "I": this.vari[0].IN_PROCESS_INSPECTION,
             "S": this.vari[0].SIMPLE_TEST_INSPECTION,
             "N": this.vari[0].NORMAL_MANUFACTURING,
+            "P": this.vari[0].PARENT_OPERATION
         };
         this.screenIsViewOnly = false;
         this.isNew = true;
@@ -515,7 +517,12 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     operationMethodChanged () {
-        if ( this.operationRecord.launchExternalType != 'N' ) {
+        if (this.operationRecord.launchExternalType == 'P') {
+            this.operationRecord.opControlFromHost = "F";
+            this.operationRecord.opControlInspection = "F";
+            this.operationRecord.opControlOsp = "F";
+            this.operationRecord.opControlManufacturing = "T";
+        } else if ( this.operationRecord.launchExternalType != 'N' ) {
             this.operationRecord.reqSfeWitness == 'N';
         } else {
             this.operationRecord.opControlManufacturing = "T";

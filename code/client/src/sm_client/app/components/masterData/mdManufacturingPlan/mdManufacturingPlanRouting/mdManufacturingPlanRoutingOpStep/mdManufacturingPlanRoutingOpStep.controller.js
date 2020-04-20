@@ -1,4 +1,4 @@
-// LINT_TAG FEDB4132741678F3FD8BFBF76D771BB16494F67D929AAECE96F6D41B13A979E
+// LINT_TAG E9789C7C67E4B0EDD67D1B3D19199E17E785E204BE3D9490017DB2880F8BC72F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -486,6 +486,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             if (self.opRecordedEdited == true && (index >= 0 && index != self.selectedStepIndex)) {
                 e.cancel = true;
             }
+            if (e.data.launchExternalType == "P" && (e.column.dataField == "opControlInspection" || e.column.dataField == "opControlManufacturing" || e.column.dataField == "opControlOsp")) {
+                e.cancel = true;
+            }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
@@ -500,6 +503,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                             { "key": 'N', "value": 'N' },
                             { "key": 'I', "value": 'I' },
                             { "key": 'S', "value": 'S' },
+                            { "key": 'P', "value": 'P' },
                         ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
@@ -652,6 +656,11 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         }
                         e.setValue(args.value.toUpperCase());
                         self.opRecordedEdited = true;
+                        if (args.value == "P") {
+                            self.selectedStep.opControlInspection = false;
+                            self.selectedStep.opControlManufacturing = true;
+                            self.selectedStep.opControlOsp = false;
+                        }
                     };
                 } else if ( e.dataField == 'deptCode' ) {
                     e.editorElement.addClass( "uppercase" );

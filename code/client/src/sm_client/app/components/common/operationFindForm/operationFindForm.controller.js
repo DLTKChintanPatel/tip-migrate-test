@@ -1,4 +1,4 @@
-// LINT_TAG 9F2ED2517B10BAA83B48E0501B51683C4905CCBB7AE79211D257B2E2806B0FDB
+// LINT_TAG F01E97884620AF45E2EEC03D616917C6C7F6AD280AED228FF2A68464D8814A2F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -52,6 +52,11 @@ class OperationFindFormController extends ComponentController {
             item = {
                 "id":   "N",
                 "name": this.vari[0].NORMAL_MANUFACTURING
+            };
+            this.methodTypes.push( item );
+            item = {
+                "id":   "P",
+                "name": this.vari[0].PARENT_OPERATION
             };
             this.methodTypes.push( item );
             item = {
