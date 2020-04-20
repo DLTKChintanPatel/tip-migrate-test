@@ -1,4 +1,4 @@
-// LINT_TAG FA95918993488D77C0BDE8B732C10D27329E29077AAFFCA301897B29811A0371
+// LINT_TAG FA1BB099B212D7E152F6238D2DEC7D272E8CD81A412FA795393A565BF54D13EE
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -107,6 +107,7 @@ public class ReceivingInspectionRecordDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateSourceInspDue;
+    private String modelNumber;
 
     public Date getDateSourceInspDue() {
         return dateSourceInspDue;
@@ -847,4 +848,11 @@ public class ReceivingInspectionRecordDTO {
         this.countryCode = countryCode;
     }
 
+    public String getModelNumber() {
+        return modelNumber;
+    }
+
+    public void setModelNumber(String modelNumber) {
+        this.modelNumber = modelNumber;
+    }
 }

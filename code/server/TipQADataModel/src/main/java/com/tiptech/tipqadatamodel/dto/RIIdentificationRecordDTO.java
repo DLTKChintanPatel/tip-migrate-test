@@ -1,4 +1,4 @@
-// LINT_TAG 370766B12842C1E8152C723E2C0DE7A4ABB4B5054DC354A922279A3AF12E69B8
+// LINT_TAG 7A65A1E99ABC59C0DE69632672FD339B66ED1DAF806BDF244CDB19E0C4930FC7
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -20,6 +20,7 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     private List<LinkedNcDTO> linkedNcRecords;
     private String auditCommentsText;
     private String traceBySerialNumber;
+    private String modelNumber;
 
     private List<String> userAcceptedWarnings;
 
@@ -143,4 +144,11 @@ public class RIIdentificationRecordDTO extends BaseDTO {
         return "RIIdentificationRecordDTO{" + "riRecord=" + riRecord + ", partIsOnHold=" + partIsOnHold + ", partDesc=" + partDesc + ", partCriticalityDesc=" + partCriticalityDesc + ", vname=" + vname + ", contractHeader=" + contractHeader + ", contractLineItem=" + contractLineItem + ", priorityRating=" + priorityRating + ", deliveryDateDetail=" + deliveryDateDetail + ", transactList=" + transactList + ", auditCommentsText=" + auditCommentsText + ", userAcceptedWarnings=" + userAcceptedWarnings + '}';
     }
 
+    public String getModelNumber() {
+        return modelNumber;
+    }
+
+    public void setModelNumber(String modelNumber) {
+        this.modelNumber = modelNumber;
+    }
 }

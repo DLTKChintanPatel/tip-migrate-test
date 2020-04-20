@@ -1,4 +1,4 @@
-// LINT_TAG 45C1DDD7CC7039BE3ACAC7DDD0E859EDF11B34742CB37B067B7D24FF0670B1F
+// LINT_TAG 48A9F0146FB25BA438036AC68DBA79AC9BB8025596B2BE1B9288E6107FD2D64D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ public class InterfaceProfileRequestDTO extends BaseDTO {
     private String schemaName;
     private String schemaPassword;
     private Boolean deleteProfile;
+    private boolean isCreating;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -93,5 +94,12 @@ public class InterfaceProfileRequestDTO extends BaseDTO {
     public void setDeleteProfile(Boolean deleteProfile) {
         this.deleteProfile = deleteProfile;
     }
-    
+
+    public boolean isIsCreating() {
+        return isCreating;
+    }
+
+    public void setIsCreating(boolean isCreating) {
+        this.isCreating = isCreating;
+    }
 }

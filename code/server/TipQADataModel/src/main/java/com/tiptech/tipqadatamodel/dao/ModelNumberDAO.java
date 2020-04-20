@@ -1,3 +1,4 @@
+// LINT_TAG E559EF7CB19FC3096137E958EEC92C6745C314C896B5ABE5BE844AA29A7740CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GModelNumber;
+import com.tiptech.tipqadatamodel.domain.GModelToLoginidRel;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -23,7 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "ModelNumberDAO")
 @Transactional
-public class ModelNumberDAO {
+public class ModelNumberDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -51,5 +54,18 @@ public class ModelNumberDAO {
         List<GModelNumber> modelNumberList = cr.list();
         return modelNumberList;
     }
-    
+
+    public GModelNumber getModelNumber(String modelNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "modelNumber", modelNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(GModelNumber.class, conditions);
+    }
+
+    public List<GModelToLoginidRel> getLoginIdRelatedToModelNumber(String modelNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "modelNumber", modelNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(GModelToLoginidRel.class, conditions);
+    }
 }

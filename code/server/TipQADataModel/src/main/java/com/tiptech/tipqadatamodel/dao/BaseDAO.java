@@ -1,4 +1,4 @@
-// LINT_TAG 68228037DDA977625431DCEFC74803D7A3C1086AC2A0735B9F473B9BB2A9B107
+// LINT_TAG 8E8CF5CE031ADCFD6282A43708C44FC1701598EA226D0959A92ED35C737117C7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Order;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.util.ArrayList;
@@ -173,6 +174,20 @@ public class BaseDAO {
         }
     }
 
+    public enum OrderType {
+        ORDER_BY_ASC, ORDER_BY_DESC;
+    }
+
+    public static class OrderCondition {
+        private OrderType orderType;
+        private String fieldName;
+
+        public OrderCondition(OrderType orderType, String fieldName) {
+            this.orderType = orderType;
+            this.fieldName = fieldName;
+        }
+    }
+
     private static Predicate getPredicate(QueryCondition queryCondition, CriteriaBuilder builder, Root root) {
         switch (queryCondition.conditionType) {
             case EQ:
@@ -203,6 +218,15 @@ public class BaseDAO {
         return createQuery(domain, conditions, session).getResultList();
     }
 
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders) {
+        Session session = sessionFactory.getCurrentSession();
+        return createQuery(domain, conditions, orders, session).getResultList();
+    }
+
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders, Session session) {
+        return createQuery(domain, conditions, orders, session).getResultList();
+    }
+
     public <T> T querySingle(Class<T> domain, List<QueryCondition> conditions) {
         Session session = sessionFactory.getCurrentSession();
         return createQuery(domain, conditions, session).uniqueResult();
@@ -225,7 +249,36 @@ public class BaseDAO {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         return session.createQuery(criteria);
     }
-/*    
+
+    private <T> org.hibernate.query.Query<T> createQuery(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders, Session session) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<T> criteria = builder.createQuery(domain);
+        Root<T> root = criteria.from(domain);
+        List<Predicate> predicates = new ArrayList<>(conditions.size());
+        List<Order> sortBy = new ArrayList<>(orders.size());
+
+        for (QueryCondition condition: conditions) {
+            predicates.add(getPredicate(condition, builder, root));
+        }
+
+        for(OrderCondition order: orders) {
+            if(order.orderType.equals(OrderType.ORDER_BY_ASC)) {
+                sortBy.add(builder.asc(root.get(order.fieldName)));
+            } else {
+                sortBy.add(builder.desc(root.get(order.fieldName)));
+            }
+        }
+
+        if(sortBy.size() > 0) {
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).orderBy(sortBy);
+        } else {
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        }
+
+        return session.createQuery(criteria);
+    }
+
+/*
     public void saveNext(ZNextId zNextId, Session session) {
         //session.saveOrUpdate(zNextId);
     }

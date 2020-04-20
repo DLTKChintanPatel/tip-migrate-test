@@ -1,4 +1,4 @@
-// LINT_TAG CD74F7589EC4E78773A249838F13D0F86DDFF0E872843BAFF8B9C074DE5F3F59
+// LINT_TAG C196B85385B42E41577AB891F75B9C89FF24BA8AEF91A6FE5D1702E702E349AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SAPAgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -141,16 +142,15 @@ public class InterfaceController {
     }
 
     @RequestMapping(value = "/interface/saveProfile", method = RequestMethod.PUT)
-    public @ResponseBody
-    Boolean saveInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
-        Boolean response = false;
+    public ResponseDTO saveInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
+        ResponseDTO response = new ResponseDTO();
         try {
             if (request != null && request.validate()) {
-                response = interfaceService.saveInterfaceProfile(request);
+                response.setData(interfaceService.saveInterfaceProfile(request));
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            //response.setMessage(e.getMessage());
+            response.setMessage(e.getMessage());
         }
         return response;
     }

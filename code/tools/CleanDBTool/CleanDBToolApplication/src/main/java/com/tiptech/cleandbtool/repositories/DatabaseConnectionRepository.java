@@ -1,8 +1,7 @@
-// LINT_TAG 6CFE902EB6849D8B544E4693021951D33949B57B5DF2726EF4071A9D16922EED
 package com.tiptech.cleandbtool.repositories;
 
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
-import com.tiptech.cleandbtool.entities.enums.Settings;
+import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.utils.Log;
 import com.tiptech.cleandbtool.utils.SwingWorker;
 import com.tiptech.cleandbtool.utils.Utils;
@@ -27,14 +26,12 @@ public class DatabaseConnectionRepository {
     public static final String TYPE_ORACLE = "oracle";
     public static final String TYPE_MSSQL = "mssql";
 
-
     public static void runSql(Connection connection, String sql) throws SQLException {
         Statement stmt = connection.createStatement();
         stmt.execute(sql);
     }
 
     public static void saveConnection(ConnectionSettings connectionSettings) throws Exception {
-
         String appDataFolder = Utils.getAppdataDirectory();
         String fileName ;
         if(Settings.os.contains("linux")) {
@@ -70,10 +67,12 @@ public class DatabaseConnectionRepository {
         if(connectionSettings == null) {
 			throw new Exception("no connection");
 		}
+
         String dataBaseType = connectionSettings.getDatabaseType();
         String connectionUrl = connectionSettings.getConnectionUrl();
         String userName = connectionSettings.getUserName();
         String password = connectionSettings.getPassword();
+
         if(!Objects.isNull(connectionSettings.getDatabaseName()) && !connectionSettings.getDatabaseName().isEmpty() && "mssql".equalsIgnoreCase(dataBaseType)) {
             connectionUrl += ";databaseName=" + connectionSettings.getDatabaseName();
         }
@@ -89,6 +88,7 @@ public class DatabaseConnectionRepository {
                 connectionUrl = "jdbc:sqlserver://" + connectionUrl;
             }
         }
+
         Connection connection = DriverManager.getConnection(connectionUrl,userName,password);
         return  connection;
     }
@@ -97,8 +97,8 @@ public class DatabaseConnectionRepository {
         if(connectionSettings == null) {
 			return;
 		}
-        String serverName = getServerNameFromConnectionSettings(databaseType, connectionSettings);
 
+        String serverName = getServerNameFromConnectionSettings(databaseType, connectionSettings);
         String currentDirectory = Settings.directory;
         String folderPath = currentDirectory+"\\WEB-INF\\database_scripts\\" + directoryName;
 
@@ -124,7 +124,6 @@ public class DatabaseConnectionRepository {
         }
         
         int counter = 0;
-       // MainMenu.initiateProgressBar(listOfFiles.length);
 
         Log.appendLog("Running SQL  Scripts from "+ folderPath+" \n");
 
@@ -138,7 +137,6 @@ public class DatabaseConnectionRepository {
             runSQLFile(connectionSettings, serverName, updatePrepSqlFile);
         }
 
-        
         long startTime = System.nanoTime();
 
         for(File file : listOfFiles) {
@@ -150,15 +148,14 @@ public class DatabaseConnectionRepository {
         }
 
         long endTime = System.nanoTime();
-
         calculateTotalTimeConsumption(startTime, endTime);
-
         Log.appendLog("Done");
     }
 
     public static String getServerNameFromConnectionSettings(String databaseType, 
             ConnectionSettings connectionSettings) {
         String serverName = null;
+
         if("mssql".equalsIgnoreCase(databaseType)) {
             String connectionString = connectionSettings.getConnectionUrl();
             connectionString = connectionString.replace("jdbc:sqlserver://","");
@@ -182,6 +179,7 @@ public class DatabaseConnectionRepository {
                 serverName+= "/" + splittedConnectionUrl[5];
             }
         }
+
         return serverName;
     }
 
@@ -206,22 +204,22 @@ public class DatabaseConnectionRepository {
             proc = processBuilder.start();
             BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));
             BufferedReader stdError = new BufferedReader(new InputStreamReader(proc.getErrorStream()));
-            String s = null;
+            String line = null;
             
-            while ((s = stdInput.readLine()) != null) {
-                if (s.toLowerCase().contains("skipped")) {
+            while ((line = stdInput.readLine()) != null) {
+                if (line.toLowerCase().contains("skipped")) {
                     Log.appendLog(file.getName() + " : Skipped");
                     break;
-                } else if(s.toLowerCase().contains("error")) {
+                } else if(line.toLowerCase().contains("error")) {
                     Log.appendLog(file.getName() + " : Error");
                     throw new Exception("SQL error");
-                } else if(s.toLowerCase().contains("execute")) {
+                } else if(line.toLowerCase().contains("execute")) {
                     Log.appendLog(file.getName() + ": Executing");
                 }
             }
             
-            while ((s = stdError.readLine()) != null) {
-                if(!s.isEmpty()) {
+            while ((line = stdError.readLine()) != null) {
+                if(!line.isEmpty()) {
                     Log.appendLog(file.getName() + " : Error");
                     throw new Exception("SQL error");
                 }

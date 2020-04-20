@@ -1417,7 +1417,6 @@ ALLOW_INSERT_EDIT_DELETE_OF_CRITERIA_STEPS_FROM_EXISTING_STARTED_OR_COMPLETED_IN
 SLD_NEW_CUSTOMER_QAR_NUMBER=Nouveau - Client QAR Nombre
 FILL_DEFECT_WPD=Remplir Defect code WPD
 DATASET_NAME=Nom Dataset
-SITE_CODE_ALREADY_EXISTS=Code du site avec ce nom existe déjà.
 DISPLAY_ORDER_OF_PROCESS_CODE_CRITERIA=Ordre d'affichage des processus Critères de code
 ENTER_VALID_DEFECT_LOCATION_CODE=Entrez valide Defect Emplacement du code
 SURVEY_TYPE=type d'enquête

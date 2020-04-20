@@ -1,4 +1,4 @@
-// LINT_TAG 48E0FAAB6E5109E259D9382269C9B3684E53614BD9FE994E60352ABF04C8177A
+// LINT_TAG C383EF9FE7666E0969B4B8700E0CF59E035931F92C27DB2535455E3B9BFC39FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,6 +78,9 @@ import com.tiptech.tipqadatamodel.dto.StandardToolUsedObj;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
@@ -988,7 +991,8 @@ public class GtReportService {
         List<GtProcessReportToolCriteriaDTO> gtToolCriteriaList = new ArrayList<>();
         List<gtToolCriteriaDTO> measurementList = new ArrayList<>();
         if (request.isIncludeInspectionCriteria()) {
-            gtToolCriteriaList = gtProcessCriteriaResults(businessUnits, gtProcessItem.getGtsn(), attachmentList);
+            gtToolCriteriaList = request.isPreviewCriteria() ? getGtPreviewCriteriaResults(request.getBusinessUnit(), request.getCalType(), gtProcessItem.getCommRefNum(), request.getToolNum(), request.getToolsType()) :
+                    gtProcessCriteriaResults(businessUnits, gtProcessItem.getGtsn(), attachmentList);
             if("printAsCompletelist".equals(request.getMeasurements())) {
                 for(GtProcessReportToolCriteriaDTO measurement : gtToolCriteriaList) {
                     if (measurement.getMeasureList() != null) {
@@ -1369,42 +1373,8 @@ public class GtReportService {
 
         if (!isNull(gtsn)) {
             critList = commonCodeMaintService.transformToolCriteriaResults(businessUnits, gtsn, true);
-            Map<String, GtProcessReportToolCriteriaDTO> gtCalResultPkMap = new HashMap<>();
-            Map<String, GOperationStatus> operationStatusMap = new HashMap<>();
-            for(gtToolCriteriaDTO criteria : critList) {
-                if(!isNullorEmpty(criteria.getOperationStatus())) {
-                    GOperationStatus operationStatus = null;
-                    if(!operationStatusMap.containsKey(criteria.getOperationStatus())) {
-                        operationStatus = operationStatusDAO.getCriteriaStatus(criteria.getOperationStatus(), businessUnits);
-                        operationStatusMap.put(criteria.getOperationStatus(), operationStatus);
-                    } else {
-                        operationStatus = operationStatusMap.get(criteria.getOperationStatus());
-                    }
-                    if(!isNull(operationStatus) && "T".equals(operationStatus.getExcludeCriteriaReportsGt())) {
-                        // exclude this criteria from printing
-                        continue;
-                    }
-                }
-
-                String critCode =  criteria.getCritCode();
-                if(gtCalResultPkMap.containsKey(critCode)) {
-                    gtCalResultPkMap.get(critCode).addMeasure(criteria);
-                } else {
-                    GtProcessReportToolCriteriaDTO gtProcessReportTool = new GtProcessReportToolCriteriaDTO();
-                    copyProperties(criteria, gtProcessReportTool);
-                    gtProcessReportTool.addMeasure(criteria);
-                    gtProcessReportToolCriteriaList.add(gtProcessReportTool);
-                    gtCalResultPkMap.put(critCode, gtProcessReportTool);
-                }
-                if(!isNull(criteria.getResultAttachmentGrp()) && criteria.getResultAttachmentGrp() > 0) {
-                    AttachmentRequestDTO atReq = new AttachmentRequestDTO();
-                    atReq.setAttachmentGrp(criteria.getResultAttachmentGrp());
-                    atReq.setModuleType("GT");
-                    attachmentList.add(atReq);
-                }
-            }
+            gtProcessReportToolCriteriaList = prepareCriteriaDtoForReport(critList, businessUnits, attachmentList);
         }
-
         return gtProcessReportToolCriteriaList;
     }
     
@@ -1502,5 +1472,68 @@ public class GtReportService {
         
         reportService.exportToPdf(jasperPrint, response, "Assets Currently In Use.pdf");
         return response;
+    }
+
+    private List<GtProcessReportToolCriteriaDTO> prepareCriteriaDtoForReport (List<gtToolCriteriaDTO> critList, List<String> businessUnits, List <AttachmentRequestDTO> attachmentList) {
+        List<GtProcessReportToolCriteriaDTO> gtProcessReportToolCriteriaList = new ArrayList<>();
+        Map<String, GtProcessReportToolCriteriaDTO> gtCalResultPkMap = new HashMap<>();
+        Map<String, GOperationStatus> operationStatusMap = new HashMap<>();
+        for(gtToolCriteriaDTO criteria : critList) {
+            if(!isNullorEmpty(criteria.getOperationStatus())) {
+                GOperationStatus operationStatus = null;
+                if(!operationStatusMap.containsKey(criteria.getOperationStatus())) {
+                    operationStatus = operationStatusDAO.getCriteriaStatus(criteria.getOperationStatus(), businessUnits);
+                    operationStatusMap.put(criteria.getOperationStatus(), operationStatus);
+                } else {
+                    operationStatus = operationStatusMap.get(criteria.getOperationStatus());
+                }
+                if(!isNull(operationStatus) && "T".equals(operationStatus.getExcludeCriteriaReportsGt())) {
+                    // exclude this criteria from printing
+                    continue;
+                }
+            }
+
+            String critCode =  criteria.getCritCode();
+            if(gtCalResultPkMap.containsKey(critCode)) {
+                gtCalResultPkMap.get(critCode).addMeasure(criteria);
+            } else {
+                GtProcessReportToolCriteriaDTO gtProcessReportTool = new GtProcessReportToolCriteriaDTO();
+                copyProperties(criteria, gtProcessReportTool);
+                gtProcessReportTool.addMeasure(criteria);
+                gtProcessReportToolCriteriaList.add(gtProcessReportTool);
+                gtCalResultPkMap.put(critCode, gtProcessReportTool);
+            }
+            if(!isNull(criteria.getResultAttachmentGrp()) && criteria.getResultAttachmentGrp() > 0 && !isNull(attachmentList)) {
+                AttachmentRequestDTO atReq = new AttachmentRequestDTO();
+                atReq.setAttachmentGrp(criteria.getResultAttachmentGrp());
+                atReq.setModuleType("GT");
+                attachmentList.add(atReq);
+            }
+        }
+        return gtProcessReportToolCriteriaList;
+    }
+
+    private List<GtProcessReportToolCriteriaDTO> getGtPreviewCriteriaResults(String businessUnit, String calType,
+                                                                             String commRefNum, String toolNum, String toolsType) throws Exception{
+        List<String> businessUnits = new ArrayList<>(1);
+        businessUnits.add(businessUnit);
+        List<gtToolCriteriaDTO> critList = new ArrayList<>();
+        List<GtProcessReportToolCriteriaDTO> gtProcessReportToolCriteriaList = new ArrayList<>();
+        GtPreviewCritRequestDTO gtPreviewCritRequestDTO = new GtPreviewCritRequestDTO();
+        gtPreviewCritRequestDTO.setBusinessUnit(businessUnit);
+        gtPreviewCritRequestDTO.setCalType(calType);
+        gtPreviewCritRequestDTO.setCommRefNum(commRefNum);
+        gtPreviewCritRequestDTO.setToolNum(toolNum);
+        gtPreviewCritRequestDTO.setToolsType(toolsType);
+        GtPreviewCritResponseDTO gtPreviewCritResponse = gageAndToolService.getGtPreviewCrit(gtPreviewCritRequestDTO);
+        if (!isNull(gtPreviewCritResponse)) {
+            for(GtCriteriaDTO gtCriteria: gtPreviewCritResponse.getGtPreviewCriteria()) {
+                gtToolCriteriaDTO gtToolCriteria = new gtToolCriteriaDTO();
+                copyProperties(gtCriteria, gtToolCriteria);
+                critList.add(gtToolCriteria);
+            }
+            gtProcessReportToolCriteriaList = prepareCriteriaDtoForReport(critList, businessUnits, null);
+        }
+        return gtProcessReportToolCriteriaList;
     }
 }

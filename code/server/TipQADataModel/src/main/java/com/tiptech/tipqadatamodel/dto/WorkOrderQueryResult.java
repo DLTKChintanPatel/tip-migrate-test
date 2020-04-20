@@ -1,4 +1,4 @@
-// LINT_TAG 7D2F623F5CF851DB8C08DB9D330C9E35018575DAFE77D80A9DEE0B4EAA8C38F4
+// LINT_TAG B73738EFF03083C608B2A11B36C2811DFFA03CA7AE93BDD9CFA00E8EECD727B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,8 +11,6 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -91,35 +89,13 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String planningGroup;
     private Long changeEventNum;
     private Long hostWorkOrderPriority;
-
-    @Getter
-    @Setter
     private Long planNumber;
-    @Getter
-    @Setter
     private Long planRevision;
-    @Getter
-    @Setter
     private String alternate;
-    
-    @Getter
-    @Setter
     private String manufacturingPlanRequired;
-
-    @Getter
-    @Setter
     private String planApprovalStatus;
-    
-    @Getter
-    @Setter
     private String planningApprovalType;
-    
-    @Getter
-    @Setter
     private String woPlanningApprovalType;
-    
-    @Getter
-    @Setter
     private Long workOrderRevision;
     
     //GItemMaster
@@ -692,5 +668,13 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
         this.hostWorkOrderPriority = hostWorkOrderPriority;
+    }
+
+    public Long getWorkOrderRevision() {
+        return workOrderRevision;
+    }
+
+    public void setWorkOrderRevision(Long workOrderRevision) {
+        this.workOrderRevision = workOrderRevision;
     }
 }

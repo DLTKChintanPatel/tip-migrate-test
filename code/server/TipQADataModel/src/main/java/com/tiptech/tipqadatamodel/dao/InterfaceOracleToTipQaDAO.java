@@ -1,4 +1,4 @@
-// LINT_TAG 7A2BB36758DE1AC9C38ECC8E5949FF85D0D78C44F0700C598B80F6BCDB673D84
+// LINT_TAG 2F3DE328FF66CB4A31E2E9608E4BC2CBCF67DA80848548D37A958182663559CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1012,21 +1012,24 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 curHeader[2] = workOrder;
 
                                 GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), workOrder);
-                                boolean workOrderExists = gWorkOrder.getGWorkOrdersPk() > 0L;
+                                /*boolean workOrderExists = gWorkOrder.getGWorkOrdersPk() > 0L;
                                 if (!workOrderExists) {
-                                    /*StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(agentInfo.getBusinessUnit(), workOrder, "A");
+                                    *//*StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(agentInfo.getBusinessUnit(), workOrder, "A");
                                     if (isNull(stgWorkOrder)) {
                                         processAgentWorkOrder(agentInfo, logId, workOrder); 
-                                    }*/
+                                    }*//*
                                     //Confuses me. There is always an extra loop.... What will happen to gWorkOrder when this continues.
                                     currentDate = null;
                                     continue;
-                                }
+                                }*/
                                 //only process WO Routing with a matching WO alternate routing designator if not null
                                 if (!isNull(gWorkOrder) 
                                         && !StringHelper.isNullorEmpty(gWorkOrder.getAlternate()) 
                                         && !gWorkOrder.getAlternate().equals(alternateRoutingDesignator)) {
-                                    currentDate = null;
+                                    //currentDate = null;
+                                    if (hostRecordDate.after(currentDate)) {
+                                        currentDate = hostRecordDate;
+                                    }
                                     continue;
                                 }
                                 
@@ -1089,7 +1092,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                                 response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo, logs);
 
-                                if (currentDate == null || (currentDate != null && hostRecordDate.after(currentDate))) {
+                                if (hostRecordDate.after(currentDate)) {
                                     currentDate = hostRecordDate;
                                 }
                             }
@@ -2060,7 +2063,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     
                     if ( !Objects.equals(prevWorkOrder, currentWorkOrder) ) {
                         // check for existense of the current work order
-                        GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), currentWorkOrder);
+                        /*GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), currentWorkOrder);
                         Boolean workOrderExists = gWorkOrder.getGWorkOrdersPk() > 0L;
                         
                         if (!workOrderExists) {
@@ -2068,7 +2071,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             //processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
                             currentDate = null;
                             continue;
-                        }
+                        }*/
                         prevWorkOrder = currentWorkOrder;
                     }
 
@@ -2119,7 +2122,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgWoPickList.setTransactionId(transactionId == null ? null : transactionId.longValue());
 
                     response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo, logs);
-                    if (currentDate == null || (currentDate != null && hostRecordDate.after(currentDate))) {
+                    if (hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }
                 }
@@ -3986,7 +3989,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         response = stgWoCustomerDAO.saveWoCustomer(stgWoCustomer, true, logId, agentInfo, logs);
 
-                        if (currentDate == null || (currentDate != null && hostRecordDate.after(currentDate))) {
+                        if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
                     }

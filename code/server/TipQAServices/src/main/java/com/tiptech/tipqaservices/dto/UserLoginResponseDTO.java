@@ -1,4 +1,4 @@
-// LINT_TAG 9D0F87C04BDED4CA1E6CFC12C8E3F4565CB93D73A8C19634A2E051F740590C3A
+// LINT_TAG B7627C1857DB5978CA208BF73A1C1768BC73E0F33283AAAEFE8F9D94A6185B45
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GMotd;
@@ -7,6 +7,8 @@ import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import java.util.List;
 import java.util.Set;
 import java.util.Map;
+
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import org.springframework.util.StringUtils;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
@@ -58,6 +60,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String supervisor;
     private String showPartCost;
     private List<GMotd> motdList;
+    private List<InterfaceProfileToBuDTO> interfaceProfileListForCurrentBU;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -404,8 +407,15 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setMotdList(List<GMotd> motdList) {
         this.motdList = motdList;
     }
-    
-    
+
+    public List<InterfaceProfileToBuDTO> getInterfaceProfileListForCurrentBU() {
+        return interfaceProfileListForCurrentBU;
+    }
+
+    public void setInterfaceProfileListForCurrentBU(List<InterfaceProfileToBuDTO> interfaceProfileListForCurrentBU) {
+        this.interfaceProfileListForCurrentBU = interfaceProfileListForCurrentBU;
+    }
+
     @Override
     public String toString() {
         StringBuilder strBu = new StringBuilder(100)

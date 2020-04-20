@@ -1,4 +1,4 @@
-// LINT_TAG ABA1E3ED9227FFE3D2AA82795FD32533CA91D71F2C6DCE5265BC7778251D9873
+// LINT_TAG CFEAAD4C57C36FA90CF74C77B39747544583CDD103A416C1363FD3EA84BB417F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,8 @@ import com.tiptech.tipqaservices.dto.GetSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfeWorkOrderPriorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemResponseDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateOrSaveSfePriorityRequsetDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateOrSaveSfePriorityResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
@@ -611,6 +613,22 @@ public class WorkOrderController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GetSfeWorkOrderPriorityListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value ="wo/massUpdateSaveSfePriority", method = RequestMethod.PUT)
+    public MassUpdateOrSaveSfePriorityResponseDTO massUpdateSaveSfePriority(@RequestBody MassUpdateOrSaveSfePriorityRequsetDTO request) {
+        MassUpdateOrSaveSfePriorityResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = workOrderService.massUpdateSaveSfePriority(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new MassUpdateOrSaveSfePriorityResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

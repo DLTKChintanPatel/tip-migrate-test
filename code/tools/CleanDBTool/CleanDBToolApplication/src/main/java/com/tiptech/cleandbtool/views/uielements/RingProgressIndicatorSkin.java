@@ -1,6 +1,6 @@
-// LINT_TAG DFC098C5CF6D490AC263B97AF61145EE47A401D41FF056B963ED38B54B92437E
 package com.tiptech.cleandbtool.views.uielements;
 
+import com.tiptech.cleandbtool.entities.Settings;
 import javafx.animation.Animation;
 import javafx.animation.Interpolator;
 import javafx.animation.RotateTransition;
@@ -48,9 +48,6 @@ public class RingProgressIndicatorSkin implements Skin<RingProgressIndicator> {
             }
         });
         setTotal(this.indicator.totalProperty().get());
-        this.indicator.ringWidthProperty().addListener((o, oldVal, newVal) -> {
-            updateRadii();
-        });
         innerCircle.strokeWidthProperty().addListener((e) -> {
             updateRadii();
         });
@@ -99,9 +96,9 @@ public class RingProgressIndicatorSkin implements Skin<RingProgressIndicator> {
     }
 
     private void updateRadii() {
-        double ringWidth = indicator.getRingWidth();
+        double ringWidth = Settings.RING_WIDTH * Settings.SCALE_VALUE;
         double innerCircleHalfStrokeWidth = innerCircle.getStrokeWidth() / 2;
-        double innerCircleRadius = indicator.getInnerCircleRadius();
+        double innerCircleRadius = Settings.INNER_CIRCLE_RADIUS * Settings.SCALE_VALUE;
         outerCircle.setRadius(innerCircleRadius + innerCircleHalfStrokeWidth + ringWidth);
         fillerArc.setRadiusY(innerCircleRadius + innerCircleHalfStrokeWidth - 1 + (ringWidth / 2));
         fillerArc.setRadiusX(innerCircleRadius + innerCircleHalfStrokeWidth - 1 + (ringWidth / 2));

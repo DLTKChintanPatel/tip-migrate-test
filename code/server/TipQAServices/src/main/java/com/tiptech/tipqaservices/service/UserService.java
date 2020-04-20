@@ -1,4 +1,4 @@
-// LINT_TAG 597F04B8C94D9B6E9E151EC7B2D2A855CD4F4992EE30303DD880CC24CAB6DE34
+// LINT_TAG 40C40B6BA3333CD25C8EBE347F583DCEC1C9187EA5036C9C6C11C5923717A385
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -153,6 +153,9 @@ public class UserService {
     
     @Autowired
     private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private InterfaceService interfaceService;
 
     private final AtomicLong loginSession = new AtomicLong(0);
 
@@ -544,6 +547,9 @@ public class UserService {
         
         //get message of the day list 
         userLoginResponseDTO.setMotdList(accessControlDAO.getMotdQueryResult(businessUnitName, dateUtils.getCurrentDBDate()));
+
+        //get Interface Profiles associated with the current BU
+        userLoginResponseDTO.setInterfaceProfileListForCurrentBU(interfaceService.getInterfaceProfiles(businessUnitName).getInterfaceProfileToBuDTO());
 
 //        exportLicenseService.checkAllRestricted();
         return userLoginResponseDTO;
