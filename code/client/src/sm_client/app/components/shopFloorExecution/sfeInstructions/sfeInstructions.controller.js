@@ -367,6 +367,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     setInstructionHeader () {
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord ) {
             this.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+            this.description = this.domain.currentOperationInfo.woOperationStepRecord.operationDesc;
             this.stepCode = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
             this.subStepCode = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
             this.mfgComplete = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg;
