@@ -3,7 +3,7 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label>
+                    <label ng-mouseenter="vm.openHelpInfo('Show_Trends', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                     <input type="checkbox" id="showTrendsPara" ng-disabled="vm.bodytextService.isLetterReadOnly" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showTrendsMtsn" ng-true-value="'T'" ng-false-value="'F'">
                     {{vm.vari[0].SHOW_TRENDS_PARAGRAPH}}
                 </label>
@@ -73,7 +73,7 @@
             <div class="col-sm-12 text-center">&nbsp;</div>
             <div class="col-sm-12">
                 <div class="col-sm-4">
-                    <label class="pull-right">
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Current_Month_Details', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         {{vm.vari[0].SHOW_CURRENT_MONTH_DETAIL}}
                         <input type="checkbox" id="showCurrMonthDetail"  ng-disabled="vm.bodytextService.isLetterReadOnly" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showMonthDetail" ng-true-value="'T'" ng-false-value="'F'">
                     </label>
@@ -81,7 +81,7 @@
                 <div class="col-sm-2">
                 </div>
                 <div class="col-sm-4">
-                    <label class="pull-right">
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Delivery_Window', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         {{vm.vari[0].SHOW_DELIVERY_WINDOW}}
                         <input type="checkbox" id="showDevWindow" ng-disabled="vm.bodytextService.isLetterReadOnly" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showDelvryWindow" ng-true-value="'T'" ng-false-value="'F'">
                     </label>
@@ -91,7 +91,7 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-4">
-                    <label class="pull-right">
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Year_Month_Range', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         {{vm.vari[0].SHOW_YEAR_MONTH_RANGE}}
                         <input type="checkbox" id="showYearMonth"  ng-disabled="vm.bodytextService.isLetterReadOnly" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showYearMonth" ng-true-value="'T'" ng-false-value="'F'">
                     </label>
@@ -101,7 +101,7 @@
                         ng-options="temp for temp in vm.availablePeriods"></select>
                 </div>
                 <div class="col-sm-4">
-                    <label class="pull-right">
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_One_Month_Rating_History', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         {{vm.vari[0].SHOW_ONE_MONTH_RATING_HISTORY}}
                         <input type="checkbox" id="showMonthRating" ng-disabled="vm.bodytextService.isLetterReadOnly" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.show6MonthTrend" ng-true-value="'T'" ng-false-value="'F'">
                     </label>
@@ -113,7 +113,7 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-4">
-                    <label class="pull-right">
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_NC_CA_Summary', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         {{vm.vari[0].SHOW_CORRECTIVE_ACTION_SUMMARY}}
                         <input type="checkbox" id="showCorrAction" ng-disabled="vm.bodytextService.isLetterReadOnly" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showCaSummary" ng-true-value="'T'" ng-false-value="'F'">
                     </label>
@@ -123,7 +123,7 @@
                         ng-options="temp for temp in vm.availablePeriods"></select>
                 </div>
                 <div class="col-sm-4">
-                    <label class="pull-right">
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Blended_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         {{vm.vari[0].SHOW_BLENDED_RATING}}
                         <input type="checkbox" id="showBlendedRating" ng-disabled="vm.bodytextService.isLetterReadOnly"  ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showBlendedRating" ng-true-value="'T'" ng-false-value="'F'">
                     </label>
@@ -135,7 +135,7 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-4">
-                    <label class="pull-right">
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_NC_CA_Summary', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         {{vm.vari[0].SHOW_NONCONFORMANCE_SUMMARY}}
                         <input type="checkbox" id="showNonconSumm" ng-disabled="vm.bodytextService.isLetterReadOnly" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showNcSummary" ng-true-value="'T'" ng-false-value="'F'">
                     </label>
@@ -150,7 +150,7 @@
             <div class="col-sm-12">&nbsp;</div>
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label>
+                    <label ng-mouseenter="vm.openHelpInfo('Show_Goals', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                     <input type="checkbox" id="addGoals" ng-disabled="vm.bodytextService.isLetterReadOnly" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showGoalsMtsn" ng-true-value="'T'" ng-false-value="'F'">
                     {{vm.vari[0].GOALS}}
                 </label>

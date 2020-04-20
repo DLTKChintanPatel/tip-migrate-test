@@ -1,4 +1,4 @@
-// LINT_TAG 76F05354F638F3D9E2F612B6D8E953E03AF41E034FB448184C08B33EFB91C7A
+// LINT_TAG F34CA8F2BA5E9D024915E8284A4D384565CE03370995E2136B16477C9B8A2241
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -162,6 +162,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         let params = angular.copy(this.queryData);
         if (params.profileName) {
             params.deleteProfile = false;
+            params.isCreating = this.isProfileEditable;
             //params.dbConnUrl = 'string';
             params.revisedBy = this.userData.loginId;
             params.dateRevised = new Date();
@@ -173,7 +174,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             }
             this.dataService.saveInterFaceProfile(params).then(data => {
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.getVariMessage(data.data.message);
                     angular
                         .element("#interfaceProfileWarningModal")
                         .modal("show");

@@ -23,7 +23,7 @@
                                 <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">{{query.profileName}}</div>
                                 <div class="col-xs-12 col-sm-6 col-md-1" style="padding-top: 0; padding-bottom: 0;"><label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{query.businessUnit}}</label></div>
                                 <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
-                                    <button style="width:30px" ng-disabled="vm.screenIsViewOnly || vm.acPwadmin.alwAddEditInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" ng-click="vm.editProfile(query)" ng-attr-title="{{vm.vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button>
+                                    <button style="width:30px" ng-disabled="vm.acPwadmin.alwAddEditInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" ng-click="vm.editProfile(query)" ng-attr-title="{{vm.vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button>
                                     <button style="width:30px;color: black" class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].CONFIGURE_SCHEMA}}"><i class="fa fa-database"></i></button>
                                     <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.redirectTo('CONFIGURE', query)" ng-attr-title="{{vm.vari[0].CONFIGURE_AGENTS}}"><i class="fa fa-gears"></i></button>
                                     <button style="width:30px" ng-disabled="vm.screenIsViewOnly || vm.acPwadmin.alwDeleteInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" ng-click="vm.removeQuery(query)" ng-attr-title="{{vm.vari[0].DELETE_CONFIGURATION}}"><i class="fa fa-remove"></i></button>
@@ -233,7 +233,8 @@
                         </select>
                     </div>
                     <div class="col-md-3">
-                        <button type="button" class="btn btn-primary" ng-hide="vm.queryData.mrpType != 'DELTEK'" ng-click="vm.deltekWebServiceConfig()" ng-attr-title="{{vm.vari[0].DELTEK_WEBSERVICE_CONFIG}}">
+                        <button type="button" class="btn btn-primary" ng-hide="vm.queryData.mrpType != 'DELTEK'" ng-disabled="vm.screenIsViewOnly" 
+                         ng-click="vm.deltekWebServiceConfig()" ng-attr-title="{{vm.vari[0].DELTEK_WEBSERVICE_CONFIG}}">
                             {{vm.vari[0].DELTEK_WEBSERVICE_CONFIG}}
                         </button>
                     </div>
@@ -292,7 +293,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].SAVE}}"
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SAVE}}"
                      ng-disabled="vm.screenIsViewOnly" ng-click="vm.softWarningMessageClickYes()">
                     <div style="width: 35px;">{{vm.vari[0].SAVE}}</div>
                 </button>
@@ -359,7 +360,8 @@
                             class="form-control" ng-disabled="vm.screenIsViewOnly"/>
                     </div>
                     <div class="col-md-3">
-                        <button type="button" class="btn btn-primary" ng-hide="vm.queryData.mrpType != 'DELTEK'" ng-click="vm.deltekWebServiceMethod()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                        <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsViewOnly"
+                        ng-hide="vm.queryData.mrpType != 'DELTEK'" ng-click="vm.deltekWebServiceMethod()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
                             {{vm.vari[0].TEST_CONNECTION}}
                         </button>
                     </div>
@@ -497,7 +499,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.testDeltekWebServiceMethod()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsViewOnly"
+                ng-click="vm.testDeltekWebServiceMethod()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
                     {{vm.vari[0].TEST_CONNECTION}}
                     <!-- @TODO: make it toggle - Test Method / Test Connection -->
                 </button>

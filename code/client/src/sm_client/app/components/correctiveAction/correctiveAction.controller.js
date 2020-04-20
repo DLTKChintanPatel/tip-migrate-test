@@ -1,4 +1,4 @@
-// LINT_TAG 21DD837F8C4526B8328DD37E3FDF532EE588FB59410D69FA7C007D238A285D66
+// LINT_TAG 3353386DA731E7489EDDF1EEE5645474B1D670772472AD7F2913E704B9C2B3AC
 import * as dx from 'DevExpress';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -2192,7 +2192,12 @@ class CorrectiveActionController extends ComponentController {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
-                    data.carryForwardData = this.lookUpUIElementById[key].carryForwardData ? "T" : "F";
+                    data.carryForwardData = this.lookUpUIElementById[key].carryForwardData;
+                    if (!data.carryForwardData || data.carryForwardData == "F") {
+                        data.carryForwardData = false;
+                    } else if (data.carryForwardData == "T") {
+                        data.carryForwardData = true;
+                    }
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
                     switch ( this.lookUpUIElementById[key].elementType ) {
                         case 'input':
