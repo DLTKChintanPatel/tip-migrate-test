@@ -427,27 +427,20 @@ class GtProcessController extends ComponentController {
     }
 
     runPreviewCrit(iobj) {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
-            "gtsn":         this.domain.gtSelectRow.gtsn,
-            "calType":      this.domain.processChoice,
-            "commRefNum":   this.domain.gtSelectRow.commRefNum,
-            "toolNum":      this.domain.gtSelectRow.toolNum
+        this.processReport = {
+            'reportOption':                           'currentToolNumber',
+            'measurements':                           'printWithCriteria',
+            'includeDetailedMeasurement':             false,
+            'includeInspectionCriteria':              true,
+            'includeImageOnHeader':                   true,
+            'printRelatedAttachments':                false,
+            'showSqlQueryOnReport':                   false,
+            'printResGrpBoxBeforeInspectionCriteria': false,
+            'calType':                                this.domain.processChoice,
+            'previewCriteria':                        true,
+            'toolsType':                              iobj ? iobj.processInit.toolsType : null
         };
-
-        if (iobj) {
-            params.toolsType = iobj.processInit.toolsType;
-        }
-        this.dataService.getGtPreviewCrit(params).then(data => {
-            $log.info('get pwadmin: ', data);
-            if (data.data.message) {
-                this.$state.go('error', { "data": data.data.message });
-            } else {
-                this.domain.gtPreviewCriteria = data.data.gtPreviewCriteria;
-                angular.element('#previewCritModal').modal('show');
-            }
-        });
+        this.downloadReport();
     }
 
     IsCritSelected() {
