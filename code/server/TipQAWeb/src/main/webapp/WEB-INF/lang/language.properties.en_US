@@ -9853,3 +9853,4 @@ LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_INSPECTION = A Lot Code exists for th
 LATEST_WIP_APPROVAL_REVISIONS = Latest WIP / Approval Revisions
 LATEST_APPROVAL_REVISIONS = Latest Approval Revisions
 ALL_PLANS_AND_REVISIONS = All Plans and Revisions
+PARENT_OPERATION = Parent Operation

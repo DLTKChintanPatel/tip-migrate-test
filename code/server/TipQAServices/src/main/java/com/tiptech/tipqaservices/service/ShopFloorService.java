@@ -1,4 +1,4 @@
-// LINT_TAG 68795EF802AA21F54016CE9E6C4EEA637470EBF3753F3213969FF8D266A5FB74
+// LINT_TAG 44B68770890A589807331F9BA35FBC60AAB7B25A3B6B643EBD53DF39F0A45592
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -439,7 +439,7 @@ public class ShopFloorService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
         for(SFEWorkOrderDTO workOrderData : pass) {
             List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(
-                    workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false, 0,0);
+                    workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false, 0,0, 0);
             for(WorkOrderOperationsResponseDTO operationData : operationListByWo) {
                 SFEWorkOrderDTO woListDto = new SFEWorkOrderDTO();
                 BeanUtils.copyProperties(workOrderData, woListDto);
@@ -2532,6 +2532,7 @@ public class ShopFloorService {
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
 
         boolean success = workOrderDAO.updateMfgQtyForWOCompletion(request.getWorkOrderOperationStep());
+        checkUpdateParentOperation(request);
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false);
         boolean allOperationsComplete = true;
@@ -2557,7 +2558,7 @@ public class ShopFloorService {
                 performMrbUpload = false;
             }
         }
-        if(success && performMrbUpload && "N".equals(request.getCurrentWoOperationStep().getLaunchExternalType()) && ((request.isSerializedWorkOrder() && !request.getSerialNumbers().isEmpty()) || !request.isSerializedWorkOrder())) {
+        if(success && performMrbUpload && ("N".equals(request.getCurrentWoOperationStep().getLaunchExternalType()) || "P".equals(request.getCurrentWoOperationStep().getLaunchExternalType())) && ((request.isSerializedWorkOrder() && !request.getSerialNumbers().isEmpty()) || !request.isSerializedWorkOrder())) {
             //Do this only for manufacturing operation
             this.doMrbUploadCreate(request.getWorkOrderOperationStep(), request.getSerialNumbers());
         }
@@ -2578,6 +2579,33 @@ public class ShopFloorService {
             response.setMessage("NOT_SAVED");
         }
         return response;
+    }
+
+    private void checkUpdateParentOperation(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, 0,0,request.getCurrentWoOperationStep().getStepOrder());
+        boolean stepComplete = true;
+        boolean parentOperation = false;
+        UpdateWorkOrderOperationStepsRequestDTO parentOperationObject = new UpdateWorkOrderOperationStepsRequestDTO();
+        long scrapQty = 0;
+        long workOrderQty =0;
+        for(WorkOrderOperationsResponseDTO op : operationList) {
+            if(!op.getOperationStatus().equals("C") && !op.getLaunchExternalType().equals("P")){
+                stepComplete = false;
+            } else if (!op.getOperationStatus().equals("C") && op.getLaunchExternalType().equals("P")) {
+                BeanUtils.copyProperties(op, parentOperationObject);
+                parentOperation = true;
+            } else {
+                scrapQty += op.getQtyScrap().longValue();
+                workOrderQty = op.getWorkOrderQty().longValue();
+            }
+        }
+        if(stepComplete && parentOperation) {
+            parentOperationObject.setOperationStatus("C");
+            parentOperationObject.setMfgQty(workOrderQty-scrapQty);
+            parentOperationObject.setDateCodeQuantity(workOrderQty-scrapQty);
+            workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject);
+        }
     }
     
     public WoOperationStepCompletionQtyUpdateResponseDTO performCompletionWorkOrderUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
@@ -3631,7 +3659,7 @@ public class ShopFloorService {
     public TimeLapseWarningDataResponseDTO getTimeLapseWarningData(TimeLapseWarningDataRequestDTO request) throws SQLException{
         TimeLapseWarningDataResponseDTO response = new TimeLapseWarningDataResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()), 0,0);
+        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()), 0,0, 0);
         List<TimeLapseOperationDataForAllBatchesResponseDTO> eventList = new ArrayList<>();
         List<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys = new ArrayList<>();
         for(WorkOrderOperationsResponseDTO operation : operationList){
