@@ -1,4 +1,4 @@
-// LINT_TAG 535406FAC2D238D7044C913B74672A11888C3CB6FC14DBCFCBE725E072D923C9
+// LINT_TAG D887D6BC6AF88CCD9D0E492896CBF092CB9924D0650F36706EE674DD0BB1015D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1053,7 +1053,8 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.stepsToColor = [];
 
         self.domain.disableWOButtons = this.hasViewOnlyAccess() || (rowData && rowData.planApprovalStatus != null &&
-            rowData.planApprovalStatus != 'APPROVED') || (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED');
+            rowData.planApprovalStatus != 'APPROVED') || (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED') ||
+            (rowData && rowData.launchExternalType && rowData.launchExternalType == "P");
         if (rowData) {
             let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
             let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self, fromNotification);
@@ -3008,7 +3009,11 @@ class ShopFloorExecutionController extends ComponentController {
                     } else if (options.data.ncClosedFlagCount > 0) {
                         container.addClass('tip-purple-background');
                     } else if (options.data.operationStatus == "W") {
-                        container.addClass('tip-light-blue-background');
+                        if (options.data.launchExternalType == "P") {
+                            container.addClass('tip-light-gray-background');
+                        } else {
+                            container.addClass('tip-light-blue-background');
+                        }
                     } else if (options.data.operationStatus == "C") {
                         container.addClass('tip-green-background');
                     } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0)) {
@@ -3016,7 +3021,20 @@ class ShopFloorExecutionController extends ComponentController {
                     } else if (options.data.operationStatus == "S") {
                         container.addClass('tip-yellow-background');
                     }
-                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                    //container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                    if (options.data.operationStatus  && options.data.operationStatus == "W") {
+                        if (options.data.launchExternalType == "P") {
+                            container[0].innerText = lang.PARENT_OPERATION;
+                        } else {
+                            container[0].innerText = lang.WAITING;
+                        }
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "S") {
+                        container[0].innerText = lang.STARTED;
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "C") {
+                        container[0].innerText = lang.COMPLETED;
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "A") {
+                        container[0].innerText = lang.ALTERNATE;
+                    }
                 },
             },
             {

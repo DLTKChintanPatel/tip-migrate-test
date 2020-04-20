@@ -1,4 +1,4 @@
-// LINT_TAG 3CAA51F6695A11B3A0CF27241A9CC6DEE2254C71BE553CEF78B53C9D7AF7C3F6
+// LINT_TAG 83B1C4CBAE8AA708B9410F0AB2E13E33FF6183FBAC77443AD291CED4B841D488
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -460,6 +460,7 @@ class WOOpStepRelController extends MasterDataController {
                             { "key": 'N', "value": 'N' },
                             { "key": 'I', "value": 'I' },
                             { "key": 'S', "value": 'S' },
+                            { "key": 'P', "value": 'P' },
                         ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
