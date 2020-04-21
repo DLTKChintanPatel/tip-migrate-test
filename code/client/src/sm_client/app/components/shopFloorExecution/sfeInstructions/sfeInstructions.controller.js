@@ -1,4 +1,4 @@
-// LINT_TAG 274730A4CA13E11792177CA34AC069086783AEE0438D103C2344B3A12952AB8B
+// LINT_TAG FF272B0FC7838DD2D0EFC890FFC15FB139B9970F00D4FCD706F9C48EEC7A2938
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -511,7 +511,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             }
         }
         if (!failed) {
-            this.validateAllRecordAssetNumberElementData().done(() => {
+            this.validateAllRecordAssetNumberElementData(this.customDataCaptureInstView).done(() => {
                 this.saveCustomInstElementsData(dataToSave);
             });
         }
@@ -588,6 +588,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
+                        case 'recordAsset':
                         case 'radiogroup': {
                             data.textValue = this.customElementInstData[key];
                             break;
@@ -723,6 +724,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
+                            case 'recordAsset':
                             case 'radiogroup': {
                                 this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;

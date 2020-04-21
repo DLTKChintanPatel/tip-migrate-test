@@ -1,4 +1,4 @@
-// LINT_TAG 3AF3CBA4B5ECB5A742E892E5CC75517EFB20C8595ECC1C1950B49E3D34BD27D4
+// LINT_TAG EE4C8F646BFE69AE8BB20A6D122DC95FD47FE6EC07115E7CE9BDEB4AC4D6571
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5047,7 +5047,7 @@ class ShopFloorExecutionController extends ComponentController {
         failed = failed || !this.doBatchValidation();
 
         if (!failed) {
-            this.validateAllRecordAssetNumberElementData().done(() => {
+            this.validateAllRecordAssetNumberElementData(this.customDataCaptureView).done(() => {
                 this.saveCustomElementsData(this.dataToSave);
             });
         }
@@ -9856,10 +9856,10 @@ class ShopFloorExecutionController extends ComponentController {
         return deferred.promise();
     }
 
-    validateAllRecordAssetNumberElementData() {
+    validateAllRecordAssetNumberElementData(allElements) {
         let deferred = $.Deferred();
-        if (this.customDataCaptureView && this.customDataCaptureView.length > 0) {
-            let recordAssetElements = this.customDataCaptureView.filter(x => x.elementType == 'recordAsset');
+        if (allElements && allElements.length > 0) {
+            let recordAssetElements = allElements.filter(x => x.elementType == 'recordAsset');
             if (recordAssetElements && recordAssetElements.length > 0) {
                 let params = {
                     'recordAssets': [],
