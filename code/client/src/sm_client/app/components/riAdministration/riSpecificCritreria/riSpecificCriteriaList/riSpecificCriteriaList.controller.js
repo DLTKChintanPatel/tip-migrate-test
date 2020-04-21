@@ -166,7 +166,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             if (gridDoubleClick(e)) {
                 this.navigateToDetailPage();
             } else {
-                this.rispecificcriteriadomain.currentCritRecordIndex = this.rispecificcriteriadomain.criteriaGridData.indexOf( e.data );
+                this.rispecificcriteriadomain.currentCritRecordIndex = this.rispecificcriteriadomain.currentGridResults.indexOf( e.data );
                 this.rispecificcriteriadomain.selectedListRow = this.rispecificcriteriadomain.currentGridResults[this.rispecificcriteriadomain.currentCritRecordIndex];
                 this.changeSelectedRow();
             }
