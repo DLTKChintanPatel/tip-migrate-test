@@ -1,4 +1,4 @@
-// LINT_TAG DED7793BA1545509EBF68C77C7E263FA0C2428BDEF9F3B5B99AB1B1AD0A8637D
+// LINT_TAG 4D460162BFF89C1CE8D667E47E342C46768B4933CF6821CD889A1E76746C00B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4043,7 +4043,7 @@ public class ShopFloorService {
             return  response;
         }
 
-        if("assetNumber".equals(request.getAssetInputType())) {
+        if("assetNumber".equals(request.getAssetInputType()) && !Strings.isBlank(request.getRequiredAssetNumOrFamily())) {
             gtMasters = gtMasters.stream().filter(x -> request.getRequiredAssetNumOrFamily().equals(x.getToolNum())).collect(Collectors.toList());
             if(gtMasters.isEmpty()) {
                 response.setMessage("ASSET_NUMBER_DOES_NOT_MATCH_ASSOCIATED_ASSET_NUMBER");
@@ -4073,7 +4073,7 @@ public class ShopFloorService {
             return  response;
         }
 
-        if("assetFamily".equals(request.getAssetInputType())) {
+        if("assetFamily".equals(request.getAssetInputType()) && !Strings.isBlank(request.getRequiredAssetNumOrFamily())) {
             validGtMasters = validGtMasters.stream().filter(x -> request.getRequiredAssetNumOrFamily().equals(x.getToolFamily())).collect(Collectors.toList());
             if(validGtMasters.isEmpty()) {
                 response.setMessage("ASSET_NUMBER_DOES_NOT_MATCH_ASSOCIATED_ASSET_FAMILY");
