@@ -1,4 +1,4 @@
-// LINT_TAG 318308692E5E3B33EAE2327FEA8FBCBB400A896A7DF2EC1FA0221A9326D246B1
+// LINT_TAG A93A952F5D2A6438EB452E18087BB7642735CBE232D0914685369DDE48BCC6C6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -3708,5 +3709,68 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GItemMasterExt.class);
         cr.add(Restrictions.eq("gItemMasterPk", itemMasterPk));
         return  (GItemMasterExt) cr.uniqueResult();
+    }
+
+    @Transactional
+    public List<Object[]> getAllLowerLevelListByPN(List<String> businessUnit, String partNumber) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT SN_BOM_LOWER.SN_BOM_LOWER_PK, \n");
+        sql.append("	SN_BOM_LOWER.LL_ULSN, \n");
+        sql.append("	SN_BOM_LOWER.LL_PART_NUMBER, \n");
+        sql.append("	SN_BOM_LOWER.LL_PART_PLANNER, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_DATE_CODE, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_HEAT_CODE, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_LOT_CODE, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_RECEIVER_NUMBER, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_SERIAL_NUMBER, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_SHELF_LIFE, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_TRACE_CODE, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_UID, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_WORK_ORDER, \n");
+        sql.append("	SN_BOM_LOWER.LIFE_CYCLE_DURATION, \n");
+        sql.append("	SN_BOM_LOWER.TIME_CONTROLLED_ITEM, \n");
+        sql.append("	SN_BOM_LOWER.SOFTWARE_REQUIRED, \n");
+        sql.append("	SN_BOM_LOWER.SOFTWARE_TYPE, \n");
+        sql.append("	SN_BOM_LOWER.ITEM_TYPE, \n");
+        sql.append("	SN_BOM_UPPER.SN_BOM_UPPER_PK, \n");
+        sql.append("	SN_BOM_UPPER.UL_PART_NUMBER, \n");
+        sql.append("	SN_BOM_UPPER.UL_PART_PLANNER, \n");
+        sql.append("	SN_BOM_UPPER.UL_PART_REV, \n");
+        sql.append("	SN_BOM_UPPER.WORK_ORDER \n");
+        sql.append("FROM SN_BOM_LOWER \n");
+        sql.append("INNER JOIN ( \n");
+        sql.append("	SELECT BUSINESS_UNIT, \n");
+        sql.append("		ULSN, \n");
+        sql.append("		MAX(UL_REV) UL_REV \n");
+        sql.append("	FROM SN_BOM_UPPER \n");
+        sql.append("    WHERE R_STATUS = 'A' \n");
+        sql.append("	GROUP BY BUSINESS_UNIT, ULSN, WORK_ORDER, UL_PART_NUMBER, UL_PART_REV, UL_REV) SN_UL ON \n");
+        sql.append("	( SN_BOM_LOWER.BUSINESS_UNIT = SN_UL.BUSINESS_UNIT \n");
+        sql.append("	AND SN_BOM_LOWER.LL_ULSN = SN_UL.ULSN \n");
+        sql.append("	AND SN_BOM_LOWER.UL_REV = SN_UL.UL_REV ) \n");
+        sql.append("LEFT JOIN SN_BOM_UPPER ON \n");
+        sql.append("	( SN_BOM_LOWER.BUSINESS_UNIT = SN_BOM_UPPER.BUSINESS_UNIT \n");
+        sql.append("	AND SN_BOM_LOWER.LL_ULSN = SN_BOM_UPPER.ULSN \n");
+        sql.append("	AND SN_BOM_LOWER.UL_REV = SN_BOM_UPPER.UL_REV ) \n");
+        sql.append("WHERE SN_BOM_LOWER.LL_PART_NUMBER = :partNumber \n");
+        sql.append("    AND SN_BOM_LOWER.BUSINESS_UNIT IN (:BuList) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("BuList", businessUnit);
+        query.setParameter("partNumber", partNumber);
+
+        List<Object[]> objList = query.list();
+
+        return objList;
+    }
+
+    @Transactional
+    public List<SnBomUpper> getSnBomUpperByPk(List<Long> bomUpperPkList) throws SQLException {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "snBomUpperPk", bomUpperPkList));
+        List<SnBomUpper> snBomUpperList = queryList(SnBomUpper.class, conditions);
+        return snBomUpperList;
     }
 }

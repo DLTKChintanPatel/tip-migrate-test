@@ -1,4 +1,4 @@
-// LINT_TAG 719A0F0B9E5DAEA0E5349E81A54014EA594F4CFE8FF7FAB258B13D33A8E717CE
+// LINT_TAG C1C75E5C3D7D2C1F6890430A4CFC2CAACB83014A7BA943671FEE77803EB47EE5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -70,6 +70,9 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.traceableConfigurationCompleteRequestDTO;
+import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateTcBomRecordsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.service.DeviceApprovalService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserInfo;
@@ -926,6 +929,38 @@ public class TraceableConfigurationController {
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/getLowerLevelListByPartNumber", method = RequestMethod.PUT)
+    public @ResponseBody
+    LowerLevelListResponseDTO getLowerLevelListByPartNumber(@RequestBody GetTcBomRecordsRequestDTO request) throws Exception {
+        LowerLevelListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getAllLowerLevelListByPN(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LowerLevelListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/updateTcBomRecordsForItemMasterTcReqChange", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO updateTcBomRecordsForItemMasterTcReqChange(@RequestBody UpdateTcBomRecordsRequestDTO request) throws Exception {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.updateTcBomRecordsForItemMasterTcReqChange(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            return response;
         }
         return response;
     }
