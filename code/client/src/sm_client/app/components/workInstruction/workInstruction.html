@@ -47,7 +47,7 @@
                     <div class="col-sm-12  has-feedback">
                         <label>{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
                         <span>
-                            <select ng-model="vm.domain.planningApprovalType" ng-change="vm.planApprovalTypeChanged()" ng-blur="vm.planApprovalTypeSave()"  ng-disabled="vm.domain.workInstructions.header.approvalStatus != 'NEW'" class="form-control input" id="approvalTypeList" ng-options="approvalType for approvalType in vm.planApprovalTypes">
+                            <select ng-model="vm.domain.planningApprovalType" ng-change="vm.planApprovalTypeChanged()" ng-blur="vm.planApprovalTypeSave()"  ng-disabled="vm.domain.workInstructions.header.approvalStatus != 'NEW' || (vm.domain.sfeSetup.alwEditApprType == 'F')" class="form-control input" id="approvalTypeList" ng-options="approvalType for approvalType in vm.planApprovalTypes">
                             </select>
                         </span>
                     </div>

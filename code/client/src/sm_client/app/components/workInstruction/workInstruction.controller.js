@@ -46,6 +46,10 @@ class WorkInstructionController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
 
+        if (this.objectIsEmpty(this.domain.sfeSetup)) {
+            this.getSfeSetup();
+        }
+
         // set moduleSetup parameter
         this.workInstructionService.getCanUserModifyWorkOrder(this.userData.businessUnit, this.userData.loginId)
             .then(result => {
@@ -66,6 +70,18 @@ class WorkInstructionController extends ComponentController {
                 this.planApprovalTypes = data.data.approvalList
                     .map(approval => approval.planningApprovalType)
                     .sort();
+            });
+    }
+
+    getSfeSetup() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+        };
+        return this.dataService.getSFEPwAdmin(params)
+            .then(result => result.data)
+            .then(data => {
+                this.domain.sfeSetup = data.sfePwAdmin;
             });
     }
 
