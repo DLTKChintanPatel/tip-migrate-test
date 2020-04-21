@@ -1,4 +1,4 @@
-// LINT_TAG ACE973714650A9E8DE1E9E788653F662D77682C5D7E7BC1F81C0753912B25733
+// LINT_TAG 6FEDDB590862EC887F9E8BAEB4160BFCA4FEC71C96E1EC01C876B0CEA71EF81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8627,6 +8627,14 @@ class DataService {
             additionalAttributes.attachmentGrp = 0;
         }
         return this.uploadFileMultipart('/updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
+    }
+
+    validateRecordAssetNumber(params) {
+        return this.doPut('sf/validateRecordAssetInput', params);
+    }
+
+    validateAllRecordAssetElementData(params) {
+        return this.doPut('sf/validateAllRecordAssetElementData', params);
     }
 
     static factory($q, $http, restService) {

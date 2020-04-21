@@ -763,8 +763,8 @@
 <div ng-if="vm.element.elementType == 'recordAsset' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<label>{{vm.element.label}}</label>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.required}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent(vm.element)" ng-readonly="vm.element.isReadOnly" capitalize="true" ng-enter="vm.element.ngEnterEvent(vm.element)"/>
+			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.required}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent(vm.element)" ng-readonly="vm.element.isReadOnly" capitalize="true" ng-focus="vm.element.ngFocusEvent(vm.element)"/>
 		</div>
 	</div>
 </div>
@@ -996,6 +996,6 @@
 </span>
 <span ng-if="vm.element.elementType == 'recordAsset' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
-	<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.required}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent(vm.element)" ng-readonly="vm.element.isReadOnly" capitalize="true" ng-enter="vm.element.ngEnterEvent(vm.element)"/>
+	<input id="{{vm.element.id}}" name="{{vm.element.bindValue}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.required}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent(vm.element)" ng-readonly="vm.element.isReadOnly" capitalize="true" ng-focus="vm.element.ngFocusEvent(vm.element)"/>
 </span>
 <!-- embedded HTML5 editor end -->

@@ -1,4 +1,4 @@
-// LINT_TAG 89771C73E6C5C1378639087BB7C6962168E926E586F73D57504736FCC1C92EB4
+// LINT_TAG 274730A4CA13E11792177CA34AC069086783AEE0438D103C2344B3A12952AB8B
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -233,8 +233,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     element.showStampUnStampButton = true;
                 }
                 //Convert String to JSON object
-                if (element.attributes &&
-                                element.elementType != 'timeLapseEvent') {
+                if (element.attributes && element.elementType != 'timeLapseEvent') {
                     let lData = JSON.parse(element.attributes);
                     lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
                     lData.tempNumMinValue = angular.copy(lData.numMinValue);
@@ -327,6 +326,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     this.numOfCustomRows[element.id] = this.currentCustomGrid[element.id].length;
                     this.customDataCalculationElements.push(element);
                     this.elementIdtoCustomElement[element.id] = this.customDataCalculationElements.length - 1;
+                }
+                if (element.elementType === 'recordAsset') {
+                    element.ngBlurEventName = 'assetNumberLostFocus';
+                    element.ngfocusEventName = 'assetNumberGotFocus';
+                    element.maxlength = 32;
+                    element.hasValidInput = true;
                 }
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
@@ -506,7 +511,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             }
         }
         if (!failed) {
-            this.saveCustomInstElementsData(dataToSave);
+            this.validateAllRecordAssetNumberElementData().done(() => {
+                this.saveCustomInstElementsData(dataToSave);
+            });
         }
     }
 
