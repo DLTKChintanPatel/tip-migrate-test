@@ -1,4 +1,4 @@
-// LINT_TAG 6E31230DD1B0857668F58E6AD68B1F5A6AD53181EF36FAD729F8661523C50352
+// LINT_TAG DED7793BA1545509EBF68C77C7E263FA0C2428BDEF9F3B5B99AB1B1AD0A8637D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,8 @@ import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -61,6 +63,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
@@ -86,6 +89,7 @@ import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
@@ -165,6 +169,7 @@ import com.tiptech.tipqaservices.dto.NonCompletableOpStepBatchDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeFailedDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
+import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
@@ -204,6 +209,7 @@ import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRowDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidateAllRecordAssetElementDataRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
@@ -216,6 +222,7 @@ import com.tiptech.tipqaservices.enums.ValidationType;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.util.Strings;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -393,6 +400,12 @@ public class ShopFloorService {
 
     @Autowired
     private InterfaceDAO interfaceDAO;
+
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
+
+    @Autowired
+    private GtPreventMaintenanceDAO gtPreventMaintenanceDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -2387,6 +2400,7 @@ public class ShopFloorService {
                 //Update SnCustomData
                 if(transactionRecord.getSnTransHistSn() != null) {
                     customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), serialNumber, batchNumber);
+                    updateToolUsageForAssetNumber(request);
                 }
             }
         }
@@ -2443,6 +2457,7 @@ public class ShopFloorService {
         //Update SnCustomData
         if(snTransHistSn != null) {
                 customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), null, request.getBatchNumber());
+                updateToolUsageForAssetNumber(request);
                 SfeBatchRecords batchRecord = shopFloorDAO.getBatchRecordByBatchNumberAndSnsn(request.getBatchNumber(), 
                         minStepSn,
                         request.getCurrentWoOperationStep().getBusinessUnit());
@@ -2466,6 +2481,7 @@ public class ShopFloorService {
                         //Update SnCustomData
                         if(snTransHistSn != null) {
                             customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), null, batchRecord.getBatchNumber());
+                            updateToolUsageForAssetNumber(request);
                             //Update Batch record
                             batchRecord.setStatus("C");
                             batchRecord.setWhoModified(userInfo.getLoginId());
@@ -4014,5 +4030,91 @@ public class ShopFloorService {
             return null;
         }
     }
-           
+
+    public BaseDTO validateRecordAssetInput(RecordAssetNumberValidationRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        GtMasterRequestDTO gtMasterRequestDTO = new GtMasterRequestDTO();
+        gtMasterRequestDTO.setToolNum(request.getAssetNumber());
+        gtMasterRequestDTO.setRStatus("A");
+        List<GtMaster> gtMasters = gtMasterDAO.getGtMaster(businessUnitList, gtMasterRequestDTO);
+        if(gtMasters == null || gtMasters.isEmpty()) {
+            response.setMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER");
+            return  response;
+        }
+
+        if("assetNumber".equals(request.getAssetInputType())) {
+            gtMasters = gtMasters.stream().filter(x -> request.getRequiredAssetNumOrFamily().equals(x.getToolNum())).collect(Collectors.toList());
+            if(gtMasters.isEmpty()) {
+                response.setMessage("ASSET_NUMBER_DOES_NOT_MATCH_ASSOCIATED_ASSET_NUMBER");
+                return  response;
+            }
+        }
+        Date currentDate = dateUtils.getCurrentDBDate();
+        gtMasters = gtMasters.stream().filter(x -> x.getCalDueDate() == null || currentDate.before(x.getCalDueDate())).collect(Collectors.toList());
+        if(gtMasters.isEmpty()) {
+            response.setMessage("ASSET_NUMBER_IS_OVERDUE_FOR_CALIBRATION");
+            return  response;
+        }
+
+        List<GtMaster> validGtMasters = new ArrayList<>();
+        List<GtPreventMaintenance> preventMaintenances = null;
+        boolean hasOverDuePM = false;
+        for(GtMaster gtMaster : gtMasters) {
+            preventMaintenances = gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), 0);
+            hasOverDuePM = preventMaintenances.stream().anyMatch(x -> x.getPmDueDate() != null && currentDate.before(x.getPmDueDate()));
+            if(!hasOverDuePM) {
+                validGtMasters.add(gtMaster);
+            }
+        }
+
+        if(validGtMasters.isEmpty()) {
+            response.setMessage("ASSET_NUMBER_OVERDUE_FOR_PM");
+            return  response;
+        }
+
+        if("assetFamily".equals(request.getAssetInputType())) {
+            validGtMasters = validGtMasters.stream().filter(x -> request.getRequiredAssetNumOrFamily().equals(x.getToolFamily())).collect(Collectors.toList());
+            if(validGtMasters.isEmpty()) {
+                response.setMessage("ASSET_NUMBER_DOES_NOT_MATCH_ASSOCIATED_ASSET_FAMILY");
+                return  response;
+            }
+        }
+
+        return response;
+    }
+
+    public BaseDTO validateAllRecordAssetElementData(ValidateAllRecordAssetElementDataRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        Map<Long, String> errorMap = new HashMap<>();
+        request.getRecordAssets().forEach(element -> {
+            String errorMessage = validateRecordAssetInput(element).getMessage();
+            if(!Strings.isBlank(errorMessage)) {
+                errorMap.putIfAbsent(element.getElementId(), errorMessage);
+            }
+        });
+
+        if(!errorMap.isEmpty()) {
+            response.setMessage(new ObjectMapper().writeValueAsString(errorMap));
+        }
+        return  response;
+    }
+
+    public void updateToolUsageForAssetNumber(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
+        for (SnCustomData elementData : request.getCustomElementsData()) {
+            GUiElements element = customElementDao.getGUiElementOfSpecificRevision(elementData.getElementId(), elementData.getRevision());
+            if ("recordAsset".equals(element.getElementType())) {
+                RecordToolUsageRequestDTO req = new RecordToolUsageRequestDTO();
+                req.setBusinessUnit(elementData.getBusinessUnit());
+                req.setLoginid(userInfo.getLoginId());
+                req.setToolNum(elementData.getTextValue());
+                req.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
+                req.setWorkOrder(request.getCurrentWoOperationStep().getWorkOrder());
+                req.setOperation(request.getCurrentWoOperationStep().getOperationCode());
+                req.setStepOrder(request.getCurrentWoOperationStep().getStepOrder());
+                req.setStepOrderSub(request.getCurrentWoOperationStep().getStepOrderSub());
+                updateToolUsageSN(req);
+            }
+        }
+    }
 }
