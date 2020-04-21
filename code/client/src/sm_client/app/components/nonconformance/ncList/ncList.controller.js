@@ -1,4 +1,4 @@
-// LINT_TAG DAB47202DCF0EA2127ED0BEDEF77787589E687371ACBD6ECC2831E69F302EC27
+// LINT_TAG CDB610F05271160B8D63983F9B7A15B800564DEC800EED1540C35E1D4A0230BD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -510,7 +510,6 @@ class NcListController extends NonconformanceController {
             for ( let idx = 0; idx < gridData.length; idx++) {
                 gridData[idx] = self.reformatData(gridData[idx], dataTypeListForColumns);
             }
-            e.component.getDataSource()._items = gridData;
             e.component._options.dataSource = gridData;
         };
         return gridConfig;
