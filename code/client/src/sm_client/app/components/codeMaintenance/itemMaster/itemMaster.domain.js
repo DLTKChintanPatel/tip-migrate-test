@@ -1,4 +1,4 @@
-// LINT_TAG 9BF0A562DEC998F5B59F38A250067157C94490DAC9A979D32CB563228B828880
+// LINT_TAG 6E3649B41460418D2684CF4E576045A1391FF2CE995194AC03707D5ABF72468F
 'use strict';
 import $log from 'hlog';
 
@@ -27,8 +27,20 @@ class ItemMasterDomain {
         this.snSetupObj = null
         // this.isFromSfeWorkIns = false
 
-        this.queryObj = {}
-        this.accessType = ""
+        this.queryObj = {};
+        this.accessType = "";
+        this.mapSource = {};
+        this.clearUpdateTcBomModalProperties();
+    }
+
+    clearUpdateTcBomModalProperties() {
+        this.firstLoad = true;
+        this.updateTcBomLowerList = [];
+        this.isTraceByRecordChanged = false;
+        this.updateTcBomListGridDataResult = [];
+        this.currentSelectedUpdateTcBomRecordList = [];
+        this.currentSelectedUpdateTcBomRecordIndex = 0;
+        this.currentSelectedUpdateTcBomRecord = {};
     }
 
     clear () {
