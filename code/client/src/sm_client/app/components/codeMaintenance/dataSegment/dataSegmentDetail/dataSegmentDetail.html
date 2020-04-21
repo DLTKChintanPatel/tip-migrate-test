@@ -12,7 +12,7 @@
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
-                    <select ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.filterSegmentTypeList() track by option.id" ng-disabled="vm.screenIsViewOnly || vm.segmentRecord.guiElementsPk || !vm.isAppliesToSelected() || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();"></select>
+                    <select ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.filterSegmentTypeList() track by option.id" ng-disabled="vm.screenIsViewOnly || vm.segmentRecord.guiElementsPk || !vm.isAppliesToSelected() || vm.domain.viewOnly" ng-change="vm.segmentTypeChanged()"></select>
                 </div>  
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
@@ -184,6 +184,51 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-4 col-sm-4" ng-hide="vm.selectedElementType.id != 'recordAsset'">
+            <!-- <div class="row"> -->
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSET_FAMILY_SELECT}}">{{vm.vari[0].ASSET_FAMILY_SELECT}}</legend>
+                    <div class="col-sm-4">
+                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetNumber" ng-disabled="vm.domain.viewOnly" ng-change="vm.assetInputTypeChanged()"/>
+                        <label>{{vm.vari[0].ASSET_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetFamily" ng-disabled="vm.domain.viewOnly" ng-change="vm.assetInputTypeChanged()"/>
+                        <label>{{vm.vari[0].ASSET_FAMILY}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="undefined" ng-disabled="vm.domain.viewOnly" ng-change="vm.assetInputTypeChanged()"/>
+                        <label>{{vm.vari[0].UNDEFINED}}</label>
+                    </div>
+                </fieldset>
+            <!-- </div> -->
+            <div class="row">
+                <div class="col-sm-12">
+                    <input type="checkbox" ng-model="vm.segmentRecord.required" ng-disabled="vm.domain.viewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();"/>
+                    <label>{{vm.vari[0].REQUIRED}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <label>{{vm.assetTypeLabel}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12" ng-hide="vm.segmentRecord.assetInputType != 'assetNumber'">
+                    <input type="text" class="form-control" maxlength="32" ng-model="vm.segmentRecord.assetNumber" ng-disabled="vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();" 
+                    capitalize="true"><span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-sm-12" ng-hide="vm.segmentRecord.assetInputType != 'assetFamily'">
+                    <input type="text" class="form-control" maxlength="32" ng-model="vm.segmentRecord.assetFamily" ng-disabled="vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();" 
+                    capitalize="true"><span ng-click="vm.openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-sm-12" ng-hide="vm.segmentRecord.assetInputType != 'undefined'">
+                    <input type="text" class="form-control" maxlength="32" readonly >
+                </div>
+            </div>
+        </div>
         <div class="col-md-10 col-sm-10">
             <div class="equal-margin">
                 <div class="row equal-margin">
@@ -246,7 +291,7 @@
                                                         <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"
                                                             width = "700px"
                                                             maxlength="60"
-                                                            capitalize = "true"
+                                                            capitalize="true"
                                                             class="form-control"
                                                             ng-keydown="vm.keypressOnInvItemNumber($event)" name="invItemNumberMaterialAllocation" autocomplete="off">
                                                         <span
@@ -452,3 +497,5 @@
 </div>
 
 <tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>
+<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
+<tipassetfamilyfindform lang='vm.vari[0]' pagescope='vm'></tipassetfamilyfindform>

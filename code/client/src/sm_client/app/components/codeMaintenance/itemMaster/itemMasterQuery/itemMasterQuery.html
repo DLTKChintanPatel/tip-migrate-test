@@ -95,9 +95,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-sm-12">
+                <div class="col-md-3 col-sm-12">
                     <div class="margin-betn-divs">
-                        <span style="padding:0 !important">{{vm.vari[0].DURATION_ONLY}}</span>
+                        <span style="padding:0 !important">{{vm.vari[0].SHELF_LIFE}}</span>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12 col-md-12">
                                 <label ng-mouseenter="vm.openHelpInfo('Time_Controlled_Item', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> <div id="timeControlledItem" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.timeControlledItem"></div> {{vm.vari[0].TIME_CONTROLLED_ITEM}} </label>
@@ -105,18 +105,76 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-10">
-                                <label ng-mouseenter="vm.openHelpInfo('Life_Cycle_Duration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LIFE_CYCLE_DURATION }} </label> <span><input type="number" class="form-control" ng-model="vm.itemmasterdomain.queryObj.lifeCycleDuration"></span>
+                                <label ng-mouseenter="vm.openHelpInfo('Life_Cycle_Duration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LIFE_CYCLE_DURATION }} </label>
+                                <input type="number" class="form-control" ng-model="vm.itemmasterdomain.queryObj.lifeCycleDuration">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
-                                <label>
-                                    <div id="suppressMatAllocToHost" 
-                                        dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  
-                                        ng-model="vm.itemmasterdomain.queryObj.suppressMatAllocToHost">
+                                <label style="padding-right:10px;" ng-mouseenter="vm.openHelpInfo('Shelf_Life_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHELF_LIFE_DAYS}} </label>
+                                <input type="number" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.shelfLife">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12">
+                                <label style="padding-right:10px;" ng-mouseenter="vm.openHelpInfo('Shelf_Life_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHELF_LIFE_DAYS_WIP}} </label>
+                                <input type="number" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.shelfLifeWip">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    <div class="margin-betn-divs">
+                        <span style="padding:0 !important">{{vm.vari[0].TEMPERATURE_CONTROL}}</span>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12 col-md-12">
+                                <label> 
+                                    <div id="temperatureControlledItem" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.temperatureControlledItem"></div>
+                                     {{vm.vari[0].TEMPERATURE_CONTROLLED_ITEM}} 
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12">
+                                <label>{{vm.vari[0].ROOM_LIFE_MINUTES }} </label>
+                                <input type="number" class="form-control" ng-model="vm.itemmasterdomain.queryObj.roomLifeMinutes">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12">
+                                <label>{{vm.vari[0].COOLER_LIFE_MINUTES }} </label>
+                                <input type="number" class="form-control" ng-model="vm.itemmasterdomain.queryObj.coolerLifeMinutes">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12">
+                                <label>{{vm.vari[0].REQUALIFICATION_LIMIT }} </label>
+                                <input type="number" class="form-control" ng-model="vm.itemmasterdomain.queryObj.requalificationLimit">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12">
+                                <div class="margin-betn-divs">
+                                    <label>{{vm.vari[0].CURE_TYPE}}</label>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <input type="radio" ng-model="vm.itemmasterdomain.queryObj.cureType" value="N"/>
+                                            <label>{{vm.vari[0].N_A}}</label>
+                                        </div>
                                     </div>
-                                    {{vm.vari[0].SUPPRESS_MATERIAL_ALLOCATION_TO_HOST}}
-			                    </label>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <input type="radio" ng-model="vm.itemmasterdomain.queryObj.cureType" value="S"/>
+                                            <label>{{vm.vari[0].SINGLE_CURE}}</label>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <input type="radio" ng-model="vm.itemmasterdomain.queryObj.cureType" value="M"/>
+                                            <label>{{vm.vari[0].MULTIPLE_CURE}}</label>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -182,10 +240,6 @@
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <label ng-mouseenter="vm.openHelpInfo('Shelf_Life_Time_Sensitive', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="traceByShelfLife" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByShelfLife"></div> {{vm.vari[0].SHELF_LIFE}}</label>
-                    </div>
-                    <div class="col-md-12 col-sm-12">
-                        <label style="padding-right:10px;" ng-mouseenter="vm.openHelpInfo('Shelf_Life_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHELF_LIFE_DAYS}} </label>
-                        <span class="col-md-6 col-sm-6"><input type="number" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.shelfLife"></span>
                     </div>
                     <div class="col-md-12 col-sm-12">
                         <label><div id="traceByInventoryItemNumber" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByInventoryItemNumber"></div> {{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
@@ -257,6 +311,15 @@
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <label ng-mouseenter="vm.openHelpInfo('Line_Replaceable_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="lineReplaceableUnit" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.lineReplaceableUnit"></div> {{vm.vari[0].LINE_REPLACEABLE_UNIT}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <label>
+                        <div id="suppressMatAllocToHost" 
+                            dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  
+                            ng-model="vm.itemmasterdomain.queryObj.suppressMatAllocToHost">
+                        </div>
+                        {{vm.vari[0].SUPPRESS_MATERIAL_ALLOCATION_TO_HOST}}
+                    </label>
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <label ng-mouseenter="vm.openHelpInfo('Hazmat_Controlled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="hazmatControlled" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.hazmatControlled"></div> {{vm.vari[0].HAZMAT_CONTROLLED}}</label>

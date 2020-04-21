@@ -1,4 +1,4 @@
-// LINT_TAG 796ADE31E7ED92A602475ED550E6F453AB9B108B3EDE865B584E218858684668
+// LINT_TAG EFAC25DE42000D4371E1D0E69566AC04ADF7B496254BCC2C791472254BD9D430
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -127,13 +127,29 @@ class WOOpStepRelController extends WorkInstructionController {
                 "caption":      lang.OPERATION_STATUS,
                 "cellTemplate": function (container, options) {
                     if (options.data.operationStatus == "W") {
-                        container.addClass('tip-light-blue-background');
+                        if (options.data.launchExternalType == "P") {
+                            container.addClass('tip-light-gray-background');
+                        } else {
+                            container.addClass('tip-light-blue-background');
+                        }
                     } else if (options.data.operationStatus == "C") {
                         container.addClass('tip-green-background');
                     } else if (options.data.operationStatus == "S") {
                         container.addClass('tip-yellow-background');
                     }
-                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                    if (options.data.operationStatus  && options.data.operationStatus == "W") {
+                        if (options.data.launchExternalType == "P") {
+                            container[0].innerText = lang.PARENT_OPERATION;
+                        } else {
+                            container[0].innerText = lang.WAITING;
+                        }
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "S") {
+                        container[0].innerText = lang.STARTED;
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "C") {
+                        container[0].innerText = lang.COMPLETED;
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "A") {
+                        container[0].innerText = lang.ALTERNATE;
+                    }
                 },
             },
             {

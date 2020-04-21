@@ -40,16 +40,16 @@
                 </div>
     
                 <div>
-                    <input type="checkbox" ng-model="vm.operationRecord.opControlFromHost"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].FROM_HOST}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.opControlFromHost"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.launchExternalType == 'P'" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].FROM_HOST}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.opControlManufacturing" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].MANUFACTURING}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.opControlManufacturing" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.launchExternalType == 'P'" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].MANUFACTURING}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.opControlInspection"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].INSPECTION}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.opControlInspection"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.launchExternalType == 'P'" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].INSPECTION}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" ng-model="vm.operationRecord.opControlOsp" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].OSP}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.opControlOsp" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.launchExternalType == 'P'" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].OSP}}</label>
                 </div>
                 <div>
                     <div>

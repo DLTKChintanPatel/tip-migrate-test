@@ -3794,6 +3794,13 @@ div[dx-chart] {
   cursor: pointer;
 }
 
+.tip-light-gray-background{
+  background-color: $tipweb-bg-clr-gray !important;
+  border-bottom: 1px solid $tipweb-bg-clr-gray !important;
+  border-top: 1px solid $tipweb-bg-clr-gray !important;
+  color: black !important;
+}
+
  .tip-light-blue-background{
   background-color: $tipweb-light-blue-clr !important;
   border-bottom: 1px solid $tipweb-light-blue-clr !important;

@@ -1,4 +1,4 @@
-// LINT_TAG 4E603FA1A5C78AD154BACB758101C39B21020CA3CF851DD236962E36868FDBF9
+// LINT_TAG FF272B0FC7838DD2D0EFC890FFC15FB139B9970F00D4FCD706F9C48EEC7A2938
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -233,8 +233,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     element.showStampUnStampButton = true;
                 }
                 //Convert String to JSON object
-                if (element.attributes &&
-                                element.elementType != 'timeLapseEvent') {
+                if (element.attributes && element.elementType != 'timeLapseEvent') {
                     let lData = JSON.parse(element.attributes);
                     lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
                     lData.tempNumMinValue = angular.copy(lData.numMinValue);
@@ -327,6 +326,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     this.numOfCustomRows[element.id] = this.currentCustomGrid[element.id].length;
                     this.customDataCalculationElements.push(element);
                     this.elementIdtoCustomElement[element.id] = this.customDataCalculationElements.length - 1;
+                }
+                if (element.elementType === 'recordAsset') {
+                    element.ngBlurEventName = 'assetNumberLostFocus';
+                    element.ngfocusEventName = 'assetNumberGotFocus';
+                    element.maxlength = 32;
+                    element.hasValidInput = true;
                 }
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
@@ -507,7 +512,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             }
         }
         if (!failed) {
-            this.saveCustomInstElementsData(dataToSave);
+            this.validateAllRecordAssetNumberElementData(this.customDataCaptureInstView).done(() => {
+                this.saveCustomInstElementsData(dataToSave);
+            });
         }
     }
 
@@ -582,6 +589,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
+                        case 'recordAsset':
                         case 'radiogroup': {
                             data.textValue = this.customElementInstData[key];
                             break;
@@ -717,6 +725,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
+                            case 'recordAsset':
                             case 'radiogroup': {
                                 this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
