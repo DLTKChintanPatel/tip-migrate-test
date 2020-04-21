@@ -1,13 +1,17 @@
 echo on
-set serverHash=%~1
-set clientHash=%~2
 cd server\TipQABase
 
 call mvn install:install-file -Dfile=.\TipQADataModel\lib\com\chilkatsoft\chilkat\9.5.0.71\chilkat-9.5.0.71.jar -DgroupId=com.chilkatsoft -DartifactId=chilkat -Dversion=9.5.0.71 -Dpackaging=jar
 call mvn install:install-file -Dfile=.\TipQAServices\lib\com\pd4ml\pd4mljava\3.10.7\pd4mljava-3.10.7.jar -DgroupId=com.pd4ml -DartifactId=pd4mljava -Dversion=3.10.7 -Dpackaging=jar
 call mvn install:install-file -Dfile=.\TipQAServices\lib\com\habarisoft\ScroogeXHTML\6.5.0\ScroogeXHTML-6.5.0.jar -DgroupId=com.habarisoft -DartifactId=ScroogeXHTML -Dversion=6.5.0 -Dpackaging=jar
 
+IF "%~1" == ""  (call :Hashes %date%%time% %date%%time%) else (call :Hashes %~1 %~1)
+SLEEP 5
+goto :EOF
 
+:Hashes
+set serverHash=%~1
+set clientHash=%~2
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DexcludedFolders="asset/**, handheldasset/**"
 
 cd TipQAWeb
@@ -51,3 +55,4 @@ for /d %%a in (*) do (zip -r -p "%%~na.zip" ".\%%a\*")
 RMDIR /S /Q .\oracle .\sqlserver
 cd ..\..
 cd TipQABase
+goto :EOF
