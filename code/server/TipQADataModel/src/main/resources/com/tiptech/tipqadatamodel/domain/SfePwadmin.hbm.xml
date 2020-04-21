@@ -80,6 +80,11 @@
         <comment>ALLOW EDIT WORK ORDER</comment>
       </column>
     </property>
+    <property name="alwEditApprType" type="string">
+      <column name="ALW_EDIT_APPR_TYPE" length="1">
+        <comment>ALLOW EDIT WORK ORDER</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

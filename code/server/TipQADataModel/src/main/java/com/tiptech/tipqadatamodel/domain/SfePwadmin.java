@@ -35,12 +35,13 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
     
     private String allowApprovalOverride;
     private String alwEditWorkOrder;
+    private String alwEditApprType;
     
     public SfePwadmin() {
         super();
     }
 
-    public void update(long sfePwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String allowViewWorkOrderNotes, String allowViewNonconformTab, String workAssignmentsByDept, String workAssignmentsSupBy, String shopFloorInspection, String shopFloorManufacturing, String shopFloorOther, String allowViewAllWorkOrderTime, String allowApprovalOverride, String alwEditWorkOrder) {
+    public void update(long sfePwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String allowViewWorkOrderNotes, String allowViewNonconformTab, String workAssignmentsByDept, String workAssignmentsSupBy, String shopFloorInspection, String shopFloorManufacturing, String shopFloorOther, String allowViewAllWorkOrderTime, String allowApprovalOverride, String alwEditWorkOrder, String alwEditApprType) {
        this.sfePwadminPk = sfePwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;
@@ -56,6 +57,7 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
        this.allowViewAllWorkOrderTime = allowViewAllWorkOrderTime;
        this.allowApprovalOverride = allowApprovalOverride;
        this.alwEditWorkOrder = alwEditWorkOrder;
+       this.alwEditApprType = alwEditApprType;
     }
 
     public String getAllowApprovalOverride() {
@@ -66,6 +68,14 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
         this.allowApprovalOverride = allowApprovalOverride;
     }
 
+    public String getAlwEditApprType() {
+        return alwEditApprType;
+    }
+
+    public void setAlwEditApprType(String alwEditApprType) {
+        this.alwEditApprType = alwEditApprType;
+    }
+
     public String getAlwEditWorkOrder() {
         return alwEditWorkOrder;
     }
@@ -73,7 +83,7 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
     public void setAlwEditWorkOrder(String alwEditWorkOrder) {
         this.alwEditWorkOrder = alwEditWorkOrder;
     }
-       
+
     public long getSfePwadminPk() {
         return this.sfePwadminPk;
     }

@@ -304,7 +304,7 @@ public class AccessService {
                 request.getBusinessUnit());
         if(isNull(sfePwadmin)){
             sfePwadmin =  new SfePwadmin();
-            sfePwadmin.update(0, request.getSecurityGroup(), "F", "T", request.getBusinessUnit(), "T", "T", "F","F", "F", "F", "F", "F", "F", "F");
+            sfePwadmin.update(0, request.getSecurityGroup(), "F", "T", request.getBusinessUnit(), "T", "T", "F","F", "F", "F", "F", "F", "F", "F", "F");
             Object objectFromDb = (SfePwadmin) securityDAO.saveObjectInDb(sfePwadmin);
             sfePwadmin = (SfePwadmin)objectFromDb;
          }
