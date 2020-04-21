@@ -15,6 +15,12 @@ class StatisticalProcessControlModuleController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.enums = new Enums();
         currentScope = this;
+                
+        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
+            this.viewOnlyUser = false;
+        } else {
+            this.viewOnlyUser = true;
+        }
     }
 
     processDataFromResponse(data) {

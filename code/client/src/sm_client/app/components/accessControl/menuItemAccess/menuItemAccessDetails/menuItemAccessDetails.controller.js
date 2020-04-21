@@ -60,6 +60,12 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             $state.go('app.accesscontrol.menuitemaccess.securitygrouplist');
         }
 
+        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
+            this.domain.viewOnlyUser = false;
+        } else {
+            this.domain.viewOnlyUser = true;
+        }
+
         this.unChangedMenuItemAccessData = [];
         this.menuItemAccessListGridCanEdit = true;
         this.menuItemAccessListGridContainer = this.enums.MENU_ITEM_ACCESS_GRID_CONTAINER;
@@ -287,7 +293,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         };
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !this.domain.viewOnlyUser,
         };
         gridConfig.columnChooser = {
             "visible": false,
