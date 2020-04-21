@@ -5,12 +5,12 @@
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Common_Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
                         <input type="text" class="form-control input" ng-model="vm.commoncalibrationdomain.query.critCode"
                             capitalize="true"  name="none" autocomplete="off"/>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].SKILL_LEVEL}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Skill_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKILL_LEVEL}}</label>
                         <input type="text" class="form-control input" list="skillLevelMRUList" ng-model="vm.commoncalibrationdomain.query.skillLevel"
                             capitalize="true"  name="none" autocomplete="off"/>
                             <span ng-click="vm.openSkillLevelFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -18,12 +18,12 @@
                             <i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].DESCRIPTION}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                         <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.commoncalibrationdomain.query.critDesc"
                              autocomplete="off"  name="none"/>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Classification_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                         <input type="text" class="form-control input" ng-model="vm.commoncalibrationdomain.query.classification"
                             capitalize="true"  name="none" autocomplete="off"/>
                     </div>
@@ -34,16 +34,16 @@
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].CRITERIA_APPLIES_TO}}"
                                 title="{{vm.vari[0].CRITERIA_APPLIES_TO}}">{{vm.vari[0].CRITERIA_APPLIES_TO}}</legend>
-                            <label>{{vm.vari[0].INSPECTION_TYPE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTION_TYPE}}</label>
                             <div class="row">
                                 <div class="col-sm-6 form-group has-feedback" >
                                     <div id="newArticlerequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                        ng-model="vm.commoncalibrationdomain.query.newArticle"></div><label>
+                                        ng-model="vm.commoncalibrationdomain.query.newArticle"></div><label ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                         {{vm.vari[0].NEW_ARTICLE}}</label>
                                 </div>
                                 <div class="col-sm-6 form-group has-feedback" >
                                     <div id="calArticlerequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                        ng-model="vm.commoncalibrationdomain.query.calArticle"></div><label>
+                                        ng-model="vm.commoncalibrationdomain.query.calArticle"></div><label ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                         {{vm.vari[0].INSPECTION_CALIBRATION}}</label>
                                 </div>
                             </div>
