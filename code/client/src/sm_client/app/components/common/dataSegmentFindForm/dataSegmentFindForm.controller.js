@@ -1,4 +1,4 @@
-// LINT_TAG A661F22AC2225485150E0B6BE807FE45717E7E5ACAC76E440CDAE3E33C623A19
+// LINT_TAG EDB583DCD113A04AE655F7BA23D9D3E9610C8C0EB68B8A7D769903F49392B19B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -71,7 +71,7 @@ class DataSegmentFindFormController {
                 if (embeddedHtml) {
                     self.dataSegmentListGridData = [];
                     //temp only allow following fields to be added into embedded html - will be removed in the future
-                    let allowList = [ "input", "checkbox", "date", "datetime", "number", "datetimewithstamp", "textarea", "attachmentbarWithTextarea", "dropdown", "timeControlled", "radiogroup" ];
+                    let allowList = [ "input", "checkbox", "date", "datetime", "number", "datetimewithstamp", "textarea", "attachmentbarWithTextarea", "dropdown", "timeControlled", "radiogroup", "recordAsset" ];
                     for (var i = 0; i < data.data.customElements.length; i++) {
                         if (allowList.includes(data.data.customElements[i].elementType)) {
                             self.dataSegmentListGridData.push(data.data.customElements[i]);
