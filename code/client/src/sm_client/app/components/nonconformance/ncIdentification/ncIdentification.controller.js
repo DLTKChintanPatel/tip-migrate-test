@@ -1,4 +1,4 @@
-// LINT_TAG 492CB39944E633F8323FCE9726CD66755AE6E37C18D9DBC6D447943978DF7723
+// LINT_TAG 86CD54E2F4796C98A6B5E2E705D9BE74FDBB86190FC01DDC215EC77779ACA81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1481,7 +1481,7 @@ class NcIdentificationController extends NonconformanceController {
         this.workOrderLotInteg = false;
         if (this.domain.isNcCreateInit) {
             if ((this.domain.isShopFloorNc || !this.stateParams.isCreateFromOtherMod)
-            && this.partInfo.traceByLotCode === 'T'
+            && this.partInfo && this.partInfo.traceByLotCode === 'T'
             && this.domain.ncType.invokeTraceControl != 'N'
             && !this.isNullOrEmpty(this.ncRecord.workOrder)
             && !this.isNullOrEmpty(this.ncRecord.lotCode)) {
