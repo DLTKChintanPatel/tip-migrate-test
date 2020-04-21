@@ -1,4 +1,4 @@
-// LINT_TAG 2125570C8283E875280E9AC12D18BB063DBF5D1400247C87FB2CADE28CEC2F90
+// LINT_TAG EBAEDE6031D874ACA13AB38D697E9FF5F334951E71547B715E1CCF3C6E32AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,11 +7,14 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.PopupMigrationDAO;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.CaGenericPop1;
 import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
+import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.GDllForms;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
@@ -20,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
+import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.PopupMigrationStatus;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -61,6 +65,12 @@ public class PopupMigrationService {
     
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private NcTypeDAO ncTypeDao;
+
+    @Autowired
+    private CaTypeDAO caTypeDao;
 
     private SuccessDTO migrateNcPopup(PopupMigrationRequestDTO request, long popupId, String module) throws Exception {
         SuccessDTO response = new SuccessDTO();
@@ -110,39 +120,49 @@ public class PopupMigrationService {
                             //Popup in this Nc Type can be migrated
                             String prevNcType = null;
                             long prevRevision = 1;
+                            Map<String, NcType> ncTypeMap = new HashMap<>();
                             for(NcTypeHist ncTypeHist : ncTypeListByRevision) {
                                 if(!ncTypeHist.getTypeCode().equals(prevNcType)) {
                                     prevNcType = ncTypeHist.getTypeCode();
                                     prevRevision = 1;
                                 }
-                                GUiCustomRecords record = popupMigrationDao.getGUiCustomRecord(prevRevision, ncTypeHist.getNcTypePk(), ncTypeHist.getTypeRev(), session, "NC");
-                                if(record == null) {
-                                    //Create G_UI_CUSTOM_RECORDS record
-                                    record = new GUiCustomRecords(prevRevision, "system", dateNow, "A", module, ncTypeHist.getNcTypePk(), ncTypeHist.getTypeRev(), "T");
-                                    customElementDao.createOrUpdateCustomRecord(session, record);
+                                NcType ncType = ncTypeMap.get(ncTypeHist.getTypeCode());
+                                long ncTypePk = 0;
+                                if(ncType == null) {
+                                    ncType = ncTypeDao.getNcType(session, ncTypeHist.getTypeCode(), 0, businessUnit);
+                                    ncTypeMap.put(ncTypeHist.getTypeCode(), ncType);
                                 }
-                                prevRevision++;
-                                //Insert G_UI_RECORDS_TO_ELEMENTS
-                                for(GUiElements uiElement : uiElements) {
-                                    if(ncTypeHist.getTypeIdnPopup() != null && ncTypeHist.getTypeIdnPopup() == popupId) {
-                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncIdentification");
-                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                if(ncType != null) {
+                                    ncTypePk = ncType.getNcTypePk();
+                                    GUiCustomRecords record = popupMigrationDao.getGUiCustomRecord(prevRevision, ncTypePk, ncTypeHist.getTypeRev(), session, "NC");
+                                    if (record == null) {
+                                        //Create G_UI_CUSTOM_RECORDS record
+                                        record = new GUiCustomRecords(prevRevision, "system", dateNow, "A", module, ncTypeHist.getNcTypePk(), ncTypeHist.getTypeRev(), "T");
+                                        customElementDao.createOrUpdateCustomRecord(session, record);
                                     }
-                                    if(ncTypeHist.getTypePrePopup() != null && ncTypeHist.getTypePrePopup() == popupId) {
-                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncDiscrepancy");
-                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
-                                    }
-                                    if(ncTypeHist.getTypeCaPopup() != null && ncTypeHist.getTypeCaPopup() == popupId) {
-                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncCauseCorrectiveAction");
-                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
-                                    }
-                                    if(ncTypeHist.getTypeDisPopup() != null && ncTypeHist.getTypeDisPopup() == popupId) {
-                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncDisposition");
-                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
-                                    }
-                                    if(ncTypeHist.getTypeClsPopup() != null && ncTypeHist.getTypeClsPopup() == popupId){
-                                        GUiRecordsToElements operationToCustomRecordRelation2 = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltClsPop(), "ncClosure");
-                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation2);
+                                    prevRevision++;
+                                    //Insert G_UI_RECORDS_TO_ELEMENTS
+                                    for (GUiElements uiElement : uiElements) {
+                                        if (ncTypeHist.getTypeIdnPopup() != null && ncTypeHist.getTypeIdnPopup() == popupId) {
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncIdentification");
+                                            customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                        }
+                                        if (ncTypeHist.getTypePrePopup() != null && ncTypeHist.getTypePrePopup() == popupId) {
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncDiscrepancy");
+                                            customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                        }
+                                        if (ncTypeHist.getTypeCaPopup() != null && ncTypeHist.getTypeCaPopup() == popupId) {
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncCauseCorrectiveAction");
+                                            customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                        }
+                                        if (ncTypeHist.getTypeDisPopup() != null && ncTypeHist.getTypeDisPopup() == popupId) {
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncDisposition");
+                                            customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                        }
+                                        if (ncTypeHist.getTypeClsPopup() != null && ncTypeHist.getTypeClsPopup() == popupId) {
+                                            GUiRecordsToElements operationToCustomRecordRelation2 = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltClsPop(), "ncClosure");
+                                            customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation2);
+                                        }
                                     }
                                 }
                             }
@@ -483,35 +503,45 @@ public class PopupMigrationService {
                             //Popup in this Ca Type can be migrated
                             String prevCaType = null;
                             long prevRevision = 1;
+                            Map<String, CaType> caTypeMap = new HashMap<>();
                             for(CaTypeHist caTypeHist : caTypeListByRevision) {
                                 if(!caTypeHist.getType().equals(prevCaType)) {
                                     prevCaType = caTypeHist.getType();
                                     prevRevision = 1;
                                 }
-                                GUiCustomRecords record = popupMigrationDao.getGUiCustomRecord(prevRevision, caTypeHist.getCaTypePk(), caTypeHist.getTypeRev(), session, "CA");
-                                if(record == null) {
-                                    //Create G_UI_CUSTOM_RECORDS record
-                                    record = new GUiCustomRecords(prevRevision, "system", dateNow, "A", module, caTypeHist.getCaTypePk(), caTypeHist.getTypeRev(), "T");
-                                    customElementDao.createOrUpdateCustomRecord(session, record);
+                                CaType caType = caTypeMap.get(caTypeHist.getType());
+                                long caTypePk = 0;
+                                if(caType == null) {
+                                    caType = caTypeDao.getCaTypeByBusinessUnit(session, caTypeHist.getType(), businessUnit);
+                                    caTypeMap.put(caTypeHist.getType(), caType);
                                 }
-                                prevRevision++;
-                                //Insert G_UI_RECORDS_TO_ELEMENTS
-                                for(GUiElements uiElement : uiElements) {
-                                    if(caTypeHist.getTypeIdnPopup() == popupId) {
-                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caIdentification");
-                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                if(caType != null) {
+                                    caTypePk = caType.getCaTypePk();
+                                    GUiCustomRecords record = popupMigrationDao.getGUiCustomRecord(prevRevision, caTypePk, caTypeHist.getTypeRev(), session, "CA");
+                                    if(record == null) {
+                                        //Create G_UI_CUSTOM_RECORDS record
+                                        record = new GUiCustomRecords(prevRevision, "system", dateNow, "A", module, caTypeHist.getCaTypePk(), caTypeHist.getTypeRev(), "T");
+                                        customElementDao.createOrUpdateCustomRecord(session, record);
                                     }
-                                    if(caTypeHist.getTypeDisPopup() != null && caTypeHist.getTypeDisPopup() == popupId) {
-                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caDiscrepancy");
-                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
-                                    }
-                                    if(caTypeHist.getTypeCaPopup() != null && caTypeHist.getTypeCaPopup() == popupId) {
-                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caCauseCorrectiveAction");
-                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
-                                    }
-                                    if(caTypeHist.getTypeFlwPopup() != null && caTypeHist.getTypeFlwPopup() == popupId) {
-                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caFollowUp");
-                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                    prevRevision++;
+                                    //Insert G_UI_RECORDS_TO_ELEMENTS
+                                    for(GUiElements uiElement : uiElements) {
+                                        if(caTypeHist.getTypeIdnPopup() == popupId) {
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caIdentification");
+                                            customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                        }
+                                        if(caTypeHist.getTypeDisPopup() != null && caTypeHist.getTypeDisPopup() == popupId) {
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caDiscrepancy");
+                                            customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                        }
+                                        if(caTypeHist.getTypeCaPopup() != null && caTypeHist.getTypeCaPopup() == popupId) {
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caCauseCorrectiveAction");
+                                            customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                        }
+                                        if(caTypeHist.getTypeFlwPopup() != null && caTypeHist.getTypeFlwPopup() == popupId) {
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caFollowUp");
+                                            customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                        }
                                     }
                                 }
                             }
