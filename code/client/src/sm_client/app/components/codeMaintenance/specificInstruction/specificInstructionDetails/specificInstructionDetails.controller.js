@@ -1,4 +1,4 @@
-// LINT_TAG 888412788FB4626C6B6489F370B5ED6AFD1F7BF342EA630A7B929E9E2979FCD3
+// LINT_TAG F1B78F423320ACC9FB4127F58F3E0FDF556C204BD3F3BAEEAC5C5CE8CDE35794
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -920,23 +920,28 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             } else {
                 angular.element('#assetTypeDataSegmentModal').modal('hide');
                 this.prepareElementToDisplay(newElementToAdd);
-                this.createHtml(newElementToAdd);
+                this.$timeout(()=> {
+                    this.createHtml(newElementToAdd);
+                    this.dataSegmentFindFormClickCancel();
+                }, 100);
             }
         });
     }
 
     assetPromptClickOk() {
+        let htmlCode = '<span style="display:none">%&@&%</span>';
+        $('#summernote').summernote('pasteHTML', htmlCode);
         let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
         newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
         if (this.segmentRecord.assetNumber || this.segmentRecord.assetFamily) {
             this.saveAssetDataSegment(newElementToAdd);
         } else {
-            if (this.segmentRecord.assetInputType === 'assetNumber') {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER;
-            } else if (this.segmentRecord.assetInputType === 'assetFamily') {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_FAMILY;
-            }
-            angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+            angular.element('#assetTypeDataSegmentModal').modal('hide');
+            this.prepareElementToDisplay(newElementToAdd);
+            this.$timeout(()=> {
+                this.createHtml(newElementToAdd);
+                this.dataSegmentFindFormClickCancel();
+            }, 100);
         }
     }
 
@@ -945,9 +950,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             let label = "";
             let elementAttributes = JSON.parse(elementToView.attributes);
             if (elementAttributes.assetInputType === "assetNumber") {
-                label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('"%1%"', elementAttributes.assetNumber || '');
+                label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', elementAttributes.assetNumber || '');
             } else if (elementAttributes.assetInputType === 'assetFamily') {
-                label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('"%1%"', elementAttributes.assetFamily || '');
+                label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementAttributes.assetFamily || '');
             }
             elementToView.label = label;
         }
@@ -1008,7 +1013,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let allowAdd = true;
         var fillElements = document.getElementsByClassName("customElement");
         for (var n = 0; n < fillElements.length; n++) {
-            if (fillElements[n].id != 0 && (fillElements[n].id == elementToView.elementId  && elementToView.elementType !== 'recordAsset')) {
+            if (fillElements[n].id != 0 && fillElements[n].id == elementToView.elementId) {
                 allowAdd = false;
             }
         }

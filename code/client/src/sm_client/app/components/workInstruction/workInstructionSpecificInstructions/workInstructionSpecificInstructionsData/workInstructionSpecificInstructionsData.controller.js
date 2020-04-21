@@ -1,4 +1,4 @@
-// LINT_TAG 704388F0B81BC5086C5EC1C19F1676C20A8CA9624F0C63AB19DA713C81B837F4
+// LINT_TAG 1E9DA05AFFD260E5DF84AA1952BBFF64309F5F7C9EC26CD59ECF846D731A6317
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -351,7 +351,10 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             } else {
                 angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
                 this.prepareElementToDisplay(newElementToAdd);
-                this.createHtml(newElementToAdd);
+                this.$timeout(()=> {
+                    this.createHtml(newElementToAdd);
+                    this.dataSegmentFindFormClickCancel();
+                }, 100);
             }
         });
     }
@@ -370,17 +373,19 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     }
 
     assetPromptClickOk() {
+        let htmlCode = '<span style="display:none">%&@&%</span>';
+        $('#summernote').summernote('pasteHTML', htmlCode);
         let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
         newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
         if (this.segmentRecord.assetNumber || this.segmentRecord.assetFamily) {
             this.saveAssetDataSegment(newElementToAdd);
         } else {
-            if (this.segmentRecord.assetInputType === 'assetNumber') {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER;
-            } else if (this.segmentRecord.assetInputType === 'assetFamily') {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_FAMILY;
-            }
-            angular.element( '#generalWorkInstructionDataWarningModal' ).modal( 'show' );
+            angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
+            this.prepareElementToDisplay(newElementToAdd);
+            this.$timeout(()=> {
+                this.createHtml(newElementToAdd);
+                this.dataSegmentFindFormClickCancel();
+            }, 100);
         }
     }
 
@@ -447,7 +452,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         let allowAdd = true;
         var fillElements = document.getElementsByClassName("customElement");
         for (var n = 0; n < fillElements.length; n++) {
-            if (fillElements[n].id != 0 && (fillElements[n].id == elementToView.elementId && elementToView.elementType !== 'recordAsset') ) {
+            if (fillElements[n].id != 0 && (fillElements[n].id == elementToView.elementId) ) {
                 allowAdd = false;
             }
         }

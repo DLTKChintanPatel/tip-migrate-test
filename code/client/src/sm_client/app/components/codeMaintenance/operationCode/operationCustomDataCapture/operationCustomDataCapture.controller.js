@@ -1,4 +1,4 @@
-// LINT_TAG CC32B0FEB99CF58101632ACB147FD74C8ECA9794C3B14A19F0E8F246CED32CB3
+// LINT_TAG BC208B37BAC086F17D5C007245BDD89DB2F61C358D75B487EFB1AF621BF2B3F9
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -586,12 +586,12 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         if (this.segmentRecord.assetNumber || this.segmentRecord.assetFamily) {
             this.saveAssetDataSegment(newElementToAdd);
         } else {
-            if (this.segmentRecord.assetInputType === 'assetNumber') {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER;
-            } else if (this.segmentRecord.assetInputType === 'assetFamily') {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_FAMILY;
-            }
-            angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
+            angular.element('#opCodeAssetTypeDataSegmentModal').modal('hide');
+            this.prepareElementToDisplay( newElementToAdd );
+            this.customDataCaptureView.push( newElementToAdd );
+            this.loadUILayout();
+            this.loadPieceLevelDataCaptureGrid();
+            this.dataModified();
         }
     }
 
@@ -599,7 +599,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         let selectedElements = selectedRows.length > 0 ? selectedRows : null;
         if ( selectedElements ) {
             for (let i = 0; i < selectedElements.length; i++) {
-                let duplicateElement = this.customDataCaptureView.find(x => x.elementId === selectedElements[i].elementId && x.elementType !== 'recordAsset' );
+                let duplicateElement = this.customDataCaptureView.find(x => x.elementId === selectedElements[i].elementId);
                 let isTimeDurationElementAlreadyExist = this.customDataCaptureView.find(x => x.elementType === 'timeControlled');
                 if ( duplicateElement ) {
                     this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_OPERATION;
