@@ -65,7 +65,7 @@
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_APPROVAL_TYPE}}">{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label><span class="required">*</span>
-                        <select ng-model="vm.domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-options="planningApprovalType for planningApprovalType in vm.domain.planningApprovalTypeList" ng-change="vm.recordChanged()"></select>
+                        <select ng-model="vm.domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly || (vm.domain.sfeSetup.alwEditApprType == 'F') || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-options="planningApprovalType for planningApprovalType in vm.domain.planningApprovalTypeList" ng-change="vm.recordChanged()"></select>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="">{{vm.vari[0].PLANNER}}</label>

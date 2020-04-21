@@ -68,7 +68,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal" id="specificInstructionDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="specificInstructionDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
@@ -131,5 +131,38 @@
     </div>
 </div>
 
+<div class="modal" id="assetTypeDataSegmentModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12 col-md-8 col-lg-8">
+                        <h4>{{ vm.assetTypePromtHeader }}</h4>
+                    </div>
+                    <div class="col-sm-4 col-md-2 col-lg-2 pull-right">
+                        <button type="button" class="btn-sm btn-primary" ng-click="vm.assetPromptClickOk()">{{vm.vari[0].OK}}</button>
+                    </div>
+                </div>
+                <div class="has-feedback" ng-hide="vm.segmentRecord.assetInputType != 'assetNumber'">
+                    <label >{{vm.assetTypePromtLabel}}</label>
+                    <input type="text" maxlength="32" class="form-control input-sm" ng-model="vm.segmentRecord.assetNumber ">
+                    <span ng-click="vm.openAssetNumberFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                      <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+                <div class="has-feedback" ng-hide="vm.segmentRecord.assetInputType != 'assetFamily'">
+                    <label>{{vm.assetTypePromtLabel}}</label>
+                    <input type="text" maxlength="32" class="form-control input-sm" ng-model="vm.segmentRecord.assetFamily">
+                    <span ng-click="vm.openAssetFamilyFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                      <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Data segment find form -->
 <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
+<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
+<tipassetfamilyfindform lang='vm.vari[0]' pagescope='vm'></tipassetfamilyfindform>

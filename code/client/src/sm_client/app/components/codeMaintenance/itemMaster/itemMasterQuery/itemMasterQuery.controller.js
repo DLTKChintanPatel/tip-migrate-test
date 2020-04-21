@@ -1,4 +1,4 @@
-// LINT_TAG 3E40921F8354CF9E772E4C4F1D27050371240DED8C5E3716FF25FFA7C8B9CD24
+// LINT_TAG 598FFEB60A9F38C24D6A58020DD01F0B08A9E0BC62C98E1A0BFBC98F5C02A877
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -170,6 +170,12 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.RStatus = "A";
         this.itemmasterdomain.queryObj.rStatus = "A";
         this.itemmasterdomain.queryObj.suppressMatAllocToHost = undefined;
+        this.itemmasterdomain.queryObj.shelfLifeWip = null;
+        this.itemmasterdomain.queryObj.temperatureControlledItem = undefined;
+        this.itemmasterdomain.queryObj.roomLifeMinutes = null;
+        this.itemmasterdomain.queryObj.coolerLifeMinutes = null;
+        this.itemmasterdomain.queryObj.requalificationLimit = null;
+        this.itemmasterdomain.queryObj.cureType = null;
     }
 
     performQuery() {
@@ -263,6 +269,7 @@ class ItemMasterQueryController extends ItemMasterController {
         queryParam.RStatus = this.itemmasterdomain.queryObj.activeDeactive ? "A" : "I";
         queryParam.rStatus = this.itemmasterdomain.queryObj.activeDeactive ? "A" : "I";
         queryParam.suppressMatAllocToHost = (this.itemmasterdomain.queryObj.suppressMatAllocToHost == true || this.itemmasterdomain.queryObj.suppressMatAllocToHost == false) ? ((this.itemmasterdomain.queryObj.suppressMatAllocToHost == true) ? "T" : "F") : undefined;
+        queryParam.temperatureControlledItem = (this.itemmasterdomain.queryObj.temperatureControlledItem == true || this.itemmasterdomain.queryObj.temperatureControlledItem == false) ? ((this.itemmasterdomain.queryObj.temperatureControlledItem == true) ? "T" : "F") : undefined;
     }
 
     clear() {

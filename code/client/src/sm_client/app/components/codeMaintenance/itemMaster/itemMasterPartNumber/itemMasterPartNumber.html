@@ -199,177 +199,176 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <div class="margin-betn-divs">
-                        <span style="padding:0 !important">{{vm.vari[0].DURATION_ONLY}}</span>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-12">
-                                <label><span><input type="checkbox" ng-change="vm.dataChanged()"
-                                        ng-disabled="vm.isScreenReadOnly"
-                                        ng-model="vm.itemMasterRecord.limitEditUserToChangeInventoryStatusOnly"
-                                        ng-true-value="'T'" ng-false-value="'F'">{{vm.vari[0].LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY}}</span></label>
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-12 col-md-12">
-                                <label><span>
-                                    <input type="checkbox"
-                                           ng-disabled="vm.isScreenReadOnly"
-                                           ng-change="vm.dataChanged()"
-                                           ng-model="vm.itemMasterRecord.timeControlledItem"
-                                           ng-true-value="'T'" 
-                                           ng-false-value="'F'">{{vm.vari[0].TIME_CONTROLLED_ITEM}}
-                                </label></span>
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-10">
-                                <label ng-mouseenter="vm.openHelpInfo('Life_Cycle_Duration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LIFE_CYCLE_DURATION }} </label><br>
-                                <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.lifeCycleDuration" class="form-control margin-btn-rows" />
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-6 col-sm-6">
-                                <label ng-mouseenter="vm.openHelpInfo('Shelf_Life_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHELF_LIFE_DAYS}} </label><br>
-                                <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLife" class="form-control margin-btn-rows" />
-                            </div>
-                            <div class="col-md-6 col-sm-6">
-                                <label>{{vm.vari[0].SHELF_LIFE_WARNING_DAYS}} </label><br>
-                                <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLifeWarningDays" class="form-control margin-btn-rows" />
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-6 col-sm-6">
-                                <label>{{vm.vari[0].SHELF_LIFE_DAYS_WIP}} </label><br>
-                                <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLifeDaysWip" class="form-control margin-btn-rows" />
-                            </div>
-                            <div class="col-md-6 col-sm-6">
-                                <label>{{vm.vari[0].LIFE_LIMIT_DAYS}} {{vm.vari[0].NOTE_NO_LIMIT}}</label><br>
-                                <input type="number" min="0" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.lifeLimitDays" class="form-control margin-btn-rows" />
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-12 col-md-12">
-                                <label><span>
-                                    <input type="checkbox"
-                                           ng-disabled="vm.isScreenReadOnly"
-                                           ng-change="vm.dataChanged()"
-                                           ng-model="vm.itemMasterRecord.requireManufactureDate"
-                                           ng-true-value="'T'"
-                                           ng-false-value="'F'">{{vm.vari[0].REQUIRE_MANUFACTURE_DATE}}
-                                </span></label>
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-10">
-                                <label>{{vm.vari[0].DAYS_PAST_MANUFACTURE_TO_WARN }} </label><br>
-                                <input type="number" max="999999999" min="0"
-                                       ng-disabled="vm.isScreenReadOnly" 
-                                       ng-change="vm.dataChanged()"
-                                       class="form-control"
-                                       ng-model="vm.itemMasterRecord.warnDaysPastManufacture">
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-12 col-md-12">
-                                <label>
-                                <span>
-                                    <input type="checkbox"
-                                           ng-disabled="vm.isScreenReadOnly"
-                                           ng-change="vm.dataChanged()"
-                                           ng-model="vm.itemMasterRecord.temperatureControlledItem"
-                                           ng-true-value="'T'"
-                                           ng-false-value="'F'">{{vm.vari[0].TEMPERATURE_CONTROLLED_ITEM}}
-                                </span></label>
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-6 col-sm-6">
-                                <label>{{vm.vari[0].ROOM_LIFE_MINUTES}} </label><br>
-                                <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.roomLifeMinutes" class="form-control margin-btn-rows" />
-                            </div>
-                            <div class="col-md-6 col-sm-6">
-                                <label>{{vm.vari[0].ROOM_LIFE_WARNING_MINUTES}} </label><br>
-                                <input type="number" max="999999999" min="0"
-                                       class="form-control"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       ng-model="vm.itemMasterRecord.roomLifeWarningMinutes">
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-6 col-sm-6">
-                                <label>{{vm.vari[0].COOLER_LIFE_MINUTES}} </label><br>
-                                <input type="number" max="999999999" min="0"
-                                       class="form-control"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       ng-model="vm.itemMasterRecord.coolerLifeMinutes">
-                            </div>
-                            <div class="col-md-6 col-sm-6">
-                                <label>{{vm.vari[0].COOLER_LIFE_WARNING_MINUTES}} </label><br>
-                                <input type="number" max="999999999" min="0"
-                                       class="form-control"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       ng-model="vm.itemMasterRecord.coolerLifeWarningMinutes">
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-6 col-sm-6">
-                                <label>{{vm.vari[0].MINIMUM_WARMUP_MINUTES}}</label><br>
-                                <input type="number" class="form-control" max="999999999" min="0"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       ng-model="vm.itemMasterRecord.minimumWarmupMinutes">
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-6 col-sm-6">
-                                <label>{{vm.vari[0].REQUALIFICATION_LIMIT}} </label><br>
-                                <input type="number" max="999999999" min="0"
-                                       class="form-control"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       ng-model="vm.itemMasterRecord.requalificationLimit">
-                            </div>
-                            <div class="col-md-6 col-sm-6">
-                                <label>
-                                <input type="checkbox" 
-                                    ng-disabled="vm.isScreenReadOnly" 
-                                    ng-change="vm.dataChanged()" 
-                                    ng-model="vm.itemMasterRecord.suppressMatAllocToHost" 
-                                    ng-true-value="'T'" ng-false-value="'F'" >
-                                    {{vm.vari[0].SUPPRESS_MATERIAL_ALLOCATION_TO_HOST}}
-                                </label>
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-12 col-sm-12">
-                                <label class="ng-binding">{{ vm.vari[0].CURE_TYPE }}</label>
-                                <div class="col-md-12" style="border:1px solid #dddddd;">
-                                    <div class="col-md-4">
-                                        <label class="radio-inline">
-                                            <input type="radio" ng-model="vm.itemMasterRecord.cureType" value="N/A"
-                                                   ng-change="vm.dataChanged()"
-                                                   ng-disabled="vm.isScreenReadOnly"/>
-                                            {{vm.vari[0].N_A }}
-                                        </label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <div class="margin-betn-divs">
+                                <span style="padding:0 !important">{{vm.vari[0].SHELF_LIFE_SETUP}}</span>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-12">
+                                        <label><span><input type="checkbox" ng-change="vm.dataChanged()"
+                                                ng-disabled="vm.isScreenReadOnly"
+                                                ng-model="vm.itemMasterRecord.limitEditUserToChangeInventoryStatusOnly"
+                                                ng-true-value="'T'" ng-false-value="'F'">{{vm.vari[0].LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY}}</span></label>
                                     </div>
-                                    <div class="col-md-4">
-                                        <label class="radio-inline">
-                                            <input type="radio" ng-model="vm.itemMasterRecord.cureType" value="Single Cure"
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-12 col-md-12">
+                                        <label><span>
+                                            <input type="checkbox"
+                                                   ng-disabled="vm.isScreenReadOnly"
                                                    ng-change="vm.dataChanged()"
-                                                   ng-disabled="vm.isScreenReadOnly"/>
-                                            {{ vm.vari[0].SINGLE_CURE }}
-                                        </label>
+                                                   ng-model="vm.itemMasterRecord.timeControlledItem"
+                                                   ng-true-value="'T'" 
+                                                   ng-false-value="'F'">{{vm.vari[0].TIME_CONTROLLED_ITEM}}
+                                        </label></span>
                                     </div>
-                                    <div class="col-md-4">
-                                        <label class="radio-inline">
-                                            <input type="radio" ng-model="vm.itemMasterRecord.cureType" value="Multiple Cure"
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-10">
+                                        <label ng-mouseenter="vm.openHelpInfo('Life_Cycle_Duration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LIFE_CYCLE_DURATION }} </label><br>
+                                        <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.lifeCycleDuration" class="form-control margin-btn-rows" />
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6 col-sm-6">
+                                        <label ng-mouseenter="vm.openHelpInfo('Shelf_Life_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHELF_LIFE_DAYS}} </label><br>
+                                        <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLife" class="form-control margin-btn-rows" />
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <label>{{vm.vari[0].SHELF_LIFE_WARNING_DAYS}} </label><br>
+                                        <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLifeWarningDays" class="form-control margin-btn-rows" />
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6 col-sm-6">
+                                        <label>{{vm.vari[0].SHELF_LIFE_DAYS_WIP}} </label><br>
+                                        <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLifeDaysWip" class="form-control margin-btn-rows" />
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <label>{{vm.vari[0].LIFE_LIMIT_DAYS}} {{vm.vari[0].NOTE_NO_LIMIT}}</label><br>
+                                        <input type="number" min="0" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.lifeLimitDays" class="form-control margin-btn-rows" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <div class="margin-betn-divs">
+                                <span style="padding:0 !important">{{vm.vari[0].TEMPERATURE_CONTROL_SETUP}}</span>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-12 col-md-12">
+                                        <label><span>
+                                            <input type="checkbox"
+                                                   ng-disabled="vm.isScreenReadOnly"
                                                    ng-change="vm.dataChanged()"
-                                                   ng-disabled="vm.isScreenReadOnly"/>
-                                            {{ vm.vari[0].MULTIPLE_CURE }}
-                                        </label>
+                                                   ng-model="vm.itemMasterRecord.requireManufactureDate"
+                                                   ng-true-value="'T'"
+                                                   ng-false-value="'F'">{{vm.vari[0].REQUIRE_MANUFACTURE_DATE}}
+                                        </span></label>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-10">
+                                        <label>{{vm.vari[0].DAYS_PAST_MANUFACTURE_TO_WARN }} </label><br>
+                                        <input type="number" max="999999999" min="0"
+                                               ng-disabled="vm.isScreenReadOnly" 
+                                               ng-change="vm.dataChanged()"
+                                               class="form-control"
+                                               ng-model="vm.itemMasterRecord.warnDaysPastManufacture">
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-12 col-md-12">
+                                        <label>
+                                        <span>
+                                            <input type="checkbox"
+                                                   ng-disabled="vm.isScreenReadOnly"
+                                                   ng-change="vm.dataChanged()"
+                                                   ng-model="vm.itemMasterRecord.temperatureControlledItem"
+                                                   ng-true-value="'T'"
+                                                   ng-false-value="'F'">{{vm.vari[0].TEMPERATURE_CONTROLLED_ITEM}}
+                                        </span></label>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6 col-sm-6">
+                                        <label>{{vm.vari[0].ROOM_LIFE_MINUTES}} </label><br>
+                                        <input type="number" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.roomLifeMinutes" class="form-control margin-btn-rows" />
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <label>{{vm.vari[0].ROOM_LIFE_WARNING_MINUTES}} </label><br>
+                                        <input type="number" max="999999999" min="0"
+                                               class="form-control"
+                                               ng-disabled="vm.isScreenReadOnly"
+                                               ng-change="vm.dataChanged()"
+                                               ng-model="vm.itemMasterRecord.roomLifeWarningMinutes">
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6 col-sm-6">
+                                        <label>{{vm.vari[0].COOLER_LIFE_MINUTES}} </label><br>
+                                        <input type="number" max="999999999" min="0"
+                                               class="form-control"
+                                               ng-disabled="vm.isScreenReadOnly"
+                                               ng-change="vm.dataChanged()"
+                                               ng-model="vm.itemMasterRecord.coolerLifeMinutes">
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <label>{{vm.vari[0].COOLER_LIFE_WARNING_MINUTES}} </label><br>
+                                        <input type="number" max="999999999" min="0"
+                                               class="form-control"
+                                               ng-disabled="vm.isScreenReadOnly"
+                                               ng-change="vm.dataChanged()"
+                                               ng-model="vm.itemMasterRecord.coolerLifeWarningMinutes">
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6 col-sm-6">
+                                        <label>{{vm.vari[0].MINIMUM_WARMUP_MINUTES}}</label><br>
+                                        <input type="number" class="form-control" max="999999999" min="0"
+                                               ng-disabled="vm.isScreenReadOnly"
+                                               ng-change="vm.dataChanged()"
+                                               ng-model="vm.itemMasterRecord.minimumWarmupMinutes">
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <label>{{vm.vari[0].REQUALIFICATION_LIMIT}} </label><br>
+                                        <input type="number" max="999999999" min="0"
+                                               class="form-control"
+                                               ng-disabled="vm.isScreenReadOnly"
+                                               ng-change="vm.dataChanged()"
+                                               ng-model="vm.itemMasterRecord.requalificationLimit">
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-12 col-sm-12">
+                                        <label class="ng-binding">{{ vm.vari[0].CURE_TYPE }}</label>
+                                        <div class="col-md-12" style="border:1px solid #dddddd;">
+                                            <div class="col-md-4">
+                                                <label class="radio-inline">
+                                                    <input type="radio" ng-model="vm.itemMasterRecord.cureType" value="N/A"
+                                                           ng-change="vm.dataChanged()"
+                                                           ng-disabled="vm.isScreenReadOnly"/>
+                                                    {{vm.vari[0].N_A }}
+                                                </label>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="radio-inline">
+                                                    <input type="radio" ng-model="vm.itemMasterRecord.cureType" value="Single Cure"
+                                                           ng-change="vm.dataChanged()"
+                                                           ng-disabled="vm.isScreenReadOnly"/>
+                                                    {{ vm.vari[0].SINGLE_CURE }}
+                                                </label>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="radio-inline">
+                                                    <input type="radio" ng-model="vm.itemMasterRecord.cureType" value="Multiple Cure"
+                                                           ng-change="vm.dataChanged()"
+                                                           ng-disabled="vm.isScreenReadOnly"/>
+                                                    {{ vm.vari[0].MULTIPLE_CURE }}
+                                                </label>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -490,6 +489,16 @@
                                         ng-change="vm.dataChanged()" class="form-control"
                                         ng-model="vm.itemMasterRecord.msdsNumber" capitalize="true" name="none"
                                         autocomplete="off"></span>
+                        </div>
+                        <div class="col-md-12 col-sm-12 margin-btn-rows">
+                            <label>
+                            <input type="checkbox" 
+                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-change="vm.dataChanged()" 
+                                ng-model="vm.itemMasterRecord.suppressMatAllocToHost" 
+                                ng-true-value="'T'" ng-false-value="'F'" >
+                                {{vm.vari[0].SUPPRESS_MATERIAL_ALLOCATION_TO_HOST}}
+                            </label>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
                             <label ng-mouseenter="vm.openHelpInfo('COTS_Item', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><span><input type="checkbox"

@@ -37,6 +37,7 @@ class ShopFloorExecutionModuleController {
         data.sfePwadmin.alwAddRequirement = data.sfePwadmin.alwAddRequirement == 'T' ? true : false;
         data.sfePwadmin.allowApprovalOverride = data.sfePwadmin.allowApprovalOverride == 'T' ? true : false;
         data.sfePwadmin.alwEditWorkOrder = data.sfePwadmin.alwEditWorkOrder == 'T' ? true : false;
+        data.sfePwadmin.alwEditApprType = data.sfePwadmin.alwEditApprType == 'T' ? true : false;
         return data;
     }
 
@@ -57,6 +58,7 @@ class ShopFloorExecutionModuleController {
         shopFloorExecution.alwAddRequirement = shopFloorExecution.alwAddRequirement == true ? 'T' : 'F';
         shopFloorExecution.allowApprovalOverride = shopFloorExecution.allowApprovalOverride == true ? 'T' : 'F';
         shopFloorExecution.alwEditWorkOrder = shopFloorExecution.alwEditWorkOrder == true ? 'T' : 'F';
+        shopFloorExecution.alwEditApprType = shopFloorExecution.alwEditApprType == true ? 'T' : 'F';
 
         if (!shopFloorExecution.securityGroup) shopFloorExecution.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!shopFloorExecution.businessUnit) shopFloorExecution.businessUnit = this.userData.businessUnit;
