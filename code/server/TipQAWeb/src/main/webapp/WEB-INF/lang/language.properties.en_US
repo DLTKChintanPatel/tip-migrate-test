@@ -9882,3 +9882,4 @@ ASSET_NUMBER_OVERDUE_FOR_CALIBRATION = The Asset Number entered is overdue for C
 ASSET_NUMBER_OVERDUE_FOR_PM = The Asset Number entered is overdue for Preventive Maintenance
 ASSET_NUMBER_DOES_NOT_MATCH_ASSOCIATED_ASSET_FAMILY = The Asset Number entered is not Associated to the Asset Family for this Data Segment (%1%)
 FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS = The following Asset Numbers are not valid:\n %1%
+ALLOW_USER_TO_CHANGE_THE_APPROVAL_TYPE_ON_A_MANUFACTURING_PLAN_OR_WORK_INSTRUCTION_RECORD = Allow user to change the Approval Type on a Manufacturing Plan or Work Instruction Record
