@@ -193,7 +193,8 @@ public class RiMasterDAO extends BaseDAO {
                     || !TipUtils.dateEqual(orig.getLastInspection(), riMaster.getLastInspection())
                     || !TipUtils.dateEqual(orig.getLastSkipDate(), riMaster.getLastSkipDate())) {
                 skipHist = true;
-                riMaster.setSkipRev(orig.getSkipRev() + 1);
+                Long origSkipRev = orig.getSkipRev() == null ? 0L : orig.getSkipRev();
+                riMaster.setSkipRev(origSkipRev);
                 riMaster.setSkipDateMod(now);
                 riMaster.setSkipWhoMod(login);
             }
