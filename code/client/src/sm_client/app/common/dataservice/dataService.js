@@ -1,4 +1,4 @@
-// LINT_TAG 332A329AC7ADA992F5668892653FEFE4F396CFA8D6BE728598D1EC786575B2F2
+// LINT_TAG 6FEDDB590862EC887F9E8BAEB4160BFCA4FEC71C96E1EC01C876B0CEA71EF81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8663,6 +8663,14 @@ class DataService {
 
     massUpdateWorkOrderSfePriority(params) {
         return this.doPut('wo/massUpdateSaveSfePriority', params);
+    }
+
+    validateRecordAssetNumber(params) {
+        return this.doPut('sf/validateRecordAssetInput', params);
+    }
+
+    validateAllRecordAssetElementData(params) {
+        return this.doPut('sf/validateAllRecordAssetElementData', params);
     }
 
     static factory($q, $http, restService) {

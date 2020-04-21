@@ -1,4 +1,4 @@
-// LINT_TAG A8A64E83992474BBEA5B4C667976100C0A9FEF51B04E0899CE84AFDECBF573E1
+// LINT_TAG EE4C8F646BFE69AE8BB20A6D122DC95FD47FE6EC07115E7CE9BDEB4AC4D6571
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4457,6 +4457,12 @@ class ShopFloorExecutionController extends ComponentController {
                             if (this.customDataCaptureView[i].elementType === 'datetime') {
                                 this.customDataCaptureView[i].showStampUnStampButton = true;
                             }
+                            if (this.customDataCaptureView[i].elementType === 'recordAsset') {
+                                this.customDataCaptureView[i].ngBlurEventName = 'assetNumberLostFocus';
+                                this.customDataCaptureView[i].ngfocusEventName = 'assetNumberGotFocus';
+                                this.customDataCaptureView[i].maxlength = 32;
+                                this.customDataCaptureView[i].hasValidInput = true;
+                            }
                             this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].elementId;
                             this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].elementId + 'ev2';
                             this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].elementId + 'ev3';
@@ -4870,6 +4876,7 @@ class ShopFloorExecutionController extends ComponentController {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
+                            case 'recordAsset':
                             case 'radiogroup': {
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
@@ -5068,7 +5075,9 @@ class ShopFloorExecutionController extends ComponentController {
         failed = failed || !this.doBatchValidation();
 
         if (!failed) {
-            this.saveCustomElementsData(this.dataToSave);
+            this.validateAllRecordAssetNumberElementData(this.customDataCaptureView).done(() => {
+                this.saveCustomElementsData(this.dataToSave);
+            });
         }
     }
 
@@ -5244,6 +5253,7 @@ class ShopFloorExecutionController extends ComponentController {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
+                        case 'recordAsset':
                         case 'radiogroup': {
                             data.textValue = this.customElementData[key];
                             break;
@@ -9846,6 +9856,116 @@ class ShopFloorExecutionController extends ComponentController {
                 element.spcDataEntryList[index].dateModified = data.data.currentDate;
             }
         });
+    }
+
+    assetNumberLostFocus(element) {
+        $log.info('lost focus: ' + element.id);
+        let currentValue = element.dataSource[element.bindValue];
+        if (currentValue && element.previousValue != currentValue) {
+            this.validateAssetNumber(element);
+        }
+    }
+
+    validateAssetNumber(element) {
+        let deferred = $.Deferred();
+        if (element) {
+            let params = this.getParamsForAssetNumberValidation(element);
+            this.dataService.validateRecordAssetNumber(params).then(result => result.data).then(data => {
+                if (data.message) {
+                    let errorMessage = this.vari[0][data.message] || data.message;
+                    if (data.message == "ASSET_NUMBER_DOES_NOT_MATCH_ASSOCIATED_ASSET_NUMBER" || data.message == "ASSET_NUMBER_DOES_NOT_MATCH_ASSOCIATED_ASSET_FAMILY") {
+                        errorMessage = errorMessage.replace("%1%", element.label);
+                    }
+                    this.domain.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    deferred.reject();
+                    element.hasValidInput = false;
+                } else {
+                    deferred.resolve();
+                    element.hasValidInput = true;
+                }
+                this.lastFocusedAsset = null;
+            });
+        } else {
+            deferred.resolve();
+        }
+        return deferred.promise();
+    }
+
+    validateAllRecordAssetNumberElementData(allElements) {
+        let deferred = $.Deferred();
+        if (allElements && allElements.length > 0) {
+            let recordAssetElements = allElements.filter(x => x.elementType == 'recordAsset');
+            if (recordAssetElements && recordAssetElements.length > 0) {
+                let params = {
+                    'recordAssets': [],
+                    'businessUnit': this.userData.businessUnit
+                };
+                recordAssetElements.forEach(element => {
+                    let elementParams = this.getParamsForAssetNumberValidation(element);
+                    if (elementParams.assetNumber) {
+                        params.recordAssets.push(elementParams);
+                    }
+                });
+                this.dataService.validateAllRecordAssetElementData(params).then(result => result.data).then(data => {
+                    if (data.message) {
+                        let errorMessage = this.vari[0].FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS.replace('%1%',
+                            getErrorMessageFromErrorMap(JSON.parse(data.message), recordAssetElements, this.vari[0]));
+                        this.domain.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        deferred.reject();
+                    } else {
+                        deferred.resolve();
+                    }
+                });
+            } else {
+                deferred.resolve();
+            }
+        } else {
+            deferred.resolve();
+        }
+
+        function getErrorMessageFromErrorMap(errorMap, elements, lang) {
+            let errorMessage = '';
+            Object.keys(errorMap).forEach(elementId => {
+                let element = elements.find(x=> x.id == elementId);
+                let message = errorMap[elementId];
+                let errorMsg = lang[message] || message;
+                if (message == "ASSET_NUMBER_DOES_NOT_MATCH_ASSOCIATED_ASSET_NUMBER" || message == "ASSET_NUMBER_DOES_NOT_MATCH_ASSOCIATED_ASSET_FAMILY") {
+                    errorMsg += errorMsg.replace("%1%", element.label);
+                }
+                errorMessage += element.label + ' : ' + errorMsg + '\n';
+            });
+            return errorMessage;
+        }
+
+        return deferred.promise();
+    }
+
+    assetNumberGotFocus(element) {
+        $log.info('Got focus: ' + element.id);
+        this.lastFocusedAsset = element;
+        if (!element.dataSource[element.bindValue]) {
+            element.hasValidInput = true;
+        }
+        if (element.hasValidInput) {
+            element.previousValue = element.dataSource[element.bindValue];
+        }
+    }
+
+    getParamsForAssetNumberValidation(element) {
+        let params = {
+            'elementId':      element.id,
+            'assetInputType': element.assetInputType,
+            'assetNumber':    element.dataSource[element.bindValue],
+            'businessUnit':   this.userData.businessUnit
+        };
+        if (element.assetInputType == 'assetNumber') {
+            params.requiredAssetNumOrFamily = element.assetNumber;
+        } else if (element.assetInputType == 'assetFamily') {
+            params.requiredAssetNumOrFamily = element.assetFamily;
+        } else {
+            params.requiredAssetNumOrFamily = null;
+        }
+        return params;
     }
 }
 
