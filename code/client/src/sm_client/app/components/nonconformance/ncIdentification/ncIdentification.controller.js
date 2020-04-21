@@ -3808,6 +3808,17 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false
+        },
+        {
+            "id":                "lotNumber",
+            "elementType":       "input",
+            "displayLabelID":    "LOT_CODE",
+            "isVisible":         true,
+            "drawRedBorder":     false,
+            "isReadOnly":        false,
+            "dataSourceName":    "ncRecord",
+            "bindValue":         "lotNumber",
+            "ngChangeEventName": "dataModified"
         }
         ];
     }

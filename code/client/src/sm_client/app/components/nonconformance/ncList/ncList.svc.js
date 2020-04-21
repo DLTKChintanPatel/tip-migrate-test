@@ -1,4 +1,4 @@
-// LINT_TAG B537C40820F06E6E5BA68A6D953649E566E8D549366717A10CE48BCC86C8B727
+// LINT_TAG 8A212D377212F9623B3D99B033D33687BF2BFA9D427899888E716E0653447DFD
 'use strict';
 import $log from 'hlog';
 
@@ -490,6 +490,12 @@ class ncListService {
                 "dataField": 'binLocationCode',
                 "dataType":  'string',
                 "caption":   lang.BIN_LOCATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotNumber',
+                "dataType":  'string',
+                "caption":   lang.LOT_CODE
             }
         ];
         return columns;

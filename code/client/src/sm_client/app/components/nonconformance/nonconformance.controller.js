@@ -1,4 +1,4 @@
-// LINT_TAG 958738EF85205E4124ACE677A77D2F87C891F82ACB01DCFAD7A85B0A3D69DE11
+// LINT_TAG E85A0908A83AEC6E8DEAD16A22112EEE93E16154E8D176E0108809C68CA65329
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -903,7 +903,8 @@ class NonconformanceController extends ComponentController {
                 "ncCommodity":    ncRecord.ncCommodity,
                 "isNcViewOnly":   false,
                 "workCenterDesc": ncRecord.workCenterDesc,
-                "ncInspector":    ncRecord.ncInspector
+                "ncInspector":    ncRecord.ncInspector,
+                "lotNumber":      ncRecord.lotNumber
             };
             let ncList = this.domain.getNcList();
             let index = ncList.indexOf(this.domain.getSelectedListRow());
@@ -953,7 +954,8 @@ class NonconformanceController extends ComponentController {
                 "ncCommodity":    ncRecord.ncCommodity,
                 "isNcViewOnly":   false,
                 "workCenterDesc": ncRecord.workCenterDesc,
-                "ncInspector":    ncRecord.ncInspector
+                "ncInspector":    ncRecord.ncInspector,
+                "lotNumber":      ncRecord.lotNumber
             };
             let ncList = this.domain.getNcList();
             ncList.push(row);
