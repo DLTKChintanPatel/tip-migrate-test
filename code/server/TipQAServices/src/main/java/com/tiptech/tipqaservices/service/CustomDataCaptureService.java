@@ -1,4 +1,4 @@
-// LINT_TAG F3FC22275584F3A30F777EDF7EA8D5AE7DE21655E98321F168ED6D212BB5BC09
+// LINT_TAG E28DFA99A94F10A9A556EA188DEDE2BCE8D6CDF34EE0471216590E530C6E363D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.google.gson.Gson;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
@@ -27,6 +29,8 @@ import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
 import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
@@ -53,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.DmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
@@ -135,6 +140,7 @@ import org.antlr.stringtemplate.StringTemplate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.commons.lang.StringUtils;
+import org.apache.logging.log4j.util.Strings;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -197,6 +203,12 @@ public class CustomDataCaptureService {
     
     @Autowired
     private ShopFloorDAO shopFloorDAO;
+
+    @Autowired
+    private GtToolFamilyDAO gtToolFamilyDAO;
+
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
     
     public class AttributeClass {
         
@@ -2050,8 +2062,36 @@ public class CustomDataCaptureService {
     @Transactional
     public CustomElementCreateResponseDTO createOrUpdateCustomElement(CustomElementCreateRequestDTO request) throws SQLException, IOException{
         CustomElementCreateResponseDTO response = new CustomElementCreateResponseDTO();
-        this.saveElement(request, response);
+        String errorMsg = validateInputsForCustomElements(request);
+        if (Strings.isBlank(errorMsg)) {
+            this.saveElement(request, response);
+        } else {
+            response.setMessage(errorMsg);
+        }
         return response;
+    }
+
+    private String validateInputsForCustomElements(CustomElementCreateRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        if ("recordAsset".equals(request.getElementType())) {
+            if (!Strings.isBlank(request.getAssetFamily())) {
+                GtToolFamily toolFamily = gtToolFamilyDAO.getGtToolFamily(request.getAssetFamily(),"A", businessUnitList);
+                if(toolFamily == null) {
+                    return "PLEASE_ENTER_A_VALID_ASSET_FAMILY";
+                }
+            }
+            if (!Strings.isBlank(request.getAssetNumber())) {
+                GtMasterRequestDTO masterRequestDTO = new GtMasterRequestDTO();
+                masterRequestDTO.setToolNum(request.getAssetNumber());
+                masterRequestDTO.setRStatus("A");
+                List<GtMaster> gtMasterList = gtMasterDAO.getGtMaster(businessUnitList, masterRequestDTO);
+                if(gtMasterList == null || gtMasterList.isEmpty()) {
+                    return "PLEASE_ENTER_A_VALID_ASSET_NUMBER";
+                }
+            }
+        }
+
+        return null;
     }
     
     public CustomElementDeleteResponseDTO deleteCustomElement(CustomElementDeleteRequestDTO request) throws SQLException{
