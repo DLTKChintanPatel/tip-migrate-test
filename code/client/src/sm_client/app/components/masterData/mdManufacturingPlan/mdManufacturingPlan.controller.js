@@ -1,4 +1,4 @@
-// LINT_TAG EF8931173587F7F86876F5FD27B0AED98F34F289872C083E2C7440AE5EC67386
+// LINT_TAG BC55D36B8B06B461FF3918F6631ED4B36C26FC524631436A40950D5F69222EC2
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -198,7 +198,9 @@ class MdManufacturingPlanController extends masterDataController {
             "planApprovalStatus":   'NEW',
             "priorPlanOnHold":      'T',
             "priorPlanOnHoldValue": true,
-            "planningType":         this.domain.defaultPlanningType
+            "planningType":         this.domain.defaultPlanningType,
+            "mrpRouteRev":          "NEW"
+
         };
     }
 
