@@ -1,4 +1,4 @@
-// LINT_TAG 29DB6BEB0E91CF9346A1F4D12CE5F366240BC389328A64A81CDFC23CA50FA6CA
+// LINT_TAG 191EA59CC3AD7D9F6A8BD941063AA1BA0A1222CC638554A76DDD82493396312C
 /**
  * Base controller class
  */
@@ -105,6 +105,8 @@ class ComponentController {
                 }
             }
         };
+
+        // this.triStateCheckBoxToggled = $scope.checkBoxToggled;
 
         this.messageHandler = (event) => {
             if (event.data === 'iframe_close') {
@@ -564,7 +566,7 @@ class ComponentController {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
         /* eslint-disable */
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, helpName, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }
@@ -589,6 +591,35 @@ class ComponentController {
         return this.dataService.saveUILayout(params).then(result => result.data);
     }
 
+    // triStateCheckBoxToggled (e) {
+    //     $log.info(e);
+    //     if (e.value == undefined) {
+    //         /**
+    //          * Return - in this case, else we get into a loop
+    //          *  and go out of stack.
+    //          */
+    //         return;
+    //     }
+    //     if (e.previousValue) {
+    //         /** Handles the case when the previous value is true */
+    //         $("#" + e.element.context.id).dxCheckBox({
+    //             "value": false
+    //         });
+    //     } else {
+    //         if (e.previousValue === false) {
+    //             /** Handles the case when the previous value is defined and is false */
+    //             $("#" + e.element.context.id).dxCheckBox({
+    //                 "value": undefined
+    //             });
+    //         } else {
+    //             /** Handles the case when the previous value is undefined */
+    //             $("#" + e.element.context.id).dxCheckBox({
+    //                 "value": true
+    //             });
+    //         }
+    //     }
+    // }
+
     /** assignUILayoutDataSources takes the ui layout data stored from the server and re-attaches data source objects
      * by using the name properties.
      */
@@ -606,11 +637,22 @@ class ComponentController {
                         this[element.attachmentSaveEventName](attachmentGrp);
                     };
                 }
+                // if (element.elementType != 'tristatecheckbox') {
                 if (element.ngChangeEventName) {
                     element.ngChangeEvent = (bindValue, id) => {
                         this[element.ngChangeEventName](bindValue, id);
                     };
                 }
+                // } else {
+                //     if (element.ngChangeEventName) {
+                //         element.ngChangeEvent = (e) => {
+                //             this.triStateCheckBoxToggled(e);
+                //             this[element.ngChangeEventName](element.bindValue, element.id);
+                //         };
+                //     } else {
+                //         element.ngChangeEvent = this.triStateCheckBoxToggled;
+                //     }
+                // }
                 if (element.ngDownloadEventName) {
                     element.ngDownloadEvent = (bindValue, id) => {
                         this[element.ngDownloadEventName](bindValue, id);
@@ -706,7 +748,7 @@ class ComponentController {
                         this.openHelpInfo(element.helpName, this);
                     };
                     element.labelMouseLeaveEvent = (id) => {
-                        this.cleanHelpTImer(this.timer);
+                        this.cleanHelpTimer(this.timer);
                     };
                 } else {
                     element.labelMouseEnterEvent = (id) => {};

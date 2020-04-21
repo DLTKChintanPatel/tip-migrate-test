@@ -1,4 +1,4 @@
-// LINT_TAG 30DA76ECF527339EDDF7CB876AF62522F33395720E56FD173DF2A3A4F993C15C
+// LINT_TAG CEF8CBBE9124C4BF28A79DB46D9D724B83088CF482D19D9ADB38A81E7725D4F2
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,25 +15,27 @@ import partGroupFindForm from '../../../common/partGroupFindForm/partGroupFindFo
 import routeCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
 import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import commodityFindForm from '../../../common/commodityFindForm/commodityFindForm';
+import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
+import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 
 let itemMasterQuery = angular.module('itemMasterQuery', [
-    'ui.router','dx','ngSanitize','app.common', 'grid','operationfindform','processcodefindform',
-    'partnumberfindform','customerfindform','productgroupfindform','productsubgroupfindform','routecodefindform',
-    'partgroupfindform','commodityfindform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'operationfindform', 'processcodefindform',
+    'partnumberfindform', 'customerfindform', 'productgroupfindform', 'productsubgroupfindform', 'routecodefindform',
+    'partgroupfindform', 'commodityfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.itemmaster.itemmasterquery', {
-                url: '/itemmasterquery',
-                template: '<itemmasterquery></itemmasterquery>',
-                params: {
-                    accessType : null,  
+                "url":      '/itemmasterquery',
+                "template": '<itemmasterquery></itemmasterquery>',
+                "params":   {
+                    "accessType": null,
                 },
             });
     })
-.directive('itemmasterquery', itemMasterQueryComponent)
-.factory('itemMasterQueryService', itemMasterQueryService.factory);
+    .directive('itemmasterquery', itemMasterQueryComponent)
+    .factory('itemMasterQueryService', itemMasterQueryService.factory);
 
 export default itemMasterQuery;

@@ -8,6 +8,13 @@
 		</div>
 	</div>
 </div>
+<div ng-if="vm.element.elementType == 'label'" ng-show="vm.element.isVisible">
+	<div class="row has-feedback">
+		<div class="col-sm-12">
+			<h4 style="font-weight: 900;" ng-click="vm.element.ngClickEvent(vm.element)">{{vm.lang[vm.element.displayLabelID] || vm.element.label || '&nbsp;'}}</h4>
+		</div>
+	</div>
+</div>
 <div ng-if="vm.element.elementType == 'filler'" ng-show="vm.element.isVisible">
 	<div class="row has-feedback">
 		<div class="col-sm-12" style="height: 58px;">
@@ -538,12 +545,12 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'paramcheckbox' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'tristatecheckbox' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" ng-class="{'required-field2': vm.element.drawRedBorder || vm.element.isRequired}" >
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()" ng-true-value="vm.element.trueValue" ng-false-value="vm.element.falseValue"/>
+			<div id="{{vm.element.id}}" dx-check-box='{value: undefined, onValueChanged: vm.checkBoxToggled}' ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()"></div>
 		</div>
 	</div>
 </div>
@@ -574,11 +581,11 @@
 <div ng-if="vm.element.elementType == 'radiogroup' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<div>
+			<div class="row">
 				<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			</div>
 			<div class="row">
-				<div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="option in vm.element.radioGroupOptions">
+				<div class="form-group col-xs-12 col-sm-6 col-md-6" ng-repeat="option in vm.element.radioGroupOptions">
 					<input type="radio" ng-click="vm.element.ngClickEvent(vm.element)" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-change="vm.element.ngChangeEvent()" ng-value="option.displayKey || option" ng-disabled="vm.element.isReadOnly"/>{{option.displayValue || option}}
 				</div>
 			</div>
@@ -711,7 +718,7 @@
 			<input id="{{vm.element.id}}" type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
 		</div>
 		<div class="col-sm-6">
-			<label>{{vm.lang[vm.element.displayLabelID_2]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID_2]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<input id="{{vm.element.id}}" type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue2]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
 		</div>
 	</div>
@@ -801,6 +808,15 @@
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></span>
 			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'"/>
+		<!-- </div> -->
+	</span>
+</span>
+<span ng-if="vm.element.elementType == 'tristatecheckbox' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<span id="{{vm.element.elementId}}" contenteditable="false" ng-model="input">
+		<!-- <div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" ng-class="{'required-field': vm.element.drawRedBorder}" > -->
+			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></span>
+			<input id="{{vm.element.id}}" dx-check-box='{value: undefined, onValueChanged: vm.checkBoxToggled}' ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()"></div>
 		<!-- </div> -->
 	</span>
 </span>

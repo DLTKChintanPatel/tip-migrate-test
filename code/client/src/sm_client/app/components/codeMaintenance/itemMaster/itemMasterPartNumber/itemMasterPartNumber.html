@@ -21,7 +21,6 @@
                 </div>
             </div>
             <div class="col-md-4" ng-if="vm.isFromUIConfig || (vm.durationView && vm.durationView.length > 0)">
-                <span style="padding:0 !important">{{vm.vari[0].DURATION_ONLY}}</span>
                 <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsDurationView" ng-model="vm.durationView" ng-if="vm.isFromUIConfig || (vm.durationView && vm.durationView.length > 0)">
                     <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.durationView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
@@ -31,9 +30,8 @@
             </div>
             <div class="col-md-4" ng-if="vm.isFromUIConfig || (vm.traceView && vm.traceView.length > 0) || (vm.extraView && vm.extraView.length > 0)">
                 <div class="row" ng-if="vm.isFromUIConfig || (vm.traceView && vm.traceView.length > 0)">
-                    <span style="padding:0 !important">{{vm.vari[0].TRACE_BY}}</span>
                     <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsTraceView" ng-model="vm.traceView" ng-if="vm.isFromUIConfig || (vm.traceView && vm.traceView.length > 0)"">
-                        <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.traceView">
+                        <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.traceView">
                             <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                         </div>
                         <div style="clear: both;"></div>
@@ -41,7 +39,7 @@
                 </div>
                 <div class="row" ng-if="vm.isFromUIConfig || (vm.extraView && vm.extraView.length > 0)">
                     <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsExtraView" ng-model="vm.extraView" ng-if="vm.isFromUIConfig || (vm.extraView && vm.extraView.length > 0)">
-                        <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.extraView">
+                        <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.extraView">
                             <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                         </div>
                         <div style="clear: both;"></div>
