@@ -10,7 +10,7 @@
         <div class="col-md-8 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].GAGE_R_R_SESSION}}">{{vm.vari[0].GAGE_R_R_SESSION}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].GAGE_R_R_SESSION}}" ng-mouseenter="vm.openHelpInfo('Gage_RR_Session', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GAGE_R_R_SESSION}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <input type="number" class="form-control"  ng-model="vm.domain.queryObject.session" capitalize="true">
@@ -18,7 +18,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CUSTOMER}}" ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.customer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -26,7 +26,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.partNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -34,7 +34,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NOMINAL}}">{{vm.vari[0].NOMINAL}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NOMINAL}}" ng-mouseenter="vm.openHelpInfo('Nominal', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NOMINAL}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <input type="number" class="form-control"  ng-model="vm.domain.queryObject.nominal" >
@@ -42,7 +42,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TOL_PLUS}}">{{vm.vari[0].TOL_PLUS}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TOL_PLUS}}" ng-mouseenter="vm.openHelpInfo('Tolerance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOL_PLUS}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <input type="number" class="form-control"  ng-model="vm.domain.queryObject.tolerancePlus">
@@ -50,7 +50,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TOL_MINUS}}">{{vm.vari[0].TOL_MINUS}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TOL_MINUS}}" ng-mouseenter="vm.openHelpInfo('Tolerance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOL_MINUS}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <input type="number" class="form-control"  ng-model="vm.domain.queryObject.toleranceMinus" >
@@ -58,7 +58,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].GAGE_NUMBER}}">{{vm.vari[0].GAGE_NUMBER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].GAGE_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Tool_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GAGE_NUMBER}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.gageNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openAssetNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -66,7 +66,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_STARTED_FROM}}">{{vm.vari[0].DATE_STARTED_FROM}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_STARTED_FROM}}" ng-mouseenter="vm.openHelpInfo('Date_Started', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_STARTED_FROM}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 ">
                     <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateStartedFrom" >
@@ -74,7 +74,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_STARTED_TO}}">{{vm.vari[0].DATE_STARTED_TO}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_STARTED_TO}}" ng-mouseenter="vm.openHelpInfo('Date_Started', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_STARTED_TO}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateStartedTo" >
@@ -82,7 +82,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PERFORMED_BY}}">{{vm.vari[0].PERFORMED_BY}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PERFORMED_BY}}" ng-mouseenter="vm.openHelpInfo('Performed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERFORMED_BY}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.performedBy"  name="none" autocomplete="off">

@@ -3,6 +3,7 @@ echo on
 Echo "TeamCity SQM Build version : " %DATE%
 cd iframe
 call npm install
+call jspm i
 call increase-memory-limit.cmd 
 
 REM Make backups of files that need to change for production build. 
@@ -53,7 +54,6 @@ del .\src\sm_client\home.bak.html
 REM Tag app.js artifact with build info. 
 
 IF "%~2" == ""  (call :CHash %date%%time%) else (call :CHash %~2)
-SLEEP 5
 goto :EOF
 
 :CHash
