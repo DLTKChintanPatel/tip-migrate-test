@@ -1,4 +1,4 @@
-// LINT_TAG 2F3DE328FF66CB4A31E2E9608E4BC2CBCF67DA80848548D37A958182663559CE
+// LINT_TAG A424B375482ACCCD022D10311E2E015FCC4DC8275A5C4C4EBF57AF3DF7452542
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4307,6 +4307,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 if (!categoryViewPresent) {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Receiver Subagent Error: Category view " + categoryViewName + " not found");
+                    return false;
                 }
 
                 String projectViewName = "TIPQA_RI_PROJECT_V";
@@ -4314,6 +4315,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 if(!projetViewPresent) {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Receiver Subagent Error: Project view " + projectViewName + " not found");
+                    return false;
                 }
 
                 String poDistributionViewName = "TIPQA_PO_DISTRIBUTIONS_V";
@@ -4321,24 +4323,24 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 if(!poDistributionViewPresent) {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Receiver Subagent Error: Po Distribution  view " + poDistributionViewName + " not found");
+                    return false;
                 }
 
 
-                SQLQuery query = session.createSQLQuery(sql.toString());
                 List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                 if(orgIds.isEmpty()){
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                        "Receiver Subagent Error: 'Organization Code' is invalid");
                     return false;
                 }
-                query.setParameterList("ORG_IDS", orgIds);
-                if (!isNull(lastRan)) {
-                    query.setParameter("lastRan", lastRan);
-                } else {
+                List<Object[]> hostReceivers = getHostReceiver(sessionFactoryORA, sql, orgIds, lastRan);
+
+                if (isNull(lastRan)) {
                     lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
                 }
                 currentDate = lastRan;
-                List<Object[]> hostReceivers = query.list();
+
+
                 for(Object[] queryResult : hostReceivers) {
                     StgReceiver stgReceiver = new StgReceiver();
                     stgReceiver.setrStatus("A");
