@@ -1,4 +1,4 @@
-// LINT_TAG A424B375482ACCCD022D10311E2E015FCC4DC8275A5C4C4EBF57AF3DF7452542
+// LINT_TAG 861D602B19184137E984CBDB4D8A24B5FE7E4D6ED28EC2BA0FB2EA4BC7B3F1A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4293,9 +4293,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Date currentDate = null;
         Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
         if(!isNull(sessionFactoryORA)) {
-            Session session = null;
             try {
-                session = sessionFactoryORA.openSession();
+
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -4417,17 +4416,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "Receiver came with NULL Part Number, replaced with "+ partNumber, logs);
                     }
                     stgReceiver.setPartNumber(partNumber);
+
                     String commRefNum = null;
                     if("RECEIVE".equals(transactionType) && categoryViewPresent ) {
                         BigDecimal categoryId = (BigDecimal) queryResult[18-salesOrderIndex];
-                        String commRefSql = "select CATEGORY from "+categoryViewName+" where CATEGORY_ID = :CATEGORY_ID";
-                        SQLQuery commRefquery = session.createSQLQuery(commRefSql.toString());
-                        commRefquery.setParameter("CATEGORY_ID", categoryId.longValue());
-                        List<Object> queryCategory =  commRefquery.list();
-                        if(queryCategory.size() > 0) {
-                            commRefNum = (String) queryCategory.get(0);
-                        }
+                        commRefNum = getCommRefNumForReceiver(sessionFactoryORA, categoryId);
                     }
+
                     stgReceiver.setCommRefNum(commRefNum);
                     BigDecimal partBuyer = (BigDecimal) queryResult[16 - salesOrderIndex];
                     stgReceiver.setPartBuyer(isNull(partBuyer) ? null : partBuyer.toString());
@@ -4435,37 +4430,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     String customerNumber = null;
                     String wdsProject = null;
-                    if("RECEIVE".equals(transactionType) && projetViewPresent ) {
-                        StringBuilder customerSql = new StringBuilder(1024);
-                        customerSql.append("select PROJECT_ID as projId, CUSTOMER_NUMBER as custNum, TASK_ID as taskId, ");
-                        customerSql.append("(select count(distinct PROJECT_ID) from ")
-                                .append(projectViewName)
-                                .append(" where TRANSACTION_ID = tpv.Transaction_id) as ProjCount ");
-                        customerSql.append("from ").append(projectViewName).append("  tpv where TRANSACTION_ID = :hostOrderNumber");
-                        SQLQuery customerQuery = session.createSQLQuery(customerSql.toString());
-                        customerQuery.setParameter("hostOrderNumber", hostOrderNumber.longValue());
-                        List<Object[]> customerQueryResilt = customerQuery.list();
-                        if(customerQueryResilt.size() > 0) {
-                            Object[] result = customerQueryResilt.get(0);
-                            customerNumber = (String) result[1];
-                        }
-                        StringBuilder projectSql = new StringBuilder(1024);
-                        projectSql.append("SELECT DISTINCT PROJECT FROM  ");
-                        projectSql.append("TIPQA_RECEIVER_V R JOIN TIPQA_PO_DISTRIBUTIONS_V P ");
-                        projectSql.append("ON R.ORDER_LINE = P.PO_LINE ");
-                        projectSql.append(" AND R.ORDER_NUMBER = P.PO_NUMBER ");
-                        projectSql.append(" AND R.SHIPMENT_NUM = P.SHIPMENT_NUM ");
-                        projectSql.append(" AND R.RELEASE_NUM = P.RELEASE_NUM ");
-                        projectSql.append(" AND R.RECEIPT_NUM  = :receiptNum ");
-                        SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
-                        projectQuery.setParameter("receiptNum", stgReceiver.getReceiptNum());
-                        List<String> projectQueryResult = projectQuery.list();
-                        if(projectQueryResult.size() > 1 && !isSalesOrder) {
-                            wdsProject = "MULTIPLE";
-                        } else if(!projectQueryResult.isEmpty()){
-                            wdsProject = projectQueryResult.get(0);
-                        }
-
+                    if("RECEIVE".equals(transactionType)) {
+                        customerNumber = getCustomerForReceiver(sessionFactoryORA, hostOrderNumber, projectViewName);
+                        wdsProject = getWdsProjectForReceiver(sessionFactoryORA, stgReceiver.getReceiptNum(), isSalesOrder);
                     }
 
                     stgReceiver.setDateRec((Date) queryResult[10-salesOrderIndex]);
@@ -4522,14 +4489,111 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             } finally {
                 agentLog.pushAgentLog(logs, true);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                if(session != null) {
-                    session.close();
-                }
             }
         }
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Receiver");
         return  response;
     }
+
+    private List<Object[]> getHostReceiver(SessionFactory sessionFactoryORA, StringBuilder sql, List<String> orgIds, Date lastRan) {
+        Session session = null;
+        List<Object[]> hostReceivers = new ArrayList<>();
+        try {
+            session = sessionFactoryORA.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameterList("ORG_IDS", orgIds);
+            if (!isNull(lastRan)) {
+                query.setParameter("lastRan", lastRan);
+            }
+            hostReceivers = query.list();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return hostReceivers;
+    }
+
+    private String getCommRefNumForReceiver(SessionFactory sessionFactoryORA, BigDecimal categoryId) {
+        String commRefNum = null;
+        Session session = null;
+        try {
+            String commRefSql = "select CATEGORY from TIPQA_CATEGORIES_V where CATEGORY_ID = :CATEGORY_ID";
+            session = sessionFactoryORA.openSession();
+            SQLQuery commRefquery = session.createSQLQuery(commRefSql.toString());
+
+            commRefquery.setParameter("CATEGORY_ID", categoryId.longValue());
+            List<Object> queryCategory = commRefquery.list();
+            if (queryCategory.size() > 0) {
+                commRefNum = (String) queryCategory.get(0);
+            }
+
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return commRefNum;
+    }
+
+    private String getCustomerForReceiver(SessionFactory sessionFactoryORA, BigDecimal hostOrderNumber, String projectViewName) {
+        String customerNumber = null;
+        Session session = null;
+                try {
+            StringBuilder customerSql = new StringBuilder(1024);
+            customerSql.append("select PROJECT_ID as projId, CUSTOMER_NUMBER as custNum, TASK_ID as taskId, ");
+            customerSql.append("(select count(distinct PROJECT_ID) from ")
+                    .append(projectViewName)
+                    .append(" where TRANSACTION_ID = tpv.Transaction_id) as ProjCount ");
+            customerSql.append("from ").append(projectViewName).append("  tpv where TRANSACTION_ID = :hostOrderNumber");
+            session = sessionFactoryORA.openSession();
+            SQLQuery customerQuery = session.createSQLQuery(customerSql.toString());
+            customerQuery.setParameter("hostOrderNumber", hostOrderNumber.longValue());
+            List<Object[]> customerQueryResilt = customerQuery.list();
+            if(customerQueryResilt.size() > 0) {
+                Object[] result = customerQueryResilt.get(0);
+                customerNumber = (String) result[1];
+            }
+
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return customerNumber;
+    }
+
+    private String getWdsProjectForReceiver(SessionFactory sessionFactoryORA, String receiptNum, boolean isSalesOrder) {
+        Session session = null;
+        String wdsProject = null;
+        try {
+            session = sessionFactoryORA.openSession();
+
+            StringBuilder projectSql = new StringBuilder(1024);
+            projectSql.append("SELECT DISTINCT PROJECT FROM  ");
+            projectSql.append("TIPQA_RECEIVER_V R JOIN TIPQA_PO_DISTRIBUTIONS_V P ");
+            projectSql.append("ON R.ORDER_LINE = P.PO_LINE ");
+            projectSql.append(" AND R.ORDER_NUMBER = P.PO_NUMBER ");
+            projectSql.append(" AND R.SHIPMENT_NUM = P.SHIPMENT_NUM ");
+            projectSql.append(" AND R.RELEASE_NUM = P.RELEASE_NUM ");
+            projectSql.append(" AND R.RECEIPT_NUM  = :receiptNum ");
+            SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
+            projectQuery.setParameter("receiptNum", receiptNum);
+            List<String> projectQueryResult = projectQuery.list();
+
+            if (projectQueryResult.size() > 1 && !isSalesOrder) {
+                wdsProject = "MULTIPLE";
+            } else if (!projectQueryResult.isEmpty()) {
+                wdsProject = projectQueryResult.get(0);
+            }
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return wdsProject;
+    }
+
 
     private void processSubAgentSerialNum(StgReceiver receiver,AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA,
                                           OracleToQAOptions agentOptions, long logId, Boolean isSalesOrder, List<AgentLogDTO> logs) throws Exception {
