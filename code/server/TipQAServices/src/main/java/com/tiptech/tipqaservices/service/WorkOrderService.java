@@ -1,4 +1,4 @@
-// LINT_TAG D5B5C223B9AAF96AC9172F491779FC7A82CDDCC7966B2767D70032CCD36256ED
+// LINT_TAG A011C3DA23CB7E724D7A028929F02E0F3B099717F5D4254BC278E6B40361DBA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -132,11 +132,15 @@ import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.net.URI;
+import java.net.URL;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
@@ -144,6 +148,8 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -1108,10 +1114,58 @@ public class WorkOrderService {
         return reportList;
     }
 
+   private String replaceSrc(String baseName, String input, List<File> temp_files) {
+        Pattern pat = Pattern.compile("src=\"data:image/([^;]+);base64,([^\"]+)\"");
+        Matcher m = pat.matcher(input);
+        StringBuffer sb = new StringBuffer();
+        try {
+            while (m.find()) {
+                File newFile = File.createTempFile(baseName, "." + m.group(1));
+                String b64 = m.group(2);
+                if (b64 != null && b64.length() > 0) {
+                    byte[] decoded = Base64.getDecoder().decode(b64);
+                    FileOutputStream out = new FileOutputStream(newFile);
+                    out.write(decoded);
+                    out.flush();
+                    out.close();
+                }
+                URI uri = newFile.toURI();
+                URL url = uri.toURL();
+                String newSrc = "src=\"" + url.toExternalForm() + "\"";
+                m.appendReplacement(sb, newSrc);
+                temp_files.add(newFile);
+
+            }
+            m.appendTail(sb);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return input;
+        }
+        logger.debug("replaceSrc: " + sb.toString());
+        return sb.toString();
+    }
+
+    private String replaceBase64withFile(String baseName, String input, List<File> temp_files) {
+        Pattern pat = Pattern.compile("(<img [^>]*>)");
+        Matcher m = pat.matcher(input);
+        StringBuffer sb = new StringBuffer();
+        int cnt = 0;
+        while (m.find()) {
+            String newBase = baseName + "-" + Integer.toString(cnt);
+            String newSrc = replaceSrc(newBase, m.group(1), temp_files);
+            m.appendReplacement(sb, newSrc);
+            cnt++;
+        }
+        m.appendTail(sb);
+        logger.debug(sb.toString());
+        return sb.toString();
+    }
+
     public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath) throws IOException, JRException {
         List<JasperPrint> reportList = new ArrayList();
         boolean isAllStepInclude = false;
         ObjectMapper objectMapper = new ObjectMapper();
+        List<File> cleanupList = new ArrayList<>();
         List<GWorkOrderOperationStepsDTO> stepList = objectMapper.readValue(req.getSelectedWorkOrderSteps(), new TypeReference<List<GWorkOrderOperationStepsDTO>>() {});
         Comparator<GWorkOrderOperationStepsDTO> comparator = new Comparator<GWorkOrderOperationStepsDTO>() {
             @Override
@@ -1172,15 +1226,19 @@ public class WorkOrderService {
             for (SnSpecInstructions inst : iList) {
                 SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
                 PropertyHelper.copyProperties(inst, iDto);
-                memoReq.setMtsn(inst.getSpecInstMtsn());
-                MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
-                String memoText = memo.getMemoHtml();
-//                Pattern pat = new Pattern("(<img src=\"data:[^;]+;base64,[^\"]+\">)");
-//                int idx = 0;
-//                while (idx > -1) {
-//                    idx = memoText.indexOf("<img src=");
-//                }
-                iDto.setInstText(memoText);
+                Long mtsn = inst.getSpecInstMtsn();
+                if ( mtsn != null && mtsn > 0) {
+                    memoReq.setMtsn(mtsn);
+                    MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
+                    if ( memo != null ) {
+                        String memoText = memo.getMemoHtml();
+                        if ( StringUtils.isNotEmpty(memoText) ) {
+                            String baseName = "SN" + Long.toString(mtsn);
+                            memoText = replaceBase64withFile(baseName, memoText, cleanupList);
+                            iDto.setInstText("<html>" + memoText + "</html>");
+                        }
+                    }
+                }
                 specialList.add(iDto);
             }
             dto.setInstList(specialList);
@@ -1208,6 +1266,12 @@ public class WorkOrderService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
         if (jasperPrint != null) {
             reportList.add(jasperPrint);
+        }
+
+        if ( !cleanupList.isEmpty() ) {
+            for (File f : cleanupList) {
+                f.delete();
+            }
         }
 
         return reportList;
