@@ -5,21 +5,21 @@
             <div class="col-md-6">
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNum" ng-change="vm.domain.recordIsEdited()"
                             capitalize="true" id="toolNum" name="toolNum" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}" ng-mouseenter="vm.openHelpInfo('Tool_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_TYPE}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.gtype" ng-change="vm.domain.recordIsEdited()" capitalize="true" id="gtype" name="gtype" autocomplete="off">
                         
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANSACTION_STATUS}}">{{vm.vari[0].TRANSACTION_STATUS}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANSACTION_STATUS}}" ng-mouseenter="vm.openHelpInfo('Transaction_Status_local_GT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRANSACTION_STATUS}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNumStatus" ng-change="vm.domain.recordIsEdited()"
                             capitalize="true" id="transactionStatus" name="transactionStatus" autocomplete="off">
                     </div>
@@ -31,7 +31,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IN_EMP}}">{{vm.vari[0].IN_EMP}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IN_EMP}}" ng-mouseenter="vm.openHelpInfo('Checked_In_Employee_Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IN_EMP}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.inEmployee" ng-change="vm.domain.recordIsEdited()"
                             capitalize="true" id="inEmployee" name="inEmployee" autocomplete="off">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
@@ -40,7 +40,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_EMP}}">{{vm.vari[0].OUT_EMP}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_EMP}}" ng-mouseenter="vm.openHelpInfo('Checked_Out_Employee_Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OUT_EMP}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.outEmployee" ng-change="vm.domain.recordIsEdited()"
                             capitalize="true" id="outEmployee" name="outEmployee" autocomplete="off">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
@@ -58,7 +58,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTODIAN}}">{{vm.vari[0].CUSTODIAN}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTODIAN}}" ng-mouseenter="vm.openHelpInfo('Custodian', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTODIAN}}</label>
                         <input type="text" maxlength="20" class="form-control" ng-model="vm.record.custodian" ng-change="vm.domain.recordIsEdited()"
                             id="custodian" name="custodian" autocomplete="off">
                     </div>
@@ -68,63 +68,63 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EMP_CHECK_OUT_IN}}">{{vm.vari[0].EMP_CHECK_OUT_IN}}</legend>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}">{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}" ng-mouseenter="vm.openHelpInfo('Date_Expected_Return', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
                                 <input type="date" class="form-control" ng-model="vm.record.dueDate" ng-change="vm.domain.recordIsEdited()"
                                     id="dateOfExpectedReturn">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.workOrder" ng-change="vm.domain.recordIsEdited()"
                                     capitalize="true" id="workOrder" name="workOrder" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}" ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.project" ng-change="vm.domain.recordIsEdited()"
                                     capitalize="true" id="project" name="project" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}" ng-mouseenter="vm.openHelpInfo('Contract', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.contract" ng-change="vm.domain.recordIsEdited()"
                                     capitalize="true" id="contract" name="contract" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}" ng-mouseenter="vm.openHelpInfo('Factory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FACTORY_CODE}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.factoryCode" ng-change="vm.domain.recordIsEdited()"
                                     capitalize="true" id="factoryCode" name="factoryCode" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}" ng-mouseenter="vm.openHelpInfo('Work_Center', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_CENTER}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.workCenter" ng-change="vm.domain.recordIsEdited()"
                                     capitalize="true" id="workCenter" name="workCenter" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.location" ng-change="vm.domain.recordIsEdited()"
                                     capitalize="true" id="location" name="location" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}" ng-mouseenter="vm.openHelpInfo('Program_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROGRAM_CODE}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.programCode" ng-change="vm.domain.recordIsEdited()"
                                     capitalize="true" id="programCode" name="programCode" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PARENT_TOOL_NUMBER}}">{{vm.vari[0].PARENT_TOOL_NUMBER}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PARENT_TOOL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Parent_Tool', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PARENT_TOOL_NUMBER}}</label>
                                 <input type="text" maxlength="20" class="form-control" ng-model="vm.record.parentToolNum" ng-change="vm.domain.recordIsEdited()"
                                     id="parentToolNum" name="parentToolNum" autocomplete="off">
                             </div>
@@ -136,13 +136,13 @@
             <div class="col-md-6">
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CHECKED_OUT}}">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CHECKED_OUT}}" ng-mouseenter="vm.openHelpInfo('Date_Checked_In_Checked_Out', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
                         <input type="text" class="form-control" ng-model="vm.record.outDate" id="outDate" ng-change="vm.domain.recordIsEdited()" name="outDate" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CHECKED_IN}}">{{vm.vari[0].DATE_CHECKED_IN}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CHECKED_IN}}" ng-mouseenter="vm.openHelpInfo('Date_Checked_In_Checked_Out', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CHECKED_IN}}</label>
                         <input type="text" class="form-control" ng-model="vm.record.inDate" id="inDate" ng-change="vm.domain.recordIsEdited()" name="inDate" autocomplete="off">
                     </div>
                 </div>
@@ -162,7 +162,7 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SUPPLIER_CHECK_OUT_IN_TRANSACTIONS}}">{{vm.vari[0].SUPPLIER_CHECK_OUT_IN_TRANSACTIONS}}</legend>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
                             <input type="text" class="form-control" ng-model="vm.record.vNumber" capitalize="true" ng-change="vm.domain.recordIsEdited()"
                                 id="supplier" name="supplier" autocomplete="off">
                             <span ng-click="vm.viewInfoDrilldown(vm.record.vNumber, vm.vari[0].SUPPLIER, vm.enums.INFO_DRILLDOWN_TYPE.SUPPLIER)" ng-disabled="!vm.record.vNumber" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
@@ -172,13 +172,13 @@
                     </div>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}" ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}}</label>
                             <input type="text" class="form-control" ng-model="vm.record.poNumber" capitalize="true" id="poNumber" ng-change="vm.domain.recordIsEdited()" name="poNumber" autocomplete="off">
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                             <input type="text" class="form-control" ng-model="vm.record.lineNumber" capitalize="true" id="lineNumber" ng-change="vm.domain.recordIsEdited()" name="lineNumber" autocomplete="off">
                         </div>
                     </div>
@@ -210,13 +210,13 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER_CHECK_OUT_IN_TRANSACTIONS}}</legend>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}" ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER}}</label>
                             <input type="text" class="form-control  has-feedback" ng-model="vm.record.customerName" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.userData.restrictCustomer || vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OWNING_CONTRACT}}">{{vm.vari[0].OWNING_CONTRACT}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OWNING_CONTRACT}}" ng-mouseenter="vm.openHelpInfo('Owning_Contract', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OWNING_CONTRACT}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.owningContract" ng-change="vm.domain.recordIsEdited()"
                                 id="owningContract" name="owningContract" autocomplete="off">
                         </div>
@@ -231,7 +231,7 @@
                     </div>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}">{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Authorizing_Document_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.contractAuthDoc" ng-change="vm.domain.recordIsEdited()"
                                 id="contractAuthDoc" name="contractAuthDoc" autocomplete="off">
                         </div>
@@ -245,7 +245,7 @@
                     </div>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}">{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}" ng-mouseenter="vm.openHelpInfo('Date_of_Authorizing_Document', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
                             <input type="date" maxlength="20" class="form-control" ng-model="vm.record.contractAuthDate" ng-change="vm.domain.recordIsEdited()"
                                 id="contractAuthDate">
     
@@ -253,7 +253,7 @@
                     </div>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CONTRACT_POSTED}}">{{vm.vari[0].DATE_CONTRACT_POSTED}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CONTRACT_POSTED}}" ng-mouseenter="vm.openHelpInfo('Date_Contract_Posted', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CONTRACT_POSTED}}</label>
                             <input type="date" maxlength="20" class="form-control" ng-model="vm.record.contractDate" ng-change="vm.domain.recordIsEdited()"
                                 id="dateContractPosted">
                         </div>
