@@ -3,6 +3,7 @@ echo on
 Echo "TeamCity SQM Build version : " %DATE%
 cd iframe
 call npm install
+call jspm i
 call increase-memory-limit.cmd 
 
 REM Make backups of files that need to change for production build. 
