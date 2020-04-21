@@ -1,4 +1,4 @@
-// LINT_TAG 855919F9AD5077B06854A6164F16C8508AA26FB4F7AF5937D312A73D719155A9
+// LINT_TAG 15BF864E6DE6FFBFE372590DEDCA838477A1CED17FCE41823F5DDD30D3DFFFE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,8 @@ public class CustomElementCreateRequestDTO extends CustomElementDTO{
     private String loginId;
 //    private String moduleName;
     private boolean nonUpdateRevision;
-
+    private String assetNumber;
+    private String assetFamily;
 
 //    public long getModuleFk() {
 //        return moduleFk;
@@ -70,7 +71,23 @@ public class CustomElementCreateRequestDTO extends CustomElementDTO{
 //        result = true;
 //        return result;
 //    }
-    
+
+    public String getAssetNumber() {
+        return assetNumber;
+    }
+
+    public void setAssetNumber(String assetNumber) {
+        this.assetNumber = assetNumber;
+    }
+
+    public String getAssetFamily() {
+        return assetFamily;
+    }
+
+    public void setAssetFamily(String assetFamily) {
+        this.assetFamily = assetFamily;
+    }
+
     public boolean validate() throws Exception {
         boolean result;
         if (StringHelper.isNullorEmpty(this.getBusinessUnit()) || StringHelper.isNullorEmpty(this.getLabel()) || StringHelper.isNullorEmpty(this.getElementType())) {
