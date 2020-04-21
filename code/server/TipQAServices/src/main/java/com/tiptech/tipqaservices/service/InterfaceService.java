@@ -1,4 +1,4 @@
-// LINT_TAG F0C33B4A0E8AE6E3F93672C2DF4AF160C2587837646EC024F349DAD82175D601
+// LINT_TAG 39ADA93F152D976A55081E1138FAAE429F48F07EC7464FD41F3053B7C48870F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -177,9 +177,12 @@ public class InterfaceService {
         return response;
     }
     
-    public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request) throws SQLException {
+    public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request) throws Exception {
 
         String revisedBy = userInfo.getLoginId();
+        if(request.isIsCreating() && interfaceDAO.getInterfaceProfile(request.getProfileName()) != null){
+            throw new Exception("DUPLICATE_PROFILE_NAME");
+        }
         Boolean response = interfaceDAO.saveInterfaceProfile(request, revisedBy);
         
         return response;
@@ -320,7 +323,7 @@ public class InterfaceService {
             Date nextStartTime = null;
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus())) {
                 try{
-                      nextStartTime = AgentUtil.calculateNextRunTime(null, request.getScheduleType(), request.getScheduleInterval(), dateUtils.getCurrentDBDate());
+                       nextStartTime = dateUtils.addOrSubtractSeconds(dateUtils.getCurrentDBDate(), 60);
                       
                 }catch(Exception ex){
                     isChangeStatus = false;

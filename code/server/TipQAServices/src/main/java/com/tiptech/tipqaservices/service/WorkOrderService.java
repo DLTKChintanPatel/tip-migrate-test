@@ -1,4 +1,4 @@
-// LINT_TAG 80293B66A68B42FBF05A13BCB15CAF788261871A5B01EA18797AD845BF88AED2
+// LINT_TAG A011C3DA23CB7E724D7A028929F02E0F3B099717F5D4254BC278E6B40361DBA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
@@ -17,15 +19,16 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SfePriorityDAO;
-import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
@@ -37,13 +40,16 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.SfePriority;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
+import com.tiptech.tipqadatamodel.dto.GWorkOrderOperationStepsDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
@@ -51,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.SnSpecInstructionsDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
@@ -84,22 +91,30 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfeWorkOrderPriorityListResponseDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateOrSaveSfePriorityRequsetDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateOrSaveSfePriorityResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
+import com.tiptech.tipqaservices.dto.SfePriorityResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateOrSaveSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderInstDetailReportDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import net.sf.jasperreports.engine.JRException;
@@ -117,15 +132,24 @@ import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.net.URI;
+import java.net.URL;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -179,6 +203,9 @@ public class WorkOrderService {
     private SnSetupDAO snSetupDAO;
 
     @Autowired
+    private SnSpecInstDAO snSpecInstDAO;
+
+    @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
@@ -214,8 +241,8 @@ public class WorkOrderService {
     @Autowired
     private SfePriorityDAO sfePriorityDAO;
 
-    @Autowired
-    private ShopFloorDAO shopFloorDAO;
+//    @Autowired
+//    private ShopFloorDAO shopFloorDAO;
 
     private static final String TRUE_FLAG = "T";
 
@@ -517,6 +544,82 @@ public class WorkOrderService {
         }
 
         return response;
+    }
+
+    public SfePriorityResponseDTO getSfePriority(GetSfePriorityRequestDTO request) {
+        SfePriorityResponseDTO response = new SfePriorityResponseDTO();
+        SfePriority sfePriority = sfePriorityDAO.getWorkOrderSFEPriority(request.getWorkOrder(),
+                request.getBusinessUnit());
+        response.setSfePriority(sfePriority);
+        return response;
+    }
+
+    public SfePriorityResponseDTO updateSaveSfePriority(UpdateOrSaveSfePriorityRequestDTO request) throws Exception {
+        SfePriorityResponseDTO response = new SfePriorityResponseDTO();
+        sfePriorityDAO.saveOrUpdateWorkOrderPriority(request.getWorkOrder(), request.getPriority(),
+                userInfo.getLoginId(), request.getBusinessUnit());
+        SfePriority sfePriority = sfePriorityDAO.getWorkOrderSFEPriority(request.getWorkOrder(),
+                request.getBusinessUnit());
+        response.setSfePriority(sfePriority);
+        return response;
+    }
+
+    public BaseDTO deleteSfePriority(UpdateOrSaveSfePriorityRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        sfePriorityDAO.deleteSfePriorityRecord(request.getWorkOrder(), request.getBusinessUnit());
+        return response;
+    }
+
+    public MassUpdateOrSaveSfePriorityResponseDTO massUpdateSaveSfePriority(MassUpdateOrSaveSfePriorityRequsetDTO request) throws Exception {
+        MassUpdateOrSaveSfePriorityResponseDTO response = new MassUpdateOrSaveSfePriorityResponseDTO();
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        if(!request.isIsDelete()) {
+            massUpdateOrSaveWorkOrderPriority(request.getWorkOrderList(), request.getPriority(), businessUnitList);
+            response.setSfePriorityList(sfePriorityDAO.getWorkOrderSFEPriorityList(request.getWorkOrderList(), businessUnitList));
+        } else {
+            List<SfePriority> sfePriorityList = sfePriorityDAO.getWorkOrderSFEPriorityList(request.getWorkOrderList(), businessUnitList);
+            if(sfePriorityList.size() > 0) {
+                sfePriorityDAO.deleteObjects(sfePriorityList);
+            }
+        }
+        return response;
+    }
+
+    public boolean massUpdateOrSaveWorkOrderPriority(List<String> workOrderList,
+                                                     String priority,
+                                                     List<String> businessUnitList) throws SQLException {
+
+        List<SfePriority> sfePriorityListToSave = new ArrayList<>();
+        Date now = dateUtils.getCurrentDBDate();
+        boolean result = true;
+        List<SfePriority> sfePriorityList = sfePriorityDAO.getWorkOrderSFEPriorityList(workOrderList, businessUnitList);
+        List<GWorkOrders> gWorkOrdersList = workOrderDAO.getWorkOrders(workOrderList, "A", businessUnitList);
+
+        for(GWorkOrders workOrder : gWorkOrdersList) {
+            SfePriority sfePriority = sfePriorityList.stream().filter(item -> item.getWorkOrder().equals(workOrder.getWorkOrder())
+                    && item.getBusinessUnit().equals(workOrder.getBusinessUnit()))
+                    .findFirst().orElse(null);
+            if (sfePriority == null) {
+                sfePriority = new SfePriority();
+                sfePriority.setBusinessUnit(workOrder.getBusinessUnit());
+                sfePriority.setAddedBy(userInfo.getLoginId());
+                sfePriority.setDateAdded(now);
+                sfePriority.setWorkOrder(workOrder.getWorkOrder());
+                ZNextId prioritySn = sfePriorityDAO.getNext("SFE_PRIORITY", workOrder.getBusinessUnit(), "PRIORITY_SN");
+                sfePriority.setPrioritySn(prioritySn.getNextId());
+            }
+            if ((sfePriority.getPriority() == null
+                    || !priority.equals(sfePriority.getPriority()))) {
+                sfePriority.setPriority(priority);
+                sfePriority.setWhoModified(userInfo.getLoginId());
+                sfePriority.setDateModified(now);
+                sfePriorityListToSave.add(sfePriority);
+            }
+        }
+        if(sfePriorityListToSave.size() > 0) {
+            result = sfePriorityDAO.saveOrUpdateObjects(sfePriorityListToSave);
+        }
+        return result;
     }
     
     public GetSfeWorkOrderPriorityListResponseDTO getSfeWorkOrderPriorityList(BaseRequestDTO req) {
@@ -1011,7 +1114,170 @@ public class WorkOrderService {
         return reportList;
     }
 
-    public ReportResponseDTO generateWorkInstructionChangeEventReport(WorkOrderQueryRequestDTO request) throws JRException, IOException, Exception {
+   private String replaceSrc(String baseName, String input, List<File> temp_files) {
+        Pattern pat = Pattern.compile("src=\"data:image/([^;]+);base64,([^\"]+)\"");
+        Matcher m = pat.matcher(input);
+        StringBuffer sb = new StringBuffer();
+        try {
+            while (m.find()) {
+                File newFile = File.createTempFile(baseName, "." + m.group(1));
+                String b64 = m.group(2);
+                if (b64 != null && b64.length() > 0) {
+                    byte[] decoded = Base64.getDecoder().decode(b64);
+                    FileOutputStream out = new FileOutputStream(newFile);
+                    out.write(decoded);
+                    out.flush();
+                    out.close();
+                }
+                URI uri = newFile.toURI();
+                URL url = uri.toURL();
+                String newSrc = "src=\"" + url.toExternalForm() + "\"";
+                m.appendReplacement(sb, newSrc);
+                temp_files.add(newFile);
+
+            }
+            m.appendTail(sb);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return input;
+        }
+        logger.debug("replaceSrc: " + sb.toString());
+        return sb.toString();
+    }
+
+    private String replaceBase64withFile(String baseName, String input, List<File> temp_files) {
+        Pattern pat = Pattern.compile("(<img [^>]*>)");
+        Matcher m = pat.matcher(input);
+        StringBuffer sb = new StringBuffer();
+        int cnt = 0;
+        while (m.find()) {
+            String newBase = baseName + "-" + Integer.toString(cnt);
+            String newSrc = replaceSrc(newBase, m.group(1), temp_files);
+            m.appendReplacement(sb, newSrc);
+            cnt++;
+        }
+        m.appendTail(sb);
+        logger.debug(sb.toString());
+        return sb.toString();
+    }
+
+    public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath) throws IOException, JRException {
+        List<JasperPrint> reportList = new ArrayList();
+        boolean isAllStepInclude = false;
+        ObjectMapper objectMapper = new ObjectMapper();
+        List<File> cleanupList = new ArrayList<>();
+        List<GWorkOrderOperationStepsDTO> stepList = objectMapper.readValue(req.getSelectedWorkOrderSteps(), new TypeReference<List<GWorkOrderOperationStepsDTO>>() {});
+        Comparator<GWorkOrderOperationStepsDTO> comparator = new Comparator<GWorkOrderOperationStepsDTO>() {
+            @Override
+            public int compare(GWorkOrderOperationStepsDTO left, GWorkOrderOperationStepsDTO right) {
+                long retval  = left.getChangeEventNum() - right.getChangeEventNum();
+                if ( retval == 0 ) {
+                    retval = left.getStepOrder() - right.getStepOrder();
+                    if ( retval == 0 ) {
+                        retval = left.getStepOrderSub() - right.getStepOrderSub();
+                        if ( retval == 0 ) {
+                            retval = -1 * left.getRStatus().compareTo(right.getRStatus()); // I before A
+                        }
+                    }
+                }
+                int result = 0;
+                if (retval > 0) {
+                    result = 1;
+                } else if (retval < 0) {
+                    result = -1;
+                }
+                return result;
+            }
+        };
+        Collections.sort(stepList, comparator);
+        if (stepList.size() == req.getAllStepCount()) {
+            isAllStepInclude = true;
+        }
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        List<WorkOrderQueryResult> woList = workOrderDAO.getWorkOrderQueryList(req, buList, null, true);
+
+        WorkOrderQueryResult wo = woList.get(0);
+        List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(wo.getWorkOrder(), wo.getBusinessUnit());
+        List<String> serialNums = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
+
+
+        //List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(req, buList, null, true);
+        List<WorkOrderInstDetailReportDTO> workOrderInstDetailList = new ArrayList<>();
+        for (GWorkOrderOperationStepsDTO item : stepList ) {
+            WorkOrderInstDetailReportDTO dto = new WorkOrderInstDetailReportDTO();
+            PropertyHelper.copyProperties(item, dto);
+            dto.setChangeEventNum(item.getInsertEvent());
+            GOperation op = operationDAO.getOperation(dto.getOperationCode(), buList);
+            if (op != null) {
+                dto.setOperationDesc(op.getOperationDesc());
+            }
+
+            List<SnSpecInstructions> iList = snSpecInstDAO.getSpecificInstructionDetails(req.getWorkOrder(),
+                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub());
+
+            MemoRequestDTO memoReq = new MemoRequestDTO();
+            memoReq.setModuleType("SN");
+            memoReq.setBusinessUnit(req.getBusinessUnit());
+            memoReq.setrStatus("A");
+
+            List<SnSpecInstructionsDTO> specialList = new ArrayList<>();
+            for (SnSpecInstructions inst : iList) {
+                SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
+                PropertyHelper.copyProperties(inst, iDto);
+                Long mtsn = inst.getSpecInstMtsn();
+                if ( mtsn != null && mtsn > 0) {
+                    memoReq.setMtsn(mtsn);
+                    MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
+                    if ( memo != null ) {
+                        String memoText = memo.getMemoHtml();
+                        if ( StringUtils.isNotEmpty(memoText) ) {
+                            String baseName = "SN" + Long.toString(mtsn);
+                            memoText = replaceBase64withFile(baseName, memoText, cleanupList);
+                            iDto.setInstText("<html>" + memoText + "</html>");
+                        }
+                    }
+                }
+                specialList.add(iDto);
+            }
+            dto.setInstList(specialList);
+            workOrderInstDetailList.add(dto);
+        }
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "WORK ORDER TRAVELER");
+        parameters.put("workOrder", wo.getWorkOrder());
+        parameters.put("partNumber", wo.getPartNumber());
+        parameters.put("orderQty", wo.getOrderQty());
+        parameters.put("woPriority", wo.getWoPriority());
+        parameters.put("workOrderType", wo.getWorkOrderType());
+        parameters.put("adddate", wo.getAdddate());
+        parameters.put("schCompleteDate", wo.getSchCompleteDate());
+        parameters.put("jobdate", wo.getJobdate());
+        parameters.put("partRevision", wo.getPartRevision());
+        parameters.put("project", wo.getProject());
+        parameters.put("partDesc", wo.getPartDesc());
+        parameters.put("stepIncludeMsg", isAllStepInclude ? "" : "Not all Operation Steps are Included in this Report");
+        parameters.put("partCriticalityCode", wo.getPartCriticalityCode());
+        parameters.put("changeEventNum", req.getChangeEventNum());
+        parameters.put("serialNums", serialNums);
+        JRBeanCollectionDataSource workOrderTravelerReportDataSource
+                = new JRBeanCollectionDataSource(workOrderInstDetailList, false);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
+        if (jasperPrint != null) {
+            reportList.add(jasperPrint);
+        }
+
+        if ( !cleanupList.isEmpty() ) {
+            for (File f : cleanupList) {
+                f.delete();
+            }
+        }
+
+        return reportList;
+    }
+
+    public ReportResponseDTO generateWorkInstructionChangeEventReport( WorkOrderQueryRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "workInstructionChangeEvent" + File.separator + "workInstructionChangeEvent.jasper";
@@ -1022,7 +1288,7 @@ public class WorkOrderService {
     public ReportResponseDTO fillWorkInstructionChangeEventReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
 
         ReportResponseDTO response = new ReportResponseDTO();
-        List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
+        List<JasperPrint> reportList = getWorkInstructionReport(request, compiledReportFilePath);
         long start = System.currentTimeMillis();
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         reportService.exportToPdf(reportList, response, "Work Order Traveler Report.pdf");
@@ -1037,7 +1303,7 @@ public class WorkOrderService {
         return response;
     }
 
-    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req) {
+    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req, Boolean isBeforeCompletingStepOrder) {
         if(isNull(req)) {
             throw new IllegalArgumentException(objToString(req, WorkOrderCompleteRequest.class));
         }
@@ -1155,6 +1421,7 @@ public class WorkOrderService {
             }
         }
 
+
         // Check for incomplete configurations associated to the work order
         if(prvntWoCloseIncompConfig) {
             //First check and see if any non-serialized configuration have been created for this work order that are not marked complete
@@ -1196,7 +1463,7 @@ public class WorkOrderService {
 
         // Check for Routed Operations do not have full Order Quantity completed           
 
-        if(prvntWoCloseRoutedQty && (routeRev > 0)) {
+        if(prvntWoCloseRoutedQty && (routeRev > 0) && !isBeforeCompletingStepOrder) {
             logger.debug("WO NUM : " + req.getOrderNum() + ", BUSINESS UNIT : " + req.getBusinessUnit() + ", ROUTE_REV : " + routeRev);
             List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList
                     = workOrderDAO.getGWorkOrderOperationSteps(
@@ -1354,7 +1621,7 @@ public class WorkOrderService {
         WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getQryResult().getWorkOrder(), req.getBusinessUnit());
         if(!isNull(workOrder)){
-            List<GWorkOrderOperationSteps> opSteps = workOrderDAO.getGWorkOrderOperationSteps(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), workOrder.getRouteRev());
+//            List<GWorkOrderOperationSteps> opSteps = workOrderDAO.getGWorkOrderOperationSteps(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), workOrder.getRouteRev());
             workOrder.setPlanApprovalStatus("NEW");
             workOrder.setChangeEventNum(workOrder.getChangeEventNum() + 1L);
             workOrder.setRouteRev(workOrder.getRouteRev() + 1L);
@@ -1430,7 +1697,136 @@ public class WorkOrderService {
     public WorkInstChangeEventResponseDTO workInstAtChangeEvent(WorkInstChangeEventRequestDTO req)  {
         WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
         List<GWorkOrderOperationSteps> opSteps = workOrderDAO.getGWorkOrderOperationStepsPerChange(req.getWorkOrder(), req.getBusinessUnit(),req.getChangeEventNum());
-        response.setOpSteps(opSteps);
+        List<GWorkOrderOperationStepsDTO> result = new ArrayList<>();
+        for (GWorkOrderOperationSteps item : opSteps) {
+            GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+            PropertyHelper.copyProperties(item, dto);
+            result.add(dto);
+        }
+        response.setOpSteps(result);
+        return response;
+    }
+
+    public WorkInstChangeEventResponseDTO workOrderPlanApprovalUpdate(WorkInstChangeEventRequestDTO req) throws Exception {
+        WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getQryResult().getWorkOrder(), req.getBusinessUnit());
+        workOrder.setPlanningApprovalType(req.getQryResult().getPlanningApprovalType());
+        workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+        workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+        workOrderDAO.saveGWorkOrders(workOrder);
+        return response;
+    }
+
+    private List<GWorkOrderOperationSteps> getChangeList(List<GWorkOrderOperationSteps> opSteps, long changeEvent) {
+        List<GWorkOrderOperationSteps> res = new ArrayList<>();
+        for (GWorkOrderOperationSteps item : opSteps) {
+            if (item.getChangeEventNum() == changeEvent) {
+                res.add(item);
+            }
+        }
+        return res;
+    }
+
+    public WorkInstChangeEventResponseDTO workInstChangeEvents(ActiveWorkOrderRequestDTO req) {
+        WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
+
+        String busUnit = req.getBusinessUnit();
+        if (StringUtils.isEmpty(busUnit)) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+
+        List<GWorkOrderOperationSteps> opSteps = workOrderDAO.getAllWorkOrderOperationSteps(req.getWorkOrder(), busUnit);
+        List<GWorkOrderOperationStepsDTO> resList = new ArrayList<>();
+        if (!opSteps.isEmpty()) {
+            long maxChange = opSteps.get(opSteps.size() - 1).getChangeEventNum();
+            List<GWorkOrderOperationStepsDTO> baseSteps = new LinkedList<>();
+            // get changeEventNum 0, that is our base
+            List<GWorkOrderOperationSteps> subSteps = getChangeList(opSteps, 0);
+            for (GWorkOrderOperationSteps item : subSteps) {
+                GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+                PropertyHelper.copyProperties(item, dto);
+                dto.setInsertEvent(item.getChangeEventNum());
+                baseSteps.add(dto);
+                resList.add(dto);
+            }
+            // iterate across any change events, one at a time
+            for (int i = 1; i <= maxChange; i++) {
+                subSteps = getChangeList(opSteps, i);
+                int limit = subSteps.size();
+                int ssIdx = 0;
+                GWorkOrderOperationSteps current = subSteps.get(ssIdx);
+                for (int j = 0; j < baseSteps.size(); j++) {
+                    GWorkOrderOperationStepsDTO bStep = baseSteps.get(j);
+                    if (current != null && current.getGroupId() == bStep.getGroupId()) {
+                        if ( "A".equals(current.getRStatus()) ) {
+                            // replace item
+                            GWorkOrderOperationStepsDTO replaced = new GWorkOrderOperationStepsDTO();
+                            PropertyHelper.copyProperties(bStep, replaced);
+                            replaced.setRStatus("I");
+                            replaced.setInsertEvent(replaced.getChangeEventNum());
+                            replaced.setChangeEventNum(i);
+                            resList.add(replaced);
+                            GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+                            PropertyHelper.copyProperties(current, dto);
+                            dto.setAdded(true);
+                            dto.setInsertEvent(dto.getChangeEventNum());
+                            resList.add(dto);
+                            baseSteps.set(j, dto);
+                        } else {
+                            // removed item
+                            GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+                            PropertyHelper.copyProperties(current, dto);
+                            dto.setInsertEvent(dto.getChangeEventNum());
+                            resList.add(dto);
+                            baseSteps.remove(j);
+                            j--;
+                        }
+                        ssIdx++;
+                        if (ssIdx < limit) {
+                            current = subSteps.get(ssIdx);
+                        } else {
+                            current = null;
+                        }
+                    } else {
+                        if ( current != null && (current.getStepOrder() < bStep.getStepOrder() ||
+                                (current.getStepOrder() == bStep.getStepOrder() && current.getStepOrderSub() < bStep.getStepOrderSub()))) {
+                            GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+                            PropertyHelper.copyProperties(current, dto);
+                            dto.setAdded(true);
+                            dto.setInsertEvent(dto.getChangeEventNum());
+                            resList.add(dto);
+                            baseSteps.add(j, dto);
+                            ssIdx++;
+                            if (ssIdx < limit) {
+                                current = subSteps.get(ssIdx);
+                            } else {
+                                current = null;
+                            }
+                        } else {
+                            GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+                            PropertyHelper.copyProperties(bStep, dto);
+                            dto.setInsertEvent(dto.getChangeEventNum());
+                            dto.setChangeEventNum(i);
+                            resList.add(dto);
+                        }
+                    }
+                } // end of for across baseSteps
+                while (ssIdx < limit) {
+                    GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
+                    PropertyHelper.copyProperties(current, dto);
+                    dto.setAdded(true);
+                    dto.setInsertEvent(dto.getChangeEventNum());
+                    resList.add(dto);
+                    baseSteps.add(dto);
+                    ssIdx++;
+                    if (ssIdx < limit) {
+                        current = subSteps.get(ssIdx);
+                    }
+                }
+            } // end of for across changeEvents
+        }
+        response.setOpSteps(resList);
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 201D5FD0AD2D5758383DBC88DE43B4D59A95365C8CA668B238E027A952D74D22
+// LINT_TAG 6D406F9463FA6753D553DE0ABD43DFA8652545A9D928DEE2DFFB1F9C9195C7FE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1153,7 +1153,7 @@ public class ReceivingInspectionService {
         response.setTraceBySerialNumber(aux.getTraceBySerialNumber());
         response.setDeliveryDateDetail(deliveryDateDetail);
         response.setTransactList(tlist);
-
+        response.setModelNumber(aux.getModelNumber());
         return response;
     }
 
@@ -4210,20 +4210,26 @@ public class ReceivingInspectionService {
             }
         }
 
-        if(!"T".equals(riRecord.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn()) && !req.getTransactList().isEmpty() && (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
+        if(!"T".equals(riRecord.getReinspect()) &&
+                !"N".equals(riSetup.getCheckDupPnSn()) &&
+                !req.getTransactList().isEmpty() &&
+                (buList != null && !buList.isEmpty()) &&
+                (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
             List<String> serialNumbers = getSerialList(req.getTransactList());
-            List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
-            if(!curList.isEmpty()) {
-                resultPair = new ResultAndMessage();
-                resultPair.setIsSuccessful(false);
-                if("M".equals(riSetup.getCheckDupPnSn())) {
-                    resultPair.setMessage("DUP_SN_FOR_INSPECT_WARN");
-                    addThisFailure(fails, resultPair, ValidationType.Lookup, "serialNum", warningsAccepted);
-                } else {
-                    resultPair.setMessage("DUP_SN_FOR_INSPECT");
-                    addThisFailure(fails, resultPair, ValidationType.Validation, "serialNum", warningsAccepted);
-                }
+            if(serialNumbers != null && !serialNumbers.isEmpty()) {
+                List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+                if (!curList.isEmpty()) {
+                    resultPair = new ResultAndMessage();
+                    resultPair.setIsSuccessful(false);
+                    if ("M".equals(riSetup.getCheckDupPnSn())) {
+                        resultPair.setMessage("DUP_SN_FOR_INSPECT_WARN");
+                        addThisFailure(fails, resultPair, ValidationType.Lookup, "serialNum", warningsAccepted);
+                    } else {
+                        resultPair.setMessage("DUP_SN_FOR_INSPECT");
+                        addThisFailure(fails, resultPair, ValidationType.Validation, "serialNum", warningsAccepted);
+                    }
 //                return response;
+                }
             }
         }
 
@@ -4940,10 +4946,10 @@ public class ReceivingInspectionService {
                 if(!isNull(riMaster.getSkipFrequency()) && !isNull(riMaster.getLotsSkipped()) && riMaster.getSkipFrequency() > 0 && riMaster.getLotsSkipped() >= riMaster.getSkipFrequency()){
                     resetSkipLot = true;
                 }
-                else if("T".equals(riSetup.getSkipLotReject()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyRejected()) < 0) {
+                else if("T".equals(riSetup.getSkipLotReject()) && req.getRiRecord().getQtyRejected() != null && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyRejected()) < 0) {
                     resetSkipLot = true;
                 }
-                else if("T".equals(riSetup.getSkipLotScrap()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyScrap()) < 0) {
+                else if("T".equals(riSetup.getSkipLotScrap()) && req.getRiRecord().getQtyScrap() != null && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyScrap()) < 0) {
                     resetSkipLot = true;
                 }
             }
@@ -5982,7 +5988,7 @@ public class ReceivingInspectionService {
                     }
                      //Actual disposition after the CORRECTION
                      //Insert into G_HOST_TRANS_DISP only if disposition changed O to A/R/N/S/D.
-                     if((!isNullorEmpty(newDisposition) && !isNullorEmpty(oldDisposition) && !newDisposition.equals(oldDisposition))) {
+                     if(!isNullorEmpty(newDisposition) && !newDisposition.equals(oldDisposition)) {
                         switch (riTransact.getAction()) {
                             case "A":
                                 saveGHostTables(qtySn, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());

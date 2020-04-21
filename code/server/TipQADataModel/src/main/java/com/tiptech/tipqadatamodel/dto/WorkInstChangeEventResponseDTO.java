@@ -1,13 +1,15 @@
-// LINT_TAG 8457572AA47831E8763DAF4CE697BD1D961EC8EF5216E305A35552C469C5F74F
+// LINT_TAG 3A02DE10A7A8844532118A9695AB8FA43341DF3E0A92AAFF7F558055A15A3960
 package com.tiptech.tipqadatamodel.dto;
-
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 
 import java.util.List;
 
 public class WorkInstChangeEventResponseDTO extends BaseDTO {
+
     private WorkOrderQueryResult workOrder;
-    private List<GWorkOrderOperationSteps> opSteps;
+    private List<GWorkOrderOperationStepsDTO> opSteps;
+
+    public WorkInstChangeEventResponseDTO() {
+    }
 
     public WorkOrderQueryResult getWorkOrder() {
         return workOrder;
@@ -17,11 +19,11 @@ public class WorkInstChangeEventResponseDTO extends BaseDTO {
         this.workOrder = workOrder;
     }
 
-    public List<GWorkOrderOperationSteps> getOpSteps() {
+    public List<GWorkOrderOperationStepsDTO> getOpSteps() {
         return opSteps;
     }
 
-    public void setOpSteps(List<GWorkOrderOperationSteps> opSteps) {
+    public void setOpSteps(List<GWorkOrderOperationStepsDTO> opSteps) {
         this.opSteps = opSteps;
     }
 }

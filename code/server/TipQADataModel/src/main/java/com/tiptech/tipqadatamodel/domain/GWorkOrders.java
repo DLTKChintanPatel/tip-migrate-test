@@ -1,4 +1,4 @@
-// LINT_TAG D7DF9BF32B79487831950805F4CAB2AE09ADB12ED372A3FB89F41BC5469D307C
+// LINT_TAG BB9805E9ED60236DFDCD76A0A7DE13BD06DAB5DEA3ED945BB2290D065BEB86BD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -93,6 +93,7 @@ public class GWorkOrders  extends DomainBase {
     private long planRevision;
     private String alternate;
     private long changeEventNum;
+    private Long hostWorkOrderPriority;
 
     @Getter
     @Setter
@@ -103,6 +104,8 @@ public class GWorkOrders  extends DomainBase {
     private String planningApprovalType;
 
     private long workOrderRevision;
+
+    private String lotCode;
 
     public GWorkOrders() {
         super();
@@ -623,6 +626,21 @@ public class GWorkOrders  extends DomainBase {
         this.changeEventNum = changeEventNum;
     }
 
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+
+    public Long getHostWorkOrderPriority() {
+        return hostWorkOrderPriority;
+    }
+
+    public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
+        this.hostWorkOrderPriority = hostWorkOrderPriority;
+    }
 
     @Override
     public String toString() {
@@ -687,7 +705,8 @@ public class GWorkOrders  extends DomainBase {
                 ", alternate='" + alternate + '\'' +
                 ", planApprovalStatus='" + getPlanApprovalStatus() + '\'' +
                 ", planningApprovalType='" + getPlanningApprovalType() + '\'' +
-                ", workOrderRevision=" + workOrderRevision +
+                ", workOrderRevision=" + workOrderRevision + '\'' +
+                ", hostWorkOrderPriority=" + hostWorkOrderPriority +
                 '}';
     }
 

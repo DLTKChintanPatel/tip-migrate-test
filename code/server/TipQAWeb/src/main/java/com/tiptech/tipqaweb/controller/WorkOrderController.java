@@ -1,4 +1,4 @@
-// LINT_TAG 17E7A8C45DA96795632A2E3E6EE3DE48DD09E866C00E6EA839D8F9F67859003
+// LINT_TAG CFEAAD4C57C36FA90CF74C77B39747544583CDD103A416C1363FD3EA84BB417F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,19 +7,52 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
+import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WoPickListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoPickListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WoSerialNumbersRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoSerialNumbersResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
+import com.tiptech.tipqadatamodel.dto.WorkOrderNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderNotesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfeWorkOrderPriorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemResponseDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateOrSaveSfePriorityRequsetDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateOrSaveSfePriorityResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
+import com.tiptech.tipqaservices.dto.SfePriorityResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateOrSaveSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
@@ -28,13 +61,8 @@ import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.WorkOrderService;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaweb.service.PushNotificationService;
-
-import java.util.ArrayList;
-import java.util.List;
-import javax.servlet.http.HttpServletRequest;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -428,7 +456,7 @@ public class WorkOrderController {
     public @ResponseBody WorkOrderCompleteResponse calculateWorkOrderComplete(@RequestBody WorkOrderCompleteRequest req) {
         WorkOrderCompleteResponse resp = new WorkOrderCompleteResponse(); 
         try {
-            resp = workOrderService.calculateWorkOrderComplete(req);
+            resp = workOrderService.calculateWorkOrderComplete(req, false);
         } catch (Exception e) {
             logger.error("Exception occurred during WO Complete verification", e);
             
@@ -526,6 +554,54 @@ public class WorkOrderController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/getSfePriority", method = RequestMethod.PUT)
+    public SfePriorityResponseDTO getSfePriority(@RequestBody GetSfePriorityRequestDTO request) {
+        SfePriorityResponseDTO response = null;
+        try {
+            if (request !=null && request.validate()) {
+                response = workOrderService.getSfePriority(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SfePriorityResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value ="/updateSaveSfePriority", method = RequestMethod.PUT)
+    public SfePriorityResponseDTO updateSaveSfePriority(@RequestBody UpdateOrSaveSfePriorityRequestDTO request) {
+        SfePriorityResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = workOrderService.updateSaveSfePriority(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SfePriorityResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/deleteSfePriority", method = RequestMethod.PUT)
+    public BaseDTO deleteSfePriority(@RequestBody UpdateOrSaveSfePriorityRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = workOrderService.deleteSfePriority(request);
+            }
+        }catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     
     @RequestMapping(value = "/getSfeWorkOrderPriorityList", method = RequestMethod.PUT)
     public GetSfeWorkOrderPriorityListResponseDTO getSfeWorkOrderPriorityList(@RequestBody BaseRequestDTO request) {
@@ -537,6 +613,22 @@ public class WorkOrderController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GetSfeWorkOrderPriorityListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value ="wo/massUpdateSaveSfePriority", method = RequestMethod.PUT)
+    public MassUpdateOrSaveSfePriorityResponseDTO massUpdateSaveSfePriority(@RequestBody MassUpdateOrSaveSfePriorityRequsetDTO request) {
+        MassUpdateOrSaveSfePriorityResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = workOrderService.massUpdateSaveSfePriority(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new MassUpdateOrSaveSfePriorityResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -581,6 +673,45 @@ public class WorkOrderController {
         try {
             if (req != null && req.validate()) {
                 response = workOrderService.workInstAtChangeEvent(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkInstChangeEventResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "wo/workInstChangeEvents", method = RequestMethod.PUT)
+    public WorkInstChangeEventResponseDTO workInstChangeEvents(@RequestBody ActiveWorkOrderRequestDTO req) {
+        WorkInstChangeEventResponseDTO response = null;
+        try {
+            if (req != null && StringUtils.isNotEmpty(req.getWorkOrder())) {
+                response = workOrderService.workInstChangeEvents(req);
+            } else {
+                throw new IllegalArgumentException("Work Order is required");
+            }
+        } catch (NullPointerException n) {
+            logger.error("Null Pointer Exception", n);
+            response = new WorkInstChangeEventResponseDTO();
+            response.setMessage("Null Pointer Exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkInstChangeEventResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/workOrderPlanApprovalUpdate", method = RequestMethod.PUT)
+    public WorkInstChangeEventResponseDTO workOrderPlanApprovalUpdate(@RequestBody WorkInstChangeEventRequestDTO req) {
+        WorkInstChangeEventResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.workOrderPlanApprovalUpdate(req);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

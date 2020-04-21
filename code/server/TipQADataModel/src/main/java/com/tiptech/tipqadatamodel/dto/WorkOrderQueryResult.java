@@ -1,4 +1,4 @@
-// LINT_TAG 215DD14B93FEB05EB989F53E857ECBCE5A8C4DBA5A3351A0C8B7D43E01941A7E
+// LINT_TAG B73738EFF03083C608B2A11B36C2811DFFA03CA7AE93BDD9CFA00E8EECD727B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,8 +11,6 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -90,35 +88,14 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String taskName;
     private String planningGroup;
     private Long changeEventNum;
-
-    @Getter
-    @Setter
+    private Long hostWorkOrderPriority;
     private Long planNumber;
-    @Getter
-    @Setter
     private Long planRevision;
-    @Getter
-    @Setter
     private String alternate;
-    
-    @Getter
-    @Setter
     private String manufacturingPlanRequired;
-
-    @Getter
-    @Setter
     private String planApprovalStatus;
-    
-    @Getter
-    @Setter
     private String planningApprovalType;
-    
-    @Getter
-    @Setter
     private String woPlanningApprovalType;
-    
-    @Getter
-    @Setter
     private Long workOrderRevision;
     
     //GItemMaster
@@ -126,9 +103,13 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String countryCode;
     private String partDesc;
     private String partCriticalityCode;
-    
+    private String lotCode;
     //SfePriority
     private String priority;
+    private Long prioritySn;
+
+    //GProject
+    private String projectPriorityRating;
     
 
     public long getGWorkOrdersPk() {
@@ -655,5 +636,45 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setChangeEventNum(Long changeEventNum) {
         this.changeEventNum = changeEventNum;
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+
+    public String getProjectPriorityRating() {
+        return projectPriorityRating;
+    }
+
+    public void setProjectPriorityRating(String projectPriorityRating) {
+        this.projectPriorityRating = projectPriorityRating;
+    }
+
+    public Long getPrioritySn() {
+        return prioritySn;
+    }
+
+    public void setPrioritySn(Long prioritySn) {
+        this.prioritySn = prioritySn;
+    }
+
+    public Long getHostWorkOrderPriority() {
+        return hostWorkOrderPriority;
+    }
+
+    public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
+        this.hostWorkOrderPriority = hostWorkOrderPriority;
+    }
+
+    public Long getWorkOrderRevision() {
+        return workOrderRevision;
+    }
+
+    public void setWorkOrderRevision(Long workOrderRevision) {
+        this.workOrderRevision = workOrderRevision;
     }
 }

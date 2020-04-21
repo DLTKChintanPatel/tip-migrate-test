@@ -1,4 +1,4 @@
-// LINT_TAG A554D3216C5B2718376413530203E8A034BC4E4214C091F814DFD51067575C3D
+// LINT_TAG FC4EA75E70B7F5142A798E5B428C1FDD4F6A91FFB1892A57960A00B748B3767
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,9 +50,10 @@ public class DmProcessReportExtDAO {
 
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_PROCESS_REPORT_EXT \n"
-                    + "WHERE RPT_HEADER = :RPT_HEADER ");
+                    + "WHERE RPT_HEADER = :RPT_HEADER AND BUSINESS_UNIT = :BUSINESS_UNIT");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("RPT_HEADER", req.getRptHeader());
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
         query.executeUpdate();
         return true;
     }

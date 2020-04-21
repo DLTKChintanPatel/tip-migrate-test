@@ -1,4 +1,4 @@
-// LINT_TAG 2DEB223B07CED2BE224BC9B3C1DDC21D5902DF1A3D10E124607F7DC84DCE5693
+// LINT_TAG 3278FE97219743C1DB89F162AAFFCF5C9D5CB6D6910B31DC0EDA446E377ADE85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -245,12 +245,13 @@ public class RiRecordDAO extends BaseDAO{
         return siRecords; 
     }
       
-    public  List<RiRecord> getSiRecordsbyPo(String poNumber){
+    public  List<RiRecord> getSiRecordsbyPo(String poNumber, String businessUnit){
       List<RiRecord> siRecords = new ArrayList<>();
       if (poNumber != null) {
       Session session = sessionFactory.getCurrentSession();
       Criteria cr = session.createCriteria(RiRecord.class);
       cr.add(Restrictions.eq("poNumber", poNumber));
+      cr.add(Restrictions.eq("businessUnit", businessUnit));
       siRecords = (List<RiRecord>)cr.list();
      } 
       return siRecords;
@@ -524,7 +525,7 @@ public class RiRecordDAO extends BaseDAO{
                 + "p.CONTRACT_HEADER, p.CONTRACT_LINE_ITEM, p.PRIORITY_RATING, A1.FIRSTNAME\n"
                 + "AS INSPECT_FIRST, A1.LASTNAME AS INSPECT_LAST, A2.FIRSTNAME AS\n"
                 + "STARTED_FIRST, A2.LASTNAME AS STARTED_LAST, A3.FIRSTNAME AS\n"
-                + "MODIFIED_FIRST, A3.LASTNAME AS MODIFIED_LAST,PC.PART_CRITICALITY_DESC FROM  RI_RECORD RIR LEFT JOIN G_ITEM_MASTER GIM ON\n"
+                + "MODIFIED_FIRST, A3.LASTNAME AS MODIFIED_LAST,PC.PART_CRITICALITY_DESC, GIM.MODEL_NUMBER FROM  RI_RECORD RIR LEFT JOIN G_ITEM_MASTER GIM ON\n"
                 + "(RIR.PART_NUMBER=GIM.PART_NUMBER)\n"
                 + "AND (GIM.BUSINESS_UNIT IN (:businessUnitLis))\n"
                 + "LEFT JOIN G_VENDOR GVEN ON (RIR.SUPPLIER=GVEN.V_NUMBER)\n"

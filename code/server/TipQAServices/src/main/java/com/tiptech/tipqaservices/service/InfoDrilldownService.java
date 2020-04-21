@@ -1,7 +1,16 @@
-// LINT_TAG E2DC90A5F1062D7CC113C5C15AA2AF51F1E1AF4C71981C15CB7AC27C430D138C
+// LINT_TAG 24FBD35FFDA54F7B814513D863144C70B48227938F52628AC421E67B9025C399
 package com.tiptech.tipqaservices.service;
+import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
+import com.tiptech.tipqadatamodel.dao.ModelNumberDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GModelNumber;
+import com.tiptech.tipqadatamodel.domain.GModelToLoginidRel;
+import com.tiptech.tipqadatamodel.dto.FindFormModelNumberRequestDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.LoginIdModelNumberRelDTO;
+import com.tiptech.tipqaservices.dto.ModelNumberInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.InfoDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.InforDrilldownResponseDTO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
@@ -94,6 +103,12 @@ public class InfoDrilldownService {
     
     @Autowired
     private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private ModelNumberDAO modelNumberDAO;
+
+    @Autowired
+    private AcIdsDAO acIdsDAO;
     
     final static Logger logger = LogManager.getLogger(InfoDrilldownService.class);
  
@@ -549,6 +564,31 @@ public class InfoDrilldownService {
             response.put("ENTERPRISE_IDENTIFIER", manufacturer.getEnterpriseIdentifier());
             response.put("BUSINESS_UNIT", manufacturer.getBusinessUnit());
         }
+        return response;
+    }
+
+    public ModelNumberInfoResponseDTO getModelNumberInfo(FindFormModelNumberRequestDTO request) {
+        ModelNumberInfoResponseDTO response = new ModelNumberInfoResponseDTO();
+        GModelNumber modelNumber = modelNumberDAO.getModelNumber(request.getModelNumber(), request.getBusinessUnit());
+        if (modelNumber == null) {
+            response.setMessage("RECORD_NOT_FOUND");
+            return response;
+        }
+        response.setModelNumber(modelNumber.getModelNumber());
+        response.setModelDesc(modelNumber.getModelDesc());
+        List<GModelToLoginidRel> modelToLoginIdList = modelNumberDAO.getLoginIdRelatedToModelNumber(request.getModelNumber(), request.getBusinessUnit());
+        List<String> loginIds = new ArrayList<>();
+        for (GModelToLoginidRel item : modelToLoginIdList) {
+            loginIds.add(item.getLoginid());
+        }
+        List<AcIds> acIdsList = acIdsDAO.getAcIdsList(loginIds);
+        List<LoginIdModelNumberRelDTO> loginIdList = new ArrayList<>();
+        for (AcIds item : acIdsList) {
+            LoginIdModelNumberRelDTO loginIdInfo = new LoginIdModelNumberRelDTO();
+            PropertyHelper.copyProperties(item, loginIdInfo);
+            loginIdList.add(loginIdInfo);
+        }
+        response.setLoginIdList(loginIdList);
         return response;
     }
 }

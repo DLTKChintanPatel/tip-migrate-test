@@ -1,4 +1,4 @@
-// LINT_TAG 5814A0B881BB24FD0395243556D7B05EAC3B997F12D43A9A4697715D51A5C126
+// LINT_TAG E3E03505C996CCBC2E2E708A9C756039D3B7A1C9BD4D096F582C6007238EA557
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
 import javax.transaction.Transactional;
 import org.apache.logging.log4j.LogManager;
@@ -22,7 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 @Repository(value = "AcIdsDAO")
-public class AcIdsDAO {
+public class AcIdsDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(TmPersonnelDAO.class);
 
     @Autowired
@@ -123,5 +124,12 @@ public class AcIdsDAO {
             session.close();
         }
         return response;
+    }
+
+    @Transactional
+    public List<AcIds> getAcIdsList(List<String> loginIds) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "loginid", loginIds));
+        return queryList(AcIds.class, conditions);
     }
 }

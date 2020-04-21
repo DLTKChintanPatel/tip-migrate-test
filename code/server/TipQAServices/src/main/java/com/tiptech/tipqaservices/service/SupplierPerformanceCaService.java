@@ -1,4 +1,4 @@
-// LINT_TAG BFD8B5047839429D5953B1901ADD8EA54580339DC9BE8FA4E6A1115496D65AB1
+// LINT_TAG 4B0C8F9EF38BA78A514CE16917AF35FC8A445929AA713837208C23BF1F8EEE33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,7 +87,7 @@ public class SupplierPerformanceCaService {
                 /* Task Planning */
                 int tpLateAction = 0;
                 for (SupplierCaTransaction caTransaction : resultListLateActionInTask) {
-                    List<CalineCaCo> caLines = supplierPerformanceCaDAO.getCALineCaCoWithAssociatedTaskPlan(caTransaction.getCasn());
+                    List<CalineCaCo> caLines = supplierPerformanceCaDAO.getCALineCaCoWithAssociatedTaskPlan(caTransaction.getCasn(), caTransaction.getBusinessUnit());
 
                     if (!isNull(caLines) && !caLines.isEmpty()) {
                         List<CaTaskPlan> taskPlans = supplierPerformanceCaDAO.getTaskPlans(caLines);

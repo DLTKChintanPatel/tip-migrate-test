@@ -20,3 +20,9 @@ DbUpdater/DBUpdaterApplication/.settings/
 DbUpdater/.idea/
 DbUpdater/dbupdater/
 DbUpdater/domainXmlFiles/
+CleanDBTool/.idea/
+CleanDBTool/CleanDBToolApplication/target/
+CleanDBTool/CleanDBToolApplication/.idea/
+CleanDBTool/cleandbtool/directory.inf
+CleanDBTool/CleanDBToolApplication/cleandbtool/
+CleanDBTool/cleandbtool/

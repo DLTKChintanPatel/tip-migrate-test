@@ -1,4 +1,4 @@
-// LINT_TAG 80E89B9FDDF358C7CE3BA91478E1BB0089C74927D0CAA3621E1D1F8647050EC0
+// LINT_TAG 12EFAB6896E1B1375B7AA74DA4E275E972C7C9842A78BCCCFAF6EE8C0F611C53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
 import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
@@ -111,6 +112,7 @@ import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveRequestDTO;
 import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveResponeDTO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
+import com.tiptech.tipqadatamodel.domain.CaStdLines;
 import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEnvironment;
@@ -956,6 +958,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private ShopFloorDAO shopFloorDAO;
+
+    @Autowired
+    private CaStdLinesDAO caStdLinesDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -4946,6 +4951,12 @@ public class CommonCodeMaintService {
         StandardTextListResponseDTO response = new StandardTextListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setStandardTextList(gStandardTextDAO.getStandardTextListForCa(request.getStandardText(), request.getrStatus(), businessUnits));
+        //also need to get ca_std_line
+        List<CaStdLines> stdLines =  caStdLinesDAO.getStandardText(businessUnits, null, "F");
+        for(CaStdLines ln : stdLines) {
+            GStandardText txt = new GStandardText(ln.getMessagenum(), ln.getStandMessMtsn(), ln.getBusinessUnit(), ln.getAttachmentGrp());
+            response.addStandardText(txt);
+        }
         return response;
     }
 

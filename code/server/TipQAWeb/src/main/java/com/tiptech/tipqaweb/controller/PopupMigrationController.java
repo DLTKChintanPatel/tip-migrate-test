@@ -1,3 +1,4 @@
+// LINT_TAG 21EC38B561C0BC731F59BAE314D2277A2F732DD3F8A1EB26708E32C0F6638D22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +32,48 @@ public class PopupMigrationController {
         BaseDTO responseDTO = null;
         try {
             responseDTO = popupMigrationService.migrateNcPopup21(requestDTO);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new BaseDTO();
+            responseDTO.setMessage(e.getMessage());
+        }
+        return responseDTO;
+    }
+
+    //NC popup ID 32 => NC Generic Popup(2)
+    @RequestMapping(value = "/migration/ncPopup32", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO migrateNcPopup32(@RequestBody PopupMigrationRequestDTO requestDTO) throws Exception {
+        BaseDTO responseDTO = null;
+        try {
+            responseDTO = popupMigrationService.migrateNcPopup32(requestDTO);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new BaseDTO();
+            responseDTO.setMessage(e.getMessage());
+        }
+        return responseDTO;
+    }
+
+    //CA popup ID 34 => CA Discrepancy Popup(1)
+    @RequestMapping(value = "/migration/caPopup34", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO migrateCaPopup34(@RequestBody PopupMigrationRequestDTO requestDTO) throws Exception {
+        BaseDTO responseDTO = null;
+        try {
+            responseDTO = popupMigrationService.migrateCaPopup34(requestDTO);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new BaseDTO();
+            responseDTO.setMessage(e.getMessage());
+        }
+        return responseDTO;
+    }
+
+    //CA Popup ID 35 => CA Generic Popup(2)
+    @RequestMapping(value = "/migration/caPopup35", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO migrateCaPopup35(@RequestBody PopupMigrationRequestDTO requestDTO) throws Exception {
+        BaseDTO responseDTO = null;
+        try {
+            responseDTO = popupMigrationService.migrateCaPopup35(requestDTO);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new BaseDTO();

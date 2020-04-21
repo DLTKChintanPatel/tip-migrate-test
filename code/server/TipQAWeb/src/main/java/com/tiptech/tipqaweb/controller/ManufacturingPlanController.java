@@ -1,4 +1,4 @@
-// LINT_TAG 28B9AB5473CC46800B62AE1D9DECF77FB5AEC52F60B667DC8C85F90A2343F479
+// LINT_TAG D9872ED0FA2D16C176A29FC6D1411182D1948CE5332A81EB0A844792F21654DA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -12,8 +12,11 @@ import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.CancelChangeEventRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.CopyRouteStepsToWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateUpdatePlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
@@ -47,6 +50,7 @@ import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
@@ -400,6 +404,21 @@ public class ManufacturingPlanController {
         }
         return response;
     }
+
+    @RequestMapping(value = "gd/cancelChangeEvent", method = RequestMethod.PUT)
+    public BaseDTO cancelChangeEvent(@RequestBody CancelChangeEventRequestDTO request) throws Throwable {
+        BaseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.cancelChangeEvent(request);
+            }
+        } catch(Exception e) {
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
     
     @RequestMapping(value = "gd/applyPriorReleasedManufacturingPlan", method = RequestMethod.PUT)
     public ApplyPriorManufacturingPlanResponseDTO applyPriorReleasedManufacturingPlan(@RequestBody ApplyPriorManufacturingPlanRequestDTO request) throws Throwable {
@@ -564,7 +583,22 @@ public class ManufacturingPlanController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "gd/cancelPlanApproval", method = RequestMethod.PUT)
+    public BaseDTO cancelPlanApproval(@RequestBody CancelPlanApprovalRequestDTO request) throws Throwable {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = manufacturingPlanService.cancelPlanApproval(request);
+            }
+        }catch(Exception e) {
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
     @RequestMapping(value ="gd/getMfgPlanByNumberAndRevision", method = RequestMethod.PUT)
     public SavePlanApprovalCommentsRequestDTO getMfgPlanByNumberAndRevision(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request){
         SavePlanApprovalCommentsRequestDTO response = null;
@@ -665,6 +699,20 @@ public class ManufacturingPlanController {
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
 
+        }
+        return response;
+    }
+
+    @RequestMapping(value ="gd/copyRouteStepsToWorkOrder", method = RequestMethod.PUT)
+    public SaveWorkOrderResponseDTO copyRouteStepsToWorkOrder(@RequestBody CopyRouteStepsToWorkOrderRequestDTO request){
+        SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = manufacturingPlanService.copyRouteStepsToWorkOrder(request);
+            }
+        } catch (Throwable e) {
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
         }
         return response;
     }

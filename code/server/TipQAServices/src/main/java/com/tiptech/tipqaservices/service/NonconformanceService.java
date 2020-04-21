@@ -1,4 +1,4 @@
-// LINT_TAG A24C1181DA0399160C591F1526C6A83CE20CA7BF31EC8B1E03FB06894A911683
+// LINT_TAG 4E41E31EA7B3FDA5D6D76FC537C60A8F567E48B67122E63E4180BD8C98F6F41C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3293,8 +3293,8 @@ public class NonconformanceService {
         NcSerialMaster ncSerialMasterToInsert = new NcSerialMaster();
         ncSerialMasterToInsert.setBusinessUnit(request.getBusinessUnit());
         ncSerialMasterToInsert.setNcsn(request.getNcsn());
-        ncSerialMasterToInsert.setModLinkFrom(recordTobeInserted.getModLinkFrom());
-        ncSerialMasterToInsert.setModLinkTransactSn(recordTobeInserted.getModLinkTransactSn());
+        ncSerialMasterToInsert.setModLinkFrom(ncSerialMasterToUpdate.getModLinkFrom());
+        ncSerialMasterToInsert.setModLinkTransactSn(ncSerialMasterToUpdate.getModLinkTransactSn());
         ncSerialMasterToInsert.setSn(recordTobeInserted.getSerialNumber());
         ncSerialMasterToInsert.setDateCode(recordTobeInserted.getDateCode());
         ncSerialMasterToInsert.setLotCode(recordTobeInserted.getLotCode());
@@ -3892,7 +3892,7 @@ public class NonconformanceService {
             if (NonconformanceStatus.WA.equals(originalStatus) && !NonconformanceStatus.WA.equals(finalStatus) && "T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
                 List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nonconformRes.getBusinessUnit(), nonconformRes.getNcsn(), null, null);
                 for(NcTaskPlan ncTaskPlan : ncTaskPlansFromDb) {
-                    if(!StringHelper.isNullorEmpty(ncTaskPlan.getAssignTo())) {
+                    if(!isNullorEmpty(ncTaskPlan.getAssignTo())) {
                         notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeHistObj.getNotiTempltApproved(), null, false, ncTaskPlan.getAssignTo(), "");
                     }
                 }
@@ -4369,7 +4369,7 @@ public class NonconformanceService {
                         for (int i = 0; i < approvalGroups.size(); i++) {
                             if(!approvalsWithoutDuplicates.contains(approvalGroups.get(i).getApprovalGroup())) {
                                 //Reassign to fist approval group in list
-                                if (!found && StringHelper.isNullorEmpty(req.getNcWhoResp())) {
+                                if (!found && isNullorEmpty(req.getNcWhoResp())) {
                                     reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, approvalGroups.get(i).getApprovalGroup(), null);
                                     found = true;
                                 }
@@ -4662,6 +4662,22 @@ public class NonconformanceService {
         return aNonconformance;
     }
 
+    private BigDecimal getScrappedQtyForNonserializedNc(Nonconform ncRecord, List<String> businessUnitList) {
+        BigDecimal scrapQty = BigDecimal.ZERO;
+        List<NclineCls> nclineClsList = nonconformanceDAO.getNclinesCls(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+        for(NclineCls nclineCls : nclineClsList) {
+            NclineD nclineD = nonconformanceDAO.getNclineD(nclineCls.getNcsn(), nclineCls.getBusinessUnit(),
+                    nclineCls.getNcLetter(), nclineCls.getLineNumber());
+            if(nclineD != null) {
+                GDispCodes disp = dispositionCodesDAO.getDisposition(nclineD.getDisposition(), businessUnitList);
+                if(disp != null && (("S").equals(disp.getMrpDisCode()) || ("D").equals(disp.getMrpDisCode()))) {
+                    scrapQty = scrapQty.add(nclineCls.getPhysicalQty());
+                }
+            }
+        }
+        return scrapQty;
+    }
+
     private void updateGWorkOrderOperationsSteps(Nonconform ncRecord) throws SQLException, Exception{
         //Increment scrap quantity if NC dispositioned to scrap
         //Descrement the NCR qty once NC dispositioned to scrap
@@ -4689,11 +4705,15 @@ public class NonconformanceService {
                 }
             }
         }
+        if(("F").equals(ncRecord.getNcSerials())) {
+            scrapQty = scrapQty.add(getScrappedQtyForNonserializedNc(ncRecord, businessUnitList));
+        } else {
+            scrapQty = scrapQty.add(BigDecimal.valueOf( destroyedSerials.size() ));
+        }
         
         List<NcSerialMaster> mrbSerialMaster = nonconformanceDAO.getSerialByTransactSn(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), mrbTransactSn);
         Map<String, NcSerialMaster> mrbSerialMasterBySerial = mrbSerialMaster.stream().collect(Collectors.toMap(NcSerialMaster::getSn, Function.identity()));
-        
-        scrapQty = scrapQty.add(BigDecimal.valueOf( destroyedSerials.size() ));    
+
         if("T".equals(ncRecord.getNcSerials())) {
             //Serial
             List<NcSerialMaster> serialMaster = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
@@ -4720,7 +4740,7 @@ public class NonconformanceService {
         String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
         int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;
         int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
-        if (modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString()) && !scrapQty.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
+        if (("".equals(modLinkFrom) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) && !scrapQty.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
             Date currentDBDate = dateUtils.getCurrentDBDate();
             inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                 ncRecord.getWorkOrder(),

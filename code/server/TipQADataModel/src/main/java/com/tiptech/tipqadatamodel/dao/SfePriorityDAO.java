@@ -1,4 +1,4 @@
-// LINT_TAG B739DB2863B24556397A22B582A44A3FD2A30FE7A1A092F2804C3801C7E12331
+// LINT_TAG 653669846113571F723EFF34510E48BD5DD05509C36B6DAB002CFEE3E18E6B18
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SfePriority;
@@ -9,9 +9,11 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaDelete;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -84,5 +86,24 @@ public class SfePriorityDAO extends BaseDAO {
             result = saveOrUpdate(sfePriority);
         }
         return result;
+    }
+
+    public void deleteSfePriorityRecord(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaDelete<SfePriority> criteria = builder.createCriteriaDelete(SfePriority.class);
+        Root<SfePriority> root = criteria.from(SfePriority.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("workOrder"), workOrder));
+        criteria.where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        session.createQuery(criteria).executeUpdate();
+    }
+
+    public List<SfePriority> getWorkOrderSFEPriorityList(List<String> workOrderList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "workOrder", workOrderList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(SfePriority.class, conditions);
     }
 }

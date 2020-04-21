@@ -1,4 +1,4 @@
-// LINT_TAG FE6C62BB6A7F67D1B30B407E880FC12F672CA233FF6AC2C92E3E8DC1DA42118B
+// LINT_TAG F069AB6124FEB660ADB04C235D321B1AFA86CF4DCBD727AC42819FF950D041E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -173,6 +173,8 @@ public class ReceivingInspectionRecordReportDTO  extends BaseDTO{
     private String  partCriticalityDesc;
      //CONTRACT_HEADER,CONTRACT_LINE_ITEM,PRIORITY_RATING
     private String finalQry;
+    private String modelNumber;
+
     public ReceivingInspectionRecordReportDTO() {
     }
     
@@ -460,7 +462,7 @@ public class ReceivingInspectionRecordReportDTO  extends BaseDTO{
         this.modifiedFirst = (String) element[129];
         this.modifiedLast = (String) element[130];
         this.partCriticalityDesc = (String) element[130];
-        
+        this.modelNumber = (String) element[132];
 
     }
 
@@ -1535,7 +1537,12 @@ public class ReceivingInspectionRecordReportDTO  extends BaseDTO{
     public void setFinalQry(String finalQry) {
         this.finalQry = finalQry;
     }
-    
-    
 
+    public String getModelNumber() {
+        return modelNumber;
+    }
+
+    public void setModelNumber(String modelNumber) {
+        this.modelNumber = modelNumber;
+    }
 }

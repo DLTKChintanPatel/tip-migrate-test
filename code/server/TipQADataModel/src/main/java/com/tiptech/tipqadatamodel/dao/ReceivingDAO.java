@@ -1,4 +1,4 @@
-// LINT_TAG 57C88E896C6CAB5778FA871ABB44F056316C1CD7E693E9873FE5A814563641BA
+// LINT_TAG A1F9DACD44CF0EC3D3403DE97E1D8D3EA194EF3C9066831363333215E049A46C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,33 +42,13 @@ import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
+import com.tiptech.tipqadatamodel.dto.RiReportToolNumberDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupHistDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiReportToolNumberDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.sql.Clob;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-import java.util.Set;
-import java.util.stream.Collectors;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -86,6 +66,28 @@ import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.sql.Clob;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Repository(value = "ReceivingDAO")
 public class ReceivingDAO extends BaseDAO {
@@ -712,7 +714,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    RI_PO_LINE_ITEM.CONTRACT_HEADER, \n");
         sql.append("    RI_PO_LINE_ITEM.CONTRACT_LINE_ITEM, \n");
         sql.append("    RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
-        sql.append("    G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER \n");
+        sql.append("    G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n");
+        sql.append("    G_ITEM_MASTER.MODEL_NUMBER \n");
         sql.append("FROM RI_RECORD \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = RI_RECORD.PART_CRITICALITY_CODE AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :buList ) \n");
@@ -748,6 +751,7 @@ public class ReceivingDAO extends BaseDAO {
             }
             response.setPriorityRating((String)item[8]);
             response.setTraceBySerialNumber((String)item[9]);
+            response.setModelNumber((String)item[10]);
         }
 
         return response;
@@ -1426,7 +1430,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  G_ITEM_MASTER.PROPRIETARY, \n");
         sql.append("  G_ITEM_MASTER.COUNTRY_CODE, \n");
         sql.append("  RI_RECORD.WHO_RESP, \n");
-        sql.append("  RI_RECORD.DATE_SOURCE_INSP_DUE \n");
+        sql.append("  RI_RECORD.DATE_SOURCE_INSP_DUE, \n");
+        sql.append("  G_ITEM_MASTER.MODEL_NUMBER \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1725,6 +1730,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setCountryCode((String) item[92]);
             dto.setWhoResp((String) item[93]);
             dto.setDateSourceInspDue((Date) item[94]);
+            dto.setModelNumber((String)item[95]);
             results.add(dto);
         }
 
@@ -2233,24 +2239,30 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     public List<RiTransact> getRiTransactForList(Session session, String partNum, List<String> buList, String receiverNum, List<String> serialNums) {
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
-        Root<RiTransact> root = criteria.from(RiTransact.class);
+        List<RiTransact> response = new ArrayList<>();
+        if (buList != null && !buList.isEmpty()) {
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
+            Root<RiTransact> root = criteria.from(RiTransact.class);
 
-        final List<Predicate> predicates = new ArrayList<>(4);
-        predicates.add(builder.in(root.get("businessUnit")).value(buList));
-        predicates.add(builder.equal(root.get("partNumber"), partNum));
-        predicates.add(builder.in(root.get("beginningSn")).value(serialNums));
-        predicates.add(builder.equal(root.get("RStatus"), "A"));
-        if(StringUtils.isNotEmpty(receiverNum)) {
-            predicates.add(builder.notEqual(root.get("receiverNum"), receiverNum));
+            final List<Predicate> predicates = new ArrayList<>(4);
+            predicates.add(builder.in(root.get("businessUnit")).value(buList));
+            predicates.add(builder.equal(root.get("partNumber"), partNum));
+            if (serialNums != null && !serialNums.isEmpty()) {
+                predicates.add(builder.in(root.get("beginningSn")).value(serialNums));
+            }
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
+            if (StringUtils.isNotEmpty(receiverNum)) {
+                predicates.add(builder.notEqual(root.get("receiverNum"), receiverNum));
+            }
+            // Build Predicate List Ends
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+            if (serialNums != null && !serialNums.isEmpty()) {
+                criteria.orderBy(builder.asc(root.get("beginningSn")));
+            }
+            response = session.createQuery(criteria).getResultList();
         }
-        // Build Predicate List Ends 
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-
-        criteria.orderBy(builder.asc(root.get("beginningSn")));
-        List<RiTransact> response = session.createQuery(criteria).getResultList();
-
         return response;
     }
 

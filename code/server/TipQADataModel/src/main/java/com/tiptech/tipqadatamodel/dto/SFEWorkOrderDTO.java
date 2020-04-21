@@ -1,4 +1,4 @@
-// LINT_TAG F14CC8D5C439930707932E00A345165D2450C66C58F5A9FCF81C9ED537A44467
+// LINT_TAG F210110D3204699F60185A7C63082EB42AEC10A395B232F78FC841717C145347
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,6 +103,10 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String planningGroup;
     private String task;
     private String alternate;
+    private String lotCode;
+    private String projectPriorityRating;
+    private Long prioritySn;
+    private Long hostWorkOrderPriority;
     
 
     public String getPlanApprovalStatus() {
@@ -683,5 +687,37 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setAlternate(String alternate) {
         this.alternate = alternate;
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+
+    public String getProjectPriorityRating() {
+        return projectPriorityRating;
+    }
+
+    public void setProjectPriorityRating(String projectPriorityRating) {
+        this.projectPriorityRating = projectPriorityRating;
+    }
+
+    public Long getPrioritySn() {
+        return prioritySn;
+    }
+
+    public void setPrioritySn(Long prioritySn) {
+        this.prioritySn = prioritySn;
+    }
+
+    public Long getHostWorkOrderPriority() {
+        return hostWorkOrderPriority;
+    }
+
+    public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
+        this.hostWorkOrderPriority = hostWorkOrderPriority;
     }
 }

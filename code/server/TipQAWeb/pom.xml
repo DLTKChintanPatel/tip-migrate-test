@@ -36,8 +36,8 @@
         </plugins>
     </build>
     <properties>
-        <buildNumber>10.0.0-TIPWEB.11Test01</buildNumber>
-        <TipqaDBCompatibleVersion>7.10.8</TipqaDBCompatibleVersion>    
+        <buildNumber>10.0.0-TIPWEB.12DevA</buildNumber>
+        <TipqaDBCompatibleVersion>7.10.12</TipqaDBCompatibleVersion>    
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <hibernate-validator-version>6.0.7.Final</hibernate-validator-version>
         <jackson-version>2.9.3</jackson-version>
@@ -228,6 +228,11 @@
             <groupId>net.sf.jasperreports</groupId>
             <artifactId>jasperreports-fonts</artifactId>
             <version>4.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports-html-component</artifactId>
+            <version>6.5.0</version>
         </dependency>
     </dependencies>
 </project>

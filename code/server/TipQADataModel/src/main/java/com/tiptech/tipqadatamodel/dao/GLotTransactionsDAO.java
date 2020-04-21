@@ -1,4 +1,4 @@
-// LINT_TAG CB8821BA6B7ED0FF84B385197815FBF2D1C27FC690CA2C9EFB5EFDAB582DCDC6
+// LINT_TAG 1F9E4603000059354A7534FB91CBB20669AFE759165ECCC4848090EBD28C3057
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -30,6 +30,9 @@ public class GLotTransactionsDAO {
     public GLotTransactions getGLotTransactionFromStg(StgLotTransactions stgLotTransactions) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GLotTransactions.class);
+        if(!StringHelper.isNullorEmpty(stgLotTransactions.getBusinessUnit())) {
+            cr.add(Restrictions.eq("businessUnit",stgLotTransactions.getBusinessUnit()));
+        }
         if(stgLotTransactions.getLotNumber() != null) {
             cr.add(Restrictions.eq("lotNumber", stgLotTransactions.getLotNumber()));
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 82FF37EC4E732EB9770519345EDC29F133F1DF3DD6F77D1A5558ED80877BF153
+// LINT_TAG 8C44A1A063285FEB457AC3DD33F9B8991B164E162743A6381B728382063B1517
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1393,5 +1393,13 @@ public class CaTypeDAO extends BaseDAO {
         ca.add(Restrictions.in("businessUnit", businessUnit));
         List<CaProcessReport> caReportList =  ca.list();
         return caReportList;
+    }
+
+    public CaType getCaTypeByBusinessUnit(Session session, String aTypeCode, String businessUnit) {
+        Criteria cr = session.createCriteria(CaType.class);
+        cr.add(Restrictions.eq("type", aTypeCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        CaType caType = (CaType) cr.uniqueResult();
+        return caType;
     }
 }

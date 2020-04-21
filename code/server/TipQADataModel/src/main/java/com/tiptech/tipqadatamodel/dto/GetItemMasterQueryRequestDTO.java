@@ -1,4 +1,4 @@
-// LINT_TAG 521ADDE97838EE7172CD7B1B7D6A03FEA96ACCAB134780BC48CE616178E822FC
+// LINT_TAG 312FA3FC3C8315CE1AE10B4B6C10BC711C4C755AA34A195D1EEFC66BC8228093
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -136,6 +136,12 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
     private Long maxRecordCount;
     private String traceByInventoryItemNumber;
     private String suppressMatAllocToHost;
+    private String temperatureControlledItem;
+    private Long shelfLifeWip;
+    private Long roomLifeMinutes;
+    private Long coolerLifeMinutes;
+    private Long requalificationLimit;
+    private String cureType;
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
@@ -966,6 +972,54 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
 
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
+    }
+
+    public String getTemperatureControlledItem() {
+        return temperatureControlledItem;
+    }
+
+    public void setTemperatureControlledItem(String temperatureControlledItem) {
+        this.temperatureControlledItem = temperatureControlledItem;
+    }
+
+    public Long getShelfLifeWip() {
+        return shelfLifeWip;
+    }
+
+    public void setShelfLifeWip(Long shelfLifeWip) {
+        this.shelfLifeWip = shelfLifeWip;
+    }
+
+    public Long getRoomLifeMinutes() {
+        return roomLifeMinutes;
+    }
+
+    public void setRoomLifeMinutes(Long roomLifeMinutes) {
+        this.roomLifeMinutes = roomLifeMinutes;
+    }
+
+    public Long getCoolerLifeMinutes() {
+        return coolerLifeMinutes;
+    }
+
+    public void setCoolerLifeMinutes(Long coolerLifeMinutes) {
+        this.coolerLifeMinutes = coolerLifeMinutes;
+    }
+
+    public Long getRequalificationLimit() {
+        return requalificationLimit;
+    }
+
+    public void setRequalificationLimit(Long requalificationLimit) {
+        this.requalificationLimit = requalificationLimit;
+    }
+
+    public String getCureType() {
+        return cureType;
+    }
+
+    public void setCureType(String cureType) {
+        this.cureType = cureType;
     }
 
     @Override
