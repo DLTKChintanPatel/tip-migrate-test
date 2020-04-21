@@ -51,7 +51,13 @@ copy /Y .\src\sm_client\home.bak.html .\src\sm_client\home.html
 del .\src\sm_client\home.bak.html
 
 REM Tag app.js artifact with build info. 
-set clientHash=%~2
+
+IF "%~2" == ""  (call :CHash %date%%time%) else (call :CHash %~2)
+SLEEP 5
+goto :EOF
+
+:CHash
+set clientHash=%~1
 copy /Y .\product\app.min.js .\product\temp.js
 echo /* Build Date: %date% %time% scm hash: %clientHash% */ > .\product\app.min.js
 type .\product\temp.js >> .\product\app.min.js
@@ -73,3 +79,4 @@ copy /Y .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.ba
 del .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.bak.appcache 
 copy /Y .\src\sm_client\app\components\ipInspect\offlineIpInspect\offlineIpInspectFallback.bak.html .\src\sm_client\app\components\ipInspect\offlineIpInspect\offlineIpInspectFallback.html
 del .\src\sm_client\app\components\ipInspect\offlineIpInspect\offlineIpInspectFallback.bak.html 
+goto :EOF
