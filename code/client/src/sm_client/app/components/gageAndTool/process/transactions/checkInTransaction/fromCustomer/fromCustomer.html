@@ -22,7 +22,7 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].CUSTOMER}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER}}</label>
                                 <span class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="customerNumberFromCustomer" ng-model="vm.currentSelectedRecord.customerNumber" ng-disabled="vm.fieldReadOnly()" name="customerNumberFromCustomer" autocomplete="off"/>
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
@@ -35,7 +35,7 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].OWNING_CONTRACT}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Owning_Contract', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OWNING_CONTRACT}}</label>
                                 <span ng-show="vm.gtSetup.contractValidate == 'V'" class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="owningContractFromCustomer" ng-model="vm.currentSelectedRecord.owningContract"
                                     ng-disabled="vm.fieldReadOnly() || vm.gtSetup.editContract != 'T'" name="owningContractFromCustomer" autocomplete="off"/>
@@ -49,7 +49,7 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].PROGRAM_CODE}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Program_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROGRAM_CODE}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="programCodeFromCustomer" ng-model="vm.currentSelectedRecord.programCode" ng-disabled="vm.fieldReadOnly()" name="programCodeFromCustomer" autocomplete="off"/>
                             </div>
                         </div>
@@ -73,7 +73,7 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                 <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="locationFromCustomer" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()" name="locationFromCustomer" autocomplete="off"/>
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openStockRoomLocFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
@@ -86,7 +86,7 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Date_of_Authorizing_Document', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="contractAuthDateFromCustomer" ng-model="vm.currentSelectedRecord.contractAuthDate" ng-disabled="vm.fieldReadOnly()"/>
                             </div>
                         </div>
@@ -94,7 +94,7 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].DATE_CONTRACT_POSTED}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Date_Contract_Posted', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CONTRACT_POSTED}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="contractPostDateFromCustomer" ng-model="vm.currentSelectedRecord.contractPostDate" ng-disabled="vm.fieldReadOnly()"/>
                             </div>
                         </div>
@@ -102,7 +102,7 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Date_Calibration_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="calDueDateFromCustomer" ng-model="vm.currentSelectedRecord.calDueDate" ng-disabled="true"/>
                             </div>
                         </div>

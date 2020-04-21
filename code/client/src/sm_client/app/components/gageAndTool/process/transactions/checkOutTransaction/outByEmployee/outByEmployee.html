@@ -128,7 +128,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Date_Expected_Return', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
                         <span ng-show="vm.domain.gtSetup.allowNullDateOfReturn == 'F'" class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
@@ -137,7 +137,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vm.vari[0].PROGRAM_CODE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Program_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROGRAM_CODE}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
                         <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.programCode" ng-change="" name="none" autocomplete="off">
