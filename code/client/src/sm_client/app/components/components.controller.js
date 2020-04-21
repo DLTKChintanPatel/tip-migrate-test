@@ -1,4 +1,4 @@
-// LINT_TAG E482CA83E1C34039D41B126D3C3064302FFBEBE5732A819749612DDC4017D9FC
+// LINT_TAG 74C6835B9DFEB7CA26F4846588A5AB2A4848EC0582CF4FCB9F3A8973C31614D3
 /**
  * Base controller class
  */
@@ -617,8 +617,8 @@ class ComponentController {
                     };
                 }
                 if (element.ngBlurEventName) {
-                    element.ngBlurEvent = () => {
-                        this[element.ngBlurEventName]();
+                    element.ngBlurEvent = (id) => {
+                        this[element.ngBlurEventName](id);
                     };
                 }
                 if (element.ngClickEventName) {
@@ -699,6 +699,11 @@ class ComponentController {
                 if (element.acceptPolingValueEventName) {
                     element.acceptPolingValueEvent = (id) => {
                         this[element.acceptPolingValueEventName](id);
+                    };
+                }
+                if (element.ngfocusEventName) {
+                    element.ngFocusEvent = (id) => {
+                        this[element.ngfocusEventName](id);
                     };
                 }
             });
