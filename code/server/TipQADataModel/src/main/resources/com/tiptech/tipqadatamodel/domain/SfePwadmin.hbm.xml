@@ -82,7 +82,7 @@
     </property>
     <property name="alwEditApprType" type="string">
       <column name="ALW_EDIT_APPR_TYPE" length="1">
-        <comment>ALLOW EDIT WORK ORDER</comment>
+        <comment>ALLOW EDIT APPROVAL PLAN TYPE</comment>
       </column>
     </property>
   </class>
