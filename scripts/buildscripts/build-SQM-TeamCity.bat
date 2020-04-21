@@ -6,7 +6,6 @@ call mvn install:install-file -Dfile=.\TipQAServices\lib\com\pd4ml\pd4mljava\3.1
 call mvn install:install-file -Dfile=.\TipQAServices\lib\com\habarisoft\ScroogeXHTML\6.5.0\ScroogeXHTML-6.5.0.jar -DgroupId=com.habarisoft -DartifactId=ScroogeXHTML -Dversion=6.5.0 -Dpackaging=jar
 
 IF "%~1" == ""  (call :Hashes %date%%time% %date%%time%) else (call :Hashes %~1 %~1)
-timeout 5
 goto :EOF
 
 :Hashes
