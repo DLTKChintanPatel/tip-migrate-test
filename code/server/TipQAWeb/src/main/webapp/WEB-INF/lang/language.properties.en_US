@@ -9864,3 +9864,6 @@ DUPLICATE_PROFILE_NAME = An Interface profile with the same name already exists 
 NO_OPEN_BATCH_RECORDS_ARE_AVAILABLE_TO_ASSOCIATE_TO_THIS_COMPLETION_ACTION = No Open Batch records are available to associate to this Completion Action
 ALL_PLANS_AND_REVISIONS = All Plans and Revisions
 PARENT_OPERATION = Parent Operation
+TEMPERATURE_CONTROL = Temperature Control
+SHELF_LIFE_SETUP = Shelf Life Setup
+TEMPERATURE_CONTROL_SETUP = Temperature Control Setup

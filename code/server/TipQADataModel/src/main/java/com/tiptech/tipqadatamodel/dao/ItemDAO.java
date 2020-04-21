@@ -1,4 +1,4 @@
-// LINT_TAG D8EF2C3786DDDF6EE089644F4A55EE2A557DB1A4BAB4A237DD64E2CD1F6DEDC9
+// LINT_TAG 318308692E5E3B33EAE2327FEA8FBCBB400A896A7DF2EC1FA0221A9326D246B1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2503,6 +2503,29 @@ public class ItemDAO extends BaseDAO {
                 
                 sql.append(" ) ");
         }
+        if(!isNullorEmpty(request.getTemperatureControlledItem())){
+            sql.append(" AND (TEMPERATURE_CONTROLLED_ITEM = :temperatureControlledItem)\n");
+        }
+
+        if(!isNullorEmpty(request.getCureType())){
+            sql.append(" AND (CURE_TYPE = :cureType)\n");
+        }
+
+        if(!isNull(request.getShelfLifeWip())) {
+            sql.append(" AND (SHELF_LIFE_DAYS_WIP = :shelfLifeWip)\n");
+        }
+
+        if(!isNull(request.getRoomLifeMinutes())) {
+            sql.append(" AND (ROOM_LIFE_MINUTES = :roomLifeMinutes)\n");
+        }
+
+        if(!isNull(request.getCoolerLifeMinutes())) {
+            sql.append(" AND (COOLER_LIFE_MINUTES = :coolerLifeMinutes)\n");
+        }
+
+        if(!isNull(request.getRequalificationLimit())) {
+            sql.append(" AND (REQUALIFICATION_LIMIT = :requalificationLimit)\n");
+        }
         
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
@@ -2766,6 +2789,29 @@ public class ItemDAO extends BaseDAO {
         }
                                                                         
         query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(request.getTemperatureControlledItem())){
+            query.setParameter( "temperatureControlledItem",  request.getTemperatureControlledItem());
+        }
+
+        if(!isNullorEmpty(request.getCureType())){
+            query.setParameter( "cureType",  request.getCureType());
+        }
+
+        if(!isNull(request.getShelfLifeWip())) {
+            query.setParameter( "shelfLifeWip",  request.getShelfLifeWip());
+        }
+
+        if(!isNull(request.getRoomLifeMinutes())) {
+            query.setParameter( "roomLifeMinutes",  request.getRoomLifeMinutes());
+        }
+
+        if(!isNull(request.getCoolerLifeMinutes())) {
+            query.setParameter( "coolerLifeMinutes",  request.getCoolerLifeMinutes());
+        }
+
+        if(!isNull(request.getRequalificationLimit())) {
+            query.setParameter( "requalificationLimit",  request.getRequalificationLimit());
+        }
 //        query.setParameter("rStatus", request.getrStatus());
         
         List<Object[]> resultList = query.list();
