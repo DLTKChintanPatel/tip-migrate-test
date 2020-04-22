@@ -1,4 +1,4 @@
-// LINT_TAG 7ADB3319973C1950DA9AC01DAE28C8AD26EC78CBD701874F5C1B452E41153F14
+// LINT_TAG BF09B8D3FEAED2CBC80B832C4838DD23DE7A9E42473072584101588928CB1E2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -503,6 +503,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
+        };
+        gridConfig.sorting = {
+            "mode": 'none'
+        };
+        gridConfig.headerFilter = {
+            "visible":     false,
+            "allowSearch": false
         };
         gridConfig.height = 300;
 

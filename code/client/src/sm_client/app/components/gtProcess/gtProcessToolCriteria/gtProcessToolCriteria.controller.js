@@ -1,4 +1,4 @@
-// LINT_TAG 9D1A3DCD257542047BE9E1C7DF6EE49A95459DC726D30FE068B19D36C460F748
+// LINT_TAG A9D6EA8DEE956918631505D7D77D89BBD9A8AE22FAB306690C74972C2A0732AB
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -176,6 +176,10 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         gridConfig.sorting = {
             "mode": 'none'
+        };
+        gridConfig.headerFilter = {
+            "visible":     false,
+            "allowSearch": false
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
