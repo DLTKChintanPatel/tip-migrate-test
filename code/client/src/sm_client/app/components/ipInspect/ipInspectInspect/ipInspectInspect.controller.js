@@ -1,4 +1,4 @@
-// LINT_TAG DE1C3F67CC7138D61FBF4DC6CD5F0221490C82E57A9B8955225C7F50743B114C
+// LINT_TAG C29A6C6DAEACDA5061C31AC22991181DA0EBA7F51D4BAA35594B4662210EDE82
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -285,6 +285,13 @@ class IpInspectInspectController extends IpInspectController {
         };
         gridConfig.paging = {
             "pageSize": 10
+        };
+        gridConfig.sorting = {
+            "mode": 'none'
+        };
+        gridConfig.headerFilter = {
+            "visible":     false,
+            "allowSearch": false
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {

@@ -16,7 +16,7 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                            ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                         <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.stockRoomlocation" name="none"
                             capitalize="true" autocomplete="off">
                         <span ng-click="vm.openStockRoomLocationFindForm()"
@@ -39,7 +39,7 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
+                            ng-attr-title="{{vm.vari[0].SUPPLIER}}" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
                         <input type="text" class="form-control" ng-model="vm.record.supplier" name="none" capitalize="true"
                             autocomplete="off" ng-disabled="vm.record.transactionBy=='E' || vm.screenIsViewOnly">
                         <span ng-click="vm.openSupplierFindForm()" ng-hide="vm.record.transactionBy=='E' || vm.screenIsViewOnly"
@@ -53,11 +53,11 @@
                     {{vm.vari[0].DATE_DUE}}</legend>
                 <div class="row">
                     <div class="col-md-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" ng-mouseenter="vm.openHelpInfo('Date_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FROM}}</label>
                         <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.dateCreatedFrom">
                     </div>
                     <div class="col-md-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" ng-mouseenter="vm.openHelpInfo('Date_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TO}}</label>
                         <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.dateCreatedTo">
                     </div>
                 </div>
@@ -67,7 +67,7 @@
                     {{vm.vari[0].ISSUED_TO}}</legend>
                     <div class="row">
                         <div class="col-md-6 col-sm-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION}}">{{vm.vari[0].LOCATION}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION}}" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION}}</label>
                             <input type="text" class="form-control" ng-disabled="vm.record.transactionBy=='S' || vm.screenIsViewOnly" capitalize="true"
                                 ng-model="vm.record.locationCode" name="none" autocomplete="off">
                             <span ng-click="vm.openLocationCodeFindForm()" ng-hide="vm.record.transactionBy=='S' || vm.screenIsViewOnly"
@@ -79,7 +79,7 @@
             <div class="row">
                 <div class="col-md-6 col-md-12">
                     <input ng-disabled = "vm.screenIsViewOnly" type="checkbox" ng-model="vm.record.showSqlQuery" />
-                    <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Show_SQL_Query', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                 </div>
             </div>
         </div>
@@ -98,7 +98,7 @@
                         </div>
                         <div class="col-md-6 col-sm-12">
                             <label class="wrap-lablel"
-                                ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
+                                ng-attr-title="{{vm.vari[0].STOCK_ROOM}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM}}</label>
                             <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.stockRoom" name="none"
                                 capitalize="true" maxlength="2" autocomplete="off">
                             <span ng-click="vm.openStockRoomForm()"
@@ -114,13 +114,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <input ng-disabled = "vm.screenIsViewOnly" type="radio" ng-model="vm.record.transactionBy" value="E" />
-                                <label>{{vm.vari[0].EMPLOYEE}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Transaction_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EMPLOYEE}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input ng-disabled = "vm.screenIsViewOnly" type="radio" ng-model="vm.record.transactionBy" value="S" />
-                                <label>{{vm.vari[0].SUPPLIER}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Transaction_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
                             </div>
                         </div>
                     </fieldset>

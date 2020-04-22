@@ -6,16 +6,16 @@
         <div class="col-md-3">
             <div class="row">
                 <div class="col-md-4">
-                    <button class="btn" ng-click="vm.setDefaultAccessType()">{{vm.vari[0].DEFAULT_ALL}}</button>
+                    <button class="btn" ng-disabled="vm.domain.viewOnlyUser" ng-click="vm.setDefaultAccessType()">{{vm.vari[0].DEFAULT_ALL}}</button>
                 </div>
                 <div class="col-md-7">
-                    <select class="form-control" ng-model="vm.defaultAccessType" ng-options="accessType.id as accessType.name for accessType in vm.accessTypeOptions"></select>
+                    <select class="form-control" ng-model="vm.defaultAccessType" ng-disabled="vm.domain.viewOnlyUser" ng-options="accessType.id as accessType.name for accessType in vm.accessTypeOptions"></select>
                 </div>
             </div>
         </div>
         <div class="col-md-3">
-            <button class="btn" ng-disabled="!vm.domain.accessTypeChanged" ng-click="vm.saveMenuItemAccessList()">{{vm.vari[0].SAVE}}</button>
-            <button class="btn" ng-disabled="!vm.domain.accessTypeChanged" ng-click="vm.confirmCancelChanges()">{{vm.vari[0].CANCEL}}</button>
+            <button class="btn" ng-disabled="!vm.domain.accessTypeChanged || vm.domain.viewOnlyUser" ng-click="vm.saveMenuItemAccessList()">{{vm.vari[0].SAVE}}</button>
+            <button class="btn" ng-disabled="!vm.domain.accessTypeChanged || vm.domain.viewOnlyUser" ng-click="vm.confirmCancelChanges()">{{vm.vari[0].CANCEL}}</button>
         </div>
         <div class="col-md-4">
             <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>

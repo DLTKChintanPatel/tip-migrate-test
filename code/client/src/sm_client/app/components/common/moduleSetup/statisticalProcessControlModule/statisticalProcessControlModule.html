@@ -11,13 +11,13 @@
                         <div class="col-md-12">
                             <div>
                                 <label>
-                                    <div dx-check-box="{value: true}" ng-model="vm.statisticalProcessControl.modSpecificMotd"></div>
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.statisticalProcessControl.modSpecificMotd"></div>
                                     {{vm.vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
                                 </label>
                             </div>
                             <div>
                                 <label>
-                                    <div dx-check-box="{value: true}" ng-model="vm.statisticalProcessControl.alwRecalcControlLimits"></div>
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.statisticalProcessControl.alwRecalcControlLimits"></div>
                                     {{vm.vari[0].ALLOW_USER_TO_RECALCULATE_CONTROL_LIMITS}}
                                 </label>
                             </div>
@@ -27,7 +27,7 @@
 
                 <div class="row" style="margin-top: 5px">
                     <div class="col-sm-6 text-right">
-                        <button id="okButton" type="button" class="btn btn-primary" ng-click="vm.performUpdate()"
+                        <button id="okButton" type="button" class="btn btn-primary" ng-disabled="vm.viewOnlyUser" ng-click="vm.performUpdate()"
                             ng-attr-title="{{vm.vari[0].OK}}">{{
                             vm.vari[0].OK }}</button>
                     </div>

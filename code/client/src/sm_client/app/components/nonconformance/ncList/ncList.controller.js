@@ -1,4 +1,4 @@
-// LINT_TAG CDB610F05271160B8D63983F9B7A15B800564DEC800EED1540C35E1D4A0230BD
+// LINT_TAG BEB3AE9526A146C8A4F02FF2A03C1F4F07EB7D7A12EFAD1FFB5958A9AF842A46
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -498,20 +498,6 @@ class NcListController extends NonconformanceController {
             //Add pivot grid button
             activatePivotGrid(e, self.vari[0], self.findFormLoaded);
         };
-        gridConfig.onExporting = (e) => {
-            let gridData = e.component._options.dataSource;
-            let dataTypeListForColumns = [];
-            e.component._options.columns.forEach((column) => {
-                dataTypeListForColumns.push({
-                    "columnName": column.dataField,
-                    "dataType":   column.dataType
-                });
-            });
-            for ( let idx = 0; idx < gridData.length; idx++) {
-                gridData[idx] = self.reformatData(gridData[idx], dataTypeListForColumns);
-            }
-            e.component._options.dataSource = gridData;
-        };
         return gridConfig;
     }
 
@@ -975,15 +961,6 @@ class NcListController extends NonconformanceController {
     //     this.warningMessage = this.vari[0].MASS_UPDATE_SUCCESSFULLY_COMPLETED_PLEASE_PERFORM_QUERY_AGAIN_TO_SEE_UPDATED_RECORDS;
     //     angular.element("#warningMessNcList").modal("show");
     // }
-
-    reformatData(data, dataTypeListForColumns) {
-        for (let i = 0; i < dataTypeListForColumns.length; i++) {
-            if (dataTypeListForColumns[i].dataType === "string" && data[dataTypeListForColumns[i].columnName]) {//Removing null character from string data
-                data[dataTypeListForColumns[i].columnName] = data[dataTypeListForColumns[i].columnName].toString().replace('\0', "");
-            }
-        }
-        return data;
-    }
 }
 
 export default NcListController;

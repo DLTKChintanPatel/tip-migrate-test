@@ -15,54 +15,54 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</legend>
                 <div class="row">
                     <div class="col-md-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" ng-mouseenter="vm.openHelpInfo('Date_Next_Calibration_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FROM}}</label>
                         <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom">
                     </div>
                     <div class="col-md-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" ng-mouseenter="vm.openHelpInfo('Date_Next_Calibration_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TO}}</label>
                         <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo">
                     </div>
                 </div>
             </fieldset>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
                     <input type="text" class="form-control" name="none" autocomplete="off" ng-model="vm.record.toolNum">
                     <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}" ng-mouseenter="vm.openHelpInfo('Category_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CATEGORY_CODE}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.category" name="none" autocomplete="off">
                     <!-- <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.location" name="none" autocomplete="off">
                     <span ng-click="vm.openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS}}">{{vm.vari[0].TOOL_STATUS}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS}}" ng-mouseenter="vm.openHelpInfo('Tool_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_STATUS}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.gtStatusCode" name="none" autocomplete="off">
                     <span ng-click="vm.openAssetStatusFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}">{{vm.vari[0].PROCEDURE_CODE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}" ng-mouseenter="vm.openHelpInfo('Procedure_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCEDURE_CODE}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.commRefNum" name="none" autocomplete="off">
                     <span ng-click="vm.openProcedureCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}" ng-mouseenter="vm.openHelpInfo('Work_Center', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_CENTER}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.workCenter" name="none" autocomplete="off">
                     <span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.locationCode" name="none" autocomplete="off">
                     <span ng-click="vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -74,12 +74,12 @@
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_SUPPLIER}}">{{vm.vari[0].GT_SUPPLIER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_SUPPLIER}}" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_SUPPLIER}}</label>
                     <input ng-disabled="vm.record.reportOption != 'E'" type="text" class="form-control" ng-model="vm.record.supplier" name="none" autocomplete="off">
                     <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
                     <!-- <input ng-disabled="vm.record.reportOption != 'E'" type="text" class="form-control" ng-model="vm.record.siteCode" name="none" autocomplete="off"> -->
                     <select ng-disabled="vm.record.reportOption != 'E'" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.record.siteCode">
                         <option ng-repeat="select in vm.siteCodeList" value="{{select}}">{{select}}</option>
@@ -88,19 +88,19 @@
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_TYPE}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.gtype" name="none" autocomplete="off">
                     <span ng-click="vm.openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.stockRoom" name="none" autocomplete="off">
                     <span ng-click="vm.openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label>{{vm.vari[0].USE_TOOL_STATUS_FILTER}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Use_Tool_Status_Filters', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_TOOL_STATUS_FILTER}}</label>
                     <input type="checkbox" ng-model="vm.record.useToolFilter"/>
                 </div>
                 <div class="col-md-6 col-sm-12">
@@ -109,13 +109,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.groupBy" value="S"/>
-                                <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Group_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.groupBy" value="T"/>
-                                <label>{{vm.vari[0].GT_TECHNICIAN}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Group_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_TECHNICIAN}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -130,13 +130,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.reportSelection" value="D"/>
-                                <label>{{vm.vari[0].DATE_SCHEDULED}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Calibration_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_SCHEDULED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.reportSelection" value="P"/>
-                                <label>{{vm.vari[0].PM_SCHEDULE_OVERDUE}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Calibration_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PM_SCHEDULE_OVERDUE}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -149,19 +149,19 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-change="vm.changeReportOption(true)" ng-model="vm.record.reportOption" value="P"/>
-                                <label>{{vm.vari[0].ALL_GAGES}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALL_GAGES}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-change="vm.changeReportOption(false)" ng-model="vm.record.reportOption" value="E"/>
-                                <label>{{vm.vari[0].GT_CALIBRATED_EXT}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_CALIBRATED_EXT}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-change="vm.changeReportOption(true)" ng-model="vm.record.reportOption" value="I"/>
-                                <label>{{vm.vari[0].GT_CALIBRATED_INT}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_CALIBRATED_INT}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -174,19 +174,19 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.orderBy" value="D"/>
-                                <label>{{vm.vari[0].DATE_CALIBRATION_DUE}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Order_By_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CALIBRATION_DUE}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.orderBy" value="A"/>
-                                <label>{{vm.vari[0].ASSET_NUMBER}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Order_By_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.orderBy" value="G"/>
-                                <label>{{vm.vari[0].GT_LOGIN_ID}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Order_By_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_LOGIN_ID}}</label>
                             </div>
                         </div>
                     </fieldset>

@@ -67,6 +67,7 @@
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription() || !vm.domain.userHasEditAccess || vm.ncStatus == 'VD'" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].MODIFY_KEY_DATA}}" ng-disabled="!vm.allowModifyKeyData()" ng-click="vm.showModifyKeyData()">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.workFlowActive()" ng-click="vm.openWorkflowModal() || vm.ncStatus == 'VD'">{{vm.vari[0].WORKFLOW}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openNcLetterModal()" >{{vm.vari[0].LINE_LETTER_DETAILS}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onDoneClick()" ng-disabled="vm.domain.isNcUpdating" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
         </div>
@@ -822,6 +823,72 @@
                 <button type="button" data-dismiss="modal" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" >
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--NC Line/Letter Deatils Popup -->
+<div class="modal2" id="selectNcLetterModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: -60px;">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center" style="font-weight: bold">{{vm.vari[0].LINE_LETTER_DETAILS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div role="tabpanel" class="tab-pane active">
+                    <div class="white-bk">
+                        <tipgrid 
+                            gridcontainer="vm.ncLetterListGridContainer" 
+                            gridconfig="vm.ncLetterListGridConfig" 
+                            results="vm.ncLetterListGridData" 
+                            stategenericname="vm.ncLetterListGenericName" 
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncLetterListGridContainer]" 
+                            securitygroups= "vm.securityGroups" 
+                            savestate="vm.saveGridConfigOkClick" 
+                            deletestate="vm.onGridConfigDeleteClick" 
+                            gridcanedit= "false" 
+                            lang="vm.vari[0]" 
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="slimAttachmentBar">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <label>{{vm.vari[0].CA_DESC}}</label>
+                                    <span ng-click="vm.openZoomMemoForm(vm.ncDiscDesc)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
+                                    <div ng-model="vm.ncDiscDesc" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
+                                    <attachmentbar class="dropup" settings="vm.ncDiscDescAttachmentSettings"></attachmentbar>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label>{{vm.vari[0].DISPOSITION_INSTRUCTIONS}}</label>
+                                    <span ng-click="vm.openZoomMemoForm(vm.ncDispInst)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
+                                    <div ng-model="vm.ncDispInst" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
+                                    <attachmentbar class="dropup" settings="vm.ncDispInstAttachmentSettings"></attachmentbar>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLOSE}}" data-dismiss="modal">{{vm.vari[0].CLOSE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal3" id="zoomMemoForNcLetterModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="width: 60%">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div ng-model="vm.refToMemoText" dx-html-editor="vm.getNcLetterModalEditorConfig()"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

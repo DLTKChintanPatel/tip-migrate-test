@@ -8,16 +8,16 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border">{{vm.vari[0].CONDITIONAL_FORMATTING_ALLOWANCES}}</legend>
                     <div style="display:flex; justify-content: space-evenly;">
-                        <label><input type="radio" ng-model="vm.tcmPwadmin.conditionalFormattingAllowance" ng-value="0" />{{vm.vari[0].DISABLED }}</label>
-                        <label><input type="radio" ng-model="vm.tcmPwadmin.conditionalFormattingAllowance" ng-value="1" />{{vm.vari[0].USER }}</label>
-                        <label><input type="radio" ng-model="vm.tcmPwadmin.conditionalFormattingAllowance" ng-value="2" />{{vm.vari[0].DEPARTMENT }}</label>
-                        <label><input type="radio" ng-model="vm.tcmPwadmin.conditionalFormattingAllowance" ng-value="3" />{{vm.vari[0].NO_RESTRICTION }}</label>
+                        <label><input type="radio" ng-disabled="vm.viewOnlyUser" ng-model="vm.tcmPwadmin.conditionalFormattingAllowance" ng-value="0" />{{vm.vari[0].DISABLED }}</label>
+                        <label><input type="radio" ng-disabled="vm.viewOnlyUser" ng-model="vm.tcmPwadmin.conditionalFormattingAllowance" ng-value="1" />{{vm.vari[0].USER }}</label>
+                        <label><input type="radio" ng-disabled="vm.viewOnlyUser" ng-model="vm.tcmPwadmin.conditionalFormattingAllowance" ng-value="2" />{{vm.vari[0].DEPARTMENT }}</label>
+                        <label><input type="radio" ng-disabled="vm.viewOnlyUser" ng-model="vm.tcmPwadmin.conditionalFormattingAllowance" ng-value="3" />{{vm.vari[0].NO_RESTRICTION }}</label>
                     </div>
                 </fieldset>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>
-                            <div dx-check-box="{value: true, text: vm.vari[0].LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY}"
+                            <div dx-check-box="{value: true, text: vm.vari[0].LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY, bindingOptions: {disabled: 'vm.viewOnlyUser'}}"
                                 class="dx-check-box-font-fix" ng-model="vm.tcmPwadmin.limitChangeInventoryStatusOnly"></div>
                         </label>
                     </div>
@@ -25,7 +25,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>
-                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_USER_TO_PERFORM_INVENTORY_REQUALIFICATION}"
+                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_USER_TO_PERFORM_INVENTORY_REQUALIFICATION, bindingOptions: {disabled: 'vm.viewOnlyUser'}}"
                                 class="dx-check-box-font-fix" ng-model="vm.tcmPwadmin.allowInventoryRequalification"></div>
                         </label>
                     </div>
@@ -33,7 +33,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>
-                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_USER_TO_CHECK_OUT_PRE_RELEASE_MATERIAL}"
+                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_USER_TO_CHECK_OUT_PRE_RELEASE_MATERIAL, bindingOptions: {disabled: 'vm.viewOnlyUser'}}"
                                 class="dx-check-box-font-fix" ng-model="vm.tcmPwadmin.allowPreReleaseCheckOut"></div>
                         </label>
                     </div>
@@ -41,7 +41,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>
-                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_USER_TO_SPLIT_INVENTORY_ITEMS}"
+                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_USER_TO_SPLIT_INVENTORY_ITEMS, bindingOptions: {disabled: 'vm.viewOnlyUser'}}"
                                 class="dx-check-box-font-fix" ng-model="vm.tcmPwadmin.allowInventoryItemSplit"></div>
                         </label>
                     </div>
@@ -49,7 +49,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>
-                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK}"
+                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK, bindingOptions: {disabled: 'vm.viewOnlyUser'}}"
                                 class="dx-check-box-font-fix" ng-model="vm.tcmPwadmin.allowTransAllocLabWork"></div>
                         </label>
                     </div>
@@ -57,7 +57,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>
-                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_ENTRY_OF_SHELF_LIFE_EXPIRATION_DATE}"
+                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_ENTRY_OF_SHELF_LIFE_EXPIRATION_DATE, bindingOptions: {disabled: 'vm.viewOnlyUser'}}"
                                 class="dx-check-box-font-fix" ng-model="vm.tcmPwadmin.allowEntryShelflifeExpdate"></div>
                         </label>
                     </div>
@@ -65,7 +65,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>
-                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_ENTRY_OF_REMAINING_ROOM_MINUTES}"
+                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_ENTRY_OF_REMAINING_ROOM_MINUTES, bindingOptions: {disabled: 'vm.viewOnlyUser'}}"
                                 class="dx-check-box-font-fix" ng-model="vm.tcmPwadmin.allowEntryRemRoomMins"></div>
                         </label>
                     </div>
@@ -80,7 +80,7 @@
                 </div>
             </div>
             <div class="modal-footer text-center">
-                <button id="okButton" type="button" class="btn btn-primary" ng-click="vm.performUpdate()"
+                <button id="okButton" type="button" class="btn btn-primary" ng-disabled="vm.viewOnlyUser" ng-click="vm.performUpdate()"
                     ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK }}</button>
                 <button type="button" class="btn btn-default" data-dismiss="modal"
                     ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
