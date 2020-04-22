@@ -1,4 +1,4 @@
-// LINT_TAG B5255722BB945B85E577F7B28EB519620D978970938531EF2530EB6A5638E03B
+// LINT_TAG ACBBF37414089F24A06BE3C58296266FEAE3838CFEF753E6B635BEE285F3431
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -151,10 +151,10 @@ class GaApprovalsController extends ComponentController {
         this.dateCompleted = null;
         this.whoCompleted = null;
         if (this.parentObject && this.parentObject.planApprovalStatus && this.parentObject.planApprovalStatus != "NEW") {
-            if (this.parentObject.dateModifiedRouting) {
+            if (this.parentObject.dateModifiedRouting && !this.fromMdWorkOrder) {
                 this.dateCompleted = new Date(this.parentObject.dateModifiedRouting);
             }
-            if (this.parentObject.whoModifiedRouting) {
+            if (this.parentObject.whoModifiedRouting && !this.fromMdWorkOrder) {
                 this.whoCompleted = this.parentObject.whoModifiedRouting;
             }
         }
@@ -305,10 +305,10 @@ class GaApprovalsController extends ComponentController {
             this.parentVm.refreshParentData();
         }
         if (data.gWorkOrderResponse) {
-            if (data.gWorkOrderResponse.dateModifiedRouting) {
+            if (data.gWorkOrderResponse.dateModifiedRouting && !this.fromMdWorkOrder) {
                 this.dateCompleted = new Date(data.gWorkOrderResponse.dateModifiedRouting);
             }
-            if (data.gWorkOrderResponse.whoModifiedRouting) {
+            if (data.gWorkOrderResponse.whoModifiedRouting && !this.fromMdWorkOrder) {
                 this.whoCompleted = data.gWorkOrderResponse.whoModifiedRouting;
             }
         }
