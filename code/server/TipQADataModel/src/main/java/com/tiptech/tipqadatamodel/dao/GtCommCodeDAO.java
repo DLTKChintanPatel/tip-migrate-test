@@ -1,4 +1,4 @@
-// LINT_TAG E277C1B36860BA4035AE37F2C55C7B675535696E19E79D0813BF5D25B7552172
+// LINT_TAG DF18E4C432D07DB230A863CD15B72A11F057F6D2CA18855C0DC506F651F89E81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -74,7 +75,7 @@ public class GtCommCodeDAO {
         }
         // RStaus & priority   
         //  cr.add(Restrictions.eq("RStatus", req.getRStatus()));       
-
+        cr.addOrder(Order.asc("commRefNum"));
         List<GtCommCode> list = cr.list();
         return list;
 

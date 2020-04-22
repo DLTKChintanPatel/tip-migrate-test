@@ -1,4 +1,4 @@
-// LINT_TAG 4A75BD3BE96D1AA55F346E00FD2A5A1E2FB5D2E615A93AF758A1743E62BB532C
+// LINT_TAG EE18BDB82B1B48204214677FE274ECE26600FAB1BD68F1BA3038BCE07F4D5B3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,6 +128,9 @@ public class RiCommCritDAO {
             
             /** Build Predicate List Ends */
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            criteria.orderBy(
+                builder.asc(root.get("critCode"))
+            );
             responseList = session.createQuery(criteria).getResultList();
         } catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);

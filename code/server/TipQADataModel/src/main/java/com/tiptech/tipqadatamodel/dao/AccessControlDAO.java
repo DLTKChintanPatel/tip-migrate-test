@@ -1,4 +1,4 @@
-// LINT_TAG B850855DF3DBD605D660AC5A6B5624C1F934592AC796D1F3689DB01C21323317
+// LINT_TAG 9F6A3C9B5C1B5245646FCEA8DCFC6F6FAC18046F9CF41DE9C437EDC4B80E8585
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1128,7 +1128,7 @@ public class AccessControlDAO extends BaseDAO {
         if(!isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
-
+        cr.addOrder(Order.asc("personnelTitle"));
         List<AcPersonnelTitle> acPersonnelTitle = cr.list();
         return acPersonnelTitle;
     }
@@ -1175,7 +1175,7 @@ public class AccessControlDAO extends BaseDAO {
         if(!isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
-
+        cr.addOrder(Order.asc("workShift"));
         List<TmWorkShift> tmWorkShifts = cr.list();
         return tmWorkShifts;
     }
@@ -1213,7 +1213,7 @@ public class AccessControlDAO extends BaseDAO {
         if(!isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
-
+        cr.addOrder(Order.asc("exportClassification"));
         List<AcExportClassification> exportClassifications = cr.list();
         return exportClassifications;
     }

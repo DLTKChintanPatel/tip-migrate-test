@@ -1,4 +1,4 @@
-// LINT_TAG D7A92578E6C13362CE28CA2F2517AF8C527F4C7B95458B303DF2E4F8B793BD65
+// LINT_TAG 3114B547D088F531AA86C00BCDEE219A86427CFDB4FC051CE425CD4FC8D2CA03
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
@@ -40,7 +40,8 @@ public class BinLocationDAO {
         }
         if ( StringUtils.isNotEmpty(binLocDesc)) {
             sql.append(" AND BIN_LOCATION_CODE_DESC LIKE :binDesc \n");
-        } 
+        }
+        sql.append(" ORDER BY BIN_LOCATION_CODE ASC \n");
         
         logger.debug(sql.toString());
         

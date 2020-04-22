@@ -1,4 +1,4 @@
-// LINT_TAG ADAB521F61FCD8AFA91D15D142CCFD8D7848FCF682ADE70B1A8CDF4BAFF7D05
+// LINT_TAG 3D570A864CF82F366F66732EC7D4B029815ABDE2FE2F9F4213ABDF6469F85812
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -92,6 +93,7 @@ public class FactoryDAO {
             }
         } 
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("factoryCode"));
         List<GFactoryCode> factoryCodes = cr.list();
         return factoryCodes;     
     }

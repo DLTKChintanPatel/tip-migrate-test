@@ -1,4 +1,4 @@
-// LINT_TAG 9CA87F3BE84277F98931B01322B6025AC4298B8EEDC2CE6A3292FD13A8E841CF
+// LINT_TAG D072A35EA9DD0DA8690F0CAB94CAE1D2A3A342D4F009F9A4AF4AD20FC06E5149
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -102,7 +103,7 @@ public class ProgramDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
             cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
         }
-        
+        cr.addOrder(Order.asc("programCode"));
         List<GProgramCode> programCodes = cr.list();
         
         return programCodes;

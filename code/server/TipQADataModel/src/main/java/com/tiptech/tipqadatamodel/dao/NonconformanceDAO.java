@@ -1,4 +1,4 @@
-// LINT_TAG D60B0F00316233EEB005B7E8F5641979DBFAC70EA08D55B02070F5D9B99DE49A
+// LINT_TAG 1D83177DF99B57D6F0E8A11EC2CE4E5D8A78AE6C65F3D004CB4524438652F03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2582,6 +2582,7 @@ public class NonconformanceDAO extends BaseDAO {
         if(!isNull(customer) && !customer.isEmpty()) {
             sql.append("AND NONCONFORM.CUSTOMER_NUMBER = :customer \n");
         }
+        sql.append("ORDER BY NONCONFORM.NCNUMBER ASC \n");
         
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnits);
@@ -3208,7 +3209,7 @@ public class NonconformanceDAO extends BaseDAO {
                 cr.add(Restrictions.eq("skillLevel", req.getSkillLevel()));
             }
         }
-
+        cr.addOrder(Order.asc("taskCode"));
         List<NcTaskCode> taskCodes = cr.list();
 
         return taskCodes;

@@ -1,4 +1,4 @@
-// LINT_TAG B62E69ADB1450540CC96C985863A47926506AB5B81861EB3F7D9C79E33D8092D
+// LINT_TAG 51A883F5F9EA3D0C0DF897A31351E17DE12DB8C0E5BA5067271C51550DE19436
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -242,6 +242,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     
     public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String rStatus, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList();
+        List<OrderCondition> orderConditions= new ArrayList<>();
         if(planNumber != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         }
@@ -282,8 +283,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
 
         }
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        
-        return queryList(GManufacturingPlan.class, conditions);
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "partNumber"));
+        return queryList(GManufacturingPlan.class, conditions, orderConditions);
     }
     
      private void addManufacturingPlanDTOSelectString(StringBuilder sql) {

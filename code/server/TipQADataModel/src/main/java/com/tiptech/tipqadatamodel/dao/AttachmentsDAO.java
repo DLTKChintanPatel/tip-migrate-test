@@ -1,4 +1,4 @@
-// LINT_TAG 80D27CBB4B34B77C6BE0F0D326C7E632B5253F3CC1EE10C02A1A96095965C221
+// LINT_TAG 78819C0732824F899043205AF7267A141B6E52A05D4E5C9F47673DD8C706793C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -444,7 +444,8 @@ public class AttachmentsDAO extends BaseDAO {
             sql.append("         AND  BUSINESS_UNIT = d.BUSINESS_UNIT) ");
             sql.append("       AND DD.DM_DOCUMENT_PK = DCL.DM_DOCUMENT_PK) ");
         }
-            
+        sql.append(" ORDER BY d.DMSN ASC \n");
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);

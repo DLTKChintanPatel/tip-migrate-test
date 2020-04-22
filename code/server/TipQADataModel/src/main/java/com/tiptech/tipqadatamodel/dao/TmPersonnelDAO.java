@@ -1,4 +1,4 @@
-// LINT_TAG 73B4D5B62152526012A3D240F353AC64EBE057BD0FE409259B0AEBAF7DE06F40
+// LINT_TAG 30A10B8256F7226BCF546686787608E28F459F562F5DD5DDA2BB4A137BD0644A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -441,6 +441,7 @@ public class TmPersonnelDAO {
                 sb.append(" AND TM_PERSONNEL_BUM.JOB_CODE = :jobCode \n" );
             }
         }
+        sb.append(" ORDER BY TM_PERSONNEL.PERSONNEL_ID ASC \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -613,8 +614,8 @@ public class TmPersonnelDAO {
                     "                OR (G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES < :futureDate))) \n");
         
        
-        
-        
+        sb.append("ORDER BY TM_PERSONNEL.PERSONNEL_ID ASC \n");
+
         Date currentDate = dateUtils.getCurrentDBDate();
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());

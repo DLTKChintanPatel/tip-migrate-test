@@ -1,4 +1,4 @@
-// LINT_TAG F1EF1A14FCF18FE58B30730E4C6F1E97919BAF7CCB3AC10E39549EA50CE2DD72
+// LINT_TAG F31812C99D485E393A224C04BEBB32A352A2DC8D4913F65B3081E02C2407D1A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -54,7 +55,7 @@ public class GtFedSupplyClassDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(req.getStatus())) {
             cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
-        
+        cr.addOrder(Order.asc("fedSupplyClass"));
         List<GtFedSupplyClass> list = cr.list();
         return list;
 

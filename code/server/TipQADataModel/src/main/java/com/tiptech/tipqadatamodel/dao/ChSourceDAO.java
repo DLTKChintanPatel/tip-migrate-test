@@ -1,4 +1,4 @@
-// LINT_TAG 36EA54489F278DB15B57FF374FD69D80804C1B144CC8D2FF3AB9B6AD3B8D8BFF
+// LINT_TAG C0BDE50D3246E440B7A742C3CD0526E6641AB553E6893B45D90B62820E2D9F4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,6 +121,7 @@ public class ChSourceDAO extends BaseDAO{
         }
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("sourceCode")));
         List<ChSource> chSourceList = session.createQuery(criteria).getResultList();
         return chSourceList;
     }

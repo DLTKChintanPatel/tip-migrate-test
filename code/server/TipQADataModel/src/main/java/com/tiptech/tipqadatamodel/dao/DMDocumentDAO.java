@@ -1,4 +1,4 @@
-// LINT_TAG DFC8D1E27293694098AB9FD1C4C63F7075AF68AE51CDE360648C70C513DB0574
+// LINT_TAG 52A3968B5FEC635266539AA6C14055E6FB39C5420C980632BF6FB729D8FB466A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1709,7 +1709,7 @@ public class DMDocumentDAO extends BaseDAO {
             }
         }
         sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN (SELECT DISTINCT DM_TYPE_CODE FROM DM_TYPE_HIST WHERE BUSINESS_UNIT in (:businessUnitListWithMBU)) ");
-
+        sql.append(" ORDER BY DM_DOCUMENT.DMSN ASC \n");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
@@ -1826,6 +1826,7 @@ public class DMDocumentDAO extends BaseDAO {
         }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("dmTypeCode")));
         List<DmType> dmTypeList = session.createQuery(criteria).getResultList();
         return dmTypeList;
     }

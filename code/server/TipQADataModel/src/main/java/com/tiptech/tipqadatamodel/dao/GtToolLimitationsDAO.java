@@ -1,4 +1,4 @@
-// LINT_TAG 6B6581743866E6CA55519A9F57573E388A02A187F4E8FCE0A2420FCC3A858088
+// LINT_TAG 340A31A6465CA044C233374D394AF25279AD44C2AD001A258B6B8FC6A147AD02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -53,7 +54,7 @@ public class GtToolLimitationsDAO extends BaseDAO {
          if(!StringHelper.isNullorEmpty(req.getStatus())) {
             cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }//cr.add(Restrictions.eq("RStatus", "A"));
-        
+        cr.addOrder(Order.asc("toolLimitationCode"));
         List<GtToolLimitations> list = cr.list();
         return list;
 

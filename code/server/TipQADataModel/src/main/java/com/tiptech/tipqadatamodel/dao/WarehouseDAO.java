@@ -1,4 +1,4 @@
-// LINT_TAG 56472D25D0E96F6190405D99D0783439207D70593BBF10D9F93413CF9B69E4BD
+// LINT_TAG BEB11F34E01806C1B64E0D063A9B2AF6A6E107AE642C9C9777224A6C74C6D9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -71,6 +72,7 @@ public class WarehouseDAO {
         if(!StringHelper.isNullorEmpty(autoCompleteReceiver)){         
             cr.add(Restrictions.eq("autoCompleteReceiver", autoCompleteReceiver));
         }
+        cr.addOrder(Order.asc("warehouse"));
         List<GWarehouse> warehouseList = cr.list();
         return warehouseList;
     }

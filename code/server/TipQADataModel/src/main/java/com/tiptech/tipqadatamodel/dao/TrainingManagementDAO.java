@@ -1,4 +1,4 @@
-// LINT_TAG B48BC8E66B0862BE3DCEBAA9248E5A732026F2DAE27DC5E7AF89FEA9EDC0E734
+// LINT_TAG FCB1D6DA0F33A48D23C400D58515244CF42041A0772DB19E11680A93436B900E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -703,6 +703,7 @@ public class TrainingManagementDAO extends BaseDAO {
         }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("jobCode")));
         List<TmJobCode> jobList = session.createQuery(criteria).getResultList();
         return jobList;
     }
