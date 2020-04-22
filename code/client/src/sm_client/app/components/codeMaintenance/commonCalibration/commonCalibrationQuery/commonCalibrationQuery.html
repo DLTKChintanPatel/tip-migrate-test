@@ -55,46 +55,46 @@
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].CRITERIA_APPLIES_TO}}"
                                 title="{{vm.vari[0].CRITERIA_APPLIES_TO}}">{{vm.vari[0].CRITERIA_APPLIES_TO}}</legend>
-                            <label>{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_Preventive_Maintenance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
                             <div class="row">
                                 <div class="col-sm-6 form-group has-feedback" >
                                     <div id="appliesToPmNewArticle" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                        ng-model="vm.commoncalibrationdomain.query.appliesToPmNewArticle"></div><label>
+                                        ng-model="vm.commoncalibrationdomain.query.appliesToPmNewArticle"></div><label ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_Preventive_Maintenance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                         {{vm.vari[0].NEW_ARTICLE}}</label>
                                 </div>
                                 <div class="col-sm-6 form-group has-feedback" >
                                     <div id="appliesToPmQuarterly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                        ng-model="vm.commoncalibrationdomain.query.appliesToPmQuarterly"></div><label>
+                                        ng-model="vm.commoncalibrationdomain.query.appliesToPmQuarterly"></div><label ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_Preventive_Maintenance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                         {{vm.vari[0].QUARTERLY}}</label>
                                 </div>
                                 <div class="col-sm-6 form-group has-feedback" >
                                         <div id="appliesToPmUses" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                            ng-model="vm.commoncalibrationdomain.query.appliesToPmUses"></div><label>
+                                            ng-model="vm.commoncalibrationdomain.query.appliesToPmUses"></div><label ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_Preventive_Maintenance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                             {{vm.vari[0].USES}}</label>
                                     </div>
                                     <div class="col-sm-6 form-group has-feedback" >
                                         <div id="appliesToPmWeekly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                            ng-model="vm.commoncalibrationdomain.query.appliesToPmWeekly"></div><label>
+                                            ng-model="vm.commoncalibrationdomain.query.appliesToPmWeekly"></div><label ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_Preventive_Maintenance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                             {{vm.vari[0].WEEKLY}}</label>
                                     </div>
                                     <div class="col-sm-6 form-group has-feedback" >
                                             <div id="appliesToPmSemiAnnual" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                                ng-model="vm.commoncalibrationdomain.query.appliesToPmSemiAnnual"></div><label>
+                                                ng-model="vm.commoncalibrationdomain.query.appliesToPmSemiAnnual"></div><label ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_Preventive_Maintenance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                                 {{vm.vari[0].SEMI_ANNUAL}}</label>
                                         </div>
                                         <div class="col-sm-6 form-group has-feedback" >
                                             <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                                ng-model="vm.commoncalibrationdomain.query.appliesToPmIntervals"></div><label>
+                                                ng-model="vm.commoncalibrationdomain.query.appliesToPmIntervals"></div><label ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_Preventive_Maintenance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                                 {{vm.vari[0].INTERVALS}}</label>
                                         </div>
                                         <div class="col-sm-6 form-group has-feedback" >
                                                 <div id="appliesToPmMonthly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                                    ng-model="vm.commoncalibrationdomain.query.appliesToPmMonthly"></div><label>
+                                                    ng-model="vm.commoncalibrationdomain.query.appliesToPmMonthly"></div><label ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_Preventive_Maintenance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                                     {{vm.vari[0].MONTHLY}}</label>
                                             </div>
                                             <div class="col-sm-6 form-group has-feedback" >
                                                 <div id="appliesToPmAnnual" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                                    ng-model="vm.commoncalibrationdomain.query.appliesToPmAnnual"></div><label>
+                                                    ng-model="vm.commoncalibrationdomain.query.appliesToPmAnnual"></div><label ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_Preventive_Maintenance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                                     {{vm.vari[0].ANNUAL}}</label>
                                             </div>
                             </div>
