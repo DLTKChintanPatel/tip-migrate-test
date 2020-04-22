@@ -70,7 +70,7 @@
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Defect_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_LOCATION}}</label>
                 <div class="input-group add-on" style="width: 100%;">
                     <input type="text" ng-model="vm.critRecord.defectLocation" ng-disabled="vm.isScreenReadOnly" class="form-control input" ng-change="vm.dataChanged()"  name="none" autocomplete="off"/>
-                    <span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <span ng-click="vm.openDefectLocationFindForm()" ng-if="!vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
