@@ -1,6 +1,7 @@
-// LINT_TAG C709538F1CD2D0074E021AC6360080922BF382953CB1154AA09B26B37EAEE778
+// LINT_TAG 2258DA10AE67E3E3D0BE71235A6BE02DC143032EA14660566BBD24B5801B281E
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
 
 function getColumnIndex ( columns, dataIndex ) {
@@ -469,6 +470,22 @@ class GridController {
                 var scrollable = e.component.getView('rowsView')._scrollable;
                 var selectedRowElements = e.component.element().find('tr.dx-selection');
                 scrollable.scrollToElement(selectedRowElements);
+            },
+            "onExporting": (e) => {
+                console.info( 'onExporting super' );
+                let gridData = lodash.get(e, 'component._options.dataSource', []);
+
+                for ( let idx = 0; idx < gridData.length; idx++) {
+                    let columnList = Object.keys(gridData[idx]);
+
+                    for (let i = 0; i < columnList.length; i++) {
+                    //Removing null character from string data only
+                        if (typeof gridData[idx][columnList[i]] === "string") {
+                            gridData[idx][columnList[i]] = gridData[idx][columnList[i]].toString().replace('\0', "");
+                        }
+                    }
+                }
+                e.component._options.dataSource = gridData;
             }
         };
         DevExpress.ui.dxTreeView.defaultOptions( {
