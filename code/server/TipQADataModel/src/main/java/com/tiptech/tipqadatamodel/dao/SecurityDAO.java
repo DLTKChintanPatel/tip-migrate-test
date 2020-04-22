@@ -1,10 +1,11 @@
-// LINT_TAG CBC4F94672E67EB3333430B5B728C96F5681EAFA9B714953579403A0078205E
+// LINT_TAG F1F9B6D60AEA4852BB4FC0F72BD3344798E24AC9F86E37F161851CC2B75D3433
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AcItemMasterUIConfig;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
@@ -46,6 +47,7 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -62,6 +64,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "SecurityDAO")
 @Transactional
@@ -1381,5 +1385,49 @@ public class SecurityDAO extends BaseDAO {
         }
         
         return result;
+    }
+
+    public AcItemMasterUIConfig getItemMasterUiConfig(String securityGroup) {
+        Session session = sessionFactory.getCurrentSession();
+        return getItemMasterUiConfig(session, securityGroup);
+    }
+
+    public AcItemMasterUIConfig getItemMasterUiConfig(Session session, String securityGroup) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcItemMasterUIConfig> criteria = builder.createQuery(AcItemMasterUIConfig.class);
+        Root<AcItemMasterUIConfig> root = criteria.from(AcItemMasterUIConfig.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.desc(root.get("uiConfigRev")));
+        Query<AcItemMasterUIConfig> query = session.createQuery(criteria);
+        query.setFirstResult(0);
+        query.setMaxResults(1);
+        List<AcItemMasterUIConfig> items = query.getResultList();
+        if(!items.isEmpty()) {
+            return items.get(0);
+        } else {
+            return null;
+        }
+    }
+
+    public void updateItemMasterUiConfig(String securityGroup, AcItemMasterUIConfig item) {
+        Session session = sessionFactory.getCurrentSession();
+        updateItemMasterUiConfig(session, securityGroup, item);
+    }
+
+    public void updateItemMasterUiConfig(Session session, String securityGroup, AcItemMasterUIConfig item) {
+        AcItemMasterUIConfig oldItem = getItemMasterUiConfig(session, securityGroup);
+        if(!isNull(oldItem)) {
+            if (item.getUiConfigRev() < oldItem.getUiConfigRev()) {
+                item.setUiConfigRev(oldItem.getUiConfigRev() + 1);
+            }
+        } else {
+            if (item.getUiConfigRev() < 1) {
+                item.setUiConfigRev(1);
+            }
+        };
+        session.saveOrUpdate(item);
     }
 }

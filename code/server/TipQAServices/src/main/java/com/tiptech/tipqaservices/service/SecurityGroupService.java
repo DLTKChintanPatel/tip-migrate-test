@@ -1,4 +1,4 @@
-// LINT_TAG 3F93AB3ABADE6C11D3A35C1691635853A1AC7775B70E969D741202CFB5241C8B
+// LINT_TAG 6A75CB28E55C0B8DDBB09F17B37CD1E3320739AEBA21CF98505FC76336D2F30D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,6 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SprTypeDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroupExt;
@@ -54,6 +53,9 @@ import com.tiptech.tipqadatamodel.domain.SprType;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelSaveRequestDTO;
@@ -75,13 +77,14 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateItemMasterUiConfigRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetActiveTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ObjectListResponseDTO;
-import com.tiptech.tipqaservices.dto.SecGrpToApprDTO;
 import com.tiptech.tipqaservices.dto.SecGrpRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToApprDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToGtTypeRelResponseDTO;
@@ -92,17 +95,19 @@ import com.tiptech.tipqaservices.dto.SecGrpToNcTypeRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveResponseDTO;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import static java.util.Objects.isNull;
-import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "SecurityGroupService")
 @Scope("singleton")
@@ -152,6 +157,18 @@ public class SecurityGroupService {
     @Autowired
     private UserInfo userInfo;
     
+    public GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(GetItemMasterUiConfigRequestDTO req) {
+        GetItemMasterUiConfigResponseDTO response = new GetItemMasterUiConfigResponseDTO();
+        response.setItemMasterUiConfig(securityDao.getItemMasterUiConfig(req.getSecurityGroup()));
+        return response;
+    }
+
+    public BaseDTO updateItemMasterUiConfig(UpdateItemMasterUiConfigRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        securityDao.updateItemMasterUiConfig(userInfo.getPrimarySecurityGroup(), req.getItemMasterUiConfig());
+        return response;
+    }
+
     public SecurityGroupQueryResponseDTO getSecurityGroupQueryResult(SecurityGroupFindFormRequestDTO request) {
         SecurityGroupQueryResponseDTO response = new SecurityGroupQueryResponseDTO();
         List<AcSecurityGroupDTO> securityGroups = securityDao.getSecurityGroups(request);

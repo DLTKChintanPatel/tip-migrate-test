@@ -1,4 +1,4 @@
-// LINT_TAG C845573BB38398CAA8228661A4B8B1C1DF1E03A1CE7DBEA827FC1E5DE04E5FE8
+// LINT_TAG 807A1263C9ACA88236DCF8E5A83193CBF2C294DF89B6EEB03008D8385BBB451B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,9 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelResponseDTO;
@@ -22,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateItemMasterUiConfigRequestDTO;
 import com.tiptech.tipqaservices.dto.GetActiveTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ObjectListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecGrpRelListRequestDTO;
@@ -51,7 +55,37 @@ public class SecurityGroupController {
     
     @Autowired
     private SecurityGroupService securityGroupService;
-    
+
+    @RequestMapping( value = "securityGroup/getItemMasterUiConfig", method = RequestMethod.PUT )
+    public @ResponseBody GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(@RequestBody GetItemMasterUiConfigRequestDTO req){
+        GetItemMasterUiConfigResponseDTO response = new GetItemMasterUiConfigResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getItemMasterUiConfig( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new GetItemMasterUiConfigResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+
+    @RequestMapping( value = "securityGroup/updateItemMasterUiConfig", method = RequestMethod.PUT )
+    public @ResponseBody BaseDTO updateItemMasterUiConfig(@RequestBody UpdateItemMasterUiConfigRequestDTO req){
+        BaseDTO response = new BaseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.updateItemMasterUiConfig( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new BaseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+
     @RequestMapping( value = "securityGroup/query", method = RequestMethod.PUT )
     public @ResponseBody SecurityGroupQueryResponseDTO getSecurityGroupListQuery(@RequestBody SecurityGroupFindFormRequestDTO req){
         SecurityGroupQueryResponseDTO response = new SecurityGroupQueryResponseDTO();
