@@ -15,13 +15,13 @@ class FaiQueryController extends FaiController {
         this.$stateParams = $stateParams;
         $log.info( "FaiQuery Constructor" );
 
-        if ( this.userData.menuAccessMap.SFEfrmIpFirstReceipt827.accessType == 'E' ||
-             this.userData.menuAccessMap.IPfrmIpFirstReceipt121.accessType == 'E' ) {
+        if ( (this.userData.menuAccessMap.SFEfrmIpFirstReceipt827 && this.userData.menuAccessMap.SFEfrmIpFirstReceipt827.accessType == 'E') ||
+             ( this.userData.menuAccessMap.IPfrmIpFirstReceipt121 && this.userData.menuAccessMap.IPfrmIpFirstReceipt121.accessType == 'E')) {
             this.domain.userCanEdit = true;
         } else {
             this.domain.userCanEdit = false;
         }
-        this.domain.userViewOnly = !this.userCanEdit;
+        this.domain.userViewOnly = !this.domain.userCanEdit;
         this.domain.recAreActive = false;
 
         this.loginField = "";
