@@ -144,7 +144,7 @@ class SupplierMasterDomain {
     }
 
     setCurrentSupplier(currentSupplier) {
-        this.currentSupplier = angular.copy(currentSupplier);
+        this.currentSupplier = currentSupplier;
         this.setCurrentSupplierNumber(this.currentSupplier.supplier);
         this.setSupplierBusinessUnit(this.currentSupplier.businessUnit);
     }
