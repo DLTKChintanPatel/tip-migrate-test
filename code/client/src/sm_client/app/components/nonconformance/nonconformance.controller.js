@@ -1,4 +1,4 @@
-// LINT_TAG E85A0908A83AEC6E8DEAD16A22112EEE93E16154E8D176E0108809C68CA65329
+// LINT_TAG 2D20ED02BA88B7F8B37C9D40C7EE34A463E5ABB88E28B8E240040060ABF2A8D0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3889,6 +3889,219 @@ class NonconformanceController extends ComponentController {
 
     getUserCanViewPage ( thisScope, normalTab ) {
         return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
+    }
+
+    openZoomMemoForm(text) {
+        this.refToMemoText = text;
+        angular.element("#zoomMemoForNcLetterModal").modal("show");
+    }
+
+    openNcLetterModal() {
+        this.ncDiscDesc = "";
+        this.ncDispInst = "";
+        this.ncLetterListGridData = {};
+        this.currentSelectedNcLetter = null;
+        this.ncLetterListGridContainer = this.enums.NCLETTER_LIST_CONTAINER;
+        this.ncLetterListGenericName = this.enums.NCLETTER_LIST_GENERIC_NAME;
+        this.ncLetterListGridConfig = this.getNcLetterListGridConfig(this);
+        if (this.domain.ncData) {
+            this.ncLetterListGridData = angular.copy(this.domain.ncData.viewLetterList);
+            this.hideNcLineDFields();
+        }
+        this.initNcLetterAttachmentSettings();
+        angular.element("#selectNcLetterModal").modal("show");
+    }
+
+    hideNcLineDFields() {
+        if (this.domain.getPwadmin().allowViewWdPriorToWcl === "F" && this.domain.ncData.ncStatus !== "WCL" && this.domain.ncData.ncStatus !== "CLS") {
+            this.ncLetterListGridData = this.ncLetterListGridData.map(item => {
+                item.lineNumber = null;
+                item.dispCauseCode = null;
+                item.dispDisposition = null;
+                item.dispLineQty = null;
+                item.costOfQuality = null;
+                return item;
+            });
+        }
+    }
+
+    initNcLetterAttachmentSettings() {
+        this.ncDispInstAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "NC",
+            "canInsertAttachment": false,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.ncDiscDescAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "NC",
+            "canInsertAttachment": false,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+    }
+
+    getNcLetterListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getNcLetterListGridColumns(this.vari[0]);
+        gridConfig.showBorders = true;
+        gridConfig.height = 300;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+            if (self.ncLetterListGridData && self.ncLetterListGridData.length > 0) {
+                e.component.selectRowsByIndexes(0);
+                self.currentSelectedNcLetter = self.ncLetterListGridData[0];
+                self.getAllMemoTextForNcLetter();
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            self.currentSelectedNcLetter = self.ncLetterListGridData[self.ncLetterListGridData.indexOf(e.selectedRowsData[0])];
+        };
+        gridConfig.onRowClick = (e) => {
+            self.currentSelectedNcLetter = e.data;
+            self.getAllMemoTextForNcLetter();
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.ncLetterListGridContainer, self.ncLetterListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.ncLetterListGridContainer, self.ncLetterListGenericName, self.gridConfigList, self.vari[0]);
+        };
+        return gridConfig;
+    }
+
+    getAllMemoTextForNcLetter() {
+        if (this.currentSelectedNcLetter) {
+            this.ncDispInstAttachmentSettings.attachmentGrp = this.currentSelectedNcLetter.dispAttachmentGrp;
+            this.ncDiscDescAttachmentSettings.attachmentGrp = this.currentSelectedNcLetter.discAttachmentGrp;
+            this.ncDiscDesc = this.ncGetMemoText(this.currentSelectedNcLetter.nclineMtsn, "ncDiscDesc");
+            this.ncDispInst = this.ncGetMemoText(this.currentSelectedNcLetter.dispMtsn, "ncDispInst");
+        }
+    }
+
+    ncGetMemoText(id, key) {
+        let params = {
+            "moduleType":   "NC",
+            "rStatus":      "A",
+            "mtsn":         id,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getMemoText(params).then(data => {
+            if (data.data.message) {
+                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this[key] = data.data.text;
+            }
+        });
+    }
+
+    getNcLetterModalEditorConfig() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.readOnly = true;
+        editorConfig.height = 400;
+        return editorConfig;
+    }
+
+    getNcLetterListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption":   lang.LETTER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption":   lang.LINE_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'discLineQty',
+                "caption":   lang.DISC_LINE_QTY,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'discCauseCode',
+                "caption":   lang.DISC_CAUSE_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'discDisposition',
+                "caption":   lang.DISC_DISPOSITION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectCode',
+                "caption":   lang.DISC_DEFECT_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectQty',
+                "caption":   lang.DISC_DEFECT_QTY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectLocation',
+                "caption":   lang.DISC_DEFECT_LOCATION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'complaintCode',
+                "caption":   lang.DISC_COMPLAINT_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption":   lang.DISC_PROCESS_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'corrCode',
+                "caption":   lang.CACO_CORR_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caCode',
+                "caption":   lang.CACO_CA_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dispCauseCode',
+                "caption":   lang.DISP_CAUSE_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dispDisposition',
+                "caption":   lang.DISP_DISPOSITION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dispLineQty',
+                "caption":   lang.DISP_LINE_QTY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'costOfQuality',
+                "caption":   lang.DISP_COST_OF_QUALITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'physicalQty',
+                "caption":   lang.WCLS_PHYSICAL_QTY,
+            }
+        ];
+        return columns;
     }
 }
 

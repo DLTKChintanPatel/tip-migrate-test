@@ -1,4 +1,4 @@
-// LINT_TAG D698364D2295AC809D9DD120A120C59BE475EA5B880C04BE92C9DB4A807D08DB
+// LINT_TAG 783B1395959FC83DD86AC4C1F0CF98378F4F88F60B553FA4C5D29DD90878C37E
 'use strict';
 
 class Enums {
@@ -1173,7 +1173,8 @@ class Enums {
         this.FIND_CRITERIA_CLASS_LIST_GENERIC_NAME = 'findCriteriaClassListGenericName';
 
         this.SELECT_CLOSURE_NCLETTER_CONTAINER = 'selectClosureNcLetterContainer';
-        this.SELECT_DISPOSITION_NCLETTER_CONTAINER = 'selectDispositionNcLetterContainer';
+        this.NCLETTER_LIST_CONTAINER = 'ncLetterListGridContainer';
+        this.NCLETTER_LIST_GENERIC_NAME = 'ncLetterListGenericName';
         this.GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer';
         this.GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER = 'gridAgentOverwriteSettingsContainer';
 

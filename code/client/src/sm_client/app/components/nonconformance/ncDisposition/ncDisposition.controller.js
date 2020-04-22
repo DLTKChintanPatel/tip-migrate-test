@@ -1,4 +1,4 @@
-// LINT_TAG 4DE9F5DD5185D788D649E4FDEE4669276FD7A26F6BF71420B26416B2DA3003FF
+// LINT_TAG B5DD3B80902CC1AE87127763DD5468F5DC9182746E992FBF75BCEFBE82D1308
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2899,86 +2899,6 @@ class ncDispositionController extends NonconformanceController {
         } );
         //     }
         // });
-    }
-
-    openNcLetterModal() {
-        this.selectDispositionNcLetterContainer = this.enums.SELECT_DISPOSITION_NCLETTER_CONTAINER;
-        this.selectDispositionNcLetterGridConfig = this.getSelectNcLetterGridConfig();
-        this.ncLetterListGridData = this.ncData.viewLetterList;
-        angular.element( "#selectDispositionNcLetterModal" ).modal( 'show' );
-    }
-
-    getSelectNcLetterGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getSelectDispositionNcLetterGridColumns(this.vari[0]);
-        gridConfig.height = 300;
-        gridConfig.scrolling = {
-            "mode": 'infinte'
-        };
-        gridConfig.showBorders = true;
-
-        return gridConfig;
-    }
-
-    getSelectDispositionNcLetterGridColumns(lang) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'ncLetter',
-                "caption":   lang.LETTER,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lineNumber',
-                "caption":   lang.LINE_NUMBER,
-
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'disposition',
-                "caption":   lang.DESPOSITION_CODE,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'disLongDesc',
-                "caption":   lang.DESCRIPTION,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'predispositionQty',
-                "caption":   lang.PREDISPOSION_QUANTITY,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lineQty',
-                "caption":   lang.DISPOSITION_QUANTITY,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'closureQty',
-                "caption":   lang.CLOSURE_QUANTITY,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'processCode',
-                "caption":   lang.PROCESS_CODE,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'causeCode',
-                "caption":   lang.CAUSE_CODE,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'defectCode',
-                "caption":   lang.DEFECT_CODE,
-            },
-        ];
-        return columns;
-    }
-
-    closeLetterListModal() {
-        angular.element( "#selectDispositionNcLetterModal" ).modal( 'hide' );
     }
 
     allocatedDeallocate () {
