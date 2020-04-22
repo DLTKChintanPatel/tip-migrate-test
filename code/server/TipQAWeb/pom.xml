@@ -229,10 +229,5 @@
             <artifactId>jasperreports-fonts</artifactId>
             <version>4.0.0</version>
         </dependency>
-        <dependency>
-            <groupId>net.sf.jasperreports</groupId>
-            <artifactId>jasperreports-html-component</artifactId>
-            <version>6.5.0</version>
-        </dependency>
     </dependencies>
 </project>
