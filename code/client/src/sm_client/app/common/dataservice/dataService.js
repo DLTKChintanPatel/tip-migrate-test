@@ -1,4 +1,4 @@
-// LINT_TAG B45FA215464CE333BAEE4421E9326651B255C6CD2D5A95D4FB95120B612A87B2
+// LINT_TAG 7DBF4E9540D0D43B29B3D3B3A95A543749F6B5F4599B5AC881FDB4573A8BA31E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8655,6 +8655,14 @@ class DataService {
 
     copyRouteStepsToWorkOrder(params) {
         return this.doPut('gd/copyRouteStepsToWorkOrder', params);
+    }
+
+    getItemMasterUiConfig(params) {
+        return this.doPut('securityGroup/getItemMasterUiConfig', params);
+    }
+
+    updateItemMasterUiConfig(params) {
+        return this.doPut('securityGroup/updateItemMasterUiConfig', params);
     }
 
     static factory($q, $http, restService) {

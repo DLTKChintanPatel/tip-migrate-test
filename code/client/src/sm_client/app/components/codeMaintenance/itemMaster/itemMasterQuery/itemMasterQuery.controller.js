@@ -1,4 +1,4 @@
-// LINT_TAG 68A989BDE2DDE12A178688E935E0ADFC60656DF7CBA0EEE59842C98C8F5B637D
+// LINT_TAG B54A073E885C025089537EA908D614111A6BF789A7BEE293EFC96E87C01F0D44
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -91,7 +91,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.createNewDisable = true;
         this.itemmasterdomain.saveDataDisable = true;
 
-        this.installMock();
+        this.getUiConfig();
         this.loadUILayout();
     }
 
@@ -101,8 +101,8 @@ class ItemMasterQueryController extends ItemMasterController {
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         // this.saveUiConfig().then(success => {
         // if (success) {
-        this.domain.setUiConfig(this.nctypesetupdomain.uiConfig);
-        this.domain.uiConfigObject = this.nctypesetupdomain.uiConfig;
+        this.domain.setUiConfig(this.itemmasteruiconfigdomain.uiConfig);
+        this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
         this.uiConfig = this.domain.ncData.uiConfigObject ? this.domain.ncData.uiConfigObject : this.domain.getUiConfig();
         this.updateRecordsToElementsRelation();
         let uiConfigRev = this.uiConfig.uiConfigRev;
@@ -152,6 +152,21 @@ class ItemMasterQueryController extends ItemMasterController {
         });
         // }
         // });
+    }
+
+    getUiConfig () {
+        if (!this.uiConfig) {
+            let params = {
+                "securityGroup": this.userData.primarySecurityGroup
+            };
+            this.dataService.getItemMasterUiConfig(params).then(result => result.data).then(data => {
+                if (data.itemMasterUiConfig) {
+                    this.uiConfig = data.itemMasterUiConfig;
+                } else {
+                    this.installMock();
+                }
+            });
+        }
     }
 
     installMock() {
