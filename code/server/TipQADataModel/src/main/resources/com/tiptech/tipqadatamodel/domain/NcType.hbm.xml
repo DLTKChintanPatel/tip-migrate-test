@@ -1969,6 +1969,9 @@
         <property name="validateOnSubassyAppliesTo" type="string">
             <column length="1" name="VALIDATE_ON_SUBASSY_APPLIES_TO" not-null="true"/>
         </property>
+        <property name="limitSpecificOperationSteps" type="string">
+            <column length="50" name="LIMIT_SPECIFIC_OPERATION_STEPS" not-null="true"/>
+        </property>
         <one-to-one name="ncTypeExt" cascade="all" />
     </class>
 

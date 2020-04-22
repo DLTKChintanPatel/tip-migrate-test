@@ -71,12 +71,24 @@ public class NcPwadmin  extends DomainBase implements Pwadmin {
      private String allowUserHoldNc;
      private String allowMarkDispInspectComp;
      private String allowViewPurchDetailsBtn;
+     private String limitHoldOperations;
      
     public NcPwadmin() {
         super();
+        this.limitHoldOperations = "F";
     }
 
-    public void update(long ncPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String sprvsrApprReq, String modSpecificMotd, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String allowProcPre, String allowProcWca, String allowProcDis, String allowProcWcl, String alwClearIfRvrs, String allowMultipleNc, String allowMassProcess, String allowMassReverse, String allowMassComments, String allowMassEmail, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowFracasReporting, String allowMaintainPriority, String useTemplates, String allowEditKeyData, String allowConfigUpdate, String alwProcessRptPrint, String alwProcessGridExport, String allowEditTaskPlanReq, String allowRemoveTaskComplete, String allowMarkTaskComplete, String allowMarkInspectComplete, String allowCopyNc, String allowEarlyEditWclComments, String allowTaskPlanSequence, String allowTaskPlanWoSkill, String allowTaskEditOutOfSeq, String allowViewWdPriorToWcl, String allowEditInvestigation, String allowEditDescTaskPlan, String allowEditDescTaskPlanTemp, String allowEarlyEditWcaComments, String allowCompleteBesidesAssign, String allowEditAssignedTo, String allowEditKeyTaskData, String allowSplitNcFromCreate, String allowSplitNcFromDisp, String allowPhysicalAccountProcess, String allowLinkIpToNc, String alwEditWoRevCls, String allowMarkDispActionComp, String allowUserHoldNc, String allowMarkDispInspectComp, String allowViewPurchDetailsBtn) {
+    public void update(long ncPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String sprvsrApprReq, String modSpecificMotd,
+                       String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String allowProcPre, String allowProcWca, String allowProcDis,
+                       String allowProcWcl, String alwClearIfRvrs, String allowMultipleNc, String allowMassProcess, String allowMassReverse, String allowMassComments,
+                       String allowMassEmail, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc,
+                       String allowFracasReporting, String allowMaintainPriority, String useTemplates, String allowEditKeyData, String allowConfigUpdate,
+                       String alwProcessRptPrint, String alwProcessGridExport, String allowEditTaskPlanReq, String allowRemoveTaskComplete, String allowMarkTaskComplete,
+                       String allowMarkInspectComplete, String allowCopyNc, String allowEarlyEditWclComments, String allowTaskPlanSequence, String allowTaskPlanWoSkill,
+                       String allowTaskEditOutOfSeq, String allowViewWdPriorToWcl, String allowEditInvestigation, String allowEditDescTaskPlan, String allowEditDescTaskPlanTemp,
+                       String allowEarlyEditWcaComments, String allowCompleteBesidesAssign, String allowEditAssignedTo, String allowEditKeyTaskData,
+                       String allowSplitNcFromCreate, String allowSplitNcFromDisp, String allowPhysicalAccountProcess, String allowLinkIpToNc, String alwEditWoRevCls,
+                       String allowMarkDispActionComp, String allowUserHoldNc, String allowMarkDispInspectComp, String allowViewPurchDetailsBtn) {
         this.ncPwadminPk = ncPwadminPk;
         this.securityGroup = securityGroup;
         this.apprOverride = apprOverride;
@@ -135,6 +147,7 @@ public class NcPwadmin  extends DomainBase implements Pwadmin {
         this.allowUserHoldNc = allowUserHoldNc;
         this.allowMarkDispInspectComp = allowMarkDispInspectComp;
         this.allowViewPurchDetailsBtn = allowViewPurchDetailsBtn;
+        this.limitHoldOperations = "F";
     }
 
     public long getNcPwadminPk() {
@@ -548,4 +561,11 @@ public class NcPwadmin  extends DomainBase implements Pwadmin {
         this.allowViewPurchDetailsBtn = allowViewPurchDetailsBtn;
     }
 
+    public String getLimitHoldOperations() {
+        return limitHoldOperations;
+    }
+
+    public void setLimitHoldOperations(String limitHoldOperations) {
+        this.limitHoldOperations = limitHoldOperations;
+    }
 }

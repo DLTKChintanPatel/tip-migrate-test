@@ -40,6 +40,7 @@ public class RiPoDistributions extends DomainBase {
     private String locationMrbBin;
     private String locationScrapBin;
     private String locationDitBin;
+    private BigDecimal qtyReturned;
 
     public long getRiPoDistributionsPk() {
         return riPoDistributionsPk;
@@ -311,5 +312,13 @@ public class RiPoDistributions extends DomainBase {
 
     public void setLocationDitBin(String locationDitBin) {
         this.locationDitBin = locationDitBin;
+    }
+
+    public BigDecimal getQtyReturned() {
+        return qtyReturned;
+    }
+
+    public void setQtyReturned(BigDecimal qtyReturned) {
+        this.qtyReturned = qtyReturned;
     }
 }

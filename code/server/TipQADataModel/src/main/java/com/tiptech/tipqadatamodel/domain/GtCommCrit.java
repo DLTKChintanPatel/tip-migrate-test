@@ -56,6 +56,11 @@ public class GtCommCrit  extends DomainBase {
      private String appliesToPmUses;
      private String appliesToPmIntervals;
      private Long minimumDecimalPrecision;
+     private String appliesToPmDays;
+
+      public GtCommCrit() {
+          this.appliesToPmDays = "F";
+      }
 
      public long getGtCommCritPk() {
         return this.gtCommCritPk;
@@ -367,8 +372,13 @@ public class GtCommCrit  extends DomainBase {
         this.minimumDecimalPrecision = minimumDecimalPrecision;
     }
 
-    
-    
+    public String getAppliesToPmDays() {
+        return appliesToPmDays;
+    }
+
+    public void setAppliesToPmDays(String appliesToPmDays) {
+        this.appliesToPmDays = appliesToPmDays;
+    }
 }
 
 
