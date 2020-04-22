@@ -1,4 +1,4 @@
-// LINT_TAG 7C68FC3E00ED6EA32AF3AF567AB5CBE3D84D52AACE939C1C87EDB95620FC120A
+// LINT_TAG 13C608921DE2D485BC0F0E9C9464E77E6F03CFEE8635B246638C52B439E35ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,6 +79,7 @@ public class ProductGroupDAO extends BaseDAO{
             cr.add(Restrictions.eq("RStatus", RStatus));
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("productGroup"));
         List<ChProductGroup> productGroupList = cr.list();
         return productGroupList;
     }
@@ -172,6 +173,7 @@ public class ProductGroupDAO extends BaseDAO{
             }
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("productSubgroup"));
         List<ChProductSubgroup> productSubGroupList = cr.list();
         return productSubGroupList;
     }

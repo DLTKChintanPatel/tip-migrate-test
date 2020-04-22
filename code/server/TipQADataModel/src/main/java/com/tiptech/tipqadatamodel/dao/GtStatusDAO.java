@@ -1,4 +1,4 @@
-// LINT_TAG 10F2548589B81E780FFA03A144907E1CE0CEF50BC521E45C7F5292ED42973E1F
+// LINT_TAG 2F9809238720694763FA9DF0C409E53568E4CABDA78A74B4A4D9DDC440D2A6F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -83,7 +84,7 @@ public class GtStatusDAO extends BaseDAO {
         } else if ("F".equals(req.getPreventToolsFromReport())) {
             cr.add(Restrictions.eq("preventToolsFromReport", "F"));
         }
-        
+        cr.addOrder(Order.asc("gtStatusCode"));
         List<GtStatus> list = cr.list();
         return list;
 
@@ -133,11 +134,13 @@ public class GtStatusDAO extends BaseDAO {
     
     public List<GtStatus> getAssetStatusList(List<String> businessUnitList, String RStatus, List<QueryCondition> query) {
         List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         if(!query.isEmpty() && query.size() > 0){
             conditions.addAll(query);
         }
-        return queryList(GtStatus.class, conditions);
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "gtStatusCode"));
+        return queryList(GtStatus.class, conditions, orderConditions);
     }
 }

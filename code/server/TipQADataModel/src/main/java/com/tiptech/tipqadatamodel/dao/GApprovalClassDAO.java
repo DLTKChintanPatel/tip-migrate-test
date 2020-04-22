@@ -1,4 +1,4 @@
-// LINT_TAG E0B57DE31624FEB5B7A1B7961FA1A4E530BF156DB67B2B0CD16C9C0ACA09CD76
+// LINT_TAG 55134DBDA7B690068A479A2B30947CF13EAB73F11C548A48B6B19A37F419A096
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -63,6 +64,7 @@ public class GApprovalClassDAO extends BaseDAO{
                 cr.add(Restrictions.eq("appDescription", appDescription));
             }
         }
+        cr.addOrder(Order.asc("appClass"));
         return (List<GAppClass>) cr.list();
     }
         

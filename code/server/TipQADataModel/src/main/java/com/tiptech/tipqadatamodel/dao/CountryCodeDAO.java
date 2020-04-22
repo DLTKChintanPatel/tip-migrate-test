@@ -1,4 +1,4 @@
-// LINT_TAG E3B5FAC0D83C9E13F415EC04C01BE8BD34882F9151C9F66B6F9DFD1D7D3490D9
+// LINT_TAG 26D23636850A9535D1C84F56F7942EB1A104A99EDEA912318B9A9E41B3D86B4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -52,6 +53,7 @@ public class CountryCodeDAO {
             }
         }
         ca.add(Restrictions.eq("RStatus", "A"));
+        ca.addOrder(Order.asc("countryCode"));
         List<GCountryCode> resultList = ca.list();
         return resultList;
     }

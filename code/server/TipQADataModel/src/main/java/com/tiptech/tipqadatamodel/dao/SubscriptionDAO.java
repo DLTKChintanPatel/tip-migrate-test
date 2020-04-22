@@ -1,4 +1,4 @@
-// LINT_TAG 335BF82EBD4D4D6705B402BB262B9F0F312758046567F37148742EF875B6E298
+// LINT_TAG 81C0F4CE15CB73DF36DAB848FF1D3C0DDDE2380857287AD67B139815F8482BEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -461,7 +462,7 @@ public class SubscriptionDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
-        
+        cr.addOrder(Order.asc("subscriptionIdent"));
         List<GSubscriptionIdent> response = cr.list();
         return response;
     }

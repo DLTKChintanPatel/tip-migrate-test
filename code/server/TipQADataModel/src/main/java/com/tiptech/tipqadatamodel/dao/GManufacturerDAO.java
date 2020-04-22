@@ -1,4 +1,4 @@
-// LINT_TAG E168732F194CF26C5E528E9021F0BA71921F9FB39B2D3DE8DF30A1081F4FCB59
+// LINT_TAG 69F49DC7FE98F5208DD822584B1DBCD9ACD64EAC35AB613EAE8EE273C2774E1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -114,6 +115,7 @@ public class GManufacturerDAO extends BaseDAO{
                 cr.add(Restrictions.eq("zip", request.getZip()));
             }
         }
+        cr.addOrder(Order.asc("manufacturer"));
         List<GManufacturer> manufacturerRecord = cr.list();
         return manufacturerRecord;
     }

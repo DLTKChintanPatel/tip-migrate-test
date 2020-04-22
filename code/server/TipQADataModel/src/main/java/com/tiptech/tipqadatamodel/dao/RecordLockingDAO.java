@@ -1,4 +1,4 @@
-// LINT_TAG 2099CE6D9392692AC3E9364740AF2CB50DEC70556B1B6654A78FF473F82732DF
+// LINT_TAG A41E213024D0494C5B1134191886D9AD360D1B5EF2DBB59C1DDAE500369997AD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -16,6 +16,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -158,7 +159,7 @@ public class RecordLockingDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(lockedForOffline)) {
             cr.add(Restrictions.eq("lockedForOffline", lockedForOffline));
         }
-        
+        cr.addOrder(Order.asc("lockSn"));
         List<GLockFile> gLockFiles = cr.list();
         return gLockFiles;
     }

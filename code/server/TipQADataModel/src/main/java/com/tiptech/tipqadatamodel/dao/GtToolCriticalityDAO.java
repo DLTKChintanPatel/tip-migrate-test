@@ -1,4 +1,4 @@
-// LINT_TAG FA39BAE15679483D498AC7839F31672190063CC45F438AA518EAC944E9D417EB
+// LINT_TAG C49060D9CA75C86E45BD9E7293770C60C7E0E7393E2F811BA49E2731AD33C8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -66,7 +67,7 @@ public class GtToolCriticalityDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         // RStaus & priority
         //  cr.add(Restrictions.eq("RStatus", req.getRStatus()));       
-        
+       cr.addOrder(Order.asc("toolCriticalityCode"));
        
         
         List<GtToolCriticality> list = cr.list();

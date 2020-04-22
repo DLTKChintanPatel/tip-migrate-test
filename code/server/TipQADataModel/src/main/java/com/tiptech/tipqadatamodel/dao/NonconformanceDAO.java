@@ -1,4 +1,4 @@
-// LINT_TAG 47D3A55B6CAEE166B4E1E7FF6678EE29C08711FBC813DDD5BB123D4CAF3630
+// LINT_TAG 1D83177DF99B57D6F0E8A11EC2CE4E5D8A78AE6C65F3D004CB4524438652F03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -695,53 +695,80 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NcLineDDTO> getNclinesViewLetterList(long ncsn, String businessUnit, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT    NCLINE.NC_LETTER,  ");
-        sql.append("           NCLINE_D.LINE_NUMBER,  ");
-        sql.append("           NCLINE_D.DISPOSITION AS DISP_CODE,  ");
-        sql.append("           G_DISP_CODES.DIS_LONG_DESC,  ");
-        sql.append("           NCLINE.LINE_QTY         AS PREDISPOSITION,  ");
-        sql.append("           NCLINE_D.LINE_QTY       AS DISPOSITION,  ");
-        sql.append("           NCLINE_CLS.PHYSICAL_QTY AS CLOSURE, ");
-        sql.append("           NCLINE.DEFECT_CODE, ");
-        sql.append("           NCLINE.PROCESS_CODE, ");
-        sql.append("           NCLINE.CAUSE_CODE ");
-        sql.append(" FROM      NCLINE  ");
-        sql.append(" LEFT JOIN NCLINE_D  ");
-        sql.append(" ON        ( NCLINE.NCSN=NCLINE_D.NCSN )  ");
-        sql.append(" AND       ( NCLINE.NC_LETTER=NCLINE_D.NC_LETTER)  ");
-        sql.append(" AND       ( NCLINE.BUSINESS_UNIT=NCLINE_D.BUSINESS_UNIT)  ");
-        sql.append(" LEFT JOIN G_DISP_CODES  ");
-        sql.append(" ON        ( NCLINE_D.DISPOSITION=G_DISP_CODES.DIS_CODE)  ");
-        sql.append(" LEFT JOIN NCLINE_CLS  ");
-        sql.append(" ON        ( NCLINE_D.NCSN=NCLINE_CLS.NCSN)  ");
-        sql.append(" AND       ( NCLINE_D.NC_LETTER=NCLINE_CLS.NC_LETTER)  ");
-        sql.append(" AND       ( NCLINE_D.LINE_NUMBER=NCLINE_CLS.LINE_NUMBER)  ");
-        sql.append(" AND       ( NCLINE_D.BUSINESS_UNIT=NCLINE_CLS.BUSINESS_UNIT)  ");
-        sql.append(" WHERE     ( NCLINE.NCSN = :NCSN )  ");
-        sql.append(" AND       ( NCLINE.BUSINESS_UNIT = :BUSINESS_UNIT )  ");
-        sql.append(" AND       ( G_DISP_CODES.BUSINESS_UNIT IN ( :buList ) )  ");
-        sql.append(" ORDER BY  NCLINE.NC_LETTER_ORD ");
-    
+        sql.append("SELECT ");
+        sql.append("	NCLINE.NC_LETTER, ");
+        sql.append("	NCLINE.LINE_QTY AS LINE_QTY_A, ");
+        sql.append("	NCLINE.CAUSE_CODE AS CAUSE_CODE_A, ");
+        sql.append("	NCLINE.DISPOSITION AS DISPOSITION_A, ");
+        sql.append("	NCLINE.DEFECT_CODE, ");
+        sql.append("	NCLINE.DEFECT_QTY, ");
+        sql.append("	NCLINE.DEFECT_LOCATION, ");
+        sql.append("	NCLINE.COMPLAINT_CODE, ");
+        sql.append("	NCLINE.PROCESS_CODE, ");
+        sql.append("	NCLINE.NCLINE_MTSN, ");
+        sql.append("	NCLINE.ATTACHMENT_GRP AS ATTACHMENT_GRP_A, ");
+        sql.append("	NCLINE_C.CORR_CODE, ");
+        sql.append("	NCLINE_C.CA_CODE, ");
+        sql.append("	NCLINE_D.LINE_NUMBER, ");
+        sql.append("	NCLINE_D.CAUSE_CODE AS CAUSE_CODE_B, ");
+        sql.append("	NCLINE_D.DISPOSITION AS DISPOSITION_B, ");
+        sql.append("	NCLINE_D.LINE_QTY AS LINE_QTY_B, ");
+        sql.append("	NCLINE_D.COST_OF_QUALITY, ");
+        sql.append("	NCLINE_D.DISP_MTSN, ");
+        sql.append("	NCLINE_D.ATTACHMENT_GRP AS ATTACHMENT_GRP_B, ");
+        sql.append("	NCLINE_CLS.PHYSICAL_QTY ");
+        sql.append("FROM ");
+        sql.append("	NCLINE ");
+        sql.append("LEFT JOIN NCLINE_C ON ");
+        sql.append("	( NCLINE.NCSN = NCLINE_C.NCSN ) ");
+        sql.append("	AND ( NCLINE.NC_LETTER = NCLINE_C.NC_LETTER ) ");
+        sql.append("	AND ( NCLINE.BUSINESS_UNIT = NCLINE_C.BUSINESS_UNIT ) ");
+        sql.append("LEFT JOIN NCLINE_D ON ");
+        sql.append("	( NCLINE.NCSN = NCLINE_D.NCSN ) ");
+        sql.append("	AND ( NCLINE.NC_LETTER = NCLINE_D.NC_LETTER ) ");
+        sql.append("	AND ( NCLINE.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT ) ");
+        sql.append("LEFT JOIN NCLINE_CLS ON ");
+        sql.append("	( NCLINE_D.NCSN = NCLINE_CLS.NCSN ) ");
+        sql.append("	AND ( NCLINE_D.NC_LETTER = NCLINE_CLS.NC_LETTER ) ");
+        sql.append("	AND ( NCLINE_D.LINE_NUMBER = NCLINE_CLS.LINE_NUMBER ) ");
+        sql.append("	AND ( NCLINE_D.BUSINESS_UNIT = NCLINE_CLS.BUSINESS_UNIT ) ");
+        sql.append("WHERE ");
+        sql.append("	( NCLINE.NCSN = :NCSN ) ");
+        sql.append("	AND ( NCLINE.BUSINESS_UNIT = :BUSINESS_UNIT ) ");
+        sql.append("ORDER BY NCLINE.NC_LETTER_ORD");
+
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameterList("buList", buList);
         List<Object[]> qlist = query.list();
         ArrayList<NcLineDDTO> nclineDRecords = new ArrayList<>();
         for (Object item[] : qlist) {
             NcLineDDTO obj = new NcLineDDTO();
-            int i = 0;
-            obj.setNcLetter((String) item[i++]);
-            obj.setLineNumber( item[i] == null ? null : ((Number) item[i]).longValue());
-            i++;
-            obj.setDisposition((String) item[i++]);
-            obj.setDisLongDesc((String) item[i++]);
-            obj.setPredispositionQty((BigDecimal) item[i++]);
-            obj.setLineQty((BigDecimal) item[i++]);
-            obj.setClosureQty((BigDecimal) item[i++]);
-            obj.setDefectCode((String) item[i++]);
-            obj.setProcessCode((String) item[i++]);
-            obj.setCauseCode((String) item[i++]);
+            // NCLINE
+            obj.setNcLetter((String) item[0]);
+            obj.setDiscLineQty((BigDecimal) item[1]);
+            obj.setDiscCauseCode((String) item[2]);
+            obj.setDiscDisposition((String) item[3]);
+            obj.setDefectCode((String) item[4]);
+            obj.setDefectQty((BigDecimal) item[5]);
+            obj.setDefectLocation((String) item[6]);
+            obj.setComplaintCode((String) item[7]);
+            obj.setProcessCode((String) item[8]);
+            obj.setNclineMtsn(item[9] == null ? null : ((Number) item[9]).longValue());
+            obj.setDiscAttachmentGrp(item[10] == null ? 0 : ((Number) item[10]).longValue());
+            // NCLINE_C
+            obj.setCorrCode((String) item[11]);
+            obj.setCaCode((String) item[12]);
+            // NCLINE_D
+            obj.setLineNumber(item[13] == null ? null : ((Number) item[13]).longValue());
+            obj.setDispCauseCode((String) item[14]);
+            obj.setDispDisposition((String) item[15]);
+            obj.setDispLineQty((BigDecimal) item[16]);
+            obj.setCostOfQuality((BigDecimal) item[17]);
+            obj.setDispMtsn(item[18] == null ? null : ((Number) item[18]).longValue());
+            obj.setDispAttachmentGrp(item[19] == null ? 0 : ((Number) item[19]).longValue());
+            // NCLINE_CLS
+            obj.setPhysicalQty((BigDecimal) item[20]);
             nclineDRecords.add(obj);
         }
 
@@ -2555,6 +2582,7 @@ public class NonconformanceDAO extends BaseDAO {
         if(!isNull(customer) && !customer.isEmpty()) {
             sql.append("AND NONCONFORM.CUSTOMER_NUMBER = :customer \n");
         }
+        sql.append("ORDER BY NONCONFORM.NCNUMBER ASC \n");
         
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnits);
@@ -3181,7 +3209,7 @@ public class NonconformanceDAO extends BaseDAO {
                 cr.add(Restrictions.eq("skillLevel", req.getSkillLevel()));
             }
         }
-
+        cr.addOrder(Order.asc("taskCode"));
         List<NcTaskCode> taskCodes = cr.list();
 
         return taskCodes;

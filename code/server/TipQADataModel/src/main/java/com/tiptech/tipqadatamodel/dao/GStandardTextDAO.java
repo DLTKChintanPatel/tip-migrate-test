@@ -1,4 +1,4 @@
-// LINT_TAG E722E4F7B0B6AA1CFAFEAA3918FDAC020F7C9A4B70D4D1EF54BD62F19B5C549
+// LINT_TAG A053DCA52BAFAD2D2757C40D2384505B2CEBF75B7BE1D35E5ACE834C73AC051C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -178,6 +178,9 @@ public class GStandardTextDAO extends BaseDAO{
                     builder.equal(root.get("appliesToCaFollowup"), "T")));
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.select(root).orderBy(
+                builder.asc(root.get("shortDesc"))
+        );
         List<GStandardText> response = session.createQuery(criteria).getResultList();
 
         return response;

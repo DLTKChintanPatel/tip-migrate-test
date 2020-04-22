@@ -1,4 +1,4 @@
-// LINT_TAG 42AED926E6A7AAB624B4CF1BBEB5AE362B93FA47C155074D165F7D742545833F
+// LINT_TAG A37C66F67B801E79B82949CC06BB955133AAA1CE42A547542FFD2A350D16B65C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -268,7 +268,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             sql.append(" AND (AB.BUSINESS_UNIT = :businessUnit)\n " +
                 " AND AB.ALLOW_BU_ACCESS = 'T'\n " +
                 " AND AC.R_STATUS = 'A'\n " +
-                " ORDER BY ab.dept_num  ");
+                " ORDER BY ab.dept_num, ac.loginid  ");
 
 
         Session session = sessionFactory.getCurrentSession();

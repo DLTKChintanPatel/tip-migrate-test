@@ -1,4 +1,4 @@
-// LINT_TAG A15F1DC9CE08FFEF1B6CBC16CBDCDAD281FA715D863E6790855E06150FA1547F
+// LINT_TAG 35D62532F33FD3F3F43728CEEF807755E34C3C3C037C93A834988AE3A50ECC66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -951,6 +951,7 @@ public class CustomElementDAO extends BaseDAO {
         if(isFromDataSegmentQuery){
             sql.append(" AND NOT (A.ELEMENT_TYPE = 'customDataCalculation' AND A.APPLIES_TO_OPERATION = 'F') ");
         }
+        sql.append(" ORDER BY A.LABEL \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GUiElements.class);

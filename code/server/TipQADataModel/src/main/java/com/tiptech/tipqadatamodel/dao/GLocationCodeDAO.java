@@ -1,4 +1,4 @@
-// LINT_TAG 5A9F74CA1E5C5640203A50BA1186768DCD394D73F3F889C831EB16D2EDDCFA59
+// LINT_TAG 5CE72E969BBFD0B5672CB82CD340EA585F69BD8666DA5C05600BD0140D3471DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -91,6 +92,7 @@ public class GLocationCodeDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GLocToBinLocRel.class);
         cr.add(Restrictions.eq("locateCode", locateCode));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.asc("locateCode"));
         List<GLocToBinLocRel> response = cr.list();
         return response;
      }
