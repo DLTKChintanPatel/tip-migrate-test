@@ -1,4 +1,4 @@
-// LINT_TAG F2655037B050F1004A44E80A6402919CA031528C8A38399A4FB6C37061A5AAD4
+// LINT_TAG 34F0EBBD801E374B4E46ABECA3BA74488B27028CF6EF2CE744F2F440D083C39C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3948,13 +3948,22 @@ public class InterfaceToTipQaDataService {
             GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(businessUnit);
             List<String> buList = new ArrayList<>();
             buList.add(businessUnit);
+
+            SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
+            if (isNull(snSetup)) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        String.format("No SN Setup parameters found for Business Unit <%s>", businessUnit), logs);
+                return false;
+            }
+
             // process serial/lot assignment;
             List<IntSnTransTmp> intSnList = stgWorkOrderDAO.getOrderedIntSnTransForWorkOrder(
                     stgWorkOrder == null ? null : stgWorkOrder.getWorkOrder(), businessUnit, "A");
+
             for (IntSnTransTmp intSn : intSnList) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Started Serial/Lot assignments: " + intSn.getLotCode(), logs);
-                SnProcRequestDTO snReqDto = getSnProcRequestDtoFromIntSn(intSn);
+                SnProcRequestDTO snReqDto = getSnProcRequestDtoFromIntSn(intSn, snSetup);
                 Boolean isOutbound = false;
                 GOperation gOperation = gOperationDAO.getOperation(intSn.getOperation(), buList);
                 if ("T".equals(buObject.getActivateOutboundTestInsp()) && gOperation != null && "T".equals(
@@ -3975,14 +3984,8 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Completed Serial/Lot assignments: " + intSn.getLotCode(), logs);
             }
-            // create configuration
-            SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
-            if (isNull(snSetup)) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        String.format("No SN Setup parameters found for Business Unit <%s>", businessUnit), logs);
-                return false;
-            }
 
+            // create configuration
             String partRev = "";
             BigDecimal lotQty = BigDecimal.ONE;
 
@@ -4131,12 +4134,12 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    private SnProcRequestDTO getSnProcRequestDtoFromIntSn(IntSnTransTmp intSn) {
+    private SnProcRequestDTO getSnProcRequestDtoFromIntSn(IntSnTransTmp intSn, SnSetup snSetup) {
         SnProcRequestDTO snReqDto = new SnProcRequestDTO();
         copyProperties(intSn, snReqDto, getNullPropertyNames(intSn));
         snReqDto.setNcQtyNc(0L);
         snReqDto.setReworkStep("F");
-        snReqDto.setOperationCode(intSn.getOperation());
+        snReqDto.setOperationCode(snSetup.getDfltLabelOpCode());
         snReqDto.setWhoModified("system");
         snReqDto.getSerialnum().add(intSn.getSerialnum());
 
@@ -8257,7 +8260,7 @@ stgSpecificCriteria.getSiteCode() : null,
 
     private void updateMemoText(StgGageMaster stgGageMaster, GtMaster gtMaster) throws Exception {
         long mtsn = memoService.saveMemo("GT", stgGageMaster.getBusinessUnit(), stgGageMaster.getGtMasterText(),
-                new Long(0));
+               Long.valueOf(0L));
         gtMaster.setGtMasterMtsn(mtsn);
     }
 
@@ -8267,7 +8270,7 @@ stgSpecificCriteria.getSiteCode() : null,
         initializeGtMaster(newGtMaster);
         newGtMaster.setWhoModified(loginid);
         newGtMaster.setDateModified(now);
-        newGtMaster.setToolNumRev(new Long(1));
+        newGtMaster.setToolNumRev(Long.valueOf(1L));
         newGtMaster.setGtStatusCode(
                 isNullorEmpty(newGtMaster.getGtStatusCode()) ? "NEW" : newGtMaster.getGtStatusCode());
         newGtMaster.setStatusCodeLogin(loginid);
