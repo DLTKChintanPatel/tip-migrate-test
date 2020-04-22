@@ -1,4 +1,4 @@
-// LINT_TAG FB499977D666EDE77A7D5A1C69EB8FA54BD734D78B51AB4FB0374EDFEFB6B3FF
+// LINT_TAG 68A989BDE2DDE12A178688E935E0ADFC60656DF7CBA0EEE59842C98C8F5B637D
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -14,7 +14,7 @@ import { openCommodityFindForm } from '../../../common/commodityFindForm/commodi
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterQueryController extends ItemMasterController {
-    constructor(itemMasterQueryService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+    constructor(itemMasterQueryService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, itemmasteruiconfigdomain, messageDialogBoxService) {
         super('itemMasterQuery', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
@@ -25,6 +25,15 @@ class ItemMasterQueryController extends ItemMasterController {
         this.userData = this.dataService.getUser().getUserData();
         this.isFromUIConfig = false;
         var self = this;
+
+        if (this.$state.current.name.includes('uiconfig')) {
+            this.isFromUIConfig = true;
+            this.domain.clear();
+            this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
+            this.domain.setUiConfig(this.itemmasteruiconfigdomain.uiConfig);
+            this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
+            this.uiConfig = this.domain.uiConfigObject;
+        }
 
         $scope.checkBoxToggled = function (e) {
             $log.info(e);
@@ -55,6 +64,10 @@ class ItemMasterQueryController extends ItemMasterController {
             }
         };
 
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
+
         $scope.$on( 'tip:logout', () => {
             $log.info("itemMasterQuery tip:logout");
             self.removeOrAddListeners(false);
@@ -80,6 +93,65 @@ class ItemMasterQueryController extends ItemMasterController {
 
         this.installMock();
         this.loadUILayout();
+    }
+
+    /** Save UI layout configuration into the database */
+    saveConfiguration() {
+        //First save NC Type then use new revision of NC type to go with UI layout
+        //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
+        // this.saveUiConfig().then(success => {
+        // if (success) {
+        this.domain.setUiConfig(this.nctypesetupdomain.uiConfig);
+        this.domain.uiConfigObject = this.nctypesetupdomain.uiConfig;
+        this.uiConfig = this.domain.ncData.uiConfigObject ? this.domain.ncData.uiConfigObject : this.domain.getUiConfig();
+        this.updateRecordsToElementsRelation();
+        let uiConfigRev = this.uiConfig.uiConfigRev;
+        let generalView = this.getViewWithoutDataSources(this.generalView);
+        let revisionView = this.getViewWithoutDataSources(this.revisionView);
+        let durationView = this.getViewWithoutDataSources(this.durationView);
+        let traceView = this.getViewWithoutDataSources(this.traceView);
+        let extraView = this.getViewWithoutDataSources(this.extraView);
+        let riPlanningView = this.getViewWithoutDataSources(this.riPlanningView);
+        let softwareTypeView = this.getViewWithoutDataSources(this.softwareTypeView);
+        let itemTypeView = this.getViewWithoutDataSources(this.itemTypeView);
+        let prvntWoCloseView = this.getViewWithoutDataSources(this.prvntWoCloseView);
+        let exportView = this.getViewWithoutDataSources(this.exportView);
+        let snControlView = this.getViewWithoutDataSources(this.snControlView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+
+        let uiLayout = {
+            "generalView":      generalView,
+            "revisionView":     revisionView,
+            "durationView":     durationView,
+            "traceView":        traceView,
+            "extraView":        extraView,
+            "riPlanningView":   riPlanningView,
+            "softwareTypeView": softwareTypeView,
+            "itemTypeView":     itemTypeView,
+            "prvntWoCloseView": prvntWoCloseView,
+            "exportView":       exportView,
+            "snControlView":    snControlView,
+            "adminDrawerView":  adminDrawerView,
+        };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   `${this.name}:${this.userData.primarySecurityGroup}`,
+            "typeCode":     "IM",
+            "typeRev":      uiConfigRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMessNcIdent').modal('show');
+            }
+        });
+        // }
+        // });
     }
 
     installMock() {
@@ -696,9 +768,9 @@ class ItemMasterQueryController extends ItemMasterController {
         Promise.resolve([]).then(() => {
             let params = {
                 "loginId":      this.userData.loginId,
-                "screenName":   this.name,
+                "screenName":   `${this.name}:${this.userData.primarySecurityGroup}`,
                 "typeCode":     'IM',
-                "typeRev":      0, // this.uiConfig.typeRev,
+                "typeRev":      this.uiConfig.uiConfigRev,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -757,7 +829,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 // this.manageScreenAccess();
                 // this.enableDisableFields();
                 if (this.isFromUIConfig) {
-                    this.uiConfigSetup(); //Only for NcType maintenance
+                    this.uiConfigSetup(); //Only for UiConfig maintenance
                 }
                 // this.loadCustomElementsData();
                 this.updateViews();
@@ -948,7 +1020,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.assignTypeCodeChangeEvent();
     }
 
-    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
+    /**When user click on validation icons for UiConfig setup, it doesn't update the actual value in UiConfig object. So we have to manualy update the UiConfig in domain object */
     updateUiConfig(scope) {
         let self = scope;
         // self.updateCustomElementValidations(self);

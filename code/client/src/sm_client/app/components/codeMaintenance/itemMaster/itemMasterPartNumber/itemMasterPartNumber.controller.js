@@ -1,4 +1,4 @@
-// LINT_TAG F30EF4712097B11710C6246260F11865E99E46F5FA52FB96860258BFA25024C
+// LINT_TAG D39A47CD8F8AE150980FA47C4B8F2931CEC023FB6BC28BCF6F1C7361EFEE31EE
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -15,7 +15,7 @@ import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldo
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterPartNumber extends ItemMasterController {
-    constructor(itemMasterPartNumberService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+    constructor(itemMasterPartNumberService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, itemmasteruiconfigdomain, messageDialogBoxService) {
         super('itemMasterPartNumber', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
@@ -29,6 +29,15 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.isFromUIConfig = false;
 
         var self = this;
+
+        if (this.$state.current.name.includes('uiconfig')) {
+            this.isFromUIConfig = true;
+            this.domain.clear();
+            this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
+            this.domain.setUiConfig(this.itemmasteruiconfigdomain.uiConfig);
+            this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
+            this.uiConfig = this.domain.uiConfigObject;
+        }
 
         $scope.$on('tip:logout', () => {
             $log.info("itemMasterPartNumber tip:logout");
@@ -68,6 +77,10 @@ class ItemMasterPartNumber extends ItemMasterController {
             self.isDataModified = false;
             self.loadDataOnScreen();
         } );
+
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
 
         this.mslLevelArray = [ '', '1', '2', '3', '3a', '4', '5', '5a', '6' ];
 
@@ -129,6 +142,51 @@ class ItemMasterPartNumber extends ItemMasterController {
 
         this.loadDataOnScreen();
         this.getSnSetUp();
+    }
+
+    /** Save UI layout configuration into the database */
+    saveConfiguration() {
+        //First save NC Type then use new revision of NC type to go with UI layout
+        //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
+        // this.saveUiConfig().then(success => {
+        // if (success) {
+        this.domain.setUiConfig(this.nctypesetupdomain.uiConfig);
+        this.domain.uiConfigObject = this.nctypesetupdomain.uiConfig;
+        this.uiConfig = this.domain.ncData.uiConfigObject ? this.domain.ncData.uiConfigObject : this.domain.getUiConfig();
+        this.updateRecordsToElementsRelation();
+        let uiConfigRev = this.uiConfig.uiConfigRev;
+        let generalView = this.getViewWithoutDataSources(this.generalView);
+        let revisionView = this.getViewWithoutDataSources(this.revisionView);
+        let durationView = this.getViewWithoutDataSources(this.durationView);
+        let traceView = this.getViewWithoutDataSources(this.traceView);
+        let extraView = this.getViewWithoutDataSources(this.extraView);
+
+        let uiLayout = {
+            "generalView":  generalView,
+            "revisionView": revisionView,
+            "durationView": durationView,
+            "traceView":    traceView,
+            "extraView":    extraView,
+        };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   `${this.name}:${this.userData.primarySecurityGroup}`,
+            "typeCode":     "IM",
+            "typeRev":      uiConfigRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMessNcIdent').modal('show');
+            }
+        });
+        // }
+        // });
     }
 
     installMock() {
@@ -671,9 +729,9 @@ class ItemMasterPartNumber extends ItemMasterController {
         Promise.resolve([]).then(() => {
             let params = {
                 "loginId":      this.userData.loginId,
-                "screenName":   this.name,
+                "screenName":   `${this.name}:${this.userData.primarySecurityGroup}`,
                 "typeCode":     'IM',
-                "typeRev":      0, // "typeRev":      this.uiConfig.typeRev,
+                "typeRev":      this.uiConfig.uiConfigRev,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {

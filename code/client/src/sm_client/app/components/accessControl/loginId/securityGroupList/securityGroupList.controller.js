@@ -1,4 +1,4 @@
-// LINT_TAG 4A78E64159C2128592E277518208AD048AB092039889AC60B5DE033A2DE5F747
+// LINT_TAG AA6B4EB465FB94C9A460B4FDEBE65FA30C498129E577E4A4E249FEF459838D80
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -289,6 +289,10 @@ class securityGroupListController extends LoginIdController {
             group.dateModified = new Date(group.dateModified);
             group.allowMaintainPublicGrids = group.allowMaintainPublicGrids ? 'T' : 'F';
             this.deletedSecurityGroups.push(group);
+            if (this.domain.currentSelectedLoginIdDetail.primarySecGroup == group.securityGroup) {
+                this.domain.currentSelectedLoginIdDetail.primarySecGroup = this.domain.securityGroupGridData.length > 0 ? this.domain.securityGroupGridData[0].securityGroup : null;
+                this.domain.loginIdDataChanged = true;
+            }
         }
         this.currentRecordIndex = 0;
         this.domain.isEditMode = true;

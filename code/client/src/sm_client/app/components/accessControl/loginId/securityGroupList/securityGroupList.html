@@ -10,6 +10,15 @@
         </div>
     </div>
     <div class="row">
+        <div class="col-md-12 pull-left">
+        <label ng-attr-title="vm.vari[0].PRIMARY_SECURITY_GROUP">{{vm.vari[0].PRIMARY_SECURITY_GROUP}}</label>
+        <select class="form-control" ng-model="vm.domain.currentSelectedLoginIdDetail.primarySecGroup" 
+            ng-change="vm.domain.loginIdDataChanged = true; vm.domain.isEditMode = true"
+            ng-options="x.securityGroup for x in vm.securityGroupGridData"
+            ng-disabled="vm.domain.isScreenReadOnly">
+        </select>
+    </div>
+    <div class="row">
         <div class="col-sm-12 col-md-12">
             <tipgrid 
                 gridcontainer="vm.securityGroupListGridContainer" 
