@@ -1,0 +1,171 @@
+// LINT_TAG E70BF41FA2BE1324360B13FF3E8929C0AAF19DD4512D30E3660507A4859D73D4
+package com.tiptech.tipqadatamodel.dto;
+
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+
+public class RiResultCSVGenerateRequestDTO {
+    private String receiverNum;
+    private String poNumber;
+    private Long lineNumber;
+    private String partNumber;
+    private String partDesc;
+    private String partRevision;
+    private String supplier;
+    private Date shelfLifeExpire;
+    private BigDecimal lotQty;
+    private BigDecimal acceptedQty;
+    private String inspectedBy;
+    private String remarks;
+    private String siteCode;
+    private String wdsProject;
+    private String projectDesc;
+    private Date dateCompleted;
+    private String uom;
+    private List<RiResultSerialDTO> serialList;
+
+    public String getReceiverNum() {
+        return receiverNum;
+    }
+
+    public void setReceiverNum(String receiverNum) {
+        this.receiverNum = receiverNum;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public Long getLineNumber() {
+        return lineNumber;
+    }
+
+    public void setLineNumber(Long lineNumber) {
+        this.lineNumber = lineNumber;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public Date getShelfLifeExpire() {
+        return shelfLifeExpire;
+    }
+
+    public void setShelfLifeExpire(Date shelfLifeExpire) {
+        this.shelfLifeExpire = shelfLifeExpire;
+    }
+
+    public BigDecimal getLotQty() {
+        return lotQty;
+    }
+
+    public void setLotQty(BigDecimal lotQty) {
+        this.lotQty = lotQty;
+    }
+
+    public BigDecimal getAcceptedQty() {
+        return acceptedQty;
+    }
+
+    public void setAcceptedQty(BigDecimal acceptedQty) {
+        this.acceptedQty = acceptedQty;
+    }
+
+    public String getInspectedBy() {
+        return inspectedBy;
+    }
+
+    public void setInspectedBy(String inspectedBy) {
+        this.inspectedBy = inspectedBy;
+    }
+
+    public String getRemarks() {
+        return remarks;
+    }
+
+    public void setRemarks(String remarks) {
+        this.remarks = remarks;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getWdsProject() {
+        return wdsProject;
+    }
+
+    public void setWdsProject(String wdsProject) {
+        this.wdsProject = wdsProject;
+    }
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
+    }
+
+    public Date getDateCompleted() {
+        return dateCompleted;
+    }
+
+    public void setDateCompleted(Date dateCompleted) {
+        this.dateCompleted = dateCompleted;
+    }
+
+    public String getUom() {
+        return uom;
+    }
+
+    public void setUom(String uom) {
+        this.uom = uom;
+    }
+
+    public List<RiResultSerialDTO> getSerialList() {
+        return serialList;
+    }
+
+    public void setSerialList(List<RiResultSerialDTO> serialList) {
+        this.serialList = serialList;
+    }
+}
