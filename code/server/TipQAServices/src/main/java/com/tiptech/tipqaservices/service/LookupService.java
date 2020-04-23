@@ -1,4 +1,4 @@
-// LINT_TAG 6C7837BF6D05228E6E2ECD7B8D6FA7C6F111A92A2BE1955B692CA4FD5FCEF228
+// LINT_TAG 3C7C6BA1BB8424FD910352D85024EC197791866821E6A0B1A99FC96ED89B2484
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1019,6 +1019,9 @@ public class LookupService {
         //opRequest.setOpCodeList(new ArrayList<>());
         if(req.getFilterOpcodeFindForm().equals("T")){
             List<GWorkOrderOperationSteps> woOpList = routeCodeDAO.getOpCodesFromWo(req.getWorkOrder(), businessUnits);
+            if(woOpList != null && woOpList.size() > 0) {
+                opRequest.setPlanNumber(woOpList.get(0).getPlanNumber());
+            }
             for(GWorkOrderOperationSteps tempOp : woOpList){
                 opRequest.addOpCodeList(tempOp.getOperationCode());
             }
