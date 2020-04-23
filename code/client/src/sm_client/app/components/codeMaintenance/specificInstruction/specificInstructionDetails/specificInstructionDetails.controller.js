@@ -1,4 +1,4 @@
-// LINT_TAG F1B78F423320ACC9FB4127F58F3E0FDF556C204BD3F3BAEEAC5C5CE8CDE35794
+// LINT_TAG 2F7AC3F0DCDDBB2ED413389F3ADF28966A87FC57845D19DDDE0814ED7E3B1B2
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -862,7 +862,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let findFormParams = {
             "appliesTo": "OPERATION"
         };
-        openDataSegmentFindForm(this, true, findFormParams, this.$timeout, true);
+        openDataSegmentFindForm(this, true, findFormParams, this.$timeout, true, true);
     }
 
     openAssetFamilyFindForm () {
