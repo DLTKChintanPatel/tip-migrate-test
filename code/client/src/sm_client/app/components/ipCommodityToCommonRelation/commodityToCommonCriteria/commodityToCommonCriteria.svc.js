@@ -34,7 +34,6 @@ class OperationToCommonCriteriaService {
                 "dataField":    'critCode',
                 "allowEditing": false,
                 "caption":      lang.COMMON_CRITERIA_CODE,
-                "cssClass": "uppercase"
             },
             {
                 "alignment":    'center',
