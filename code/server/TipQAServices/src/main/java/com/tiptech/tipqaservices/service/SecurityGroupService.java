@@ -1,4 +1,4 @@
-// LINT_TAG 6A75CB28E55C0B8DDBB09F17B37CD1E3320739AEBA21CF98505FC76336D2F30D
+// LINT_TAG CECA72DF20A7A0675E84DF3598076AEF1841B784DB21CF1950701F4AC71D5D06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SprTypeDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroupExt;
@@ -53,7 +54,6 @@ import com.tiptech.tipqadatamodel.domain.SprType;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelDTO;
@@ -97,10 +97,13 @@ import com.tiptech.tipqaservices.dto.SecurityGroupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -156,16 +159,36 @@ public class SecurityGroupService {
     
     @Autowired
     private UserInfo userInfo;
-    
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Transactional
     public GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(GetItemMasterUiConfigRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
         GetItemMasterUiConfigResponseDTO response = new GetItemMasterUiConfigResponseDTO();
-        response.setItemMasterUiConfig(securityDao.getItemMasterUiConfig(req.getSecurityGroup()));
+        response.setItemMasterUiConfig(securityDao.getItemMasterUiConfig(session, req.getSecurityGroup()));
         return response;
     }
 
-    public BaseDTO updateItemMasterUiConfig(UpdateItemMasterUiConfigRequestDTO req) {
-        BaseDTO response = new BaseDTO();
-        securityDao.updateItemMasterUiConfig(userInfo.getPrimarySecurityGroup(), req.getItemMasterUiConfig());
+    @Transactional
+    public GetItemMasterUiConfigResponseDTO updateItemMasterUiConfig(UpdateItemMasterUiConfigRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        GetItemMasterUiConfigResponseDTO response = new GetItemMasterUiConfigResponseDTO();
+        AcItemMasterUiConfig uiConfig = req.getItemMasterUiConfig();
+        AcItemMasterUiConfig oldUiConfig = securityDao.getItemMasterUiConfig(session, uiConfig.getSecurityGroup());
+        if(!isNull(oldUiConfig)) {
+            if(uiConfig.getUiConfigRev() < oldUiConfig.getUiConfigRev()) {
+                uiConfig.setUiConfigRev(oldUiConfig.getUiConfigRev() + 1);
+            }
+        } else {
+            if(uiConfig.getUiConfigRev() < 1) {
+                uiConfig.setUiConfigRev(1);
+            }
+        };
+        session.save(uiConfig);
+        response.setItemMasterUiConfig(securityDao.getItemMasterUiConfig(session, uiConfig.getSecurityGroup()));
+
         return response;
     }
 

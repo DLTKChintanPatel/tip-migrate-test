@@ -1,4 +1,4 @@
-// LINT_TAG 807A1263C9ACA88236DCF8E5A83193CBF2C294DF89B6EEB03008D8385BBB451B
+// LINT_TAG 4C93AF85B01452B7DACB175CC558420638E3D455132C41E76F4D392982995755
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,6 @@
 
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelResponseDTO;
@@ -72,15 +71,15 @@ public class SecurityGroupController {
     }
 
     @RequestMapping( value = "securityGroup/updateItemMasterUiConfig", method = RequestMethod.PUT )
-    public @ResponseBody BaseDTO updateItemMasterUiConfig(@RequestBody UpdateItemMasterUiConfigRequestDTO req){
-        BaseDTO response = new BaseDTO();
+    public @ResponseBody GetItemMasterUiConfigResponseDTO updateItemMasterUiConfig(@RequestBody UpdateItemMasterUiConfigRequestDTO req){
+        GetItemMasterUiConfigResponseDTO response = new GetItemMasterUiConfigResponseDTO();
         try {
             if (req != null && req.validate()) {
                 response = securityGroupService.updateItemMasterUiConfig( req );
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
-            response = new BaseDTO();
+            response = new GetItemMasterUiConfigResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;

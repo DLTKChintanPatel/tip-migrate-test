@@ -1,16 +1,16 @@
-// LINT_TAG 39B603B01AC39A5B2E4729F6BB8867FFCE4759483E72BB317F621F8E1FF9618D
+// LINT_TAG 63DDBC2E0C10BFB711098CB991380DF07711DD456744A0A91320C7F9BAEA4B23
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.AcItemMasterUIConfig;
+import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
 
 public class GetItemMasterUiConfigResponseDTO extends BaseDTO {
-    private AcItemMasterUIConfig itemMasterUiConfig;
+    private AcItemMasterUiConfig itemMasterUiConfig;
 
-    public AcItemMasterUIConfig getItemMasterUiConfig() {
+    public AcItemMasterUiConfig getItemMasterUiConfig() {
         return itemMasterUiConfig;
     }
 
-    public void setItemMasterUiConfig(AcItemMasterUIConfig itemMasterUiConfig) {
+    public void setItemMasterUiConfig(AcItemMasterUiConfig itemMasterUiConfig) {
         this.itemMasterUiConfig = itemMasterUiConfig;
     }
 }

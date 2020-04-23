@@ -14,673 +14,673 @@
             <column name="SECURITY_GROUP" length="10" not-null="true"/>
         </property>
         <property name="validateQueryPartNumber" type="string">
-            <column name="VALIDATE_QUERY_PART_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_PART_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPartRevision" type="string">
-            <column name="VALIDATE_QUERY_PART_REVISION" length="1" not-null="true"/>
+            <column name="V_Q_PART_REVISION" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPartIsOnHold" type="string">
-            <column name="VALIDATE_QUERY_PART_IS_ON_HOLD" length="1" not-null="true"/>
+            <column name="V_Q_PART_IS_ON_HOLD" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPartBuyer" type="string">
-            <column name="VALIDATE_QUERY_PART_BUYER" length="1" not-null="true"/>
+            <column name="V_Q_PART_BUYER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPartPlanner" type="string">
-            <column name="VALIDATE_QUERY_PART_PLANNER" length="1" not-null="true"/>
+            <column name="V_Q_PART_PLANNER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPartDesc" type="string">
-            <column name="VALIDATE_QUERY_PART_DESC" length="1" not-null="true"/>
+            <column name="V_Q_PART_DESC" length="1" not-null="true"/>
         </property>
         <property name="validateQueryProdGroup" type="string">
-            <column name="VALIDATE_QUERY_PROD_GROUP" length="1" not-null="true"/>
+            <column name="V_Q_PROD_GROUP" length="1" not-null="true"/>
         </property>
         <property name="validateQueryProductSubgroup" type="string">
-            <column name="VALIDATE_QUERY_PRODUCT_SUBGROUP" length="1" not-null="true"/>
+            <column name="V_Q_PRODUCT_SUBGROUP" length="1" not-null="true"/>
         </property>
         <property name="validateQueryDrawingNumber" type="string">
-            <column name="VALIDATE_QUERY_DRAWING_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_DRAWING_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryMslLevel" type="string">
-            <column name="VALIDATE_QUERY_MSL_LEVEL" length="1" not-null="true"/>
+            <column name="V_Q_MSL_LEVEL" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPartCriticalityCode" type="string">
-            <column name="VALIDATE_QUERY_PART_CRITICALITY_CODE" length="1" not-null="true"/>
+            <column name="V_Q_PART_CRITICALITY_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryCommRefNum" type="string">
-            <column name="VALIDATE_QUERY_COMM_REF_NUM" length="1" not-null="true"/>
+            <column name="V_Q_COMM_REF_NUM" length="1" not-null="true"/>
         </property>
         <property name="validateQueryModelNumber" type="string">
-            <column name="VALIDATE_QUERY_MODEL_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_MODEL_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryClassCode" type="string">
-            <column name="VALIDATE_QUERY_CLASS_CODE" length="1" not-null="true"/>
+            <column name="V_Q_CLASS_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryInvCode" type="string">
-            <column name="VALIDATE_QUERY_INV_CODE" length="1" not-null="true"/>
+            <column name="V_Q_INV_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPartGroup" type="string">
-            <column name="VALIDATE_QUERY_PART_GROUP" length="1" not-null="true"/>
+            <column name="V_Q_PART_GROUP" length="1" not-null="true"/>
         </property>
         <property name="validateQueryFactoryCode" type="string">
-            <column name="VALIDATE_QUERY_FACTORY_CODE" length="1" not-null="true"/>
+            <column name="V_Q_FACTORY_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryRouteCodeSn" type="string">
-            <column name="VALIDATE_QUERY_ROUTE_CODE_SN" length="1" not-null="true"/>
+            <column name="V_Q_ROUTE_CODE_SN" length="1" not-null="true"/>
         </property>
         <property name="validateQueryRouteNumber" type="string">
-            <column name="VALIDATE_QUERY_ROUTE_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_ROUTE_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryNationalStockNumber" type="string">
-            <column name="VALIDATE_QUERY_NATIONAL_STOCK_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_NATIONAL_STOCK_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryTimeControlledItem" type="string">
-            <column name="VALIDATE_QUERY_TIME_CONTROLLED_ITEM" length="1" not-null="true"/>
+            <column name="V_Q_TIME_CONTROLLED_ITEM" length="1" not-null="true"/>
         </property>
         <property name="validateQueryLifeCycleDuration" type="string">
-            <column name="VALIDATE_QUERY_LIFE_CYCLE_DURATION" length="1" not-null="true"/>
+            <column name="V_Q_LIFE_CYCLE_DURATION" length="1" not-null="true"/>
         </property>
         <property name="validateQueryShelfLife" type="string">
-            <column name="VALIDATE_QUERY_SHELF_LIFE" length="1" not-null="true"/>
+            <column name="V_Q_SHELF_LIFE" length="1" not-null="true"/>
         </property>
         <property name="validateQuerySuppressMatAllocToHost" type="string">
-            <column name="VALIDATE_QUERY_SUPPRESS_MAT_ALLOC_TO_HOST" length="1" not-null="true"/>
+            <column name="V_Q_SUPPRESS_MAT_ALLOC_TO_HOST" length="1" not-null="true"/>
         </property>
         <property name="validateQueryTraceBySerialNumber" type="string">
-            <column name="VALIDATE_QUERY_TRACE_BY_SERIAL_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_TRACE_BY_SERIAL_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryTraceByHeatCode" type="string">
-            <column name="VALIDATE_QUERY_TRACE_BY_HEAT_CODE" length="1" not-null="true"/>
+            <column name="V_Q_TRACE_BY_HEAT_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryTraceByLotCode" type="string">
-            <column name="VALIDATE_QUERY_TRACE_BY_LOT_CODE" length="1" not-null="true"/>
+            <column name="V_Q_TRACE_BY_LOT_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryTraceByTraceCode" type="string">
-            <column name="VALIDATE_QUERY_TRACE_BY_TRACE_CODE" length="1" not-null="true"/>
+            <column name="V_Q_TRACE_BY_TRACE_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryTraceByDateCode" type="string">
-            <column name="VALIDATE_QUERY_TRACE_BY_DATE_CODE" length="1" not-null="true"/>
+            <column name="V_Q_TRACE_BY_DATE_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryTraceByWorkOrder" type="string">
-            <column name="VALIDATE_QUERY_TRACE_BY_WORK_ORDER" length="1" not-null="true"/>
+            <column name="V_Q_TRACE_BY_WORK_ORDER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryTraceByReceiverNumber" type="string">
-            <column name="VALIDATE_QUERY_TRACE_BY_RECEIVER_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_TRACE_BY_RECEIVER_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryTraceByUid" type="string">
-            <column name="VALIDATE_QUERY_TRACE_BY_UID" length="1" not-null="true"/>
+            <column name="V_Q_TRACE_BY_UID" length="1" not-null="true"/>
         </property>
         <property name="validateQueryTraceByShelfLife" type="string">
-            <column name="VALIDATE_QUERY_TRACE_BY_SHELF_LIFE" length="1" not-null="true"/>
+            <column name="V_Q_TRACE_BY_SHELF_LIFE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryTraceByInventoryItemNumber" type="string">
-            <column name="VALIDATE_QUERY_TRACE_BY_INVENTORY_ITEM_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_TRACE_BY_INVENTORY_ITEM_NU" length="1" not-null="true"/>
         </property>
         <property name="validateQueryAppliesToFracas" type="string">
-            <column name="VALIDATE_QUERY_APPLIES_TO_FRACAS" length="1" not-null="true"/>
+            <column name="V_Q_APPLIES_TO_FRACAS" length="1" not-null="true"/>
         </property>
         <property name="validateQueryConfigurationRequired" type="string">
-            <column name="VALIDATE_QUERY_CONFIGURATION_REQUIRED" length="1" not-null="true"/>
+            <column name="V_Q_CONFIGURATION_REQUIRED" length="1" not-null="true"/>
         </property>
         <property name="validateQueryLineReplaceableUnit" type="string">
-            <column name="VALIDATE_QUERY_LINE_REPLACEABLE_UNIT" length="1" not-null="true"/>
+            <column name="V_Q_LINE_REPLACEABLE_UNIT" length="1" not-null="true"/>
         </property>
         <property name="validateQueryHazmatControlled" type="string">
-            <column name="VALIDATE_QUERY_HAZMAT_CONTROLLED" length="1" not-null="true"/>
+            <column name="V_Q_HAZMAT_CONTROLLED" length="1" not-null="true"/>
         </property>
         <property name="validateQueryMsdsNumber" type="string">
-            <column name="VALIDATE_QUERY_MSDS_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_MSDS_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryCotsItem" type="string">
-            <column name="VALIDATE_QUERY_COTS_ITEM" length="1" not-null="true"/>
+            <column name="V_Q_COTS_ITEM" length="1" not-null="true"/>
         </property>
         <property name="validateQuerySoftwareRequired" type="string">
-            <column name="VALIDATE_QUERY_SOFTWARE_REQUIRED" length="1" not-null="true"/>
+            <column name="V_Q_SOFTWARE_REQUIRED" length="1" not-null="true"/>
         </property>
         <property name="validateQuerySoftwareTypeNa" type="string">
-            <column name="VALIDATE_QUERY_SOFTWARE_TYPE_NA" length="1" not-null="true"/>
+            <column name="V_Q_SOFTWARE_TYPE_NA" length="1" not-null="true"/>
         </property>
         <property name="validateQuerySoftwareTypeCsc" type="string">
-            <column name="VALIDATE_QUERY_SOFTWARE_TYPE_CSC" length="1" not-null="true"/>
+            <column name="V_Q_SOFTWARE_TYPE_CSC" length="1" not-null="true"/>
         </property>
         <property name="validateQuerySoftwareTypeCsci" type="string">
-            <column name="VALIDATE_QUERY_SOFTWARE_TYPE_CSCI" length="1" not-null="true"/>
+            <column name="V_Q_SOFTWARE_TYPE_CSCI" length="1" not-null="true"/>
         </property>
         <property name="validateQueryActiveDeactive" type="string">
-            <column name="VALIDATE_QUERY_ACTIVE_DEACTIVE" length="1" not-null="true"/>
+            <column name="V_Q_ACTIVE_DEACTIVE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryDateModifiedTo" type="string">
-            <column name="VALIDATE_QUERY_DATE_MODIFIED_TO" length="1" not-null="true"/>
+            <column name="V_Q_DATE_MODIFIED_TO" length="1" not-null="true"/>
         </property>
         <property name="validateQueryItemMake" type="string">
-            <column name="VALIDATE_QUERY_ITEM_MAKE" length="1" not-null="true"/>
+            <column name="V_Q_ITEM_MAKE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryItemBuy" type="string">
-            <column name="VALIDATE_QUERY_ITEM_BUY" length="1" not-null="true"/>
+            <column name="V_Q_ITEM_BUY" length="1" not-null="true"/>
         </property>
         <property name="validateQueryItemCfeGfe" type="string">
-            <column name="VALIDATE_QUERY_ITEM_CFE_GFE" length="1" not-null="true"/>
+            <column name="V_Q_ITEM_CFE_GFE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryInspRequired" type="string">
-            <column name="VALIDATE_QUERY_INSP_REQUIRED" length="1" not-null="true"/>
+            <column name="V_Q_INSP_REQUIRED" length="1" not-null="true"/>
         </property>
         <property name="validateQueryRiPlanningRequired" type="string">
-            <column name="VALIDATE_QUERY_RI_PLANNING_REQUIRED" length="1" not-null="true"/>
+            <column name="V_Q_RI_PLANNING_REQUIRED" length="1" not-null="true"/>
         </property>
         <property name="validateQuerySupplierPartNumber" type="string">
-            <column name="VALIDATE_QUERY_SUPPLIER_PART_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_SUPPLIER_PART_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryMfgPartNumber" type="string">
-            <column name="VALIDATE_QUERY_MFG_PART_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_MFG_PART_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPrvntWoCloseOpenIp" type="string">
-            <column name="VALIDATE_QUERY_PRVNT_WO_CLOSE_OPEN_IP" length="1" not-null="true"/>
+            <column name="V_Q_PRVNT_WO_CLOSE_OPEN_IP" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPrvntWoCloseOpenNc" type="string">
-            <column name="VALIDATE_QUERY_PRVNT_WO_CLOSE_OPEN_NC" length="1" not-null="true"/>
+            <column name="V_Q_PRVNT_WO_CLOSE_OPEN_NC" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPrvntWoCloseMissingConfig" type="string">
-            <column name="VALIDATE_QUERY_PRVNT_WO_CLOSE_MISSING_CONFIG" length="1" not-null="true"/>
+            <column name="V_Q_PRVNT_WO_CLOSE_MISSING_CON" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPrvntWoCloseIncompConfig" type="string">
-            <column name="VALIDATE_QUERY_PRVNT_WO_CLOSE_INCOMP_CONFIG" length="1" not-null="true"/>
+            <column name="V_Q_PRVNT_WO_CLOSE_INCOMP_CONF" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPrvntWoCloseDeviceConfig" type="string">
-            <column name="VALIDATE_QUERY_PRVNT_WO_CLOSE_DEVICE_CONFIG" length="1" not-null="true"/>
+            <column name="V_Q_PRVNT_WO_CLOSE_DEVICE_CONF" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPrvntWoCloseRoutedQty" type="string">
-            <column name="VALIDATE_QUERY_PRVNT_WO_CLOSE_ROUTED_QTY" length="1" not-null="true"/>
+            <column name="V_Q_PRVNT_WO_CLOSE_ROUTED_QTY" length="1" not-null="true"/>
         </property>
         <property name="validateQueryItemTypeEng" type="string">
-            <column name="VALIDATE_QUERY_ITEM_TYPE_ENG" length="1" not-null="true"/>
+            <column name="V_Q_ITEM_TYPE_ENG" length="1" not-null="true"/>
         </property>
         <property name="validateQueryItemTypeManf" type="string">
-            <column name="VALIDATE_QUERY_ITEM_TYPE_MANF" length="1" not-null="true"/>
+            <column name="V_Q_ITEM_TYPE_MANF" length="1" not-null="true"/>
         </property>
         <property name="validateQueryItemTypePhantom" type="string">
-            <column name="VALIDATE_QUERY_ITEM_TYPE_PHANTOM" length="1" not-null="true"/>
+            <column name="V_Q_ITEM_TYPE_PHANTOM" length="1" not-null="true"/>
         </property>
         <property name="validateQueryItemTypeRepair" type="string">
-            <column name="VALIDATE_QUERY_ITEM_TYPE_REPAIR" length="1" not-null="true"/>
+            <column name="V_Q_ITEM_TYPE_REPAIR" length="1" not-null="true"/>
         </property>
         <property name="validateQueryProprietary" type="string">
-            <column name="VALIDATE_QUERY_PROPRIETARY" length="1" not-null="true"/>
+            <column name="V_Q_PROPRIETARY" length="1" not-null="true"/>
         </property>
         <property name="validateQueryTariffCode" type="string">
-            <column name="VALIDATE_QUERY_TARIFF_CODE" length="1" not-null="true"/>
+            <column name="V_Q_TARIFF_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryCountryCode" type="string">
-            <column name="VALIDATE_QUERY_COUNTRY_CODE" length="1" not-null="true"/>
+            <column name="V_Q_COUNTRY_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryDesignAuthority" type="string">
-            <column name="VALIDATE_QUERY_DESIGN_AUTHORITY" length="1" not-null="true"/>
+            <column name="V_Q_DESIGN_AUTHORITY" length="1" not-null="true"/>
         </property>
         <property name="validateQueryEndUsePartModelNumberLoginId" type="string">
-            <column name="VALIDATE_QUERY_END_USE_PART_MODEL_NUMBER_LOGIN_ID" length="1" not-null="true"/>
+            <column name="V_Q_END_USE_PART_MODEL_NUMBER_" length="1" not-null="true"/>
         </property>
         <property name="validateQueryEmailReceipt" type="string">
-            <column name="VALIDATE_QUERY_EMAIL_RECEIPT" length="1" not-null="true"/>
+            <column name="V_Q_EMAIL_RECEIPT" length="1" not-null="true"/>
         </property>
         <property name="validateQueryAutoGenSnOff" type="string">
-            <column name="VALIDATE_QUERY_AUTO_GEN_SN_OFF" length="1" not-null="true"/>
+            <column name="V_Q_AUTO_GEN_SN_OFF" length="1" not-null="true"/>
         </property>
         <property name="validateQueryAutoGenSnScreen" type="string">
-            <column name="VALIDATE_QUERY_AUTO_GEN_SN_SCREEN" length="1" not-null="true"/>
+            <column name="V_Q_AUTO_GEN_SN_SCREEN" length="1" not-null="true"/>
         </property>
         <property name="validateQueryAutoGenSnInterface" type="string">
-            <column name="VALIDATE_QUERY_AUTO_GEN_SN_INTERFACE" length="1" not-null="true"/>
+            <column name="V_Q_AUTO_GEN_SN_INTERFACE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryStartingSerialNumber" type="string">
-            <column name="VALIDATE_QUERY_STARTING_SERIAL_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_STARTING_SERIAL_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryLastSerialNumberUsed" type="string">
-            <column name="VALIDATE_QUERY_LAST_SERIAL_NUMBER_USED" length="1" not-null="true"/>
+            <column name="V_Q_LAST_SERIAL_NUMBER_USED" length="1" not-null="true"/>
         </property>
         <property name="validateQueryEndingSerialNumber" type="string">
-            <column name="VALIDATE_QUERY_ENDING_SERIAL_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_ENDING_SERIAL_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQuerySerialNumUniqnessPn" type="string">
-            <column name="VALIDATE_QUERY_SERIAL_NUM_UNIQNESS_PN" length="1" not-null="true"/>
+            <column name="V_Q_SERIAL_NUM_UNIQNESS_PN" length="1" not-null="true"/>
         </property>
         <property name="validateQuerySerialNumUniqnessSn" type="string">
-            <column name="VALIDATE_QUERY_SERIAL_NUM_UNIQNESS_SN" length="1" not-null="true"/>
+            <column name="V_Q_SERIAL_NUM_UNIQNESS_SN" length="1" not-null="true"/>
         </property>
         <property name="validateQuerySerialNumUniqnessFamily" type="string">
-            <column name="VALIDATE_QUERY_SERIAL_NUM_UNIQNESS_FAMILY" length="1" not-null="true"/>
+            <column name="V_Q_SERIAL_NUM_UNIQNESS_FAMILY" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPartFamily" type="string">
-            <column name="VALIDATE_QUERY_PART_FAMILY" length="1" not-null="true"/>
+            <column name="V_Q_PART_FAMILY" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPatternNumber" type="string">
-            <column name="VALIDATE_QUERY_PATTERN_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_PATTERN_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPromptCustSnInfo" type="string">
-            <column name="VALIDATE_QUERY_PROMPT_CUST_SN_INFO" length="1" not-null="true"/>
+            <column name="V_Q_PROMPT_CUST_SN_INFO" length="1" not-null="true"/>
         </property>
         <property name="validateQueryAllowQtyGreaterThanOne" type="string">
-            <column name="VALIDATE_QUERY_ALLOW_QTY_GREATER_THAN_ONE" length="1" not-null="true"/>
+            <column name="V_Q_ALLOW_QTY_GREATER_THAN_ONE" length="1" not-null="true"/>
         </property>
         <property name="validateQueryManageByAssetNumber" type="string">
-            <column name="VALIDATE_QUERY_MANAGE_BY_ASSET_NUMBER" length="1" not-null="true"/>
+            <column name="V_Q_MANAGE_BY_ASSET_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateQueryExternallyManaged" type="string">
-            <column name="VALIDATE_QUERY_EXTERNALLY_MANAGED" length="1" not-null="true"/>
+            <column name="V_Q_EXTERNALLY_MANAGED" length="1" not-null="true"/>
         </property>
         <property name="validateQueryAllowSnSpecialChars" type="string">
-            <column name="VALIDATE_QUERY_ALLOW_SN_SPECIAL_CHARS" length="1" not-null="true"/>
+            <column name="V_Q_ALLOW_SN_SPECIAL_CHARS" length="1" not-null="true"/>
         </property>
         <property name="validateQueryDurationOnlyLabel" type="string">
-            <column name="VALIDATE_QUERY_DURATION_ONLY_LABEL" length="1" not-null="true"/>
+            <column name="V_Q_DURATION_ONLY_LABEL" length="1" not-null="true"/>
         </property>
         <property name="validateQueryRevisionLabel" type="string">
-            <column name="VALIDATE_QUERY_REVISION_LABEL" length="1" not-null="true"/>
+            <column name="V_Q_REVISION_LABEL" length="1" not-null="true"/>
         </property>
         <property name="validateQueryTraceByLabel" type="string">
-            <column name="VALIDATE_QUERY_TRACE_BY_LABEL" length="1" not-null="true"/>
+            <column name="V_Q_TRACE_BY_LABEL" length="1" not-null="true"/>
         </property>
         <property name="validateQuerySoftwareTypeLabel" type="string">
-            <column name="VALIDATE_QUERY_SOFTWARE_TYPE_LABEL" length="1" not-null="true"/>
+            <column name="V_Q_SOFTWARE_TYPE_LABEL" length="1" not-null="true"/>
         </property>
         <property name="validateQueryRiPlanningLabel" type="string">
-            <column name="VALIDATE_QUERY_RI_PLANNING_LABEL" length="1" not-null="true"/>
+            <column name="V_Q_RI_PLANNING_LABEL" length="1" not-null="true"/>
         </property>
         <property name="validateQueryPItemTypeLabel" type="string">
-            <column name="VALIDATE_QUERY_P_ITEM_TYPE_LABEL" length="1" not-null="true"/>
+            <column name="V_Q_P_ITEM_TYPE_LABEL" length="1" not-null="true"/>
         </property>
         <property name="validateQueryItemTypeLabel" type="string">
-            <column name="VALIDATE_QUERY_ITEM_TYPE_LABEL" length="1" not-null="true"/>
+            <column name="V_Q_ITEM_TYPE_LABEL" length="1" not-null="true"/>
         </property>
         <property name="validateQueryExportControlLabel" type="string">
-            <column name="VALIDATE_QUERY_EXPORT_CONTROL_LABEL" length="1" not-null="true"/>
+            <column name="V_Q_EXPORT_CONTROL_LABEL" length="1" not-null="true"/>
         </property>
         <property name="validateQuerySnControlLabel" type="string">
-            <column name="VALIDATE_QUERY_SN_CONTROL_LABEL" length="1" not-null="true"/>
+            <column name="V_Q_SN_CONTROL_LABEL" length="1" not-null="true"/>
         </property>
         <property name="validateQueryAutoGenerateSerialNumbersLabel" type="string">
-            <column name="VALIDATE_QUERY_AUTO_GENERATE_SERIAL_NUMBERS_LABEL" length="1" not-null="true"/>
+            <column name="V_Q_AUTO_GENERATE_SERIAL_NUMBE" length="1" not-null="true"/>
         </property>
         <property name="validateQuerySnUniqueControlLabel" type="string">
-            <column name="VALIDATE_QUERY_SN_UNIQUE_CONTROL_LABEL" length="1" not-null="true"/>
+            <column name="V_Q_SN_UNIQUE_CONTROL_LABEL" length="1" not-null="true"/>
         </property>
         <property name="validateQuerySnMgmtPeriphLabel" type="string">
-            <column name="VALIDATE_QUERY_SN_MGMT_PERIPH_LABEL" length="1" not-null="true"/>
+            <column name="V_Q_SN_MGMT_PERIPH_LABEL" length="1" not-null="true"/>
         </property>
         <property name="lockPartNumber" type="string">
-            <column name="LOCK_PART_NUMBER" length="1" not-null="true"/>
+            <column name="L_PART_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validatePartNumber" type="string">
-            <column name="VALIDATE_PART_NUMBER" length="1" not-null="true"/>
+            <column name="V_PART_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="lockPartRevision" type="string">
-            <column name="LOCK_PART_REVISION" length="1" not-null="true"/>
+            <column name="L_PART_REVISION" length="1" not-null="true"/>
         </property>
         <property name="validatePartRevision" type="string">
-            <column name="VALIDATE_PART_REVISION" length="1" not-null="true"/>
+            <column name="V_PART_REVISION" length="1" not-null="true"/>
         </property>
         <property name="lockPartIsOnHold" type="string">
-            <column name="LOCK_PART_IS_ON_HOLD" length="1" not-null="true"/>
+            <column name="L_PART_IS_ON_HOLD" length="1" not-null="true"/>
         </property>
         <property name="validatePartIsOnHold" type="string">
-            <column name="VALIDATE_PART_IS_ON_HOLD" length="1" not-null="true"/>
+            <column name="V_PART_IS_ON_HOLD" length="1" not-null="true"/>
         </property>
         <property name="lockPartBuyer" type="string">
-            <column name="LOCK_PART_BUYER" length="1" not-null="true"/>
+            <column name="L_PART_BUYER" length="1" not-null="true"/>
         </property>
         <property name="validatePartBuyer" type="string">
-            <column name="VALIDATE_PART_BUYER" length="1" not-null="true"/>
+            <column name="V_PART_BUYER" length="1" not-null="true"/>
         </property>
         <property name="lockPartPlanner" type="string">
-            <column name="LOCK_PART_PLANNER" length="1" not-null="true"/>
+            <column name="L_PART_PLANNER" length="1" not-null="true"/>
         </property>
         <property name="validatePartPlanner" type="string">
-            <column name="VALIDATE_PART_PLANNER" length="1" not-null="true"/>
+            <column name="V_PART_PLANNER" length="1" not-null="true"/>
         </property>
         <property name="lockPartDesc" type="string">
-            <column name="LOCK_PART_DESC" length="1" not-null="true"/>
+            <column name="L_PART_DESC" length="1" not-null="true"/>
         </property>
         <property name="validatePartDesc" type="string">
-            <column name="VALIDATE_PART_DESC" length="1" not-null="true"/>
+            <column name="V_PART_DESC" length="1" not-null="true"/>
         </property>
         <property name="lockProdGroup" type="string">
-            <column name="LOCK_PROD_GROUP" length="1" not-null="true"/>
+            <column name="L_PROD_GROUP" length="1" not-null="true"/>
         </property>
         <property name="validateProdGroup" type="string">
-            <column name="VALIDATE_PROD_GROUP" length="1" not-null="true"/>
+            <column name="V_PROD_GROUP" length="1" not-null="true"/>
         </property>
         <property name="lockProductSubgroup" type="string">
-            <column name="LOCK_PRODUCT_SUBGROUP" length="1" not-null="true"/>
+            <column name="L_PRODUCT_SUBGROUP" length="1" not-null="true"/>
         </property>
         <property name="validateProductSubgroup" type="string">
-            <column name="VALIDATE_PRODUCT_SUBGROUP" length="1" not-null="true"/>
+            <column name="V_PRODUCT_SUBGROUP" length="1" not-null="true"/>
         </property>
         <property name="lockDrawingNumber" type="string">
-            <column name="LOCK_DRAWING_NUMBER" length="1" not-null="true"/>
+            <column name="L_DRAWING_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateDrawingNumber" type="string">
-            <column name="VALIDATE_DRAWING_NUMBER" length="1" not-null="true"/>
+            <column name="V_DRAWING_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="lockMslLevel" type="string">
-            <column name="LOCK_MSL_LEVEL" length="1" not-null="true"/>
+            <column name="L_MSL_LEVEL" length="1" not-null="true"/>
         </property>
         <property name="validateMslLevel" type="string">
-            <column name="VALIDATE_MSL_LEVEL" length="1" not-null="true"/>
+            <column name="V_MSL_LEVEL" length="1" not-null="true"/>
         </property>
         <property name="lockPartCriticalityCode" type="string">
-            <column name="LOCK_PART_CRITICALITY_CODE" length="1" not-null="true"/>
+            <column name="L_PART_CRITICALITY_CODE" length="1" not-null="true"/>
         </property>
         <property name="validatePartCriticalityCode" type="string">
-            <column name="VALIDATE_PART_CRITICALITY_CODE" length="1" not-null="true"/>
+            <column name="V_PART_CRITICALITY_CODE" length="1" not-null="true"/>
         </property>
         <property name="lockUnitOfMeasure" type="string">
-            <column name="LOCK_UNIT_OF_MEASURE" length="1" not-null="true"/>
+            <column name="L_UNIT_OF_MEASURE" length="1" not-null="true"/>
         </property>
         <property name="validateUnitOfMeasure" type="string">
-            <column name="VALIDATE_UNIT_OF_MEASURE" length="1" not-null="true"/>
+            <column name="V_UNIT_OF_MEASURE" length="1" not-null="true"/>
         </property>
         <property name="lockCommRefNum" type="string">
-            <column name="LOCK_COMM_REF_NUM" length="1" not-null="true"/>
+            <column name="L_COMM_REF_NUM" length="1" not-null="true"/>
         </property>
         <property name="validateCommRefNum" type="string">
-            <column name="VALIDATE_COMM_REF_NUM" length="1" not-null="true"/>
+            <column name="V_COMM_REF_NUM" length="1" not-null="true"/>
         </property>
         <property name="lockRecevingOpportunityCount" type="string">
-            <column name="LOCK_RECEVING_OPPORTUNITY_COUNT" length="1" not-null="true"/>
+            <column name="L_RECEVING_OPPORTUNITY_COUNT" length="1" not-null="true"/>
         </property>
         <property name="validateRecevingOpportunityCount" type="string">
-            <column name="VALIDATE_RECEVING_OPPORTUNITY_COUNT" length="1" not-null="true"/>
+            <column name="V_RECEVING_OPPORTUNITY_COUNT" length="1" not-null="true"/>
         </property>
         <property name="lockPartStdCost" type="string">
-            <column name="LOCK_PART_STD_COST" length="1" not-null="true"/>
+            <column name="L_PART_STD_COST" length="1" not-null="true"/>
         </property>
         <property name="validatePartStdCost" type="string">
-            <column name="VALIDATE_PART_STD_COST" length="1" not-null="true"/>
+            <column name="V_PART_STD_COST" length="1" not-null="true"/>
         </property>
         <property name="lockModelNumber" type="string">
-            <column name="LOCK_MODEL_NUMBER" length="1" not-null="true"/>
+            <column name="L_MODEL_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateModelNumber" type="string">
-            <column name="VALIDATE_MODEL_NUMBER" length="1" not-null="true"/>
+            <column name="V_MODEL_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="lockClassCode" type="string">
-            <column name="LOCK_CLASS_CODE" length="1" not-null="true"/>
+            <column name="L_CLASS_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateClassCode" type="string">
-            <column name="VALIDATE_CLASS_CODE" length="1" not-null="true"/>
+            <column name="V_CLASS_CODE" length="1" not-null="true"/>
         </property>
         <property name="lockInvCode" type="string">
-            <column name="LOCK_INV_CODE" length="1" not-null="true"/>
+            <column name="L_INV_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateInvCode" type="string">
-            <column name="VALIDATE_INV_CODE" length="1" not-null="true"/>
+            <column name="V_INV_CODE" length="1" not-null="true"/>
         </property>
         <property name="lockPartGroup" type="string">
-            <column name="LOCK_PART_GROUP" length="1" not-null="true"/>
+            <column name="L_PART_GROUP" length="1" not-null="true"/>
         </property>
         <property name="validatePartGroup" type="string">
-            <column name="VALIDATE_PART_GROUP" length="1" not-null="true"/>
+            <column name="V_PART_GROUP" length="1" not-null="true"/>
         </property>
         <property name="lockFactoryCode" type="string">
-            <column name="LOCK_FACTORY_CODE" length="1" not-null="true"/>
+            <column name="L_FACTORY_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateFactoryCode" type="string">
-            <column name="VALIDATE_FACTORY_CODE" length="1" not-null="true"/>
+            <column name="V_FACTORY_CODE" length="1" not-null="true"/>
         </property>
         <property name="lockRouteCodeSn" type="string">
-            <column name="LOCK_ROUTE_CODE_SN" length="1" not-null="true"/>
+            <column name="L_ROUTE_CODE_SN" length="1" not-null="true"/>
         </property>
         <property name="validateRouteCodeSn" type="string">
-            <column name="VALIDATE_ROUTE_CODE_SN" length="1" not-null="true"/>
+            <column name="V_ROUTE_CODE_SN" length="1" not-null="true"/>
         </property>
         <property name="lockRouteNumber" type="string">
-            <column name="LOCK_ROUTE_NUMBER" length="1" not-null="true"/>
+            <column name="L_ROUTE_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateRouteNumber" type="string">
-            <column name="VALIDATE_ROUTE_NUMBER" length="1" not-null="true"/>
+            <column name="V_ROUTE_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="lockNationalStockNumber" type="string">
-            <column name="LOCK_NATIONAL_STOCK_NUMBER" length="1" not-null="true"/>
+            <column name="L_NATIONAL_STOCK_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateNationalStockNumber" type="string">
-            <column name="VALIDATE_NATIONAL_STOCK_NUMBER" length="1" not-null="true"/>
+            <column name="V_NATIONAL_STOCK_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="lockManufacturingPlanRequired" type="string">
-            <column name="LOCK_MANUFACTURING_PLAN_REQUIRED" length="1" not-null="true"/>
+            <column name="L_MANUFACTURING_PLAN_REQUIRED" length="1" not-null="true"/>
         </property>
         <property name="validateManufacturingPlanRequired" type="string">
-            <column name="VALIDATE_MANUFACTURING_PLAN_REQUIRED" length="1" not-null="true"/>
+            <column name="V_MANUFACTURING_PLAN_REQUIRED" length="1" not-null="true"/>
         </property>
         <property name="lockPlanningApprovalType" type="string">
-            <column name="LOCK_PLANNING_APPROVAL_TYPE" length="1" not-null="true"/>
+            <column name="L_PLANNING_APPROVAL_TYPE" length="1" not-null="true"/>
         </property>
         <property name="validatePlanningApprovalType" type="string">
-            <column name="VALIDATE_PLANNING_APPROVAL_TYPE" length="1" not-null="true"/>
+            <column name="V_PLANNING_APPROVAL_TYPE" length="1" not-null="true"/>
         </property>
         <property name="lockLimitEditUserToChangeInventoryStatusOnly" type="string">
-            <column name="LOCK_LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY" length="1" not-null="true"/>
+            <column name="L_LIMIT_EDIT_USER_TO_CHANGE_IN" length="1" not-null="true"/>
         </property>
         <property name="validateLimitEditUserToChangeInventoryStatusOnly" type="string">
-            <column name="VALIDATE_LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY" length="1" not-null="true"/>
+            <column name="V_LIMIT_EDIT_USER_TO_CHANGE_IN" length="1" not-null="true"/>
         </property>
         <property name="lockTimeControlledItem" type="string">
-            <column name="LOCK_TIME_CONTROLLED_ITEM" length="1" not-null="true"/>
+            <column name="L_TIME_CONTROLLED_ITEM" length="1" not-null="true"/>
         </property>
         <property name="validateTimeControlledItem" type="string">
-            <column name="VALIDATE_TIME_CONTROLLED_ITEM" length="1" not-null="true"/>
+            <column name="V_TIME_CONTROLLED_ITEM" length="1" not-null="true"/>
         </property>
         <property name="lockLifeCycleDuration" type="string">
-            <column name="LOCK_LIFE_CYCLE_DURATION" length="1" not-null="true"/>
+            <column name="L_LIFE_CYCLE_DURATION" length="1" not-null="true"/>
         </property>
         <property name="validateLifeCycleDuration" type="string">
-            <column name="VALIDATE_LIFE_CYCLE_DURATION" length="1" not-null="true"/>
+            <column name="V_LIFE_CYCLE_DURATION" length="1" not-null="true"/>
         </property>
         <property name="lockShelfLife" type="string">
-            <column name="LOCK_SHELF_LIFE" length="1" not-null="true"/>
+            <column name="L_SHELF_LIFE" length="1" not-null="true"/>
         </property>
         <property name="validateShelfLife" type="string">
-            <column name="VALIDATE_SHELF_LIFE" length="1" not-null="true"/>
+            <column name="V_SHELF_LIFE" length="1" not-null="true"/>
         </property>
         <property name="lockShelfLifeWarningDays" type="string">
-            <column name="LOCK_SHELF_LIFE_WARNING_DAYS" length="1" not-null="true"/>
+            <column name="L_SHELF_LIFE_WARNING_DAYS" length="1" not-null="true"/>
         </property>
         <property name="validateShelfLifeWarningDays" type="string">
-            <column name="VALIDATE_SHELF_LIFE_WARNING_DAYS" length="1" not-null="true"/>
+            <column name="V_SHELF_LIFE_WARNING_DAYS" length="1" not-null="true"/>
         </property>
         <property name="lockShelfLifeDaysWip" type="string">
-            <column name="LOCK_SHELF_LIFE_DAYS_WIP" length="1" not-null="true"/>
+            <column name="L_SHELF_LIFE_DAYS_WIP" length="1" not-null="true"/>
         </property>
         <property name="validateShelfLifeDaysWip" type="string">
-            <column name="VALIDATE_SHELF_LIFE_DAYS_WIP" length="1" not-null="true"/>
+            <column name="V_SHELF_LIFE_DAYS_WIP" length="1" not-null="true"/>
         </property>
         <property name="lockLifeLimitDays" type="string">
-            <column name="LOCK_LIFE_LIMIT_DAYS" length="1" not-null="true"/>
+            <column name="L_LIFE_LIMIT_DAYS" length="1" not-null="true"/>
         </property>
         <property name="validateLifeLimitDays" type="string">
-            <column name="VALIDATE_LIFE_LIMIT_DAYS" length="1" not-null="true"/>
+            <column name="V_LIFE_LIMIT_DAYS" length="1" not-null="true"/>
         </property>
         <property name="lockRequireManufactureDate" type="string">
-            <column name="LOCK_REQUIRE_MANUFACTURE_DATE" length="1" not-null="true"/>
+            <column name="L_REQUIRE_MANUFACTURE_DATE" length="1" not-null="true"/>
         </property>
         <property name="validateRequireManufactureDate" type="string">
-            <column name="VALIDATE_REQUIRE_MANUFACTURE_DATE" length="1" not-null="true"/>
+            <column name="V_REQUIRE_MANUFACTURE_DATE" length="1" not-null="true"/>
         </property>
         <property name="lockWarnDaysPastManufacture" type="string">
-            <column name="LOCK_WARN_DAYS_PAST_MANUFACTURE" length="1" not-null="true"/>
+            <column name="L_WARN_DAYS_PAST_MANUFACTURE" length="1" not-null="true"/>
         </property>
         <property name="validateWarnDaysPastManufacture" type="string">
-            <column name="VALIDATE_WARN_DAYS_PAST_MANUFACTURE" length="1" not-null="true"/>
+            <column name="V_WARN_DAYS_PAST_MANUFACTURE" length="1" not-null="true"/>
         </property>
         <property name="lockTemperatureControlledItem" type="string">
-            <column name="LOCK_TEMPERATURE_CONTROLLED_ITEM" length="1" not-null="true"/>
+            <column name="L_TEMPERATURE_CONTROLLED_ITEM" length="1" not-null="true"/>
         </property>
         <property name="validateTemperatureControlledItem" type="string">
-            <column name="VALIDATE_TEMPERATURE_CONTROLLED_ITEM" length="1" not-null="true"/>
+            <column name="V_TEMPERATURE_CONTROLLED_ITEM" length="1" not-null="true"/>
         </property>
         <property name="lockRoomLifeMinutes" type="string">
-            <column name="LOCK_ROOM_LIFE_MINUTES" length="1" not-null="true"/>
+            <column name="L_ROOM_LIFE_MINUTES" length="1" not-null="true"/>
         </property>
         <property name="validateRoomLifeMinutes" type="string">
-            <column name="VALIDATE_ROOM_LIFE_MINUTES" length="1" not-null="true"/>
+            <column name="V_ROOM_LIFE_MINUTES" length="1" not-null="true"/>
         </property>
         <property name="lockRoomLifeWarningMinutes" type="string">
-            <column name="LOCK_ROOM_LIFE_WARNING_MINUTES" length="1" not-null="true"/>
+            <column name="L_ROOM_LIFE_WARNING_MINUTES" length="1" not-null="true"/>
         </property>
         <property name="validateRoomLifeWarningMinutes" type="string">
-            <column name="VALIDATE_ROOM_LIFE_WARNING_MINUTES" length="1" not-null="true"/>
+            <column name="V_ROOM_LIFE_WARNING_MINUTES" length="1" not-null="true"/>
         </property>
         <property name="lockCoolerLifeMinutes" type="string">
-            <column name="LOCK_COOLER_LIFE_MINUTES" length="1" not-null="true"/>
+            <column name="L_COOLER_LIFE_MINUTES" length="1" not-null="true"/>
         </property>
         <property name="validateCoolerLifeMinutes" type="string">
-            <column name="VALIDATE_COOLER_LIFE_MINUTES" length="1" not-null="true"/>
+            <column name="V_COOLER_LIFE_MINUTES" length="1" not-null="true"/>
         </property>
         <property name="lockMinimumWarmupMinutes" type="string">
-            <column name="LOCK_MINIMUM_WARMUP_MINUTES" length="1" not-null="true"/>
+            <column name="L_MINIMUM_WARMUP_MINUTES" length="1" not-null="true"/>
         </property>
         <property name="validateMinimumWarmupMinutes" type="string">
-            <column name="VALIDATE_MINIMUM_WARMUP_MINUTES" length="1" not-null="true"/>
+            <column name="V_MINIMUM_WARMUP_MINUTES" length="1" not-null="true"/>
         </property>
         <property name="lockRequalificationLimit" type="string">
-            <column name="LOCK_REQUALIFICATION_LIMIT" length="1" not-null="true"/>
+            <column name="L_REQUALIFICATION_LIMIT" length="1" not-null="true"/>
         </property>
         <property name="validateRequalificationLimit" type="string">
-            <column name="VALIDATE_REQUALIFICATION_LIMIT" length="1" not-null="true"/>
+            <column name="V_REQUALIFICATION_LIMIT" length="1" not-null="true"/>
         </property>
         <property name="lockSuppressMatAllocToHost" type="string">
-            <column name="LOCK_SUPPRESS_MAT_ALLOC_TO_HOST" length="1" not-null="true"/>
+            <column name="L_SUPPRESS_MAT_ALLOC_TO_HOST" length="1" not-null="true"/>
         </property>
         <property name="validateSuppressMatAllocToHost" type="string">
-            <column name="VALIDATE_SUPPRESS_MAT_ALLOC_TO_HOST" length="1" not-null="true"/>
+            <column name="V_SUPPRESS_MAT_ALLOC_TO_HOST" length="1" not-null="true"/>
         </property>
         <property name="lockCureType" type="string">
-            <column name="LOCK_CURE_TYPE" length="1" not-null="true"/>
+            <column name="L_CURE_TYPE" length="1" not-null="true"/>
         </property>
         <property name="validateCureType" type="string">
-            <column name="VALIDATE_CURE_TYPE" length="1" not-null="true"/>
+            <column name="V_CURE_TYPE" length="1" not-null="true"/>
         </property>
         <property name="lockTraceBySerialNumber" type="string">
-            <column name="LOCK_TRACE_BY_SERIAL_NUMBER" length="1" not-null="true"/>
+            <column name="L_TRACE_BY_SERIAL_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateTraceBySerialNumber" type="string">
-            <column name="VALIDATE_TRACE_BY_SERIAL_NUMBER" length="1" not-null="true"/>
+            <column name="V_TRACE_BY_SERIAL_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="lockTraceByHeatCode" type="string">
-            <column name="LOCK_TRACE_BY_HEAT_CODE" length="1" not-null="true"/>
+            <column name="L_TRACE_BY_HEAT_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateTraceByHeatCode" type="string">
-            <column name="VALIDATE_TRACE_BY_HEAT_CODE" length="1" not-null="true"/>
+            <column name="V_TRACE_BY_HEAT_CODE" length="1" not-null="true"/>
         </property>
         <property name="lockTraceByLotCode" type="string">
-            <column name="LOCK_TRACE_BY_LOT_CODE" length="1" not-null="true"/>
+            <column name="L_TRACE_BY_LOT_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateTraceByLotCode" type="string">
-            <column name="VALIDATE_TRACE_BY_LOT_CODE" length="1" not-null="true"/>
+            <column name="V_TRACE_BY_LOT_CODE" length="1" not-null="true"/>
         </property>
         <property name="lockTraceByTraceCode" type="string">
-            <column name="LOCK_TRACE_BY_TRACE_CODE" length="1" not-null="true"/>
+            <column name="L_TRACE_BY_TRACE_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateTraceByTraceCode" type="string">
-            <column name="VALIDATE_TRACE_BY_TRACE_CODE" length="1" not-null="true"/>
+            <column name="V_TRACE_BY_TRACE_CODE" length="1" not-null="true"/>
         </property>
         <property name="lockTraceByDateCode" type="string">
-            <column name="LOCK_TRACE_BY_DATE_CODE" length="1" not-null="true"/>
+            <column name="L_TRACE_BY_DATE_CODE" length="1" not-null="true"/>
         </property>
         <property name="validateTraceByDateCode" type="string">
-            <column name="VALIDATE_TRACE_BY_DATE_CODE" length="1" not-null="true"/>
+            <column name="V_TRACE_BY_DATE_CODE" length="1" not-null="true"/>
         </property>
         <property name="lockTraceByWorkOrder" type="string">
-            <column name="LOCK_TRACE_BY_WORK_ORDER" length="1" not-null="true"/>
+            <column name="L_TRACE_BY_WORK_ORDER" length="1" not-null="true"/>
         </property>
         <property name="validateTraceByWorkOrder" type="string">
-            <column name="VALIDATE_TRACE_BY_WORK_ORDER" length="1" not-null="true"/>
+            <column name="V_TRACE_BY_WORK_ORDER" length="1" not-null="true"/>
         </property>
         <property name="lockTraceByReceiverNumber" type="string">
-            <column name="LOCK_TRACE_BY_RECEIVER_NUMBER" length="1" not-null="true"/>
+            <column name="L_TRACE_BY_RECEIVER_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateTraceByReceiverNumber" type="string">
-            <column name="VALIDATE_TRACE_BY_RECEIVER_NUMBER" length="1" not-null="true"/>
+            <column name="V_TRACE_BY_RECEIVER_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="lockTraceByUid" type="string">
-            <column name="LOCK_TRACE_BY_UID" length="1" not-null="true"/>
+            <column name="L_TRACE_BY_UID" length="1" not-null="true"/>
         </property>
         <property name="validateTraceByUid" type="string">
-            <column name="VALIDATE_TRACE_BY_UID" length="1" not-null="true"/>
+            <column name="V_TRACE_BY_UID" length="1" not-null="true"/>
         </property>
         <property name="lockTraceByShelfLife" type="string">
-            <column name="LOCK_TRACE_BY_SHELF_LIFE" length="1" not-null="true"/>
+            <column name="L_TRACE_BY_SHELF_LIFE" length="1" not-null="true"/>
         </property>
         <property name="validateTraceByShelfLife" type="string">
-            <column name="VALIDATE_TRACE_BY_SHELF_LIFE" length="1" not-null="true"/>
+            <column name="V_TRACE_BY_SHELF_LIFE" length="1" not-null="true"/>
         </property>
         <property name="lockTraceByInventoryItemNumber" type="string">
-            <column name="LOCK_TRACE_BY_INVENTORY_ITEM_NUMBER" length="1" not-null="true"/>
+            <column name="L_TRACE_BY_INVENTORY_ITEM_NUMB" length="1" not-null="true"/>
         </property>
         <property name="validateTraceByInventoryItemNumber" type="string">
-            <column name="VALIDATE_TRACE_BY_INVENTORY_ITEM_NUMBER" length="1" not-null="true"/>
+            <column name="V_TRACE_BY_INVENTORY_ITEM_NUMB" length="1" not-null="true"/>
         </property>
         <property name="lockItemType" type="string">
-            <column name="LOCK_ITEM_TYPE" length="1" not-null="true"/>
+            <column name="L_ITEM_TYPE" length="1" not-null="true"/>
         </property>
         <property name="validateItemType" type="string">
-            <column name="VALIDATE_ITEM_TYPE" length="1" not-null="true"/>
+            <column name="V_ITEM_TYPE" length="1" not-null="true"/>
         </property>
         <property name="lockAppliesToFracas" type="string">
-            <column name="LOCK_APPLIES_TO_FRACAS" length="1" not-null="true"/>
+            <column name="L_APPLIES_TO_FRACAS" length="1" not-null="true"/>
         </property>
         <property name="validateAppliesToFracas" type="string">
-            <column name="VALIDATE_APPLIES_TO_FRACAS" length="1" not-null="true"/>
+            <column name="V_APPLIES_TO_FRACAS" length="1" not-null="true"/>
         </property>
         <property name="lockConfigurationRequired" type="string">
-            <column name="LOCK_CONFIGURATION_REQUIRED" length="1" not-null="true"/>
+            <column name="L_CONFIGURATION_REQUIRED" length="1" not-null="true"/>
         </property>
         <property name="validateConfigurationRequired" type="string">
-            <column name="VALIDATE_CONFIGURATION_REQUIRED" length="1" not-null="true"/>
+            <column name="V_CONFIGURATION_REQUIRED" length="1" not-null="true"/>
         </property>
         <property name="lockLineReplaceableUnit" type="string">
-            <column name="LOCK_LINE_REPLACEABLE_UNIT" length="1" not-null="true"/>
+            <column name="L_LINE_REPLACEABLE_UNIT" length="1" not-null="true"/>
         </property>
         <property name="validateLineReplaceableUnit" type="string">
-            <column name="VALIDATE_LINE_REPLACEABLE_UNIT" length="1" not-null="true"/>
+            <column name="V_LINE_REPLACEABLE_UNIT" length="1" not-null="true"/>
         </property>
         <property name="lockHazmatControlled" type="string">
-            <column name="LOCK_HAZMAT_CONTROLLED" length="1" not-null="true"/>
+            <column name="L_HAZMAT_CONTROLLED" length="1" not-null="true"/>
         </property>
         <property name="validateHazmatControlled" type="string">
-            <column name="VALIDATE_HAZMAT_CONTROLLED" length="1" not-null="true"/>
+            <column name="V_HAZMAT_CONTROLLED" length="1" not-null="true"/>
         </property>
         <property name="lockMsdsNumber" type="string">
-            <column name="LOCK_MSDS_NUMBER" length="1" not-null="true"/>
+            <column name="L_MSDS_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="validateMsdsNumber" type="string">
-            <column name="VALIDATE_MSDS_NUMBER" length="1" not-null="true"/>
+            <column name="V_MSDS_NUMBER" length="1" not-null="true"/>
         </property>
         <property name="lockCotsItem" type="string">
-            <column name="LOCK_COTS_ITEM" length="1" not-null="true"/>
+            <column name="L_COTS_ITEM" length="1" not-null="true"/>
         </property>
         <property name="validateCotsItem" type="string">
-            <column name="VALIDATE_COTS_ITEM" length="1" not-null="true"/>
+            <column name="V_COTS_ITEM" length="1" not-null="true"/>
         </property>
         <property name="lockCustomerReportable" type="string">
-            <column name="LOCK_CUSTOMER_REPORTABLE" length="1" not-null="true"/>
+            <column name="L_CUSTOMER_REPORTABLE" length="1" not-null="true"/>
         </property>
         <property name="validateCustomerReportable" type="string">
-            <column name="VALIDATE_CUSTOMER_REPORTABLE" length="1" not-null="true"/>
+            <column name="V_CUSTOMER_REPORTABLE" length="1" not-null="true"/>
         </property>
         <property name="lockSoftwareRequired" type="string">
-            <column name="LOCK_SOFTWARE_REQUIRED" length="1" not-null="true"/>
+            <column name="L_SOFTWARE_REQUIRED" length="1" not-null="true"/>
         </property>
         <property name="validateSoftwareRequired" type="string">
-            <column name="VALIDATE_SOFTWARE_REQUIRED" length="1" not-null="true"/>
+            <column name="V_SOFTWARE_REQUIRED" length="1" not-null="true"/>
         </property>
         <property name="lockSoftwareType" type="string">
-            <column name="LOCK_SOFTWARE_TYPE" length="1" not-null="true"/>
+            <column name="L_SOFTWARE_TYPE" length="1" not-null="true"/>
         </property>
         <property name="validateSoftwareType" type="string">
-            <column name="VALIDATE_SOFTWARE_TYPE" length="1" not-null="true"/>
+            <column name="V_SOFTWARE_TYPE" length="1" not-null="true"/>
         </property>
         <property name="validateDurationOnlyLabel" type="string">
-            <column name="VALIDATE_DURATION_ONLY_LABEL" length="1" not-null="true"/>
+            <column name="V_DURATION_ONLY_LABEL" length="1" not-null="true"/>
         </property>
         <property name="validateTraceByLabel" type="string">
-            <column name="VALIDATE_TRACE_BY_LABEL" length="1" not-null="true"/>
+            <column name="V_TRACE_BY_LABEL" length="1" not-null="true"/>
         </property>
     </class>
     <database-object>
@@ -691,7 +691,7 @@
     </database-object>
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "AC_ITEM_MASTER_UI_CONFIG1" ON "AC_ITEM_MASTER_UI_CONFIG" ("SECURITY_GROUP", "UI_CONFIG_REV", "BUSINESS_UNIT")
+            CREATE UNIQUE INDEX "AC_ITEM_MASTER_UI_CONFIG1" ON "AC_ITEM_MASTER_UI_CONFIG" ("SECURITY_GROUP", "UI_CONFIG_REV")
         </create>
         <drop></drop>
     </database-object>
