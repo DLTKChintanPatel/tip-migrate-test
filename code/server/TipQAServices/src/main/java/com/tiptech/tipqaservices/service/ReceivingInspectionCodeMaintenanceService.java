@@ -1640,12 +1640,14 @@ public class ReceivingInspectionCodeMaintenanceService {
                                 }
                                 List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForReport(attachmentGroup.getAttachmentGrp(), request.getBusinessUnit(), attachmentGroup.getModuleType());
                                 for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
-                                    OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
-                                        +File.separator + attachmentResponse.getFilename());
-                                    if(attachmentResponse.getAttachment() != null) {
-                                        attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    if("T".equals(attachmentResponse.getStoreFile())) {
+                                        OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                                                +File.separator + attachmentResponse.getFilename());
+                                        if(attachmentResponse.getAttachment() != null) {
+                                            attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                        }
+                                        attachmentOutputStream.close();
                                     }
-                                    attachmentOutputStream.close();
                                 }
                             }
                         }

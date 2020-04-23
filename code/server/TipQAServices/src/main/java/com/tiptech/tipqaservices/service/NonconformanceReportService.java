@@ -1,4 +1,4 @@
-// LINT_TAG 136FBA2BECF82A16A28AE9E29350B57CF0F1A4581C1504E9EA8B2C5E0F7B32A6
+// LINT_TAG BFF973E2F4A751E7BBF2EE172CC742BCC8F09089111E358F60204BA981E75597
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -374,12 +374,14 @@ public class NonconformanceReportService {
                                 attachmentRequest.setModuleType("NC");
                                 List<AttachmentResponseDTO> attachmentResponseList = getAttachmentListForNcReport(attachmentRequest);
                                 for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
-                                    OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
-                                            + File.separator + attachmentResponse.getFilename());
-                                    if(attachmentResponse.getAttachment() != null) {
-                                        attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    if("T".equals(attachmentResponse.getStoreFile())) {
+                                        OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
+                                                + File.separator + attachmentResponse.getFilename());
+                                        if(attachmentResponse.getAttachment() != null) {
+                                            attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                        }
+                                        attachmentOutputStream.close();
                                     }
-                                    attachmentOutputStream.close();
                                 }
                             }
                         }

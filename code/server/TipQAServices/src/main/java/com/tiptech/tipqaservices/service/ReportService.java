@@ -1,4 +1,4 @@
-// LINT_TAG 304D795AA78A3946037F689E8EB68050639B639BAE9BF27B93FD6035770ACD5A
+// LINT_TAG 403F61B1F606122AD28CAB1C0A836D65D491FCB484AC9BE635434AA47A6E62A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -297,12 +297,14 @@ public class ReportService {
                                 }
                                 List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForReport(attachmentGroup.getAttachmentGrp(), businessUnit, attachmentGroup.getModuleType());
                                 for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
-                                    OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
-                                        +File.separator + attachmentResponse.getFilename());
-                                    if(attachmentResponse.getAttachment() != null) {
-                                        attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    if("T".equals(attachmentResponse.getStoreFile())) {
+                                        OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                                                +File.separator + attachmentResponse.getFilename());
+                                        if(attachmentResponse.getAttachment() != null) {
+                                            attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                        }
+                                        attachmentOutputStream.close();
                                     }
-                                    attachmentOutputStream.close();
                                 }
                             }
                         }
