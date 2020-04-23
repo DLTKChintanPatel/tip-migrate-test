@@ -1,4 +1,4 @@
-// LINT_TAG 4641C7917922E938C17E55EE0AC8A4B61BA4254D1C0FB9B687F37A7EF97F73C6
+// LINT_TAG A992F3C2FEDCAC2C35BBC8D2C6A95459A95E76478620CCF6A14C94482C6C81B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -501,7 +501,25 @@ public class ItemDAO extends BaseDAO {
         GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
         return gItemMaster;
     }
-    
+
+    @Transactional
+    public GItemMaster getItemMasterAll(String partNumber, String rStatus, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        return getItemMaster( partNumber, rStatus, businessUnits, session);
+    }
+
+    public GItemMaster getItemMaster(String partNumber, String rStatus, List<String> businessUnits, Session session) {
+        Criteria cr = session.createCriteria(GItemMaster.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        if(!isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
+
+        GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
+        return gItemMaster;
+    }
+
     @Transactional
     public GItemMasterExt getItemMasterExt(String partNumber, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
