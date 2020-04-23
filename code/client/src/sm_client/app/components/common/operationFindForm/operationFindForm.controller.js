@@ -1,4 +1,4 @@
-// LINT_TAG F01E97884620AF45E2EEC03D616917C6C7F6AD280AED228FF2A68464D8814A2F
+// LINT_TAG E6E168F7DCF608F714B1425CC4B562F666BDFBC7A5DF16E29664585F7E5393B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -73,10 +73,10 @@ class OperationFindFormController extends ComponentController {
 
         if (lookupParams.appliesTo && lookupParams.appliesTo.length > 0) {
             this.fixedAppliesTo = true;
-            this.findForm.appliesToIp = lookupParams.appliesTo.indexOf("APPLIES_TO_IP") != -1;
-            this.findForm.appliesToRouting = lookupParams.appliesTo.indexOf("APPLIES_TO_ROUTING") != -1;
-            this.findForm.appliesToNc = lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1;
-            this.findForm.appliesToSpc = lookupParams.appliesTo.indexOf("APPLIES_TO_SPC") != -1;
+            this.findForm.appliesToIp = lookupParams.appliesTo.indexOf("APPLIES_TO_IP") != -1 ? true : undefined;
+            this.findForm.appliesToRouting = lookupParams.appliesTo.indexOf("APPLIES_TO_ROUTING") != -1 ? true : undefined;
+            this.findForm.appliesToNc = lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1 ? true : undefined;
+            this.findForm.appliesToSpc = lookupParams.appliesTo.indexOf("APPLIES_TO_SPC") != -1 ? true : undefined;
         } else {
             this.fixedAppliesTo = undefined;
             this.findForm.appliesToIp = undefined;
