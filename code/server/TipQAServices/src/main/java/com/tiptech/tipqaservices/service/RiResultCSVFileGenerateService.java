@@ -1,4 +1,4 @@
-// LINT_TAG FCCC9359FAF0D1E266744FF0F4C25137348194C303F53A217B970C7F7F77D42D
+// LINT_TAG CEE42073440CF9EEB36A176E8B84FEC0BCE67FC11F090C264A4167341BEE266B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.RiResultCSVGenerateRequestDTO;
@@ -41,6 +41,8 @@ public class RiResultCSVFileGenerateService {
         header.add(new CSVField("wdsProject", "PROJECT"));
         header.add(new CSVField("projectDesc", "PROJECT_DESCRIPTION"));
         header.add(new CSVField("uom", "UOM"));
+        header.add(new CSVField("serialNumber", "SERIAL_NUMBER_"));
+        header.add(new CSVField("lotCode", "LOT_CODE"));
 //        for(int i = 1; i < 31; i++) {
 //            header.add(new CSVField("serialNumber" + i, "SERIAL_NUMBER_" + i));
 //            header.add(new CSVField("lotCode" + i, "LOT_CODE" + i));
@@ -93,6 +95,12 @@ public class RiResultCSVFileGenerateService {
         }
         if(req.getUom() != null) {
             entry.put("uom", req.getUom());
+        }
+        if(req.getProjectDesc() != null) {
+            entry.put("lotCode", req.getLotCode());
+        }
+        if(req.getUom() != null) {
+            entry.put("serialNumber", req.getSerialNumber());
         }
 //        if(req.getSerialList() != null) {
 ////            int i = 1;

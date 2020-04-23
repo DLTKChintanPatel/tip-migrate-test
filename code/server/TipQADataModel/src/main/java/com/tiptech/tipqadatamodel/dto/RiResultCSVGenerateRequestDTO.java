@@ -1,4 +1,4 @@
-// LINT_TAG E70BF41FA2BE1324360B13FF3E8929C0AAF19DD4512D30E3660507A4859D73D4
+// LINT_TAG 326934BB561207C7BF831D83EADFB6B45D9A8CA53B7529CD7AA31AF705E688F9
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -23,6 +23,8 @@ public class RiResultCSVGenerateRequestDTO {
     private String projectDesc;
     private Date dateCompleted;
     private String uom;
+    private String lotCode;
+    private String serialNumber;
     private List<RiResultSerialDTO> serialList;
 
     public String getReceiverNum() {
@@ -167,5 +169,21 @@ public class RiResultCSVGenerateRequestDTO {
 
     public void setSerialList(List<RiResultSerialDTO> serialList) {
         this.serialList = serialList;
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
     }
 }
