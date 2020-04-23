@@ -1,4 +1,4 @@
-// LINT_TAG 93D274F691CF1301B09C24AA3D4B39E24368FCC647065290FCE23F67F686DC0
+// LINT_TAG 4EA4E59C75F74302B2294BBA96BCDA7FE708E6D6EB827D1CB869E55C3D24B2C
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -100,6 +100,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 $(`#${$stateParams.focusId}`).focus();
             }, 500);
         }
+
+        this.findFormLoaded = {
+            "infoDrillDown": true
+        };
     }
 
     initializeRiIdentificationFields() {
