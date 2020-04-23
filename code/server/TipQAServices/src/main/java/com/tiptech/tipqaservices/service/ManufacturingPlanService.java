@@ -1,4 +1,4 @@
-// LINT_TAG 53E3C4C3A6817ED197B3C0C4032473959D95374F84AD2F3B6A2BC8690DF8FE37
+// LINT_TAG DBEAF10D352D876D13B7151CA963242F5199A0949047B8EF66EEB025C9AB6EAC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -958,13 +958,11 @@ public class ManufacturingPlanService {
                 } else {
                     //need to bring instructions if plan specific 
 //                    List<SnSpecInstructions> instructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(step.getOperationCode(),
-//                            latestPlan.getPartNumber(), latestPlan.getPartRevision(), latestPlan.getPlanNumber(), latestPlan.getPlanRevision(), businessUnitList); 
-                    GetSpecificInstructiosForPlanRequestDTO specificInstRequest = new GetSpecificInstructiosForPlanRequestDTO();
-                    specificInstRequest.setPlanNumber(latestPlan.getPlanNumber());
-                    specificInstRequest.setPlanRevision(latestPlan.getPlanRevision());
-                    specificInstRequest.setBusinessUnit(latestPlan.getBusinessUnit());
-                    specificInstRequest.setrStatus("A");
-                    GetSpecificInstructiosForPlanResponseDTO specificInstResponse = getSpecificInstructiosForPlan(specificInstRequest);
+//                            latestPlan.getPartNumber(), latestPlan.getPartRevision(), latestPlan.getPlanNumber(), latestPlan.getPlanRevision(), businessUnitList);
+                    GetSpecificInstructiosForPlanResponseDTO specificInstResponse = new GetSpecificInstructiosForPlanResponseDTO();
+                    List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(latestPlan.getBusinessUnit());
+                    specificInstResponse.setSpecificInstructionList(manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(latestPlan.getPlanNumber(),
+                            latestPlan.getPlanRevision(), buList));
                     for(SnSpecInstructions instruction:specificInstResponse.getSpecificInstructionList()) {
                         if(instruction.getOperationCode().equals(step.getOperationCode()) &&  instruction.getPlanNumber() != null && instruction.getPlanNumber() != 0) {
                             instruction.setOperationCode(step.getOperationCode());
@@ -997,13 +995,11 @@ public class ManufacturingPlanService {
         GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, false);
         
         //getting specific instructions prier to approving
-        GetSpecificInstructiosForPlanRequestDTO specificInstRequest = new GetSpecificInstructiosForPlanRequestDTO();
-        specificInstRequest.setPlanNumber(latestPlan.getPlanNumber());
-        specificInstRequest.setPlanRevision(latestPlan.getPlanRevision());
-        specificInstRequest.setBusinessUnit(latestPlan.getBusinessUnit());
-        specificInstRequest.setrStatus("A");
-        GetSpecificInstructiosForPlanResponseDTO specificInstResponse = getSpecificInstructiosForPlan(specificInstRequest);
-        
+        GetSpecificInstructiosForPlanResponseDTO specificInstResponse = new GetSpecificInstructiosForPlanResponseDTO();
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(latestPlan.getBusinessUnit());
+        specificInstResponse.setSpecificInstructionList(manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(latestPlan.getPlanNumber(),
+                latestPlan.getPlanRevision(), buList));
+
         if (!operationList.isEmpty()) {
             saveObjectList.add(updateChangeEventForAll(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "O", "NEW"));
         }
