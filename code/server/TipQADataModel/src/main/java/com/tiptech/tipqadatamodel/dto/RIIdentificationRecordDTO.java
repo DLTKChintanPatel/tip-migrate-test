@@ -1,4 +1,4 @@
-// LINT_TAG 7A65A1E99ABC59C0DE69632672FD339B66ED1DAF806BDF244CDB19E0C4930FC7
+// LINT_TAG FAFEEA3415A499C4758ECA4871B7A3D70A00E1FF3C3809317F59624C4AFEC3CF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -21,6 +21,7 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     private String auditCommentsText;
     private String traceBySerialNumber;
     private String modelNumber;
+    private String projectDesc;
 
     private List<String> userAcceptedWarnings;
 
@@ -150,5 +151,13 @@ public class RIIdentificationRecordDTO extends BaseDTO {
 
     public void setModelNumber(String modelNumber) {
         this.modelNumber = modelNumber;
+    }
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
     }
 }

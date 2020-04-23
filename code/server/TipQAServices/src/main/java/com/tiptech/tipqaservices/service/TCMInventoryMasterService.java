@@ -1,4 +1,4 @@
-// LINT_TAG D442DA26046767522C972F5E888E660833C69D96F4BD7F83B86F5A7432EF46DA
+// LINT_TAG 9EBB6CDC4096281B0349EA4C922ADDA7D478FF029C44015D34CDE22207FB3433
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,8 +12,10 @@ import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
 import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
@@ -32,6 +34,8 @@ import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLockFile;
+import com.tiptech.tipqadatamodel.domain.GLotTransactions;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -232,6 +236,12 @@ public class TCMInventoryMasterService {
 
     @Autowired
     private TraceableConfigurationListDAO traceableConfigurationListDAO;
+
+    @Autowired
+    private InterfaceDAO interfaceDAO;
+
+    @Autowired
+    private ProjectDAO projectDAO;
 
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -500,6 +510,7 @@ public class TCMInventoryMasterService {
         businessUnitList.add(request.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList);
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), request.getInventoryItemNumber(), null);
+
         if(!isNull(inventory.getLifeLimitExpDate())){
             Date currDate = dateUtils.getTruncateDBDate();
             if(currDate.after(inventory.getLifeLimitExpDate())){
@@ -520,6 +531,10 @@ public class TCMInventoryMasterService {
         /*Inventory Item Part Number doesn't exist on the Work Order Bill of Materials*/
         if (snLowerLevel == null) {
             throw new Exception("LOW_LEVEL_PART_NUM_DOES_NOT_EXIST");
+        }
+
+        if(!validateProject(workOrder, inventory, businessUnitList)) {
+            throw new Exception("MATERIAL_PROJECT_VALIDATION_FAILED");
         }
 
         response.setSnBomLower(snBomLower);
@@ -564,8 +579,23 @@ public class TCMInventoryMasterService {
         } else {
             throw new Exception("PLEASE_ENTER_VALID_WORK_ORDER_AND_INVENTORY");
         }
-        
+
         return response;
+    }
+
+    private boolean validateProject(GWorkOrders workOrder, TcmInventory inventory, List<String> businessUnitList) {
+        String commonPlanningGrp = interfaceDAO.getCommonStockPlanningGroup(workOrder.getBusinessUnit());
+        Long taskId = workOrder.getTaskId();
+        Long projectId = null;
+        GProject gProject = projectDAO.getProject(workOrder.getProject(), businessUnitList);
+        if(gProject != null) {
+            projectId = gProject.getHostProjectId();
+        }
+
+        List<GLotTransactions> gLotTransactions = gLotTransactionsDAO.getLotTransaction(inventory.getLotCode(),
+                projectId, taskId, commonPlanningGrp, workOrder.getBusinessUnit());
+
+        return  !isNull(gLotTransactions) && !gLotTransactions.isEmpty();
     }
     
     public boolean hasPermissionForLabWorkOnly(String forLabWorkOnlyFromStatus, String forLabWorkFromPwadmin){

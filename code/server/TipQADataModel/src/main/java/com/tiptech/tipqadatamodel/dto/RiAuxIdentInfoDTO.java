@@ -1,4 +1,4 @@
-// LINT_TAG E6082B96CAB344F56E1351AC049A162398C64F80ADC1AF39948E4C1EEC83C5E5
+// LINT_TAG A5D4CF736B1AC02575319D3571265A643F36DF6EA112F1728CB1BF431650FE05
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -16,6 +16,7 @@ public class RiAuxIdentInfoDTO {
     private String priorityRating;
     private String traceBySerialNumber;
     private String modelNumber;
+    private String projectDesc;
 
     public RiAuxIdentInfoDTO() {
     }
@@ -90,5 +91,13 @@ public class RiAuxIdentInfoDTO {
 
     public void setModelNumber(String modelNumber) {
         this.modelNumber = modelNumber;
+    }
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
     }
 }

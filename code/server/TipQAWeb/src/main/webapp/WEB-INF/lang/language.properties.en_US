@@ -9898,3 +9898,5 @@ DISP_DISPOSITION = DISP - Disposition Code
 DISP_LINE_QTY = DISP - Quantity
 DISP_COST_OF_QUALITY = DISP - Cost Of Quality
 WCLS_PHYSICAL_QTY = WCLS - Physical Quantity
+EITHER = Either
+MATERIAL_PROJECT_VALIDATION_FAILED = This Material is not allocated to project %1%.Unable to continue.

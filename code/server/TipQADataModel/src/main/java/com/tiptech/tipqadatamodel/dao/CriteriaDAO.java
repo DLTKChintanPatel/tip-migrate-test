@@ -1203,13 +1203,17 @@ public class CriteriaDAO extends BaseDAO{
             cr.add(Restrictions.eq("requireRevision", "T"));
         }
         if(!isNullorEmpty(prvntIfPriorCritIncmp)) {
-            cr.add(Restrictions.eq("prvntIfPriorCritIncmp", "T"));
+            if("T".equals(prvntIfPriorCritIncmp)) {
+                cr.add(Restrictions.eq("prvntIfPriorCritIncmp", "T"));
+            } else if ("F".equals(prvntIfPriorCritIncmp)) {
+                cr.add(Restrictions.eq("prvntIfPriorCritIncmp", "F"));
+            }
         }
         if(!isNullorEmpty(approved)) {
             if("T".equals(approved)) {
                 cr.add(Restrictions.isNotNull("dateApproved")); 
             } else if("F".equals(approved)) {
-                cr.add(Restrictions.isNull("dateApproved")); 
+                cr.add(Restrictions.isNull("dateApproved"));
             }
         }
         if(!isNullorEmpty(completed)) {
