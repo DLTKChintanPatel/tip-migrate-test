@@ -1,4 +1,4 @@
-// LINT_TAG 318308692E5E3B33EAE2327FEA8FBCBB400A896A7DF2EC1FA0221A9326D246B1
+// LINT_TAG 4641C7917922E938C17E55EE0AC8A4B61BA4254D1C0FB9B687F37A7EF97F73C6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -660,6 +660,7 @@ public class ItemDAO extends BaseDAO {
                cr.add(Restrictions.eq("mfgPartRev", mfgPartRev));
            }
         }
+        cr.addOrder(Order.asc("partNumber"));
         List<GAltItem> gAtlItem = cr.list();
         return gAtlItem;
     }
@@ -1139,7 +1140,7 @@ public class ItemDAO extends BaseDAO {
         if(maxRecordCount > 0) {
              cr.setMaxResults(((int)maxRecordCount + 1));
         }
-
+        cr.addOrder(Order.asc("partNumber"));
         List<GItemMaster> gItemMasters = cr.list();
         return gItemMasters;
     }
@@ -3073,7 +3074,10 @@ public class ItemDAO extends BaseDAO {
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         
-        criteria.orderBy(builder.asc(root.get("partNumber")));
+        criteria.orderBy(
+                builder.asc(root.get("partNumber")),
+                builder.asc(root.get("partFamily"))
+        );
         
         TypedQuery query = session.createQuery(criteria);
         if(limit > 0) {

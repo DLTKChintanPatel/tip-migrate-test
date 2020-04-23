@@ -1,4 +1,4 @@
-// LINT_TAG 1F06A18F4B1495CD7AA573AAEB92D2811EA79884CC03239497371E43A48D1D0D
+// LINT_TAG 583DED7FCD81E8AB3BB8F67726F4CD70C0D510F1BA02874CFEF0B964FD6BCD2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -98,6 +99,7 @@ public class GInspSkillLevelDAO {
                 cr.add(Restrictions.eq("appliesToGt", appliesToValue));
             } 
         }
+        cr.addOrder(Order.asc("skillLevel"));
        
                                 
         cr.add(Restrictions.eq("RStatus", "A"));

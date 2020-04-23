@@ -1,4 +1,4 @@
-// LINT_TAG 4DD1BE0800E59FE3082B165697E6E6DB98BC741807EBB20B05B2081C9D22B998
+// LINT_TAG CDAA1E3144C6288D2AEF98E998D8228C40FF3A603F17C9912E0B866F2A4280E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -63,7 +64,7 @@ public class DepartmentDAO extends BaseDAO {
                 cr.add(Restrictions.eq("deptNumber", req.getDeptNumber()));
             } 
         }
-        
+        cr.addOrder(Order.asc("deptCode"));
         List<GDepartments> departmentCodes = cr.list();
         
         return departmentCodes;

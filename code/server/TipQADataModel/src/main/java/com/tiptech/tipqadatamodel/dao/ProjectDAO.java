@@ -1,4 +1,4 @@
-// LINT_TAG 5690959D82EE90A100AEE35993ED107284C187CB5683764802A1A9B4A9B42E38
+// LINT_TAG 727A8E076DE35E057C29D7C7B438BE6240DF1A0599DC984C1B99BF3F0C96B997
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -337,7 +338,7 @@ public class ProjectDAO extends BaseDAO {
                 cr.add(Subqueries.propertyIn("project", detachedCr));  
             }          
         } 
-        
+        cr.addOrder(Order.asc("project"));
         List<GProject> contractCodes = cr.list();
         
         return contractCodes;

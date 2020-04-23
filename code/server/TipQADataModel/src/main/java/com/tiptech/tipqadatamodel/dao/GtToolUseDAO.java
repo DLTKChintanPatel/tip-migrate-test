@@ -1,4 +1,4 @@
-// LINT_TAG 191648F1FC49BB67B3976E6085901ABF0A4C6D42A85E9B1BBF9C9B1FD271ED2F
+// LINT_TAG FB621A41EB03D73EF6185872F1A7B3BA9902B6FDFBAB520A8B1F71EA0336EEF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -470,6 +470,7 @@ public class GtToolUseDAO extends BaseDAO{
                         sql.append(" AND GT_TRANS_USE.TOOL_NUM = :toolNum ");
                     }
                 }
+                sql.append(" ORDER BY GT_TRANS_USE.TOOL_NUM ASC \n");
                 
         
         Session session = sessionFactory.getCurrentSession();

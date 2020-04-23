@@ -1,4 +1,4 @@
-// LINT_TAG B18AF5FAEE38B80DE036AFFAA86F6BBB31D744356A0438F094C8A8815F86F75F
+// LINT_TAG 7B2F2ABC0D66457B4C15200506D6F685326DD364CB12475D3B732017431E29B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,7 +96,7 @@ public class DMCategoryDAO extends BaseDAO {
                 sb.append("AND DM_CATEGORY.DM_CATEGORY_DESC = :dmCategoryDesc \n");
             }
         }
-
+        sb.append(" ORDER BY DM_CATEGORY.DM_CATEGORY ASC \n");
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnits", businessUnitList);
         query.setParameter("rStatus", rStatus);

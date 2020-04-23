@@ -1,4 +1,4 @@
-// LINT_TAG A3F1075DB5DBC854028EE65FC98824418C6AB5B5AAC765EB8712B4417320844F
+// LINT_TAG 64FB71B46B3BE9008202A1A6205808EAB2B9E06A06F763A96DDF4A4F78792779
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,7 +79,7 @@ public class CaTaskPlanDAO extends BaseDAO{
                 "WHERE \n" +
                 "   CA_TASK_PLAN_TEMPLATE_LOWER.TEMPLATE_ULSN =:ULSN \n" +
                 "   AND (CA_TASK_PLAN_TEMPLATE_LOWER.BUSINESS_UNIT = :businessUnit) \n" +
-                "ORDER BY CA_TASK_PLAN_TEMPLATE_LOWER.TASK_SEQUENCE";
+                "ORDER BY CA_TASK_PLAN_TEMPLATE_LOWER.TASK_SEQUENCE, CA_TASK_PLAN_TEMPLATE_LOWER.CORRECT_CODE";
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
@@ -164,6 +164,7 @@ public class CaTaskPlanDAO extends BaseDAO{
                 sql.append(" AND CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC = :templateDesc ");
             }
         }
+        sql.append(" ORDER BY TEMPLATE_NAME ASC");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

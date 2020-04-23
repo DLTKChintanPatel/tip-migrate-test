@@ -1,4 +1,4 @@
-// LINT_TAG E7E6710936B2EC0F19FB93EC4051AAEF833D3CDDABBA2B88F4C519E75CF2E3E1
+// LINT_TAG 88D40E3C2EFFFF20399327C3A84A73AF77F9CC50BF46C7F7E8509CD8E5F10ED3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -108,7 +109,7 @@ public class GtToolFamilyDAO extends BaseDAO {
         }
         // RStaus & priority   
         //  cr.add(Restrictions.eq("RStatus", req.getRStatus()));       
-
+        cr.addOrder(Order.asc("toolFamily"));
         List<GtToolFamily> list = cr.list();
         return list;
 

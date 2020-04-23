@@ -1,4 +1,4 @@
-// LINT_TAG D1FAB922CFBB84E858190A730A633D3219C68B30C37852A4ECF5BF8448A6392
+// LINT_TAG AB2E89D0E2C9D1E18B1AB6E0FE780EDD5E6DDE95AE3EBDF67F27AFEB53324E6D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1286,6 +1286,7 @@ public class TcmInventoryDAO extends BaseDAO{
         }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("inventoryItemNumber")));
         List<TcmInventory> queryResult = null;
         queryResult = session.createQuery(criteria).getResultList();
 

@@ -1,4 +1,4 @@
-// LINT_TAG B3DDEA1EA0AD15BCD4981869AD113B6F5476624A54A3E3BDE400103C8884A681
+// LINT_TAG BCA2E03017AD1308279AED5BE58D0C0A818A7154ABB5754A81E8E341F00D7DDA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1736,7 +1736,7 @@ public class SnProcDAO extends BaseDAO {
     }
     
     // method moved from SnProcService -> SnProcDAO
-    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean isInsertOutbound) throws SQLException, Exception {
+    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean isInsertOutbound) throws Exception {
         SnProcResponseDTO responseDTO = new SnProcResponseDTO();
         initializeSetup(aRequest);
         SnTransSnDTO snTransSnDTO = new SnTransSnDTO();
@@ -1774,7 +1774,7 @@ public class SnProcDAO extends BaseDAO {
                          
                     }
                     snTransSnDTO = processSerialNumber(aRequest, serialnum);
-                    Long ones = (long)1;
+                    Long ones = Long.valueOf(1L);
                     snTransSnDTO.setRevision(ones);
                 } catch (Throwable ex) {
                     ex.printStackTrace();

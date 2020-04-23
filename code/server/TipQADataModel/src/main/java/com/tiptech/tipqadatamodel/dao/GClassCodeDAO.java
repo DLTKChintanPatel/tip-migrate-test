@@ -1,4 +1,4 @@
-// LINT_TAG 30FAAB0AC43A6C4BEEDE555A70996124FFCFE951B1392E2F00ED2433B8D20AB7
+// LINT_TAG 8D29D2B41440D6E153885CC45C8CAACE9A52BF05F8CCDBDEDCAD4E155A912384
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -146,7 +146,8 @@ public class GClassCodeDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(classCriticalityCode)){
             sb.append("AND G_CLASS_CODE.CLASS_CRITICALITY_CODE = :classCriticalityCode \n");
         }
-        
+        sb.append(" ORDER BY G_CLASS_CODE.CLASSIFICATION ASC \n");
+
         NativeQuery query = session.createSQLQuery(sb.toString());
         query.setParameterList("businessUnits", businessUnitList);
         

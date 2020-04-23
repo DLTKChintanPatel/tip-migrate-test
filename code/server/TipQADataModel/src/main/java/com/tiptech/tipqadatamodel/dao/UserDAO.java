@@ -1,4 +1,4 @@
-// LINT_TAG 9EF4E3C8447F6700C863D2857E6DDA849DB106EC8BB1E8D6E95B9B15F90CBA5B
+// LINT_TAG 9797675D9F8C38657043BDCBECCA613A5BF9DF56C4D8E4CF6ABB693E71F690E9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.chilkatsoft.CkGlobal;
@@ -540,7 +540,7 @@ public class UserDAO extends BaseDAO {
            }
             
         }
-        
+        sql.append(" ORDER BY AC.LOGINID ASC \n");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         

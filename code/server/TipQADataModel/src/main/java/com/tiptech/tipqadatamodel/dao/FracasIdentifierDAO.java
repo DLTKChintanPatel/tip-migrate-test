@@ -1,4 +1,4 @@
-// LINT_TAG 7B685FCC2369198592B01CE96A371905E23731355684DD28DB41758EEE0FF6F5
+// LINT_TAG 7A1399F1819192ED25EFF5638D39A2060E867B31DFA64CC9B138DD918DA718BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -76,7 +77,7 @@ public class FracasIdentifierDAO {
         Criteria cr = session.createCriteria(GFracasIdentifier.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rStatus));
-        
+        cr.addOrder(Order.asc("fracasIdentifier"));
         List<GFracasIdentifier> fracasIdentifierList = cr.list();
         return fracasIdentifierList;     
     }

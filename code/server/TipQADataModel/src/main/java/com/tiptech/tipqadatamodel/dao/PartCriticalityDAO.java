@@ -1,4 +1,4 @@
-// LINT_TAG 6E4A7F7439B3EB26E542E9BCE0D6969BDDBD83E6749D921BE1395228D79B6325
+// LINT_TAG 2B37C86C49242E35ECB79D60F512C7890BF95ED042B1A5D40078123EAD6D1C46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,7 +76,7 @@ public class PartCriticalityDAO extends BaseDAO {
                 sql.append("AND PART_CRITICALITY.PART_CRITICALITY_DESC = :description ");
             }
                 
-            sql.append("ORDER BY PART_CRITICALITY.G_PART_CRITICALITY_PK \n");
+            sql.append("ORDER BY PART_CRITICALITY.PART_CRITICALITY_CODE \n");
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());

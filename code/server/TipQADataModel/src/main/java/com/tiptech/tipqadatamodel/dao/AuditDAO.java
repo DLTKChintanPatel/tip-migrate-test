@@ -1,4 +1,4 @@
-// LINT_TAG BE49735E7E6477B40AF903DF4D8D871FFD8DEE8ECD8D4D76E2E04D7DDF116A63
+// LINT_TAG 4C55BE29E7EC739E8D41DF88AA0D00BBB7BB712042FC5FB147F2EFBF2356764E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -322,6 +322,7 @@ public class AuditDAO extends BaseDAO{
         
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("auditTypeCode"));
         List<AmType> amTypeRecord = cr.list();
         return amTypeRecord; 
     }
@@ -2041,7 +2042,7 @@ public class AuditDAO extends BaseDAO{
                 sql.append("AND (AM_OBJ_COMMENTS.SHORT_DESC = :description)\n");
             }
         }
-
+        sql.append("ORDER BY AM_OBJ_COMMENTS.SHORT_DESC ASC \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("buList", buList);
@@ -3724,7 +3725,7 @@ public class AuditDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(request.getPartGroup())){
             sql.append(" AND AM_AUDIT_TO_PGRP.PART_GROUP = :partGroup\n");
         }
-        
+        sql.append(" ORDER BY AM_RECORD.AMSN ASC \n");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         

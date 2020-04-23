@@ -1,4 +1,4 @@
-// LINT_TAG CBC4F94672E67EB3333430B5B728C96F5681EAFA9B714953579403A0078205E
+// LINT_TAG 3977275DAFEC99A00F7A3C363BC45369B9611F511392154C9353EADC01CCDEC5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -42,6 +42,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -1178,6 +1179,7 @@ public class SecurityDAO extends BaseDAO {
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("securityGroup")));
             cr.add(Subqueries.propertyIn("securityGroup", detachedCr));
         }
+        cr.addOrder(Order.asc("securityGroup"));
         List<AcSecurityGroup> acSecurityGroups = cr.list();
         
         List<AcSecurityGroupDTO> resultList = new ArrayList<>();

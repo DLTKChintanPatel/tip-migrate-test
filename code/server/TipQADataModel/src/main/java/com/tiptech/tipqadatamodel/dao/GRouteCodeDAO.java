@@ -1,4 +1,4 @@
-// LINT_TAG B75D82F5B06480BDBB55696DA423FEA6D99DBB150F6D9E56309A200379E07D9D
+// LINT_TAG 253C85B4F0E0168A79F1A61D1B64D828E065A059EBC864A3BB48B50A20DBB6E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1295,6 +1295,7 @@ public class GRouteCodeDAO extends BaseDAO{
                 sql.append(" AND gmp.PART_REVISION = :partRevision ");
             }
         }
+        sql.append(" ORDER BY rc.ROUTE_CODE ASC ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

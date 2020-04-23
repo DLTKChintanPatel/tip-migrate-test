@@ -1,4 +1,4 @@
-// LINT_TAG DC006BC485E837CC60A57C90D2422A7CCEB5960BFCF83C0BA9CA3360456587FF
+// LINT_TAG 5CDD80360081CFAF6E7AB2444D33F667827156F50969D7D2E479283EFAC9F73A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -80,7 +81,7 @@ public class GtStockRoomDAO extends BaseDAO {
          if (!StringHelper.isNullorEmpty(req.getStatus())) {
             cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
-
+        cr.addOrder(Order.asc("stockRoom"));
 
         
         List<GtStockRoom> list = cr.list();

@@ -1,4 +1,4 @@
-// LINT_TAG C22EF8CF0DA8DC1FBF8906747957CE8B662F2CDFA4C599992591B63C428B060D
+// LINT_TAG 1EE5799A708C03EB1652ACC70A83AF9B446955487AC31F3B3C5416CC4BBE57C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -378,7 +378,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("AND CORRECT.PRODUCT_GROUP like :productGroup ");
             }
                 
-            sql.append("ORDER BY CORRECT.CASN \n");
+            sql.append("ORDER BY CORRECT.CASN, CORRECT.CANUMBER \n");
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
@@ -1405,6 +1405,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                     cr.add(Restrictions.eq("appliesToSpr", appliesToSpr));
                 }
             }
+            cr.addOrder(Order.asc("correctCode"));
             List<GCaCode> response = cr.list();
         
             return response;

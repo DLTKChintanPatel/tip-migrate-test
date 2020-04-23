@@ -1,4 +1,4 @@
-// LINT_TAG A171C71255907CA1791853591B8576E8BAD11A88563110D9DA35F8F694473766
+// LINT_TAG 4D70528A4FE67ACA23027B43D3150BD0C5DD3E0238E3BB76E1C40A1DE98AD922
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -48,7 +49,8 @@ public class CaCategoryDAO {
             cr.add(Subqueries.propertyIn("caCategory", detachedCr));
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-            cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("caCategory"));
         List<CaCategory> CaCategories = cr.list();   
         return CaCategories;
       }

@@ -1,3 +1,4 @@
+// LINT_TAG 944708111504F9C75DE510D180E93FA8DB2D153316880569227871A4CA765E5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +13,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -63,6 +65,7 @@ public class WorkCenterDAO extends BaseDAO {
         }
 
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("workCenter"));
         List<GWorkCenter> response = cr.list();
         return response;
     }

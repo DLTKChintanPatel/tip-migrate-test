@@ -1,4 +1,4 @@
-// LINT_TAG E559EF7CB19FC3096137E958EEC92C6745C314C896B5ABE5BE844AA29A7740CD
+// LINT_TAG 2AB2CC461282F2D30F85CD7D68B4A9FEF0EC15570F7477D6F104542153662BA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -50,7 +51,7 @@ public class ModelNumberDAO extends BaseDAO {
                cr.add(Restrictions.eq("modelDesc", modelDesc));
            }
         }
-        
+        cr.addOrder(Order.asc("modelNumber"));
         List<GModelNumber> modelNumberList = cr.list();
         return modelNumberList;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG BEDB3A810C23527B7579F7A949720B0B43E060AC269AA54E118C6E3CF985D0A2
+// LINT_TAG 9D5F2390362AAAE89A9B9052F99D1555765FB5754A3B3D5D76E23161E0864E8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,6 +129,7 @@ public class CustomerDAO {
         if (!StringHelper.isNullorEmpty(req.getAppliesToFracas())) {
             sql.append("  AND (G_CUSTOMER.APPLIES_TO_FRACAS = :appliesToFracas) \n");
         }
+        sql.append(" ORDER BY G_CUSTOMER.CUSTOMER_NAME ASC \n");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

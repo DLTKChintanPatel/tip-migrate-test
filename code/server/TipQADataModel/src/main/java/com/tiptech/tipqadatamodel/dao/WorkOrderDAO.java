@@ -1,4 +1,4 @@
-// LINT_TAG C0CB6A4D3052824F2DAAB40EFDD95561FC2BEF4C885BF9815582746046BEDB7B
+// LINT_TAG 32F85485E4E8990AD8E14EBE3781812F78C40447CC1C65F95B196C7D023DBC0C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -2284,6 +2284,7 @@ public class WorkOrderDAO extends BaseDAO {
             cr.add(Restrictions.eq("updateUidOnReassign", updateUidOnReassign));
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("workOrderType"));
         List<GWorkOrderType> response = cr.list();
         return response;
     }

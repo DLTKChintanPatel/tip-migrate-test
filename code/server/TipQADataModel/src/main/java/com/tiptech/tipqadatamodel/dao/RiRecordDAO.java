@@ -1,4 +1,4 @@
-// LINT_TAG 3278FE97219743C1DB89F162AAFFCF5C9D5CB6D6910B31DC0EDA446E377ADE85
+// LINT_TAG 7FCFF1CA741A0211A8C03169AB23914BC034033910EDB542E8E2DB0930A14526
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -511,6 +512,7 @@ public class RiRecordDAO extends BaseDAO{
         
         
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("receiverNum"));
         List<RiRecord> riList = cr.list();
         return riList;
     }

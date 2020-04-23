@@ -1,3 +1,4 @@
+// LINT_TAG EC86F71E341D2E96628BA7134C3B68C39F0057FCC2395D08B470A1776089C073
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -8,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
@@ -114,6 +116,7 @@ public class StandardRemarkDAO extends BaseDAO {
         }
         cr.add( Restrictions.in( "businessUnit", businessUnits ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
+        cr.addOrder(Order.asc("shortDesc"));
         List<GStandardText> response = cr.list();
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 64B145272F9269B62479DBA02A13A332BF1BCDE2E371CB5BC6C98430B7124B14
+// LINT_TAG D433F28741890739853B1A9849A44714A73F091F75C5E2F76B5B2239A623CE33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +25,6 @@ import edu.emory.mathcs.backport.java.util.Collections;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -64,6 +63,70 @@ public class GSerialAssignDAO {
     private ProjectAccess projectAccess;
     
     final static Logger logger = LogManager.getLogger(GSerialAssignDAO.class);
+
+    public AssignedSerialNumberForWorkOrderResponseDTO getActuallyAssignedSerialNumberForWO(List<String> buList, String bu, String workOrder) {
+        Session session = sessionFactory.getCurrentSession();
+        return getActuallyAssignedSerialNumberForWO(session, buList, bu, workOrder);
+    }
+
+    public AssignedSerialNumberForWorkOrderResponseDTO getActuallyAssignedSerialNumberForWO(Session session, List<String> buList, String bu, String workOrder) {
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        StringBuilder sql = new StringBuilder(3800);
+        sql.append( " SELECT G_SERIAL_ASSIGN.SERIALNUM,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.PART_NUMBER,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.BUSINESS_UNIT,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.STORED_UID,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.RAW_UID,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.OPERATOR,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.OPDATETIME,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.WORK_ORDER,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.CONCATENATED_UID,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.LABEL_PRINTED,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.PROJECT,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.CONTRACT,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.CONTRACT_LINE,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.ASSET_ID,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.CUSTOMER_NUMBER,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.LOCATE_CODE,\n" );
+        sql.append( "       (SELECT CASE WHEN COUNT (*) = 0 THEN 'F' ELSE 'T' END\n" );
+        sql.append( "          FROM SN_UPPER_LEVEL\n" );
+        sql.append( "         WHERE     (UL_PART_NUMBER = G_SERIAL_ASSIGN.PART_NUMBER)\n" );
+        sql.append( "               AND (UL_SERIAL_NUMBER = G_SERIAL_ASSIGN.SERIALNUM)\n" );
+        sql.append( "               AND (BUSINESS_UNIT = G_SERIAL_ASSIGN.BUSINESS_UNIT)\n" );
+        sql.append( "               AND (R_STATUS = 'A'))\n" );
+        sql.append( "           AS CONFIG_CREATED,\n" );
+        sql.append( "       G_ITEM_MASTER.ITEM_TYPE,\n" );
+        sql.append( "       G_ITEM_MASTER.PART_DESC\n" );
+        sql.append( "FROM G_SERIAL_ASSIGN  G_SERIAL_ASSIGN\n" );
+        sql.append( "LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" );
+        sql.append( "           ON     (G_SERIAL_ASSIGN.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" );
+        sql.append( "              AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n" );
+        sql.append( " WHERE G_SERIAL_ASSIGN.WORK_ORDER = :workOrder \n" );
+        sql.append( "   AND (G_SERIAL_ASSIGN.LAST_OPERATION <> ' UNASSIGN')\n" );
+        sql.append( "   AND (G_SERIAL_ASSIGN.LAST_OPERATION <> 'UNASSIGN')\n" );
+        sql.append( "   AND (G_SERIAL_ASSIGN.BUSINESS_UNIT = :businessUnit)\n" );
+        sql.append( "   AND (G_SERIAL_ASSIGN.SERIALNUM NOT IN\n" );
+        sql.append( "                (SELECT SERIALNUM\n" );
+        sql.append( "                 FROM INT_SN_TRANS_TMP \n" );
+        sql.append( "                 WHERE (OPERATION LIKE '%UNASSIGN') AND (BUSINESS_UNIT = :businessUnit))) \n" );
+        sql.append( " ORDER BY SERIALNUM");
+
+        logger.debug( sql.toString() );
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", buList);
+        query.setParameter("businessUnit", bu);
+        query.setParameter("workOrder", workOrder);
+        List<Object[]> queryResult = query.list();
+        List<AssignedSerialNumberForWorkOrderDTO> assignedSerialNumberList = new ArrayList<>();
+        for(Object[] element: queryResult){
+            AssignedSerialNumberForWorkOrderDTO record = new AssignedSerialNumberForWorkOrderDTO(element);
+            assignedSerialNumberList.add(record);
+        }
+
+        response.setAssignedSerialNumberList(assignedSerialNumberList);
+        return response;
+    }
 
     public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(List<String> buList, String bu, String workOrder) {
         Session session = sessionFactory.getCurrentSession();
@@ -251,7 +314,7 @@ public class GSerialAssignDAO {
         sql.append(" ) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         if(!isNullorEmpty(operation)) {
             query.setParameter("operation", operation);
         }

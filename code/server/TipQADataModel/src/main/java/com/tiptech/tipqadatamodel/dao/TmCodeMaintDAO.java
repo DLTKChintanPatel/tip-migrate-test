@@ -1,4 +1,4 @@
-// LINT_TAG 462DA03025446E03C459797F4393A61988E197250D74E9FD29F73834D9F90BCF
+// LINT_TAG DFA347968ADC6C67179B59924702761D2D85636DCAE35963BBDCFEEFA1089D49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,7 +121,7 @@ public class TmCodeMaintDAO extends BaseDAO{
                 cr.add(Restrictions.eq("personnelClassDesc", personnelClassDesc));
             }
         }
-     
+        cr.addOrder(Order.asc("personnelClass"));
         List<TmPersonnelClass> list = cr.list();
         
         return list;
@@ -162,7 +162,7 @@ public class TmCodeMaintDAO extends BaseDAO{
                 cr.add(Restrictions.eq("personnelTypeDesc", personnelTypeDesc));
             }
         }
-     
+        cr.addOrder(Order.asc("personnelType"));
         List<TmPersonnelType> list = cr.list();
         
         return list;
@@ -203,7 +203,7 @@ public class TmCodeMaintDAO extends BaseDAO{
                 cr.add(Restrictions.eq("skillClassDesc", skillClassDesc));
             }
         }
-     
+        cr.addOrder(Order.asc("skillClass"));
         List<GInspSkillClass> list = cr.list();
         
         return list;
@@ -367,7 +367,7 @@ public class TmCodeMaintDAO extends BaseDAO{
                 cr.add(Restrictions.eq("trainingTypeDesc", trainingTypeDesc));
             }
         }
-     
+        cr.addOrder(Order.asc("trainingType"));
         List<TmTrainingType> list = cr.list();
         
         return list;
@@ -451,7 +451,7 @@ public class TmCodeMaintDAO extends BaseDAO{
         else{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
-        
+        cr.addOrder(Order.asc("courseId"));
         List<TmCourseTemplates> courseTemplateList = cr.list();   
         return courseTemplateList;        
     }
