@@ -1,4 +1,4 @@
-// LINT_TAG 7137CB6F26A92A6087EC8A9C3B631C5D4C2C57F973CF02C9C84D6EC5EB7DD12A
+// LINT_TAG 8B01D0C933898984594A0537189C790DCFB93D42432DA290A32573063410C1F9
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -16,11 +16,12 @@ import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTr
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 
 class TraceableResultController extends RIResultController {
-    constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile, notificationService) {
+    constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, restService, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile, notificationService) {
         super("traceableResultRI", traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.restService = restService;
         this.fromState = $stateParams.fromState;
         this.$stateParams = $stateParams;
         this.traceableResultService = traceableResultService;
@@ -1282,6 +1283,76 @@ class TraceableResultController extends RIResultController {
         super.setScreenViewOnly(uiView);
         this.inspectorsRemarksSettings.isViewOnly = true;
         this.faiScopeSettings.isViewOnly = true;
+    }
+
+    printLabel () {
+        if ( this.domain.riSetup.labelPrompt === "T" ) {
+            this.messageDialogBoxService.show(this.vari[0].PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.doDownload();
+                }
+            });
+        } else {
+            this.doDownload();
+        }
+    }
+
+    doDownload () {
+        let form = this.constructDownloadForm();
+        form.submit();
+        document.body.removeChild( form );
+    }
+
+    constructDownloadForm () {
+        this.API_BASE_URL = this.restService.getUrl();
+        var url = this.API_BASE_URL + '/ri/downloadCSV';
+        var form = document.createElement( "form" );
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm( form );
+
+        document.body.appendChild( form );
+        this.messageDialogBoxService.show(this.vari[0].CSV_CREATED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return form;
+    }
+
+    addFieldsToDownloadForm ( form ) {
+        let data = JSON.stringify( this.prepParamsForReport() );
+        let hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "data" );
+        hiddenField.setAttribute( "value", data );
+        form.appendChild( hiddenField );
+    }
+
+    prepParamsForReport () {
+        return {
+            "receiverNum":     this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+            "poNumber":        this.domain.modifiedRiIdentRec.riRecord.poNumber,
+            "lineNumber":      this.domain.modifiedRiIdentRec.riRecord.lineNumber,
+            "partNumber":      this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "partDesc":        this.domain.riIdentRec.partDesc,
+            "partRevision":    this.domain.modifiedRiIdentRec.riRecord.partRevision,
+            "supplier":        this.domain.modifiedRiIdentRec.riRecord.supplier,
+            "shelfLifeExpire": this.domain.modifiedRiIdentRec.riRecord.shelfLifeExpire,
+            "lotQty":          this.domain.modifiedRiIdentRec.riRecord.lotQty,
+            "acceptedQty":     this.domain.modifiedRiIdentRec.riRecord.qtyAccepted,
+            "inspectedBy":     this.domain.modifiedRiIdentRec.riRecord.inspBy,
+            "remarks":         this.domain.modifiedRiIdentRec.riRecord.resultText,
+            "siteCode":        this.domain.modifiedRiIdentRec.riRecord.siteCode,
+            "wdsProject":      this.domain.modifiedRiIdentRec.riRecord.wdsProject,
+            "projectDesc":     this.domain.riIdentRec.projectDesc,
+            "dateCompleted":   this.domain.modifiedRiIdentRec.riRecord.dateCompleted,
+            "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
+            "serialList":      this.domain.RITraceableResultData.map( entry => {
+                return {
+                    "serialNumber": entry.serialNum,
+                    "lotCode":      entry.lotCode
+                };
+            } )
+        };
     }
 }
 
