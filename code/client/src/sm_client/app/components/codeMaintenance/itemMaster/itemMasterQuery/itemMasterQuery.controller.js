@@ -1,4 +1,4 @@
-// LINT_TAG B54A073E885C025089537EA908D614111A6BF789A7BEE293EFC96E87C01F0D44
+// LINT_TAG 1D1A5A3896D9B74214982B817D636E6BA811A16FAED24B29F292E8A9DEED031
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -64,6 +64,10 @@ class ItemMasterQueryController extends ItemMasterController {
             }
         };
 
+        $scope.$on('UPDATE_UI_CONFIG', () => {
+            this.updateUiConfigFromUiConfig();
+        });
+
         $scope.$on('SAVE_CONFIGURATION', function () {
             self.saveConfiguration();
         });
@@ -92,6 +96,14 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.saveDataDisable = true;
 
         this.getUiConfig();
+        this.loadUILayout();
+    }
+
+    updateUiConfigFromUiConfig () {
+        this.domain.clear();
+        this.domain.setUiConfig(this.itemmasteruiconfigdomain.uiConfig);
+        this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
+        this.uiConfig = this.domain.uiConfigObject;
         this.loadUILayout();
     }
 

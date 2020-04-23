@@ -1,8 +1,6 @@
-// LINT_TAG 5FDCF502BDD86C29DF453E9663034C62E04403C0A2517B3FC5DAD394A443A8B5
-n;// LINT_TAG BD0D7734C04A506965E1C950333537101D0BC5CD9B67DCCA3B0AFF168501E546
+// LINT_TAG 19371361C92243C6847504EB0AB42C7726B21828C81A98B0107479D8F58CD5D7
 'use strict';
 import $log from 'hlog';
-import Enums from '../../../common/enums';
 
 class ItemMasterUiConfigDomain {
     constructor() {
@@ -28,9 +26,13 @@ class ItemMasterUiConfigDomain {
 
     /**Call on new NC Type creation */
     setDefaults(userData) {
-        this.uiConfig = {
+        this.uiConfig = this.defaultUiConfig();
+        this.originalUiConfig = {};
+    }
+
+    defaultUiConfig() {
+        return {
             "acItemMasterUiConfigPk":                           0,
-            // "typeCode":                   "",
             "uiConfigRev":                                      0,
             "validateQueryPartNumber":                          "O",
             "validateQueryPartRevision":                        "O",
@@ -256,7 +258,6 @@ class ItemMasterUiConfigDomain {
             "validateDurationOnlyLabel":                        "O",
             "validateTraceByLabel":                             "O",
         };
-        this.originalUiConfig = {};
     }
 
     setUiConfig( uiConfig ) {
@@ -268,12 +269,10 @@ class ItemMasterUiConfigDomain {
     }
 
     resetUiConfig(userData) {
-        if (this.originalUiConfig.typeCode != null) {
+        if (Object.keys(this.originalUiConfig).length > 0) {
             this.uiConfig = angular.copy(this.originalUiConfig);
         } else {
-            this.uiConfig = {
-                "autoAssignTaskplanWcl": 'F'
-            };
+            this.uiConfig = this.defaultUiConfig();
             this.setDefaults(userData);
         }
         this.editedUiConfig = {};
@@ -321,12 +320,12 @@ class ItemMasterUiConfigDomain {
 
     saveUiConfigCallback( savedUiConfig, newUiConfig ) {
         this.uiConfig = savedUiConfig;
-        if ( !newUiConfig ) {
-            this.uiConfigListGridData[this.currentRecordIndex] = savedUiConfig;
-        } else {
-            this.uiConfigListGridData.push( savedUiConfig );
-            this.currentRecordIndex = this.uiConfigListGridData.length - 1;
-        }
+        // if ( !newUiConfig ) {
+        //     this.uiConfigListGridData[this.currentRecordIndex] = savedUiConfig;
+        // } else {
+        //     this.uiConfigListGridData.push( savedUiConfig );
+        //     this.currentRecordIndex = this.uiConfigListGridData.length - 1;
+        // }
         this.createNewDisable = false;
         this.deleteDisable = false;
         this.saveDataDisable = true;

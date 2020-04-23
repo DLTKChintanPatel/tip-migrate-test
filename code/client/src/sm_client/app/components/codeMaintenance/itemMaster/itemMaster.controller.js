@@ -1,4 +1,4 @@
-// LINT_TAG 82BD0895C849A6C40F676FDB2A0A842C9188CFA14DE5615731F08E5764F0811A
+// LINT_TAG A6D8F4FA06D38AD927EFC601D310AFBB8A1DB1912220AB9E8937D497DD1A1A38
 
 'use strict';
 import $log from 'hlog';
@@ -39,7 +39,7 @@ class ItemMasterController extends ComponentController {
 
         // set default manufacturingPlanRequired
         if (!this.domain.headerData.manufacturingPlanRequired) {
-            this.domain.headerData.manufacturingPlanRequired = 'no';
+            this.domain.headerData.manufacturingPlanRequired = 'F';
         }
 
         // set option values for Planning Approval Type
@@ -65,10 +65,10 @@ class ItemMasterController extends ComponentController {
         this.domain.headerData.partDesc = data ? data.partDesc : "";
 
         if (data && data.manufacturingPlanRequired) {
-            this.domain.headerData.manufacturingPlanRequired = data.manufacturingPlanRequired === 'T' ? 'yes' : 'no';
+            this.domain.headerData.manufacturingPlanRequired = data.manufacturingPlanRequired === 'T' ? 'T' : 'F';
             this.domain.headerData.planningApprovalType = data.planningApprovalType;
         } else {
-            this.domain.headerData.manufacturingPlanRequired = 'no';
+            this.domain.headerData.manufacturingPlanRequired = 'F';
             this.domain.headerData.planningApprovalType = data ? data.planningApprovalType : null;
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 5935D95AE27B81CBFFF461CB5B2B84DE202F734EC24DDDCC22D745143DC8E7FC
+// LINT_TAG 36E30A99DEE3F71AC9C9C87225EB9ACE99FE50C4EA29F82C0A8057BDD54015F2
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -51,6 +51,10 @@ class ItemMasterPartNumber extends ItemMasterController {
             } else {
                 self.springlogout();
             }
+        });
+
+        $scope.$on('UPDATE_UI_CONFIG', () => {
+            this.updateUiConfigFromUiConfig();
         });
 
         $scope.$on('LANGUAGE_READY', function () {
@@ -142,6 +146,14 @@ class ItemMasterPartNumber extends ItemMasterController {
 
         this.loadDataOnScreen();
         this.getSnSetUp();
+    }
+
+    updateUiConfigFromUiConfig () {
+        this.domain.clear();
+        this.domain.setUiConfig(this.itemmasteruiconfigdomain.uiConfig);
+        this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
+        this.uiConfig = this.domain.uiConfigObject;
+        this.loadUILayout();
     }
 
     /** Save UI layout configuration into the database */
