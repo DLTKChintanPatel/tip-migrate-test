@@ -29,7 +29,7 @@
                 <button class="btn" title="Cancel" ng-disabled="vm.domain.disableBtn.Cancel || vm.domain.screenIsViewOnly" ng-hide="vm.domain.hideBtn.Cancel" ng-click="vm.cancelChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>     
-                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="vm.domain.disableBtn.Reactive" ng-hide="vm.domain.hideBtn.Reactive" ng-click="vm.deleteOrReactiveRecord('Reactive')">
+                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="vm.domain.disableBtn.Reactive || vm.domain.screenIsViewOnly" ng-hide="vm.domain.hideBtn.Reactive" ng-click="vm.deleteOrReactiveRecord('Reactive')">
                     {{ vm.vari[0].REACTIVATE }}
                 </button>
             </div>
