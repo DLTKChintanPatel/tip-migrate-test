@@ -1,4 +1,4 @@
-// LINT_TAG 6D406F9463FA6753D553DE0ABD43DFA8652545A9D928DEE2DFFB1F9C9195C7FE
+// LINT_TAG 9965179BD55BC89C853AD8A543477F7C775301D6341752D1142218650999101E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1154,6 +1154,7 @@ public class ReceivingInspectionService {
         response.setDeliveryDateDetail(deliveryDateDetail);
         response.setTransactList(tlist);
         response.setModelNumber(aux.getModelNumber());
+        response.setProjectDesc(aux.getProjectDesc());
         return response;
     }
 

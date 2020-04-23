@@ -1,4 +1,4 @@
-// LINT_TAG 4D460162BFF89C1CE8D667E47E342C46768B4933CF6821CD889A1E76746C00B7
+// LINT_TAG 31D08DF226A519FEC2A4911C0C4B1A1998ED5AD6F440B32CD5929FE760510CBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1307,7 +1307,7 @@ public class ShopFloorService {
     public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO ( WorkOrderRequestDTO request ) throws Exception {
         AssignedSerialNumberForWorkOrderResponseDTO response;
         List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
-        response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder() );
+        response = gSerialAssignDAO.getActuallyAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder() );
         List<AssignedSerialNumberForWorkOrderDTO> assignedSerialNumberList = response.getAssignedSerialNumberList();
         if(!assignedSerialNumberList.isEmpty()) {
             String partNumber = assignedSerialNumberList.get(0).getPartNumber();

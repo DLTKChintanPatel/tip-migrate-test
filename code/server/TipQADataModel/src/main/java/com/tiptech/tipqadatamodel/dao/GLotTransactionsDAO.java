@@ -1,4 +1,4 @@
-// LINT_TAG 1F9E4603000059354A7534FB91CBB20669AFE759165ECCC4848090EBD28C3057
+// LINT_TAG 48B4191519B1BDC8747FDF2085E2995A3D164175B27FE33B1ACAFC2290B86481
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -16,8 +16,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
+
 
 
 @Repository(value = "GLotTransactionsDAO")
@@ -177,6 +183,42 @@ public class GLotTransactionsDAO {
             throw e;
         }
         return response;
+    }
+
+    public List<GLotTransactions> getLotTransaction(String lotCode, Long taskId, Long projectId,
+                                                             String commonPlanningGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GLotTransactions> query = builder.createQuery(GLotTransactions.class);
+        Root<GLotTransactions> root = query.from(GLotTransactions.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("lotNumber"), lotCode));
+
+        List<Predicate> conditions = new ArrayList<>();
+
+        if(!StringHelper.isNullorEmpty(commonPlanningGroup)) {
+            conditions.add(builder.equal(root.get("planningGroup"), commonPlanningGroup));
+        }
+
+        Predicate andPred = builder.isNull(root.get("planningGroup"));
+        if (projectId != null) {
+            andPred = builder.and(andPred, builder.or(builder.equal(root.get("projectId"), projectId),
+                    builder.isNull(root.get("projectId"))));
+        }
+
+        if (taskId != null) {
+            andPred = builder.and(andPred, builder.or(builder.equal(root.get("taskId"), taskId),
+                    builder.isNull(root.get("taskId"))));
+        }
+
+        conditions.add(andPred);
+        predicates.add(builder.or(conditions.toArray(new Predicate[conditions.size()])));
+
+        query.select(root).where(predicates.toArray(new Predicate[predicates.size()]));
+        List<GLotTransactions> results = session.createQuery(query).list();
+        return results;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9C63E4C893B5101D5A3C83FE074A81C3BC1001C2146D1D823337EEFD097276C1
+// LINT_TAG 80D7300D4B8145D070990C270CE103C7452125C00C92DEE245D606FCC88D17C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -33,6 +32,7 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.hibernate.transform.AliasToEntityMapResultTransformer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -173,7 +173,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         sql.append("from G_WORK_ORDERS \n");
         sql.append("	where WORK_ORDER = :workOrder and BUSINESS_UNIT = :businessUnit ");
         
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
         if(serialNumber != null){

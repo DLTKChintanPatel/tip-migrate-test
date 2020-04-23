@@ -1,4 +1,4 @@
-// LINT_TAG A1F9DACD44CF0EC3D3403DE97E1D8D3EA194EF3C9066831363333215E049A46C
+// LINT_TAG 9816547721FC4680CF56E6A13ED2C1ECE91BD03A5E6DCBB89954A2B1A0BCC8B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -715,7 +715,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    RI_PO_LINE_ITEM.CONTRACT_LINE_ITEM, \n");
         sql.append("    RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
         sql.append("    G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n");
-        sql.append("    G_ITEM_MASTER.MODEL_NUMBER \n");
+        sql.append("    G_ITEM_MASTER.MODEL_NUMBER, \n");
+        sql.append("    G_PROJECT.PROJECT_DESC \n");
         sql.append("FROM RI_RECORD \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = RI_RECORD.PART_CRITICALITY_CODE AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :buList ) \n");
@@ -724,6 +725,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    AND RI_PO_LINE_ITEM.PO_LINE = RI_RECORD.LINE_NUMBER \n");
         sql.append("    AND RI_PO_LINE_ITEM.RELEASE_NUM = RI_RECORD.RELEASE_NUM \n");
         sql.append("    AND RI_PO_LINE_ITEM.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = RI_RECORD.WDS_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("WHERE RI_RECORD.RISN = :risn \n");
         sql.append("  AND RI_RECORD.BUSINESS_UNIT = :busUnit \n");
 
@@ -752,6 +754,7 @@ public class ReceivingDAO extends BaseDAO {
             response.setPriorityRating((String)item[8]);
             response.setTraceBySerialNumber((String)item[9]);
             response.setModelNumber((String)item[10]);
+            response.setProjectDesc((String)item[11]);
         }
 
         return response;
