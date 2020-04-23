@@ -1,4 +1,4 @@
-// LINT_TAG 34F0EBBD801E374B4E46ABECA3BA74488B27028CF6EF2CE744F2F440D083C39C
+// LINT_TAG A7EF6BEBEF763AB31B0DE756B2E71687A7B413840C928C1BDAB37C52C62F9840
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1117,12 +1117,14 @@ public class InterfaceToTipQaDataService {
             }
 
             Boolean newLowerRecord = !(snBomLower.getSnBomLowerPk() > 0L);
+            boolean usedExistingNonRefLower = false;
 
             if (shouldExplodeBom && stgBomlower.getLlRefDesignator() != null && newLowerRecord) {
                 snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                         stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
                         "N/A", hostItemId, stgBomlower.getLlPartRev());
                 snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
+                usedExistingNonRefLower = true;
             }
 
             String[] lowerPropertiesToSkip = {"traceByDateCode", "traceByHeatCode", "traceByLotCode", "traceByReceiverNumber",
@@ -1176,7 +1178,7 @@ public class InterfaceToTipQaDataService {
                     logger.error(ex);
                 }
 
-                if (lowerBomResponse && explodeCurrentBom) {
+                if (lowerBomResponse && explodeCurrentBom & !usedExistingNonRefLower) {
                     String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, stgBomlower, snBomLower, hostItemId);
                     if(snBomLowerCountMap.containsKey(countingKey)) {
                         snBomLowerCountMap.put(countingKey, snBomLowerCountMap.get(countingKey) -1);
