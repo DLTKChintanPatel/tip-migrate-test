@@ -26,6 +26,8 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
         } );
         $scope.$on( 'PROCESS_RECORD_CHANGED', function ( event, arg ) {
             self1.changeSelectedRow();
+            let dataGrid = getGridInstance(self1.processToCommonListGridContainer);
+            self1.gridScrollToRow(dataGrid, self1.domain.currentRecordIndex);
         } );
 
         $scope.$on( 'tip:logout', () => {
@@ -134,6 +136,18 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
         let dataGrid = getGridInstance( this.processToCommonListGridContainer );
         dataGrid.selectRows( this.domain.currentSelectedProcessRecord, false );
         // gridScrollToRow( this.processToCommonListGridContainer, this.domain.currentRecordIndex );
+    }
+
+    gridScrollToRow ( dataGrid, rowIndex ) {
+        if (rowIndex >= 0) {
+            let scrollable = dataGrid.getScrollable();
+            let selectedRowElements = dataGrid.getCellElement(rowIndex, 0);
+            if(selectedRowElements) {
+                setTimeout(() => {
+                    scrollable.scrollToElement(selectedRowElements.parent());
+                }, 0);
+            }
+        }
     }
 }
 
