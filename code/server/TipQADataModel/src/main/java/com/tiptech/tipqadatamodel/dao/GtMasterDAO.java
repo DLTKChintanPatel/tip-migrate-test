@@ -1,4 +1,4 @@
-// LINT_TAG 3D781B0F7467741E73D291024FCF104C10A3CC59DBAF127EA6443A754B00F608
+// LINT_TAG DF64D4F60D8D0890ED7274E32A7D655167A58942C8F20788C8B81873339C87C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1072,6 +1072,7 @@ public class GtMasterDAO extends BaseDAO {
     public List<GtMaster> findAssetNumberList(FindFormAssetNumberRequestDTO req, String RStatus, List<String> assetFamilyList) {
         List<GtMaster> response= new ArrayList<>();
         List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
         if (!StringHelper.isNullorEmpty(req.getToolNum())) {
             if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "toolNum", req.getToolNum()));
@@ -1169,7 +1170,8 @@ public class GtMasterDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "gtStatusCode", req.getStatusList()));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
-        response = queryList(GtMaster.class, conditions);
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "toolNum"));
+        response = queryList(GtMaster.class, conditions, orderConditions);
         return response;
     }
     

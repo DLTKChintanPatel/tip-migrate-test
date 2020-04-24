@@ -1,4 +1,4 @@
-// LINT_TAG 34B2EFF1EFED48344CE3CEE55541B3484BC6069BA8A08030BB23829DAF37265A
+// LINT_TAG 1002DE1B048EB3D91A7EC3C4C5CA87F91DD104BA6AE959FCF6536CCC57182E23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,6 +122,7 @@ public class KeywordDAO extends BaseDAO{
              * Build Predicate List Ends
              */
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            criteria.orderBy(builder.asc(root.get("keyword")));
             gKeywordList = session.createQuery(criteria).getResultList();
         } catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);

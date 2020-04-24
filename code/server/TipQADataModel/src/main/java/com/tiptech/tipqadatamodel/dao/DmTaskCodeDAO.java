@@ -1,4 +1,4 @@
-// LINT_TAG C3FAEF78DDC8CEFD7DCC6CE5AC389937B49DA8230341E201544837058ECC0819
+// LINT_TAG 485D3D0B3D25C82C75FD910730717D47B2D8AFCC177E2891E202DA6B08CDCAE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -115,11 +116,11 @@ public class DmTaskCodeDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(appliesToDM)) {
             cr.add(Restrictions.eq("appliesToDM", appliesToDM));
         }
-        
+        cr.addOrder(Order.asc("taskCode"));
         }catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
         }
-        
+
         List<GTaskCode> list = cr.list();
         return list;
         

@@ -1,4 +1,4 @@
-// LINT_TAG 1F2252F84F9BE87A381EA63EF105780AA89B32AB2433CCE47F5BF19FA7A22E5C
+// LINT_TAG 23BF538B7401F173EB6A0B6033816368D9454D4BD35F64774C6856B06785CD1A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -37,6 +37,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         if(moduleType != null && !moduleType.isEmpty()) {
             sb.append(" AND MODULE_TYPE = :moduleType ");
         }
+        sb.append(" ORDER BY DESCRIPTION ASC ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnit", businessUnitList);

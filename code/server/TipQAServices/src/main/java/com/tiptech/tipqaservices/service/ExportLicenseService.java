@@ -1,4 +1,4 @@
-// LINT_TAG DA7326B78A07F5AB415E2CBE488A994D5917C96AD84FE27D429567CAF38185E2
+// LINT_TAG 66A55BB30BE52FDAD3599307E2834D03B05887FC2288F1B2CF0994AE40A0334D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -683,7 +683,7 @@ public class ExportLicenseService {
                     break;
                 case "U":    //Part Relation
                 case "P":
-                    GItemMaster aRecord = itemDao.getItemMaster(relationRecords.get(i).getPartNumber(), businessUnitList);
+                    GItemMaster aRecord = itemDao.getItemMasterAll(relationRecords.get(i).getPartNumber(), null, businessUnitList);
                     if(aRecord == null) {
                         response.setMessage("EL_PART_NUMBERS_IS_INVALID");
                         response.setInvalidData(relationRecords.get(i).getPartNumber());

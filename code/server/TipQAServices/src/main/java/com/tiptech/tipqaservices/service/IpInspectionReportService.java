@@ -1,4 +1,4 @@
-// LINT_TAG ACF256D4B69F424580460F6978A65076E240256F9ACEE97B676F222EDB067332
+// LINT_TAG 7931536C15F6415A882138947A1078DE0F86F94F9AC82E4AC7C8505826C4505
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -129,12 +129,14 @@ public class IpInspectionReportService {
                             attachmentRequest.setModuleType("IP");
                             List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForIpReport(attachmentRequest);
                             for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
-                                OutputStream attachmentOutputStream = new FileOutputStream(actualFolderPath+ File.separator + insideFolderName
-                                        +File.separator + attachmentResponse.getFilename());
-                                if(attachmentResponse.getAttachment() != null) {
-                                    attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                if("T".equals(attachmentResponse.getStoreFile())) {
+                                    OutputStream attachmentOutputStream = new FileOutputStream(actualFolderPath+ File.separator + insideFolderName
+                                            +File.separator + attachmentResponse.getFilename());
+                                    if(attachmentResponse.getAttachment() != null) {
+                                        attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    }
+                                    attachmentOutputStream.close();
                                 }
-                                attachmentOutputStream.close();
                             }
                         }
                     }

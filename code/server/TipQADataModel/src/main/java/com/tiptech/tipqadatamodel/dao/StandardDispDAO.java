@@ -1,4 +1,4 @@
-// LINT_TAG 49756659B36291FFD1A133A51EDF150655C5E826C41F3DA2952FEBA22127099C
+// LINT_TAG 7317C783063DA78FE08B88FA4B7EFA5DB58B40DCECECE06D8F1A45FB833EC64E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -88,6 +89,7 @@ public class StandardDispDAO extends BaseDAO {
                 cr.add(Restrictions.eq("shortDesc", shortDesc));
             }
         }
+        cr.addOrder(Order.asc("shortDesc"));
         List<GStandardDisp> gStandardDispeList = cr.list();  
         return gStandardDispeList;
     }

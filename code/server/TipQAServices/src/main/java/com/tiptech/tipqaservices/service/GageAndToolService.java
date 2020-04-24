@@ -1,4 +1,4 @@
-// LINT_TAG EE93902B516656688F649A353BB685D2698A016A699BF009AB407C96B2D32BA3
+// LINT_TAG F072ECEFC36D2377965014FF002E081CCC04EE7E696866BC2277B9FA5F660D4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2239,8 +2239,11 @@ public class GageAndToolService {
                     
                     //Updateing GT_MASTER
                     oldGtMaster.setToolNumRev(oldGtMaster.getToolNumRev() + 1);
-                    oldGtMaster.setTotalNumUses(oldGtMaster.getTotalNumUses() + 1);
-                    oldGtMaster.setCalUses(oldGtMaster.getCalUses() + 1);
+                    GtType gtType = toolDAO.getGtType(oldGtMaster.getGtype(), oldGtMaster.getStockRoom(), businessUnitList);
+                    if("Uses".equalsIgnoreCase(oldGtMaster.getFrequencyType()) && gtType != null && ("T".equalsIgnoreCase(gtType.getCalculateToolUsage()) || "B".equalsIgnoreCase(gtType.getCalculateToolUsage()))) {
+                        oldGtMaster.setTotalNumUses(oldGtMaster.getTotalNumUses() + 1);
+                        oldGtMaster.setCalUses(oldGtMaster.getCalUses() + 1);
+                    }
                     oldGtMaster.setCalDueDate(null);
                     oldGtMaster.setDateModified(dateUtils.getCurrentDBDate());
                     oldGtMaster.setWhoModified(userInfo.getLoginId());
@@ -2753,9 +2756,11 @@ public class GageAndToolService {
 
                     // DDD: Saw int he database trace hence inplemented following
                     gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
-                    gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null? gtMaster.getTotalNumUses() + 1 : 1);
-                    gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
-                    
+                    if(("T".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage())) && "Uses".equalsIgnoreCase(gtMaster.getFrequencyType())) {
+                        gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null ? gtMaster.getTotalNumUses() + 1 : 1);
+                        gtMaster.setCalUses(gtMaster.getCalUses() != null ? gtMaster.getCalUses() + 1 : 1);
+                    }
+
                     gtMaster.setCalStatus("C");
                     gtMaster.setDateModified(today);
                     gtMaster.setWhoModified(userInfo.getLoginId());
@@ -3069,11 +3074,12 @@ public class GageAndToolService {
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
         }
 
-
-        gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
-        gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null? gtMaster.getTotalNumUses() + 1 : 1);
-        if(!isCalUsesZero){
-            gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
+        if(("T".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage())) && "Uses".equalsIgnoreCase(gtMaster.getFrequencyType())) {
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null ? gtMaster.getToolNumRev() + 1 : 1);
+            gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null ? gtMaster.getTotalNumUses() + 1 : 1);
+            if (!isCalUsesZero) {
+                gtMaster.setCalUses(gtMaster.getCalUses() != null ? gtMaster.getCalUses() + 1 : 1);
+            }
         }
         gtCalRecordFromReq.setPmComplete("T");
         gtMaster.setPmStatus("C");

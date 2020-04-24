@@ -1,4 +1,4 @@
-// LINT_TAG 8CF34B44933B7E7AD0B8F6782EE6E678823D040F19F8426935E7C6C6CDE5FC66
+// LINT_TAG 6EE577F7B3789619D0FD45C2084B15A93B7C7AE8042D9D90F00888D5C6C862DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -322,7 +322,7 @@ public class GtCommCritDAO extends BaseDAO {
 
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.addOrder(Order.desc("critRev"));
-
+        cr.addOrder(Order.asc("critCode"));
         //cr.add(Restrictions.eq("RStatus", "A"));
         List<GtCommCrit> list = cr.list();
         return list;

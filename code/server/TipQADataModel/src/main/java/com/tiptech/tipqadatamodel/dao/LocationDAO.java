@@ -1,4 +1,4 @@
-// LINT_TAG E9F4D146FAC48F16822D52C740910EEC0F2406DF6012FEF43AA45A97E4D771FA
+// LINT_TAG 11BF5D223BCF10EBE4013BD852EBA643F48095205089D89F0F7D3CCDCB99FD5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -141,7 +142,7 @@ public class LocationDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getAlternateContact())){
             cr.add(Restrictions.eq("alternateLocationContact", req.getAlternateContact()));
         }
-        
+        cr.addOrder(Order.asc("locateCode"));
         List<GLocationCodes> locationCodes = cr.list();
         return locationCodes;     
     }

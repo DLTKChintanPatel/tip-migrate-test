@@ -1,4 +1,4 @@
-// LINT_TAG 1FFD7EA3566EA33FC934FE935E3137CAE21AF4D98551B74F56A89D7CA5DF5184
+// LINT_TAG 4161664E98175AC0A17049DA81932D42F48B60C33E6728F81B6B8DFB713AB3DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -56,7 +57,7 @@ public class DesignAuthorityDAO {
                 cr.add(Restrictions.eq("description", description));
             }
         }
-     
+        cr.addOrder(Order.asc("designAuthority"));
         List<GDesignAuthority> response = cr.list();
         
         return response;

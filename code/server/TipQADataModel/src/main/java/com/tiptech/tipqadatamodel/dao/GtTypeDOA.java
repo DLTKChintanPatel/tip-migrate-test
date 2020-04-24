@@ -1,4 +1,4 @@
-// LINT_TAG 70224720FBFC7541AD471E664BEF72983837EE649F64777AA521CBD99487F6B3
+// LINT_TAG FC0E499A739FE28979391AD942EE24D7A24BFFC7D4E6DF175550EEBEEB50AE05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -927,7 +927,7 @@ public class GtTypeDOA extends BaseDAO {
         }
         
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        
+        cr.addOrder(Order.asc("gtype"));
         List<GtType> list=cr.list();
         
         return list;

@@ -1,4 +1,4 @@
-// LINT_TAG 2AF01D225D0C07E51F6E703D9A81C875C0DD630301810BCC41726BCD89C51E5
+// LINT_TAG DC4441EB3BD3055AC210A55CDE60F7DF548CAD2864DDCFFDD17538DDCB71FC0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,17 +13,31 @@ import java.math.BigDecimal;
  * @author sazzad
  */
 public class NcLineDDTO{
-    
+    // NCLINE
     private String ncLetter;
-    private String processCode;
+    private BigDecimal discLineQty;
+    private String discCauseCode;
+    private String discDisposition;
     private String defectCode;
-    private BigDecimal lineQty;
-    private BigDecimal predispositionQty;
-    private BigDecimal closureQty;
+    private BigDecimal defectQty;
+    private String defectLocation;
+    private String complaintCode;
+    private String processCode;
+    private Long nclineMtsn;
+    private long discAttachmentGrp;
+    // NCLINE_C
+    private String corrCode;
+    private String caCode;
+    // NCLINE_D
     private Long lineNumber;
-    private String disposition;
-    private String disLongDesc;
-    private String causeCode;
+    private String dispCauseCode;
+    private String dispDisposition;
+    private BigDecimal dispLineQty;
+    private BigDecimal costOfQuality;
+    private Long dispMtsn;
+    private long dispAttachmentGrp;
+    // NCLINE_CLS
+    private BigDecimal physicalQty;
 
     public String getNcLetter() {
         return ncLetter;
@@ -33,12 +47,28 @@ public class NcLineDDTO{
         this.ncLetter = ncLetter;
     }
 
-    public String getProcessCode() {
-        return processCode;
+    public BigDecimal getDiscLineQty() {
+        return discLineQty;
     }
 
-    public void setProcessCode(String processCode) {
-        this.processCode = processCode;
+    public void setDiscLineQty(BigDecimal discLineQty) {
+        this.discLineQty = discLineQty;
+    }
+
+    public String getDiscCauseCode() {
+        return discCauseCode;
+    }
+
+    public void setDiscCauseCode(String discCauseCode) {
+        this.discCauseCode = discCauseCode;
+    }
+
+    public String getDiscDisposition() {
+        return discDisposition;
+    }
+
+    public void setDiscDisposition(String discDisposition) {
+        this.discDisposition = discDisposition;
     }
 
     public String getDefectCode() {
@@ -49,28 +79,68 @@ public class NcLineDDTO{
         this.defectCode = defectCode;
     }
 
-    public BigDecimal getLineQty() {
-        return lineQty;
+    public BigDecimal getDefectQty() {
+        return defectQty;
     }
 
-    public void setLineQty(BigDecimal lineQty) {
-        this.lineQty = lineQty;
+    public void setDefectQty(BigDecimal defectQty) {
+        this.defectQty = defectQty;
     }
 
-    public BigDecimal getPredispositionQty() {
-        return predispositionQty;
+    public String getDefectLocation() {
+        return defectLocation;
     }
 
-    public void setPredispositionQty(BigDecimal predispositionQty) {
-        this.predispositionQty = predispositionQty;
+    public void setDefectLocation(String defectLocation) {
+        this.defectLocation = defectLocation;
     }
 
-    public BigDecimal getClosureQty() {
-        return closureQty;
+    public String getComplaintCode() {
+        return complaintCode;
     }
 
-    public void setClosureQty(BigDecimal closureQty) {
-        this.closureQty = closureQty;
+    public void setComplaintCode(String complaintCode) {
+        this.complaintCode = complaintCode;
+    }
+
+    public String getProcessCode() {
+        return processCode;
+    }
+
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
+    }
+
+    public Long getNclineMtsn() {
+        return nclineMtsn;
+    }
+
+    public void setNclineMtsn(Long nclineMtsn) {
+        this.nclineMtsn = nclineMtsn;
+    }
+
+    public long getDiscAttachmentGrp() {
+        return discAttachmentGrp;
+    }
+
+    public void setDiscAttachmentGrp(long discAttachmentGrp) {
+        this.discAttachmentGrp = discAttachmentGrp;
+    }
+
+    public String getCorrCode() {
+        return corrCode;
+    }
+
+    public void setCorrCode(String corrCode) {
+        this.corrCode = corrCode;
+    }
+
+    public String getCaCode() {
+        return caCode;
+    }
+
+    public void setCaCode(String caCode) {
+        this.caCode = caCode;
     }
 
     public Long getLineNumber() {
@@ -81,28 +151,59 @@ public class NcLineDDTO{
         this.lineNumber = lineNumber;
     }
 
-    public String getDisposition() {
-        return disposition;
+    public String getDispCauseCode() {
+        return dispCauseCode;
     }
 
-    public void setDisposition(String disposition) {
-        this.disposition = disposition;
+    public void setDispCauseCode(String dispCauseCode) {
+        this.dispCauseCode = dispCauseCode;
     }
 
-    public String getDisLongDesc() {
-        return disLongDesc;
+    public String getDispDisposition() {
+        return dispDisposition;
     }
 
-    public void setDisLongDesc(String disLongDesc) {
-        this.disLongDesc = disLongDesc;
+    public void setDispDisposition(String dispDisposition) {
+        this.dispDisposition = dispDisposition;
     }
 
-    public String getCauseCode() {
-        return causeCode;
+    public BigDecimal getDispLineQty() {
+        return dispLineQty;
     }
 
-    public void setCauseCode(String causeCode) {
-        this.causeCode = causeCode;
+    public void setDispLineQty(BigDecimal dispLineQty) {
+        this.dispLineQty = dispLineQty;
     }
-    
+
+    public BigDecimal getCostOfQuality() {
+        return costOfQuality;
+    }
+
+    public void setCostOfQuality(BigDecimal costOfQuality) {
+        this.costOfQuality = costOfQuality;
+    }
+
+    public Long getDispMtsn() {
+        return dispMtsn;
+    }
+
+    public void setDispMtsn(Long dispMtsn) {
+        this.dispMtsn = dispMtsn;
+    }
+
+    public long getDispAttachmentGrp() {
+        return dispAttachmentGrp;
+    }
+
+    public void setDispAttachmentGrp(long dispAttachmentGrp) {
+        this.dispAttachmentGrp = dispAttachmentGrp;
+    }
+
+    public BigDecimal getPhysicalQty() {
+        return physicalQty;
+    }
+
+    public void setPhysicalQty(BigDecimal physicalQty) {
+        this.physicalQty = physicalQty;
+    }
 }

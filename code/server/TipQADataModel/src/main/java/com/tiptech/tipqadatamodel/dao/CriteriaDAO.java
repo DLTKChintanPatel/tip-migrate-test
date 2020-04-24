@@ -1,4 +1,4 @@
-// LINT_TAG 44E3F0D21C5DA0F1DB4D707731AC39BB71C42B08F9FEF9C0818B791586DE6FCC
+// LINT_TAG 5A125800F56A39345F9426FFF624C47D7B842A6059B29CAC090483A1789218C7
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -938,6 +938,7 @@ public class CriteriaDAO extends BaseDAO{
                cr.add(Restrictions.eq("classification", classification));
            }
         }
+        cr.addOrder(Order.asc("critCode"));
         List<IpCommCrit> response = cr.list();
         for(IpCommCrit entry : response) {
             entry.setIsReviewTextRevised("F");
@@ -972,6 +973,7 @@ public class CriteriaDAO extends BaseDAO{
                sb.append(" AND crit.CRIT_DESC = :critDesc \n");
            }
         }
+        sb.append(" ORDER BY crit.CRIT_CODE ASC \n");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createSQLQuery(sb.toString());
         query.setParameterList("businessUnitList", businessUnits);
@@ -1201,13 +1203,17 @@ public class CriteriaDAO extends BaseDAO{
             cr.add(Restrictions.eq("requireRevision", "T"));
         }
         if(!isNullorEmpty(prvntIfPriorCritIncmp)) {
-            cr.add(Restrictions.eq("prvntIfPriorCritIncmp", "T"));
+            if("T".equals(prvntIfPriorCritIncmp)) {
+                cr.add(Restrictions.eq("prvntIfPriorCritIncmp", "T"));
+            } else if ("F".equals(prvntIfPriorCritIncmp)) {
+                cr.add(Restrictions.eq("prvntIfPriorCritIncmp", "F"));
+            }
         }
         if(!isNullorEmpty(approved)) {
             if("T".equals(approved)) {
                 cr.add(Restrictions.isNotNull("dateApproved")); 
             } else if("F".equals(approved)) {
-                cr.add(Restrictions.isNull("dateApproved")); 
+                cr.add(Restrictions.isNull("dateApproved"));
             }
         }
         if(!isNullorEmpty(completed)) {

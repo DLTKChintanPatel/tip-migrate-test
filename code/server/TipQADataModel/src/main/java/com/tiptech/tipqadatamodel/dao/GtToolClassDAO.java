@@ -1,4 +1,4 @@
-// LINT_TAG 314FF61B47508C2E74FD0082CCA02E2E5F13C7AEB6056BA6181D435717E3C8F5
+// LINT_TAG B3AACEB81FE6570AB1C3AA7E4EB8357B692B606D7D02B92150BA66CA69D7F8D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -54,6 +55,7 @@ public class GtToolClassDAO {
         if (!StringHelper.isNullorEmpty(req.getStatus())) {
             cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
+        cr.addOrder(Order.asc("toolClass"));
         List<GtToolClass> list = cr.list();
         return list;
 

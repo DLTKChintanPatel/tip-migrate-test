@@ -1,4 +1,4 @@
-// LINT_TAG 6A0DFEE9F50B83B0E96FD9F93693DC550A7A3C02FC139485006DB8D79736A9B0
+// LINT_TAG B2AE451ECF841CCD67610B5D247AE532BA17B1900DFEE0EFC86A2E8B09273E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -102,7 +103,7 @@ public class GtLocationDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getStatus())) {
             cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
-        
+        cr.addOrder(Order.asc("location"));
         List<GtLocation> list = cr.list();
         return list;
 

@@ -1,4 +1,4 @@
-// LINT_TAG B0907E844C70FEBC91F74B660AD57547283B64B6872DBAEC562020E9C7B656E9
+// LINT_TAG A92598BAE495600C2F7CC848C98232A840268ED94E6C4BD5CC9ECAC1CAAEE5B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
@@ -97,7 +98,8 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgGtCalStdUsed> stgGtCalStdUsedData;
     private List<StgSnConfig> stgSnConfigData;
     private List<IntSnTransTmp> intSnTransStampData;
-    
+    private List<StgWoPickList> stgWoPickListData;
+
     private List<StgSpecificCriteria> stgSpecificCriteriaData;
     private List<StgNcHeader> stgNcHeaderData;
     private List<StgNcDetail> stgNcDetailData;
@@ -499,5 +501,13 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgGtTstStationData(List<StgGtTstStation> stgGtTstStationData) {
         this.stgGtTstStationData = stgGtTstStationData;
+    }
+
+    public List<StgWoPickList> getStgWoPickListData() {
+        return stgWoPickListData;
+    }
+
+    public void setStgWoPickListData(List<StgWoPickList> stgWoPickListData) {
+        this.stgWoPickListData = stgWoPickListData;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 3F631E3997321083F0874B1E051C70A75F5C3DAF24133D17B3503800DEA8625A
+// LINT_TAG 5557D5F38F43B6866D2886989508DFD387027689BA3491BFC13B41EFD3FAC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,6 +89,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             } finally {
                 status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
 
+                status.setLastRunTime(dateUtils.getCurrentDBDate());
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
                 agentStatusDAO.update(status);
 
@@ -292,7 +293,6 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
 
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus())) {
-                status.setLastRunTime(dateUtils.getCurrentDBDate());
                 status.setNextStartTime(null);
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
                 agentStatusDAO.update(status);
@@ -323,6 +323,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
                 status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate()));
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
+                status.setLastRunTime(dateUtils.getCurrentDBDate());
                 agentStatusDAO.update(status);
             }
         }

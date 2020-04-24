@@ -1,4 +1,4 @@
-// LINT_TAG 39ADA93F152D976A55081E1138FAAE429F48F07EC7464FD41F3053B7C48870F7
+// LINT_TAG 606BAD7A53898B8F066CD8CB395A229B6D1A6EB6A536A687F28A5008EBE1D7F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,6 +61,7 @@ import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
@@ -105,14 +106,16 @@ import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
 
 import com.tiptech.tipqaservices.util.AgentUtil;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
@@ -312,14 +315,15 @@ public class InterfaceService {
         boolean agentIsRunning = EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus());
         boolean userTriesToActivate = EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus());
 
-
-        if (agentIsRunning && EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(request.getStatus())) {
-            response.setMessage("RUNNING_AGENT_CAN_NOT_BE_STOPPED");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        } else if (userTriesToActivate && missingScheduleInformation) {
+        if (userTriesToActivate && missingScheduleInformation) {
             response.setMessage("MISSING_SCHEDULE_INFORMATION");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } else {
+            if (agentIsRunning && EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(request.getStatus())) {
+                response.setMessage("STOPPED_RUNNING_AGENT");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+
             Date nextStartTime = null;
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus())) {
                 try{
@@ -570,6 +574,9 @@ public class InterfaceService {
         List<AgnetMaintenanceGridDynamicColumnDTO> columnsSet2;
         List<AgnetMaintenanceGridDynamicColumnDTO> columnsSet3;
         List<AgnetMaintenanceGridDynamicColumnDTO> columnsSet4;
+        List<AgnetMaintenanceGridDynamicColumnDTO> columnsSet5;
+        List<AgnetMaintenanceGridDynamicColumnDTO> columnsSet6;
+        List<AgnetMaintenanceGridDynamicColumnDTO> columnsSet7;
         String agentType = req.getAgentType();
         String hostMrpType = req.getHostMrpType();
         String boundType = req.getBoundType();
@@ -671,10 +678,16 @@ public class InterfaceService {
                 columnsSet2 = getAgentMaintenanceGridColumns(StgWorkOrderRouteHeader.class, "workOrderRouteHeader");
                 columnsSet3 = getAgentMaintenanceGridColumns(StgWorkOrderOperationSteps.class,"workOrderOperationSteps");
                 columnsSet4 = getAgentMaintenanceGridColumns(StgOperation.class,"operaion");
+                columnsSet5 = getAgentMaintenanceGridColumns(StgWoPickList.class,"workOrderPickList");
+                columnsSet6 = getAgentMaintenanceGridColumns(StgBomUpper.class,"woBomUpperLevel");
+                columnsSet7 = getAgentMaintenanceGridColumns(StgBomLower.class,"bomLowerLevel");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
                 classes.add(columnsSet3);
                 classes.add(columnsSet4);
+                classes.add(columnsSet5);
+                classes.add(columnsSet6);
+                classes.add(columnsSet7);
                 break;
             case "WorkCenter":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgWorkCenter.class, "workCenter");
@@ -1069,6 +1082,26 @@ public class InterfaceService {
                         add("hostModifiedAt");
                         add("hostMrpType");
                         add("hostLastModifiedDate");
+                    }
+                };
+                break;
+            case "workOrderPickList":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "woBomUpperLevel":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostLastImportDate");
+                        add("hostLastModifiedDate");
+                        add("hostMrpType");
                     }
                 };
                 break;
@@ -1645,7 +1678,7 @@ public class InterfaceService {
                     }
                 };
                 break;
-            case "wokrCenter":
+            case "workCenter":
                 nonEditableColumns = new ArrayList() {
                     {
                         add("workCenterId");
@@ -1667,6 +1700,27 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("workOrderOperationStepsId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "workOrderPickList":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("woPickListId");
+                        add("errorCode");
+                        add("errorMsg");
+                        add("picklistSeqNo");
+                        add("whoModified");
+                        add("dateModified");
+                    }
+                };
+                break;
+            case "woBomUpperLevel":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("bomUpperId");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -2037,6 +2091,33 @@ public class InterfaceService {
         return filteredPersonnelBumList;
     }
 
+    public void filterBomByWorkOrder(List<StgBomUpper> stgBomUpperList, List<StgBomLower> stgBomLowerList, boolean isWorkOrderAgent) {
+        List<StgBomUpper> filteredBomUpper = new ArrayList<>();
+        List<StgBomLower> filteredBomLower = new ArrayList<>();
+        Map<Long, List<StgBomLower> > bomLowerMap = new HashMap<>();
+        for(StgBomLower stgBomLower : stgBomLowerList) {
+            Long key = stgBomLower.getBomUpperId();
+            bomLowerMap.computeIfAbsent(key, k->new ArrayList<>()).add(stgBomLower);
+        }
+        for(StgBomUpper stgBomUpper: stgBomUpperList) {
+            boolean shouldAddUpper = "N/A".equals(stgBomUpper.getWorkOrder());
+            if(isWorkOrderAgent) {
+                shouldAddUpper = !shouldAddUpper;
+            }
+            if(shouldAddUpper) {
+                filteredBomUpper.add(stgBomUpper);
+                List<StgBomLower> bomLowers = bomLowerMap.get(stgBomUpper.getBomUpperId());
+                if(bomLowers != null) {
+                    filteredBomLower.addAll(bomLowers);
+                }
+            }
+        }
+        stgBomUpperList.clear();
+        stgBomLowerList.clear();
+        stgBomUpperList.addAll(filteredBomUpper);
+        stgBomLowerList.addAll(filteredBomLower);
+    }
+
     private List<StgPersonnelBumJob> filterStgBumJobDataByPersonnelId(List<StgPersonnelBumJob> stgPersonnelBumJobs, List<StgPersonnel> stgPersonnels) {
         List<StgPersonnelBumJob> filteredPersonnelBumJobList = new ArrayList<>();
         for(StgPersonnel stgPersonnel: stgPersonnels) {
@@ -2085,6 +2166,7 @@ public class InterfaceService {
                 case "BOM":
                     List<StgBomUpper> stgBomUpperData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgBomUpper.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     List<StgBomLower> stgBomLowerData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgBomLower.class, businessUnit, null ,statuses, boundType, null);
+                    filterBomByWorkOrder(stgBomUpperData, stgBomLowerData, false);
                     gridResults.setStgBomLowerData(stgBomLowerData);
                     gridResults.setStgBomUpperData(stgBomUpperData);
                     break;
@@ -2188,6 +2270,13 @@ public class InterfaceService {
                     gridResults.setStgWorkOrderOperationSteps(filteredStgWorkOrderOperationStep);
                     stgOperationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgOperation.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     gridResults.setStgOperationData(stgOperationData);
+                    List<StgWoPickList> stgWoPickListData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWoPickList.class, businessUnit, hostMrpType,statuses, boundType, null);
+                    gridResults.setStgWoPickListData(stgWoPickListData);
+                    List<StgBomUpper> stgWoBomUpperData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgBomUpper.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    List<StgBomLower> stgWorBomLowerData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgBomLower.class, businessUnit, null, statuses, boundType, null);
+                    filterBomByWorkOrder(stgWoBomUpperData, stgWorBomLowerData, true);
+                    gridResults.setStgBomUpperData(stgWoBomUpperData);
+                    gridResults.setStgBomLowerData(stgWorBomLowerData);
                     break;
                 case "ASLOut":
                     List<GHostVendorPartStatus> gHostVendorPartStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostVendorPartStatus.class, businessUnit, hostMrpType, statuses, boundType, null);
@@ -2354,6 +2443,9 @@ public class InterfaceService {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgWorkOrderRouteHeaderData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgWorkOrderOperationSteps());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgOperationData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgWoPickListData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgBomUpperData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgBomLowerData());
                     break;
                 case "ASLOut":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorPartStatusData());

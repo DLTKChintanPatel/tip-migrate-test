@@ -1,4 +1,4 @@
-// LINT_TAG C0CB6A4D3052824F2DAAB40EFDD95561FC2BEF4C885BF9815582746046BEDB7B
+// LINT_TAG E80D414A575A10DC74EF619325E467A46A1BBD18230D2E0A43E64534036D48EE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -2284,6 +2284,7 @@ public class WorkOrderDAO extends BaseDAO {
             cr.add(Restrictions.eq("updateUidOnReassign", updateUidOnReassign));
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("workOrderType"));
         List<GWorkOrderType> response = cr.list();
         return response;
     }
@@ -2589,7 +2590,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("        G_WORK_ORDERS.JOBDATE,");
         sql.append("        G_ITEM_MASTER.PART_DESC,");
         sql.append("        G_WORK_ORDERS.SCH_COMPLETE_DATE,");
-        sql.append("        G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER");
+        sql.append("        G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER,");
+        sql.append("        G_WORK_ORDERS.PROJECT");
         sql.append("        FROM G_WORK_ORDERS");
         sql.append("        LEFT JOIN G_ITEM_MASTER");
         sql.append("        ON G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER");
