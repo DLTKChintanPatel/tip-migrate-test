@@ -1,4 +1,4 @@
-// LINT_TAG A93A952F5D2A6438EB452E18087BB7642735CBE232D0914685369DDE48BCC6C6
+// LINT_TAG 1C898D423110A9E8EFAD452F043B9192AEE5B55BC6ACD98F4468597C015C00DC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3744,7 +3744,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("		MAX(UL_REV) UL_REV \n");
         sql.append("	FROM SN_BOM_UPPER \n");
         sql.append("    WHERE R_STATUS = 'A' \n");
-        sql.append("	GROUP BY BUSINESS_UNIT, ULSN, WORK_ORDER, UL_PART_NUMBER, UL_PART_REV, UL_REV) SN_UL ON \n");
+        sql.append("	GROUP BY BUSINESS_UNIT, ULSN, WORK_ORDER, UL_PART_NUMBER, UL_PART_REV) SN_UL ON \n");
         sql.append("	( SN_BOM_LOWER.BUSINESS_UNIT = SN_UL.BUSINESS_UNIT \n");
         sql.append("	AND SN_BOM_LOWER.LL_ULSN = SN_UL.ULSN \n");
         sql.append("	AND SN_BOM_LOWER.UL_REV = SN_UL.UL_REV ) \n");
