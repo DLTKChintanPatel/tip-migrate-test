@@ -1,4 +1,4 @@
-// LINT_TAG E345F2066EDFEDAB180C926ABD7D64413DD9025C140A6EBA7274F152640F0BD
+// LINT_TAG 7EAE66C54BFA77F80A45C819FE09D7D198FB9DDFFB65B85E17DFA6EE9C29A0EC
 'use strict';
 
 class itemMasterSnControlService {
@@ -10,11 +10,7 @@ class itemMasterSnControlService {
     //     return this.dataService.getItemMasterList(request).then(result => result.data);
     // }
 
-    getSnSetup(request){
-        return this.dataService.getSnSetup(request).then(result => result.data);
-    }
-    
-    getValidateSerialPattern(request){
+    getValidateSerialPattern(request) {
         return this.dataService.getValidateSerialPattern(request).then(result => result.data);
     }
 

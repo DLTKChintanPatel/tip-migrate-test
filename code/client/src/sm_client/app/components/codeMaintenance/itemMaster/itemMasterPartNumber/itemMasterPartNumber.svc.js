@@ -1,4 +1,4 @@
-// LINT_TAG 548FA127633F44DD7D2F030B1F9402A14BB0A5F2AB2D03C20C1175A68D28263A
+// LINT_TAG B683F13AFD0D14FB8992710232243CBC3DD54E1F7A1110370291FDE500FE7BB8
 'use strict';
 
 class itemMasterPartNumberService {
@@ -10,12 +10,8 @@ class itemMasterPartNumberService {
     //     return this.dataService.getItemMasterList(request).then(result => result.data);
     // }
 
-    validatePartNum(request){
+    validatePartNum(request) {
         return this.dataService.validatePartNum(request).then(result => result.data);
-    }
-
-    getSnSetup(request){
-        return this.dataService.getSnSetup(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 332DFC1A09835148AB57E48E3402D11F2A98BB3622F02D7089BB595C2F998FC7
+// LINT_TAG D6A76D7D0FF124BD42737DD420617DA8FEF1A8BA46FCCB1AA3993CA5E90C4F9E
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -75,7 +75,6 @@ class ItemMasterPartNumber extends ItemMasterController {
 
         this.isDataModified = false;
         this.loadDataOnScreen();
-        this.getSnSetUp();
     }
 
     loadDataOnScreen() {
@@ -144,6 +143,11 @@ class ItemMasterPartNumber extends ItemMasterController {
                 this.itemmasterdomain.modifiedItemMasterRecord = this.itemmasterdomain.modifiedItemMasterRecord ? this.itemmasterdomain.modifiedItemMasterRecord : null;
             }
         }
+    }
+
+    traceByRecordChanged() {
+        this.itemmasterdomain.isTraceByRecordChanged = true;
+        this.dataChanged();
     }
 
     dataChanged() {
@@ -373,19 +377,6 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
-        }
-    }
-
-    getSnSetUp() {
-        if (!this.itemmasterdomain.snSetupObj) {
-            this.itemMasterPartNumberService.getSnSetup().then(data => {
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element("#warningMess").modal('show');
-                } else {
-                    this.itemmasterdomain.snSetupObj = data.snSetup;
-                }
-            });
         }
     }
 
