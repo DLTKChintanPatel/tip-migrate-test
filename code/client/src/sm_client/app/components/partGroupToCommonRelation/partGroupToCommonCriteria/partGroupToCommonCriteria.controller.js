@@ -1,4 +1,4 @@
-// LINT_TAG A49752D3B1B03F275DA2204AA3EF5E78E2846E190D35107490D9B2B9DAED2027
+// LINT_TAG 37C80A2EAB9AF9378BE4BA60C28E8ECDD890698EB52BA42EF99AB7142BFB80B0
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -6,6 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
+import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
 
 class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationController {
     constructor ( partGroupToCommonCriteriaService, dataService, $state, partgrouptocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService ) {
@@ -174,7 +175,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCriteriaForm(${options.rowIndex})">`;
                             template += `</i>`;
-                            cellElement.append(self.$compile(template)(self.scope));
+                            cellElement.append(self.$compile(template)(self.$scope));
                         }
                     };
                 } else if (col.dataField === 'operationCode') {
@@ -207,7 +208,27 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
                             template += `</i>`;
-                            cellElement.append(self.$compile(template)(self.scope));
+                            cellElement.append(self.$compile(template)(self.$scope));
+                        }
+                    };
+                } else if (col.dataField === 'warehouse') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.warehouse) {
+                            container.append(`${options.data.warehouse} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.$scope));
                         }
                     };
                 }
@@ -312,6 +333,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
             "businessUnit":  row.businessUnit,
             "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
+            "warehouse":     row.warehouse ? row.warehouse : null,
             "loginId":       this.userData.loginId,
             "isNew":         this.relationNewRecord
         };
@@ -444,6 +466,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                     var opToCrit = {
                         "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
                         "criteriaCode": data[i].critCode,
+                        "warehouse":    row.warehouse ? row.warehouse : null,
                         "businessUnit": this.userData.businessUnit,
                         "loginId":      this.userData.loginId
                     };
@@ -480,6 +503,24 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].operationCode) {
             this.operationFindFormRow.operationCode = rowData[0].operationCode;
             this.relationDataRecord = true;
+            this.relationDataEdited = true;
+        }
+    }
+
+    openWarehouseFindFormModal(index) {
+        let dataGrid = getGridInstance(this.partGroupToCommonCriteriaGridContainer);
+        this.locationGridKey = dataGrid.getKeyByRowIndex(index);
+        if ((this.relationDataEdited || this.relationNewRecord) && this.currentCriteriaRecord != this.locationGridKey) {
+            return;
+        }
+        angular.element('#warehouseQuery').modal('show');
+        openWarehouseFindForm(this);
+    }
+
+    warehouseFindFormGridClickOK(rowData) {
+        angular.element('#warehouseQuery').modal('hide');
+        if (rowData) {
+            this.currentCriteriaRecord.warehouse = rowData.warehouse;
             this.relationDataEdited = true;
         }
     }
