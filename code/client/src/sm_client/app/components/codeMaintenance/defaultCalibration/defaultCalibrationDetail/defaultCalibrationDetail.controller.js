@@ -391,6 +391,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
+            resultElementArrayList.sort();
         }
     }
 

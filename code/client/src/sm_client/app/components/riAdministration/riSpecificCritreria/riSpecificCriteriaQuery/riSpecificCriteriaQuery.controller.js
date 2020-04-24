@@ -235,6 +235,7 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
                 if (this.siteCodeList && this.domain.queryObject.siteCode && this.siteCodeList.indexOf(this.domain.queryObject.siteCode) < 0) {
                     this.domain.queryObject.siteCode = "";
                 }
+                this.siteCodeList.sort();
             });
         }
     }

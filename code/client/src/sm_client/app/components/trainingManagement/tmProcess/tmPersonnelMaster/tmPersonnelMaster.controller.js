@@ -586,6 +586,12 @@ class TmPersonnelMasterController extends ComponentController {
                         angular.element('#warningMessTmPersonnelMaster').modal('show');
                     } else {
                         this.domain.departmentList = data.data.departmentList;
+                        this.domain.departmentList.sort((a, b) => {
+                            if (a.deptNumber ===  b.deptNumber) {
+                                return a.deptCode > b.deptCode ? 1 : -1;
+                            }
+                            return a.deptNumber > b.deptNumber ? 1 : -1;
+                        });
                     }
                 } );
         }

@@ -345,6 +345,7 @@ class IpDefaultCriteriaController extends ComponentController {
             for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
+            resultElementArrayList.sort();
         }
     }
 
@@ -390,6 +391,7 @@ class IpDefaultCriteriaController extends ComponentController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.aqlArrayList.sort();
                     deferred.resolve();
                 }
             });

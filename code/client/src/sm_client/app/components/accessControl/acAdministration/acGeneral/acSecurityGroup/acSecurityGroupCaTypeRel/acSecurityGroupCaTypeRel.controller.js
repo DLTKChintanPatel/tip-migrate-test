@@ -439,6 +439,7 @@ class acSecurityGroupCaTypeRelController extends acSecurityGroupController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.caTypeList = result.data.objectList;
+                    this.caTypeList.sort((a, b) => (a.type > b.type) ? 1 : -1);
                 }
             } );
     }

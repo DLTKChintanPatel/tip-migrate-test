@@ -570,6 +570,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.aqlArrayList.sort();
                     deferred.resolve();
                 }
             } );
@@ -590,6 +591,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                         "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
+                resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
             } else {
                 resultElementArrayList.length = 0;
                 if (includeBlank) {
@@ -598,6 +600,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }
+                resultElementArrayList.sort();
             }
         }
     }

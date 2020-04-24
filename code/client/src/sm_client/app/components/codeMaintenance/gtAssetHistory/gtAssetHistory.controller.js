@@ -221,6 +221,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
             $log.info("getSupplierName result: ", data);
             self.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
             if (self.siteCodeList) {
+                self.siteCodeList.sort();
                 if (!this.isEmployeeTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
                     this.record.siteCode = '';
                 }

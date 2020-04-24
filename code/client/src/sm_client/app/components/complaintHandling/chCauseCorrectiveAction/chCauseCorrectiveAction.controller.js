@@ -384,6 +384,12 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         if ( !super.objectIsEmpty( this.chLineItem ) ) {
             this.chLineItem.causeCodeList = this.chData.causeCodes;
             this.chLineItem.correctCodeList = this.chData.correctiveActionCodes;
+            if(this.chLineItem.causeCodeList) {
+                this.chLineItem.causeCodeList.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
+            }
+            if(this.chLineItem.correctCodeList) {
+                this.chLineItem.correctCodeList.sort((a, b) => (a.correctCode > b.correctCode) ? 1 : -1);
+            }
         }
     }
 

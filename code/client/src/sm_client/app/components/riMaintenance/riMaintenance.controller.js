@@ -149,6 +149,7 @@ class RiMaintenanceController extends ComponentController {
             for (var i in this.userData.supplierSiteCodeMap[supplier]) {
                 siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
             }
+            siteCodeList.sort();
             return siteCodeList;
         }
         return [];

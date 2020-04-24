@@ -93,6 +93,7 @@ class QueryBuildController extends PurchasingDetailController {
             };
             this.dataService.getSupplierName(params).then(data => {
                 this.siteCodeArray = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.siteCodeArray.sort();
             });
         }
     }

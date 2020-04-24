@@ -330,6 +330,7 @@ class SmCommodityController extends SupplierMasterController {
                     this.$state.go('error', { "data": data.message });
                 } else {
                     this.comodityCodeList = data.data.commCodeList;
+                    this.comodityCodeList.sort((a, b) => (a.commRefNum > b.commRefNum) ? 1 : -1);
                 }
             });
     }
@@ -366,6 +367,7 @@ class SmCommodityController extends SupplierMasterController {
                     angular.element("#warningMess").modal("show");
                 } else {
                     this.supplierStatusList1 = data.data;
+                    this.supplierStatusList1.supplierStatusCodes.sort((a, b) => (a.supplierStatus > b.supplierStatus) ? 1 : -1);
                 }
             });
     }

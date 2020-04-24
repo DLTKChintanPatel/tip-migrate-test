@@ -3903,7 +3903,7 @@ class NcIdentificationController extends NonconformanceController {
                 }
             }
         }
-
+        this.ncRecord.supplierList.sort();
         this.ncRecord.docPriorityList = [ "", "1", "2", "3", "4", "5", "6", "7", "8", "9" ];
 
         let self = this;
@@ -3926,6 +3926,7 @@ class NcIdentificationController extends NonconformanceController {
                     };
                     this.ncRecord.partCriticalityList.push(item);
                 });
+                this.ncRecord.partCriticalityList.sort((a, b) => (a.name > b.name) ? 1 : -1);
             }
         });
 
@@ -3934,6 +3935,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncData.gfracasIdentifierList.forEach(function (code) {
                     self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
                 });
+                self.ncRecord.fracasIdentifierList.sort();
             }
             // self.ncRecord.partCriticalityList = [];
             // if (this.ncData.gpartCriticalityList) {
@@ -4678,6 +4680,7 @@ class NcIdentificationController extends NonconformanceController {
             if (this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
                 this.ncRecord.siteCode = "";
             }
+            this.ncRecord.siteCodeList.sort();
         } else {
             this.validateSupplierAndGetSiteCodes();
         }
@@ -4694,6 +4697,7 @@ class NcIdentificationController extends NonconformanceController {
                 if (this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
                     this.ncRecord.siteCode = "";
                 }
+                this.ncRecord.siteCodeList.sort();
             });
         }
     }

@@ -36,6 +36,7 @@ class OperationCodeQueryController extends OperationCodeController {
 
     initializeVariables() {
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+        this.segmentTypeList = this.segmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         this.operationMethodList = {
             "":  this.vari[0].BLANK,
             "I": this.vari[0].IN_PROCESS_INSPECTION,

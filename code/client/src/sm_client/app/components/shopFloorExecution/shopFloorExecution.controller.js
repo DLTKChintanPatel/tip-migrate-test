@@ -8677,6 +8677,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.lowerLevelTransactionType = element.allocStatus;
                         }
                     });
+                    this.lowerLevelTransactionTypeList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
                 }
             }
         });

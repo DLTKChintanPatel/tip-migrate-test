@@ -52,6 +52,7 @@ class AmTypeIntegrationController extends AmTypeController {
             if (!data.message && data.supplierStatusCodes && data.supplierStatusCodes.length) {
                 //this.statusCodeList = data.supplierStatusCodes.map(item => item.supplierStatus);
                 this.statusCodeList = data.supplierStatusCodes;
+                this.statusCodeList.sort((a, b) => (a.supplierStatus > b.supplierStatus) ? 1 : -1);
             }
         });
     }

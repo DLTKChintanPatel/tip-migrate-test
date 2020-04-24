@@ -40,6 +40,7 @@ class DefaultController extends RiParametersController {
                 "method": method.planCode
             };
         }));
+        this.sampMthdDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.inspLevelDfltOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.sampMthdDflt)
             .map(level => {
@@ -48,12 +49,14 @@ class DefaultController extends RiParametersController {
                     "level": level.inspectionLevel
                 };
             }));
+        this.inspLevelDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.asSampMthdDfltOptions = angular.copy(this.domain.methodList.map(method => {
             return {
                 "label":  method.planCode + ' - ' + method.planName,
                 "method": method.planCode
             };
         }));
+        this.asSampMthdDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.riDfltInspLevelOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.asSampMthdDflt)
             .map(level => {
@@ -62,6 +65,7 @@ class DefaultController extends RiParametersController {
                     "level": level.inspectionLevel
                 };
             }));
+        this.riDfltInspLevelOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.getAqlSampleListByPlanCode();
         this.getAsAqlSampleListByPlanCode();
     }
@@ -109,6 +113,7 @@ class DefaultController extends RiParametersController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.aqlArrayList.sort
                 }
             } );
         } else {
@@ -133,6 +138,7 @@ class DefaultController extends RiParametersController {
                             this.asAqlArrayList.push(item.aql);
                         }
                     }
+                    this.asAqlArrayList.sort();
                 }
             } );
         } else {

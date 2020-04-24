@@ -150,6 +150,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
         this.dataService.getSupplierName(params).then(data => {
             $log.info("getSupplierName result: ", data);
             self.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+            self.siteCodeList.sort();
         });
     }
 

@@ -590,6 +590,7 @@ class SmListController extends SupplierMasterController {
                         this.hostOrganizationList = temp;
                         //hostOrganizationList.push({value: this.buRecord.hostOrganizationAslDefault })
                     }
+                    this.hostOrganizationList.sort((a, b) => (a.name > b.name) ? 1 : -1);
                 }
             });
     }

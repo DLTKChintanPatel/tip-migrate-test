@@ -33,6 +33,7 @@ class ChDefaultsController extends ChTypeController {
                 } else {
                     this.domain.sourceCodes = data.sourceList.map(item => item.sourceCode);
                     this.domain.sourceCodes.push("");
+                    this.domain.sourceCodes.sort();
                 }
             });
         }
@@ -53,6 +54,7 @@ class ChDefaultsController extends ChTypeController {
                     this.domain.customerTypesDetails = data.customerTypeList.map(item => item.customerTypeDesc);
                     this.domain.customerTypesDetails.push("");
                     this.domain.setCustomerTypeDetails();
+                    this.domain.customerTypesDetails.sort();
                 }
             });
         }
@@ -70,6 +72,7 @@ class ChDefaultsController extends ChTypeController {
                 } else {
                     this.domain.eventLocations = data.eventLocationList.map(item => item.eventLocation);
                     this.domain.eventLocations.push("");
+                    this.domain.eventLocations.sort();
                 }
             });
         }

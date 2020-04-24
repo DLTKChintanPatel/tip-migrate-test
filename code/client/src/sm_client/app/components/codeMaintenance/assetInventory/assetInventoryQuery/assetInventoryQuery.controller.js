@@ -142,6 +142,7 @@ class AssetInventoryQueryController extends AssetInventoryController {
                 data = data.data;
                 this.domain.queryData.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 this.domain.queryData.siteCode = siteCode;
+                this.domain.queryData.siteCode.sort();
             });
         } else {
             this.domain.queryData.siteCodeList = [];

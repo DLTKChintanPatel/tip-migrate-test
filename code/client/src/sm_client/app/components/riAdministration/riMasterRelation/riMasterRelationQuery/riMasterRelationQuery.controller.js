@@ -158,6 +158,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
                 if (this.siteCodeArray && this.siteCodeArray.indexOf(this.domain.queryObject.siteCode) == -1) {
                     this.domain.queryObject.siteCode = '';
                 }
+                this.siteCodeArray.sort();
             });
         }
     }

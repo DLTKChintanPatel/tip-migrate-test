@@ -77,6 +77,7 @@ class MdManufacturingPlanController extends masterDataController {
                         }
                         return item.planningType;
                     });
+                    this.domain.planningTypeList.sort();
                 }
             }
         });
@@ -94,6 +95,7 @@ class MdManufacturingPlanController extends masterDataController {
             } else {
                 if (data.approvalList) {
                     this.domain.planningApprovalTypeList = data.approvalList.map(item => item.planningApprovalType);
+                    this.domain.planningApprovalTypeList.sort();
                 }
             }
         });

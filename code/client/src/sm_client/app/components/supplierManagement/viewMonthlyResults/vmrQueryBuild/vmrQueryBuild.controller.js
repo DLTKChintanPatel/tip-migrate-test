@@ -42,6 +42,7 @@ class VmrQueryBuildController extends ViewMonthlyResultsController {
                 }
                 this.supplierCategoryList = data.srCategoryList;
                 $log.info('RESULTS: ', this.supplierCategoryList);
+                this.supplierCategoryList.sort((a, b) => (a.srCategory > b.srCategory) ? 1 : -1);
             });
 
         this.supplierTypeList = this.getSupplierTypeList(params)
@@ -52,6 +53,7 @@ class VmrQueryBuildController extends ViewMonthlyResultsController {
                 }
                 this.supplierTypeList = data.srVendorTypeList;
                 $log.info('RESULTS: ', this.supplierTypeList);
+                this.supplierTypeList.sort((a, b) => (a.vendorType > b.vendorType) ? 1 : -1);
             });
     }
 

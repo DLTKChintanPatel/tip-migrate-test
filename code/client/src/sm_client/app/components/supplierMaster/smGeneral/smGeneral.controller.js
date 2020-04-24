@@ -139,6 +139,7 @@ class SmGeneralController extends SupplierMasterController {
             for (var i = 0; i < this.smLineItem.srList.length; i++) {
                 this.smLineItem.src.push(this.smLineItem.srList[i].srCategory);
             }
+            this.smLineItem.src.sort();
         });
 
         this.smLineItem.stList = [];
@@ -148,6 +149,7 @@ class SmGeneralController extends SupplierMasterController {
             for (var j = 0; j < this.smLineItem.stList.length; j++) {
                 this.smLineItem.smSupplierType.push(this.smLineItem.stList[j].vendorType);
             }
+            this.smLineItem.smSupplierType.sort();
         });
     }
 

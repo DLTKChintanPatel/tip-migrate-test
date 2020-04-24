@@ -1405,6 +1405,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     }
                 }
             }
+            this.caRecord.supplierList.sort(); 
 
             this.updateFactoryList();
             this.updateSiteCode();
@@ -1455,6 +1456,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caData.gfracasIdentifierList.forEach(function (code) {
                 self.caRecord.fracasIdentifierList.push(code.fracasIdentifier);
             });
+            self.caRecord.fracasIdentifierList.sort();
         } else {
             let params = {
                 "rStatus":      "A",
@@ -1481,6 +1483,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caData.gpartCriticalityList.forEach(function (code) {
                 self.caRecord.partCriticalityList.push(code.partCriticalityCode);
             });
+            self.caRecord.partCriticalityList.sort();
         }
     }
 
@@ -1539,10 +1542,12 @@ class CaIdentificationController extends CorrectiveActionController {
                 } else {
                     this.caRecord.locationCodeList = data.locationCodesStringList;
                     this.domain.locationCodeList = data.locationCodesStringList;
+                    this.caRecord.locationCodeList.sort();
                 }
             });
         } else {
             this.caRecord.locationCodeList = this.domain.locationCodeList;
+            this.caRecord.locationCodeList.sort();
         }
     }
 

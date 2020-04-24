@@ -431,6 +431,7 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.dmTypeCodeList = result.data.objectList;
+                    this.dmTypeCodeList.sort((a, b) => (a.dmTypeCode > b.dmTypeCode) ? 1 : -1);
                 }
             } );
     }

@@ -54,6 +54,7 @@ class ncTypeSetupPopupController extends ncTypeSetupController {
                 angular.element( '#warningMessNcTypePopup' ).modal( 'show' );
             } else {
                 this.popupListforWPD = data.data.gDllFormsList || [];
+                this.popupListforWPD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
             }
         });
     }

@@ -299,6 +299,7 @@ class scheduleController extends configurationInterface {
         this.dataService.getAgentServers().then(data => {
             if (data.data.agentServers) {
                 this.interfaceServer = data.data.agentServers;
+                this.interfaceServer.sort();
             } else {
                 this.interfaceServer = [];
             }

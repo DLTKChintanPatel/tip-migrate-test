@@ -2104,6 +2104,9 @@ class ChIdentificationController extends ComplaintHandlingController {
                 }
             });
         }
+        if(this.chRecord.customerTypeList) {
+            this.chRecord.customerTypeList.sort((a, b) => (a.customerType > b.customerType) ? 1 : -1);
+        }
 
         this.chRecord.fracasIdentifierList = [ "" ];
 
@@ -2128,6 +2131,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             });
         }
 
+        this.chRecord.fracasIdentifierList.sort();
         this.chRecord.sourceCodeList = [ "" ];
 
         if (!super.objectIsEmpty(this.chData) && this.chData.sourceCodes) {
@@ -2151,6 +2155,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 }
             });
         }
+        this.chRecord.sourceCodeList.sort();
     }
 
     getCurrentDate() {

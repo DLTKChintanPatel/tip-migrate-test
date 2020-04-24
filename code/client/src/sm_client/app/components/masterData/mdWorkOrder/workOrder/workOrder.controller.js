@@ -161,7 +161,7 @@ class WorkOrderController extends MasterDataController {
                         obj.name = item.workOrderType + (item.workOrderTypeDesc ? " - " + item.workOrderTypeDesc : "");
                         tempList.push(obj);
                     });
-                    this.typeList = tempList;
+                    this.typeList = tempList.sort((a, b) => (a.name > b.name) ? 1 : -1);
                 }
             }
         });

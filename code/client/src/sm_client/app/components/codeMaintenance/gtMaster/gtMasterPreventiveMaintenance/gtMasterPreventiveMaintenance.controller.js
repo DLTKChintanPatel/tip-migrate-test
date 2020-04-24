@@ -653,6 +653,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');
                 } else {
                     this.intervalTypeList = data.gtIntervalList;
+                    this.intervalTypeList.sort((a, b) => (a.intervalType > b.intervalType) ? 1 : -1);
                 }
             } );
     }

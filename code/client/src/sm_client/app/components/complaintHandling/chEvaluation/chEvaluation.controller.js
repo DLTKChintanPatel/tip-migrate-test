@@ -620,6 +620,12 @@ class ChEvaluationController extends ComplaintHandlingController {
         if ( !super.objectIsEmpty( this.chEvaluation ) ) {
             this.chEvaluation.complaintCodeList = this.chData.complaintCodes;
             this.chEvaluation.costWorkTypeList = this.chData.chCostWorkType;
+            if(this.chEvaluation.complaintCodeList) {
+                this.chEvaluation.complaintCodeList.sort((a, b) => (a.complaintCode > b.complaintCode) ? 1 : -1);
+            }
+            if(this.chEvaluation.costWorkTypeList) {
+                this.chEvaluation.costWorkTypeList.sort((a, b) => (a.costWorkType > b.costWorkType) ? 1 : -1);
+            }
         }
     }
 

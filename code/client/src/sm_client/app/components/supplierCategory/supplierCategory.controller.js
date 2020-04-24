@@ -539,6 +539,7 @@ class SupplierCategoryController extends ComponentController {
         this.poNullDateOntime = this.srCategorySpecificData.supplierCategory.poNullDateOntime;
         //Qualitative
         this.qualitativeQicCode = this.srCategorySpecificData.srQicCodes;
+        this.qualitativeQicCode.sort((a, b) => (a.qicCode > b.qicCode) ? 1 : -1);
 
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
         this.qualitativeTotal(this.qicWeightsData);

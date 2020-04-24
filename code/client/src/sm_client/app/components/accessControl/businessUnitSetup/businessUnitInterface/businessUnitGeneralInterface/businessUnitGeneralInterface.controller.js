@@ -274,6 +274,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 for (var i = 0; i < this.srCategoryResults.length; i++) {
                     this.srCategoryList.push(this.srCategoryResults[i].srCategory);
                 }
+                this.srCategoryList.sort();
             } else {
                 this.srCategoryList = [];
             }

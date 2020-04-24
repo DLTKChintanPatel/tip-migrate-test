@@ -203,6 +203,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         filteredPopupFormData.forEach(item => {
             this.listOfPopupForms.push(item);
         });
+        this.listOfPopupForms.sort((a, b) => (a.formDesc > b.formDesc) ? 1 : -1);
     }
 
     populateListOfPopupCodes() {
@@ -211,6 +212,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         filteredCodeTypesData.forEach(item => {
             this.listOfPopupCodes.push(item);
         });
+        this.listOfPopupForms.sort((a, b) => (a.codeName > b.codeName) ? 1 : -1);
     }
 
     populatePopupCodeSetupGridData() {

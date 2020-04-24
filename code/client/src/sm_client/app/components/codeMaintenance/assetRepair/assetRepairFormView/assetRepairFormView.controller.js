@@ -256,6 +256,7 @@ class assetRepairFormViewController extends AssetRepairController {
                         this.domain.repairCodeList = data.gtRepairCdList;
                         this.domain.repairCodeListFormatted = {};
                         this.domain.repairCodeList.forEach(elem => this.domain.repairCodeListFormatted[elem.repairCode] = elem.repairCode + " - " + elem.repairDesc);
+                        this.domain.repairCodeListFormatted.sort();
                     }
                 } );
         }

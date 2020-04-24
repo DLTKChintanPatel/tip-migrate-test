@@ -2010,10 +2010,12 @@ class GTMasterIdentificationController extends GTMasterController {
                     } else {
                         this.domain.gtCategoryList = data.gtCategoryList;
                         this.domain.gtMaster.gtCategoryList = data.gtCategoryList;
+                        this.domain.gtMaster.gtCategoryList.sort((a, b) => (a.category > b.category) ? 1 : -1);
                     }
                 } );
         } else {
             this.domain.gtMaster.gtCategoryList = this.domain.gtCategoryList;
+            this.domain.gtMaster.gtCategoryList.sort((a, b) => (a.category > b.category) ? 1 : -1);
         }
 
         this.getAssetClassificationList();
@@ -2039,10 +2041,12 @@ class GTMasterIdentificationController extends GTMasterController {
                     } else {
                         this.domain.gtLocations = data.data.gtLocationList;
                         this.domain.gtMaster.gtLocations = data.data.gtLocationList;
+                        this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
                     }
                 });
             } else {
                 this.domain.gtMaster.gtLocations = this.domain.gtLocations;
+                this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
             }
         }
     }

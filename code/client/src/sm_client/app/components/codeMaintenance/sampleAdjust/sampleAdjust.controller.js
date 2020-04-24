@@ -48,6 +48,7 @@ class SampleAdjustController extends ComponentController {
                     self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.sampleMethod = self.buildMethods(data.samplePlans);
+                    self.domain.sampleMethod.sort((a, b) => (a.name > b.name) ? 1 : -1);
                     self.domain.sampleLevels = data.sampleLevels;
                     self.domain.aqlSample = data.aqlSample;
                 }

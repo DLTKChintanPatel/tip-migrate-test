@@ -336,6 +336,7 @@ class RiFaiController extends ComponentController {
                 if (this.siteCodeList && this.domain.currentRecord.siteCode && this.siteCodeList.indexOf(this.domain.currentRecord.siteCode) < 0) {
                     this.domain.queryData.siteCode = "";
                 }
+                this.siteCodeList.sort();
             });
         }
     }

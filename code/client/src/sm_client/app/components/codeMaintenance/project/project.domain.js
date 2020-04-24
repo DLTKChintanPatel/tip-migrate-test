@@ -36,6 +36,7 @@ class ProjectDomain {
             "NON-DOD CONTRACT (NON-FAR)",
             "INTERNATIONAL AGREEMENT",
         ];
+        this.contractCodeOptions = this.contractCodeOptions.sort();
     }
 
     dumpToLog() {

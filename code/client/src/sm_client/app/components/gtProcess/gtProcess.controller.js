@@ -98,6 +98,7 @@ class GtProcessController extends ComponentController {
                 } else {
                     this.domain.statusList = data.data.statusList || [];
                     if (this.domain.statusList && this.domain.statusList.length) {
+                        this.domain.statusList.sort((a, b) => (a.gtStatusCode > b.gtStatusCode) ? 1 : -1);
                         this.domain.listOfPreventStatusCode = this.domain.statusList.filter(row =>  row.preventCalib == 'T').map(ele => ele.gtStatusCode);
                     }
                 }

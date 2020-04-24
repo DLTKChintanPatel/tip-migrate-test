@@ -84,6 +84,7 @@ class EmailIntegrationSmtpConfigController extends BusinessUnitEmailIntegrationC
         this.dataService.getAgentServers().then(data => {
             if (data.data.agentServers) {
                 this.agentServerList = data.data.agentServers;
+                this.agentServerList.sort();
             } else {
                 this.agentServerList = [];
             }

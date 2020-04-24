@@ -228,10 +228,13 @@ class RiSpecificCriteriaController extends ComponentController {
         this.dataService.getSupplierName(params).then(data => {
             if (target == 'main') {
                 this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.siteCodeList.sort();
             } else if (target == 'copyCriteria') {
                 this.copyWizSiteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.copyWizSiteCodeList.sort();
             } else {
                 this.newHeaderSiteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.newHeaderSiteCodeList.sort();
             }
         });
     }

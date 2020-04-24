@@ -103,6 +103,7 @@ class SampleAdjustDetailController extends SampleAdjustController {
                     this.domain.levelChoices.push( { "id": filtList[i].inspectionLevel, "name": filtList[i].inspectionLevel + " - " + filtList[i].inspLevelName });
                 }
             }
+            this.domain.levelChoices.sort((a, b) => (a.name > b.name) ? 1 : -1)
         }
         this.domain.aqlChoices = [];
         if (this.domain.aqlSample) {

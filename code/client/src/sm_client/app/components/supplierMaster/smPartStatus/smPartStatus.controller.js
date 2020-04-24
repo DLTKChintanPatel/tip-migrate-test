@@ -398,6 +398,7 @@ class SmPartStatusController extends SupplierMasterController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.supplierStatusList = data.data.supplierStatusCodes;
+                    this.supplierStatusList.sort((a, b) => (a.supplierStatus > b.supplierStatus) ? 1 : -1);
                 }
             });
     }
@@ -432,6 +433,7 @@ class SmPartStatusController extends SupplierMasterController {
                         this.hostOrganizationList = temp2;
                         //hostOrganizationList.push({value: this.buRecord.hostOrganizationAslDefault })
                     }
+                    this.hostOrganizationList.sort((a, b) => (a.name > b.name) ? 1 : -1);
                 }
             });
     }

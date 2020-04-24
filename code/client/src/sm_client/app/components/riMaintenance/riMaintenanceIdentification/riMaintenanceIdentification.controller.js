@@ -1964,6 +1964,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                     this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
                 }
                 this.domain.modifiedRiIdentRec.vname = data.data.supplierName;
+                this.domain.modifiedRiIdentRec.riRecord.siteCodeList.sort();
             });
         }
     }

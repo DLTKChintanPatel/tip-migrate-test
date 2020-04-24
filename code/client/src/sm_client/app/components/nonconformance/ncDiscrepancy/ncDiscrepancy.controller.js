@@ -807,6 +807,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         } else {
                             this.ncData.ncDefectCodes = data.defectCodeList;
                             this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                            this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
                             this.dataModified();
                         }
                     } );
@@ -832,6 +833,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         } else {
                             this.ncData.ncDefectCodes = data.defectCodeList;
                             this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                            this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
                         }
                     } );
             }
@@ -879,20 +881,24 @@ class ncDiscrepancyController extends NonconformanceController {
     populateCodes () {
         if ( !super.objectIsEmpty( this.ncLineItem ) ) {
             this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+            this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
 
             this.ncLineItem.ncProcessCodes = [];
             if ( this.ncData.processCodes ) {
                 this.ncLineItem.ncProcessCodes = this.ncData.processCodes;
+                this.ncLineItem.ncProcessCodes.sort((a, b) => (a.processCode > b.processCode) ? 1 : -1);
             }
 
             this.ncLineItem.ncCauseCodes = [];
             if ( this.ncData.ncCauseCodes ) {
                 this.ncLineItem.ncCauseCodes = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                this.ncLineItem.ncCauseCodes.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
             }
 
             this.ncLineItem.ncPreDispCodes = [];
             if ( this.ncData.ncPreDispCodes ) {
                 this.ncLineItem.ncPreDispCodes = this.ncData.ncPreDispCodes;
+                this.ncLineItem.ncPreDispCodes.sort((a, b) => (a.disCode > b.disCode) ? 1 : -1);
             }
 
             this.ncLineItem.ncDefectLocations = [];
@@ -900,6 +906,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 for ( let i = 0; i < this.ncData.ncDefectLocation.length; i++ ) {
                     this.ncLineItem.ncDefectLocations.push( this.ncData.ncDefectLocation[i].defectLocation );
                 }
+                this.ncLineItem.ncDefectLocations.sort();
             }
         }
     }

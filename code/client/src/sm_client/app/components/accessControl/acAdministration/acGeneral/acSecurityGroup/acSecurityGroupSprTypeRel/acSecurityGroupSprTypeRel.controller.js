@@ -428,6 +428,7 @@ class acSecurityGroupSprTypeRelController extends acSecurityGroupController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.sprTypeList = result.data.objectList;
+                    this.sprTypeList.sort((a, b) => (a.typeCode > b.typeCode) ? 1 : -1);
                 }
             } );
     }

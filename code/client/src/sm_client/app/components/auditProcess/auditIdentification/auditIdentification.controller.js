@@ -421,6 +421,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     updateLocationList() {
         this.auditIdentificationData.amRecord.locationCodeList = this.domain.locationCodes;
+        this.auditIdentificationData.amRecord.locationCodeList.sort();
     }
 
     updateFactoryCodeList() {
@@ -429,6 +430,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     updateFracasIdentifierList() {
         this.auditIdentificationData.amRecord.fracasIdentifierList = this.domain.fracasIdentifierList;
+        this.auditIdentificationData.amRecord.locationCodeList.sort();
     }
 
     populateSiteCodes() {
@@ -459,6 +461,9 @@ class AuditIdentificationController extends AuditProcessController {
                 this.auditIdentificationData.amRecord.siteCodeList.push("");
             } else {
                 this.validateSupplierAndGetSiteCodes();
+            }
+            if (this.auditIdentificationData.amRecord.siteCodeList) {
+                this.auditIdentificationData.amRecord.siteCodeList.sort();
             }
         }
     }

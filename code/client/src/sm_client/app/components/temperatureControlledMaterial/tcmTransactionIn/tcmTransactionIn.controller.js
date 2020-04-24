@@ -800,6 +800,7 @@ class TcmTransactionInController extends ComponentController {
                 } else if (this.pnList.length == 0) {
                     this.currentRecord.partNumber = "";
                 }
+                this.pnList.sort();
             }
         });
     }

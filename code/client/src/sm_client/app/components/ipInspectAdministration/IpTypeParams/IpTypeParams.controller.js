@@ -399,6 +399,7 @@ class IpTypeParamsController extends ComponentController {
                     angular.element("#ipTypeParamsParentWarningModal").modal('show');
                 } else {
                     this.domain.criteriaStatusList = data.data.statusCodeList ?  data.data.statusCodeList : [];
+                    this.domain.criteriaStatusList.sort();
                 }
             });
         }

@@ -165,6 +165,7 @@ class GTMasterController extends CodeMaintenanceController {
                 } );
         } else {
             this.domain.gtMaster.assetClassificationList = this.domain.assetClassificationList;
+            this.domain.gtMaster.assetClassificationList.sort((a, b) => (a.toolClass > b.toolClass) ? 1 : -1);
         }
     }
 
@@ -184,6 +185,7 @@ class GTMasterController extends CodeMaintenanceController {
                         this.domain.assetStatusList = data.statusList;
                         if (this.domain.gtMaster ) {
                             this.domain.gtMaster.assetStatusList = data.statusList;
+                            this.domain.gtMaster.assetStatusList.sort((a, b) => (a.gtStatusCode > b.gtStatusCode) ? 1 : -1);
                         }
 
                         this.generateListStatusWithRecalDueDate();
@@ -192,6 +194,7 @@ class GTMasterController extends CodeMaintenanceController {
         } else {
             if (this.domain.gtMaster ) {
                 this.domain.gtMaster.assetStatusList = this.domain.assetStatusList;
+                this.domain.gtMaster.assetStatusList.sort((a, b) => (a.gtStatusCode > b.gtStatusCode) ? 1 : -1);
             }
             this.generateListStatusWithRecalDueDate();
         }
@@ -212,10 +215,12 @@ class GTMasterController extends CodeMaintenanceController {
                     } else {
                         this.domain.fedSupplyCodeList = data.gtFedSupplyCodeList;
                         this.domain.gtMaster.fedSupplyCodeList = data.gtFedSupplyCodeList;
+                        this.domain.gtMaster.fedSupplyCodeList.sort((a, b) => (a.fedSupplyCode > b.fedSupplyCode) ? 1 : -1);
                     }
                 } );
         } else {
             this.domain.gtMaster.fedSupplyCodeList = this.domain.fedSupplyCodeList;
+            this.domain.gtMaster.fedSupplyCodeList.sort((a, b) => (a.fedSupplyCode > b.fedSupplyCode) ? 1 : -1);
         }
     }
 
@@ -234,10 +239,12 @@ class GTMasterController extends CodeMaintenanceController {
                     } else {
                         this.domain.fedSupplyClassificationList = data.gtFedSupplyClassList;
                         this.domain.gtMaster.fedSupplyClassificationList = data.gtFedSupplyClassList;
+                        this.domain.gtMaster.fedSupplyClassificationList.sort((a, b) => (a.fedSupplyClass > b.fedSupplyClass) ? 1 : -1);
                     }
                 } );
         } else {
             this.domain.gtMaster.fedSupplyClassificationList = this.domain.fedSupplyClassificationList;
+            this.domain.gtMaster.fedSupplyClassificationList.sort((a, b) => (a.fedSupplyClass > b.fedSupplyClass) ? 1 : -1);
         }
     }
 
@@ -256,10 +263,12 @@ class GTMasterController extends CodeMaintenanceController {
                     } else {
                         this.domain.securityClassificationList = data.gtIndustrialSecClassList;
                         this.domain.gtMaster.securityClassificationList = data.gtIndustrialSecClassList;
+                        this.domain.gtMaster.securityClassificationList.sort((a, b) => (a.industrialSecClass > b.industrialSecClass) ? 1 : -1);
                     }
                 } );
         } else {
             this.domain.gtMaster.securityClassificationList = this.domain.securityClassificationList;
+            this.domain.gtMaster.securityClassificationList.sort((a, b) => (a.industrialSecClass > b.industrialSecClass) ? 1 : -1);
         }
     }
 

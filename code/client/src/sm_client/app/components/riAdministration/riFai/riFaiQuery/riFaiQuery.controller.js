@@ -183,6 +183,7 @@ class RiFaiQueryController extends RiFaiController {
                 if (this.siteCodeList && this.domain.queryData.siteCode && this.siteCodeList.indexOf(this.domain.queryData.siteCode) < 0) {
                     this.domain.queryData.siteCode = "";
                 }
+                this.siteCodeList.sort();
             });
         }
     }

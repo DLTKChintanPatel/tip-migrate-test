@@ -347,6 +347,7 @@ class RiMasterRelationController extends ComponentController {
                     angular.element( "#riMasterRelationParentWarningModal" ).modal( "show" );
                 } else {
                     this.domain.siteCodeArray = data.data.siteCodeList ? data.data.siteCodeList : [];
+                    this.domain.siteCodeArray.sort();
                 }
             });
         }

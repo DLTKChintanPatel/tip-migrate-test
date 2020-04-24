@@ -179,6 +179,7 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         this.record.supplier = selectedRow.supplierNumber;
         this.siteCodeList = [];
         this.siteCodeList.push(selectedRow.siteCode);
+        this.siteCodeList.sort();
         if (this.siteCodeList.length > 0) {
             this.record.siteCode = this.siteCodeList[0];
         }

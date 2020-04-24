@@ -1264,6 +1264,21 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.chProductComplaint.complaint.productGroupList = this.chData.productGroups;
             this.chProductComplaint.complaint.productSubGroupList = this.chData.productSubGroups;
             this.chProductComplaint.complaint.eventLocationList = this.chData.eventLocations;
+            if(this.chProductComplaint.complaint.complaintCodeList) {
+                this.chProductComplaint.complaint.complaintCodeList.sort((a, b) => (a.complaintCode > b.complaintCode) ? 1 : -1);
+            }
+            if(this.chProductComplaint.complaint.environmentList) {
+                this.chProductComplaint.complaint.environmentList.sort((a, b) => (a.environment > b.environment) ? 1 : -1);
+            }
+            if(this.chProductComplaint.complaint.productGroupList) {
+                this.chProductComplaint.complaint.productGroupList.sort((a, b) => (a.productGroup > b.productGroup) ? 1 : -1);
+            }
+            if(this.chProductComplaint.complaint.productSubGroupList) {
+                this.chProductComplaint.complaint.productSubGroupList.sort((a, b) => (a.productSubgroup > b.productSubgroup) ? 1 : -1);
+            }
+            if(this.chProductComplaint.complaint.eventLocationList) {
+                this.chProductComplaint.complaint.eventLocationList.sort((a, b) => (a.eventLocation > b.eventLocation) ? 1 : -1);
+            }
         }
     }
 

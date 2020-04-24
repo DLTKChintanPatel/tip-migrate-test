@@ -445,6 +445,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
                     angular.element('#warningMesslistAssetClassificationQuery').modal('show');
                 } else {
                     this.assetClasificationRecords = data.classCodeList;
+                    this.assetClasificationRecords.sort((a, b) => (a.classification > b.classification) ? 1 : -1);
                 }
             } );
     }
@@ -642,6 +643,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                 resultElementArrayList.push(objectArrayToBeConverted[i][fieldName]);
             }
+            resultElementArrayList.sort();
         }
     }
 

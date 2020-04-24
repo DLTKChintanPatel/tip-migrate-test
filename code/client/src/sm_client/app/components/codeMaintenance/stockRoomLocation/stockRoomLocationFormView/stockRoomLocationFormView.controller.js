@@ -111,6 +111,7 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
                     this.$state.go('error', { "data": data.message });
                 } else {
                     this.gtStockRoomList = data.data.gtStockRoomList;
+                    this.gtStockRoomList.sort((a, b) => (a.stockRoom > b.stockRoom) ? 1 : -1);
                     this.stockRoomModified();
                 }
             });
@@ -127,6 +128,7 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
                     this.$state.go('error', { "data": data.message });
                 } else {
                     this.toolTypeList = data.gtTypeList;
+                    this.toolTypeList.sort((a, b) => (a.gtype > b.gtype) ? 1 : -1);
                     this.toolTypeModified();
                 }
             });

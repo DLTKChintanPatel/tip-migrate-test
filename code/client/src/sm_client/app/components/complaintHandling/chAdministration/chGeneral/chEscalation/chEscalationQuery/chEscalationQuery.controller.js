@@ -26,6 +26,7 @@ class ChEscalationQueryController extends ChEscalationController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.chTypeList = data.chTypeList;
+                    this.domain.chTypeList.sort((a, b) => (a.chType > b.chType) ? 1 : -1);
                 }
             })
             this.domain.loadChType = false;

@@ -109,6 +109,7 @@ class TmClassController extends TmClassSchedulingController {
             .then(result => result.data)
             .then(data => {
                 this.domain.trainingMethodList = data.trainingMethodList.map(item => item.trainingMethod) || [];
+                this.domain.trainingMethodList.sort();
             });
     }
 
@@ -118,6 +119,7 @@ class TmClassController extends TmClassSchedulingController {
             .then(result => result.data)
             .then(data => {
                 this.domain.roomSetupList = data.roomSetupList.map(item => item.roomSetup) || [];
+                this.domain.roomSetupList.sort();
             });
     }
 
@@ -127,6 +129,7 @@ class TmClassController extends TmClassSchedulingController {
             .then(result => result.data)
             .then(data => {
                 this.domain.followUpFrequencyList = data.surveyFollowUpList.map(item => item.surveyFreq) || [];
+                this.domain.followUpFrequencyList.sort();
             });
     }
 

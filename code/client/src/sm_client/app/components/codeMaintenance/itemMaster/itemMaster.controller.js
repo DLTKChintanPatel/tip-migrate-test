@@ -53,7 +53,7 @@ class ItemMasterController extends ComponentController {
                     if (data.message === null) {
                         if (data.approvalList.length > 0) {
                             let approvalTypes = data.approvalList.map(obj => obj.planningApprovalType);
-                            this.domain.headerData.planningApprovalTypeList = approvalTypes;
+                            this.domain.headerData.planningApprovalTypeList = approvalTypes.sort();
                         }
                     }
                 });

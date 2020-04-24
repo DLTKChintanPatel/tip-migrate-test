@@ -48,6 +48,7 @@ class IpGlobalParamsController extends ComponentController {
                             this.domain.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.domain.aqlArrayList.sort();
                     deferred.resolve();
                 }
                 this.domain.isAqlListDataLoaded = true;
@@ -96,6 +97,7 @@ class IpGlobalParamsController extends ComponentController {
             for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
+            resultElementArrayList.sort();
         }
     }
 

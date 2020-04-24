@@ -439,6 +439,7 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.chTypeList = result.data.objectList;
+                    this.chTypeList.sort((a, b) => (a.chType > b.chType) ? 1 : -1);
                 }
             } );
     }

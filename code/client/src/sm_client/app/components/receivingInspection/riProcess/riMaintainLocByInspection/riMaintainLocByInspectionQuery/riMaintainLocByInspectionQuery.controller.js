@@ -125,6 +125,7 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
                 if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
                     this.domain.query.siteCode = "";
                 }
+                this.siteCodes.sort();
             });
         }
     }

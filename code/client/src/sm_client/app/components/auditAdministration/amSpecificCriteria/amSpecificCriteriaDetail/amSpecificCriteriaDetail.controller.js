@@ -160,6 +160,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             } else {
                 this.skillLevelList = data.skillLevelList;
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
+                this.skillLevelElementArrayList.sort();
                 deferred.resolve();
             }
         } );

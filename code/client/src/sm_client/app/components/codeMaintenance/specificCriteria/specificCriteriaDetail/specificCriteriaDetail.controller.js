@@ -691,6 +691,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.aqlArrayList.sort();
                     deferred.resolve();
                 }
             } );
@@ -707,6 +708,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
+            resultElementArrayList.sort();
         }
     }
 

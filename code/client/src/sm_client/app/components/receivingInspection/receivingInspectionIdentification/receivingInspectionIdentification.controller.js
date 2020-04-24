@@ -2030,6 +2030,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {
                     this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
                 }
+                this.domain.modifiedRiIdentRec.riRecord.siteCodeList.sort();
             });
         }
     }

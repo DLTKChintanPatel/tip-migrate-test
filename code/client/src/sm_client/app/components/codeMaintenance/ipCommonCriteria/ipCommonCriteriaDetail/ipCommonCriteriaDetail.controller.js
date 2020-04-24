@@ -784,6 +784,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.aqlArrayList.sort();
                     deferred.resolve();
                 }
             } );
@@ -800,6 +801,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
+            resultElementArrayList.sort();
         }
     }
 

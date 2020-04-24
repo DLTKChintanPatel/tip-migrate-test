@@ -280,6 +280,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
             .then(data => {
                 $log.info('Received: ', data);
                 this.capabilityCodes = data.capabilityCodes;
+                this.capabilityCodes.sort((a, b) => (a.statusCode > b.statusCode) ? 1 : -1);
             });
     }
 

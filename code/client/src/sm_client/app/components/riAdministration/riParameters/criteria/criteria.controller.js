@@ -57,6 +57,7 @@ class CriteriaController extends RiParametersController {
                     "status": status.statusCode
                 };
             });
+            this.dfltCritStatusOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         }
         this.specGrpOrdOptions = [ 1, 2, 3, 4 ];
         this.commGrpOrdOptions = [ 1, 2, 3, 4 ];

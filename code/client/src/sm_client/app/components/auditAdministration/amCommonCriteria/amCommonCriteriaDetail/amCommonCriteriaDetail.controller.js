@@ -167,6 +167,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             } else {
                 this.skillLevelList = data.skillLevelList;
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
+                this.skillLevelElementArrayList.sort();
                 deferred.resolve();
             }
         } );

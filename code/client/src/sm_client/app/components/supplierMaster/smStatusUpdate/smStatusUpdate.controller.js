@@ -208,6 +208,7 @@ class SmStatusUpdateController extends SupplierMasterController {
             .then(data => {
                 $log.info('Received: ', data);
                 this.statusCodes = data.supplierStatusCodes;
+                this.statusCodes.sort((a, b) => (a.supplierStatus > b.supplierStatus) ? 1 : -1);
             });
     }
 
