@@ -1,4 +1,4 @@
-// LINT_TAG 350C10CE3DDC478E4ED357C47B6BABEC8207E52E7D34EDB5D68CB187AA970B81
+// LINT_TAG 9F99F03445679EC7FD610A6528ECF63710E221BF982DB3A57D683E4BD2F7408A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4415,7 +4415,7 @@ class NcIdentificationController extends NonconformanceController {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
                 if (e.dataField === 'lotCode') {
-                    if (e.row.data.lotCode == self.ncRecord.lotCode) {
+                    if (self.ncRecord.lotCode && e.row.data.lotCode == self.ncRecord.lotCode) {
                         e.editorOptions.readOnly = true;
                     } else {
                         e.editorElement.addClass('uppercase');
