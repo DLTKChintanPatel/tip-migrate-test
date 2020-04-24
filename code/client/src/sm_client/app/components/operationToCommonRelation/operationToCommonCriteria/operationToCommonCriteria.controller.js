@@ -1,10 +1,11 @@
-// LINT_TAG 152762AF731D7755386CA30C5FCDAE3AF3BDCFDAE28153FD8C8223235C4F7BF4
+// LINT_TAG 8489BE46D3637C925112C560BA3C470799E685C39AA789822A4B1211619F16B2
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
 
 class OperationToCommonCriteriaController extends OperationToCommonRelationController {
     constructor ( operationToCommonCriteriaService, dataService, $state, operationtocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {
@@ -21,6 +22,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         this.warningMessage = "";
         this.$compile = $compile;
         this.domain.createNewDisable = true;
+        this.warehouseSelectedRowIndex = -1;
         // this.screenIsViewOnly = this.domain.accessType != 'E' && !(this.userData.businessUnit == this.domain.currentSelectedOperationRecord.businessUnit);
         if (this.domain.accessType != 'E') {
             this.screenIsViewOnly = true;
@@ -143,6 +145,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         };
         gridConfig.onRowInserted = ( e ) => {
             this.gridClean = false;
+            this.warehouseSelectedRowIndex = -1;
         };
         gridConfig.onRowDeleted = ( e ) => {
             this.gridClean = false;
@@ -157,6 +160,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             e.cancel = defer.promise();
             this.gridClean = false;
             this.relationDataEdited = false;
+            this.warehouseSelectedRowIndex = -1;
         };
         gridConfig.onInitNewRow = ( e ) =>{
             $log.info( 'onInitNewRow', e );
@@ -182,10 +186,17 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                     e.cellElement.append(self.$compile(`<i style="margin-top: -18px; position: relative; padding-top: 0px; right:6px" class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
                 }
             }
+            if ( e.column.dataField === 'warehouse') {
+                let template = "";
+                self.warehouseSelectedRowIndex = e.rowIndex;
+                template += `<i style="margin-top: -18px; position: relative; padding-top: 0px; right:6px" class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${e.rowIndex})"></i>`;
+                e.cellElement.append(self.$compile(template)(self.$scope));
+            }
             if ($links) {
                 $links.filter(".dx-link-cancel").on("click", function(args) {
                     console.log("cancel_clicked");
                     self.relationDataEdited = false;
+                    self.warehouseSelectedRowIndex = -1;
                 });
             }
         };
@@ -393,7 +404,8 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                         "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
                         "criteriaCode":  data[i].critCode,
                         "businessUnit":  this.userData.businessUnit,
-                        "loginId":       this.userData.loginId
+                        "loginId":       this.userData.loginId,
+                        "warehouse":     data[i].warehouse
                     };
                     params.opToCritList.push( opToCrit );
                 } else {
@@ -409,6 +421,19 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                     getGridInstance( this.operationToCommonCriteriaGridContainer ).refresh();
                 }
             } );
+        }
+    }
+
+    openWarehouseFindFormModal() {
+        angular.element('#warehouseQuery').modal('show');
+        openWarehouseFindForm(this);
+    }
+
+    warehouseFindFormGridClickOK(rowData) {
+        angular.element('#warehouseQuery').modal('hide');
+        if (rowData) {
+            let gridInstance = getGridInstance( this.operationToCommonCriteriaGridContainer );
+            gridInstance.cellValue(this.warehouseSelectedRowIndex, 'warehouse', rowData.warehouse);
         }
     }
 }

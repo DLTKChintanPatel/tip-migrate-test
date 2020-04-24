@@ -1,4 +1,4 @@
-// LINT_TAG 1AC36A004907B1687242F0633D8EDD7015173A235344812586C6E7F094DCEDA5
+// LINT_TAG D01FD2EE1060E5293E08DAF0E34092FF1AF0794A47991C1901B3FCE925FA5EC7
 'use strict';
 import $log from 'hlog';
 
@@ -30,10 +30,10 @@ class OperationToCommonCriteriaService {
     getCriteriaGridColumns ( lang ) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'criteriaCode',
-                "allowEditing": false,
-                "caption":      lang.COMMON_CRITERIA_CODE,
+                "alignment":     'center',
+                "dataField":     'criteriaCode',
+                "allowEditing":  false,
+                "caption":       lang.COMMON_CRITERIA_CODE,
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
                 /*cellTemplate = (container, options) => {
                     if (options.data.criteriaCode) {
@@ -42,7 +42,7 @@ class OperationToCommonCriteriaService {
                         container.append(`${""} `);
                     }
                    container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
-                    
+
                 },
                 validationRules = [
                     {
@@ -70,6 +70,11 @@ class OperationToCommonCriteriaService {
             //    "customizeText": (e) => e.value ? e.value.toUpperCase() : null
             //},
             {
+                "alignment": 'center',
+                "dataField": 'warehouse',
+                "caption":   lang.WAREHOUSE
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'revisedBy',
                 "caption":      lang.REVISED_BY,
@@ -79,7 +84,7 @@ class OperationToCommonCriteriaService {
             {
                 "alignment":    'center',
                 "dataField":    'dateRevised',
-                "dataType" : 'date',
+                "dataType":     'date',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'
