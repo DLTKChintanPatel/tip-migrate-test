@@ -1,4 +1,4 @@
-// LINT_TAG 93D274F691CF1301B09C24AA3D4B39E24368FCC647065290FCE23F67F686DC0
+// LINT_TAG A65713214DBD9A73EEA611C464F4F3911EDDF5A9607AFD58BB423A68FB0CC90B
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -100,6 +100,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 $(`#${$stateParams.focusId}`).focus();
             }, 500);
         }
+
+        this.findFormLoaded = {
+            "infoDrillDown": true
+        };
     }
 
     initializeRiIdentificationFields() {
@@ -1960,6 +1964,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                     this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
                 }
                 this.domain.modifiedRiIdentRec.vname = data.data.supplierName;
+                this.domain.modifiedRiIdentRec.riRecord.siteCodeList.sort();
             });
         }
     }

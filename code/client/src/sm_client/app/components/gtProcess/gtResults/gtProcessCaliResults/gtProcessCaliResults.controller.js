@@ -1,4 +1,4 @@
-// LINT_TAG 7D3E13EAA463E44BAED45B0ED1D14B33714CA43CAE1338CCC10FE8A25FC4AF9F
+// LINT_TAG 97A59AE6FF7B7DB8BB523BDD3184B5279BC579EA1F0C118BC4A13DCDD992F48C
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -228,11 +228,18 @@ class GtProcessCaliResultsController extends GtResultController {
             }
         }
         this.enableDisableShowHideFields(this.lookUpUIElementById, this.currentCalibRec.gtMasterRec, "C");
+        if (this.domain.viewOnlyUser) {
+            this.setScreenViewOnly();
+        }
     }
 
     setScreenViewOnly() {
         let uiView = this.getUILayoutView();
         super.setScreenViewOnly(uiView);
+    }
+
+    screenIsReadOnly() {
+        return this.domain.viewOnlyUser || !this.domain.gtSelectRow || !this.domain.gtSelectRow.gtsn || this.domain.gtSelectRow.inspStatus == "W" || this.domain.lockedByOther;
     }
 
     getAttachmentSettings() {
@@ -348,7 +355,7 @@ class GtProcessCaliResultsController extends GtResultController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.viewOnlyUser) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -365,7 +372,7 @@ class GtProcessCaliResultsController extends GtResultController {
                                     self.toolGridDataModified();
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.viewOnlyUser) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})">`;
@@ -383,7 +390,7 @@ class GtProcessCaliResultsController extends GtResultController {
             });
         };
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.viewOnlyUser) {
                 e.component.columnOption("toolNum", "allowEditing", false);
             } else {
                 e.component.columnOption("toolNum", "allowEditing", true);
@@ -1090,7 +1097,7 @@ class GtProcessCaliResultsController extends GtResultController {
         //     }
         // }
 
-        if (!this.currentCalibRec || /* this.currentCalibRec.passOrFail != 'F' || !this.currentCalibRec.passOrFail || */ !this.domain.gtSelectRow ||
+        if (!this.currentCalibRec || /* this.currentCalibRec.passOrFail != 'F' || !this.currentCalibRec.passOrFail || */ !this.domain.gtSelectRow || this.domain.gtSelectRow.inspStatus == 'C' ||
                 !this.domain.gtSelectRow.businessUnit || this.domain.gtType.usingNcTrace != 'T' || this.domain.ncPwadmin.allowDocumentCreation != 'T' /* || !haveFail */) {
             allowNcCreate = false;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 519522FFAF7B2EEE6704247F465781FFED656087E959B6776E5FDB759F927F09
+// LINT_TAG 1063697035DEC718687DF6BDCA80547730953B166D99EA7812F1D325DE07BD6C
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -2104,6 +2104,9 @@ class ChIdentificationController extends ComplaintHandlingController {
                 }
             });
         }
+        if (this.chRecord.customerTypeList) {
+            this.chRecord.customerTypeList.sort((a, b) => (a.customerType > b.customerType) ? 1 : -1);
+        }
 
         this.chRecord.fracasIdentifierList = [ "" ];
 
@@ -2128,6 +2131,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             });
         }
 
+        this.chRecord.fracasIdentifierList.sort();
         this.chRecord.sourceCodeList = [ "" ];
 
         if (!super.objectIsEmpty(this.chData) && this.chData.sourceCodes) {
@@ -2151,6 +2155,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 }
             });
         }
+        this.chRecord.sourceCodeList.sort();
     }
 
     getCurrentDate() {

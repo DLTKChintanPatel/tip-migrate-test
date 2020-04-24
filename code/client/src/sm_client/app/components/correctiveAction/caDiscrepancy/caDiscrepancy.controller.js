@@ -1,4 +1,4 @@
-// LINT_TAG D196D3968D84E5A3B9A32355A26C4BB0F6B27BA8F99A5DCB09388BEBF6E074E2
+// LINT_TAG D808D6952F90AB68FB1294A8563F4776EB7681E43CF9630BABF5B290E00C471E
 
 'use strict';
 import $log from 'hlog';
@@ -865,14 +865,17 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem.caCategoryCode = [];
         if ( this.caDiscrepancyData.caCategories ) {
             this.caLineItem.caCategoryCode = this.caDiscrepancyData.caCategories;
+            this.caLineItem.caCategoryCode.sort((a, b) => (a.caCategory > b.caCategory) ? 1 : -1);
         }
         this.caLineItem.caProcessCode = [];
         if ( this.caDiscrepancyData.caProcessCodes ) {
             this.caLineItem.caProcessCode = this.caDiscrepancyData.caProcessCodes;
+            this.caLineItem.caProcessCode.sort((a, b) => (a.processCode > b.processCode) ? 1 : -1);
         }
         this.caLineItem.caLocationCode = [];
         if ( this.caDiscrepancyData.caDefectLocation ) {
             this.caLineItem.caLocationCode = this.caDiscrepancyData.caDefectLocation;
+            this.caLineItem.caLocationCode.sort((a, b) => (a.defectLocation > b.defectLocation) ? 1 : -1);
         }
 
         var i = 0;
@@ -884,6 +887,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                     "description": this.caDiscrepancyData.riskAssessmentLevels[i].riskAssessmentDescription
                 });
             }
+            this.caLineItem.riskAssessmentList.sort((a, b) => (a.id > b.id) ? 1 : -1);
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG FF6C3D50CFFB01DAA0E3CB5105D1075B833C0D08BE122459F3F93E11870312B1
+// LINT_TAG EC65D711C6FED104D9E5788E52ABE16AD2F33227C6B354A1F10DC219EABD42F0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -98,6 +98,7 @@ class GtProcessController extends ComponentController {
                 } else {
                     this.domain.statusList = data.data.statusList || [];
                     if (this.domain.statusList && this.domain.statusList.length) {
+                        this.domain.statusList.sort((a, b) => (a.gtStatusCode > b.gtStatusCode) ? 1 : -1);
                         this.domain.listOfPreventStatusCode = this.domain.statusList.filter(row =>  row.preventCalib == 'T').map(ele => ele.gtStatusCode);
                     }
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9CC76ABCDF3CA1EA9C7AE7E26A1679E123C49791035419BBB16D0FC508970D5
+// LINT_TAG F1051C1C90F015A77B313E05896F5DB4B42B322F1F071D889A29B404D93ED0ED
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -384,6 +384,12 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         if ( !super.objectIsEmpty( this.chLineItem ) ) {
             this.chLineItem.causeCodeList = this.chData.causeCodes;
             this.chLineItem.correctCodeList = this.chData.correctiveActionCodes;
+            if (this.chLineItem.causeCodeList) {
+                this.chLineItem.causeCodeList.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
+            }
+            if (this.chLineItem.correctCodeList) {
+                this.chLineItem.correctCodeList.sort((a, b) => (a.correctCode > b.correctCode) ? 1 : -1);
+            }
         }
     }
 

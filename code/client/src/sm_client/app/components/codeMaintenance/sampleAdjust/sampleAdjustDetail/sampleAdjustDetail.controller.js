@@ -1,4 +1,4 @@
-// LINT_TAG 3B8C3C1C10B45105EAE3EC3BD414FADD18BABEA335D8783900EE56E9288950E9
+// LINT_TAG 3AD1D1002CBE7C8F6153A03C4B4F3BA4DB5815AC366412E8D8742A9699818FF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -103,6 +103,7 @@ class SampleAdjustDetailController extends SampleAdjustController {
                     this.domain.levelChoices.push( { "id": filtList[i].inspectionLevel, "name": filtList[i].inspectionLevel + " - " + filtList[i].inspLevelName });
                 }
             }
+            this.domain.levelChoices.sort((a, b) => (a.name > b.name) ? 1 : -1);
         }
         this.domain.aqlChoices = [];
         if (this.domain.aqlSample) {

@@ -1,4 +1,4 @@
-// LINT_TAG FF27EBD2F88159F092578A1D8B49DA149543F7021F49D6AA258AF54A2E8BE19B
+// LINT_TAG 8A4D44930DAEAECEFCB44C8706482284A17F1C6D801AF0FF65BB14FDF07A7852
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -249,6 +249,7 @@ class MaterialAllocationController extends ComponentController {
                             this.submitData.allocationStatus = element.allocStatus;
                         }
                     });
+                    this.allocationStatusList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
                 }
             }
         });
@@ -403,7 +404,11 @@ class MaterialAllocationController extends ComponentController {
                 this.materialAllocationService.getLowerGridDataListByInvItemNumber(params).then(result => {
                     if (result.message || this.objectIsEmpty(result.materialAllocation) ) {
                         let msg = result.message;
-                        if (msg == 'PLEASE_ENTER_OUT_STATUS_INVENTORY') {
+                        if (msg === 'MATERIAL_PROJECT_VALIDATION_FAILED') {
+                            let warningMessage = this.vari[0].MATERIAL_PROJECT_VALIDATION_FAILED;
+                            warningMessage = warningMessage.replace('%1%', this.domain.currentUpperSelectedRecord.project);
+                            this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (msg == 'PLEASE_ENTER_OUT_STATUS_INVENTORY') {
                             let warningMessage = this.vari[0].PLEASE_ENTER_OUT_STATUS_INVENTORY;
                             warningMessage = warningMessage.replace('%1%', this.submitData.invItemNumber);
                             this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(clickKey => {
@@ -911,6 +916,7 @@ class MaterialAllocationController extends ComponentController {
                 } else if (this.pnList.length == 0) {
                     this.submitData.partNumber = "";
                 }
+                this.pnList.sort();
             }
         });
     }

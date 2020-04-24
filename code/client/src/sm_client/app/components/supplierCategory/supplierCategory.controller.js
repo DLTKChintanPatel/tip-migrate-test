@@ -1,4 +1,4 @@
-// LINT_TAG EC10612ED04C80FB67DD75BB4803975A9384F4C83D2786982AB65B69EA56049E
+// LINT_TAG CB93BBB0BF1A5815A95184B0F191B673CBF8450F10720C60DEA168DA297C6AE2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -539,6 +539,7 @@ class SupplierCategoryController extends ComponentController {
         this.poNullDateOntime = this.srCategorySpecificData.supplierCategory.poNullDateOntime;
         //Qualitative
         this.qualitativeQicCode = this.srCategorySpecificData.srQicCodes;
+        this.qualitativeQicCode.sort((a, b) => (a.qicCode > b.qicCode) ? 1 : -1);
 
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
         this.qualitativeTotal(this.qicWeightsData);

@@ -1,4 +1,4 @@
-// LINT_TAG 759D79053866D80BF04173503C05D18AD80B7D3B07D44DA188E3BFD0B8E2F6DD
+// LINT_TAG 9BF1C80C8631FAC366D9EF31D9B0C80C278731EB6888AC131A14F3C4C62A6F53
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -391,6 +391,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
+            resultElementArrayList.sort();
         }
     }
 

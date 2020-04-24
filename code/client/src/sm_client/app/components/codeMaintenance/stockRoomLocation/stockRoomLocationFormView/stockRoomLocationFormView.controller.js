@@ -1,4 +1,4 @@
-// LINT_TAG F6E88EED3A371AC3EBBE024E804CE5F88C3A54DD6ADB6A9ABFEC212B10DD90C
+// LINT_TAG E99B1271E8511CAC1845891E1211DA49060FC842D38A1329B684899FF65A8EE3
 'use strict';
 import StockRoomLocationController from '../stockRoomLocation.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -111,6 +111,7 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
                     this.$state.go('error', { "data": data.message });
                 } else {
                     this.gtStockRoomList = data.data.gtStockRoomList;
+                    this.gtStockRoomList.sort((a, b) => (a.stockRoom > b.stockRoom) ? 1 : -1);
                     this.stockRoomModified();
                 }
             });
@@ -127,6 +128,7 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
                     this.$state.go('error', { "data": data.message });
                 } else {
                     this.toolTypeList = data.gtTypeList;
+                    this.toolTypeList.sort((a, b) => (a.gtype > b.gtype) ? 1 : -1);
                     this.toolTypeModified();
                 }
             });

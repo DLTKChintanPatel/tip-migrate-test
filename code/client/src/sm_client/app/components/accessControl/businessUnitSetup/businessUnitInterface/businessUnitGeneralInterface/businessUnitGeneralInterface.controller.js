@@ -1,4 +1,4 @@
-// LINT_TAG F34CA8F2BA5E9D024915E8284A4D384565CE03370995E2136B16477C9B8A2241
+// LINT_TAG 23D11AF147900F8A55CB0C5B6D9EAAE43EFAA2FE8FB5DC075355494332E5AD2D
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -274,6 +274,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 for (var i = 0; i < this.srCategoryResults.length; i++) {
                     this.srCategoryList.push(this.srCategoryResults[i].srCategory);
                 }
+                this.srCategoryList.sort();
             } else {
                 this.srCategoryList = [];
             }
