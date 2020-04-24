@@ -35,7 +35,7 @@ class DataService {
         this.listDelimiters = ',';
         this.mruMapLoaded = false;
         this.startMs = null;
-        this.lastUserActivityUpdated = new Date().getTime();
+        this.lastUserActivityUpdated = 0;
         this.userActivityCheckInterval = 20 * 60 * 1000;
     }
 
@@ -8671,6 +8671,10 @@ class DataService {
 
     validateAllRecordAssetElementData(params) {
         return this.doPut('sf/validateAllRecordAssetElementData', params);
+    }
+
+    getLoggedInUsersHist(params) {
+        return this.doPut('getLoggedInUsersHist', params);
     }
 
     static factory($q, $http, restService) {

@@ -14,13 +14,15 @@ import loggedInUsersDomain from './loggedInUsers.domain';
 import loggedInUsersService from './loggedInUsers.svc';
 
 import loggedInUsersList from './loggedInUsersList/loggedInUsersList';
+import loggedInUsersChart from './loggedInUsersChart/loggedInUsersChart';
 
 let loggedInUsersModule = angular.module( 'loggedInUsers', [
     'dx', 'ngSanitize', 'app.common',
     'ui.router',
     'ui.bootstrap', 'dx',
     messageDialogBox.name,
-    loggedInUsersList.name
+    loggedInUsersList.name,
+    loggedInUsersChart.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

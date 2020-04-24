@@ -1,0 +1,17 @@
+<div role="tabpanel" class="tab-pane active" id="tab_detail" style="margin-bottom: 100px">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="dx-field-value">
+                <div dx-radio-group="vm.radioOption"></div>
+            </div>
+        </div>
+        <div class="row" ng-if="vm.gridChoice != 'bar'">
+            <!-- <div id="loginHistLineChart"></div> -->
+            <div id="loginHistLineChart" dx-chart="vm.loginHistLineChart"></div>
+        </div>
+        <div class="row" ng-if="vm.gridChoice != 'line'">
+            <div id="loginHistBarChart" dx-chart="vm.loginHistBarChart"></div>
+            <!-- <div id="loginHistBarChart"></div> -->
+        </div>
+    </div>
+</div>
