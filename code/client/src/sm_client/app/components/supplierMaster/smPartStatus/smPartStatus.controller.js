@@ -1,4 +1,4 @@
-// LINT_TAG 79F69FF065BB4A0347EE874D868D63DC7726F1ADF8D2FA4FDE3DA38DE5671792
+// LINT_TAG 7FE60412A47B4BACC3CFE75F59C7B1A9EF8018BF5637544ECD36BD52FFDDF967
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -398,6 +398,7 @@ class SmPartStatusController extends SupplierMasterController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.supplierStatusList = data.data.supplierStatusCodes;
+                    this.supplierStatusList.sort((a, b) => (a.supplierStatus > b.supplierStatus) ? 1 : -1);
                 }
             });
     }
@@ -432,6 +433,7 @@ class SmPartStatusController extends SupplierMasterController {
                         this.hostOrganizationList = temp2;
                         //hostOrganizationList.push({value: this.buRecord.hostOrganizationAslDefault })
                     }
+                    this.hostOrganizationList.sort((a, b) => (a.name > b.name) ? 1 : -1);
                 }
             });
     }

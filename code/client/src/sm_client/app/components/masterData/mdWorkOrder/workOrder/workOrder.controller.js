@@ -1,4 +1,4 @@
-// LINT_TAG D57E6C2BD83B283059006A46602214B71BE457C5FC82DDFD7D82007EDC802FC7
+// LINT_TAG 121938E5FFF6C4B17133BFB7780A9BDA9A3533FBFF2C9E005CB7E989C60B1525
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -161,7 +161,7 @@ class WorkOrderController extends MasterDataController {
                         obj.name = item.workOrderType + (item.workOrderTypeDesc ? " - " + item.workOrderTypeDesc : "");
                         tempList.push(obj);
                     });
-                    this.typeList = tempList;
+                    this.typeList = tempList.sort((a, b) => (a.name > b.name) ? 1 : -1);
                 }
             }
         });

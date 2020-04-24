@@ -1,4 +1,4 @@
-// LINT_TAG 22678043E0C72C5C81DD4BFA1FA955689ECD823A42DC735AD9738FC03A721E2B
+// LINT_TAG 8BF09453FFF9CDCE133445D5662F713BA0E11EF98A05900F480629BEFC5B13F8
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -691,6 +691,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.aqlArrayList.sort();
                     deferred.resolve();
                 }
             } );
@@ -707,6 +708,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
+            resultElementArrayList.sort();
         }
     }
 

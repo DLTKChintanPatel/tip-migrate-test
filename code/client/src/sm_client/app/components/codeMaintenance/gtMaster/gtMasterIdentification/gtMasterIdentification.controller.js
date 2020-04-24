@@ -1,4 +1,4 @@
-// LINT_TAG 82BA35641A8402EA21DB87637A805669DA3E9A70D700E73C59736474C7A98F73
+// LINT_TAG BF6339FB716D7042701F2112A7F0E4631D81783216E8C0A1D4D50E384ABFF601
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -2010,10 +2010,12 @@ class GTMasterIdentificationController extends GTMasterController {
                     } else {
                         this.domain.gtCategoryList = data.gtCategoryList;
                         this.domain.gtMaster.gtCategoryList = data.gtCategoryList;
+                        this.domain.gtMaster.gtCategoryList.sort((a, b) => (a.category > b.category) ? 1 : -1);
                     }
                 } );
         } else {
             this.domain.gtMaster.gtCategoryList = this.domain.gtCategoryList;
+            this.domain.gtMaster.gtCategoryList.sort((a, b) => (a.category > b.category) ? 1 : -1);
         }
 
         this.getAssetClassificationList();
@@ -2039,10 +2041,12 @@ class GTMasterIdentificationController extends GTMasterController {
                     } else {
                         this.domain.gtLocations = data.data.gtLocationList;
                         this.domain.gtMaster.gtLocations = data.data.gtLocationList;
+                        this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
                     }
                 });
             } else {
                 this.domain.gtMaster.gtLocations = this.domain.gtLocations;
+                this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
             }
         }
     }

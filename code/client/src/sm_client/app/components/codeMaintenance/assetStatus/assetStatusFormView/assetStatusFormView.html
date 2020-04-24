@@ -11,7 +11,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="40" class="form-control" ng-model="vm.record.statusDesc" ng-change="vm.domain.recordIsEdited()" id="statusDesc"  autocomplete="off" name="statusDesc"/>
                 </div>
             </div>
@@ -19,7 +19,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
                 </div>
             </div>
@@ -38,7 +38,7 @@
                             <!-- <div id="preventTransChkOut" ng-change="vm.domain.recordIsEdited()" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventTransChkOut"></div>&nbsp;
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}">{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label> -->
 
-                                <label><input type="checkbox" ng-model="vm.record.preventTransChkOut" id="preventTransChkOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Prevent_Transaction_Checkout', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.record.preventTransChkOut" id="preventTransChkOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label>
                         </div>
                         <div class="row equal-margin form-group-checkbox">
                             <label><input type="checkbox" ng-model="vm.record.preventCalib" id="preventCalib" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].PREVENT_CALIBRATION}}</label>
@@ -56,16 +56,16 @@
                             <div class="equal-margin form-group-checkbox pl10">
                                 <!-- <div id="recalcCalDueChkOutEmp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueChkOutEmp"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}">{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label> -->
-                                <label><input type="checkbox" ng-model="vm.record.recalcCalDueChkOutEmp" id="recalcCalDueChkOutEmp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Recalculate_CalDueDate', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.record.recalcCalDueChkOutEmp" id="recalcCalDueChkOutEmp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
                             </div>
                             <div class="equal-margin form-group-checkbox pl10">
                                 <!-- <div id="recalcCalDueChkOutSup" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueChkOutSup"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}">{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>                               -->
-                                <label><input type="checkbox" ng-model="vm.record.recalcCalDueChkOutSup" id="recalcCalDueChkOutSup" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Recalculate_CalDueDate', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.record.recalcCalDueChkOutSup" id="recalcCalDueChkOutSup" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>
                             </div>
                             <div class="equal-margin form-group-checkbox pl10">
                                     <!-- <div id="recalcCalDueTransOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueTransOut"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANS_OUT_TRANSACTION}}">{{vm.vari[0].TRANS_OUT_TRANSACTION}}</label> -->
-                                     <label><input type="checkbox" ng-model="vm.record.recalcCalDueTransOut" id="recalcCalDueTransOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].TRANS_OUT_TRANSACTION}}</label>
+                                     <label ng-mouseenter="vm.openHelpInfo('Recalculate_CalDueDate', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.record.recalcCalDueTransOut" id="recalcCalDueTransOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].TRANS_OUT_TRANSACTION}}</label>
                                 
                             </div>
                         </div>
@@ -78,7 +78,7 @@
                 <div class="equal-margin form-group-checkbox pl10">
                         <!-- <div id="preventToolsFromReport" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventToolsFromReport"  ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}">{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}</label> -->
-                        <label><input type="checkbox" ng-model="vm.record.preventToolsFromReport" id="preventToolsFromReport" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Filter_Tools_with', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.record.preventToolsFromReport" id="preventToolsFromReport" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}</label>
                   
                 </div>
             </div>
@@ -86,13 +86,13 @@
         <div class="row">
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off">
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                     <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off">
                 </div>
             </div>

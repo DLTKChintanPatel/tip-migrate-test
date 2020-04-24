@@ -1,4 +1,4 @@
-// LINT_TAG A56C6C0B7AB0A0EC36368FD98E49F695036AFFFD5A2B399645024311FF86C101
+// LINT_TAG ABF3A770397ECD0DCED11F2C106381534327E269B5EF22A6CCB42E881633CE5B
 'use strict';
 import $log from 'hlog';
 import businessUnitDpmResults from '../businessUnitDpmResults.controller';
@@ -177,6 +177,7 @@ class scheduleController extends businessUnitDpmResults {
         this.dataService.getAgentServers().then(data => {
             if (data.data.agentServers) {
                 this.interfaceServer = data.data.agentServers;
+                this.interfaceServer.sort();
             } else {
                 this.interfaceServer = [];
             }

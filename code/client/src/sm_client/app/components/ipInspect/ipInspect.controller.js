@@ -1,4 +1,4 @@
-// LINT_TAG 11AE435532267F5C404D411D94F912B395F19CAA80D0E93B0EF5CC8800C038C9
+// LINT_TAG 79EC8B18123E02EB4FD92F727B69DDF8DC478022E5390D2D9B8F30C56907F94
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1534,7 +1534,7 @@ class IpInspectController extends ComponentController {
                 } else {
                     self.newRec.enumTypes = self.enums.iptype;
                 }
-
+                self.newRec.enumTypes.sort();
                 if (this.domain.locus == "SFE") {
                     this.loadCreateUILayout ();
                     this.headerText();
@@ -1550,6 +1550,7 @@ class IpInspectController extends ComponentController {
             } );
         } else {
             self.newRec.enumTypes = self.enums.iptype;
+            self.newRec.enumTypes.sort();
             self.iptypeSetFlag = false;
             self.domain.ipDto.faiIpsn = null;
             if (this.domain.locus == "SFE") {
@@ -1690,6 +1691,7 @@ class IpInspectController extends ComponentController {
                 this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
                     "name": this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc } );
             }
+            this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
                 this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
                 let ipType = this.getIPType( this.newRec.typeCode );
@@ -1918,7 +1920,7 @@ class IpInspectController extends ComponentController {
                 this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
                     "name": this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc } );
             }
-
+            this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
                 this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
                 let ipType = this.getIPType( this.newRec.typeCode );
@@ -1928,6 +1930,7 @@ class IpInspectController extends ComponentController {
             }
         }
 
+        this.newRec.enumTypes.sort();
         this.traceBySerialGridData = [];
         this.workOrderModified = false;
         this.iptypeChange();

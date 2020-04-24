@@ -11,7 +11,7 @@
                                 <!-- <div class="col-md-6 col-sm-12"> 
                                     <div class="row margin-btn-rows">-->
                                         <div class="col-md-6 col-sm-6">
-                                            <label>{{vm.vari[0].CALIBRATION}}</label>
+                                            <label ng-mouseenter="vm.openHelpInfo('Warn_User_local_GT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CALIBRATION}}</label>
                                         </div>
                                         <div class="col-md-5 col-sm-5">
                                             <input type="number" class="form-control" max="999" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
@@ -25,7 +25,7 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-md-6 col-sm-6">
-                                            <label>{{vm.vari[0].TRANSACTION}}</label>
+                                            <label ng-mouseenter="vm.openHelpInfo('Warn_User_local_GT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRANSACTION}}</label>
                                         </div>
                                         <div class="col-md-5 col-sm-5">
                                             <input type="number" class="form-control" max="999" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
@@ -39,7 +39,7 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-md-6 col-sm-6">
-                                            <label>{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
+                                            <label ng-mouseenter="vm.openHelpInfo('Warn_User_local_GT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
                                         </div>
                                         <div class="col-md-5 col-sm-5">
                                             <input type="number" class="form-control" max="999" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
@@ -53,7 +53,7 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-sm-12">
-                                            <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                            <label ng-mouseenter="vm.openHelpInfo('Warn_User_local_GT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                                         </div>
                                         <div class="col-sm-12">
                                             <input type="text" maxlength="100" class="form-control" ng-model="vm.domain.gtType.gtTypeExt.notiTempltWarnUser"
@@ -75,7 +75,7 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-md-4 col-sm-6">
-                                            <label>{{vm.vari[0].CALIBRATION}}</label>
+                                            <label ng-mouseenter="vm.openHelpInfo('Escalation_local_GT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CALIBRATION}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                             <input type="number" class="form-control" max="999" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
@@ -89,7 +89,7 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-md-4 col-sm-6">
-                                            <label>{{vm.vari[0].TRANSACTION}}</label>
+                                            <label ng-mouseenter="vm.openHelpInfo('Escalation_local_GT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRANSACTION}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                             <input type="number" class="form-control" max="999" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
@@ -103,7 +103,7 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-md-4 col-sm-6">
-                                            <label>{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
+                                            <label ng-mouseenter="vm.openHelpInfo('Escalation_local_GT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                             <input type="number" class="form-control" max="999" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
@@ -117,7 +117,7 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-sm-12">
-                                            <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                            <label ng-mouseenter="vm.openHelpInfo('Escalation_local_GT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                                         </div>
                                         <div class="col-sm-12">
                                             <input type="text" class="form-control" maxlength="100" ng-model="vm.domain.gtType.gtTypeExt.notiTempltEscalation"
@@ -217,7 +217,7 @@
                         <div class="col-md-12 col-sm-12">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12 col-sm-6">
-                                    <label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Inactive_Tools_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                                 ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
@@ -234,7 +234,7 @@
                         <div class="col-md-12 col-sm-12">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12 col-sm-12">
-                                    <label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Inactive_Tools_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                                 ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"

@@ -1,4 +1,4 @@
-// LINT_TAG B07CE895F32ED3129631F8C584E6BDD050994EED0CC54F2547C6FAD3CFBE7010
+// LINT_TAG 30D0BF69B1AF94124359484F7B10F16E8E791E3FC10557D78D5699144E3499DB
 'use strict';
 import $log from 'hlog';
 import RiPriorityByInspectionController from './../riPriorityByInspection.controller';
@@ -106,6 +106,7 @@ class RiPriorityByInspectionQueryController extends RiPriorityByInspectionContro
                 if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
                     this.domain.query.siteCode = "";
                 }
+                this.siteCodes.sort();
             });
         }
     }

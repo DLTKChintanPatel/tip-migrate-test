@@ -27,6 +27,7 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
+        this.critStatusArray = [ '', 'A', 'W', 'N' ];
 
         $scope.$on( 'tip:logout', () => {
             $log.info("specificCriteriaQuery tip:logout");
@@ -64,7 +65,6 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         //     "S": this.vari[0].SIMPLE_TEST_INSPECTION,
         //     "N": this.vari[0].NORMAL_MANUFACTURING,
         // };
-        this.critStatusArray = [ '', 'A', 'W', 'N' ];
         this.activeDeactive = true;
         this.specificcriteriadomain.queryObject.revisionRequired = undefined;
 
@@ -89,6 +89,7 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         this.specificcriteriadomain.queryObject.prvntIfPriorCritIncmp = undefined,
         this.specificcriteriadomain.queryObject.approved = undefined,
         this.specificcriteriadomain.queryObject.completed = undefined,
+        this.specificcriteriadomain.queryObject.deviceId = "";
         // this.domain.deleteDisable = true;
         // this.domain.createNewDisable = true;
         this.domain.saveDataDisable = true;

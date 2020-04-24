@@ -1,4 +1,4 @@
-// LINT_TAG 24027AFA55868A7932BA43B01409154993711E3BEFDE798699846BF0A31E7092
+// LINT_TAG 3530A1B6D11D6BA0114148093EDF19B659FEB9E728FFE4BDDB0E20D9B1BBC7D5
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -139,6 +139,7 @@ class SmGeneralController extends SupplierMasterController {
             for (var i = 0; i < this.smLineItem.srList.length; i++) {
                 this.smLineItem.src.push(this.smLineItem.srList[i].srCategory);
             }
+            this.smLineItem.src.sort();
         });
 
         this.smLineItem.stList = [];
@@ -148,6 +149,7 @@ class SmGeneralController extends SupplierMasterController {
             for (var j = 0; j < this.smLineItem.stList.length; j++) {
                 this.smLineItem.smSupplierType.push(this.smLineItem.stList[j].vendorType);
             }
+            this.smLineItem.smSupplierType.sort();
         });
     }
 

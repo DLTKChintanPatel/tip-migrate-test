@@ -1,4 +1,4 @@
-// LINT_TAG 7A8C00DBAF1C72E9AB2E953D9F6A085E765DF054F440D808875A80E031056AFE
+// LINT_TAG E17179B843C94ABF46E1D74FE936AAE7CF801A40F2E8BAFB611F9AD4E0CAE94B
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -152,6 +152,7 @@ class DataSegmentDetailController extends DataSegmentController {
 
     filterSegmentTypeList() {
         if (this.segmentRecord) {
+            let sortedSegmentTypeList = [];
             if ((this.segmentRecord.appliesToOperation == 'T' || this.segmentRecord.appliesToOperation == true) &&
                 (this.segmentRecord.appliesToAM != 'T' || this.segmentRecord.appliesToAM == false) &&
                 (this.segmentRecord.appliesToDM != 'T' || this.segmentRecord.appliesToDM == false) &&
@@ -162,10 +163,11 @@ class DataSegmentDetailController extends DataSegmentController {
                 (this.segmentRecord.appliesToRI != 'T' || this.segmentRecord.appliesToRI == false) &&
                 (this.segmentRecord.appliesToIP != 'T' || this.segmentRecord.appliesToIP == false) &&
                 (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false)) {
-                return this.segmentTypeList;
+                sortedSegmentTypeList = angular.copy(this.segmentTypeList);
             } else {
-                return this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation' && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled');
+                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation' && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled');
             }
+            return sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         }
     }
 

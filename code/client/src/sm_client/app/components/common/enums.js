@@ -1,4 +1,4 @@
-// LINT_TAG 783B1395959FC83DD86AC4C1F0CF98378F4F88F60B553FA4C5D29DD90878C37E
+// LINT_TAG D097C9050B1F0C88E4179EDCA88734F901F89A60BDEA0BA1FB126516301D3343
 'use strict';
 
 class Enums {
@@ -575,6 +575,8 @@ class Enums {
         this.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME = "itemMasterControlListGenericName";
         this.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER = "itemMasterControlAuditListGridContainer";
         this.ITEM_MASTER_CONTROL__AUDIT_LIST_GENERIC_NAME = "itemMasterControlAuditListGenericName";
+        this.UPDATE_TC_BOM_GRID_CONTAINER = "updateTcBomGridContainer";
+        this.UPDATE_TC_BOM_GRID_GENERIC_NAME = "updateTcBomGridGenericName";
         /** DM VIEWER GRID CONFIG */
         this.DV_LIST_GRID_CONTAINER = "dvListGridContainer";
         this.DV_LIST_GENERIC_NAME = "dvListGenericName";

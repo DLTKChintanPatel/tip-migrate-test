@@ -1,4 +1,4 @@
-// LINT_TAG A2A1C76D33936003C39A5AFFDF4E552FB63AFA66C492FD023015CFCFE737132B
+// LINT_TAG A8324DE14C974BE9E8CB0E6AC8B62E0C62330E20B4D5F342B173334922AC6711
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -158,6 +158,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
                 if (this.siteCodeArray && this.siteCodeArray.indexOf(this.domain.queryObject.siteCode) == -1) {
                     this.domain.queryObject.siteCode = '';
                 }
+                this.siteCodeArray.sort();
             });
         }
     }
