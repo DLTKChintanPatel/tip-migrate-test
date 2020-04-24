@@ -2,13 +2,19 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.LoggedInUsersDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.LoggedInUsersList;
+import com.tiptech.tipqadatamodel.dto.LoggedInUserHistObjDTO;
+import com.tiptech.tipqadatamodel.dto.LoggedInUsersHistResponseDTO;
 import com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO;
 import com.tiptech.tipqaservices.dto.LoggedInUsersResponseDTO;
+import com.tiptech.tipqaservices.util.NextDateInRange;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @Service(value = "LoggedInUsersService")
@@ -16,9 +22,15 @@ public class LoggedInUsersService {
     @Autowired
     private LoggedInUsersDAO loggedInUsersDAO;
 
-    public LoggedInUsersResponseDTO getLoggedInUsersList() throws Throwable {
+    @Autowired
+    private UtilDAO utilDAO;
+
+    @Autowired
+    private NextDateInRange nextDateInRange;
+
+    public LoggedInUsersResponseDTO getLoggedInUsersList(LoggedInUsersRequestDTO request) throws Throwable {
         LoggedInUsersResponseDTO response = new LoggedInUsersResponseDTO();
-        List<LoggedInUsersList> loggedInUsers = loggedInUsersDAO.getLoggedInUsers();
+        List<LoggedInUsersList> loggedInUsers = loggedInUsersDAO.getLoggedInUsers(request.isShowAllBu(), request.getBusinessUnit());
         response.setLoggedInUsersList(loggedInUsers);
         return response;
     }
@@ -38,5 +50,19 @@ public class LoggedInUsersService {
         } catch (Throwable e) {
             throw e;
         }
+    }
+
+    public LoggedInUsersHistResponseDTO getLoggedInUsersHist(LoggedInUsersRequestDTO request) {
+        LoggedInUsersHistResponseDTO response = new LoggedInUsersHistResponseDTO();
+        List<LoggedInUserHistObjDTO> histDataList = new ArrayList<>();
+        String bu = request.isShowAllBu() ? "!!!" : request.getBusinessUnit();
+        Date date = utilDAO.getDBCurrentDate();
+        for(int i=0; i<=30;i++){
+            LoggedInUserHistObjDTO obj = loggedInUsersDAO.getUserHistObject(date ,bu);
+            histDataList.add(obj);
+            date = nextDateInRange.calculateNextDate(date, -1, request.getBusinessUnit());
+        }
+        response.setLoginHistData(histDataList);
+        return response;
     }
 }

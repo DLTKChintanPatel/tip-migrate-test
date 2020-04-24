@@ -3,13 +3,18 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.LoggedInUsersList;
+import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.LoggedInUserHistObjDTO;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.net.InetAddress;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -23,7 +28,7 @@ public class LoggedInUsersDAO extends BaseDAO {
     private GSetupDAO gSetupDAO;
 
     @Transactional
-    public List<LoggedInUsersList> getLoggedInUsers() {
+    public List<LoggedInUsersList> getLoggedInUsers(boolean showAllBu, String businessUnit) {
         List<LoggedInUsersList> response = new ArrayList<>();
         
         Session session = sessionFactory.getCurrentSession();
@@ -38,8 +43,11 @@ public class LoggedInUsersDAO extends BaseDAO {
         Calendar date = Calendar.getInstance();
         long t = date.getTimeInMillis();
         Date cutoff = new Date(t - (minute * ONE_MINUTE_IN_MILLIS));
-        
+
         Criteria cr = session.createCriteria(GLoggedInUsers.class);
+        if(showAllBu) {
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+        }
         List<GLoggedInUsers> gLoggedInUsers = cr.list();
 
         for (GLoggedInUsers items: gLoggedInUsers) {
@@ -129,5 +137,27 @@ public class LoggedInUsersDAO extends BaseDAO {
         }
         
         return success;
+    }
+
+    public LoggedInUserHistObjDTO getUserHistObject(Date date, String businessUnit) {
+        LoggedInUserHistObjDTO response = new LoggedInUserHistObjDTO();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT MAX(USER_COUNT) cnt, CAST(ROUND(AVG(USER_COUNT), 0) as decimal(12,0)) av FROM G_AUDIT_HOURLY_CNT \n");
+        sql.append(" WHERE DATE_HOUR >= DATEADD(day, DATEDIFF(day,0, :date ),0) \n");
+        sql.append(" AND DATE_HOUR < DATEADD(day, DATEDIFF(day,0, :date )+1,0) \n");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.openSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("date", date);
+
+        Object[] queryResponse = (Object[])query.uniqueResult();
+        if(queryResponse != null) {
+            DateFormat dateFormat = new SimpleDateFormat("mm-dd-yyyy");
+            response = new LoggedInUserHistObjDTO(queryResponse, dateFormat.format(date));
+        }
+        return response;
     }
 }
