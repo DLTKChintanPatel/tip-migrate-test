@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
@@ -275,8 +277,14 @@ public class LoginController {
             logger.info("credential attribute:"+ credential.getAttributes().toString()); 
             logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
             requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
-            requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
-            applicationId = credential.getAttributeAsString("moduleId");
+            logger.info("RelayState attribute:"+ credential.getRelayState());
+            if(StringHelper.isNullorEmpty(credential.getRelayState())) {
+                requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
+                applicationId = credential.getAttributeAsString("moduleId");
+            } else {
+                requestDTO.setModuleId(credential.getRelayState().toUpperCase());
+                applicationId = credential.getRelayState().toUpperCase();
+            }
             addTipInfoToAuth = true;
         } catch(Exception e){
             logger.info(e.getMessage());

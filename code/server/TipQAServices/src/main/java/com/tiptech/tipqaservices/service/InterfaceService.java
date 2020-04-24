@@ -1,4 +1,4 @@
-// LINT_TAG B5A6B8DB0E61255B49DFFD89F66A8DA8B292471E44CCD505D30EC56CD456650
+// LINT_TAG 606BAD7A53898B8F066CD8CB395A229B6D1A6EB6A536A687F28A5008EBE1D7F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -315,14 +315,15 @@ public class InterfaceService {
         boolean agentIsRunning = EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus());
         boolean userTriesToActivate = EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus());
 
-
-        if (agentIsRunning && EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(request.getStatus())) {
-            response.setMessage("RUNNING_AGENT_CAN_NOT_BE_STOPPED");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        } else if (userTriesToActivate && missingScheduleInformation) {
+        if (userTriesToActivate && missingScheduleInformation) {
             response.setMessage("MISSING_SCHEDULE_INFORMATION");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } else {
+            if (agentIsRunning && EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(request.getStatus())) {
+                response.setMessage("STOPPED_RUNNING_AGENT");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+
             Date nextStartTime = null;
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus())) {
                 try{

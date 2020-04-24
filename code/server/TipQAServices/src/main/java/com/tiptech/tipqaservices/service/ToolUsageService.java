@@ -1,4 +1,4 @@
-// LINT_TAG 197A0946ACF4B522934C6893642EB4739A2933A12E6B86344868612E65372079
+// LINT_TAG 6218C4C15BCE83E42A38A8B935B597C9198DF6CAD0BAF8CB0BE8DC016CE04922
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
@@ -191,16 +191,18 @@ public class ToolUsageService {
             long rev = gtMaster.getToolNumRev() != null ? gtMaster.getToolNumRev() : 0L;
             gtMaster.setToolNumRev(rev + 1L);
         }
-        if(req.getGtCalibrationInfo() && "Uses".equalsIgnoreCase(gtMaster.getFrequencyType())){
-            gtMaster.setCalDueDate(null);
-        } else {
-            long calUses = gtMaster.getCalUses() != null ? gtMaster.getCalUses() : 0L;
-            gtMaster.setCalUses(calUses + 1L);
-            long totalNumUses = gtMaster.getTotalNumUses() != null ? gtMaster.getTotalNumUses() : 0L;
-            gtMaster.setTotalNumUses(totalNumUses + 1L);
-            if("Uses".equalsIgnoreCase(gtMaster.getFrequencyType()) && gtMaster.getCalUses() != null && gtMaster.getFrequency() != null){
-                if(gtMaster.getCalUses() >= gtMaster.getFrequency()){   //NOPMD
-                    gtMaster.setCalDueDate(currentDBDate);
+        if("Uses".equalsIgnoreCase(gtMaster.getFrequencyType())) {
+            if (req.getGtCalibrationInfo()) {
+                gtMaster.setCalDueDate(null);
+            } else {
+                long calUses = gtMaster.getCalUses() != null ? gtMaster.getCalUses() : 0L;
+                gtMaster.setCalUses(calUses + 1L);
+                long totalNumUses = gtMaster.getTotalNumUses() != null ? gtMaster.getTotalNumUses() : 0L;
+                gtMaster.setTotalNumUses(totalNumUses + 1L);
+                if (gtMaster.getCalUses() != null && gtMaster.getFrequency() != null) {
+                    if (gtMaster.getCalUses() >= gtMaster.getFrequency()) {   //NOPMD
+                        gtMaster.setCalDueDate(currentDBDate);
+                    }
                 }
             }
         }
