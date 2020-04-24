@@ -41,22 +41,22 @@
     <div ng-if="vm.displayDetail">
         <div class="row margin-btn-rows">
             <div class="col-md-4">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}" ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.routeCode" readonly>
             </div>
             <div class="col-md-4">
                 <label class="wrap-lablel"
-                    ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
+                    ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.routeNumber" readonly>
             </div>
             <div class="col-md-4">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}" ng-mouseenter="vm.openHelpInfo('MRP_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MRP_REVISION}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.mrpRouteRev" readonly>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-md-4">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.routeDesc" readonly>
             </div>
             <div class="col-md-4">
@@ -65,7 +65,7 @@
             </div>
             <div class="col-md-4">
                 <label class="wrap-lablel"
-                    ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION}}">{{vm.vari[0].HOST_ORGANIZATION}}</label>
+                    ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION}}" ng-mouseenter="vm.openHelpInfo('Host_Organization', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HOST_ORGANIZATION}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.hostOrganization"
                     readonly>
             </div>
