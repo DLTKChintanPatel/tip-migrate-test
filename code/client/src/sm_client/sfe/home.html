@@ -39,7 +39,7 @@
                        alert("Contact your administrator to set third partly authentication URL."); 
                     }
                 }else if(propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){
-                    window.location.replace("../saml/login");
+                    window.location.replace("../saml/login?moduleId=SFE");
                 }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'FALSE' && propertyInfo[0].TIP_AUTHENTICATION == 'FALSE' && propertyInfo[0].SAML_AUTHENTICATION == 'FALSE'){
                     alert("Contact your administrator to set authentication provider."); 
                 }else{
