@@ -1,4 +1,4 @@
-// LINT_TAG 75A00CC1EA5A8F2E4C7337C1C585FAA254DFE331527324DA01C959D0C37ABAEB
+// LINT_TAG 61A191947AA0E3CC63A0F109816473CFDC06A11C25C68F72946106FF4A64A04B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -661,6 +661,19 @@ class RIResultController extends ReceivingInspectionController {
     initializeFaiCompletion() {
         this.riFirstArticle.faiComplete = this.riFirstArticle.faiComplete ? this.riFirstArticle.faiComplete : 'F';
         this.riFirstArticle.partType = this.riFirstArticle.partType ? this.riFirstArticle.partType : 'D';
+        if (!this.riFirstArticle.vnumber) {
+            this.riFirstArticle.vnumber = this.domain.modifiedRiIdentRec.riRecord.supplier;
+        }
+        if (!this.riFirstArticle.siteCode) {
+            this.riFirstArticle.siteCode = this.domain.modifiedRiIdentRec.riRecord.siteCode;
+        }
+        if (!this.riFirstArticle.poNumber) {
+            this.riFirstArticle.poNumber = this.domain.modifiedRiIdentRec.riRecord.poNumber;
+        }
+        if (!this.riFirstArticle.poLine) {
+            this.riFirstArticle.poLine = this.domain.modifiedRiIdentRec.riRecord.lineNumber;
+        }
+
         //this.riFirstArticle.faiType = this.riFirstArticle.faiType ? this.riFirstArticle.faiType : 'P';
         angular.element('#faiCompletionModal').modal('show');
         this.updateSiteCode();
