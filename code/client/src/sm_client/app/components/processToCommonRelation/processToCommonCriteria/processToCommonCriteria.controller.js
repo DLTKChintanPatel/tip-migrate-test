@@ -1,10 +1,11 @@
-// LINT_TAG 33AF14ECE8AD6B400BA9210D81F985218101F808650BF6D5DF890FBF2FBF28CA
+// LINT_TAG 48AB0F15D1B9B05F2F5697AFA1E697BF1DDBE5175CFA946000FD685C38C5605B
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
 
 class ProcessToCommonCriteriaController extends ProcessToCommonRelationController {
     constructor ( processToCommonCriteriaService, dataService, $state, processtocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService ) {
@@ -23,6 +24,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         this.processToCommonCriteriaGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
+        this.warehouseSelectedRowIndex = -1;
         //this.screenIsViewOnly = this.domain.accessType != "E";
         if (this.domain.accessType != 'E') {
             this.screenIsViewOnly = true;
@@ -144,6 +146,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         };
         gridConfig.onRowInserted = ( e ) => {
             this.gridClean = false;
+            this.warehouseSelectedRowIndex = -1;
         };
         gridConfig.onRowDeleted = ( e ) => {
             this.gridClean = false;
@@ -153,6 +156,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             this.saveRow( e.key, defer, e );
             e.cancel = defer.promise();
             this.gridClean = false;
+            this.warehouseSelectedRowIndex = -1;
         };
         gridConfig.onInitNewRow = ( e ) =>{
             $log.info( 'onInitNewRow', e );
@@ -176,6 +180,18 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 } else {
                     e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openCommonCriteriaFindFormSingle()"></i>`)(self.$scope));
                 }
+            }
+            if ( e.column.dataField === 'warehouse') {
+                let template = "";
+                self.warehouseSelectedRowIndex = e.rowIndex;
+                template += `<i style="margin-top: -18px; position: relative; padding-top: 0px; right:6px" class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${e.rowIndex})"></i>`;
+                e.cellElement.append(self.$compile(template)(self.$scope));
+            }
+            if ($links) {
+                $links.filter(".dx-link-cancel").on("click", function(args) {
+                    console.log("cancel_clicked");
+                    self.warehouseSelectedRowIndex = -1;
+                });
             }
         };
         gridConfig.onRowInserting = ( e ) => {
@@ -209,7 +225,8 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
             "businessUnit":  row.businessUnit,
             "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
-            "loginId":       this.userData.loginId
+            "loginId":       this.userData.loginId,
+            "warehouse":     row.warehouse ? row.warehouse : null,
         };
         this.processToCommonCriteriaService.saveOrUpdateProcessToCommonCriteria( params ).then( data =>{
             $log.info( 'Received: ', data );
@@ -256,6 +273,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 "processCode":   this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
                 "criteriaCode":  row.criteriaCode.toUpperCase(),
                 "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
+                "warehouse":     row.warehouse ? row.warehouse : null,
                 "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
                 "businessUnit":  this.userData.businessUnit,
                 "loginId":       this.userData.loginId,
@@ -396,6 +414,19 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                     getGridInstance( this.processToCommonCriteriaGridContainer ).refresh();
                 }
             } );
+        }
+    }
+
+    openWarehouseFindFormModal() {
+        angular.element('#warehouseQuery').modal('show');
+        openWarehouseFindForm(this);
+    }
+
+    warehouseFindFormGridClickOK(rowData) {
+        angular.element('#warehouseQuery').modal('hide');
+        if (rowData) {
+            let gridInstance = getGridInstance( this.processToCommonCriteriaGridContainer );
+            gridInstance.cellValue(this.warehouseSelectedRowIndex, 'warehouse', rowData.warehouse);
         }
     }
 }
