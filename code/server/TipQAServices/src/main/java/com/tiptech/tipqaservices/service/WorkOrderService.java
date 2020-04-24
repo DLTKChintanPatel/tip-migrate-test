@@ -1,4 +1,4 @@
-// LINT_TAG A011C3DA23CB7E724D7A028929F02E0F3B099717F5D4254BC278E6B40361DBA4
+// LINT_TAG 1C97F1A368F51FBE6764F8B526842944AB55786D77CC7B181EEDDE71C059A05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -815,8 +815,12 @@ public class WorkOrderService {
             AddWoOpStepRelation(workOrderNew, mfgPlanSpecific);
         }
     }
-    
-    public void AddWoOpStepRelation(GWorkOrders workOrder, boolean mfgPlanSpecific) throws SQLException{
+
+    public void AddWoOpStepRelation(GWorkOrders workOrder, boolean mfgPlanSpecific) throws SQLException {
+        AddWoOpStepRelation(workOrder, mfgPlanSpecific, userInfo.getLoginId());
+    }
+
+    public void AddWoOpStepRelation(GWorkOrders workOrder, boolean mfgPlanSpecific, String loginId) throws SQLException{
         //Remove old Records 
         List<String> businessUnits = businessUnitService.getBusinessUnitList(workOrder.getBusinessUnit());
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
@@ -856,7 +860,7 @@ public class WorkOrderService {
                 }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
-                gWorkOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
+                gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         } else if(!StringHelper.isNullorEmpty(workOrder.getWoRoutingTemplate())) {
@@ -880,11 +884,12 @@ public class WorkOrderService {
                 }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
-                gWorkOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
+                gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         }
     }
+
 
     public BaseDTO deleteWorkOrderData(WorkOrderQueryRequestDTO req) throws Exception {
         BaseDTO response = new BaseDTO();

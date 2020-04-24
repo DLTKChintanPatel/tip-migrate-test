@@ -1,4 +1,4 @@
-// LINT_TAG 4F40C46D918A79A89DA4CA3D3D8584119C1499D8804B9BAB62C6C3605E9FD0C1
+// LINT_TAG E7C90B15293EE2E84F78304DF270CE4589EF9FD765882045177B791A9595A9A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,10 @@ package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.HashMap;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
 
@@ -264,7 +268,39 @@ public final class StringHelper {
             }
             memoHtml = memoHtml.substring(start, end);
         }
+        memoHtml = convertTextSizePxToPt(memoHtml);
         return memoHtml.replaceAll("&quot;", "&quot#&").replaceAll("font-family\\s*:.*?;","").replaceAll("&quot#&", "&quot;");
+    }
+
+    public static String convertTextSizePxToPt(String text) {
+        String regex = "font-size\\s*:.*?p";
+
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(text);
+        Map<String, String> map = new HashMap<String, String>();
+
+        while (matcher.find()) {
+            String fontSizeStr = matcher.group(); // String that matches the RegEx
+            if (text.charAt(matcher.end()) != 'x') { // check and continue, if is it not a pixel value
+                continue;
+            }
+            fontSizeStr = fontSizeStr.concat("x");
+            if (map.containsKey(fontSizeStr)) { // If we converted the same pixel value before, no need to do it again
+                continue;
+            }
+            String pxStr = fontSizeStr.substring(10, fontSizeStr.length() - 3).trim(); // Parsing the pixel's numeric value as string from font size String
+            Double px = Double.parseDouble(pxStr);
+            Double pt = px * 0.75; // Converting the pixel value into point(pt) unit.
+            pt = (double) Math.round(pt * 100) / 100;
+            String newFontSizeStr = "font-size: " + String.valueOf(pt) + "pt"; // Creating a new font-size element with point(pt) unit.
+            map.put(fontSizeStr, newFontSizeStr);
+        }
+
+        for (Map.Entry<String, String> entry : map.entrySet()) {
+            text = text.replaceAll(entry.getKey(), entry.getValue()); // replacing font-size element pixel value to point(pt) value.
+        }
+
+        return text;
     }
 
 }
