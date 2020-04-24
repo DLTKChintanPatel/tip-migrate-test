@@ -1,4 +1,4 @@
-// LINT_TAG 2F3DC26C523F11082953786748FC6362B297E13924A9C0A08E92D4455AD5625F
+// LINT_TAG 94A1D8541B7AA83F45D8260D68E783254D374EE17AC4F7C1F7F2EA87F50E156C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -345,6 +345,7 @@ class IpDefaultCriteriaController extends ComponentController {
             for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
+            resultElementArrayList.sort();
         }
     }
 
@@ -390,6 +391,7 @@ class IpDefaultCriteriaController extends ComponentController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.aqlArrayList.sort();
                     deferred.resolve();
                 }
             });

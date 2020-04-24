@@ -1,4 +1,4 @@
-// LINT_TAG 86CD54E2F4796C98A6B5E2E705D9BE74FDBB86190FC01DDC215EC77779ACA81
+// LINT_TAG 9F99F03445679EC7FD610A6528ECF63710E221BF982DB3A57D683E4BD2F7408A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3903,7 +3903,7 @@ class NcIdentificationController extends NonconformanceController {
                 }
             }
         }
-
+        this.ncRecord.supplierList.sort();
         this.ncRecord.docPriorityList = [ "", "1", "2", "3", "4", "5", "6", "7", "8", "9" ];
 
         let self = this;
@@ -3926,6 +3926,7 @@ class NcIdentificationController extends NonconformanceController {
                     };
                     this.ncRecord.partCriticalityList.push(item);
                 });
+                this.ncRecord.partCriticalityList.sort((a, b) => (a.name > b.name) ? 1 : -1);
             }
         });
 
@@ -3934,6 +3935,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncData.gfracasIdentifierList.forEach(function (code) {
                     self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
                 });
+                self.ncRecord.fracasIdentifierList.sort();
             }
             // self.ncRecord.partCriticalityList = [];
             // if (this.ncData.gpartCriticalityList) {
@@ -4413,7 +4415,7 @@ class NcIdentificationController extends NonconformanceController {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
                 if (e.dataField === 'lotCode') {
-                    if (e.row.data.lotCode == self.ncRecord.lotCode) {
+                    if (self.ncRecord.lotCode && e.row.data.lotCode == self.ncRecord.lotCode) {
                         e.editorOptions.readOnly = true;
                     } else {
                         e.editorElement.addClass('uppercase');
@@ -4678,6 +4680,7 @@ class NcIdentificationController extends NonconformanceController {
             if (this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
                 this.ncRecord.siteCode = "";
             }
+            this.ncRecord.siteCodeList.sort();
         } else {
             this.validateSupplierAndGetSiteCodes();
         }
@@ -4694,6 +4697,7 @@ class NcIdentificationController extends NonconformanceController {
                 if (this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
                     this.ncRecord.siteCode = "";
                 }
+                this.ncRecord.siteCodeList.sort();
             });
         }
     }

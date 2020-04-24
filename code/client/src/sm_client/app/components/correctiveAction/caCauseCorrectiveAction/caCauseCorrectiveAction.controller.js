@@ -1,4 +1,4 @@
-// LINT_TAG B713641B71604AB3AC57E81C0CFA9B4744D033897C9DC489CE4C31BB9F47ECCE
+// LINT_TAG B02548375E1BFFACABFF13958445243FF01C6434D177241ECFAB6C47B940BF17
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1023,11 +1023,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.caLineItem.causeCodeList = [];
         if ( this.caData.caCauseCodes ) {
             this.caLineItem.causeCodeList = this.caData.caCauseCodes ;
+            this.caLineItem.causeCodeList.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
         }
 
         this.caLineItem.correctCodeList = [];
         if ( this.caData.caCode ) {
             this.caLineItem.correctCodeList = this.caData.caCode;
+            this.caLineItem.correctCodeList.sort((a, b) => (a.correctCode > b.correctCode) ? 1 : -1);
         }
         var i = 0;
         this.caLineItem.subtierSupplierList = [];
@@ -1036,11 +1038,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             for ( i = 0; i < this.caData.subtierSuppliers.length; i++ ) {
                 this.caLineItem.subtierSupplierList.push( this.caData.subtierSuppliers[i] );
             }
+            this.caLineItem.subtierSupplierList.sort();
         }
 
         this.caLineItem.humanFactorCategoryList = [];
         if ( this.caData.caHumanFactorCategoryList ) {
             this.caLineItem.humanFactorCategoryList = this.caData.caHumanFactorCategoryList;
+            this.caLineItem.humanFactorCategoryList.sort((a, b) => (a.humanFactorCategory > b.humanFactorCategory) ? 1 : -1);
         }
     }
 

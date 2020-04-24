@@ -1,4 +1,4 @@
-// LINT_TAG 15C4FDA60B5FDE31558A80B2CEDC3B50D8951CC91CEF5048C7B6014C5944EFFD
+// LINT_TAG 4EBE9F2830B96F57B0702C90D7B15BAAFB14F095402B51896D61A3D1BD8E12CF
 'use strict';
 import $log from 'hlog';
 import ChEscalationController from '../chEscalation.controller';
@@ -6,7 +6,7 @@ import { openComplaintFindForm } from '../../../../../common/complaintFindForm/c
 
 class ChEscalationQueryController extends ChEscalationController {
     constructor(chEscalationQueryService, dataService, $state, chEscalationDomain, $stateParams, $q, $scope, $location, $timeout, chEscalationService, messageDialogBoxService) {
-        super("chEscalationQuery", chEscalationService, dataService, $state, chEscalationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("chEscalationQuery", chEscalationService, dataService, $state, chEscalationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.chEscalationQueryService = chEscalationQueryService;
@@ -15,50 +15,51 @@ class ChEscalationQueryController extends ChEscalationController {
     }
 
     loadChType() {
-        if(this.domain.loadChType) {
+        if (this.domain.loadChType) {
             let params = {
-                businessUnit: this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
-            
+
             this.chEscalationQueryService.getChTypeList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.chTypeList = data.chTypeList;
+                    this.domain.chTypeList.sort((a, b) => (a.chType > b.chType) ? 1 : -1);
                 }
-            })
+            });
             this.domain.loadChType = false;
         }
     }
 
     chTypeModified(chType) {
         let selectedChType = this.domain.chTypeList.find(item => item.chType == chType);
-        if(selectedChType != null && selectedChType.typeDesc) {
+        if (selectedChType != null && selectedChType.typeDesc) {
             this.domain.queryData.typeDesc = selectedChType.typeDesc;
         }
     }
 
-    clearQuery(){
+    clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {
-            selectedStatus: [],
-            allOpenStatusSelected: false
+            "selectedStatus":        [],
+            "allOpenStatusSelected": false
         };
         this.domain.toggleBtn = this.vari[0].ALL_OPEN;
     }
 
     dateChanged(dateField) {
-        if(this.domain.queryData.nextEscDateFrom && this.domain.queryData.nextEscDateTo && this.domain.queryData.nextEscDateFrom > this.domain.queryData.nextEscDateTo) {
+        if (this.domain.queryData.nextEscDateFrom && this.domain.queryData.nextEscDateTo && this.domain.queryData.nextEscDateFrom > this.domain.queryData.nextEscDateTo) {
             this.domain.queryData[dateField] = null;
             let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
-    selectAllOpenStatus(){
-        if(!this.domain.queryData.allOpenStatusSelected) {
-            this.domain.queryData.selectedStatus = ["NEW","WC","WE","WCA","WA","WCL"];
+    selectAllOpenStatus() {
+        if (!this.domain.queryData.allOpenStatusSelected) {
+            this.domain.queryData.selectedStatus = [ "NEW", "WC", "WE", "WCA", "WA", "WCL" ];
             this.domain.queryData.allOpenStatusSelected = true;
             this.domain.toggleBtn = this.vari[0].CLEAR;
         } else {
@@ -68,19 +69,19 @@ class ChEscalationQueryController extends ChEscalationController {
         }
     }
 
-    queryData(){
+    queryData() {
         $log.info('queryData');
-        if(this.domain.queryData.selectedStatus == null || this.domain.queryData.selectedStatus.length == 0) {
+        if (this.domain.queryData.selectedStatus == null || this.domain.queryData.selectedStatus.length == 0) {
             let warningMessage = this.vari[0].YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING ? this.vari[0].YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING : 'YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let params = {
-                chType: this.domain.queryData.chType,
-                chnumber: this.domain.queryData.chnumber,
-                nextEscDateFrom: this.domain.queryData.nextEscDateFrom,
-                nextEscDateTo: this.domain.queryData.nextEscDateTo,
-                selectedChStatus: this.domain.queryData.selectedStatus,
-                businessUnit: this.userData.businessUnit
+                "chType":           this.domain.queryData.chType,
+                "chnumber":         this.domain.queryData.chnumber,
+                "nextEscDateFrom":  this.domain.queryData.nextEscDateFrom,
+                "nextEscDateTo":    this.domain.queryData.nextEscDateTo,
+                "selectedChStatus": this.domain.queryData.selectedStatus,
+                "businessUnit":     this.userData.businessUnit
             };
             this.chEscalationQueryService.getChEscalationList(params)
                 .then( data => {
@@ -92,7 +93,7 @@ class ChEscalationQueryController extends ChEscalationController {
                         let modifiedData = data.escalationList.map(item => {
                             item.nextEscDateObject = item.nextEscDate ? new Date(item.nextEscDate) : null;
                             return item;
-                        })
+                        });
                         this.domain.originalGridData = modifiedData;
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = {};

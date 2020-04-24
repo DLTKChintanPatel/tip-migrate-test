@@ -1,4 +1,4 @@
-// LINT_TAG DBB7E7141DB3B9C2975437FFBE594B9AE099F153EE87153E1F95889EA0BF6D7D
+// LINT_TAG CEF19EBC2D9CD75D12F55E40690C0673D9C27D643421C4E0207B20E523CDD587
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -109,6 +109,7 @@ class TmClassController extends TmClassSchedulingController {
             .then(result => result.data)
             .then(data => {
                 this.domain.trainingMethodList = data.trainingMethodList.map(item => item.trainingMethod) || [];
+                this.domain.trainingMethodList.sort();
             });
     }
 
@@ -118,6 +119,7 @@ class TmClassController extends TmClassSchedulingController {
             .then(result => result.data)
             .then(data => {
                 this.domain.roomSetupList = data.roomSetupList.map(item => item.roomSetup) || [];
+                this.domain.roomSetupList.sort();
             });
     }
 
@@ -127,6 +129,7 @@ class TmClassController extends TmClassSchedulingController {
             .then(result => result.data)
             .then(data => {
                 this.domain.followUpFrequencyList = data.surveyFollowUpList.map(item => item.surveyFreq) || [];
+                this.domain.followUpFrequencyList.sort();
             });
     }
 

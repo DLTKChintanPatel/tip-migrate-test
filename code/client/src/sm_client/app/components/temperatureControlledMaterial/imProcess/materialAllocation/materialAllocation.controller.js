@@ -1,4 +1,4 @@
-// LINT_TAG D33E526872DCE08EEE002F384BA033DA52B0BCD5E003A7225EBCC70F1417CB47
+// LINT_TAG 8A4D44930DAEAECEFCB44C8706482284A17F1C6D801AF0FF65BB14FDF07A7852
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -249,6 +249,7 @@ class MaterialAllocationController extends ComponentController {
                             this.submitData.allocationStatus = element.allocStatus;
                         }
                     });
+                    this.allocationStatusList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
                 }
             }
         });
@@ -915,6 +916,7 @@ class MaterialAllocationController extends ComponentController {
                 } else if (this.pnList.length == 0) {
                     this.submitData.partNumber = "";
                 }
+                this.pnList.sort();
             }
         });
     }

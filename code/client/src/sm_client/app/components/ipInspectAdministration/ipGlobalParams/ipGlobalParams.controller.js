@@ -1,4 +1,4 @@
-// LINT_TAG 72DAB86CF41E9BEFC806F2A523D7932479C4C564F9391D082F9C9CF76A0FC56A
+// LINT_TAG 640E0C500C3B77229E2ED314D0A5419119A59316E6712B75F5A1A8949925BC35
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -48,6 +48,7 @@ class IpGlobalParamsController extends ComponentController {
                             this.domain.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.domain.aqlArrayList.sort();
                     deferred.resolve();
                 }
                 this.domain.isAqlListDataLoaded = true;
@@ -96,6 +97,7 @@ class IpGlobalParamsController extends ComponentController {
             for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
+            resultElementArrayList.sort();
         }
     }
 

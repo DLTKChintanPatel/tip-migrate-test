@@ -1,4 +1,4 @@
-// LINT_TAG 6FEDDB590862EC887F9E8BAEB4160BFCA4FEC71C96E1EC01C876B0CEA71EF81
+// LINT_TAG FAD4DEE4A3418FAB6BCE50BB3C964914B95DB30C2C767432156C975E29B9BFD4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5930,6 +5930,14 @@ class DataService {
 
     getAllLowerLevelPartList(params) {
         return this.doPut('/tc/getSnBOMLower', params);
+    }
+
+    getLowerLevelListByPartNumber(params) {
+        return this.doPut('tc/getLowerLevelListByPartNumber', params);
+    }
+
+    updateTcBomRecordsForItemMasterTcReqChange(params) {
+        return this.doPut('tc/updateTcBomRecordsForItemMasterTcReqChange', params);
     }
 
     listLocationCodes(params) {

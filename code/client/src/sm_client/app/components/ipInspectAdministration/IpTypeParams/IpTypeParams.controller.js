@@ -1,4 +1,4 @@
-// LINT_TAG 34470EC44D4A04807C0A137673EA965AFF677B7FE9079B2606AA0A8E1B235804
+// LINT_TAG 1D29580CBBC229CC558DB950E99759C10C567A790213FE761B8FD38EE5563BD8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -399,6 +399,7 @@ class IpTypeParamsController extends ComponentController {
                     angular.element("#ipTypeParamsParentWarningModal").modal('show');
                 } else {
                     this.domain.criteriaStatusList = data.data.statusCodeList ?  data.data.statusCodeList : [];
+                    this.domain.criteriaStatusList.sort();
                 }
             });
         }

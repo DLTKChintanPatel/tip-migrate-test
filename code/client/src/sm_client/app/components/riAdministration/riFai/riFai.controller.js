@@ -1,4 +1,4 @@
-// LINT_TAG F6D6A6952D4F3CC67BE81F7CBFB2DACE9615D06E13EC13D4B1AD97141D54D3A0
+// LINT_TAG 1215BE249D31DFE2B432BA07855E62B5A8DF3966004F29040297D8A480A989F9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -336,6 +336,7 @@ class RiFaiController extends ComponentController {
                 if (this.siteCodeList && this.domain.currentRecord.siteCode && this.siteCodeList.indexOf(this.domain.currentRecord.siteCode) < 0) {
                     this.domain.queryData.siteCode = "";
                 }
+                this.siteCodeList.sort();
             });
         }
     }

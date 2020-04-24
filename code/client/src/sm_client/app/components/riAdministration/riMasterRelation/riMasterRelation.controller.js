@@ -1,4 +1,4 @@
-// LINT_TAG 411CE54268AABB5ADFA329431800A1AA2A3FB9413994F7831E9E301EE948684D
+// LINT_TAG 7D19F025C6C2792CD78BCB8C3B6A5ECDEF0AA9A3AD01B6C7B1B23C452A58AC4B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -10,7 +10,6 @@ import { openPartFamilyFindForm } from '../../common/partFamilyFindForm/partFami
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
-
 
 class RiMasterRelationController extends ComponentController {
     constructor ( name, dataService, rimasterrelationdomain, rimasterrelationservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -347,6 +346,7 @@ class RiMasterRelationController extends ComponentController {
                     angular.element( "#riMasterRelationParentWarningModal" ).modal( "show" );
                 } else {
                     this.domain.siteCodeArray = data.data.siteCodeList ? data.data.siteCodeList : [];
+                    this.domain.siteCodeArray.sort();
                 }
             });
         }

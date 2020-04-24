@@ -1,4 +1,4 @@
-// LINT_TAG E72C240611CB5D66E25BB4FA9D2D002DE695FD47C8708E91E48F5F73FFDA450
+// LINT_TAG 610344E4D943D9DDF91B8A88BDA920BB9ACA51545DCA06FDAB87CDFBF4636990
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -221,6 +221,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
             $log.info("getSupplierName result: ", data);
             self.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
             if (self.siteCodeList) {
+                self.siteCodeList.sort();
                 if (!this.isEmployeeTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
                     this.record.siteCode = '';
                 }

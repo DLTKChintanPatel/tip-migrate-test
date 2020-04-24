@@ -335,6 +335,56 @@
 </div>
 
 
+<!-- Update Traceable BOM Prompt -->
+<div class="modal" id="updTcBomModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 70px;margin-left: 170px; margin-right: 170px; margin-bottom: 100px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MOTD}}">{{vm.vari[0].UPDATE_TRACEABLE_BOM}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <p class="text-center">{{vm.vari[0].YOU_ARE_CHANGING_TC_REQUIREMENTS_FOR_THIS_PART}}: {{vm.domain.selectedListRow.partNumber}}</p>
+                    <p class="text-center">{{vm.vari[0].PRESS_OK_TO_UPDATE_SN_TC_BOM_TO_MATCH_TC_CHANGES}}</p>
+                    <p class="text-center font-weight-bold" style="color:red">{{vm.vari[0].LOCKED_BOM_REC_WILL_NOT_BE_UPDATED}}</p>
+                </div>
+                <div class="row">
+                    <hr style="background: #ddd; height: 0.5px; margin: 3px 0;">
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div id="navBar" class="pull-right">
+                            <button class="btn" title="Beginning" ng-disabled="vm.allowFirstAndPrev()" ng-click="vm.moveToFirstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button class="btn" title="Back" ng-disabled="vm.allowFirstAndPrev()" ng-click="vm.moveToPrevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button class="btn" title="Forward" ng-disabled="vm.allowLastAndNext()" ng-click="vm.moveToNextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button class="btn" title="End" ng-disabled="vm.allowLastAndNext()" ng-click="vm.moveTolastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class='row'>
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tipgrid 
+                            gridcontainer= "vm.updateTcBomGridContainer" 
+                            gridconfig= "vm.updateTcBomGridConfig" 
+                            results= "vm.domain.updateTcBomLowerList" 
+                            gridcanedit= false
+                            stategenericname= "vm.updateTcBomGridGenericName"
+                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.updateTcBomGridContainer]" 
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" ng-click="vm.updateSelectedTcBomRecords()"> {{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 
 

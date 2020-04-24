@@ -1,4 +1,4 @@
-// LINT_TAG A66941964F069142477DDBC71430A66207A1243F7B4B90AD9CD9373214F5E9C4
+// LINT_TAG FFDE87410981AB5C47D610421062820CE59A4781D9E80041232AFA2C7322153A
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -203,6 +203,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         filteredPopupFormData.forEach(item => {
             this.listOfPopupForms.push(item);
         });
+        this.listOfPopupForms.sort((a, b) => (a.formDesc > b.formDesc) ? 1 : -1);
     }
 
     populateListOfPopupCodes() {
@@ -211,6 +212,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         filteredCodeTypesData.forEach(item => {
             this.listOfPopupCodes.push(item);
         });
+        this.listOfPopupForms.sort((a, b) => (a.codeName > b.codeName) ? 1 : -1);
     }
 
     populatePopupCodeSetupGridData() {
