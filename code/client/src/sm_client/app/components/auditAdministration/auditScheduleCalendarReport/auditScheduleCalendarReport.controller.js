@@ -1,4 +1,4 @@
-// LINT_TAG 85B2246905A595D1555DD7A2E5EA90736B1CD82CADA4D0AE02D332898F803B3F
+// LINT_TAG B6B47852F8A8089D73FBBDBFDF4949718F8C6A32029DFE4B147F2F1F5A2E523E
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -179,6 +179,7 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         this.record.supplier = selectedRow.supplierNumber;
         this.siteCodeList = [];
         this.siteCodeList.push(selectedRow.siteCode);
+        this.siteCodeList.sort();
         if (this.siteCodeList.length > 0) {
             this.record.siteCode = this.siteCodeList[0];
         }

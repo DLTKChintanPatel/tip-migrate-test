@@ -1,4 +1,4 @@
-// LINT_TAG A0557BD49844CFECA64DA60DEFA0E0E7CE6F8192B000A9F2E1742F1C0818673D
+// LINT_TAG AF5518FA1CF3DA034D3E060D3AA0DDF501BE2604DBC5927AA93B10573A544A5B
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -57,6 +57,7 @@ class CriteriaController extends RiParametersController {
                     "status": status.statusCode
                 };
             });
+            this.dfltCritStatusOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         }
         this.specGrpOrdOptions = [ 1, 2, 3, 4 ];
         this.commGrpOrdOptions = [ 1, 2, 3, 4 ];

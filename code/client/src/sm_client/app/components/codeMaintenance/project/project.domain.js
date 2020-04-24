@@ -1,4 +1,4 @@
-// LINT_TAG F7D840FECFE9A263D635BFD081812DC2DB59714E0E4C83D1896CE178A8CA1C86
+// LINT_TAG 11A838BFA41919A9F0F24080428ED50D8296850E380EB5ABDD5924297084B226
 'use strict';
 import $log from 'hlog';
 
@@ -13,7 +13,7 @@ class ProjectDomain {
         this.active = true;
         this.includeChild = false;
         this.queryData = {
-            contractType: ''
+            "contractType": ''
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -36,6 +36,7 @@ class ProjectDomain {
             "NON-DOD CONTRACT (NON-FAR)",
             "INTERNATIONAL AGREEMENT",
         ];
+        this.contractCodeOptions = this.contractCodeOptions.sort();
     }
 
     dumpToLog() {

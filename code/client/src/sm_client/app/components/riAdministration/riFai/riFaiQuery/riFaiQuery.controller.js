@@ -1,4 +1,4 @@
-// LINT_TAG 59A67FD97BF9E290ABE4BE2AA372E71E96ACAD84AA8CBDAB1E840E05307BD5C3
+// LINT_TAG 427313F3AC911622E4F32B7264A1A4AA911A0CD225AF0D118F2E08BEF01A9159
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -183,6 +183,7 @@ class RiFaiQueryController extends RiFaiController {
                 if (this.siteCodeList && this.domain.queryData.siteCode && this.siteCodeList.indexOf(this.domain.queryData.siteCode) < 0) {
                     this.domain.queryData.siteCode = "";
                 }
+                this.siteCodeList.sort();
             });
         }
     }

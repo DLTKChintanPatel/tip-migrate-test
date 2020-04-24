@@ -1,4 +1,4 @@
-// LINT_TAG 34BFF43F213C5A42BA17A2CE48F21DCAEA88E80E2DFD44F0136B331702740B6C
+// LINT_TAG 9C1369278228D5A08B39C13DC06BBBFBDDABF232CEC0B655F82C9DC2E51ABE41
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -570,6 +570,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.aqlArrayList.sort();
                     deferred.resolve();
                 }
             } );
@@ -590,6 +591,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                         "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
+                resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
             } else {
                 resultElementArrayList.length = 0;
                 if (includeBlank) {
@@ -598,6 +600,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }
+                resultElementArrayList.sort();
             }
         }
     }

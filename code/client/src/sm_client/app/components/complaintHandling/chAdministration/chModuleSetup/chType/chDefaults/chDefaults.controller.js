@@ -1,4 +1,4 @@
-// LINT_TAG 6450E3E28A0D161666A88827F26C7817E5A8A4AF5766DAFA185D4DA9E8C0A2E3
+// LINT_TAG 25D8A7BEFA108EDC532B1137C2E157A1D6242E84BDDBB2298AE688DE33CD0A1A
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../chType.controller';
@@ -33,6 +33,7 @@ class ChDefaultsController extends ChTypeController {
                 } else {
                     this.domain.sourceCodes = data.sourceList.map(item => item.sourceCode);
                     this.domain.sourceCodes.push("");
+                    this.domain.sourceCodes.sort();
                 }
             });
         }
@@ -53,6 +54,7 @@ class ChDefaultsController extends ChTypeController {
                     this.domain.customerTypesDetails = data.customerTypeList.map(item => item.customerTypeDesc);
                     this.domain.customerTypesDetails.push("");
                     this.domain.setCustomerTypeDetails();
+                    this.domain.customerTypesDetails.sort();
                 }
             });
         }
@@ -70,6 +72,7 @@ class ChDefaultsController extends ChTypeController {
                 } else {
                     this.domain.eventLocations = data.eventLocationList.map(item => item.eventLocation);
                     this.domain.eventLocations.push("");
+                    this.domain.eventLocations.sort();
                 }
             });
         }

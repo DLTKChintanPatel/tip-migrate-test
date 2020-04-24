@@ -1,4 +1,4 @@
-// LINT_TAG C2E9D6CFCF34A01C83751D21B2130CC8BCE7F5560ADDCF688F213558D3F43846
+// LINT_TAG 94E393EEA9D4AC1CA2E231574D28A4F471C53883A0B65516EA5EF9E8CFBE3DA7
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../../riParameters.controller';
@@ -37,6 +37,7 @@ class AutomaticSamplingController extends RiParametersController {
                     "level": level.inspectionLevel
                 };
             }));
+        this.riInitAutoLevelOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.z14InitSampLvlOptions = [
             { "label": `Z14R - ${this.vari[0].Z14_REDUCED}`, "level": 'Z14R' },
             { "label": `Z14N - ${this.vari[0].Z14_NORMAL}`, "level": 'Z14N' },
@@ -59,6 +60,7 @@ class AutomaticSamplingController extends RiParametersController {
                     "level": level.inspectionLevel
                 };
             }));
+        this.initMinorSampLvl1916Options.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.initMajorSampLvl1916Options = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == '1916')
             .map(level => {
@@ -67,6 +69,7 @@ class AutomaticSamplingController extends RiParametersController {
                     "level": level.inspectionLevel
                 };
             }));
+        this.initMajorSampLvl1916Options.sort((a, b) => (a.label > b.label) ? 1 : -1);
     }
 }
 

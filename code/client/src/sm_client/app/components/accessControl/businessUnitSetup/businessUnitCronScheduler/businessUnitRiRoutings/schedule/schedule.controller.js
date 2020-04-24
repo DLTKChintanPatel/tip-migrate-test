@@ -1,4 +1,4 @@
-// LINT_TAG 606A71B871E1B20A278405EE17F7BC144C7343815373B366460ADF22830DAA0A
+// LINT_TAG 1A70A1F09BD1A01062EB2F6D92FF77186A29F06216D4E561D4E96E51259339E3
 'use strict';
 import $log from 'hlog';
 import businessUnitRiRoutings from '../businessUnitRiRoutings.controller';
@@ -178,6 +178,7 @@ class scheduleController extends businessUnitRiRoutings {
         this.dataService.getAgentServers().then(data => {
             if (data.data.agentServers) {
                 this.interfaceServer = data.data.agentServers;
+                this.interfaceServer.sort();
             } else {
                 this.interfaceServer = [];
             }

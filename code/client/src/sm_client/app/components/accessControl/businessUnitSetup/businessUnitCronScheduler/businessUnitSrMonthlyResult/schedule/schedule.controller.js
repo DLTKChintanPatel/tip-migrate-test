@@ -1,4 +1,4 @@
-// LINT_TAG 3A0508AB5A7D821FBA9C23F97DA90BDEBC0B0BBD9774FBE9C879E2730EE845CE
+// LINT_TAG 5B346615E67B72AB47C1E9F9E6ADB967FF75F72BDEAF91CC05AC9D3F3DD38B6D
 'use strict';
 import $log from 'hlog';
 import businessUnitSrMonthlyResult from '../businessUnitSrMonthlyResult.controller';
@@ -175,6 +175,7 @@ class scheduleController extends businessUnitSrMonthlyResult {
         this.dataService.getAgentServers().then(data => {
             if (data.data.agentServers) {
                 this.interfaceServer = data.data.agentServers;
+                this.interfaceServer.sort();
             } else {
                 this.interfaceServer = [];
             }

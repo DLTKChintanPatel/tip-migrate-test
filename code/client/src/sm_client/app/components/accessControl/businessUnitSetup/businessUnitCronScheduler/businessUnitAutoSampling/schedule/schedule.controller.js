@@ -1,4 +1,4 @@
-// LINT_TAG 186C0216E12123460CB0B6F24DA849E4FF445704EEEA8900D2D3A3C1E647A90D
+// LINT_TAG 3671D3116595E1297CECA9A3DB57D8A1747F384E3CA45EDFD0CEFB3CADD7D188
 'use strict';
 import $log from 'hlog';
 import businessUnitAutoSampling from '../businessUnitAutoSampling.controller';
@@ -178,6 +178,7 @@ class scheduleController extends businessUnitAutoSampling {
         this.dataService.getAgentServers().then(data => {
             if (data.data.agentServers) {
                 this.interfaceServer = data.data.agentServers;
+                this.interfaceServer.sort();
             } else {
                 this.interfaceServer = [];
             }
