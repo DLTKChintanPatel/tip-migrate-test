@@ -1,4 +1,4 @@
-// LINT_TAG 5A125800F56A39345F9426FFF624C47D7B842A6059B29CAC090483A1789218C7
+// LINT_TAG F1211B71C046A34ADD248D7CA4DE07424A0A7A4558F32B116F70BF31BBEBE40A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1486,6 +1486,7 @@ public class CriteriaDAO extends BaseDAO{
             partGrpComCrit.setDateRevised( (item[5] != null) ? (Date)item[5] : null);
             partGrpComCrit.setOriginatingBusinessUnit( (String) item[6] );
             partGrpComCrit.setBusinessUnit( (String) item[7] );
+            partGrpComCrit.setWarehouse((String) item[8]);
                         
             criteriaList.add(partGrpComCrit);
         }

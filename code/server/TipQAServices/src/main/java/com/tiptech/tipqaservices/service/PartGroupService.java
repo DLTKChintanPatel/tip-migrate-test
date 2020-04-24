@@ -1,4 +1,4 @@
-// LINT_TAG 936E490F9039C830B40252A0EFA7C8E2348615240FCA143D6575F30D8A406E80
+// LINT_TAG A6B99E0DCFE60FB05FB5E3120D29DD5C5E97EAF39A30FCC3D55FCD3382EB8754
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,7 @@ public class PartGroupService {
         response.setDateRevised(ipPgroupToCrit.getDateRevised());
         response.setOriginatingBusinessUnit(ipPgroupToCrit.getOriginatingBusinessUnit());
         response.setBusinessUnit(ipPgroupToCrit.getBusinessUnit());
+        response.setWarehouse(ipPgroupToCrit.getWarehouse());
                 
         return response;
     }
