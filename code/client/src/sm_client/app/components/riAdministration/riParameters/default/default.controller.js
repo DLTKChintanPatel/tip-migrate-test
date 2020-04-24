@@ -1,4 +1,4 @@
-// LINT_TAG 6AF14E854D71CC3E5313C2B3330C94A5B2597D4E83D72975A5A2959DF7B8B065
+// LINT_TAG AFBED301E46D3E4380E8922126F8A68D1A9A32F26A055650DA2F8440A71CE65F
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -113,7 +113,7 @@ class DefaultController extends RiParametersController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
-                    this.aqlArrayList.sort
+                    this.aqlArrayList.sort;
                 }
             } );
         } else {

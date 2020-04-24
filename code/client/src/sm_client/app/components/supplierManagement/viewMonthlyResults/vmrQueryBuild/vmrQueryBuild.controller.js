@@ -1,4 +1,4 @@
-// LINT_TAG 31AF0E2083BA1B91761246A2588A072470752B1703E8EB91B915E950E8F5649C
+// LINT_TAG BA0E1BC74FB0427E8E4CECFBF259269E46A90E98B2C92AD52C1371B7B742A575
 'use strict';
 import $log from 'hlog';
 import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
@@ -60,7 +60,7 @@ class VmrQueryBuildController extends ViewMonthlyResultsController {
     getSupplierCategoryList(params) {
         return this.dataService.getSupplierList(params).then(result => result.data);
     }
-  
+
     getSupplierTypeList(params) {
         return this.dataService.getSupplierType(params).then(result => result.data);
     }

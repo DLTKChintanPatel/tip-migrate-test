@@ -1,4 +1,4 @@
-// LINT_TAG F6E88EED3A371AC3EBBE024E804CE5F88C3A54DD6ADB6A9ABFEC212B10DD90C
+// LINT_TAG E99B1271E8511CAC1845891E1211DA49060FC842D38A1329B684899FF65A8EE3
 'use strict';
 import StockRoomLocationController from '../stockRoomLocation.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';

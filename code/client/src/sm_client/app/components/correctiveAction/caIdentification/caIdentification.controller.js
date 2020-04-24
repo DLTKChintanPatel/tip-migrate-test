@@ -1,4 +1,4 @@
-// LINT_TAG C9535B562DC3163471E37DB7A83A4658754E7F7BE37AB310D646CECE826FFF88
+// LINT_TAG B245A91C313BE6891C58349A25ED3AB021B646F7D0FAE408DB7A12EC1342EF3E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1405,7 +1405,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     }
                 }
             }
-            this.caRecord.supplierList.sort(); 
+            this.caRecord.supplierList.sort();
 
             this.updateFactoryList();
             this.updateSiteCode();

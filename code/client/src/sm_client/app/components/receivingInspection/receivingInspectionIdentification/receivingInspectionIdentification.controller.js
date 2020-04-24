@@ -1,4 +1,4 @@
-// LINT_TAG B7946D141CE623C98663B4F8DAA4C73A35FA9BCEC0ABF3796B242328765DA288
+// LINT_TAG 6B604ED45AD134023044E688C318B08A0D2071123B458709EF4F03A7A56E2833
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -194,7 +194,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     setTypeCodes() {
         let self = this;
-        if(!self.domain.riSetup.riSetupPk) {
+        if (!self.domain.riSetup.riSetupPk) {
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
         }
         if (self.domain.lookUpUIElementById) {

@@ -1,4 +1,4 @@
-// LINT_TAG AC268F4207A67E4A6FB7E69E3577C2F3AAD35759FAC7C9FCEA22D200F7A3D3C5
+// LINT_TAG 3B44F3AAC188CB9CBBAFC86F9255F2259C8D42E86FBA0E501670A85E0E797CEE
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -620,10 +620,10 @@ class ChEvaluationController extends ComplaintHandlingController {
         if ( !super.objectIsEmpty( this.chEvaluation ) ) {
             this.chEvaluation.complaintCodeList = this.chData.complaintCodes;
             this.chEvaluation.costWorkTypeList = this.chData.chCostWorkType;
-            if(this.chEvaluation.complaintCodeList) {
+            if (this.chEvaluation.complaintCodeList) {
                 this.chEvaluation.complaintCodeList.sort((a, b) => (a.complaintCode > b.complaintCode) ? 1 : -1);
             }
-            if(this.chEvaluation.costWorkTypeList) {
+            if (this.chEvaluation.costWorkTypeList) {
                 this.chEvaluation.costWorkTypeList.sort((a, b) => (a.costWorkType > b.costWorkType) ? 1 : -1);
             }
         }

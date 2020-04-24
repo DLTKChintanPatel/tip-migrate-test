@@ -1,4 +1,4 @@
-// LINT_TAG 7A8C00DBAF1C72E9AB2E953D9F6A085E765DF054F440D808875A80E031056AFE
+// LINT_TAG E17179B843C94ABF46E1D74FE936AAE7CF801A40F2E8BAFB611F9AD4E0CAE94B
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -164,7 +164,6 @@ class DataSegmentDetailController extends DataSegmentController {
                 (this.segmentRecord.appliesToIP != 'T' || this.segmentRecord.appliesToIP == false) &&
                 (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false)) {
                 sortedSegmentTypeList = angular.copy(this.segmentTypeList);
-                
             } else {
                 sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation' && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled');
             }
