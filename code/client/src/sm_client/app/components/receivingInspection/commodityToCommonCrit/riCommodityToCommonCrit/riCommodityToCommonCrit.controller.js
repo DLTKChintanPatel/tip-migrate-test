@@ -1,10 +1,11 @@
-// LINT_TAG 11C3D75D5BA17E6D04FDD06D4908E15B2D782A26FB93EF31739B80C9107E9D0A
+// LINT_TAG 3C5D347B068C186093DFC7AB8707A32A11BF3D82D4401681C9DF6BA8B02FB159
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+import { openWarehouseFindForm } from '../../../common/warehouseFindForm/warehouseFindForm.controller';
 
 class RiCommodityToCommonCritController extends CommodityToCommonRelation {
     constructor(riCommodityToCommonCritService, dataService, $state, ricommoditytocommonrelationdomain, $stateParams, $q, $scope, $compile, messageDialogBoxService) {
@@ -185,6 +186,26 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
+                } else if (col.dataField === 'warehouse') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.warehouse) {
+                            container.append(`${options.data.warehouse} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
@@ -499,6 +520,24 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
         if (this.riCommodityToCommonCritListGridData.length) {
             this.currentSelectedRecord = this.riCommodityToCommonCritListGridData[0];
             this.changeSelectedRow();
+        }
+    }
+
+    openWarehouseFindFormModal(index) {
+        let dataGrid = getGridInstance(this.riCommodityToCommonCritListGridContainer);
+        this.locationGridKey = dataGrid.getKeyByRowIndex(index);
+        if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {
+            return;
+        }
+        angular.element('#warehouseQuery').modal('show');
+        openWarehouseFindForm(this);
+    }
+
+    warehouseFindFormGridClickOK(rowData) {
+        angular.element('#warehouseQuery').modal('hide');
+        if (rowData) {
+            this.currentSelectedRecord.warehouse = rowData.warehouse;
+            this.relationDataEdited = true;
         }
     }
 }

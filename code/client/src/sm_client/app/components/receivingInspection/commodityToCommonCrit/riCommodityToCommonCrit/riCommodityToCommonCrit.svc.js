@@ -1,70 +1,73 @@
-// LINT_TAG E0F1F83E0016B3EE2D50AEBF56622D9EFBD6D3DF4E550056C63EF7B26F90EAE6
+// LINT_TAG AF85B4991184AFEF8A921B1558135C459B48931CB4C0D9F6E7680068ED1A8BE4
 'use strict';
 import $log from 'hlog';
 
-class RiCommodityToCommonCritService
-{
+class RiCommodityToCommonCritService {
     constructor (dataService) {
         this.dataService = dataService;
     }
 
-    getCommodityToCommonCritListGridColumns(lang){
+    getCommodityToCommonCritListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'critCode',
-                caption: lang.COMMON_CRITERIA_CODE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'critDesc',
-                caption: lang.DESCRIPTION,
-                allowEditing: false
+                "alignment": 'center',
+                "dataField": 'critCode',
+                "caption":   lang.COMMON_CRITERIA_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'critCodeOrder',
-                caption: lang.DISPLAY_ORDER,
-                sortOrder: 'asc',
-                visible: false,
-                allowEditing: false
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false
+                "alignment":    'center',
+                "dataField":    'critDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                allowEditing: false
+                "alignment":    'center',
+                "dataField":    'critCodeOrder',
+                "caption":      lang.DISPLAY_ORDER,
+                "sortOrder":    'asc',
+                "visible":      false,
+                "allowEditing": false
             },
             {
-                alignment: 'center',
-                dataField: 'dateRevised',
-                caption: lang.DATE_REVISED,
-                dataType: 'date',
-                format: 'M/d/yyyy',
-                allowEditing: false
+                "alignment": 'center',
+                "dataField": 'warehouse',
+                "caption":   lang.WAREHOUSE
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY,
-                allowEditing: false
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateRevised',
+                "caption":      lang.DATE_REVISED,
+                "dataType":     'date',
+                "format":       'M/d/yyyy',
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'revisedBy',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false
             }
         ];
         return columns;
-
     }
 
-    saveCommodityToCommonCritData(request){
+    saveCommodityToCommonCritData(request) {
         return this.dataService.riCommodityToCommonCritSaveOrUpdate(request).then(result => result.data);
     }
 
-    getCommodityToCommonCriteriaList(request){
+    getCommodityToCommonCriteriaList(request) {
         return this.dataService.getRiCommodityToCommonCritRelList(request).then(result => result.data);
     }
 
@@ -73,7 +76,6 @@ class RiCommodityToCommonCritService
     }
 }
 
-RiCommodityToCommonCritService.factory.$inject = ['dataService'];
+RiCommodityToCommonCritService.factory.$inject = [ 'dataService' ];
 export default RiCommodityToCommonCritService;
 
-			
