@@ -1,4 +1,4 @@
-// LINT_TAG FAD4DEE4A3418FAB6BCE50BB3C964914B95DB30C2C767432156C975E29B9BFD4
+// LINT_TAG F5DB9FC5AF012477B52DADD6809DBF7BDDAA0414ED9CBADE218F697323F5AE51
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6746,6 +6746,10 @@ class DataService {
 
     saveRiResult(params) {
         return this.doPut('ri/saveRiResult', params);
+    }
+
+    riRecordsinRange(params) {
+        return this.doPut('ri/queryRecordsInRange', params);
     }
 
     getRiMaster(params) {
