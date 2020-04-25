@@ -1,4 +1,4 @@
-// LINT_TAG 66BF24CD293A230ED134215EC3AFCD79CF77CB8D725FC46C5F80B6F6B1F0F0B7
+// LINT_TAG D70EEB7FDB5A43315F8B8BFBBD58EB2BC22190D771D454693F20434D8D993825
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -55,8 +55,8 @@ public class AcItemMasterUiConfig extends DomainBase {
     private String validateQuerySoftwareTypeNa;
     private String validateQuerySoftwareTypeCsc;
     private String validateQuerySoftwareTypeCsci;
-    private String validateQueryActiveDeactive;
-    private String validateQueryDateModifiedTo;
+    private String validateQueryWhoModified;
+    private String validateQueryDateModifiedFromTo;
     private String validateQueryItemMake;
     private String validateQueryItemBuy;
     private String validateQueryItemCfeGfe;
@@ -615,20 +615,20 @@ public class AcItemMasterUiConfig extends DomainBase {
         this.validateQuerySoftwareTypeCsci = validateQuerySoftwareTypeCsci;
     }
 
-    public String getValidateQueryActiveDeactive() {
-        return validateQueryActiveDeactive;
+    public String getValidateQueryWhoModified() {
+        return validateQueryWhoModified;
     }
 
-    public void setValidateQueryActiveDeactive(String validateQueryActiveDeactive) {
-        this.validateQueryActiveDeactive = validateQueryActiveDeactive;
+    public void setValidateQueryWhoModified(String validateQueryWhoModified) {
+        this.validateQueryWhoModified = validateQueryWhoModified;
     }
 
-    public String getValidateQueryDateModifiedTo() {
-        return validateQueryDateModifiedTo;
+    public String getValidateQueryDateModifiedFromTo() {
+        return validateQueryDateModifiedFromTo;
     }
 
-    public void setValidateQueryDateModifiedTo(String validateQueryDateModifiedTo) {
-        this.validateQueryDateModifiedTo = validateQueryDateModifiedTo;
+    public void setValidateQueryDateModifiedFromTo(String validateQueryDateModifiedFromTo) {
+        this.validateQueryDateModifiedFromTo = validateQueryDateModifiedFromTo;
     }
 
     public String getValidateQueryItemMake() {

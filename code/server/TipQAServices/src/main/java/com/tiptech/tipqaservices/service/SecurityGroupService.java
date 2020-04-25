@@ -1,4 +1,4 @@
-// LINT_TAG CECA72DF20A7A0675E84DF3598076AEF1841B784DB21CF1950701F4AC71D5D06
+// LINT_TAG 7E9A8B958F6492707B229953548EA2044EAED69E9B707BFB73D5D15C6C725FBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -178,7 +178,7 @@ public class SecurityGroupService {
         AcItemMasterUiConfig uiConfig = req.getItemMasterUiConfig();
         AcItemMasterUiConfig oldUiConfig = securityDao.getItemMasterUiConfig(session, uiConfig.getSecurityGroup());
         if(!isNull(oldUiConfig)) {
-            if(uiConfig.getUiConfigRev() < oldUiConfig.getUiConfigRev()) {
+            if(uiConfig.getUiConfigRev() <= oldUiConfig.getUiConfigRev()) {
                 uiConfig.setUiConfigRev(oldUiConfig.getUiConfigRev() + 1);
             }
         } else {

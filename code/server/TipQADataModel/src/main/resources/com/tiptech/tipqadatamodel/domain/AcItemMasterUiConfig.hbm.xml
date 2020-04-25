@@ -145,11 +145,11 @@
         <property name="validateQuerySoftwareTypeCsci" type="string">
             <column name="V_Q_SOFTWARE_TYPE_CSCI" length="1" not-null="true"/>
         </property>
-        <property name="validateQueryActiveDeactive" type="string">
-            <column name="V_Q_ACTIVE_DEACTIVE" length="1" not-null="true"/>
+        <property name="validateQueryWhoModified" type="string">
+            <column name="V_Q_WHO_MODIFIED" length="1" not-null="true"/>
         </property>
-        <property name="validateQueryDateModifiedTo" type="string">
-            <column name="V_Q_DATE_MODIFIED_TO" length="1" not-null="true"/>
+        <property name="validateQueryDateModifiedFromTo" type="string">
+            <column name="V_Q_DATE_MODIFIED_FROM_TO" length="1" not-null="true"/>
         </property>
         <property name="validateQueryItemMake" type="string">
             <column name="V_Q_ITEM_MAKE" length="1" not-null="true"/>
