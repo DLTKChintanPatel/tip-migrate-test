@@ -1,4 +1,4 @@
-// LINT_TAG E33F31A579AD535720CBE2BFE4BAE9AFA440A45371F6E3EC37EE1E43F44B070E
+// LINT_TAG FFB7210DE35D73667CD46C8D843556C465121778371173B2629AE7E12D0BAE36
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -196,6 +196,7 @@ class LoginIdController extends ComponentController {
             "receiveSprEmailValue": false,
             "receiveTmEmailValue":  false,
             "receiveGtEmailValue":  false,
+            "primarySecGroup":      null,
             "rStatus":              "A"
         };
 
@@ -268,6 +269,7 @@ class LoginIdController extends ComponentController {
         let currentBusinessUnitToSave = null;
         if (this.domain.loginIdDataModified) {
             this.domain.currentSelectedLoginIdDetail.chgPwNextLogin = this.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue == true ? 'T' : 'F';
+
             this.domain.currentSelectedLoginIdDetail.receiveAmEmail = this.domain.currentSelectedLoginIdDetail.receiveAmEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveCaEmail = this.domain.currentSelectedLoginIdDetail.receiveCaEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveChEmail = this.domain.currentSelectedLoginIdDetail.receiveChEmailValue == true ? 'T' : 'F';

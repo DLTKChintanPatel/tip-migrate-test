@@ -1,4 +1,4 @@
-// LINT_TAG F5DB9FC5AF012477B52DADD6809DBF7BDDAA0414ED9CBADE218F697323F5AE51
+// LINT_TAG 7DBF4E9540D0D43B29B3D3B3A95A543749F6B5F4599B5AC881FDB4573A8BA31E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8687,6 +8687,14 @@ class DataService {
 
     getLoggedInUsersHist(params) {
         return this.doPut('getLoggedInUsersHist', params);
+    }
+    
+    getItemMasterUiConfig(params) {
+        return this.doPut('securityGroup/getItemMasterUiConfig', params);
+    }
+
+    updateItemMasterUiConfig(params) {
+        return this.doPut('securityGroup/updateItemMasterUiConfig', params);
     }
 
     static factory($q, $http, restService) {

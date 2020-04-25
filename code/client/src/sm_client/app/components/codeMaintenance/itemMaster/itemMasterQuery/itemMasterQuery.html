@@ -1,542 +1,100 @@
 <div id="itemMasterQuery" class="white-bk" style="padding:20px">
-    <div class="row margin-btn-rows">
-        <div class="col-sm-12 col-md-12">
-            <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.itemmasterdomain.queryObj.activeDeactive" ><label>{{vm.vari[0].ACTIVATE}}</label></div>
-                <button class="btn btn-md  btn-default" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
-                <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
-            </div>
-        </div>
-    </div>
-    <div class="row margin-btn-rows">
-        <div class="col-md-9 col-sm-12">
-            <div class="row margin-btn-rows">
-                <div class="col-md-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}} </label> <span> <input type="text" maxlength="50" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partNumber" capitalize="true" name="none" autocomplete="off"/></span>
-                </div>  
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-3">
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}} </label> <span><input type="text" maxlength="10" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partRevision" capitalize="true" name="none" autocomplete="off"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12">
-                            <label ng-mouseenter="vm.openHelpInfo('On_Hold_chkbx', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="partIsOnHold" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.itemmasterdomain.queryObj.partIsOnHold" ></div> {{vm.vari[0].ON_HOLD}} </label>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Buyer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUYER}} </label> <span><input type="text" maxlength="12" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partBuyer" capitalize="true" name="none" autocomplete="off"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Planner', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PLANNER}} </label> <span><input type="text" maxlength="12" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partPlanner" capitalize="true" name="none" autocomplete="off"></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-6 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION }} </label> <textarea class="form-control" maxlength="240" cols="3" rows="5" ng-model="vm.itemmasterdomain.queryObj.partDesc"></textarea>
-                </div>
-                <div class="col-md-6 col-sm-12">
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12 has-feedback">
-                            <label ng-mouseenter="vm.openHelpInfo('Product_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRODUCT_GROUP }} </label> <span><input type="text" maxlength="16" class="form-control" ng-model="vm.itemmasterdomain.queryObj.prodGroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProdGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12 has-feedback">
-                            <label ng-mouseenter="vm.openHelpInfo('Product_Sub_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRODUCT_SUB_GROUP }} </label> <span><input type="text" maxlength="10" class="form-control" ng-model="vm.itemmasterdomain.queryObj.productSubgroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Drawing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DRAWING_NUMBER }} </label> <span><input type="text" maxlength="30" class="form-control" ng-model="vm.itemmasterdomain.queryObj.drawingNumber" capitalize="true" name="none" autocomplete="off"></span>
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Moisture_Sensitivity_Lvl', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL }} </label> 
-                            <span>
-                                <select class="form-control" ng-model="vm.itemmasterdomain.queryObj.mslLevel">
-                                    <option ng-repeat="select in vm.mslLevelArray" value="{{select}}">{{select}}</option>
-                                </select> 
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-6 col-sm-12">
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Part_Criticality', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_CRITICALITY_CODE }} </label> <span><input type="text" maxlength="15" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.partCriticalityCode" capitalize="true" name="none" autocomplete="off"></span>
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12 has-feedback">
-                            <label ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE }} </label> <span><input type="text" maxlength="81" class="form-control" ng-model="vm.itemmasterdomain.queryObj.commRefNum" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCommodityCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Receiving_Opportunity_Count', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVING_OPPORUNITY_COUNT }} </label> <span><input type="number" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.recevingOpportunityCount"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 col-sm-12">
-                    <div class="margin-betn-divs">
-                        <span style="padding:0 !important">{{vm.vari[0].SHELF_LIFE}}</span>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-12 col-md-12">
-                                <label ng-mouseenter="vm.openHelpInfo('Time_Controlled_Item', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> <div id="timeControlledItem" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.timeControlledItem"></div> {{vm.vari[0].TIME_CONTROLLED_ITEM}} </label>
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-10">
-                                <label ng-mouseenter="vm.openHelpInfo('Life_Cycle_Duration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LIFE_CYCLE_DURATION }} </label>
-                                <input type="number" class="form-control" ng-model="vm.itemmasterdomain.queryObj.lifeCycleDuration">
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-12">
-                                <label style="padding-right:10px;" ng-mouseenter="vm.openHelpInfo('Shelf_Life_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHELF_LIFE_DAYS}} </label>
-                                <input type="number" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.shelfLife">
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-12">
-                                <label style="padding-right:10px;" ng-mouseenter="vm.openHelpInfo('Shelf_Life_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHELF_LIFE_DAYS_WIP}} </label>
-                                <input type="number" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.shelfLifeWip">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 col-sm-12">
-                    <div class="margin-betn-divs">
-                        <span style="padding:0 !important">{{vm.vari[0].TEMPERATURE_CONTROL}}</span>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-12 col-md-12">
-                                <label> 
-                                    <div id="temperatureControlledItem" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.temperatureControlledItem"></div>
-                                     {{vm.vari[0].TEMPERATURE_CONTROLLED_ITEM}} 
-                                </label>
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-12">
-                                <label>{{vm.vari[0].ROOM_LIFE_MINUTES }} </label>
-                                <input type="number" class="form-control" ng-model="vm.itemmasterdomain.queryObj.roomLifeMinutes">
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-12">
-                                <label>{{vm.vari[0].COOLER_LIFE_MINUTES }} </label>
-                                <input type="number" class="form-control" ng-model="vm.itemmasterdomain.queryObj.coolerLifeMinutes">
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-12">
-                                <label>{{vm.vari[0].REQUALIFICATION_LIMIT }} </label>
-                                <input type="number" class="form-control" ng-model="vm.itemmasterdomain.queryObj.requalificationLimit">
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-12">
-                                <div class="margin-betn-divs">
-                                    <label>{{vm.vari[0].CURE_TYPE}}</label>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" ng-model="vm.itemmasterdomain.queryObj.cureType" value="N"/>
-                                            <label>{{vm.vari[0].N_A}}</label>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" ng-model="vm.itemmasterdomain.queryObj.cureType" value="S"/>
-                                            <label>{{vm.vari[0].SINGLE_CURE}}</label>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" ng-model="vm.itemmasterdomain.queryObj.cureType" value="M"/>
-                                            <label>{{vm.vari[0].MULTIPLE_CURE}}</label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <div id="ItemMasterQueryParentId" class="white-bk">
+        <div class="row margin-btn-rows">
+            <div class="col-sm-12 col-md-12">
+                <div class="pull-right">
+                    <div dx-check-box="{ value: true, bindingOptions: { disabled: 'vm.isFromUIConfig' } }" ng-model="vm.itemmasterdomain.queryObj.activeDeactive"><label>{{vm.vari[0].ACTIVATE}}</label></div>
+                    <button class="btn btn-md  btn-default" ng-disabled="vm.isFromUIConfig" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
+                    <button class="btn btn-md  btn-primary" ng-disabled="vm.isFromUIConfig" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
                 </div>
             </div>
         </div>
-        <div class="col-md-3 col-sm-12">
-            <div class="margin-betn-divs">
-                <span style="padding:0 !important">{{vm.vari[0].REVISION}}</span>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-10">
-                        <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY }} </label> <span><input type="text" maxlength="8" class="form-control" ng-model="vm.itemmasterdomain.queryObj.whoModified" name="none" autocomplete="off"></span>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-12">
-                        <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_REVISED}}</legend>
-                            <div class="row">
-                                <!-- <div class="col-md-12">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE}}">{{vm.vari[0].DATE}}</label>
-                                    <input id="date-created" type="text" class="form-control" name="date-created" autocomplete="off">
-                                </div> -->
-                                <div class="col-md-12">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                    <input type="date" class="form-control" ng-model="vm.itemmasterdomain.queryObj.dateModifiedFrom">
-                                </div>
-                                <div class="col-md-12">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                    <input type="date" class="form-control" ng-model="vm.itemmasterdomain.queryObj.dateModifiedTo">
-                                </div>
-                            </div>
-                        </fieldset>
-                    </div>
-                </div>
-            </div>
-            <div class="margin-betn-divs">
-                <span style="padding:0 !important">{{vm.vari[0].TRACE_BY}}</span>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-6 col-sm-6">
-                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="traceBySerialNumber" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.itemmasterdomain.queryObj.traceBySerialNumber"></div> {{vm.vari[0].SERIAL_NUMBER}}</label>
-                    </div>
-                    <div class="col-md-6 col-sm-6">
-                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="traceByHeatCode" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.itemmasterdomain.queryObj.traceByHeatCode"></div> {{vm.vari[0].HEAT_CODE}}</label>
-                    </div>
-                    <div class="col-md-6 col-sm-6">
-                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="traceByLotCode" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.itemmasterdomain.queryObj.traceByLotCode"></div> {{vm.vari[0].LOT_CODE}}</label>
-                    </div>
-                    <div class="col-md-6 col-sm-6">
-                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="traceByTraceCode" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByTraceCode"></div> {{vm.vari[0].TRACE_CODE}}</label>
-                    </div>
-                    <div class="col-md-6 col-sm-6">
-                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="traceByDateCode" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByDateCode"></div> {{vm.vari[0].DATE_CODE}}</label>
-                    </div>
-                    <div class="col-md-6 col-sm-6">
-                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="traceByWorkOrder" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByWorkOrder"></div> {{vm.vari[0].WORK_ORDER}}</label>
-                    </div>
-                    <div class="col-md-6 col-sm-6">
-                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="traceByReceiverNumber" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByReceiverNumber"></div> {{vm.vari[0].RECEIVER_NUMBER}}</label>
-                    </div>
-                    <div class="col-md-6 col-sm-6">
-                        <label ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="traceByUid" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByUid"></div> {{vm.vari[0].UID}}</label>
-                    </div>
-                    <div class="col-md-6 col-sm-6">
-                        <label ng-mouseenter="vm.openHelpInfo('Shelf_Life_Time_Sensitive', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="traceByShelfLife" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByShelfLife"></div> {{vm.vari[0].SHELF_LIFE}}</label>
-                    </div>
-                    <div class="col-md-12 col-sm-12">
-                        <label><div id="traceByInventoryItemNumber" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByInventoryItemNumber"></div> {{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+        <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer"
+            elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        
 
-    <div class="row">
-        <div class="col-md-7 col-sm-12">
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('End_Use_Part_Model_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].END_USE_PART_NUMBER}} </label><span><input type="text" maxlength="50" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.modelNumber" name="none" autocomplete="off"></span>
+        <div class="row">
+            <div class="col-md-4" ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView" ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
+                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                        ng-if="element.isVisible" ng-repeat="element in vm.generalView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
                 </div>
             </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-6 col-sm-12">
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Item_Class_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ITEM_CLASS_CODE}} </label><span><input type="text" maxlength="6" class="form-control" ng-model="vm.itemmasterdomain.queryObj.classCode" name="none" autocomplete="off"></span>
-                        </div>
+            <div class="col-md-4" ng-if="vm.isFromUIConfig || (vm.revisionView && vm.revisionView.length > 0) || (vm.durationView && vm.durationView.length > 0) || (vm.traceView && vm.traceView.length > 0) || (vm.extraView && vm.extraView.length > 0) || (vm.exportView && vm.exportView.length > 0) || (vm.snControlView && vm.snControlView.length > 0)" >
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRevisionView" ng-model="vm.revisionView" ng-if="vm.isFromUIConfig || (vm.revisionView && vm.revisionView.length > 0)">
+                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                        ng-if="element.isVisible" ng-repeat="element in vm.revisionView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Inventory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INVENTORY_CODE}} </label><span><input type="text" maxlength="30" class="form-control" ng-model="vm.itemmasterdomain.queryObj.invCode" name="none" autocomplete="off"></span>
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12 has-feedback">
-                            <label ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_GROUP}} </label><span><input type="text" maxlength="40" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partGroup" name="none" autocomplete="off"><span ng-click="vm.openPartGroupForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12 has-feedback">
-                            <label ng-mouseenter="vm.openHelpInfo('Factory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FACTORY_CODE}} </label><span><input type="text" maxlength="10" class="form-control" ng-model="vm.itemmasterdomain.queryObj.factoryCode" name="none" autocomplete="off"><span ng-click="vm.openFactoryForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
-                        </div>
-                    </div>
+                    <div style="clear: both;"></div>
                 </div>
-                <div class="col-md-6 col-sm-12">
-                    <div class="margin-betn-divs">
-                        <span style="padding:0 !important">{{vm.vari[0].RI_PLANNING}}</span>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-6 col-sm-6">
-                                <label ng-mouseenter="vm.openHelpInfo('RI_Planning_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="itemMake" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemMake"></div> {{vm.vari[0].MAKE}}</label>
-                            </div>
-                            <div class="col-md-6 col-sm-6">
-                                <label ng-mouseenter="vm.openHelpInfo('RI_Planning_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="itemBuy" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemBuy"></div> {{vm.vari[0].BUY}}</label>
-                            </div>
-                            <div class="col-md-12 col-sm-12">
-                                <label ng-mouseenter="vm.openHelpInfo('RI_Planning_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="itemCfeGfe" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemCfeGfe"></div> {{vm.vari[0].CFE_GFE}}</label>
-                            </div>
-                            <div class="col-md-12 col-sm-12">
-                                <label ng-mouseenter="vm.openHelpInfo('RI_Planning_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="inspRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.inspRequired"></div> {{vm.vari[0].INSPECTION_REQUIRED}}</label>
-                            </div>
-                            <div class="col-md-12 col-sm-12">
-                                <label ng-mouseenter="vm.openHelpInfo('RI_Planning_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="riPlanningRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.riPlanningRequired"></div> {{vm.vari[0].RI_PLANNING_REQUIRED}}</label>
-                            </div>
-                        </div>
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsDurationView" ng-model="vm.durationView" ng-if="vm.isFromUIConfig || (vm.durationView && vm.durationView.length > 0)">
+                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                        ng-if="element.isVisible" ng-repeat="element in vm.durationView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
+                    <div style="clear: both;"></div>
+                </div>
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsTraceView" ng-model="vm.traceView" ng-if="vm.isFromUIConfig || (vm.traceView && vm.traceView.length > 0)">
+                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                        ng-if="element.isVisible" ng-repeat="element in vm.traceView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsExtraView" ng-model="vm.extraView" ng-if="vm.isFromUIConfig || (vm.extraView && vm.extraView.length > 0)">
+                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                        ng-if="element.isVisible" ng-repeat="element in vm.extraView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsExportView" ng-model="vm.exportView" ng-if="vm.isFromUIConfig || (vm.exportView && vm.exportView.length > 0)">
+                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                        ng-if="element.isVisible" ng-repeat="element in vm.exportView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsSnControlView" ng-model="vm.snControlView" ng-if="vm.isFromUIConfig || (vm.snControlView && vm.snControlView.length > 0)">
+                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                        ng-if="element.isVisible" ng-repeat="element in vm.snControlView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
                 </div>
             </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-4 col-sm-6">
-                    <label ng-mouseenter="vm.openHelpInfo('Applies_to_FRACAS', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="appliesToFracas" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.appliesToFracas"></div> {{vm.vari[0].APPLIES_TO_FRACAS}}</label>
+            <div class="col-md-4" ng-if="vm.isFromUIConfig || (vm.riPlanningView && vm.riPlanningView.length > 0) || (vm.softwareTypeView && vm.softwareTypeView.length > 0) || (vm.itemTypeVieww && vm.itemTypeVieww.length > 0) || (vm.prvntWoCloseView && vm.prvntWoCloseView.length > 0)">
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRiPlanningView" ng-model="vm.riPlanningView" ng-if="vm.isFromUIConfig || (vm.riPlanningView && vm.riPlanningView.length > 0)">
+                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                        ng-if="element.isVisible" ng-repeat="element in vm.riPlanningView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
                 </div>
-                <div class="col-md-4 col-sm-6">
-                    <label ng-mouseenter="vm.openHelpInfo('Configuration_Record', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="configurationRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.configurationRequired"></div> {{vm.vari[0].CONFIGURATION_RECORD_REQUIRED}}</label>
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsSoftwareTypeView" ng-model="vm.softwareTypeView" ng-if="vm.isFromUIConfig || (vm.softwareTypeView && vm.softwareTypeView.length > 0)">
+                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                        ng-if="element.isVisible" ng-repeat="element in vm.softwareTypeView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
                 </div>
-                <div class="col-md-4 col-sm-6">
-                    <label ng-mouseenter="vm.openHelpInfo('Line_Replaceable_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="lineReplaceableUnit" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.lineReplaceableUnit"></div> {{vm.vari[0].LINE_REPLACEABLE_UNIT}}</label>
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsItemTypeView" ng-model="vm.itemTypeView" ng-if="vm.isFromUIConfig || (vm.itemTypeView && vm.itemTypeView.length > 0)">
+                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                        ng-if="element.isVisible" ng-repeat="element in vm.itemTypeView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
                 </div>
-                <div class="col-md-4 col-sm-6">
-                    <label>
-                        <div id="suppressMatAllocToHost" 
-                            dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  
-                            ng-model="vm.itemmasterdomain.queryObj.suppressMatAllocToHost">
-                        </div>
-                        {{vm.vari[0].SUPPRESS_MATERIAL_ALLOCATION_TO_HOST}}
-                    </label>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                    <label ng-mouseenter="vm.openHelpInfo('Hazmat_Controlled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="hazmatControlled" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.hazmatControlled"></div> {{vm.vari[0].HAZMAT_CONTROLLED}}</label>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                    <label ng-mouseenter="vm.openHelpInfo('MSDS_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MSDS_NUMBER}} </label><span><input type="text" maxlength="10" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.msdsNumber" capitalize="true" name="none" autocomplete="off"></span>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                    <label ng-mouseenter="vm.openHelpInfo('COTS_Item', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="cotsItem" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.cotsItem"></div> {{vm.vari[0].COTS_ITEM}}</label>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-4 col-sm-6">
-                    <label ng-mouseenter="vm.openHelpInfo('Software_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="softwareRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.softwareRequired"></div> {{vm.vari[0].SOFTWARE_REQUIRED}}</label>
-                </div>
-                <div class="col-md-6 col-sm-6">
-                    <div class="margin-betn-divs">
-                        <span style="padding:0 !important">{{vm.vari[0].SOFTWARE_TYPE}}</span>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Software_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="softwareTypeNa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.softwareTypeNa"></div> {{vm.vari[0].N_A}}</label>
-                            </div>
-                            <div class="col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Software_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="softwareTypeCsc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.softwareTypeCsc"></div> {{vm.vari[0].CSC}}</label>
-                            </div>
-                            <div class="col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Software_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="softwareTypeCsci" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.softwareTypeCsci"></div> {{vm.vari[0].CSCI}}</label>
-                            </div>
-                        </div>
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPrvntWoCloseView" ng-model="vm.prvntWoCloseView" ng-if="vm.isFromUIConfig || (vm.prvntWoCloseView && vm.prvntWoCloseView.length > 0)">
+                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                        ng-if="element.isVisible" ng-repeat="element in vm.prvntWoCloseView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 col-sm-12 has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE}} </label><span><input type="text" maxlength="32" class="form-control" ng-model="vm.itemmasterdomain.queryObj.routeCodeSn" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openRouteFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Supplier_Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER_PART_NUMBER}} </label><span><input type="text" maxlength="50" class="form-control" ng-model="vm.itemmasterdomain.queryObj.supplierPartNumber" capitalize="true" name="none" autocomplete="off"></span>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 col-sm-12">
-                    <label>{{vm.vari[0].MANUFACTURING_PART_NUMBER}} </label><span><input type="text" maxlength="50" class="form-control" ng-model="vm.itemmasterdomain.queryObj.mfgPartNumber" capitalize="true" name="none" autocomplete="off"></span>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('N_Stock_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NATIONAL_STOCK_NUMBER}} </label><span><input type="text" maxlength="15" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.nationalStockNumber" capitalize="true" name="none" autocomplete="off"></span>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-5 col-sm-12">
-            <div class="margin-betn-divs">
-                <span style="padding:0 !important">{{vm.vari[0].PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF }}</span>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-12 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Prevent_Associated_WO_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="prvntWoCloseOpenIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseOpenIp"></div> {{vm.vari[0].OPEN_IP_TRANSACTION_EXIST}}</label>
-                    </div>
-                    <div class="col-md-12 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Prevent_Associated_WO_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="prvntWoCloseOpenNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseOpenNc"></div> {{vm.vari[0].OPEN_NCS_EXIST}}</label>
-                    </div>
-                    <div class="col-md-12 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Prevent_Associated_WO_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="prvntWoCloseMissingConfig" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseMissingConfig"></div> {{vm.vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST}}</label>
-                    </div>
-                    <div class="col-md-12 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Prevent_Associated_WO_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="prvntWoCloseIncompConfig" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseIncompConfig"></div> {{vm.vari[0].INCOMPLETE_CONFIGURATIONS_EXIST}}</label>
-                    </div>
-                    <div class="col-md-12 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Prevent_Associated_WO_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="prvntWoCloseDeviceConfig" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseDeviceConfig"></div> {{vm.vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED}}</label>
-                    </div>
-                    <div class="col-md-12 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Prevent_Associated_WO_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="prvntWoCloseRoutedQty" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseRoutedQty"></div> {{vm.vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE}}</label>
-                    </div>
-                </div>
-            </div>
-            <div class="margin-betn-divs">
-                <span style="padding:0 !important">{{vm.vari[0].ITEM_TYPE }}</span>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-3 col-sm-3">
-                        <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="itemTypeEng" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemTypeEng"></div> {{vm.vari[0].ENGINEERING}}</label>
-                    </div>
-                    <div class="col-md-3 col-sm-3">
-                        <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="itemTypeManf" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemTypeManf"></div> {{vm.vari[0].MANUFACTURING}}</label>
-                    </div>
-                    <div class="col-md-3 col-sm-3">
-                        <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="itemTypePhantom" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemTypePhantom"></div> {{vm.vari[0].PHANTOM}}</label>
-                    </div>
-                    <div class="col-md-3 col-sm-3">
-                        <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="itemTypeRepair" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemTypeRepair"></div> {{vm.vari[0].REPAIR}}</label>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row margin-btn-rows">
-        <div class="col-md-6 col-sm-12">
-            <div class="margin-betn-divs">
-                <span style="padding:0 !important">{{vm.vari[0].EXPORT_CONTROL }}</span>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-6 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Proprietary_Export_Restricted', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="proprietary" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.proprietary"></div> {{vm.vari[0].PROPRITERY_EXPORT_RESTRICTED}}</label>
-                    </div>
-                    <div class="col-md-6 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Tariff_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TARIFF_CODE}} </label><span><input type="text" maxlength="20" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.tariffCode" name="none" autocomplete="off"></span>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-6 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Country', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTRY_CODE}} </label><span><input type="text" maxlength="3" class="form-control" ng-model="vm.itemmasterdomain.queryObj.countryCode" capitalize="true" name="none" autocomplete="off"></span>
-                    </div>
-                    <div class="col-md-6 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Design_Authority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESIGN_AUTHORITY}} </label><span><input type="text" maxlength="10" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.designAuthority" capitalize="true" name="none" autocomplete="off"></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-sm-12">
-            <div class="margin-betn-divs">
-                <div class="row margin-btn-rows">
-                    <div class="col-md-6 col-sm-12">
-                        <label>{{vm.vari[0].END_USE_PART_MODEL_NUMBER_LOGIN_ID}} </label><span><input type="text" maxlength="8" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.endUsePartModelNumberLoginId" name="none" autocomplete="off"></span>
-                    </div>
-                    <div class="col-md-6 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Email_Recipient', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="emailReceipt" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.emailReceipt"></div> {{vm.vari[0].EMAIL_RECEIPIENT}}</label>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row margin-btn-rows">
-        <div class="col-md-6 col-sm-12">
-            <div class="margin-betn-divs">
-                <span style="padding:0 !important">{{vm.vari[0].SERIAL_NUMBER_CONTROL }}</span>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-2 col-md-8">
-                        <div class="margin-betn-divs">
-                            <span style="padding:0 !important">{{vm.vari[0].AUTO_GENERATE_SERIAL_NUMBERS }}</span>
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <label ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="autoGenSnOff" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.autoGenSnOff"></div> {{vm.vari[0].OFF}}</label>
-                                </div>
-                                <div class="col-md-4">
-                                    <label ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="autoGenSnScreen" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.autoGenSnScreen"></div> {{vm.vari[0].FROM_SCREEN}}</label>
-                                </div>
-                                <div class="col-md-4">
-                                    <label ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="autoGenSnInterface" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.autoGenSnInterface"></div> {{vm.vari[0].FROM_INTERFACE}}</label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-12 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Starting_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STARTING_SERIAL_NUMBER}} </label> <span> <input type="text" maxlength="40" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.startingSerialNumber" capitalize="true" name="none" autocomplete="off"></span>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-12 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Last_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_SERIAL_NUMBER_USED}} </label><span> <input type="text" maxlength="40" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.lastSerialNumberUsed" capitalize="true" name="none" autocomplete="off"></span>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-12 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Ending_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENDING_SERIAL_NUMBER}} </label><span> <input type="text" maxlength="40" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.endingSerialNumber" capitalize="true" name="none" autocomplete="off"></span>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-1 col-md-10">
-                        <div class="margin-betn-divs">
-                            <span style="padding:0 !important">{{vm.vari[0].SERIAL_NUMBER_UNIQUENESS_CONTROL }}</span>
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <label ng-mouseenter="vm.openHelpInfo('Serial_Number_Unqns', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="serialNumUniqnessPn" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.serialNumUniqnessPn"></div> {{vm.vari[0].PART_SERIAL_NUMBER}}</label>
-                                </div>
-                                <div class="col-md-4">
-                                    <label ng-mouseenter="vm.openHelpInfo('Serial_Number_Unqns', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="serialNumUniqnessSn" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.serialNumUniqnessSn"></div> {{vm.vari[0].SERIAL_NUMBER_UNIQUE}}</label>
-                                </div>
-                                <div class="col-md-4">
-                                    <label ng-mouseenter="vm.openHelpInfo('Serial_Number_Unqns', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="serialNumUniqnessFamily" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.serialNumUniqnessFamily"></div> {{vm.vari[0].FROM_PART_FAMILY}}</label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-12 col-sm-12 has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Part_Family', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_FAMILY}} </label><span> <input type="text" class="form-control" maxlength="50" ng-model="vm.itemmasterdomain.queryObj.partFamily" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-12 col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('SN_Pattern_Format', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_PATTERN_FORMAT}} </label><span> <input type="text" maxlength="40" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.patternNumber" name="none" autocomplete="off"></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-sm-12">
-            <div class="margin-betn-divs">
-                <span style="padding:0 !important">{{vm.vari[0].SERIAL_NUMBER_MANAGEMENT_PERIPHERAL}}</span>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Prompt_for_Customer_SN_during', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="promptCustSnInfo" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.promptCustSnInfo"></div> {{vm.vari[0].PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT}}</label>
-                    </div>
-                    <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Qty_GreaterThan_1', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="allowQtyGreaterThanOne" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.allowQtyGreaterThanOne"></div> {{vm.vari[0].ALLOW_QUANTITIES_GREATER_THAN_ONE}}</label>
-                    </div>
-                    <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Manage_By_Asset_Num', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="manageByAssetNumber" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.manageByAssetNumber"></div> {{vm.vari[0].MANAGE_BY_ASSET_NUMBER}}</label>
-                    </div>
-                    <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Externally_Managed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="externallyManaged" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.externallyManaged"></div> {{vm.vari[0].EXTERNALLY_MANAGED}}</label>
-                    </div>
-                    <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Special_Character_in_a_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><div id="allowSnSpecialChars" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.allowSnSpecialChars"></div> {{vm.vari[0].ALLOW_SPECIAL_CHARACTER_SC_TO_BE_EMBEDDED_IN_A_SERIAL_NUMBER}}</label>
-                    </div>
+                    <div style="clear: both;"></div>
                 </div>
             </div>
         </div>
