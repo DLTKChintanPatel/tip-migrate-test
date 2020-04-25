@@ -640,8 +640,12 @@ public class CriteriaDAO extends BaseDAO{
         Criteria cr = session.createCriteria(RiCommToCritExt.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("riCommToCritPk", riCommToCritPk));
-        RiCommToCritExt crit = (RiCommToCritExt) cr.uniqueResult();
-        return crit;
+
+        List<RiCommToCritExt> crit = (List<RiCommToCritExt>)cr.list();
+        if(crit.isEmpty()) {
+            return null;
+        }
+        return crit.get(0);
     }
     
     public RiPgrpToCritExt getRiPgrpToCritExt (List<String> businessUnits, long riPgrpToCritPk){
