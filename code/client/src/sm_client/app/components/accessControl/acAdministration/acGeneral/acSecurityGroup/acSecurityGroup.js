@@ -1,4 +1,4 @@
-// LINT_TAG 24407EEEEBB4B1AF36DCE747C59902930919AA81E8876E396E8B6B625FB87099
+// LINT_TAG FC89C739E28127D83EB15926857622D61CEE88DDA238B24D83E77EA2A883382E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,17 +21,18 @@ import acSecurityGroupSprTypeRel from './acSecurityGroupSprTypeRel/acSecurityGro
 import acSecurityGroupDispCdRel from './acSecurityGroupDispCdRel/acSecurityGroupDispCdRel';
 import acSecurityGroupNcTypeRel from './acSecurityGroupNcTypeRel/acSecurityGroupNcTypeRel';
 import acSecurityGroupGtTypeRel from './acSecurityGroupGtTypeRel/acSecurityGroupGtTypeRel';
+import itemMasterUiConfig from './itemMasterUiConfig/itemMasterUiConfig';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
     'ui.router',
-    'ui.bootstrap',  
-    acSecurityGroupQuery.name , 
-    acSecurityGroupSecurityView.name, 
-    acSecurityGroupList.name, 
-    acSecurityGroupApprovalRel.name, 
+    'ui.bootstrap',
+    acSecurityGroupQuery.name,
+    acSecurityGroupSecurityView.name,
+    acSecurityGroupList.name,
+    acSecurityGroupApprovalRel.name,
     acSecurityGroupNcTypeRel.name,
-    acSecurityGroupLoginId.name,  
+    acSecurityGroupLoginId.name,
     acSecurityGroupCaTypeRel.name,
     acSecurityGroupAmTypeRel.name,
     acSecurityGroupDmTypeRel.name,
@@ -39,6 +40,7 @@ let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
     acSecurityGroupSprTypeRel.name,
     acSecurityGroupDispCdRel.name,
     acSecurityGroupGtTypeRel.name,
+    itemMasterUiConfig.name,
     messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
@@ -48,8 +50,8 @@ let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
             .state( 'app.accesscontrol.acsecuritygroup', {
                 "abstract": true,
                 "url":      '/acsecuritygroup',
-                params: {
-                    accessType: null,
+                "params":   {
+                    "accessType": null,
                 },
                 "template": '<acsecuritygroup></acsecuritygroup>'
             } );

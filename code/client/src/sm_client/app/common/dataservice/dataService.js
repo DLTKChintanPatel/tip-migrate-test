@@ -1,4 +1,4 @@
-// LINT_TAG FAD4DEE4A3418FAB6BCE50BB3C964914B95DB30C2C767432156C975E29B9BFD4
+// LINT_TAG 7DBF4E9540D0D43B29B3D3B3A95A543749F6B5F4599B5AC881FDB4573A8BA31E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6748,6 +6748,10 @@ class DataService {
         return this.doPut('ri/saveRiResult', params);
     }
 
+    riRecordsinRange(params) {
+        return this.doPut('ri/queryRecordsInRange', params);
+    }
+
     getRiMaster(params) {
         return this.doPut('ri/getRiMaster', params);
     }
@@ -8683,6 +8687,14 @@ class DataService {
 
     getLoggedInUsersHist(params) {
         return this.doPut('getLoggedInUsersHist', params);
+    }
+    
+    getItemMasterUiConfig(params) {
+        return this.doPut('securityGroup/getItemMasterUiConfig', params);
+    }
+
+    updateItemMasterUiConfig(params) {
+        return this.doPut('securityGroup/updateItemMasterUiConfig', params);
     }
 
     static factory($q, $http, restService) {

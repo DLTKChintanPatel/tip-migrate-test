@@ -1,4 +1,5 @@
-// LINT_TAG 73C27C1138A2E1BE8A13BFE6C3405E93C040C5DD7F4F7211D86E415FF7674924
+
+// LINT_TAG 3946E6E584737E0F6257D78481A03BAE8EF8055FBD6F5F7FD4B1B13741FC3A59
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +7,7 @@ const SC = new WeakMap();
 class ItemMasterDomain {
     constructor () {
         SC.set( this, {} );
+        this.uiConfig = {};
         this.newQueryExecuted = false;
 
         this.createNewDisable = false;
@@ -44,6 +46,7 @@ class ItemMasterDomain {
     }
 
     clear () {
+        this.uiConfig = {};
         this.mapSource = [];
         this.itemMasterGridData = [];
         this.selectedListRow = null;
@@ -66,6 +69,14 @@ class ItemMasterDomain {
 
     setCurrentGridResults(data) {
         this.currentGridResults = data;
+    }
+
+    setUiConfig ( type ) {
+        this.uiConfig = type;
+    }
+
+    getUiConfig () {
+        return this.uiConfig;
     }
 
     dumpToLog () {

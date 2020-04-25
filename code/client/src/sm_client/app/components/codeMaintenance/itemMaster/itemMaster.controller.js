@@ -1,4 +1,4 @@
-// LINT_TAG 2B05957F38299D0C38B1E076896209327A5243E9EC2E7035357BDDF72252DB04
+// LINT_TAG 58C8BF5A02B6F714662C232CE880F7D97A6C4AE80B5DC23902F7D95AEFDD3D81
 
 'use strict';
 import $log from 'hlog';
@@ -37,11 +37,11 @@ class ItemMasterController extends ComponentController {
         this.disableItemControlFields = true;
         this.isDataModified = false;
         this.currentHoldRecord = {};
-        this.domain.accessType = this.userData.menuAccessMap.MDfrmItemMaster953.accessType;
+        this.domain.accessType = this.userData.menuAccessMap.MDfrmItemMaster953 ? this.userData.menuAccessMap.MDfrmItemMaster953.accessType : 'V';
 
         // set default manufacturingPlanRequired
         if (!this.domain.headerData.manufacturingPlanRequired) {
-            this.domain.headerData.manufacturingPlanRequired = 'no';
+            this.domain.headerData.manufacturingPlanRequired = 'F';
         }
 
         // set option values for Planning Approval Type
@@ -71,10 +71,10 @@ class ItemMasterController extends ComponentController {
         this.domain.headerData.partDesc = data ? data.partDesc : "";
 
         if (data && data.manufacturingPlanRequired) {
-            this.domain.headerData.manufacturingPlanRequired = data.manufacturingPlanRequired === 'T' ? 'yes' : 'no';
+            this.domain.headerData.manufacturingPlanRequired = data.manufacturingPlanRequired === 'T' ? 'T' : 'F';
             this.domain.headerData.planningApprovalType = data.planningApprovalType;
         } else {
-            this.domain.headerData.manufacturingPlanRequired = 'no';
+            this.domain.headerData.manufacturingPlanRequired = 'F';
             this.domain.headerData.planningApprovalType = data ? data.planningApprovalType : null;
         }
     }
