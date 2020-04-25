@@ -1,4 +1,4 @@
-// LINT_TAG 302A6C78930F32821D94E4FC5932CDD6346ED62F2A93EE484E497C0ADDE54908
+// LINT_TAG 5E7F384227717F05B964AE268B4B8BCA6379E91CB44395D3B5E8A114DC4086F3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -55,6 +55,7 @@ public class AcIdsAudit  extends DomainBase {
      private String partEngineer;
      private String mobilePhone;
      private long attachmentGrpSignature;
+     private String primarySecGroup;
 
     public AcIdsAudit() {
         super();
@@ -364,5 +365,13 @@ public class AcIdsAudit  extends DomainBase {
 
     public long getAttachmentGrpSignature() {
         return attachmentGrpSignature;
+    }
+
+    public String getPrimarySecGroup() {
+        return primarySecGroup;
+    }
+
+    public void setPrimarySecGroup(String primarySecGroup) {
+        this.primarySecGroup = primarySecGroup;
     }
 }

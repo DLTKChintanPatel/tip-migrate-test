@@ -1,10 +1,11 @@
-// LINT_TAG 3977275DAFEC99A00F7A3C363BC45369B9611F511392154C9353EADC01CCDEC5
+// LINT_TAG 4A2D1053621D997829D28E80D99C7129CEF581B5AAFEF4D1D088513136B10F16
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
@@ -47,6 +48,7 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -1383,5 +1385,25 @@ public class SecurityDAO extends BaseDAO {
         }
         
         return result;
+    }
+
+    public AcItemMasterUiConfig getItemMasterUiConfig(Session session, String securityGroup) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcItemMasterUiConfig> criteria = builder.createQuery(AcItemMasterUiConfig.class);
+        Root<AcItemMasterUiConfig> root = criteria.from(AcItemMasterUiConfig.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.desc(root.get("uiConfigRev")));
+        Query<AcItemMasterUiConfig> query = session.createQuery(criteria);
+        query.setFirstResult(0);
+        query.setMaxResults(1);
+        List<AcItemMasterUiConfig> items = query.getResultList();
+        if(!items.isEmpty()) {
+            return items.get(0);
+        } else {
+            return null;
+        }
     }
 }
