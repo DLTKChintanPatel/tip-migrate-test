@@ -1,4 +1,4 @@
-// LINT_TAG AA6B4EB465FB94C9A460B4FDEBE65FA30C498129E577E4A4E249FEF459838D80
+// LINT_TAG 92746D8524C35F2260B028A44118413D741C1951DB0A7381F577A6A9975F6267
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -16,6 +16,7 @@ class securityGroupListController extends LoginIdController {
         super('loginidsecuritygrouplist', dataService, loginIdDomain, loginIdSecurityGroupListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.securityGroupListService = loginIdSecurityGroupListService;
         this.domain = loginIdDomain;
@@ -27,6 +28,7 @@ class securityGroupListController extends LoginIdController {
         this.unChangedSecurityGroupList = [];
         this.deletedSecurityGroups = [];
         this.securityGroupGridData = [];
+        this.isLoading = true;
         this.setMenuItemAccess("ACtsSecurityGroups319");
         let self = this;
         self.securityGroupListGridCanEdit = !(self.domain.isScreenReadOnly);
@@ -76,12 +78,23 @@ class securityGroupListController extends LoginIdController {
         this.domain.securityGroupGridData = lodash.cloneDeep(this.unChangedSecurityGroupList);
     }
 
+    primarySecurityGroupChanged () {
+        if (!this.isLoading) {
+            this.domain.loginIdDataModified = true;
+            this.domain.isEditMode = true;
+        }
+    }
+
     loadData() {
+        this.isLoading = true;
         let params = {
             "loginId": this.domain.currentSelectedLoginIdRecord.loginid
         };
         if (this.domain.isCreatingNew) {
             this.domain.securityGroupGridData = this.domain.securityGroupGridData || [];
+            this.timeout(() => {
+                this.isLoading = false;
+            }, 250);
         } else {
             this.securityGroupListService.getSecurityGroupListData(params).then(data => {
                 if (data.securityGroupList) {
@@ -102,6 +115,9 @@ class securityGroupListController extends LoginIdController {
                 } else {
                     this.domain.securityGroupGridData = [];
                 }
+                this.timeout(() => {
+                    this.isLoading = false;
+                }, 250);
             });
         }
 

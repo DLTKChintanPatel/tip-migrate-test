@@ -1,4 +1,4 @@
-// LINT_TAG A6D8F4FA06D38AD927EFC601D310AFBB8A1DB1912220AB9E8937D497DD1A1A38
+// LINT_TAG 58C8BF5A02B6F714662C232CE880F7D97A6C4AE80B5DC23902F7D95AEFDD3D81
 
 'use strict';
 import $log from 'hlog';
@@ -35,7 +35,7 @@ class ItemMasterController extends ComponentController {
         this.disableItemControlFields = true;
         this.isDataModified = false;
         this.currentHoldRecord = {};
-        this.domain.accessType = this.userData.menuAccessMap.MDfrmItemMaster953.accessType;
+        this.domain.accessType = this.userData.menuAccessMap.MDfrmItemMaster953 ? this.userData.menuAccessMap.MDfrmItemMaster953.accessType : 'V';
 
         // set default manufacturingPlanRequired
         if (!this.domain.headerData.manufacturingPlanRequired) {

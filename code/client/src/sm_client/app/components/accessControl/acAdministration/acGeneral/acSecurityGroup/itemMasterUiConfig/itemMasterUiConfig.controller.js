@@ -1,4 +1,4 @@
-// LINT_TAG 40AC10207700767BDD2D32FEC3ECB79BFED3190C3B0AF8C4FD3B2680E0F11E65
+// LINT_TAG 4794D14132E7C5A7256F8B77A3312980F71D9B71998C369E7DE89E3E78BE6FEA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,6 +15,9 @@ class ItemMasterUiConfigController extends acSecurityGroupController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+
+        this.itemmasteruiconfigdomain.securityGroup = this.acsecuritygroupdomain.currentSelectedRecord.securityGroup;
+        this.itemmasteruiconfigdomain.setUiConfig(null);
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -35,11 +38,18 @@ class ItemMasterUiConfigController extends acSecurityGroupController {
         } );
 
         $scope.$on('RECORD_CHANGED', () => {
+            this.itemmasteruiconfigdomain.securityGroup = this.acsecuritygroupdomain.currentSelectedRecord.securityGroup;
             this.getUiConfig();
         });
 
         $scope.$on('SAVE_DATA', () => {
             this.saveData();
+        });
+
+        $scope.$on('ITEM_MASTER_UI_CONFIG_EDITED', () => {
+            if (this.itemmasteruiconfigdomain.securityGroup) {
+                this.dataModified();
+            }
         });
 
         // this.getNcProcessReportTypeList();
@@ -73,7 +83,7 @@ class ItemMasterUiConfigController extends acSecurityGroupController {
 
     // save data
     saveData() {
-        // let uiConfigReq = {};
+        let uiConfigReq = {};
         // this.setCommentTextInReqObj(uiConfigReq);
         // // this.scope.$broadcast('SAVE_DATA');
 
@@ -131,7 +141,7 @@ class ItemMasterUiConfigController extends acSecurityGroupController {
         };
         this.dataService.updateItemMasterUiConfig(params).then(data =>{
             if (data.data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK));
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             // if (data.data.message == "NC_TYPE_EXIST") {
             //     this.warningMessage = this.vari[0].NC_TYPE_EXIST;
@@ -162,19 +172,19 @@ class ItemMasterUiConfigController extends acSecurityGroupController {
                     //     this.itemmasteruiconfigdomain.uiConfigListGridData.push( data.data.uiConfig );
                     //     this.itemmasteruiconfigdomain.currentRecordIndex = this.itemmasteruiconfigdomain.uiConfigListGridData.length - 1;
                     // }
-                    this.itemmasteruiconfigdomain.createNewDisable = false;
-                    this.itemmasteruiconfigdomain.deleteDisable = false;
-                    this.itemmasteruiconfigdomain.saveDataDisable = true;
+                    this.acsecuritygroupdomain.recordEdited = false;
+                    this.acsecuritygroupdomain.saveDataDisable = true;
                     this.scope.$broadcast('SAVE_CONFIGURATION');
+                    this.itemmasteruiconfigdomain.uiConfigEdited = false;
                 }
             }
         });
     }
 
-    cancelData() {
-        this.itemmasteruiconfigdomain.resetUiConfig(this.userData);
-        this.scope.$broadcast('CANCEL_DATA');
-    }
+    // cancelData() {
+    //     this.itemmasteruiconfigdomain.resetUiConfig(this.userData);
+    //     this.scope.$broadcast('CANCEL_DATA');
+    // }
 
     // createNewUiConfig() {
     //     this.itemmasteruiconfigdomain.setDefaults(this.userData);
@@ -251,12 +261,12 @@ class ItemMasterUiConfigController extends acSecurityGroupController {
     //     }
     // }
 
-    setRecord(record) {
-        this.itemmasteruiconfigdomain.uiConfig = record;
-        this.itemmasteruiconfigdomain.uiConfigOriginal = angular.copy(this.itemmasteruiconfigdomain.uiConfig);
-        this.itemmasteruiconfigdomain.originalUiConfig = angular.copy(this.itemmasteruiconfigdomain.uiConfig);
-        this.scope.$broadcast('RECORD_CHANGED');
-    }
+    // setRecord(record) {
+    //     this.itemmasteruiconfigdomain.uiConfig = record;
+    //     this.itemmasteruiconfigdomain.uiConfigOriginal = angular.copy(this.itemmasteruiconfigdomain.uiConfig);
+    //     this.itemmasteruiconfigdomain.originalUiConfig = angular.copy(this.itemmasteruiconfigdomain.uiConfig);
+    //     this.scope.$broadcast('RECORD_CHANGED');
+    // }
 
     // allowPrev () {
     //     return ( this.itemmasteruiconfigdomain.originalGridData && this.itemmasteruiconfigdomain.saveDataDisable && this.itemmasteruiconfigdomain.currentRecordIndex > 0 ) ? true : false;
@@ -267,7 +277,9 @@ class ItemMasterUiConfigController extends acSecurityGroupController {
     // }
 
     dataModified() {
-        this.itemmasteruiconfigdomain.saveDataDisable = false;
+        this.itemmasteruiconfigdomain.uiConfigEdited = true;
+        this.acsecuritygroupdomain.recordEdited = true;
+        this.acsecuritygroupdomain.saveDataDisable = false;
     }
 
     // getNcProcessReportTypeList() {

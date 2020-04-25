@@ -1,4 +1,4 @@
-// LINT_TAG 36E30A99DEE3F71AC9C9C87225EB9ACE99FE50C4EA29F82C0A8057BDD54015F2
+// LINT_TAG C5E6836C8C98286690B6CDC58BE36441410021EF78C870F99A3FE4634E5ED7AD
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -34,9 +34,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
-            this.domain.setUiConfig(this.itemmasteruiconfigdomain.uiConfig);
-            this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
-            this.uiConfig = this.domain.uiConfigObject;
+            this.updateUiConfigFromUiConfig();
         }
 
         $scope.$on('tip:logout', () => {
@@ -137,15 +135,20 @@ class ItemMasterPartNumber extends ItemMasterController {
             }
         ];
 
+        if (this.isFromUIConfig && this.userData.isWebAdmin) {
+            this.itemmasterdomain.accessType = 'E';
+        }
+
         this.itemmasterdomain.createNewDisable = false;
         this.itemmasterdomain.deleteDisable = false;
 
         this.isDataModified = false;
 
-        this.getUiConfig();
-
-        this.loadDataOnScreen();
+        this.initUISortingOptions();
         this.getSnSetUp();
+        if (!this.isFromUIConfig) {
+            this.getUiConfig();
+        }
     }
 
     updateUiConfigFromUiConfig () {
@@ -153,19 +156,22 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.domain.setUiConfig(this.itemmasteruiconfigdomain.uiConfig);
         this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
         this.uiConfig = this.domain.uiConfigObject;
-        this.loadUILayout();
+        this.loadDataOnScreen();
     }
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
+        if (!this.itemmasteruiconfigdomain.securityGroup) {
+            return;
+        }
         //First save NC Type then use new revision of NC type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         // this.saveUiConfig().then(success => {
         // if (success) {
         this.domain.setUiConfig(this.itemmasteruiconfigdomain.uiConfig);
         this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
-        this.uiConfig = this.domain.ncData.uiConfigObject ? this.domain.ncData.uiConfigObject : this.domain.getUiConfig();
-        this.updateRecordsToElementsRelation();
+        this.uiConfig = this.domain.uiConfigObject;
+        // this.updateRecordsToElementsRelation();
         let uiConfigRev = this.uiConfig.uiConfigRev;
         let generalView = this.getViewWithoutDataSources(this.generalView);
         let revisionView = this.getViewWithoutDataSources(this.revisionView);
@@ -184,7 +190,7 @@ class ItemMasterPartNumber extends ItemMasterController {
 
         let params = {
             "loginId":      this.userData.loginId,
-            "screenName":   `${this.name}:${this.userData.primarySecurityGroup}`,
+            "screenName":   `${this.name}:${this.itemmasteruiconfigdomain.securityGroup}`,
             "typeCode":     "IM",
             "typeRev":      uiConfigRev,
             "businessUnit": this.userData.businessUnit,
@@ -202,18 +208,17 @@ class ItemMasterPartNumber extends ItemMasterController {
     }
 
     getUiConfig () {
-        if (!this.uiConfig) {
-            let params = {
-                "securityGroup": this.userData.primarySecurityGroup
-            };
-            this.dataService.getItemMasterUiConfig(params).then(result => result.data).then(data => {
-                if (data.itemMasterUiConfig) {
-                    this.uiConfig = data.itemMasterUiConfig;
-                } else {
-                    this.installMock();
-                }
-            });
-        }
+        let params = {
+            "securityGroup": this.userData.primarySecurityGroup
+        };
+        this.dataService.getItemMasterUiConfig(params).then(result => result.data).then(data => {
+            if (data.itemMasterUiConfig) {
+                this.uiConfig = data.itemMasterUiConfig;
+            } else {
+                this.installMock();
+            }
+            this.loadDataOnScreen();
+        });
     }
 
     installMock() {
@@ -385,7 +390,9 @@ class ItemMasterPartNumber extends ItemMasterController {
             this.itemmasterdomain.createNewDisable = true;
             this.itemmasterdomain.deleteDisable = true;
         }
-        this.handleBUSynchronizationParam();
+        if (!this.isFromUIConfig) {
+            this.handleBUSynchronizationParam();
+        }
     }
 
     convertStringToBoolean(property) {
@@ -538,7 +545,7 @@ class ItemMasterPartNumber extends ItemMasterController {
     initUISortingOptions() {
         let self = this;
         this.sortableOptionsAdminDrawer = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterPartNumberParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -548,10 +555,19 @@ class ItemMasterPartNumber extends ItemMasterController {
                 self.updateUiConfig(self);
             },
             "update": () => {
+                if (receiving) {
+                    view.map(function (i) {
+                        if (i.isLocked) {
+                            i.isLocked = false;
+                            self.updateUiConfig(self);
+                        }
+                    });
+                    receiving = false;
+                }
             }
         };
         this.sortableOptionsGeneralView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterPartNumberParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -562,12 +578,19 @@ class ItemMasterPartNumber extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.generalView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
         };
         this.sortableOptionsRevisionView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterPartNumberParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -578,12 +601,19 @@ class ItemMasterPartNumber extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.revisionView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
         };
         this.sortableOptionsDurationView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterPartNumberParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -594,12 +624,19 @@ class ItemMasterPartNumber extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.durationView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
         };
         this.sortableOptionsTraceView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterPartNumberParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -610,12 +647,19 @@ class ItemMasterPartNumber extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.traceView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
         };
         this.sortableOptionsExtraView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterPartNumberParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -626,6 +670,13 @@ class ItemMasterPartNumber extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.extraView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
@@ -751,14 +802,20 @@ class ItemMasterPartNumber extends ItemMasterController {
     loadUILayout() {
         //let self = this;
         this.defaultUiFields();
+        let securityGroup;
+        if (this.isFromUIConfig) {
+            securityGroup = this.itemmasteruiconfigdomain.securityGroup;
+        } else {
+            securityGroup = this.userData.primarySecurityGroup;
+        }
         // let loadCustomElementPromise = this.loadCustomElements();
         // Promise.all([ loadCustomElementPromise ]).then(() => {
         Promise.resolve([]).then(() => {
             let params = {
                 "loginId":      this.userData.loginId,
-                "screenName":   `${this.name}:${this.userData.primarySecurityGroup}`,
+                "screenName":   `${this.name}:${securityGroup}`,
                 "typeCode":     'IM',
-                "typeRev":      this.uiConfig.uiConfigRev,
+                "typeRev":      this.uiConfig ? this.uiConfig.uiConfigRev : 1,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -786,11 +843,6 @@ class ItemMasterPartNumber extends ItemMasterController {
                         if (uiLayoutObj.adminDrawerView) {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
-                    }
-                } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.uiConfig.typeCode);
-                    if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.adminDrawerView);
@@ -1118,7 +1170,8 @@ class ItemMasterPartNumber extends ItemMasterController {
         self.uiConfig.validateDurationOnlyLabel = self.lookUpUIElementById.durationOnlyLabel.validationType;
         self.uiConfig.validateTraceByLabel = self.lookUpUIElementById.traceByLabel.validationType;
 
-        self.itemmasterdomain.saveDataDisable = false;
+        self.scope.$emit('ITEM_MASTER_UI_CONFIG_EDITED');
+        // self.itemmasterdomain.saveDataDisable = false;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -1931,7 +1984,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "bindValue":               "whoModified",
             "maxlength":               8,
             "helpName":                "Revised_By_or_Reviewed_By",
-            "isLockIconVisible":       true,
+            "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
@@ -1947,7 +2000,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "dateModified",
             "helpName":                "Date_Revised_or_Date_Reviewed",
-            "isLockIconVisible":       true,
+            "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
@@ -1964,7 +2017,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "bindValue":               "businessUnit",
             "maxlength":               3,
             "helpName":                "Business_Unit",
-            "isLockIconVisible":       true,
+            "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
@@ -2509,11 +2562,10 @@ class ItemMasterPartNumber extends ItemMasterController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord) {
+                if (this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord || (this.isFromUIConfig && this.itemmasteruiconfigdomain.uiConfigEdited)) {
                     event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#warningMess').modal('show');
-                } else {
+                    this.messageDialogBoxService.show(this.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (!this.isFromUIConfig) {
                     this.updateDomainItemMasterObjectOnTabChange();
                 }
                 doLogout = false;

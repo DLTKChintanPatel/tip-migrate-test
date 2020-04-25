@@ -1,4 +1,4 @@
-// LINT_TAG 3A38DD95788659C090F4EF9928532C102FC6838651EC73854CB52C2C7974647D
+// LINT_TAG 625FF178B44AA9552B999E03BAA9E5BA2A1594D52B9F0174510862DE0689371A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -148,8 +148,8 @@ class AcSecurityGroupController extends ComponentController {
             "validateQuerySoftwareTypeNa":                      "O",
             "validateQuerySoftwareTypeCsc":                     "O",
             "validateQuerySoftwareTypeCsci":                    "O",
-            "validateQueryActiveDeactive":                      "O",
-            "validateQueryDateModifiedTo":                      "O",
+            "validateQueryWhoModified":                         "O",
+            "validateQueryDateModifiedFromTo":                  "O",
             "validateQueryItemMake":                            "O",
             "validateQueryItemBuy":                             "O",
             "validateQueryItemCfeGfe":                          "O",

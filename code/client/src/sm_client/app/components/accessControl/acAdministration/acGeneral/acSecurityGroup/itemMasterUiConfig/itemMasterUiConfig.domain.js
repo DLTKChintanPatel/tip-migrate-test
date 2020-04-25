@@ -1,4 +1,4 @@
-// LINT_TAG 19371361C92243C6847504EB0AB42C7726B21828C81A98B0107479D8F58CD5D7
+// LINT_TAG 6A8ECAA9B83A8EA5BD55A83826CF3C8DC274ADCE1DE8891B573940E43B7C723D
 'use strict';
 import $log from 'hlog';
 
@@ -13,8 +13,7 @@ class ItemMasterUiConfigDomain {
         this.editedUiConfig = {};
         this.uiConfigHist = {};
         this.uiConfigNameList = [];
-        this.edited = false;
-        this.saveDataDisable = true;
+        this.uiConfigEdited = false;
         // this.dispositionCodeList = [];
         // this.processReportList = [];
         // this.causeCodeList = [];
@@ -28,6 +27,7 @@ class ItemMasterUiConfigDomain {
     setDefaults(userData) {
         this.uiConfig = this.defaultUiConfig();
         this.originalUiConfig = {};
+        this.uiConfigEdited = false;
     }
 
     defaultUiConfig() {
@@ -78,8 +78,8 @@ class ItemMasterUiConfigDomain {
             "validateQuerySoftwareTypeNa":                      "O",
             "validateQuerySoftwareTypeCsc":                     "O",
             "validateQuerySoftwareTypeCsci":                    "O",
-            "validateQueryActiveDeactive":                      "O",
-            "validateQueryDateModifiedTo":                      "O",
+            "validateQueryWhoModified":                         "O",
+            "validateQueryDateModifiedFromTo":                  "O",
             "validateQueryItemMake":                            "O",
             "validateQueryItemBuy":                             "O",
             "validateQueryItemCfeGfe":                          "O",
@@ -261,35 +261,36 @@ class ItemMasterUiConfigDomain {
     }
 
     setUiConfig( uiConfig ) {
+        if (!uiConfig || Object.keys(uiConfig).length == 0) {
+            uiConfig = this.defaultUiConfig();
+        }
         this.uiConfig = uiConfig;
         this.originalUiConfig = angular.copy( uiConfig );
-        this.editedUiConfig = {};
-        this.edited = false;
-        this.saveDataDisable = true;
+        this.uiConfigEdited = false;
     }
 
-    resetUiConfig(userData) {
-        if (Object.keys(this.originalUiConfig).length > 0) {
-            this.uiConfig = angular.copy(this.originalUiConfig);
-        } else {
-            this.uiConfig = this.defaultUiConfig();
-            this.setDefaults(userData);
-        }
-        this.editedUiConfig = {};
-        this.edited = false;
-        this.saveDataDisable = true;
-    }
-    //used to set message on save
-    setEditedUiConfig(param, value) {
-        this.editedUiConfig[param] = value;
-        this.edited = true;
-        this.saveDataDisable = false;
-    }
+    // resetUiConfig(userData) {
+    //     if (Object.keys(this.originalUiConfig).length > 0) {
+    //         this.uiConfig = angular.copy(this.originalUiConfig);
+    //     } else {
+    //         this.uiConfig = this.defaultUiConfig();
+    //         this.setDefaults(userData);
+    //     }
+    //     this.editedUiConfig = {};
+    //     this.edited = false;
+    //     this.saveDataDisable = true;
+    // }
+    // //used to set message on save
+    // setEditedUiConfig(param, value) {
+    //     this.editedUiConfig[param] = value;
+    //     this.edited = true;
+    //     this.saveDataDisable = false;
+    // }
 
-    setUiConfigAndEditedType(param, value) {
-        this.uiConfig[param] = value;
-        this.setEditedUiConfig(param, value);
-    }
+    // setUiConfigAndEditedType(param, value) {
+    //     this.uiConfig[param] = value;
+    //     this.setEditedUiConfig(param, value);
+    // }
 
     // //if a param change needs to be called outside the current controller, the method is extended here.
     // //ex: "activation/general activation -- WCL - waiting close" disables activation/auto-assign/task plan,

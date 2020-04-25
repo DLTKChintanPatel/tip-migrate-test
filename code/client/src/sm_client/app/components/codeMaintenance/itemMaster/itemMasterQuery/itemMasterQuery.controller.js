@@ -1,4 +1,4 @@
-// LINT_TAG 1D1A5A3896D9B74214982B817D636E6BA811A16FAED24B29F292E8A9DEED031
+// LINT_TAG 3E1E4EEC46324047F7DE8706C3010F18556E03D700941F19FEC03718F0ED437B
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -30,9 +30,7 @@ class ItemMasterQueryController extends ItemMasterController {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
-            this.domain.setUiConfig(this.itemmasteruiconfigdomain.uiConfig);
-            this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
-            this.uiConfig = this.domain.uiConfigObject;
+            this.updateUiConfigFromUiConfig();
         }
 
         $scope.checkBoxToggled = function (e) {
@@ -89,14 +87,19 @@ class ItemMasterQueryController extends ItemMasterController {
         if ($stateParams && $stateParams.accessType) {
             this.itemmasterdomain.accessType = $stateParams.accessType;
             this.initializeVariables();
+        } else if (this.isFromUIConfig && this.userData.isWebAdmin) {
+            this.itemmasterdomain.accessType = 'E';
+            this.initializeVariables();
         }
         this.mslLevelArray = [ '', '1', '2', '3', '3a', '4', '5', '5a', '6' ];
         this.itemmasterdomain.deleteDisable = true;
         this.itemmasterdomain.createNewDisable = true;
         this.itemmasterdomain.saveDataDisable = true;
 
-        this.getUiConfig();
-        this.loadUILayout();
+        this.initUISortingOptions();
+        if (!this.isFromUIConfig) {
+            this.getUiConfig();
+        }
     }
 
     updateUiConfigFromUiConfig () {
@@ -109,14 +112,17 @@ class ItemMasterQueryController extends ItemMasterController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
+        if (!this.itemmasteruiconfigdomain.securityGroup) {
+            return;
+        }
         //First save NC Type then use new revision of NC type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         // this.saveUiConfig().then(success => {
         // if (success) {
         this.domain.setUiConfig(this.itemmasteruiconfigdomain.uiConfig);
         this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
-        this.uiConfig = this.domain.ncData.uiConfigObject ? this.domain.ncData.uiConfigObject : this.domain.getUiConfig();
-        this.updateRecordsToElementsRelation();
+        this.uiConfig = this.domain.uiConfigObject;
+        // this.updateRecordsToElementsRelation();
         let uiConfigRev = this.uiConfig.uiConfigRev;
         let generalView = this.getViewWithoutDataSources(this.generalView);
         let revisionView = this.getViewWithoutDataSources(this.revisionView);
@@ -149,7 +155,7 @@ class ItemMasterQueryController extends ItemMasterController {
 
         let params = {
             "loginId":      this.userData.loginId,
-            "screenName":   `${this.name}:${this.userData.primarySecurityGroup}`,
+            "screenName":   `${this.name}:${this.itemmasteruiconfigdomain.securityGroup}`,
             "typeCode":     "IM",
             "typeRev":      uiConfigRev,
             "businessUnit": this.userData.businessUnit,
@@ -167,18 +173,17 @@ class ItemMasterQueryController extends ItemMasterController {
     }
 
     getUiConfig () {
-        if (!this.uiConfig) {
-            let params = {
-                "securityGroup": this.userData.primarySecurityGroup
-            };
-            this.dataService.getItemMasterUiConfig(params).then(result => result.data).then(data => {
-                if (data.itemMasterUiConfig) {
-                    this.uiConfig = data.itemMasterUiConfig;
-                } else {
-                    this.installMock();
-                }
-            });
-        }
+        let params = {
+            "securityGroup": this.userData.primarySecurityGroup
+        };
+        this.dataService.getItemMasterUiConfig(params).then(result => result.data).then(data => {
+            if (data.itemMasterUiConfig) {
+                this.uiConfig = data.itemMasterUiConfig;
+            } else {
+                this.installMock();
+            }
+            this.loadUILayout();
+        });
     }
 
     installMock() {
@@ -227,8 +232,8 @@ class ItemMasterQueryController extends ItemMasterController {
             "validateQuerySoftwareTypeNa":                 "O",
             "validateQuerySoftwareTypeCsc":                "O",
             "validateQuerySoftwareTypeCsci":               "O",
-            "validateQueryActiveDeactive":                 "O",
-            "validateQueryDateModifiedTo":                 "O",
+            "validateQueryWhoModified":                    "O",
+            "validateQueryDateModifiedFromTo":             "O",
             "validateQueryItemMake":                       "O",
             "validateQueryItemBuy":                        "O",
             "validateQueryItemCfeGfe":                     "O",
@@ -478,7 +483,7 @@ class ItemMasterQueryController extends ItemMasterController {
     initUISortingOptions() {
         let self = this;
         this.sortableOptionsAdminDrawer = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -488,10 +493,19 @@ class ItemMasterQueryController extends ItemMasterController {
                 self.updateUiConfig(self);
             },
             "update": () => {
+                if (receiving) {
+                    view.map(function (i) {
+                        if (i.isLocked) {
+                            i.isLocked = false;
+                            self.updateUiConfig(self);
+                        }
+                    });
+                    receiving = false;
+                }
             }
         };
         this.sortableOptionsGeneralView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -502,12 +516,19 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.generalView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
         };
         this.sortableOptionsRevisionView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -518,12 +539,19 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.revisionView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
         };
         this.sortableOptionsDurationView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -534,12 +562,19 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.durationView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
         };
         this.sortableOptionsTraceView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -550,12 +585,19 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.traceView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
         };
         this.sortableOptionsExtraView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -566,12 +608,19 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.extraView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
         };
         this.sortableOptionsRiPlanningView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -582,12 +631,19 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.riPlanningView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
         };
         this.sortableOptionsSoftwareTypeView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -598,12 +654,19 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.softwareTypeView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
         };
         this.sortableOptionsItemTypeView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -614,12 +677,19 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.itemTypeView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
         };
         this.sortableOptionsExportView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -630,12 +700,19 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.exportView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
         };
         this.sortableOptionsSnControlView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -646,6 +723,36 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
+                    this.snControlView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+            }
+        };
+        this.sortableOptionsPrvntWoCloseView = {
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "stop": () => {
+                self.updateUiConfig(self);
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.prvntWoCloseView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateUiConfig(self);
+                        }
+                        return i.id;
+                    });
                     this.receiving = false;
                 }
             }
@@ -683,6 +790,9 @@ class ItemMasterQueryController extends ItemMasterController {
                 "disabled": true
             };
             this.sortableOptionsSnControlView = {
+                "disabled": true
+            };
+            this.sortableOptionsPrvntWoCloseView = {
                 "disabled": true
             };
         }
@@ -790,14 +900,20 @@ class ItemMasterQueryController extends ItemMasterController {
     loadUILayout() {
         //let self = this;
         this.defaultUiFields();
+        let securityGroup;
+        if (this.isFromUIConfig) {
+            securityGroup = this.itemmasteruiconfigdomain.securityGroup;
+        } else {
+            securityGroup = this.userData.primarySecurityGroup;
+        }
         // let loadCustomElementPromise = this.loadCustomElements();
         // Promise.all([ loadCustomElementPromise ]).then(() => {
         Promise.resolve([]).then(() => {
             let params = {
                 "loginId":      this.userData.loginId,
-                "screenName":   `${this.name}:${this.userData.primarySecurityGroup}`,
+                "screenName":   `${this.name}:${securityGroup}`,
                 "typeCode":     'IM',
-                "typeRev":      this.uiConfig.uiConfigRev,
+                "typeRev":      this.uiConfig ? this.uiConfig.uiConfigRev : 1,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -844,17 +960,12 @@ class ItemMasterQueryController extends ItemMasterController {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
                     }
-                } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.uiConfig.typeCode);
-                    if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
-                    }
                 }
                 this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView);
                 let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-                // this.manageScreenAccess();
-                // this.enableDisableFields();
+                this.manageScreenAccess();
+                this.enableDisableFields();
                 if (this.isFromUIConfig) {
                     this.uiConfigSetup(); //Only for UiConfig maintenance
                 }
@@ -863,6 +974,25 @@ class ItemMasterQueryController extends ItemMasterController {
                 // this.showHideQtySection();
             });
         });
+    }
+
+    manageScreenAccess() {
+        this.isScreenReadOnly = false;
+        if (this.isFromUIConfig) {
+            this.isScreenReadOnly = true;
+        }
+        // this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord || this.itemmasterdomain.recordCreationInProcess ? false : true;
+        // if (this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
+        //     this.isScreenReadOnly = true;
+        //     this.itemmasterdomain.deleteDisable = true;
+        //     if (this.itemmasterdomain.accessType != "E") {
+        //         this.itemmasterdomain.createNewDisable = true;
+        //         this.itemmasterdomain.deleteDisable = true;
+        //     }
+        // } else if (this.itemmasterdomain.modifiedItemMasterRecord) {
+        //     this.itemmasterdomain.createNewDisable = true;
+        //     this.itemmasterdomain.deleteDisable = true;
+        // }
     }
 
     // Look at code starting from here on Friday
@@ -985,8 +1115,8 @@ class ItemMasterQueryController extends ItemMasterController {
         this.setElementState("softwareTypeNa", "F", this.uiConfig.validateQuerySoftwareTypeNa, "F");
         this.setElementState("softwareTypeCsc", "F", this.uiConfig.validateQuerySoftwareTypeCsc, "F");
         this.setElementState("softwareTypeCsci", "F", this.uiConfig.validateQuerySoftwareTypeCsci, "F");
-        this.setElementState("activeDeactive", "F", this.uiConfig.validateQueryActiveDeactive, "F");
-        this.setElementState("dateModifiedTo", "F", this.uiConfig.validateQueryDateModifiedTo, "F");
+        this.setElementState("whoModified", "F", this.uiConfig.validateQueryWhoModified, "F");
+        this.setElementState("dateModifiedFromTo", "F", this.uiConfig.validateQueryDateModifiedFromTo, "F");
         this.setElementState("itemMake", "F", this.uiConfig.validateQueryItemMake, "F");
         this.setElementState("itemBuy", "F", this.uiConfig.validateQueryItemBuy, "F");
         this.setElementState("itemCfeGfe", "F", this.uiConfig.validateQueryItemCfeGfe, "F");
@@ -1116,8 +1246,8 @@ class ItemMasterQueryController extends ItemMasterController {
         self.uiConfig.validateQuerySoftwareTypeNa = self.lookUpUIElementById.softwareTypeNa.validationType;
         self.uiConfig.validateQuerySoftwareTypeCsc = self.lookUpUIElementById.softwareTypeCsc.validationType;
         self.uiConfig.validateQuerySoftwareTypeCsci = self.lookUpUIElementById.softwareTypeCsci.validationType;
-        self.uiConfig.validateQueryActiveDeactive = self.lookUpUIElementById.activeDeactive.validationType;
-        self.uiConfig.validateQueryDateModifiedTo = self.lookUpUIElementById.dateModifiedTo.validationType;
+        self.uiConfig.validateQueryWhoModified = self.lookUpUIElementById.whoModified.validationType;
+        self.uiConfig.validateQueryDateModifiedFromTo = self.lookUpUIElementById.dateModifiedFromTo.validationType;
         self.uiConfig.validateQueryItemMake = self.lookUpUIElementById.itemMake.validationType;
         self.uiConfig.validateQueryItemBuy = self.lookUpUIElementById.itemBuy.validationType;
         self.uiConfig.validateQueryItemCfeGfe = self.lookUpUIElementById.itemCfeGfe.validationType;
@@ -1171,7 +1301,8 @@ class ItemMasterQueryController extends ItemMasterController {
         self.uiConfig.validateQuerySnUniqueControlLabel = self.lookUpUIElementById.snUniqueControlLabel.validationType;
         self.uiConfig.validateQuerySnMgmtPeriphLabel = self.lookUpUIElementById.snMgmtPeripLabel.validationType;
 
-        self.itemmasterdomain.saveDataDisable = false;
+        self.scope.$emit('ITEM_MASTER_UI_CONFIG_EDITED');
+        // self.itemmasterdomain.saveDataDisable = false;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -2088,7 +2219,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "displayLabelID":          "REVISED_BY",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "whoModified",
             "maxlength":               8,
@@ -2106,7 +2237,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "displayLabelID_2":        "DATE_REVISED_TO",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "dateModifiedFrom",
             "bindValue2":              "dateModifiedTo",
@@ -2879,41 +3010,6 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "tariffCode",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Tariff_Code",
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "tariffCode",
-            "elementType":             "mixedcaseinput",
-            "displayLabelID":          "TARIFF_CODE",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemmasterdomain.queryObj",
-            "bindValue":               "tariffCode",
-            // "ngChangeEventName":       "dataChanged",
-            "helpName":                "Tariff_Code",
-            "maxlength":               20,
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "tariffCode",
-            "elementType":             "mixedcaseinput",
-            "displayLabelID":          "TARIFF_CODE",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemmasterdomain.queryObj",
-            "bindValue":               "tariffCode",
-            // "ngChangeEventName":       "dataChanged",
-            "helpName":                "Tariff_Code",
             "maxlength":               20,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -2941,7 +3037,7 @@ class ItemMasterQueryController extends ItemMasterController {
         },
         {
             "id":                      "designAuthority",
-            "elementType":             "caseinput",
+            "elementType":             "input",
             "displayLabelID":          "DESIGN_AUTHORITY",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -3190,7 +3286,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "isValidationIconVisible": false
         },
         {
-            "id":                      "snMgmtPeriphLabel",
+            "id":                      "snMgmtPeripLabel",
             "elementType":             "label",
             "displayLabelID":          "SERIAL_NUMBER_MANAGEMENT_PERIPHERAL",
             "isVisible":               true,
@@ -3428,6 +3524,31 @@ class ItemMasterQueryController extends ItemMasterController {
         if (selectedRow && selectedRow[0].commRefNum) {
             this.itemmasterdomain.queryObj.commRefNum = selectedRow[0].commRefNum;
         }
+    }
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.isFromUIConfig && this.itemmasteruiconfigdomain.uiConfigEdited) {
+                    event.preventDefault();
+                    this.messageDialogBoxService.show(this.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info("unloadHandler");
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

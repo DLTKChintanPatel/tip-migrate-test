@@ -1,8 +1,9 @@
-// LINT_TAG BC4D28F6AC34378D6954A931732FC9BB73A4BA36F61AAA5FAE719169D279F01E
+// LINT_TAG AA8F8FB16ACC47770022F9AD760EA03DBBD9A61E4364DA8094A21D9FE7EC2B0B
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
+import 'angular-ui-sortable';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
@@ -23,7 +24,7 @@ import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 let itemMasterPartNumber = angular.module('itemMasterPartNumber', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'operationfindform', 'processcodefindform',
     'partnumberfindform', 'customerfindform', 'productgroupfindform', 'productsubgroupfindform', 'routecodefindform',
-    'partgroupfindform', 'commodityfindform', 'partcriticalityfindform', 'infodrilldownform'
+    'partgroupfindform', 'commodityfindform', 'partcriticalityfindform', 'infodrilldownform', 'ui.sortable' //, 'adminuidrawer', 'tipqauicomponent'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

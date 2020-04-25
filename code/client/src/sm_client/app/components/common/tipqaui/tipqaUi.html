@@ -550,7 +550,7 @@
 		<div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" ng-class="{'required-field2': vm.element.drawRedBorder || vm.element.isRequired}" >
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<div id="{{vm.element.id}}" dx-check-box='{value: undefined, onValueChanged: vm.checkBoxToggled}' ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()"></div>
+			<div id="{{vm.element.id}}" dx-check-box="{value: undefined, onValueChanged: vm.checkBoxToggled, bindingOptions: { readOnly: 'vm.element.isReadOnly', disabled: 'vm.element.isReadOnly' } }" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()"></div>
 		</div>
 	</div>
 </div>
@@ -816,7 +816,7 @@
 		<!-- <div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" ng-class="{'required-field': vm.element.drawRedBorder}" > -->
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></span>
-			<input id="{{vm.element.id}}" dx-check-box='{value: undefined, onValueChanged: vm.checkBoxToggled}' ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()"></div>
+			<input id="{{vm.element.id}}" dx-check-box="{value: undefined, onValueChanged: vm.checkBoxToggled, bindingOptions: { readOnly: 'vm.element.isReadOnly', disabled: 'vm.element.isReadOnly' } }" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()"></div>
 		<!-- </div> -->
 	</span>
 </span>

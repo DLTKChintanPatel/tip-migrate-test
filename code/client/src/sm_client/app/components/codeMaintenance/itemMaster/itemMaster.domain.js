@@ -1,4 +1,5 @@
-// LINT_TAG 33E73770D0FB907A00549659B0DC16939EC69EB5699B7A8C50857B4F590EFF3B
+
+// LINT_TAG 3946E6E584737E0F6257D78481A03BAE8EF8055FBD6F5F7FD4B1B13741FC3A59
 'use strict';
 import $log from 'hlog';
 
@@ -33,7 +34,7 @@ class ItemMasterDomain {
     }
 
     clear () {
-        this.uiConfig = {};s;
+        this.uiConfig = {};
         this.mapSource = [];
         this.itemMasterGridData = [];
         this.selectedListRow = null;

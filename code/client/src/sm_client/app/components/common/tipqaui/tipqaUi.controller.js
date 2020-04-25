@@ -1,4 +1,4 @@
-// LINT_TAG ED71795AA9D5524216F8C5655AF6EBBCE780BE9F4B02CF989B8D82687DC5FDD7
+// LINT_TAG 2772369C3BB93B88B674CAAEE09E3DE82D3D39593D58C113D2694CEE4461B1D9
 'use strict';
 import $log from 'hlog';
 
@@ -34,8 +34,9 @@ class TipQaUiController {
                 });
             }
         }
-        if (this.element.ngChangeEvent) {
-            this.element.ngChangeEvent(this.element.bindValue, this.element.id);
+        let element = this.$parent.vm.element;
+        if (element.ngChangeEvent) {
+            element.ngChangeEvent(element.bindValue, element.id);
         }
     }
 }
