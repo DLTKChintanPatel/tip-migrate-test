@@ -208,11 +208,6 @@
         <comment>Attachment Group: Digital Signature.</comment>
       </column>
     </property>
-    <property name="primarySecGroup" type="string">
-      <column name="PRIMARY_SEC_GROUP" length="10">
-        <comment>Primary security group</comment>
-      </column>
-    </property>
   </class>
 
   <database-object>

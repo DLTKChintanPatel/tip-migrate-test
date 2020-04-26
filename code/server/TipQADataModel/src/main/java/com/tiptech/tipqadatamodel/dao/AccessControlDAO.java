@@ -1,34 +1,34 @@
-// LINT_TAG 9F6A3C9B5C1B5245646FCEA8DCFC6F6FAC18046F9CF41DE9C437EDC4B80E8585
+// LINT_TAG D5A0F3E80E6673196711B83602AFD393C8B9C85057847F81609221723CC32946
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcExportClassification;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
-import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
-import com.tiptech.tipqadatamodel.domain.AcIdSupplierRelAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociationAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
 import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRelAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRelAudit;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
-import com.tiptech.tipqadatamodel.domain.TmWorkShift;
-import com.tiptech.tipqadatamodel.dto.AcIdCountryCodeRelAuditDTO;
-import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
-import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
-import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
-import com.tiptech.tipqadatamodel.domain.AcExportClassification;
-import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
-import com.tiptech.tipqadatamodel.domain.AcIdAssociationAudit;
 import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
+import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AcIdCountryCodeRelAuditDTO;
+import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
@@ -40,32 +40,16 @@ import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryRespObj;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProjectAccessBusinessUnitDTO;
+import com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
-import com.tiptech.tipqadatamodel.dto.ProjectAccessBusinessUnitDTO;
-import com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAllBusinessUnitsDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import static com.tiptech.tipqadatamodel.util.StringHelper.denull;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
-import java.util.stream.Collectors;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import org.hibernate.Criteria;
-
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -76,6 +60,22 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.denull;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Repository(value = "AccessControlDAO")
 @Transactional
@@ -614,7 +614,7 @@ public class AccessControlDAO extends BaseDAO {
     public List<LoginIdSecurityGroupDTO> getLoginIdSecurityGroupListData(String loginid, String businessUnit){
         StringBuilder sql = new StringBuilder();
 
-        sql.append(" SELECT a.WHO_MODIFIED, a.DATE_MODIFIED, a.SECURITY_GROUP, s.SECURITY_DESC, a.ALLOW_MAINTAIN_PUBLIC_GRIDS, a.AC_ID_SECGRP_REL_PK, a.BUSINESS_UNIT, a.LOGINID, s.AC_SECURITY_GROUP_PK ");
+        sql.append(" SELECT a.WHO_MODIFIED, a.DATE_MODIFIED, a.SECURITY_GROUP, s.SECURITY_DESC, a.ALLOW_MAINTAIN_PUBLIC_GRIDS, a.AC_ID_SECGRP_REL_PK, a.BUSINESS_UNIT, a.LOGINID, s.AC_SECURITY_GROUP_PK, a.PRIMARY_SEC_GROUP ");
         sql.append(" FROM AC_ID_SECGRP_REL a, AC_SECURITY_GROUP s ");
         sql.append(" WHERE a.SECURITY_GROUP = s.SECURITY_GROUP ");
         sql.append(" AND a.BUSINESS_UNIT = s.BUSINESS_UNIT ");

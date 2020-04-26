@@ -1,4 +1,4 @@
-// LINT_TAG E2FB7C717D407A4D03791228193358D03D0EF41DF0BF8E1FD62DA2639555572F
+// LINT_TAG 9A2BE5AD06EF7CC9EB702CC4B3C0FCBD93F5A741662C93DDC9315223EA5D22C2
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -20,6 +20,7 @@ public class LoginIdSecurityGroupDTO {
     private String businessUnit;
     private String loginid;
     private long acSecGrpPk;
+    private String primarySecGroup;
 
     public long getAcIdSecgrpRelPk() {
         return acIdSecgrpRelPk;
@@ -83,6 +84,7 @@ public class LoginIdSecurityGroupDTO {
         this.businessUnit= (String) element[6];
         this.loginid= (String) element[7];
         this.acSecGrpPk = ((BigDecimal) element[8]).longValue();
+        this.primarySecGroup = (String) element[9];
     }
 
     
@@ -108,5 +110,13 @@ public class LoginIdSecurityGroupDTO {
 
     public void setAcIdSecGrpPk(long acSecGrpPk) {
         this.acSecGrpPk = acSecGrpPk;
+    }
+
+    public String getPrimarySecGroup() {
+        return primarySecGroup;
+    }
+
+    public void setPrimarySecGroup(String primarySecGroup) {
+        this.primarySecGroup = primarySecGroup;
     }
 }

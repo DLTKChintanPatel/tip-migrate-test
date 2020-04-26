@@ -1,4 +1,4 @@
-// LINT_TAG 8B59D12CBC82BD13DF443B740FD1997E3F780927572EC9D9DCB5222D924DC14E
+// LINT_TAG B13D0BEDA3DDA6CCC03247ED33E42870F82A8D03563AB59CA0C05D630535F8E2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -413,7 +414,12 @@ public class UserService {
         userLoginResponseDTO.setSecurityGroups(securityGroupList);
 
         // get the primary security group
-        userLoginResponseDTO.setPrimarySecurityGroup(findPrimarySecurityGroup(acIds, securityGroupList));
+        AcIdSecgrpRel acIdSecgrpRel = securityDAO.getPrimarySecurityGroup(businessUnitName, loginId);
+        if(!isNull(acIdSecgrpRel)) {
+            userLoginResponseDTO.setPrimarySecurityGroup(acIdSecgrpRel.getSecurityGroup());
+        } else {
+            userLoginResponseDTO.setPrimarySecurityGroup(null);
+        }
 
         //This is a list of business units for use with getAllowTypes() & getDenyTypes().
         List businessUnitList = new ArrayList();
@@ -1165,12 +1171,4 @@ public class UserService {
         return response;
     }
 
-    private String findPrimarySecurityGroup(AcIds acIds, List<String> securityGroupList) {
-        for (String securityGroup : securityGroupList) {
-            if(securityGroup.equals(acIds.getPrimarySecGroup())) {
-                return securityGroup;
-            }
-        }
-        return securityGroupList.get(0);
-    }
 }

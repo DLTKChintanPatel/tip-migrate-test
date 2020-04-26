@@ -1,4 +1,4 @@
-// LINT_TAG 4A2D1053621D997829D28E80D99C7129CEF581B5AAFEF4D1D088513136B10F16
+// LINT_TAG 9215CAEE49ABB93AE8442A5A414AF5FD5D7851B03954B0D4402CC294F6635232
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -65,6 +65,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "SecurityDAO")
 @Transactional
@@ -1254,7 +1256,29 @@ public class SecurityDAO extends BaseDAO {
         AcIdSecgrpRel acIdSecgrpRel = (AcIdSecgrpRel) cr.uniqueResult();
         return acIdSecgrpRel;
     }
-    
+
+    public AcIdSecgrpRel getPrimarySecurityGroup (String businessUnit, String loginid) {
+        Session session = sessionFactory.getCurrentSession();
+        return getPrimarySecurityGroup(session, businessUnit, loginid);
+    }
+
+    public AcIdSecgrpRel getPrimarySecurityGroup (Session session, String businessUnit, String loginid) {
+        Criteria cr = session.createCriteria(AcIdSecgrpRel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("loginid", loginid));
+        List<AcIdSecgrpRel> acIdSecgrpRelList = cr.list();
+        if(!isNull(acIdSecgrpRelList) && !acIdSecgrpRelList.isEmpty()) {
+            for (AcIdSecgrpRel acIdSecgrpRel : acIdSecgrpRelList) {
+                if ("T".equals(acIdSecgrpRel.getPrimarySecGroup())) {
+                    return acIdSecgrpRel;
+                }
+            }
+            return acIdSecgrpRelList.get(0);
+        } else {
+            return null;
+        }
+    }
+
     public List<SecGroupLoginRelDTO> getSecGrpToLoginIdList(String securityGroup, String businessUnit) {
         List<SecGroupLoginRelDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2000);
