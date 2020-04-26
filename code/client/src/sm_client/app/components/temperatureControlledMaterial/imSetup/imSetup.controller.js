@@ -209,7 +209,7 @@ class ImSetupController extends ComponentController {
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                if ((super.getGoingToState() != 'app.imsetup.activation' && super.getGoingToState() != 'app.imsetup.comments') && this.checkNavigationValidity()) {
+                if ((super.getGoingToState() != 'app.imsetup.activation' && super.getGoingToState() != 'app.imsetup.comments'  &&  super.getGoingToState() != 'app.imsetup.validation') && this.checkNavigationValidity()) {
                     event.preventDefault();
                 }
                 doLogout = false;
