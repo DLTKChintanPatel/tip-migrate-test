@@ -1,4 +1,4 @@
-// LINT_TAG 58C8BF5A02B6F714662C232CE880F7D97A6C4AE80B5DC23902F7D95AEFDD3D81
+// LINT_TAG 98059B2CC713D7C6306C8251B61E770E2A2975FF1DD660A5BA84755C94B8578
 
 'use strict';
 import $log from 'hlog';
@@ -209,7 +209,7 @@ class ItemMasterController extends ComponentController {
     }
 
     saveRecord () {
-        if (this.domain.headerData.manufacturingPlanRequired == 'yes' && !this.domain.headerData.planningApprovalType) {
+        if (this.domain.headerData.manufacturingPlanRequired == 'T' && !this.domain.headerData.planningApprovalType) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_A_PLANNING_APPROVAL_TYPE_TO_BE_USED_AS_THE_DEFAULT_FOR_THE_MANUFACTURING_PLAN;
             angular.element("#itemMasterParentWarningModal").modal( "show" );
             this.preventWarningMessageClickOk = this.setFocusOnPlanningApprovalType;
@@ -229,7 +229,8 @@ class ItemMasterController extends ComponentController {
     saveDataToDb () {
         $log.info( "saveDataToDb" );
         if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)) {
-            this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'yes' ? 'T' : 'F';
+            this.domain.modifiedItemMasterRecord.dateModified = this.dateToFrmtDate(this.domain.modifiedItemMasterRecord.dateModified);
+            this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'T' ? 'T' : 'F';
             this.domain.modifiedItemMasterRecord.planningApprovalType = this.domain.headerData.planningApprovalType;
             this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber = this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F';
 
@@ -270,6 +271,7 @@ class ItemMasterController extends ComponentController {
                     }
                 } else {
                     // this.domain.modifiedItemMasterRecord = null;
+                    data.data.gItemMaster.dateModified = data.data.gItemMaster.dateModified ? this.frmtDateToDate(data.data.gItemMaster.dateModified) : null;
                     if ( params.isUpdating ) {
                         this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
                         if (this.traceByRecordChanged() && this.domain.snSetupObj && this.domain.snSetupObj.updateBomFromItemMaster == "T") {
