@@ -1,4 +1,4 @@
-// LINT_TAG 3752B411B3022EA2EE57DB741CD8378B7CB38FDF5D62FF9F87A145AC0D9D63BA
+// LINT_TAG DA19A7AF8526C3932929FD25F313C6D646E597E07FF11E14844214D628D31D33
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2034,7 +2034,7 @@ class SerialAssignController extends ComponentController {
     }
 
     useDefaultOpCode ( confirmUse ) {
-        if ( !confirmUse ) {
+        if ( !confirmUse || !this.defaultOperationCode || this.defaultOperationCode === "") {
             this.tccData.operationCode = this.snSetup.defaultOpcodeConfig;
         } else {
             this.tccData.operationCode = this.defaultOperationCode;
