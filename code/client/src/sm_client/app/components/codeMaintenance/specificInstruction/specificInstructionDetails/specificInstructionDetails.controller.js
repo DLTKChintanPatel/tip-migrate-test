@@ -1,4 +1,4 @@
-// LINT_TAG 2F7AC3F0DCDDBB2ED413389F3ADF28966A87FC57845D19DDDE0814ED7E3B1B2
+// LINT_TAG 42E967C3834BF86EA76C2C991F3497AD08687C6635CAA81C01853FB1D27C52BF
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -285,6 +285,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.specificInstruction = '';
             this.isSpecificInstructionCommentUpdated = true;
         }
+        this.specificInstructionRecord.recordChanged = "F";
         setTimeout( function () {
             $('.note-editable').attr('contenteditable', true);
             $('#summernote').summernote('enable');
@@ -304,6 +305,18 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.specificInstructionRecord.RStatus = "I";
         this.domain.isDataModified = true;
         this.saveData();
+    }
+
+    shouldUpdateRecordChangeField() {
+        return this.specificInstructionRecord
+        && this.specificInstructionRecord.planRevision > 1
+        && this.specificInstructionRecord.snSpecInstructionsPk > 0; // default value is false, so should not update record changed while creating new record
+    }
+
+    updateRecordChangedField() {
+        if (this.shouldUpdateRecordChangeField()) {
+            this.specificInstructionRecord.recordChanged = "T";
+        }
     }
 
     initializeVariables () {
@@ -562,11 +575,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     saveVisibleAttachment ( attachmentGrp ) {
         this.domain.dataModified();
         this.specificInstructionRecord.attachmentGrpViewable = attachmentGrp;
+        this.updateRecordChangedField();
     }
 
     saveSpecificInstructionVisibleAttachment ( attachmentGrp ) {
         this.domain.dataModified();
         this.specificInstructionRecord.attachmentGrp = attachmentGrp;
+        this.updateRecordChangedField();
     }
 
     loadSpecificInstrucion () {
@@ -622,6 +637,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         "isFromManufacturingPlan":            true
                     };
                 } else {
+                    if (this.isSpecificInstructionCommentUpdated) {
+                        this.updateRecordChangedField();
+                    }
                     params = {
                         "isSpecificInstructionDetailUpdated":  true,
                         "isSpecificInstructionCommentUpdated": this.isSpecificInstructionCommentUpdated,

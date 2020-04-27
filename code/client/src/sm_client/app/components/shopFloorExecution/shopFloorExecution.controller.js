@@ -1,4 +1,4 @@
-// LINT_TAG 87A69F87ACB789157961B97DF74E410E629A82681ED54631495DF6D9007CE668
+// LINT_TAG 90502530147589920655405E1F3A243777A2DDC72C467F0C485E5A94041E1264
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -547,6 +547,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info("qeQueryBegin");
         this.setQuickQueryEntry(true);
         this.domain.selectedWorkOrderData = {};
+        this.domain.clearRevisionChangeWarningData();
         this.QEValue = this.QEValue.toUpperCase().trim();
         //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
@@ -856,6 +857,7 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     dataGrid.selectRows(selectedRow.stepSn, false);
                 }
+                // this.initiatePlanRevisionChangeWarning(this.domain.selectedWorkOrderData, selectedRow);
             }
         }
     }
@@ -1370,6 +1372,8 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         });
+
+        this.initiatePlanRevisionChangeWarning(this.domain.selectedWorkOrderData, this.domain.currentOperationInfo.woOperationStepRecord);
 
         let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
         dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
@@ -9979,6 +9983,117 @@ class ShopFloorExecutionController extends ComponentController {
             params.requiredAssetNumOrFamily = null;
         }
         return params;
+    }
+
+    initiatePlanRevisionChangeWarning(workOrderObj, stepObj) {
+        if (!this.domain.isRevisionChangeWarningInitializationInProgress()) {
+            const workOrder = workOrderObj.workOrder;
+            const stepOrder = stepObj.stepOrder;
+            const stepOrderSub = stepObj.stepOrderSub;
+            const operationCode = stepObj.operationCode;
+            if (workOrderObj.planRevision > 1 && stepObj) {
+                if (!this.domain.didAcknowledgeRevisionChangeWarning(workOrder, stepOrder, stepOrderSub, operationCode)) {
+                    this.domain.setRevisionChangeWarningInitializationInProgress(true);
+                    this.checkEligibilityToShowRevisionChangeWarning(workOrderObj, stepObj)
+                        .then(data => {
+                            if (data) {
+                                this.showRevisionChangeWarning(workOrderObj, stepObj);
+                            } else {
+                                this.domain.acknowledgedRevisionChangeWarning(workOrder, stepOrder, stepOrderSub, operationCode);
+                            }
+                            this.domain.setRevisionChangeWarningInitializationInProgress(false);
+                        });
+                }
+            }
+        }
+    }
+
+    showRevisionChangeWarning(workOrderObj, stepObj) {
+        const workOrder = workOrderObj.workOrder;
+        const stepOrder = stepObj.stepOrder;
+        const stepOrderSub = stepObj.stepOrderSub;
+        const operationCode = stepObj.operationCode;
+        if (this.domain.messageDialogBoxService) {
+            this.domain.messageDialogBoxService
+                .show(this.getVariMessage("SFE_WORK_ORDER_PLAN_REVISION_CHANGED_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        this.saveRevisionWarningAcknowledgment(workOrderObj, stepObj).then(response => {
+                            if (response) {
+                                this.domain.acknowledgedRevisionChangeWarning(workOrder, stepOrder, stepOrderSub, operationCode);
+                            }
+                        });
+                    } else {
+                        this.makeCurrentStepReadOnlyForRevisionChangeWarning();
+                    }
+                });
+        }
+    }
+
+    getRequestParamsForRevisionChangeWarning(workOrderObj, stepObj) {
+        return {
+            "operationCode":        stepObj.operationCode,
+            "partNumber":           workOrderObj.partNumber,
+            "partRevision":         workOrderObj.partRevision,
+            "workOrder":            stepObj.workOrder,
+            "stepOrder":            stepObj.stepOrder,
+            "subStepOrder":         stepObj.stepOrderSub,
+            "routeCode":            workOrderObj.templateRouterCodeUsed,
+            "routeNumber":          workOrderObj.templateRouteNumberUsed,
+            "businessUnit":         this.userData.businessUnit,
+            'planNumber':           workOrderObj.planNumber,
+            'planRevision':         workOrderObj.planRevision,
+            'operator':             this.userData.loginId,
+            'isFromSFEInstruction': true
+        };
+    }
+
+    checkEligibilityToShowRevisionChangeWarning(workOrderObj, stepObj) {
+        let request = this.getRequestParamsForRevisionChangeWarning(workOrderObj, stepObj);
+        return this.dataService.checkEligibilityToShowRevisionChangeWarning(request)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    if (this.domain.messageDialogBoxService) {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return false;
+                    }
+                } else {
+                    return data.response;
+                }
+            });
+    }
+
+    saveRevisionWarningAcknowledgment(workOrderObj, stepObj) {
+        let request = this.getRequestParamsForRevisionChangeWarning(workOrderObj, stepObj);
+        return this.dataService.saveRevisionWarningAcknowledgment(request)
+            .then(result => result.data);
+    }
+
+    makeCurrentStepReadOnlyForRevisionChangeWarning() {
+        this.enableCompletion(this, false);
+        this.enableClockOn(this, false);
+        this.disableSubMenu(this);
+        this.enableViewTime(this, false);
+        this.enableSerialNumbers(this, false);
+        if (!this.checkShopDataInEditState()) {
+            this.enableShopData(this, false);
+        }
+    }
+
+    checkShopDataInEditState() { // duplication code in okShopDataCollection funciton
+        let customDataEdited = false;
+        this.expirationWarningFromMaterialAllocationLoad = false;
+        for (let key in this.editCustomDataRow) {
+            if (this.editCustomDataRow[key]) {
+                customDataEdited = true;
+            }
+        }
+        if (this.traceabilityEdited || this.isOperationNotesEdited
+            || (!this.objectIsEmpty(this.currentSelectedBatch) && (this.isCustomElementEdited || customDataEdited || this.isBatchRecordEdited))) {
+            return true;
+        }
+        return false;
     }
 }
 
