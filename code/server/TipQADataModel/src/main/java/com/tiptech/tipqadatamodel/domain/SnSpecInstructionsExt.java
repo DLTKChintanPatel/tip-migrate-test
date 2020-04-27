@@ -1,4 +1,4 @@
-// LINT_TAG 791BDFA44B3F55A2AD6BCAC388D7F2258E3BC9627FF54DE796E7322CC94356F4
+// LINT_TAG 64030E4B074597FDCB8C2EB33839488B13ED19B8C7E7E89B954158A4789C432C
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -12,6 +12,7 @@ public class SnSpecInstructionsExt extends DomainBase {
     private long snSpecInstructionsPk;
     private Long approvalMtsn;
     private Long attachGrpAppr;
+    private String recordChanged;
 
     public long getSpecInstSn() {
         return specInstSn;
@@ -84,5 +85,12 @@ public class SnSpecInstructionsExt extends DomainBase {
     public void setAttachGrpAppr(Long attachGrpAppr) {
         this.attachGrpAppr = attachGrpAppr;
     }
-    
+
+    public String getRecordChanged() {
+        return recordChanged;
+    }
+
+    public void setRecordChanged(String recordChanged) {
+        this.recordChanged = recordChanged;
+    }
 }

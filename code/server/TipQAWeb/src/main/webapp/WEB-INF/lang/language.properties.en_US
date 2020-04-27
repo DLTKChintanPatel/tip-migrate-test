@@ -9911,3 +9911,5 @@ STOPPED_RUNNING_AGENT = Since the agent is already running this change will be i
 LIFE_LIMIT_DAYS_NOTE_NO_LIMIT = Life Limit Days *Note: 0 represents no limit.
 ITEM_MASTER_UI_CONFIG=Item Master UI Configuration
 PRIMARY_SECURITY_GROUP = Primary Security Group
+SFE_WORK_ORDER_PLAN_REVISION_CHANGED_WARNING = Please review the instructions for the Step as they may have changed.\nSelecting "OK" acknowledges you have read the message and will allow you to continue.
+RECORD_CHANGED = Record Changed
