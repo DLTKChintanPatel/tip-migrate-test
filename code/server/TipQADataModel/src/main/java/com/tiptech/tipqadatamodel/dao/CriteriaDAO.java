@@ -1,4 +1,4 @@
-// LINT_TAG F1211B71C046A34ADD248D7CA4DE07424A0A7A4558F32B116F70BF31BBEBE40A
+// LINT_TAG 9BF1B01050D50020B5FC3C23D78B65065482274ECAE62C2EF427ED0B7E1400CF
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -66,6 +66,11 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 
 @Repository(value = "CriteriaDAO")
 @Transactional
@@ -2146,5 +2151,28 @@ public class CriteriaDAO extends BaseDAO{
         }
         return response;
     }
-    
+
+    public List<RiClauseToCrit> getRiClauseToCritList(String clauseCode, String critCode, String warehouse, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiClauseToCrit> criteria = builder.createQuery(RiClauseToCrit.class);
+        Root<RiClauseToCrit> root = criteria.from(RiClauseToCrit.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("clauseCode"), clauseCode));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+
+        if(!isNullorEmpty(warehouse)){
+            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
+            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
+            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
+
+            predicates.add(warehousePredicate);
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RiClauseToCrit> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
 }

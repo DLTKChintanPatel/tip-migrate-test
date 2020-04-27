@@ -1,4 +1,4 @@
-// LINT_TAG C8B13BD76ED23F8AC6D4D9E3BA5F84A1D13E7544F294BFF6A47E5515BB0750C4
+// LINT_TAG 76CBE77FBA2FD3D9F8EC1F7733019B81CAA94734885B697CE5C4ECCD0FB61FA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,6 +97,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListPartition;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -1097,6 +1098,14 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (!isNull(comCrit)) {
                 RiClauseToCrit critRelRecord = new RiClauseToCrit();
                 copyProperties(request.getClauseToCommonCritList().get(i), critRelRecord);
+                List<RiClauseToCrit> existingCriteria = criteriaDAO.getRiClauseToCritList(critRelRecord.getClauseCode(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
+                if(!request.getClauseToCommonCritList().get(i).isIsDeleting()
+                        && ((request.getClauseToCommonCritList().get(i).isIsCreating() && existingCriteria.size() > 0 )
+                        || (existingCriteria.size() > 0 && !isNullorEmpty(existingCriteria.get(0).getWarehouse()))
+                        || existingCriteria.size() > 1 )){
+                    response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+                    return response;
+                }
                 if (request.getClauseToCommonCritList().get(i).isIsDeleting()) {
                     criteriaDAO.deleteObject(critRelRecord);
                     RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(businessUnitList, critRelRecord.getRiClauseToCritPk());
