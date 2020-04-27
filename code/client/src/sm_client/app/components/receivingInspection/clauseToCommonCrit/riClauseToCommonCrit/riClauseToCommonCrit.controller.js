@@ -1,4 +1,4 @@
-// LINT_TAG CC73E793152A14FE617B4D694D382ABA3E777E1CB720571FBF093A152A3E9C99
+// LINT_TAG 43EBC3D0E7566AB7F1090F28BCECDF71CC3BDD91FA5208DDA6317ACEFA7E8FA
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -477,7 +477,8 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
             "amCommToCritPk":   0,
             "businessUnit":     this.userData.businessUnit,
             "clauseCode":       this.domain.getCurrentClauseCodeData().clauseCode,
-            "rStatus":          "A"
+            "rStatus":          "A",
+            "isCreating":       true
         };
 
         this.riClauseToCommonCritListGridData.push(newClauseToCommonCrit);

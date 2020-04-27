@@ -1,4 +1,4 @@
-// LINT_TAG F26CAE12234E8894AF494B03ED16444EBA5502D9FAFB78639E85C7D877F05355
+// LINT_TAG 8D303E13663F8D8C3AE9ED865FAF6BB9BD602CB93C5DBDDA9E6A58B0ED42D96C
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -461,6 +461,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             "businessUnit":       this.userData.businessUnit,
             "origBusinessUnit":   this.userData.businessUnit,
             "partGroup":          this.domain.getCurrentPartGroupData().partGroup,
+            "isCreating":         true
         };
         this.riPartGroupToCommonCritListGridData.push(newPartGroupToCommonCrit);
         this.refreshMapSource();
