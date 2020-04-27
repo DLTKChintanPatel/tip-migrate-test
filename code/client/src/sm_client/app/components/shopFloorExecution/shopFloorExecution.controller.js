@@ -1,4 +1,4 @@
-// LINT_TAG 67F9B021652AFF4B1E9744606A1AF9EE4EB73A3BBF40F10AA1173D94208BE1F5
+// LINT_TAG 87A69F87ACB789157961B97DF74E410E629A82681ED54631495DF6D9007CE668
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2944,7 +2944,9 @@ class ShopFloorExecutionController extends ComponentController {
         //gridConfig.paging = {
         //  "pageSize": 10
         //};
-        gridConfig.height = 850;
+        gridConfig.height = function() {
+            return window.innerHeight / 1.35;
+        };
 
         gridConfig.scrolling = {
             "mode":           'standard',
