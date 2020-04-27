@@ -1,4 +1,4 @@
-// LINT_TAG 8A212D377212F9623B3D99B033D33687BF2BFA9D427899888E716E0653447DFD
+// LINT_TAG E071AE57B5D8E143BA082F0EE5A8E03A14B492D31C19ECD0D40398B4B352FAB3
 'use strict';
 import $log from 'hlog';
 
@@ -442,6 +442,12 @@ class ncListService {
                 "dataField": 'ncDatePre',
                 "dataType":  "date",
                 "caption":   lang.DATE_NC_PRE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDateDis',
+                "dataType":  "date",
+                "caption":   lang.DATE_DISPOSITIONED
             },
             {
                 "alignment": 'center',
