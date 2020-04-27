@@ -1,4 +1,4 @@
-// LINT_TAG 329778638E595E8C0A0B13C33F97C57B61F9DAC3DBEB77B1E6D384F74E9079F6
+// LINT_TAG A4714CAA2956A33E2D87F1F4429D13FB572B101AA0D4CDDF2D592E4B1616EF5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +26,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -159,12 +158,12 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         cr.add(Restrictions.eq("routeCode", routeCode));
         cr.add(Restrictions.eq("routeNumber", routeNumber));
         cr.add(Restrictions.eq("routeRev", routeRev));
-        if(!isNullorEmpty(hostOrganization)){
-            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
-        }
-        else{
-            cr.add(Restrictions.isNull("hostOrganization"));
-        }
+//        if(!isNullorEmpty(hostOrganization)){
+//            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+//        }
+//        else{
+//            cr.add(Restrictions.isNull("hostOrganization"));
+//        }
         cr.add(Restrictions.eq("planNumber", planNumber));
         cr.add(Restrictions.eq("planRevision", planRevision));
         
