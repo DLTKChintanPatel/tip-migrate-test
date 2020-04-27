@@ -1,4 +1,4 @@
-// LINT_TAG 861D602B19184137E984CBDB4D8A24B5FE7E4D6ED28EC2BA0FB2EA4BC7B3F1A1
+// LINT_TAG 24973D0805680082253F0E5D224017D45F690EA1CEC2E0FDFD6F626478FE0E4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -588,6 +588,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     SQLQuery query = session.createSQLQuery(sql.toString());
 
                     if (!agentOptions.organizationID.isEmpty()) {
+                        List<String> organizationIDs = Arrays.asList(organizationID.split(";"));
+                        if(!agentOptions.masterItemOrganization.isEmpty()) {
+                            organizationIDs.add(agentOptions.masterItemOrganization);
+                        }
                         query.setParameterList("warehouseFilters", organizationID.split(";"));
                     }
 
