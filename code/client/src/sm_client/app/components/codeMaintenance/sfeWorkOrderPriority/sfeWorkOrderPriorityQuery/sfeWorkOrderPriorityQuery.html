@@ -13,7 +13,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].PRIORITY}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY}}</label>
                 <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.priority" capitalize="true" name="none" autocomplete="off"/>
             </div>
         </div>
