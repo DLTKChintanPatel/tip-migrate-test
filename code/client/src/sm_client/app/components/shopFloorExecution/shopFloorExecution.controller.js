@@ -1,4 +1,4 @@
-// LINT_TAG A0A8C85FD681DEB5836A740E623C4332E7FA29F293225BA00EBD88FAAAAD2266
+// LINT_TAG 67F9B021652AFF4B1E9744606A1AF9EE4EB73A3BBF40F10AA1173D94208BE1F5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -626,6 +626,16 @@ class ShopFloorExecutionController extends ComponentController {
                 case 'PLR':
                     params.queryType = 'SFE_WO';
                     tempCondition.columnValue = '833';
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.QEValue ];
+                    if ('SFE_WO' !== curType) {
+                        this.domain.setQueryType('SFE_WO');
+                        this.saveSessionVars();
+                    }
+                    break;
+                case 'LC':
+                    params.queryType = 'SFE_WO';
+                    tempCondition.columnValue = '892';
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.QEValue ];
                     if ('SFE_WO' !== curType) {
