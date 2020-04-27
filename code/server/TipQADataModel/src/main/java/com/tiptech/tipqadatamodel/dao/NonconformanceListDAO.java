@@ -1,4 +1,4 @@
-// LINT_TAG 56006BE8E558CC0991FEA222B12C8FE0A0DD5C04E65B87D706D9CB8B79FBC115
+// LINT_TAG 2ACA7FE69384FA75F5FF1C37B01E397F4EC62E9745CBF981C06B9FBA6DF43FB7
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -11,12 +11,6 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -26,6 +20,14 @@ import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "NonconformanceListDAO")
 @Transactional
@@ -571,7 +573,8 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
             sql.append("G_ITEM_MASTER.COUNTRY_CODE, \n");
             sql.append("NONCONFORM.BIN_LOCATION_CODE, \n");
-            sql.append("NONCONFORM.LOT_NUMBER \n");
+            sql.append("NONCONFORM.LOT_NUMBER, \n");
+            sql.append("NONCONFORM.NC_DATE_DIS \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -735,11 +738,14 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setCountryCode((String) item[73]);
                 ncRecord.setBinLocationCode((String) item[74]);
                 ncRecord.setLotNumber((String) item[75]);
+                if (item[76] != null) {
+                    ncRecord.setNcDateDis((Date) item[76]);
+                }
                 
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 74;
+                    int i = 76;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

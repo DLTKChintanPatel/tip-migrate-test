@@ -1,4 +1,4 @@
-// LINT_TAG 4C318D3105B01737502181AC8DF501BA2BD85D3A37F02CC3D44D7A794FA3F2A6
+// LINT_TAG B13D0BEDA3DDA6CCC03247ED33E42870F82A8D03563AB59CA0C05D630535F8E2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -12,16 +12,20 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
@@ -31,40 +35,43 @@ import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqadatamodel.util.UserPref;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
+import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
-import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
-import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
+import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
+import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
+import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserModuleSkillsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserModuleSkillsResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidatePasswordRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePasswordResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidateUserSkillsResponseDTO;
 import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.enums.AccessPrivilege;
-import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
-import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
-import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
-import com.tiptech.tipqadatamodel.util.UserPref;
-import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
-import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
-import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
-import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
-import com.tiptech.tipqaservices.dto.ValidatePasswordRequestDTO;
-import com.tiptech.tipqaservices.dto.ValidatePasswordResponseDTO;
-import com.tiptech.tipqaservices.dto.ValidateUserSkillsResponseDTO;
-import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -77,16 +84,12 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
+
+import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
+import static java.util.Objects.isNull;
 
 @Service(value = "UserService")
 @Scope("singleton")
@@ -335,6 +338,7 @@ public class UserService {
                 userLoginResponseDTO.setForcePasswordChange("T");
             }
         }
+
         long currentSession = getAndIncrementSession();
         userLoginResponseDTO.setLoginSessionID(currentSession);
         String client = userLoginRequestDTO.getRemoteHost();
@@ -408,6 +412,15 @@ public class UserService {
             securityGroupList.add(acSecurityGroup.getSecurityGroup());
         }
         userLoginResponseDTO.setSecurityGroups(securityGroupList);
+
+        // get the primary security group
+        AcIdSecgrpRel acIdSecgrpRel = securityDAO.getPrimarySecurityGroup(businessUnitName, loginId);
+        if(!isNull(acIdSecgrpRel)) {
+            userLoginResponseDTO.setPrimarySecurityGroup(acIdSecgrpRel.getSecurityGroup());
+        } else {
+            userLoginResponseDTO.setPrimarySecurityGroup(null);
+        }
+
         //This is a list of business units for use with getAllowTypes() & getDenyTypes().
         List businessUnitList = new ArrayList();
         if(gBusinessUnit.getParentBu() != null) {
@@ -597,6 +610,7 @@ public class UserService {
         userInfo.setSuppliers(suppliers);
         userInfo.setSiteCodesBySupplierNum(userLoginResponseDTO.getSupplierSiteCodeMap());
         userInfo.setReportHeaderImage(userLoginResponseDTO.getBusinessUnitObj().getReportHeaderImage());
+        userInfo.setPrimarySecurityGroup(userLoginResponseDTO.getPrimarySecurityGroup());
     }
 
     //mob: Added logout to remove GAudit for a loginId
@@ -1156,4 +1170,5 @@ public class UserService {
         response.setIsValid(validate(request.getLoginId(), request.getPassword(), acIds));
         return response;
     }
+
 }

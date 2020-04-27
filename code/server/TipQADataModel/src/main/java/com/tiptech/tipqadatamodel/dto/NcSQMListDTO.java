@@ -1,4 +1,4 @@
-// LINT_TAG 7E80E1F01146204BFDC0866ED3D8737BC55064BB350AE5B826A7DFE54F93FA8D
+// LINT_TAG BA80AA5CF45A0AA0C9392149A5D2D5DAB8B943DF9789E029919F835A0057DD4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +70,9 @@ public class NcSQMListDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date ncDatePre;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date ncDateDis;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)     
     private Date ncDateAppr;
@@ -242,11 +245,11 @@ public class NcSQMListDTO {
     }
 
     public Boolean getIsNcViewOnly() {
-        return isNcViewOnly;
+        return getNcViewOnly();
     }
 
     public void setIsNcViewOnly(Boolean isNcViewOnly) {
-        this.isNcViewOnly = isNcViewOnly;
+        this.setNcViewOnly(isNcViewOnly);
     }
 
     public String getNcWhoResp() {
@@ -727,4 +730,19 @@ public class NcSQMListDTO {
         this.lotNumber = lotNumber;
     }
 
+    public Boolean getNcViewOnly() {
+        return isNcViewOnly;
+    }
+
+    public void setNcViewOnly(Boolean ncViewOnly) {
+        isNcViewOnly = ncViewOnly;
+    }
+
+    public Date getNcDateDis() {
+        return ncDateDis;
+    }
+
+    public void setNcDateDis(Date ncDateDis) {
+        this.ncDateDis = ncDateDis;
+    }
 }

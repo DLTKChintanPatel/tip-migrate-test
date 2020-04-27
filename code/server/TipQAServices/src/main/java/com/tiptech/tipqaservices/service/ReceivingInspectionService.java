@@ -1,4 +1,4 @@
-// LINT_TAG 9965179BD55BC89C853AD8A543477F7C775301D6341752D1142218650999101E
+// LINT_TAG F4A1A92E6BD40310DA6AA381378163F4D2A3D265BC8C8F8B98BE759CE9639686
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7130,4 +7130,13 @@ public class ReceivingInspectionService {
         return true;
     }
 
+    public SuccessDTO queryRecordsInRange (RiFaiRequestDTO req ) {
+        SuccessDTO response = new SuccessDTO();
+
+        boolean success = receivingDAO.hasRecordsInRange(req.getBusinessUnit(), req.getPartNumber(), req.getPartRevision(),
+                req.getVNumber(), req.getSiteCode(), req.getManufacturer(), req.getDateCompleted());
+        response.setSuccess(success);
+
+        return response;
+    }
 }

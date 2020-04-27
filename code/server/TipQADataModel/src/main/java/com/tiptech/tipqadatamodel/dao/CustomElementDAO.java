@@ -1,4 +1,4 @@
-// LINT_TAG 35D62532F33FD3F3F43728CEEF807755E34C3C3C037C93A834988AE3A50ECC66
+// LINT_TAG B02DA958EE1E83A2FE9C06160E5BA6FE9B8230DFBA665440FB3465A8C3A44D79
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -747,15 +747,16 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public List<GUiElementsRevisions> getAllElementsPkByModuleSn(long moduleSn, String businessUnit) {
+    public List<GUiElementsRevisions> getAllElementsPkByModuleSn(long moduleSn, String businessUnit, String moduleName) {
         Session session = sessionFactory.getCurrentSession();
-        return getAllElementsPkByModuleSn(session, moduleSn, businessUnit);
+        return getAllElementsPkByModuleSn(session, moduleSn, businessUnit, moduleName);
     }
     
-    public List<GUiElementsRevisions> getAllElementsPkByModuleSn(Session session, long moduleSn, String businessUnit) {
+    public List<GUiElementsRevisions> getAllElementsPkByModuleSn(Session session, long moduleSn, String businessUnit, String moduleName) {
         Criteria cr = session.createCriteria(GUiElementsRevisions.class);
         cr.add(Restrictions.eq("moduleSn", moduleSn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("moduleName", moduleName));
         List<GUiElementsRevisions> result = cr.list();
         return result;
     }

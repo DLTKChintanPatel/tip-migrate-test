@@ -1,4 +1,4 @@
-// LINT_TAG 4BE95AD26351F67E4A3188DBBEB8721D45A143A1EBBCFB9227FF344113B6910A
+// LINT_TAG 7EE75308D0A2E72DFED2545335A9488CD51EA0AFE537F509EFF2F8B4F59AA091
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,17 +6,18 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
-import java.io.Serializable;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
 import org.springframework.stereotype.Component;
+
+import java.io.Serializable;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -38,6 +39,7 @@ public class UserInfo implements Serializable {
     private String lastName;
     private String firstName;
     private List securityGroups;
+    private String primarySecurityGroup;
     private Map menuAccessMap;
     private Map allowDenyMap;
     private String deptResp;
@@ -227,4 +229,11 @@ public class UserInfo implements Serializable {
         this.applicationId = applicationId;
     }
 
+    public String getPrimarySecurityGroup() {
+        return primarySecurityGroup;
+    }
+
+    public void setPrimarySecurityGroup(String primarySecurityGroup) {
+        this.primarySecurityGroup = primarySecurityGroup;
+    }
 }

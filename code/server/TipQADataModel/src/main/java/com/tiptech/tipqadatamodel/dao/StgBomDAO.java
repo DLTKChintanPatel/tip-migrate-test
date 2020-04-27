@@ -1,4 +1,4 @@
-// LINT_TAG 518A702FD56CEDFDC893CBC34EB2EAECA8753D7179F6A47DE6460590D0DC415A
+// LINT_TAG 5F271F266D42F3A79A70E3E82C30DBF8CC0422A00511AB0C93ED5392D7B18E6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,10 +28,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -414,6 +419,10 @@ public class StgBomDAO {
     }
 
     public String getKeyForLowerBomMap(SnBomUpper snBomUpper, BigDecimal previousUlRev, Long hostItemId, StgBomLower stgBomLower, SnBomLower snBomLower) {
+        return  getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomLower, snBomLower, false);
+    }
+
+    public String getKeyForLowerBomMap(SnBomUpper snBomUpper, BigDecimal previousUlRev, Long hostItemId, StgBomLower stgBomLower, SnBomLower snBomLower, boolean needNullRefDeg) {
 
         String llPartNumber = null;
         String llOrder = null;
@@ -434,7 +443,7 @@ public class StgBomDAO {
 
 
         String key = snBomUpper.getBusinessUnit() + Long.toString(snBomUpper.getUlsn()) + previousUlRev +
-                llPartNumber + llOrder + llRefDesignator + hostItemId + llPartRev;
+                llPartNumber + llOrder + (needNullRefDeg ? null : llRefDesignator) + hostItemId + llPartRev;
         return key;
     }
     
@@ -457,5 +466,27 @@ public class StgBomDAO {
         String key = snBomUpper.getBusinessUnit() + snBomUpper.getUlsn() + snBomUpper.getUlRev() +
                 llPartNumber + llOrder +  hostItemId + llPartRev;
         return key;
+    }
+
+    public boolean hasRefDegLowers(long ulsn, BigDecimal rev, String businessUnit, String llPartNumber, BigDecimal llOrder, Long hostItemId, String llPnRev) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnBomLower> criteria = builder.createQuery(SnBomLower.class);
+        Root<SnBomLower> root = criteria.from(SnBomLower.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("llUlsn"), ulsn));
+        predicates.add(builder.equal(root.get("ulRev"), rev));
+        predicates.add(builder.equal(root.get("llOrder"), llOrder));
+        predicates.add(builder.equal(root.get("llPartNumber"), llPartNumber));
+        predicates.add(builder.equal(root.get("llPnRev"), llPnRev));
+        predicates.add(builder.isNotNull(root.get("llRefDesignator")));
+        predicates.add(builder.notEqual(root.get("llRefDesignator"), "N/A"));
+        if (hostItemId != null) {
+            predicates.add(builder.equal(root.get("hostItemid"), hostItemId));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<SnBomLower> result = session.createQuery(criteria).getResultList();
+        return !result.isEmpty();
     }
 }
