@@ -1,4 +1,4 @@
-// LINT_TAG A80662FB473D1A3C1719877B606A56DD34DEE0421E286917DC4BB13849C65901
+// LINT_TAG 50D8F5B1959E86EEF10662B04E9B096D4ED1FCC77C3939AF9C59E9D7EB882CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,7 +50,7 @@ public class RiMasterQueryRequestDTO {
     private String revisedBy;
     private String changeSource;
     private String reasonChangedSampling;
-    private String currentLevelRevision;
+    private Long currentLevelRevision;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
@@ -259,11 +259,11 @@ public class RiMasterQueryRequestDTO {
         this.reasonChangedSampling = reasonChangedSampling;
     }
 
-    public String getCurrentLevelRevision() {
+    public Long getCurrentLevelRevision() {
         return currentLevelRevision;
     }
 
-    public void setCurrentLevelRevision(String currentLevelRevision) {
+    public void setCurrentLevelRevision(Long currentLevelRevision) {
         this.currentLevelRevision = currentLevelRevision;
     }
 
