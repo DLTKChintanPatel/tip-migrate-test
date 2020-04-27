@@ -1,7 +1,7 @@
 <project>
     <shortName>TIPWEB</shortName>
     <fullName>TIPWEB</fullName>
-    <version>10.0.0-TIPWEB.09</version>
+    <version>10.0.0-TIPWEB.12</version>
     <splashImage>sm_installation_root/tiplogomain.png</splashImage>
     <componentList>
         <component>
@@ -232,7 +232,7 @@
                     <platforms>windows</platforms>
                     <distributionFileList>
                         <distributionFile>
-                            <origin>sm_installation_root/apache-tomcat-9.0.14-windows-x64.zip</origin>
+                            <origin>sm_installation_root/apache-tomcat-9.0.34-windows-x64.zip</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/TipQAWeb.war</origin>
@@ -344,18 +344,18 @@
     <initializationActionList>
         <setInstallerVariable>
             <name>default_tomcat_directory</name>
-            <value>apache-tomcat-9.0.14</value>
+            <value>apache-tomcat-9.0.34</value>
         </setInstallerVariable>
     </initializationActionList>
     <preInstallationActionList>
         <autodetectJava>
-            <explanation>Oracle Java Runtime Environment (JRE) 8 update 181(or higher) or OpenJDK 8, update 192(or higher) is required to be installed.</explanation>
+            <explanation>Oracle Java Runtime Environment (JRE) 14 update 1(or higher) or OpenJDK 14, update 1(or higher) is required to be installed.</explanation>
             <promptUser>0</promptUser>
             <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
                     <text>Java is required to run TIPWEB.  An existing installation of Java cannot be found on this system.
-The application supports Oracle Java Runtime Environment (JRE) Version 1.8 [Update 181 or higher] or OpenJDK 1.8 [Update 192 or higher]. Please install the supported version.
+The application supports Oracle Java Runtime Environment (JRE) 14 update 1(or higher) or OpenJDK 14, update 1(or higher). Please install the supported version.
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
                 <exit>
@@ -570,7 +570,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         <unzip>
             <destinationDirectory>${installdir}</destinationDirectory>
             <explanation>Unzipping Tomcat</explanation>
-            <zipFile>${installdir}\apache-tomcat-9.0.14-windows-x64.zip</zipFile>
+            <zipFile>${installdir}\apache-tomcat-9.0.34-windows-x64.zip</zipFile>
             <ruleList>
                 <compareValues>
                     <logic>equals</logic>
@@ -1358,7 +1358,7 @@ SMPP_PASSWORD = ${smppPassword}
             </ruleList>
         </addTextToFile>
         <deleteFile>
-            <path>${installdir}\apache-tomcat-9.0.14-windows-x64.zip</path>
+            <path>${installdir}\apache-tomcat-9.0.34-windows-x64.zip</path>
         </deleteFile>
         <deleteFile>
             <path>${installdir}\weblogic_users_READ_ME.rtf</path>
