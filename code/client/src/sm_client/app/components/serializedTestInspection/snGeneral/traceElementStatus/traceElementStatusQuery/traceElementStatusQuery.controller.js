@@ -223,7 +223,7 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
     }
 
     openFactoryFindFormModal() {
-        openFactoryFindForm(this, "SN", false);
+        openFactoryFindForm(this);
     }
 
     factoryFindFormGridClickOK(selectedRows) {
