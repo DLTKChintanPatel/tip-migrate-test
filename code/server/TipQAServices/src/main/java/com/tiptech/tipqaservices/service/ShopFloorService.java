@@ -990,8 +990,8 @@ public class ShopFloorService {
         }
         if (!instructions.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())) {
             final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(req.getPlanNumber(), req.getPlanRevision(), buList);
-            instructions = instructions.stream()
-                .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent())
+            instructions = instructions.stream()                
+                .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
                 .collect(Collectors.toList());
         }
         if (!instructions.isEmpty() && !isNull(gWorkOrders)) {
@@ -1006,8 +1006,8 @@ public class ShopFloorService {
                         if(ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev()) {
                             PropertyHelper.copyProperties( ext, inst );
                             break;
-                        }
-                    }
+            }
+        }
                 }
             }
         }
@@ -1096,7 +1096,7 @@ public class ShopFloorService {
         }
         return response;
     }
-
+    
     public CommonBooleanResponseDTO saveRevisionWarningAcknowledgment(SFEInstructionDataRequestDTO req) throws Exception {
         CommonBooleanResponseDTO response = new CommonBooleanResponseDTO();
         SnSpecInstReviewHist snSpecInstReviewHist = new SnSpecInstReviewHist();
@@ -2994,7 +2994,21 @@ public class ShopFloorService {
             routeCodeRequest.setRoutingNumber(record.getRouteNumber());
             routeCodeRequest.setBusinessUnit(record.getBusinessUnit());
             routeCodeRequest.setHostOrganization(record.getHostOrganization());
-            routeCodeRequest.setPlanNumber(0L);
+            if(record.getPlanNumber() != 0){
+                routeCodeRequest.setPlanNumber(record.getPlanNumber());
+            } else {
+                routeCodeRequest.setPlanNumber(0L);
+            }
+            if(record.getRouteRev() != 0){
+                routeCodeRequest.setRouteRev(record.getRouteRev());
+            } else {
+                routeCodeRequest.setRouteRev(0L);
+            }
+            if(record.getPlanRevision() != 0){
+                routeCodeRequest.setPlanRevision(record.getPlanRevision());
+            } else {
+                routeCodeRequest.setPlanRevision(0L);
+            }
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(record.getBusinessUnit());
             List<GRouteCode> gRouteCodes = routeCodeDAO.getRouteCodeList(routeCodeRequest, businessUnitList);
@@ -3031,7 +3045,7 @@ public class ShopFloorService {
                 BeanUtils.copyProperties(gRouteOperationStepsOld, gRouteOperationStepsNew);
                 gRouteOperationStepsNew.setGRouteOperationStepsPk(0);
                 gRouteOperationStepsNew.setRouteRev(gRouteCodeNew.getRouteRev());
-                if (record.getOperationCode().equals(gRouteOperationStepsNew.getOperationCode())) {
+                if (record.getOperationCode() != null && record.getOperationCode().equals(gRouteOperationStepsNew.getOperationCode())) {
                    gRouteOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
                 }
                 /*logger.debug("Old route operation steps is : "+gRouteOperationStepsOld);

@@ -8,18 +8,18 @@ import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
-import java.util.List;
-import java.util.Map;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
+
+import java.util.List;
+import java.util.Map;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
-
-import org.junit.Ignore;
 
 /**
  *
@@ -223,7 +223,7 @@ public class DashboardControllerTest {
         DashboardQueryDTO request = null;
         DashboardController instance = new DashboardController();
         List<DashboardResponseDTO> expResult = null;
-        List<DashboardResponseDTO> result = instance.listAllCharts(request);
+        List<DashboardResponseDTO> result = instance.listAllCharts();
         assertEquals(expResult, result);
         // TODO review the generated test code and remove the default call to fail.
         fail("The test case is a prototype.");

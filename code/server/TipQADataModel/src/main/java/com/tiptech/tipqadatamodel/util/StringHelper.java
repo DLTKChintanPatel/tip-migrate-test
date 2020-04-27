@@ -1,4 +1,4 @@
-// LINT_TAG E7C90B15293EE2E84F78304DF270CE4589EF9FD765882045177B791A9595A9A7
+// LINT_TAG 5A3D0D99E2CAAE218DBC60D7FFAE34D89F4A3D21233424E8DB23E37DF75C82DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -288,7 +288,7 @@ public final class StringHelper {
             if (map.containsKey(fontSizeStr)) { // If we converted the same pixel value before, no need to do it again
                 continue;
             }
-            String pxStr = fontSizeStr.substring(10, fontSizeStr.length() - 3).trim(); // Parsing the pixel's numeric value as string from font size String
+            String pxStr = fontSizeStr.substring(10, fontSizeStr.length() - 2).trim(); // Parsing the pixel's numeric value as string from font size String
             Double px = Double.parseDouble(pxStr);
             Double pt = px * 0.75; // Converting the pixel value into point(pt) unit.
             pt = (double) Math.round(pt * 100) / 100;
