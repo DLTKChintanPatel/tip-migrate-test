@@ -1,4 +1,4 @@
-// LINT_TAG CFDE01769686D9697CC71B3DF385604F1A5C24C4820FA8231EEB72C7D4D1BE42
+// LINT_TAG 46BF5907C02F00EB12B6934231BECD2CD78ACA4E68738627BBD1CB0B7C49BFD0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -35,6 +35,7 @@ class BusinessUnitSetupController extends ComponentController {
             }
         });
         this.interfaceTabEnabled = this.userData.menuAccessMap.ACtsAcBumInterface487 && this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'N';
+        this.alreadyEnabledWarehouseItemRel = this.domain.currentBuRecord.enableWarehouseItemRel === 'T';
         // this.activate();
     }
 
@@ -257,6 +258,7 @@ class BusinessUnitSetupController extends ComponentController {
                     this.domain.saveDataDisable = true;
                     this.domain.newGtType = null;
                     this.domain.newGtTypeBusUnit = null;
+                    this.alreadyEnabledWarehouseItemRel = this.domain.currentBuRecord.enableWarehouseItemRel === 'T';
                 }
             }
         });
