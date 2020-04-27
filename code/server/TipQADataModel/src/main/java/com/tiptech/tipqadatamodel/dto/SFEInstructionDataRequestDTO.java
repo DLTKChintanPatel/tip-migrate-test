@@ -1,4 +1,4 @@
-// LINT_TAG BD41418B7F1C73555BC7EFC6BBC3A1EBCB470F8C2BCCC0844B2B607C898BB427
+// LINT_TAG 1923810B5CB175CA79895197A34BEB1A9B092BF2684C23A8ADC7D67E33B0B73A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     private String mrpRouteRev;
     private String alternate;
     private boolean isFromSFEInstruction;
+    private String operator;
     
     public SFEInstructionDataRequestDTO() {
         super();
@@ -193,6 +194,14 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
 
     public void setPlanRevision(Long planRevision) {
         this.planRevision = (planRevision != null ? planRevision : 0L);
+    }
+
+    public String getOperator() {
+        return operator;
+    }
+
+    public void setOperator(String operator) {
+        this.operator = operator;
     }
 
     public boolean validate() throws Exception {

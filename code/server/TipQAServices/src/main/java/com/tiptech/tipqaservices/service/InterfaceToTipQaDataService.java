@@ -1,4 +1,4 @@
-// LINT_TAG 4CF7125B580638DA93253283633D65A89E0B93B7B7829EAB39E9BAF44B5B30C
+// LINT_TAG 97AB98F62A13BF7D1B5CB60D81EF8A42EFE5F1E4677EC2BE797A4297525B5BF8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1122,14 +1122,20 @@ public class InterfaceToTipQaDataService {
             }
 
             Boolean newLowerRecord = !(snBomLower.getSnBomLowerPk() > 0L);
-            boolean usedExistingNonRefLower = false;
+            String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, stgBomlower, snBomLower, hostItemId);
 
             if (shouldExplodeBom && stgBomlower.getLlRefDesignator() != null && newLowerRecord) {
                 snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                         stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
                         "N/A", hostItemId, stgBomlower.getLlPartRev());
                 snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
-                usedExistingNonRefLower = true;
+                String nullRefDegKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null, true);
+                if(processedLowerBomRecordMap.containsKey(nullRefDegKey) && processedLowerBomRecordMap.get(nullRefDegKey)) {
+                    processedLowerBomRecordMap.put(nullRefDegKey, false);
+                    if(snBomLowerCountMap.containsKey(countingKey)) {
+                        snBomLowerCountMap.put(countingKey, snBomLowerCountMap.get(countingKey) + 1);
+                    }
+                }
             }
 
             String[] lowerPropertiesToSkip = {"traceByDateCode", "traceByHeatCode", "traceByLotCode", "traceByReceiverNumber",
@@ -1163,8 +1169,12 @@ public class InterfaceToTipQaDataService {
 
                 copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
                 boolean explodeCurrentBom = shouldExplodeBom &&
-                        (!isNullorEmpty(snBomLower.getLlRefDesignator()) ||
+                        (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
                         "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
+                if(!newLowerRecord && !"D".equals(stgBomlower.getTransType())) {
+                    explodeCurrentBom = explodeCurrentBom || stgBomDAO.hasRefDegLowers(snBomUpper.getUlsn(), previousUlRev, businessUnit,
+                            stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), hostItemId, stgBomlower.getLlPartRev());
+                }
                 if(refDegNA || (explodeCurrentBom && !newLowerRecord && "D".equals(stgBomlower.getTransType()))){
                     snBomLower.setLlRefDesignator("N/A");
                 }
@@ -1183,8 +1193,7 @@ public class InterfaceToTipQaDataService {
                     logger.error(ex);
                 }
 
-                if (lowerBomResponse && explodeCurrentBom & !usedExistingNonRefLower) {
-                    String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, stgBomlower, snBomLower, hostItemId);
+                if (lowerBomResponse && explodeCurrentBom) {
                     if(snBomLowerCountMap.containsKey(countingKey)) {
                         snBomLowerCountMap.put(countingKey, snBomLowerCountMap.get(countingKey) -1);
                     }

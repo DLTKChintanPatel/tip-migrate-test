@@ -1,18 +1,18 @@
-// LINT_TAG B7627C1857DB5978CA208BF73A1C1768BC73E0F33283AAAEFE8F9D94A6185B45
+// LINT_TAG 5C9DE11A61CD3D00CFBECECAA838D0BCB60AD6A41AF37947D042EE1DDFDA3B33
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
-import java.util.List;
-import java.util.Set;
-import java.util.Map;
-
-import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
-import org.springframework.util.StringUtils;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
+import org.springframework.util.StringUtils;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class UserLoginResponseDTO extends BaseDTO {
 
@@ -61,6 +61,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String showPartCost;
     private List<GMotd> motdList;
     private List<InterfaceProfileToBuDTO> interfaceProfileListForCurrentBU;
+    private String primarySecurityGroup;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -414,6 +415,14 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setInterfaceProfileListForCurrentBU(List<InterfaceProfileToBuDTO> interfaceProfileListForCurrentBU) {
         this.interfaceProfileListForCurrentBU = interfaceProfileListForCurrentBU;
+    }
+
+    public String getPrimarySecurityGroup() {
+        return primarySecurityGroup;
+    }
+
+    public void setPrimarySecurityGroup(String primarySecurityGroup) {
+        this.primarySecurityGroup = primarySecurityGroup;
     }
 
     @Override
