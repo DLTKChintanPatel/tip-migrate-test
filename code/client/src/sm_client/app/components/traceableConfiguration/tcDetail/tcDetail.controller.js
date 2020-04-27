@@ -3536,7 +3536,7 @@ class TcDetailController extends TraceableConfigurationController {
         editorConfig.readOnly = 'false';
         editorConfig.bindingOptions = {
             "value":    'vm.modifyTcRecord.upperLevelComments',
-            "readOnly": 'false',
+            "readOnly": 'vm.isScreenViewOnly',
             "disabled": 'false'
         };
         return editorConfig;
