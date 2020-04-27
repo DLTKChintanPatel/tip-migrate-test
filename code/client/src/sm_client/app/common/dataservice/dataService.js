@@ -3727,7 +3727,8 @@ class DataService {
     }
 
     getAllCharts(params) {
-        return this.doPut("dashboard/listAllCharts", params);
+        //return this.doPut("dashboard/listAllCharts", params);
+        return this.doPut('dashboard/listAllCharts');
     }
 
     getDashboardPreferencesForUserType(params) {
@@ -8688,7 +8689,7 @@ class DataService {
     getLoggedInUsersHist(params) {
         return this.doPut('getLoggedInUsersHist', params);
     }
-    
+
     getItemMasterUiConfig(params) {
         return this.doPut('securityGroup/getItemMasterUiConfig', params);
     }
